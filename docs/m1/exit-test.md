@@ -13,7 +13,7 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 | Tests cover arrow states, pinned tiles, neighbour tables and the random-generator state | **Pass.** A run saved after 20,000 picks and reloaded continues to the same state and the same generator state as the uninterrupted run | unit tests |
 | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two unavoidable reversed single arrows; a flip across the seam behaves like one in the middle | **Pass.** Also the 11 and 29 cells. The same 4,000 picks on six copies with the seam moved elsewhere give the same tiling each time | unit tests |
 
-28 unit tests, all passing (`unit_tests.log`).
+28 unit tests at first, 33 after the additions below, all passing (`unit_tests.log`).
 
 ## What the tests found beyond the plan's list
 
@@ -41,3 +41,24 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 All ten reference statements confirmed (`/mnt/project-files/brain-map/11-m1-crosscheck.md`), with the
 cells rebuilt by an independent script and 1,063 random shift sets. Corrections folded into the
 research note: finding 5 above, the nine orientations of the 11 cell, and three citations.
+
+## Requirements from ChatGPT's review of M0 (`/mnt/project-files/m1/requirements-from-m0-review.md`)
+
+| # | Requirement | Answer |
+| --- | --- | --- |
+| 1 | Integer labels are the state; positions computed | Met. `state.py` stores no position; `project`, `tile_polygon` compute them. |
+| 2 | (1,1,1,1,1) fixed once at load; labels change only by flip steps | Met. `from_legacy` sets `index_offset` once; `apply_plan` is the only code that changes a label. |
+| 3 | Flip and exact inverse; refused moves change nothing | Met. `test_hand_example_flip_and_inverse`, `test_flip_inverse_and_invariants`, `test_refused_moves_change_nothing`. |
+| 4 | Geometric and model refusals are separate statuses | Met. `FlipStatus`; `test_refused_moves_change_nothing`, `test_four_level_rule_and_hook`. |
+| 5 | Present or pore, pinned or free: separate flags | Met. `tile_present`, `tile_pinned`; `test_pins_pores_and_arrows`. |
+| 6 | Old engine compared by sets of integer faces | Met. `scripts/m1/compare_with_old_engine.py`, 3,000 flips. |
+| 7 | Periodic cells and seam convention | Met. `approximant.py`, `PeriodReducer`; `test_cells_of_tang_and_jaric`, `test_seam_is_invisible`. |
+| 8 | A tile shifted by (1,1,1,1,1) must be refused | Was not met, now met. `checks.check_single_lift`, called by `from_legacy` and `from_native`: two stored vertices that differ by a multiple of (1,1,1,1,1) are refused (fixed outline); open edges are refused (periodic cell). `test_corrupted_lift_is_refused`. |
+| 9 | Index 0 or 5: accepted and counted with the rule off, refused with it on | Was partly met, now met. `from_legacy(four_level=False)` accepts, `checks.outside_four_levels` counts, `four_level=True` raises. The offset is now the one that puts most vertices on 1..4, so a scrambled file keeps offset 6. `test_files_with_index_outside_four_levels`. Note: with the rule off a random walk also reaches index -1 and 6. |
+| 10 | Missing or inconsistent labels: refuse, do not repair | Met, same position. `legacy_face` refuses missing, non-integer or strip-inconsistent labels; nothing in `src/lattice` reads a position. The separate "rebuild labels by walking across shared edges" step is not built in M1. The old `penrose_lift.py` does such a walk inside the old engine and is left as it is. |
+| 11 | Shared, rim and pore edges told apart from the tables | Was not met, now met. `checks.edge_kinds`: a one-tile edge is a pore edge when an absent tile's stored face has it, otherwise rim. Flips cannot move a pore outline. `test_edge_kinds_and_flips_beside_a_pore`. |
+| 12 | Full rebuild after flips beside a pore and across both seams | Now met explicitly. Beside a pore: `check_tables` after each such flip in `test_edge_kinds_and_flips_beside_a_pore`. Seams: `full_check` after every flip in `test_every_flip_and_its_reverse_seam_included`, which now also asserts that a centre wrapped round each of the two period directions. |
+| 13 | Saved states carry version, commit, conventions, input hashes, seeds | Was partly met, now met. Format and version, periods, index offset and index rule were stored; `json_io.provenance` adds commit, SHA-256 of inputs, seeds and model name. `test_saved_state_carries_its_conventions`. The model name is free text until M3 defines models. |
+| 14 | Number of places that can flip before and after a move | Met. `flip_counted` returns the change, counted on the seven vertices that can change; `count_flippable` recounts. `test_flippable_count_before_and_after`. |
+
+33 unit tests pass after these additions.
