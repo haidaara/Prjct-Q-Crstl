@@ -819,7 +819,7 @@
       ["Phason strain |E| (of the cell)", fmt6(perp.strain_norm), perp.strain_norm ? "removed before drawing" : "none"],
     ].map(([a, b, c]) => `<tr><td>${a}</td><td class="n" data-k="${a}">${b}</td><td class="small">${c}</td></tr>`).join("");
     $("diff-grid").textContent = `(${d.grid})`;
-    $("diff-stats").innerHTML = `<tr><td colspan="3" class="small">Tracked peaks (M2): height I/N² at Q, 1 = every vertex in phase</td></tr>` +
+    $("diff-stats").innerHTML = `<tr><td colspan="3" class="small">Tracked peaks (M2): height |S(Q)|²/N² (lab normalisation; Tang-Jarić divide by N), 1 = every vertex in phase</td></tr>` +
       d.tracked.map((t, a) => `<tr><td>${a + 1} · m = (${t.m.join(", ")})</td><td class="n" data-peak="${t.name}">${fmt6(t.height)}</td><td class="small">|Q| ${Math.hypot(...t.Q).toFixed(2)}</td></tr>`).join("") +
       `<tr><td colspan="3" class="small">${d.spots.length.toLocaleString("en-US")} spots above ${d.floor} of ${d.computed.toLocaleString("en-US")} wave vectors computed; each also at −Q.</td></tr>`;
   }

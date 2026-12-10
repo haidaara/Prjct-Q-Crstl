@@ -18,7 +18,7 @@ reopened: every point below is settled in those notes or in M2's tested code.
 | On screen | Engine source (M2) | Settled by |
 |---|---|---|
 | Arrow kind on each edge, double-arrow head (apex) | `violations.arrow_on_edge` with the index decoration | de Bruijn 1981 Sec. 5; M2 tests |
-| Single-arrow head | the end of the edge where the tile is obtuse, found from the corner angles in `src/lab/panels.py` | Tang-Jaric 1990 Fig. 1a and Strandburg-Dressel 1990, read at 900 and 1500 dpi by the References thread (note 14) |
+| Single-arrow head | the end of the edge where the tile is obtuse, found from the corner angles in `src/lab/panels.py` | Tang-Jaric 1990 Fig. 1(a) (read at 900 and 1500 dpi, References note 14), de Bruijn 1981 Fig. 1 (notes 01, 14), Strandburg-Dressel 1990 Fig. 2(a) (read by References for L2, note 15) |
 | Red edges | reversed single pairs (`violation_census`), as in L1 | L1 checks |
 | Vertex index colours | index = sum of the label + offset (the definition, M1) | Baake-Grimm Example 7.11: the index is the coset kappa; four values, four windows (note 07) |
 | Window panel: points | h~(n) - origin, h~ = T n with the cell's strain removed (Tang-Jaric Eq. 2.21), origin of `window_report` (minimax) | M2 research note; review of M1 (stored shifts) |

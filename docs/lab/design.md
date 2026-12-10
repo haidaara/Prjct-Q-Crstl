@@ -99,7 +99,7 @@ panels.
   order (edges (0,1), (1,2), (3,2), (0,3) of the polygon base, base + e_i, base + e_i + e_j,
   base + e_j, each written low corner to high corner). Code +-1 = double arrow, +-2 = single
   arrow; + = head at the high end. Single heads point to the end of the edge where the tile is
-  obtuse (Tang-Jaric and Strandburg-Dressel 1990 figures; References note 14). The head is
+  obtuse (Tang-Jaric 1990 Fig. 1(a), Strandburg-Dressel 1990 Fig. 2(a), de Bruijn 1981 Fig. 1; References notes 01, 14, 15). The head is
   found from the corner angles, not from M2's internal rule (which points to the acute end and
   is equivalent for every count).
 - Event `qlab-events/2` adds `arrows`: `[serial, codes]` for the three tiles of an allowed flip,

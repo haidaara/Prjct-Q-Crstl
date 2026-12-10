@@ -9,7 +9,7 @@ all three; disorder shows up in all three, each in its own way.
 ## 1. Arrows: why a red edge costs energy
 
 Zoom in on the tiling until small chevrons appear inside the tiles. Every tile carries four
-arrows on its edges, the way Penrose decorated his rhombi:
+arrows on its edges (the decoration of the rhombi as de Bruijn, 1981, writes it down):
 
 - **two double arrows** (pale blue, two chevrons) on the edges that meet at one corner, the
   *apex*: a 72-degree corner of a thick tile, a 144-degree corner of a thin one;
@@ -56,29 +56,35 @@ a pink ring, here and in the tiling). The numbers under the panel:
   tiling's width keeps growing with the size of the tiling (slowly, like the logarithm), which
   is how Tang and Jarić measure the stiffness of the phason field in M5.
 
-Hover a point in the panel: its vertex lights up in the tiling. Points that leave first sit
-near defects.
+Hover a point in the panel: its vertex lights up in the tiling. A point outside its window
+does not need a red edge next to it: a flip moves the hexagon's centre in hidden space, and
+the mismatches it made can then walk away at no cost, so they tend to end up at the two ends
+of a chain of flipped hexagons (References thread, an inference). On the 29-tile cell four of
+the lowest tilings even have a point outside with no extra mismatch at all. So "outside its
+window" and "red edge" are two different signs of disorder.
 
 ## 4. Diffraction: sharp spots mean order
 
 The diffraction panel shows what an X-ray or electron beam would see if every vertex were an
 atom: bright spots where all the atoms scatter in step. The spot's area shows its intensity
-(1 = every vertex perfectly in step). The tenfold star of spots is the famous fingerprint of a
+(the lab divides by N², so 1 = every vertex perfectly in step; Tang and Jarić divide by N). The tenfold star of spots is the famous fingerprint of a
 quasicrystal. Four spots are ringed and numbered: these are the four peaks M2 tracks, and
 their heights are listed below the pattern.
 
 *Watch:* in the preview run, the cell is heated and the bright spots shrink while a haze of
 small spots (diffuse scattering) appears between them. When it is cooled the haze thins again.
-The spots that fade first are the ones whose hidden-space wave vector Q⊥ is large (Janot's
-"perpendicular Debye-Waller effect"). Checked on the reference patch: after 1,500 flips at
+The spots that fade first are the ones whose hidden-space wave vector Q⊥ is large (Janot
+describes this weakening with Q⊥ for phason disorder, p. 313). Checked on the reference patch: after 1,500 flips at
 T = 2, spots with |Q⊥| = 0.4 kept 99 per cent of their height, spots with |Q⊥| = 3.6 only
 about 40 per cent, falling steadily in between. On the reference patch, hover a spot to see
 its |Q⊥|.
 
 Two cautions, so the picture is not over-read:
 - one pattern of one state is noisy; real comparisons average over many samples (M5 onward);
-- in two dimensions a random tiling has, strictly, no sharp peaks at all in an infinite
-  sample, only very sharp power-law peaks (Baake and Grimm). A finite cell always shows spots.
+- in two dimensions a random tiling, in an infinite sample, is expected to have no true Bragg
+  peaks apart from the one at the centre, only power-law peaks that stay very sharp where Q⊥
+  is small. Baake and Grimm say this is not yet proved ("still not completely clear"): it is
+  expected from scaling arguments and numerics. A finite cell always shows spots.
 
 ## 5. What to remember
 
