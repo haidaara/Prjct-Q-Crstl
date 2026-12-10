@@ -2,6 +2,17 @@
 
 A computational toolkit for modeling **phason dynamics**, **defect healing**, and **quasicrystal growth** in Penrose P3 tilings. This project uses Monte Carlo simulations with a Widom-inspired energy model to investigate how phason strain and topological constraints influence the healing and growth evolution of quasicrystals.
 
+## Setup on Windows
+
+Use Python 3.11 or later. Run these commands from the repository root in PowerShell.
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Use `.\venv\Scripts\python.exe` wherever the commands below use `python`.
+
 ## Published Datasets
 
 Example simulation outputs from the Simulation Framework are publicly available and citable on Zenodo: [![DOI](https://zenodo.org/records/18537779)](https://zenodo.org/records/18537779)
@@ -12,11 +23,15 @@ Example simulation outputs from the Simulation Framework are publicly available 
 
 ### Data Examples
 
-Small representative files for quick testing are in [data/sample_examples/](https://github.com/haidaara/Prjct-Q-Crstl/tree/main/data/sample_example).  
+The [bundled examples](data/sample_example/) include a processed tiling and obstacle configurations. Run the phason reconstruction check on the bundled tiling before generating new data.
 
-## Pipeline: 
-To run the full project pipeline, execute the following steps in order.
-To change the experiment configuration, use the toml files in `configs/`.
+```bash
+python scripts/validation/validate_phason_strain.py --tiling data/sample_example/processed/penrose_tiling_energy_initialized.json
+```
+
+## Obstacle-healing pipeline
+
+Run these steps in order to regenerate the inputs and run the healing experiment. Edit the TOML files in `configs/` to change the experiment configuration.
 
 #### 1st: Generate the Raw Tiling
 
@@ -25,7 +40,7 @@ python scripts/experiments/01_generate_tiling.py
 
 # data/raw is then generated
 # validate the topology by:
-python scripts/validation/validate_tiling.py
+python scripts/validation/validate_tiling.py --tiling data/raw/penrose_tiling.json
 
 ```
 

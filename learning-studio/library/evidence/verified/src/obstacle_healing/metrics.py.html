@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>metrics.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>metrics.py</h1><pre><span id="L1"># src/obstacle_healing/metrics.py</span>
+<span id="L2">from __future__ import annotations</span>
+<span id="L3"></span>
+<span id="L4">from dataclasses import dataclass, field</span>
+<span id="L5">from typing import Any, Dict, List</span>
+<span id="L6"></span>
+<span id="L7"></span>
+<span id="L8">@dataclass</span>
+<span id="L9">class RunMetrics:</span>
+<span id="L10">    &quot;&quot;&quot;Minimal time-series metrics for one obstacle-healing run.&quot;&quot;&quot;</span>
+<span id="L11"></span>
+<span id="L12">    steps: List[int] = field(default_factory=list)</span>
+<span id="L13">    temperatures: List[float] = field(default_factory=list)</span>
+<span id="L14">    energies: List[float] = field(default_factory=list)</span>
+<span id="L15">    defects: List[int] = field(default_factory=list)</span>
+<span id="L16">    defect_density: List[float] = field(default_factory=list)</span>
+<span id="L17">    acceptance_rates: List[float] = field(default_factory=list)  # 0..1</span>
+<span id="L18">    energy_drifts: List[float] = field(default_factory=list)     # absolute drift</span>
+<span id="L19"></span>
+<span id="L20">    stage_transitions: List[Dict[str, Any]] = field(default_factory=list)</span>
+<span id="L21">    summary: Dict[str, Any] = field(default_factory=dict)</span>
+<span id="L22"></span>
+<span id="L23">    def add_stage_transition(self, *, step: int, T: float, name: str, steps_in_stage: int) -&gt; None:</span>
+<span id="L24">        self.stage_transitions.append({</span>
+<span id="L25">            &quot;step&quot;: int(step),</span>
+<span id="L26">            &quot;T&quot;: float(T),</span>
+<span id="L27">            &quot;name&quot;: str(name),</span>
+<span id="L28">            &quot;steps_in_stage&quot;: int(steps_in_stage),</span>
+<span id="L29">        })</span>
+<span id="L30"></span>
+<span id="L31">    def record(</span>
+<span id="L32">        self, *,</span>
+<span id="L33">        step: int, T: float, energy: float,</span>
+<span id="L34">        defects: int, defect_density: float,</span>
+<span id="L35">        acceptance_rate: float, energy_drift: float</span>
+<span id="L36">    ) -&gt; None:</span>
+<span id="L37">        self.steps.append(int(step))</span>
+<span id="L38">        self.temperatures.append(float(T))</span>
+<span id="L39">        self.energies.append(float(energy))</span>
+<span id="L40">        self.defects.append(int(defects))</span>
+<span id="L41">        self.defect_density.append(float(defect_density))</span>
+<span id="L42">        self.acceptance_rates.append(float(acceptance_rate))</span>
+<span id="L43">        self.energy_drifts.append(float(energy_drift))</span>
+<span id="L44"></span>
+<span id="L45">    def finalize_summary(</span>
+<span id="L46">        self, *,</span>
+<span id="L47">        baseline_defects: int, damaged_defects: int, final_defects: int,</span>
+<span id="L48">        baseline_energy: float, damaged_energy: float, final_energy: float,</span>
+<span id="L49">        drift_max: float, measurement_tiles: int,</span>
+<span id="L50">        total_mc_steps: int, damage_steps: int</span>
+<span id="L51">    ) -&gt; None:</span>
+<span id="L52">        initial = max(int(damaged_defects), 1)</span>
+<span id="L53">        removed = int(damaged_defects) - int(final_defects)</span>
+<span id="L54">        efficiency = removed / initial</span>
+<span id="L55"></span>
+<span id="L56">        self.summary = {</span>
+<span id="L57">            &quot;baseline_defects&quot;: int(baseline_defects),</span>
+<span id="L58">            &quot;damaged_defects&quot;: int(damaged_defects),</span>
+<span id="L59">            &quot;final_defects&quot;: int(final_defects),</span>
+<span id="L60">            &quot;defect_reduction&quot;: removed,</span>
+<span id="L61">            &quot;healing_efficiency&quot;: efficiency,</span>
+<span id="L62">            &quot;baseline_energy&quot;: float(baseline_energy),</span>
+<span id="L63">            &quot;damaged_energy&quot;: float(damaged_energy),</span>
+<span id="L64">            &quot;final_energy&quot;: float(final_energy),</span>
+<span id="L65">            &quot;energy_reduction&quot;: float(damaged_energy - final_energy),</span>
+<span id="L66">            &quot;energy_drift_max&quot;: float(drift_max),</span>
+<span id="L67">            &quot;measurement_tiles&quot;: int(measurement_tiles),</span>
+<span id="L68">            &quot;total_mc_steps&quot;: int(total_mc_steps),</span>
+<span id="L69">            &quot;damage_steps&quot;: int(damage_steps),</span>
+<span id="L70">        }</span>
+<span id="L71"></span>
+<span id="L72">    def to_dict(self) -&gt; Dict[str, Any]:</span>
+<span id="L73">        return {</span>
+<span id="L74">            &quot;series&quot;: {</span>
+<span id="L75">                &quot;steps&quot;: self.steps,</span>
+<span id="L76">                &quot;temperatures&quot;: self.temperatures,</span>
+<span id="L77">                &quot;energies&quot;: self.energies,</span>
+<span id="L78">                &quot;defects&quot;: self.defects,</span>
+<span id="L79">                &quot;defect_density&quot;: self.defect_density,</span>
+<span id="L80">                &quot;acceptance_rates&quot;: self.acceptance_rates,</span>
+<span id="L81">                &quot;energy_drifts&quot;: self.energy_drifts,</span>
+<span id="L82">            },</span>
+<span id="L83">            &quot;stage_transitions&quot;: self.stage_transitions,</span>
+<span id="L84">            &quot;summary&quot;: self.summary,</span>
+<span id="L85">        }</span></pre>

@@ -1,0 +1,201 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>01_prepare_processed_tiling.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>01_prepare_processed_tiling.py</h1><pre><span id="L1"># scripts/validate_week1_physics.py</span>
+<span id="L2">#!/usr/bin/env python3</span>
+<span id="L3">&quot;&quot;&quot;</span>
+<span id="L4">Energy Landscape Validation Script</span>
+<span id="L5">Includes coordination validation and diagnostics</span>
+<span id="L6">&quot;&quot;&quot;</span>
+<span id="L7"></span>
+<span id="L8">import sys</span>
+<span id="L9">import os</span>
+<span id="L10">import time</span>
+<span id="L11">import numpy as np</span>
+<span id="L12">import json</span>
+<span id="L13"></span>
+<span id="L14">from pathlib import Path</span>
+<span id="L15"></span>
+<span id="L16">sys.path.append(os.path.join(os.path.dirname(__file__), &#x27;..&#x27;))</span>
+<span id="L17">project_root = Path(__file__).resolve().parents[2]   # .../quasi-phason</span>
+<span id="L18">if str(project_root) not in sys.path:</span>
+<span id="L19">    sys.path.insert(0, str(project_root))</span>
+<span id="L20"></span>
+<span id="L21"></span>
+<span id="L22">from src.energy.widom_inspired_energy import WidomInspiredEnergy</span>
+<span id="L23">from src.energy.energy_logger import EnergyLogger</span>
+<span id="L24">from src.tilings.penrose_p3 import PenroseTiling</span>
+<span id="L25">from src.utils.config import ConfigManager</span>
+<span id="L26"></span>
+<span id="L27">from scripts.validation.validate_energy_landscape import (</span>
+<span id="L28">    validate_coordination_distribution,</span>
+<span id="L29">    validate_physics_fields,</span>
+<span id="L30">    validate_vertex_classification,</span>
+<span id="L31">    validate_energy_model,</span>
+<span id="L32">)</span>
+<span id="L33"></span>
+<span id="L34"></span>
+<span id="L35"></span>
+<span id="L36">def main() -&gt; bool:</span>
+<span id="L37">    &quot;&quot;&quot;complete energy landscape validation and logging&quot;&quot;&quot;</span>
+<span id="L38">    print(&quot;ENERGY LANDSCAPE VALIDATION&quot;)</span>
+<span id="L39">    print(&quot;=&quot; * 50)</span>
+<span id="L40">    </span>
+<span id="L41">    # Track validation results and performance</span>
+<span id="L42">    validation_results = {}</span>
+<span id="L43">    start_time = time.time()</span>
+<span id="L44">    </span>
+<span id="L45">    print(&quot;Loading configuration...&quot;)</span>
+<span id="L46">    try:</span>
+<span id="L47">        # Configuration loading</span>
+<span id="L48">        config = ConfigManager(&quot;configs/phase2_experiments.toml&quot;)</span>
+<span id="L49">        energy_params = config.energy</span>
+<span id="L50">        print(f&quot;Loaded energy config from phase2_experiments.toml&quot;)</span>
+<span id="L51">    except Exception as e:</span>
+<span id="L52">        print(f&quot;CRITICAL ERROR: Could not load configuration.&quot;)</span>
+<span id="L53"></span>
+<span id="L54"></span>
+<span id="L55">        print(f&quot;   Reason: {e}&quot;)</span>
+<span id="L56">        sys.exit(1)</span>
+<span id="L57">    </span>
+<span id="L58">    raw_path = config.exports[&quot;tiling_json&quot;] </span>
+<span id="L59">    with open(raw_path, &quot;r&quot;, ) as f:</span>
+<span id="L60">        tiling = json.load(f)</span>
+<span id="L61">    print(f&quot;[load] Loaded tiling data: {len(tiling[&#x27;tiles&#x27;])} tiles&quot;)</span>
+<span id="L62">    </span>
+<span id="L63">    # Initialize energy model</span>
+<span id="L64">    energy_model = WidomInspiredEnergy.from_config(config)</span>
+<span id="L65">    </span>
+<span id="L66">    # Compute energy for entire tiling</span>
+<span id="L67">    total_energy = energy_model.compute_total_energy(tiling)</span>
+<span id="L68">    energy_model.update_tiling_energy(tiling)</span>
+<span id="L69"></span>
+<span id="L70">    # Mark outer boundary tiles as immobile and non-flippable </span>
+<span id="L71">    # so I could reduce simulation effort on fixed boundaries</span>
+<span id="L72">    for t in tiling[&quot;tiles&quot;]:</span>
+<span id="L73">        if t.get(&quot;boundary_kind&quot;) == &quot;outer_edge&quot;:</span>
+<span id="L74">            t[&quot;immobile&quot;] = True</span>
+<span id="L75">            t[&quot;flippable&quot;] = False</span>
+<span id="L76"></span>
+<span id="L77">    computation_time = time.time() - start_time</span>
+<span id="L78">    </span>
+<span id="L79">    print(f&quot;Energy computation completed: {computation_time:.2f}s&quot;)</span>
+<span id="L80">    print(f&quot;Total configurational energy: {total_energy:.2f}&quot;)</span>
+<span id="L81">    </span>
+<span id="L82">    # Run validations</span>
+<span id="L83">    fields_valid = validate_physics_fields(tiling)</span>
+<span id="L84">    coordination_valid, coord_distribution = validate_coordination_distribution(tiling)</span>
+<span id="L85">    vertex_valid = validate_vertex_classification(tiling)</span>
+<span id="L86">    energy_validation = validate_energy_model(tiling, energy_model)</span>
+<span id="L87"></span>
+<span id="L88">    # pass/fail: energy range AND (if surface active) surface consistency</span>
+<span id="L89">    energy_valid = (</span>
+<span id="L90">        energy_validation[&quot;energy_ranges_physically_reasonable&quot;] and</span>
+<span id="L91">        (energy_validation[&quot;surface_energy_consistent&quot;] if energy_validation[&quot;surface_tension_active&quot;] else True)</span>
+<span id="L92">    )</span>
+<span id="L93"></span>
+<span id="L94">    # Collect comprehensive validation results</span>
+<span id="L95">    validation_results = {</span>
+<span id="L96">        # --- fields for EnergyLogger (prevents silent defaults in report) ---</span>
+<span id="L97">        &quot;surface_tension_active&quot;: energy_validation[&quot;surface_tension_active&quot;],</span>
+<span id="L98">        &quot;boundary_tiles_detected&quot;: energy_validation[&quot;boundary_tiles_detected&quot;],</span>
+<span id="L99">        &quot;energy_class_computed&quot;: energy_validation[&quot;energy_class_computed&quot;],</span>
+<span id="L100">        &quot;has_energy_class&quot;: energy_validation[&quot;has_energy_class&quot;],</span>
+<span id="L101">        &quot;has_boundary_kind&quot;: energy_validation[&quot;has_boundary_kind&quot;],</span>
+<span id="L102">        &quot;has_missing_bonds&quot;: energy_validation[&quot;has_missing_bonds&quot;],</span>
+<span id="L103">        &quot;has_surface_energy&quot;: energy_validation[&quot;has_surface_energy&quot;],</span>
+<span id="L104"></span>
+<span id="L105">        # Diagnostic fields for anomaly detection</span>
+<span id="L106">        &quot;energy_min_observed&quot;: energy_validation[&quot;min_energy_observed&quot;],</span>
+<span id="L107">        &quot;energy_max_observed&quot;: energy_validation[&quot;max_energy_observed&quot;],</span>
+<span id="L108">        &quot;energy_max_expected&quot;: energy_validation[&quot;max_expected_energy&quot;],</span>
+<span id="L109">        &quot;out_of_range_tile_ids_preview&quot;: energy_validation[&quot;out_of_range_tile_ids_preview&quot;],</span>
+<span id="L110">        &quot;inconsistent_surface_tile_ids_preview&quot;: energy_validation[&quot;inconsistent_surface_tile_ids_preview&quot;],</span>
+<span id="L111">        &quot;sample_energies&quot;: energy_validation[&quot;sample_energies&quot;],</span>
+<span id="L112"></span>
+<span id="L113"></span>
+<span id="L114">        &quot;total_tiles&quot;: len(tiling[&quot;tiles&quot;]),</span>
+<span id="L115">        &quot;total_energy&quot;: total_energy,</span>
+<span id="L116">        &quot;computation_time_seconds&quot;: computation_time,</span>
+<span id="L117">        &quot;validation_checks&quot;: {</span>
+<span id="L118">            &quot;physics_fields_initialized&quot;: fields_valid,</span>
+<span id="L119">            &quot;coordination_distribution_valid&quot;: coordination_valid,</span>
+<span id="L120">            &quot;vertex_classification_realistic&quot;: vertex_valid,</span>
+<span id="L121">            &quot;energy_ranges_physically_reasonable&quot;: energy_valid,</span>
+<span id="L122">            &quot;adjacency_integrity_maintained&quot;: True</span>
+<span id="L123">        },</span>
+<span id="L124">        &quot;coordination_validation&quot;: {</span>
+<span id="L125">            &quot;distribution&quot;: coord_distribution,</span>
+<span id="L126">            &quot;has_isolated_tiles&quot;: coord_distribution.get(0, 0) &gt; 0,</span>
+<span id="L127">            &quot;single_neighbor_percentage&quot;: coord_distribution.get(1, 0) / len(tiling[&quot;tiles&quot;]) * 100</span>
+<span id="L128">        },</span>
+<span id="L129">        &quot;simulation_readiness&quot;: {</span>
+<span id="L130">            &quot;monte_carlo_ready&quot;: all([fields_valid, coordination_valid, vertex_valid, energy_valid]),</span>
+<span id="L131">            &quot;growth_dynamics_ready&quot;: fields_valid,</span>
+<span id="L132">            &quot;phason_flip_mechanics_ready&quot;: coordination_valid,</span>
+<span id="L133">            &quot;quantum_extension_prepared&quot;: True</span>
+<span id="L134">        }</span>
+<span id="L135">    }</span>
+<span id="L136">    </span>
+<span id="L137">    # Initialize energy logger</span>
+<span id="L138">    energy_logger = EnergyLogger()</span>
+<span id="L139">    </span>
+<span id="L140">    # Log energy specific concepts</span>
+<span id="L141">    params_file = energy_logger.log_energy_parameters(energy_model)</span>
+<span id="L142">    stats_file = energy_logger.log_vertex_environment_statistics(tiling)</span>
+<span id="L143">    validation_file = energy_logger.log_energy_validation_report(</span>
+<span id="L144">        validation_results,</span>
+<span id="L145">        computation_time,</span>
+<span id="L146">        energy_model=energy_model,</span>
+<span id="L147">        tiling_data=tiling,</span>
+<span id="L148">    )</span>
+<span id="L149">    </span>
+<span id="L150">    # --- separate bulk energy from surface contribution ---</span>
+<span id="L151">    mrw = float(getattr(energy_model.params, &quot;matching_rule_weight&quot;, 1.0))</span>
+<span id="L152"></span>
+<span id="L153">    for t in tiling[&quot;tiles&quot;]:</span>
+<span id="L154">        if t.get(&quot;removed&quot;, False) or t.get(&quot;obstacle_type&quot;) == &quot;pore&quot;:</span>
+<span id="L155">            t[&quot;surface_contribution&quot;] = 0.0</span>
+<span id="L156">            t[&quot;bulk_energy&quot;] = 0.0</span>
+<span id="L157">            continue</span>
+<span id="L158"></span>
+<span id="L159">        le = float(t.get(&quot;local_energy&quot;, 0.0))</span>
+<span id="L160">        se = float(t.get(&quot;surface_energy&quot;, 0.0))  # unweighted</span>
+<span id="L161">        t[&quot;surface_contribution&quot;] = mrw * se</span>
+<span id="L162">        t[&quot;bulk_energy&quot;] = le - t[&quot;surface_contribution&quot;]</span>
+<span id="L163"></span>
+<span id="L164"></span>
+<span id="L165">    for t in tiling[&quot;tiles&quot;]:</span>
+<span id="L166">        t.setdefault(&quot;immobile&quot;, False)</span>
+<span id="L167"></span>
+<span id="L168">    tiling_file = energy_logger.save_energy_initialized_tiling(tiling)</span>
+<span id="L169">    </span>
+<span id="L170">    print(&quot;\n&quot; + &quot;=&quot; * 50)</span>
+<span id="L171">    print(&quot;ENERGY LANDSCAPE VALIDATION RESULTS&quot;)</span>
+<span id="L172">    print(&quot;=&quot; * 50)</span>
+<span id="L173">    </span>
+<span id="L174">    # Report validation status</span>
+<span id="L175">    all_valid = all([fields_valid, coordination_valid, vertex_valid, energy_valid])</span>
+<span id="L176">    </span>
+<span id="L177">    if all_valid:</span>
+<span id="L178">        print(&quot;ENERGY LANDSCAPE VALIDATION PASSED&quot;)</span>
+<span id="L179">        print(&quot;Energy model implementation complete&quot;)</span>
+<span id="L180">    else:</span>
+<span id="L181">        print(&quot;ENERGY LANDSCAPE VALIDATION FAILED&quot;)</span>
+<span id="L182">        if not fields_valid:</span>
+<span id="L183">            print(&quot;   - Physics fields missing in tiling data&quot;)</span>
+<span id="L184">        if not coordination_valid:</span>
+<span id="L185">            print(&quot;   - Coordination distribution unrealistic&quot;)</span>
+<span id="L186">        if not vertex_valid:</span>
+<span id="L187">            print(&quot;   - Vertex classification thresholds unrealistic&quot;) </span>
+<span id="L188">        if not energy_valid:</span>
+<span id="L189">            print(&quot;   - Energy model physics inconsistent&quot;)</span>
+<span id="L190">    </span>
+<span id="L191">    # Report logging output</span>
+<span id="L192">    print(&quot;\nENERGY LANDSCAPE LOGGED:&quot;)</span>
+<span id="L193">    print(f&quot;   - Energy parameters: {params_file}&quot;)</span>
+<span id="L194">    print(f&quot;   - Vertex statistics: {stats_file}&quot;)</span>
+<span id="L195">    print(f&quot;   - Validation report: {validation_file}&quot;)</span>
+<span id="L196">    print(f&quot;   - Simulation-ready tiling: {tiling_file}&quot;)</span>
+<span id="L197">    return all_valid</span>
+<span id="L198"></span>
+<span id="L199">if __name__ == &quot;__main__&quot;:</span>
+<span id="L200">    success = main()</span>
+<span id="L201">    sys.exit(0 if success else 1)</span></pre>

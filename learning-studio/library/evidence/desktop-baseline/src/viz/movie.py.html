@@ -1,0 +1,471 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>movie.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>movie.py</h1><pre><span id="L1">&quot;&quot;&quot;Dynamic visualization (frames, storyboard, movie).</span>
+<span id="L2"></span>
+<span id="L3">This module is snapshot-driven: it renders a chosen view for each snapshot file.</span>
+<span id="L4"></span>
+<span id="L5">Output strategy (simple, robust):</span>
+<span id="L6">- always write PNG frames</span>
+<span id="L7">- optionally compile to GIF (always available) or MP4 (if ffmpeg works)</span>
+<span id="L8">&quot;&quot;&quot;</span>
+<span id="L9"></span>
+<span id="L10">from __future__ import annotations</span>
+<span id="L11"></span>
+<span id="L12">from pathlib import Path</span>
+<span id="L13">from typing import Any, Dict, Optional, Sequence, Union</span>
+<span id="L14"></span>
+<span id="L15">import numpy as np</span>
+<span id="L16">import matplotlib.pyplot as plt</span>
+<span id="L17"></span>
+<span id="L18">from .config import load_publication_config</span>
+<span id="L19">from .io import load_tiling_state, list_snapshots, parse_step, short_path</span>
+<span id="L20">from .panels import build_patch_cache, draw_geometry, draw_energy, draw_defects, draw_class, draw_growth, draw_strain</span>
+<span id="L21">from .static_plots import plot_physics_matrix</span>
+<span id="L22">from .style import mpl_style, save_figure, resolve_output_path</span>
+<span id="L23">from .static_plots import draw_matrix_2x2</span>
+<span id="L24"></span>
+<span id="L25"></span>
+<span id="L26">PathLike = Union[str, Path]</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">def _iter_tiles(state: Dict[str, Any]) -&gt; Sequence[Dict[str, Any]]:</span>
+<span id="L30">    &quot;&quot;&quot;Best-effort tiles extractor compatible with snapshots structure.&quot;&quot;&quot;</span>
+<span id="L31">    if isinstance(state, dict):</span>
+<span id="L32">        tiling = state.get(&quot;tiling&quot;)</span>
+<span id="L33">        if isinstance(tiling, dict):</span>
+<span id="L34">            tiles = tiling.get(&quot;tiles&quot;)</span>
+<span id="L35">            if isinstance(tiles, list):</span>
+<span id="L36">                return tiles</span>
+<span id="L37">        tiles = state.get(&quot;tiles&quot;)</span>
+<span id="L38">        if isinstance(tiles, list):</span>
+<span id="L39">            return tiles</span>
+<span id="L40">    return []</span>
+<span id="L41"></span>
+<span id="L42"></span>
+<span id="L43">def _safe_float(x: Any) -&gt; Optional[float]:</span>
+<span id="L44">    try:</span>
+<span id="L45">        if x is None or isinstance(x, bool):</span>
+<span id="L46">            return None</span>
+<span id="L47">        return float(x)</span>
+<span id="L48">    except Exception:</span>
+<span id="L49">        return None</span>
+<span id="L50"></span>
+<span id="L51"></span>
+<span id="L52">def _frame_metrics_title(state: Dict[str, Any], cfg: Optional[Dict[str, Any]]) -&gt; str:</span>
+<span id="L53">    &quot;&quot;&quot;Compact metrics string for each frame title.&quot;&quot;&quot;</span>
+<span id="L54">    tiles = _iter_tiles(state)</span>
+<span id="L55">    n_total = len(tiles)</span>
+<span id="L56"></span>
+<span id="L57">    n_removed = 0</span>
+<span id="L58">    n_pore = 0</span>
+<span id="L59"></span>
+<span id="L60">    e_local: list[float] = []</span>
+<span id="L61">    e_phason: list[float] = []</span>
+<span id="L62"></span>
+<span id="L63">    for t in tiles:</span>
+<span id="L64">        if bool(t.get(&quot;removed&quot;, False)):</span>
+<span id="L65">            n_removed += 1</span>
+<span id="L66">            continue</span>
+<span id="L67">        if str(t.get(&quot;obstacle_type&quot;, &quot;none&quot;)).lower() == &quot;pore&quot;:</span>
+<span id="L68">            n_pore += 1</span>
+<span id="L69">            continue</span>
+<span id="L70"></span>
+<span id="L71">        el = _safe_float(t.get(&quot;local_energy&quot;))</span>
+<span id="L72">        if el is not None:</span>
+<span id="L73">            e_local.append(el)</span>
+<span id="L74"></span>
+<span id="L75">        ep = _safe_float(t.get(&quot;phason_energy&quot;))</span>
+<span id="L76">        if ep is not None:</span>
+<span id="L77">            e_phason.append(ep)</span>
+<span id="L78"></span>
+<span id="L79">    mean_local = (sum(e_local) / len(e_local)) if e_local else None</span>
+<span id="L80">    mean_phason = (sum(e_phason) / len(e_phason)) if e_phason else None</span>
+<span id="L81"></span>
+<span id="L82">    thr = None</span>
+<span id="L83">    if isinstance(cfg, dict):</span>
+<span id="L84">        viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L85">        if isinstance(viz, dict):</span>
+<span id="L86">            thr = _safe_float(viz.get(&quot;defect_threshold&quot;))</span>
+<span id="L87">    n_def = None</span>
+<span id="L88">    if thr is not None and e_local:</span>
+<span id="L89">        n_def = sum(1 for e in e_local if e &gt;= thr)</span>
+<span id="L90"></span>
+<span id="L91">    parts = [f&quot;N={n_total}&quot;, f&quot;pore={n_pore}&quot;]</span>
+<span id="L92">    if n_removed:</span>
+<span id="L93">        parts.append(f&quot;removed={n_removed}&quot;)</span>
+<span id="L94">    if mean_local is not None:</span>
+<span id="L95">        parts.append(f&quot;&lt;E&gt;={mean_local:.3g}&quot;)</span>
+<span id="L96">    if mean_phason is not None:</span>
+<span id="L97">        parts.append(f&quot;&lt;Ephi&gt;={mean_phason:.3g}&quot;)</span>
+<span id="L98">    if n_def is not None:</span>
+<span id="L99">        parts.append(f&quot;E&gt;={thr:g}:{n_def}&quot;)</span>
+<span id="L100"></span>
+<span id="L101">    return &quot;  &quot;.join(parts)</span>
+<span id="L102"></span>
+<span id="L103"></span>
+<span id="L104">def _frame_title(state: Dict[str, Any], view: str, step: int) -&gt; str:</span>
+<span id="L105">    &quot;&quot;&quot;Consistent, informative title for frames (works for flat and wrapped snapshots).&quot;&quot;&quot;</span>
+<span id="L106">    meta = state.get(&quot;meta&quot;, {})</span>
+<span id="L107">    if not isinstance(meta, dict):</span>
+<span id="L108">        meta = {}</span>
+<span id="L109"></span>
+<span id="L110">    metrics = state.get(&quot;metrics&quot;, {})</span>
+<span id="L111">    if not isinstance(metrics, dict):</span>
+<span id="L112">        metrics = {}</span>
+<span id="L113"></span>
+<span id="L114">    parts = [f&quot;{view}&quot;, f&quot;step={step}&quot;]</span>
+<span id="L115"></span>
+<span id="L116">    label = meta.get(&quot;label&quot;, None)</span>
+<span id="L117">    run_id = meta.get(&quot;run_id&quot;, None)</span>
+<span id="L118">    temp = meta.get(&quot;temperature&quot;, None)</span>
+<span id="L119"></span>
+<span id="L120">    if label:</span>
+<span id="L121">        parts.append(f&quot;label={label}&quot;)</span>
+<span id="L122">    if run_id:</span>
+<span id="L123">        parts.append(f&quot;run={run_id}&quot;)</span>
+<span id="L124">    if temp is not None:</span>
+<span id="L125">        parts.append(f&quot;T={temp}&quot;)</span>
+<span id="L126"></span>
+<span id="L127">    E = metrics.get(&quot;energy&quot;, None)</span>
+<span id="L128">    D = metrics.get(&quot;defects&quot;, None)</span>
+<span id="L129"></span>
+<span id="L130">    if isinstance(E, (int, float)):</span>
+<span id="L131">        parts.append(f&quot;E={E:.3f}&quot;)</span>
+<span id="L132">    elif E is not None:</span>
+<span id="L133">        parts.append(f&quot;E={E}&quot;)</span>
+<span id="L134"></span>
+<span id="L135">    if D is not None:</span>
+<span id="L136">        parts.append(f&quot;defects={D}&quot;)</span>
+<span id="L137"></span>
+<span id="L138">    return &quot; | &quot;.join(parts)</span>
+<span id="L139"></span>
+<span id="L140"></span>
+<span id="L141">def _draw_view(ax, state: Dict[str, Any], view: str, cache=None, *, cfg: Dict[str, Any]):</span>
+<span id="L142">    view = view.lower().strip()</span>
+<span id="L143">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L144">    defect_threshold = float(viz.get(&quot;defect_threshold&quot;, 1.5))</span>
+<span id="L145"></span>
+<span id="L146">    treat_immobile_as_fixed = bool(viz.get(&quot;treat_immobile_as_fixed&quot;, False))</span>
+<span id="L147">    energy_gamma = float(viz.get(&quot;energy_gamma&quot;, 4.0))</span>
+<span id="L148"></span>
+<span id="L149">    eperc = viz.get(&quot;energy_percentile&quot;, [5, 95])</span>
+<span id="L150">    sperc = viz.get(&quot;strain_percentile&quot;, [5, 95])</span>
+<span id="L151"></span>
+<span id="L152">    energy_vmin = viz.get(&quot;energy_vmin&quot;, None)</span>
+<span id="L153">    energy_vmax = viz.get(&quot;energy_vmax&quot;, None)</span>
+<span id="L154">    strain_vmin = viz.get(&quot;strain_vmin&quot;, None)</span>
+<span id="L155">    strain_vmax = viz.get(&quot;strain_vmax&quot;, None)</span>
+<span id="L156"></span>
+<span id="L157"></span>
+<span id="L158">    if view in {&quot;geometry&quot;, &quot;geom&quot;}:</span>
+<span id="L159">        draw_geometry(ax, state, cache=cache, treat_immobile_as_fixed=treat_immobile_as_fixed, title=None)</span>
+<span id="L160">    elif view in {&quot;energy&quot;, &quot;energy_local&quot;, &quot;local_energy&quot;}:</span>
+<span id="L161">        draw_energy(ax, state, cache=cache, treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L162">                    percentile=(float(eperc[0]), float(eperc[1])), gamma=energy_gamma,</span>
+<span id="L163">                    vmin=energy_vmin, vmax=energy_vmax, title=None)</span>
+<span id="L164"></span>
+<span id="L165">    elif view in {&quot;defects&quot;, &quot;defect&quot;}:</span>
+<span id="L166">        draw_defects(ax, state, cache=cache, defect_threshold=defect_threshold, title=None)</span>
+<span id="L167">    elif view in {&quot;class&quot;, &quot;energy_class&quot;}:</span>
+<span id="L168">        draw_class(ax, state, cache=cache, prefer=&quot;energy_class&quot;,</span>
+<span id="L169">                   treat_immobile_as_fixed=treat_immobile_as_fixed, title=None)</span>
+<span id="L170">    elif view in {&quot;vertex_class&quot;}:</span>
+<span id="L171">        draw_class(ax, state, cache=cache, prefer=&quot;vertex_class&quot;,</span>
+<span id="L172">                   treat_immobile_as_fixed=treat_immobile_as_fixed, title=None)</span>
+<span id="L173"></span>
+<span id="L174">    elif view in {&quot;growth&quot;}:</span>
+<span id="L175">        draw_growth(ax, state, cache=cache, treat_immobile_as_fixed=treat_immobile_as_fixed, title=None)</span>
+<span id="L176">    elif view in {&quot;strain&quot;, &quot;phason&quot;, &quot;phason_energy&quot;, &quot;phason_strain&quot;}:</span>
+<span id="L177">        draw_strain(ax, state, cache=cache, treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L178">                    percentile=(float(sperc[0]), float(sperc[1])),</span>
+<span id="L179">                    vmin=strain_vmin, vmax=strain_vmax, title=None)</span>
+<span id="L180"></span>
+<span id="L181">    else:</span>
+<span id="L182">        raise ValueError(f&quot;Unknown view: {view}&quot;)</span>
+<span id="L183"></span>
+<span id="L184"></span>
+<span id="L185">def _log_forced_scale(*, view: str, cfg: Dict[str, Any], n_snapshots: int) -&gt; None:</span>
+<span id="L186">    &quot;&quot;&quot;Log the forced (vmin,vmax) scale used for comparability across frames.</span>
+<span id="L187"></span>
+<span id="L188">    Option A: scales are chosen by the user in TOML; we do NOT infer them from frames.</span>
+<span id="L189">    &quot;&quot;&quot;</span>
+<span id="L190">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L191">    v = str(view).lower().strip()</span>
+<span id="L192"></span>
+<span id="L193">    if v in {&quot;energy&quot;, &quot;energy_local&quot;, &quot;local_energy&quot;}:</span>
+<span id="L194">        vmin = viz.get(&quot;energy_vmin&quot;, None)</span>
+<span id="L195">        vmax = viz.get(&quot;energy_vmax&quot;, None)</span>
+<span id="L196">        gamma = float(viz.get(&quot;energy_gamma&quot;, 4.0))</span>
+<span id="L197">        if vmin is not None and vmax is not None:</span>
+<span id="L198">            print(f&quot;   Fixed scale (Local Energy) over {n_snapshots} snapshots: {vmin} .. {vmax}  (gamma={gamma})&quot;)</span>
+<span id="L199">        else:</span>
+<span id="L200">            print(&quot;   Local Energy scale: not fixed (no energy_vmin/energy_vmax in TOML). Colors may not be comparable across time.&quot;)</span>
+<span id="L201">        return</span>
+<span id="L202"></span>
+<span id="L203">    if v in {&quot;strain&quot;, &quot;phason&quot;, &quot;phason_energy&quot;}:</span>
+<span id="L204">        vmin = viz.get(&quot;strain_vmin&quot;, None)</span>
+<span id="L205">        vmax = viz.get(&quot;strain_vmax&quot;, None)</span>
+<span id="L206">        if vmin is not None and vmax is not None:</span>
+<span id="L207">            print(f&quot;   Fixed scale (Phason strain energy) over {n_snapshots} snapshots: {vmin} .. {vmax}&quot;)</span>
+<span id="L208">        else:</span>
+<span id="L209">            print(&quot;   Phason strain energy scale: not fixed (no strain_vmin/strain_vmax in TOML). Colors may not be comparable across time.&quot;)</span>
+<span id="L210">        return</span>
+<span id="L211"></span>
+<span id="L212"></span>
+<span id="L213"></span>
+<span id="L214">def render_frames(</span>
+<span id="L215">    snapshot_paths: Sequence[PathLike],</span>
+<span id="L216">    *,</span>
+<span id="L217">    view: str = &quot;strain&quot;,</span>
+<span id="L218">    outdir: PathLike = &quot;data/viz/frames&quot;,</span>
+<span id="L219">    config_path: Optional[PathLike] = None,</span>
+<span id="L220">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L221">) -&gt; Path:</span>
+<span id="L222">    &quot;&quot;&quot;Render one PNG per snapshot and return the frames directory.&quot;&quot;&quot;</span>
+<span id="L223">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L224">    outdir = Path(outdir)</span>
+<span id="L225">    outdir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L226"></span>
+<span id="L227">    snapshot_paths = list(snapshot_paths)</span>
+<span id="L228">    if not snapshot_paths:</span>
+<span id="L229">        print(&quot;No snapshots to render.&quot;)</span>
+<span id="L230">        return outdir</span>
+<span id="L231"></span>
+<span id="L232"></span>
+<span id="L233">    # Prevent stale frames from corrupting movies on reruns</span>
+<span id="L234">    for old in outdir.glob(&quot;frame_*.png&quot;):</span>
+<span id="L235">        try:</span>
+<span id="L236">            old.unlink()</span>
+<span id="L237">        except Exception:</span>
+<span id="L238">            pass</span>
+<span id="L239"></span>
+<span id="L240"></span>
+<span id="L241">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L242">    fs = viz.get(&quot;movie_figsize&quot;, [8, 8])</span>
+<span id="L243">    try:</span>
+<span id="L244">        movie_figsize = (float(fs[0]), float(fs[1]))</span>
+<span id="L245">    except Exception:</span>
+<span id="L246">        movie_figsize = (8.0, 8.0)</span>
+<span id="L247"></span>
+<span id="L248">    movie_dpi = int(viz.get(&quot;movie_dpi&quot;, 200))</span>
+<span id="L249">    show_title = bool(viz.get(&quot;movie_title&quot;, True))</span>
+<span id="L250"></span>
+<span id="L251">    with mpl_style(cfg):</span>
+<span id="L252">        for i, p in enumerate(snapshot_paths):</span>
+<span id="L253">            state = load_tiling_state(p)</span>
+<span id="L254">            step = parse_step(state, default=i)</span>
+<span id="L255"></span>
+<span id="L256">            v = str(view).lower().strip()</span>
+<span id="L257"></span>
+<span id="L258">            if v in {&quot;matrix_2x2&quot;, &quot;matrix&quot;}:</span>
+<span id="L259">                # Render using the same publication plotter as 01_viz_state to preserve style</span>
+<span id="L260">                from .static_plots import plot_physics_matrix</span>
+<span id="L261"></span>
+<span id="L262">                fig = plot_physics_matrix(</span>
+<span id="L263">                    state,</span>
+<span id="L264">                    panels=None,      # uses cfg[&quot;viz_jobs&quot;][&quot;matrix_2x2_panels&quot;]</span>
+<span id="L265">                    cfg=cfg,</span>
+<span id="L266">                    outdir=None,      # IMPORTANT: avoid auto-saving from inside plot_physics_matrix</span>
+<span id="L267">                    save_path=None,   # IMPORTANT: avoid auto-saving from inside plot_physics_matrix</span>
+<span id="L268">                    title=None,</span>
+<span id="L269">                    log=False,</span>
+<span id="L270">                )</span>
+<span id="L271"></span>
+<span id="L272">                if show_title:</span>
+<span id="L273">                    fig.suptitle(_frame_title(state, &quot;matrix_2x2&quot;, step), fontweight=&quot;bold&quot;)</span>
+<span id="L274"></span>
+<span id="L275">            else:</span>
+<span id="L276">                metrics = _frame_metrics_title(state, cfg)</span>
+<span id="L277">                title = f&quot;{view} | step={step}  {metrics}&quot;</span>
+<span id="L278"></span>
+<span id="L279">                if str(view).lower().strip() in {&quot;matrix_2x2&quot;, &quot;matrix&quot;}:</span>
+<span id="L280">                    fig = plot_physics_matrix(state, cfg=cfg, title=title)</span>
+<span id="L281">                else:</span>
+<span id="L282">                    fig, ax = plt.subplots(figsize=movie_figsize)</span>
+<span id="L283">                    cache = build_patch_cache(state)</span>
+<span id="L284">                    _draw_view(ax, state, view, cache=cache, cfg=cfg)</span>
+<span id="L285">                    if show_title:</span>
+<span id="L286">                        ax.set_title(title, fontsize=10)</span>
+<span id="L287"></span>
+<span id="L288"></span>
+<span id="L289"></span>
+<span id="L290">            frame_path = outdir / f&quot;frame_{i:05d}.png&quot;</span>
+<span id="L291">            # IMPORTANT: do NOT use bbox_inches=&quot;tight&quot; for movie frames</span>
+<span id="L292">            fig.savefig(frame_path, dpi=movie_dpi)</span>
+<span id="L293">            plt.close(fig)</span>
+<span id="L294"></span>
+<span id="L295"></span>
+<span id="L296">    return outdir</span>
+<span id="L297"></span>
+<span id="L298"></span>
+<span id="L299">def make_storyboard(</span>
+<span id="L300">    snapshot_dir: PathLike,</span>
+<span id="L301">    *,</span>
+<span id="L302">    view: str = &quot;strain&quot;,</span>
+<span id="L303">    n_frames: int = 12,</span>
+<span id="L304">    ncols: int = 4,</span>
+<span id="L305">    save_path: Optional[PathLike] = None,</span>
+<span id="L306">    outdir: Optional[PathLike] = None,</span>
+<span id="L307">    config_path: Optional[PathLike] = None,</span>
+<span id="L308">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L309">) -&gt; plt.Figure:</span>
+<span id="L310">    &quot;&quot;&quot;Create a contact-sheet figure sampling snapshots across time.&quot;&quot;&quot;</span>
+<span id="L311">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L312">    paths = list_snapshots(snapshot_dir)</span>
+<span id="L313"></span>
+<span id="L314">    if not paths:</span>
+<span id="L315">        with mpl_style(cfg):</span>
+<span id="L316">            fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L317">            ax.text(0.5, 0.5, f&quot;No snapshots found in {snapshot_dir}&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L318">            ax.axis(&quot;off&quot;)</span>
+<span id="L319">            return fig</span>
+<span id="L320"></span>
+<span id="L321">    _log_forced_scale(view=view, cfg=cfg, n_snapshots=len(paths))</span>
+<span id="L322"></span>
+<span id="L323"></span>
+<span id="L324">    n = min(int(n_frames), len(paths))</span>
+<span id="L325">    idx = np.linspace(0, len(paths) - 1, n, dtype=int)</span>
+<span id="L326">    chosen = [paths[i] for i in idx]</span>
+<span id="L327"></span>
+<span id="L328">    ncols = max(1, int(ncols))</span>
+<span id="L329">    nrows = int(np.ceil(n / ncols))</span>
+<span id="L330"></span>
+<span id="L331">    with mpl_style(cfg):</span>
+<span id="L332">        fig, axes = plt.subplots(nrows, ncols, figsize=(4.0 * ncols, 4.0 * nrows))</span>
+<span id="L333">        axes = np.atleast_1d(axes).ravel()</span>
+<span id="L334"></span>
+<span id="L335">        for ax in axes[n:]:</span>
+<span id="L336">            ax.axis(&quot;off&quot;)</span>
+<span id="L337"></span>
+<span id="L338">        for k, (ax, p) in enumerate(zip(axes[:n], chosen)):</span>
+<span id="L339">            state = load_tiling_state(p)</span>
+<span id="L340">            step = parse_step(state, default=k)</span>
+<span id="L341">            cache = build_patch_cache(state)</span>
+<span id="L342">            _draw_view(ax, state, view, cache=cache, cfg=cfg)</span>
+<span id="L343">            ax.set_title(f&quot;step={step}&quot;)</span>
+<span id="L344"></span>
+<span id="L345">        fig.suptitle(f&quot;Storyboard: {view}&quot;, fontweight=&quot;bold&quot;)</span>
+<span id="L346"></span>
+<span id="L347">        if save_path is not None or outdir is not None:</span>
+<span id="L348">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=f&quot;storyboard_{view}&quot;)</span>
+<span id="L349">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L350">            print(f&quot;   🎞️  Saved storyboard: {short_path(saved)}&quot;)</span>
+<span id="L351"></span>
+<span id="L352">    return fig</span>
+<span id="L353"></span>
+<span id="L354"></span>
+<span id="L355">def make_storyboard_from_frames(</span>
+<span id="L356">    frames_dir: PathLike,</span>
+<span id="L357">    *,</span>
+<span id="L358">    view: str = &quot;strain&quot;,</span>
+<span id="L359">    n_frames: int = 12,</span>
+<span id="L360">    ncols: int = 4,</span>
+<span id="L361">    save_path: Optional[PathLike] = None,</span>
+<span id="L362">    outdir: Optional[PathLike] = None,</span>
+<span id="L363">    config_path: Optional[PathLike] = None,</span>
+<span id="L364">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L365">) -&gt; plt.Figure:</span>
+<span id="L366">    &quot;&quot;&quot;Create a storyboard (contact sheet) from already-rendered frame PNGs.&quot;&quot;&quot;</span>
+<span id="L367">    import math</span>
+<span id="L368">    import matplotlib.image as mpimg</span>
+<span id="L369"></span>
+<span id="L370">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L371">    frames_dir = Path(frames_dir)</span>
+<span id="L372"></span>
+<span id="L373">    frame_paths = sorted(frames_dir.glob(&quot;frame_*.png&quot;))</span>
+<span id="L374">    if not frame_paths:</span>
+<span id="L375">        raise ValueError(f&quot;No frames found in {frames_dir}&quot;)</span>
+<span id="L376"></span>
+<span id="L377">    ncols = max(int(ncols), 1)</span>
+<span id="L378">    n_take = min(int(n_frames), len(frame_paths)) if n_frames else len(frame_paths)</span>
+<span id="L379"></span>
+<span id="L380">    idxs = np.linspace(0, len(frame_paths) - 1, n_take).astype(int)</span>
+<span id="L381">    chosen = [frame_paths[i] for i in idxs]</span>
+<span id="L382"></span>
+<span id="L383">    nrows = int(math.ceil(len(chosen) / ncols))</span>
+<span id="L384">    fig, axes = plt.subplots(nrows, ncols, figsize=(3.2 * ncols, 3.2 * nrows))</span>
+<span id="L385">    if not isinstance(axes, np.ndarray):</span>
+<span id="L386">        axes = np.array([axes])</span>
+<span id="L387">    axes_flat = axes.ravel()</span>
+<span id="L388"></span>
+<span id="L389">    for ax, pth in zip(axes_flat, chosen):</span>
+<span id="L390">        img = mpimg.imread(pth)</span>
+<span id="L391">        ax.imshow(img)</span>
+<span id="L392">        ax.axis(&quot;off&quot;)</span>
+<span id="L393">        ax.set_title(pth.stem.replace(&quot;frame_&quot;, &quot;&quot;), fontsize=8)</span>
+<span id="L394"></span>
+<span id="L395">    for ax in axes_flat[len(chosen):]:</span>
+<span id="L396">        ax.axis(&quot;off&quot;)</span>
+<span id="L397"></span>
+<span id="L398">    fig.suptitle(f&quot;Storyboard: {view}&quot;, y=0.99)</span>
+<span id="L399">    fig.tight_layout()</span>
+<span id="L400"></span>
+<span id="L401">    pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=f&quot;storyboard_{view}&quot;)</span>
+<span id="L402">    saved = save_figure(fig, pth, cfg=cfg)</span>
+<span id="L403">    print(f&quot;   Saved storyboard: {short_path(saved)}&quot;)</span>
+<span id="L404">    return fig</span>
+<span id="L405"></span>
+<span id="L406"></span>
+<span id="L407"></span>
+<span id="L408">def make_movie(</span>
+<span id="L409">    snapshot_dir: PathLike,</span>
+<span id="L410">    *,</span>
+<span id="L411">    view: str = &quot;strain&quot;,</span>
+<span id="L412">    fps: int = 12,</span>
+<span id="L413">    save_path: Optional[PathLike] = None,</span>
+<span id="L414">    frames_dir: Optional[PathLike] = None,</span>
+<span id="L415">    outdir: Optional[PathLike] = None,</span>
+<span id="L416">    config_path: Optional[PathLike] = None,</span>
+<span id="L417">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L418">) -&gt; Optional[Path]:</span>
+<span id="L419"></span>
+<span id="L420">    &quot;&quot;&quot;Render frames and compile to GIF (default) or MP4 (if chosen by suffix).&quot;&quot;&quot;</span>
+<span id="L421">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L422">    paths = list_snapshots(snapshot_dir)</span>
+<span id="L423">    if not paths:</span>
+<span id="L424">        print(f&quot;      No snapshots found in {snapshot_dir}&quot;)</span>
+<span id="L425">        return None</span>
+<span id="L426"></span>
+<span id="L427">    _log_forced_scale(view=view, cfg=cfg, n_snapshots=len(paths))</span>
+<span id="L428"></span>
+<span id="L429"></span>
+<span id="L430">    viz_out = outdir or (cfg.get(&quot;paths&quot;, {}).get(&quot;output_dir&quot;, &quot;data/publication/plots&quot;))</span>
+<span id="L431">    frames_dir_path = Path(frames_dir) if frames_dir is not None else (Path(viz_out) / &quot;frames&quot; / f&quot;{Path(str(snapshot_dir)).name}_{view}&quot;)</span>
+<span id="L432">    frames_dir_path = render_frames(paths, view=view, outdir=frames_dir_path, cfg=cfg)</span>
+<span id="L433"></span>
+<span id="L434"></span>
+<span id="L435">    out = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=viz_out, filename=f&quot;movie_{Path(str(snapshot_dir)).name}_{view}&quot;)</span>
+<span id="L436">    if out.suffix.lower() not in {&quot;.gif&quot;, &quot;.mp4&quot;}:</span>
+<span id="L437">        out = out.with_suffix(&quot;.mp4&quot;)</span>
+<span id="L438"></span>
+<span id="L439">    try:</span>
+<span id="L440">        import imageio.v2 as imageio</span>
+<span id="L441"></span>
+<span id="L442">        frame_paths = sorted(frames_dir_path.glob(&quot;frame_*.png&quot;))</span>
+<span id="L443">        if not frame_paths:</span>
+<span id="L444">            print(f&quot;[Attention]  No frames written in {frames_dir}&quot;)</span>
+<span id="L445">            return None</span>
+<span id="L446">        else:</span>
+<span id="L447">            print(f&quot;Frames produced: {len(frame_paths)}&quot;)</span>
+<span id="L448">            print(f&quot;Frames location: {frames_dir}&quot;)</span>
+<span id="L449"></span>
+<span id="L450">        if out.suffix.lower() == &quot;.gif&quot;:</span>
+<span id="L451">            imgs = [imageio.imread(p) for p in frame_paths]</span>
+<span id="L452">            imageio.mimsave(out, imgs, duration=1 / max(1, fps))</span>
+<span id="L453">        else:</span>
+<span id="L454">            # mp4 via ffmpeg plugin</span>
+<span id="L455">            writer = imageio.get_writer(out, fps=fps)</span>
+<span id="L456">            for p in frame_paths:</span>
+<span id="L457">                writer.append_data(imageio.imread(p))</span>
+<span id="L458">            writer.close()</span>
+<span id="L459"></span>
+<span id="L460">        print(f&quot;      Saved movie: {short_path(out)}&quot;)</span>
+<span id="L461">        return out</span>
+<span id="L462"></span>
+<span id="L463">    except Exception as e:</span>
+<span id="L464">        msg = str(e)</span>
+<span id="L465">        if &quot;No module named&quot; in msg and &quot;imageio&quot; in msg:</span>
+<span id="L466">            print(&quot;[Attention]  Movie compilation requires &#x27;imageio&#x27;. Install with: pip install imageio imageio-ffmpeg&quot;)</span>
+<span id="L467">            print(f&quot;    Frames are in {frames_dir}&quot;)</span>
+<span id="L468">        else:</span>
+<span id="L469">            print(f&quot;[Attention]  Movie compilation failed: {e}. Frames are in {frames_dir}&quot;)</span>
+<span id="L470">        return None</span>
+<span id="L471"></span></pre>

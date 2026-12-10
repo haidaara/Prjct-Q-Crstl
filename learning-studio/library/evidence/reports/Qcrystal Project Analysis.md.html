@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Qcrystal Project Analysis.md</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../index.html">Field Studio</a><h1>Qcrystal Project Analysis.md</h1><pre># Qcrystal Project Analysis and Finish Plan
+
+Qcrystal reproducibly generates and validates an undamaged Penrose P3 tiling. The obstacle-healing runner also completes and exports usable snapshots. The first issue to resolve is the **phason coordinate lift after accepted flips**. In the heating pilots, every moved tile failed the post-flip reconstruction check at a tolerance of `10⁻⁶`. The same snapshots supplied the phason energy that drove the previously proposed `bulk_energy &gt; 0.5` counts.
+
+The growth runner generates geometry and output files. It also saves stale energy after adding a layer, and the batch runner can label a clean run as a pore run. These results define the order of work before using the simulations for scientific comparisons.
+
+## 1. Project snapshot and coverage
+
+The review used the Desktop checkout under `aberation master/Prjct-Q-Crstl`, based on `main` at `358c96a3790fdf58f7a9fcd49e5281c4872402cd` with the existing Windows and validation fixes. It contains 76 Python files across tiling generation, energy and phason modeling, simulation, obstacle handling, growth, validation, postprocessing, and visualization. The virtual environment uses Python 3.14.7 and passed `pip check`. Regenerated states, pilot settings, and exports went into an isolated workspace. All 81 audited files under `src`, `scripts`, and `configs` had identical hashes at the beginning and end of the review. <a href="../desktop-baseline/contents.html">Desktop checkout</a> · <a href="https://github.com/haidaara/Prjct-Q-Crstl/tree/358c96a3790fdf58f7a9fcd49e5281c4872402cd">GitHub repository</a>
+
+## 2. How the project works
+
+| Stage | Entry point | State or result |
+| --- | --- | --- |
+| Generate the reference | `scripts/experiments/01_generate_tiling.py` | Builds thick and thin rhombi from a five-family de Bruijn grid. Saves centers, vertices, lattice coordinates, strip families, and shared-edge adjacency. |
+| Initialize energy | `scripts/experiments/01_prepare_processed_tiling.py` | Applies the configured energy model, pins the outer boundary, and saves a processed tiling and energy diagnostics. |
+| Fit and check the phason basis | `scripts/dev_tools/calibrate_phason_basis.py` and `scripts/validation/validate_phason_strain.py` | Fits a parallel projection, a geometric origin, and offsets for strip-family pairs. Builds the perpendicular basis and checks reconstructed centers and allowed lattice sums. |
+| Generate obstacles | `scripts/experiments/02_generate_obstacles.py` | Removes tiles for pore regions or immobilizes selected sites for fixed defects. Saves four variants under the default density sweep. |
+| Run obstacle healing | `scripts/experiments/03_obstacle_healing.py` | Selects measurement and flippable regions, optionally heats to induce damage, then anneals. Writes metrics, indexed snapshots, and baseline and final states. |
+| Run growth or sweeps | `scripts/experiments/04_run_growth.py` through `06_run_phase2_batch.py` | Activates a front on an existing tiling and interleaves Monte Carlo flips. Sweeps reuse that growth runner. |
+| Inspect output | `scripts/analysis/` and `scripts/viz/` | Reads run summaries or tiling states to produce tables, figures, and animations. |
+
+The energy adds a local geometry class penalty, missing-bond surface energy, neighbor and angular strain corrections, and perpendicular-space phason energy. The default low, medium, and high class penalties are 0, 1, and 2. The surface weight is 1.0 and the continuous and phason weights are each 0.5, with phason stiffness 0.3. The geometry classes come from neighbor counts and angular heuristics. Relating these model scores to physical matching rules or experimental materials requires a separate benchmark. <a href="../desktop-baseline/src/energy/widom_inspired_energy.py.html#L138">Energy calculation</a> · <a href="../desktop-baseline/configs/phase2_experiments.toml.html#L48">Phase 2 settings</a>
+
+The shared state is a JSON tiling indexed by tile ID, with polygons, centers, an adjacency graph and tile-level neighbor lists. Status fields distinguish removed, immobile, and flippable sites. Fields such as `local_energy`, `surface_contribution`, `bulk_energy`, and `phason_energy` support different measurements. Healing snapshots wrap the state under `tiling`. Growth run summaries store their time series under `series.growth_steps` and can write a separate final tiling.
+
+## 3. Reference verification
+
+| Check | Result |
+| --- | --- |
+| Fresh default tiling | **4,406 tiles** in the 60 × 60 window, comprising 2,718 thick and 1,688 thin rhombi. The four archived tiling states passed the topology validator. The undamaged reference was connected, with shared-edge adjacency matching the exported geometry. |
+| Crop boundary | **223 pinned boundary tiles**. The undamaged reference had 12 one-neighbor tiles at the crop and no isolated present tiles. |
+| Fresh energy initialization | Total reference energy **705.187279** in model units. The energy convention, deterministic recomputation, and the 100-proposal Monte Carlo drift check passed. Eight proposals were accepted in that validation run. |
+| Full phason reconstruction | All **4,406** regenerated tiles passed the gauge check. Maximum residual **3.43 × 10⁻¹³** after refitting, versus the configured failure threshold of **10⁻⁸**. The bundled reference with its archived fit gave **2.06 × 10⁻¹³**. |
+| Spatial holdout | Fitted on **2,213** tiles at `x &lt; 30`. All **2,193** held-out tiles passed the gauge check, with maximum residual **1.64 × 10⁻¹³**. This checks a second region of the same reference geometry. |
+| Obstacle regeneration | Reproduced four configurations, with **193 and 481** removed tiles and **209 and 418** added fixed sites. The master suite passed after both pore counts were checked. The archived nominal 10% pore sample had five holes and a connected remaining graph. |
+
+The standard validator checks topology, pore metadata, and energy consistency. Phason validation is a separate command. The pore validator can succeed with no pore directory, and the suite needs additional checks for fixed-site invariants, post-flip phason coordinates, and growth outputs. <a href="../desktop-baseline/scripts/validation/run_all.py.html">Validation entry point</a> · <a href="../desktop-baseline/scripts/validation/validate_obstacles.py.html#L19">Pore validator</a>
+
+## 4. What changes after a flip
+
+**Coordinate representation.** A short seeded test moved six tile centers. All six kept their pre-flip `lattice_coords` and `strips`. Forward reconstruction using those saved fields missed the new centers by **0.309–0.588** tiling units. The current lift recalculated from the new centers, but its residuals were still **0.073–0.225**. The same move sequence showed a fresh total-energy discrepancy of only **1.14 × 10⁻¹³**. A separate forced-rejection check restored geometry and adjacency and reproduced the original total energy. <a href="../desktop-baseline/src/simulation/flip_engine.py.html#L251">Flip update</a> · <a href="../desktop-baseline/src/energy/phason_strain.py.html#L141">Perpendicular coordinates used by the energy model</a>
+
+**Strip-pair selection.** The fitted parallel matrix has row rank two, and its product with its pseudoinverse differs from the 2D identity by about `4.06 × 10⁻¹⁶`. The projection residual used to pick a pair therefore gives essentially zero for any offset in that 2D space. A bounded integer search near the original indices, evaluating all ten offsets within the existing allowed lattice sums, found candidate residuals of **4.07 × 10⁻⁸ to 5.48 × 10⁻⁷** for the same six sites. This is evidence that better geometric fits are available. Selection still needs a physical rule and a tolerance tied to the precision of the exported vertices. <a href="../desktop-baseline/src/energy/phason_strain.py.html#L378">Current pair-selection method</a>
+
+**Monte Carlo sampling.** One accepted move was reversible in both geometry and adjacency. Its available move pool changed from **2,141** proposals before the move to **2,139** afterward. The engine samples uniformly from the current list and its acceptance function uses only the energy change and temperature. For equilibrium sampling, audit forward and reverse proposal probabilities as well as energy accounting. A reversible move that is unique in each list would use the proposal ratio `2141/2139` for this example. <a href="../desktop-baseline/src/simulation/mc_engine.py.html#L162">Proposal selection</a> · <a href="https://doi.org/10.1093/biomet/57.1.97">Hastings, 1970</a>
+
+## 5. What the healing evidence supports
+
+Pores remove material and add new boundaries. Fixed defects immobilize sites that remain physically present in the model, and the undamaged fixed-defect sample had the same starting energy as the clean reference to numerical precision. At nominal 10%, the pore sample removed 481 of 4,406 tiles, or **10.92%** of the patch. The fixed-defect sample added 418 pins among 4,183 sites that were eligible after the outer boundary was pinned, or **9.99%**. The measurement regions also differ. Pores use spatial bands around the discs, and fixed defects use graph distance from pinned sites.
+
+The current runner estimates a `local_energy` cutoff from each input’s stored energy tail. On the same **1,923 mobile measurement tiles** shared by the two cases, the fixed cutoff of 1.5 flagged 49 pore-rim tiles before heating. Subtracting the explicit surface term left seven pore-rim flags. Restricting the common set to the **1,799 tiles with four starting neighbors** produced zero baseline flags in all three states. <a href="../desktop-baseline/src/obstacle_healing/regions.py.html#L22">Region selection</a> · <a href="../desktop-baseline/src/obstacle_healing/experiment.py.html#L211">Threshold calculation</a>
+
+The current healing CLI completed both nominal 10% cases with seed 123. The pilot heated at `T = 10` toward five additional native-threshold flags, checked every six proposals, and capped heating at 12. Each case then ran eight proposals at `T = 0.6` and eight at `T = 0.3`. These are short checks of the runner and its measurements.
+
+| Pilot observation | Pores | Fixed defects |
+| --- | ---: | ---: |
+| Native measurement tiles | 2,787 | 2,856 |
+| Automatic cutoff | 4.644729 | 0.133986 |
+| Heating proposals taken | 12 | 6 |
+| Native flags at baseline, after heat, and after cooling | 0 → 0 → 0 | 0 → 19 → 23 |
+| Moved centers after heat and at the end | 33 → 39 | 18 → 27 |
+| Matched interior flags at `bulk_energy &gt; 0.5` | 0 → 10 → 11 | 0 → 3 → 3 |
+| Matched interior flags after subtracting only the weighted phason term | 0 → 0 → 0 | 0 → 0 → 0 |
+
+Every moved center in the heated and final snapshots had a lift residual above `10⁻⁶`. The maximum was about **0.225** in both cases. The matched interior flags from this pilot depended on the phason term as currently computed. Treat **0.5 as an exploratory cutoff** and repeat the sensitivity test after verifying post-flip coordinates. The earlier three-seed heating check established that this score responds on a shared interior set. The snapshot rescore shows which energy term crossed the threshold, with the trajectories held fixed.
+
+The healing CLI raised an empty-measurement-region error for the clean input in pore mode. The prior matched interior check used an in-memory clean control and the same active set in all three conditions to test the measurement. A study of the effect of immobilization should let the obstacle masks impose their intended dynamical constraints and keep the scoring definition common. Also, the existing recovery fraction divides by at least one even when the damaged count is zero. A relative recovery fraction based on excess above baseline has a meaningful denominator when heating raises the count above baseline. <a href="../desktop-baseline/src/obstacle_healing/damage.py.html#L7">Current defect counter</a> · <a href="../desktop-baseline/src/obstacle_healing/metrics.py.html#L45">Summary calculation</a>
+
+## 6. Growth, sweeps, and output compatibility
+
+| Verified finding | Consequence |
+| --- | --- |
+| The growth CLI completed a two-layer smoke test and the temperature sweep produced runs at 0.1 and 0.8. | The prototype can execute and export states. Use independently verified state measurements when interpreting them. |
+| A one-layer test with **zero Monte Carlo proposals** added 33 tiles. It saved final energy **8,967.398333**, while a fresh computation on the exported state gave **8,898.018667**, a difference of **69.379667**. | Growth updates state and refreshes tile energies, then logs the Monte Carlo engine’s previous total. This can affect even a deterministic growth step. |
+| The legacy runner builds a partial energy configuration. In the smoke test phason energy and ungrown-as-vacuum were both disabled. The 4,278 ungrown tiles contributed **8,883.314333** to the fresh total in that case. | Define the occupied state and energy convention before interpreting growth-front energy or comparing it with healing. |
+| A one-case pore batch reported density **0.10** in its summary. The actual run metadata recorded density **0.0** and loaded the clean processed tiling. A separate request for **0.07** returned the available 0.10 obstacle file. | The batch injects paths into keys the growth runner does not use, and the density fallback can change the applied condition. Record actual input path and dose in every summary. |
+| The growth analyzer rejected the new growth JSON. The temperature analyzer emitted a CSV with both temperatures blank and zero steps despite two step records in each input. | Both analyzers read root-level `growth_steps`, while current files store `series.growth_steps`. The temperature reader also expects a config path absent from the emitted file. |
+| The newer growth test stops on the missing `src.growth.context` import. It also imports the absent `src.growth.core`. | The gateway and adapters are present, but the checked-in tests and legacy entry point leave the newer contract unfinished. |
+
+The legacy runner also assigns its step metrics twice. The second assignment drops the initial bulk and surface defect breakdown. The separate older healing script has a distinct damage and annealing protocol and schema. The current obstacle-healing path is the verified workflow for the pilots above. <a href="../desktop-baseline/scripts/experiments/04_run_growth.py.html#L192">Growth runner</a> · <a href="../desktop-baseline/scripts/experiments/06_run_phase2_batch.py.html#L124">Batch runner</a> · <a href="../desktop-baseline/scripts/analysis/analyze_growth_results.py.html#L136">Growth analyzer</a> · <a href="../desktop-baseline/scripts/analysis/analyze_temperature_results.py.html#L56">Temperature analyzer</a>
+
+## 7. Outputs and reproducibility
+
+The state viewer generated an FFT plot, a strain map, and a strain histogram. The comparison viewer generated a triptych and change map. The time-series tool generated a strain series from three healing snapshots, and the movie tool produced a three-frame GIF. The energy-landscape analysis measured eight attempted flip configurations with an explicit Phase 2 config and wrote a delta-energy histogram. Its default references a missing Phase 1 config. The bundled publication jobs point to input paths that a fresh Desktop checkout has yet to generate. MP4 export requires an available encoder. <a href="../desktop-baseline/configs/publication_plots.toml.html">Visualization settings</a> · <a href="../desktop-baseline/src/viz/movie.py.html#L436">Movie writer</a>
+
+The checkout includes 134 files under `data/sample_example`, about **607 MiB**. The archived 5,800-step visualization contributes 119 PNGs and one MP4. The bundled files provide initial states and small validation reports. Recovering the archived run’s quantitative trajectory requires its metrics, configuration, and raw states. The README links a Zenodo record whose metadata and payload were inaccessible through the public endpoints used for this review. <a href="../desktop-baseline/data/sample_example/contents.html">Bundled samples</a> · <a href="https://zenodo.org/records/18537779">Zenodo record cited in the README</a>
+
+For traceable production runs, keep the input and calibration hashes, exact effective settings and package versions, seed, requested and realized dose, proposal counts, and output schema version together. Give each run a distinct ID because current healing overwrite mode clears older metrics and snapshots for a reused name. The growth and temperature smoke tests used a two-layer budget and short Monte Carlo sweeps. The damage-and-cooling pilots took roughly five minutes each under the audit workload. Profile full-state adjacency rebuilds and measurement refreshes before planning long sweeps. The default 4,150-step anneal remains a production experiment beyond these pilots.
+
+## 8. Finish order and acceptance criteria
+
+1. **Make post-flip coordinates verifiable.** Establish the authoritative relationship between polygon geometry, strip families, and integer lattice indices for an accepted move. Check reconstructed centers and perpendicular coordinates on clean, pore-rim, and growth-front transitions. Include rollback, an accepted reverse move, and fresh energy comparison. Choose numerical tolerances from the precision of each stored representation.
+2. **Define the sampling claim.** If the study uses equilibrium Monte Carlo, verify symmetry or include the measured proposal probabilities in acceptance. For finite annealing trajectories, record temperature, proposals, accepted flips, and why the reported time scale is appropriate.
+3. **Lock the healing measurement protocol.** Recheck cutoff sensitivity with verified lifts, report pore rims and outer boundaries on their own, and use a common scoring cohort in the interior. Use a clean control and an unheated control, record measured obstacle coverage, and fix or explicitly model the exposure to heating. Compare excess above each run’s baseline and report relative recovery when the initial excess is positive.
+4. **Run the controlled comparison.** Confirm the corrected measurement on short pilots before running production schedules. Repeat each condition across paired seeds and report between-run variation, measured site exposure, energy consistency, and sensitivity to the measurement region. Store the full state and metrics needed to recreate each figure.
+5. **Complete the growth contract and repair its outputs.** Provide the referenced context and core modules or adopt a complete contract with passing tests. Define which sites contribute to energy, recheck totals after every added layer, require exact input selection, and verify that analyzers consume actual emitted files with populated results. Add a batch check that compares the requested and applied obstacle state.
+6. **Package the reproducible release.** Pin a tested environment, publish exact run manifests, test a fresh clone from generation through figures, and link verifiable dataset archives. Document the intended result scope and add explicit code and dataset citation and licensing files before distribution.
+
+The review can support a claim of reproducible reference generation and verified execution of the tested workflows. The next implementation priority is post-flip coordinate integrity, followed by a controlled defect comparison with a common measurement definition.
+</pre>

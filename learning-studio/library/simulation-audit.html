@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop simulation audit · Qcrystal Field Studio</title>
+<style>
+  *{box-sizing:border-box}html{background:#f4f3ea;color:#20383a;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+  body{margin:0}header{background:#19383b;color:#faf7e9}header div,main{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,38px)}
+  header a{color:#e6f0df}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal}
+  h1{font-size:clamp(37px,7vw,64px);margin:24px 0 8px}h2{font-size:29px;margin-top:36px}h3{font-size:22px}
+  header p{margin:8px 0}.intro{font-size:19px;max-width:75ch}section{scroll-margin-top:12px}
+  nav{display:flex;flex-wrap:wrap;gap:12px 20px}a{color:#235851;text-underline-offset:2px}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:28px 0}
+  .summary div{padding:13px 16px;border:1px solid #baccc2;border-radius:7px;background:#f9faf0}
+  .summary strong{display:block;color:#20433d}.finding{border-left:3px solid #b67e48;padding:1px 14px;margin:16px 0;background:#f8f6ed}
+  .finding h3{margin-bottom:4px}.finding p{margin:7px 0 12px}.pass{border-left-color:#50866f}
+  code,pre{font-family:Consolas,monospace;font-size:.9em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8eee5;padding:12px}
+  table{border-collapse:collapse;width:100%;font-size:.93em}th,td{padding:8px 10px;border-bottom:1px solid #c6d1c7;text-align:left;vertical-align:top}
+  th{background:#e8eee5}li{margin:8px 0}footer{padding:20px 0 28px;border-top:1px solid #c6d1c7;margin-top:35px}
+  @media(max-width:540px){td,th{padding:6px}table{font-size:.83em}}
+</style>
+</head>
+<body>
+<header><div><a href="../index.html">Qcrystal Field Studio</a><h1>Desktop simulation audit</h1><p>24 November 2026 · Desktop checkout at 358c96a plus local changes</p></div></header>
+<main>
+<p class="intro"><strong>The Desktop simulator now updates the integer lattice labels with each accepted flip.</strong> The numbered audit findings below document the 24 November baseline.</p>
+<section id="repair">
+<h2>Validation and Monte Carlo repair</h2>
+<p>Run this command from the Desktop project folder using its Python environment. It tests all three sample layouts explicitly, checks the clean lift, and runs Monte Carlo regression and fresh-energy checks. Required inputs that are missing cause the command to fail.</p>
+<pre>.\venv\Scripts\python.exe -B -X utf8 scripts/validation/run_all.py</pre>
+<ul>
+<li>Temperature must be finite and nonnegative. At zero, uphill moves are rejected and non-increasing moves can be accepted.</li>
+<li>Rejected and failed trials restore the saved tile records, adjacency, and tracked energy. The regression injects a failure after the flip rebuild and during verification.</li>
+<li>Verification uses a separate random stream and scores a copy. The regression compares the selected clusters and decisions with verification on and off.</li>
+<li>Candidate search and flip application both exclude pinned and removed tiles, even if the saved move flag permits them.</li>
+<li>At this stage, the engine reproduced all 96 archived proposals, decisions, polygon endpoints and energy changes across the four teaching replays.</li>
+</ul>
+</section>
+<nav aria-label="Audit sections"><a href="#lattice-repair">Lattice-coordinate repair</a><a href="#geometry">Geometry and playback</a><a href="#mc">Monte Carlo</a><a href="#obstacles">Obstacles</a><a href="#growth">Growth</a><a href="#gate">Release criteria</a><a href="#evidence">Evidence</a></nav>
+<section id="lattice-repair">
+<h2>Lattice-coordinate repair</h2>
+<p>Three rhombi share the same six boundary vertices before and after a flip. In the five-dimensional lattice, their seven vertices lie on a unit cube with three varying axes. The flip replaces the shared interior vertex with the opposite cube corner. Projecting the new lattice faces into the plane recovers the new rhombi.</p>
+<p><code>src/tilings/penrose_lift.py</code> finds the shared integer corners and checks them against a valid stored label. <code>src/simulation/flip_engine.py</code> updates each trial tile's geometry, five integer <code>lattice_coords</code>, and two <code>strips</code> together. Each strip stores the direction family of a tile edge and the corresponding integer coordinate of the face's upper corner. For tile 2971 in the audited three-tile flip, the label changed from <code>[22, 6, -19, -18, 7]</code> to <code>[22, 5, -19, -18, 7]</code>.</p>
+<p>Older saves can recover the affected labels from a consistent neighboring tile. A move is rejected if its integer coordinates cannot be anchored consistently. The regression tests check shared corners, save and reload, exact integer recovery on an inverse flip, rollback after a rejected trial, and compatibility with geometry-only inputs.</p>
+<h3>Why the Monte Carlo decisions changed</h3>
+<p>The existing phason estimator uses the two strip families to select a calibrated center offset. The comparison held the polygons and adjacency fixed and changed only the three trial tiles' strip records. The shift in total trial ΔE matched the change in weighted phason energy.</p>
+<table>
+<caption>First matched proposal in each teaching run, with ΔE in model energy units</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Proposed tiles</th><th scope="col">Archived ΔE and decision</th><th scope="col">Corrected ΔE and decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fixed temperature</th><td>3592, 3593, 4362</td><td>+3.028616 · Rejected</td><td>+0.058541 · Accepted</td></tr>
+<tr><th scope="row">Cooling</th><td>3592, 3593, 4362</td><td>+3.028616 · Rejected</td><td>+0.058541 · Accepted</td></tr>
+<tr><th scope="row">Pores</th><td>163, 164, 2223</td><td>+2.970075 · Rejected</td><td>−0.024270 · Accepted</td></tr>
+<tr><th scope="row">Pins</th><td>218, 219, 2548</td><td>+0.616869 · Accepted</td><td>−0.057811 · Accepted</td></tr>
+</tbody>
+</table>
+<p>The teaching replays document the earlier simulator behavior. The live simulator now uses the current strip families. Once an acceptance decision changes, both the tiling and the later sequence of proposals can change.</p>
+<p>In four fresh 24-step runs with the teaching presets and seeds, all 96 trial flips were accepted. Every changed tile's four projected corners were within 1.24 × 10⁻⁶ tiling units of its stored polygon. Shared vertices agreed on their integer coordinates in each final state, and independently recomputed final energies agreed with tracked totals to within 6.83 × 10⁻¹³ model energy units.</p>
+<p>Scientific checks still open include validating the phason estimator's choice of integer lift after flips, recalibrating the healing threshold, and recomputing energy after growth attachment.</p>
+</section>
+<div class="summary">
+  <div><strong>4,406 tiles per layout</strong>Polygon edges agreed with the saved active adjacency in all three layouts.</div>
+  <div><strong>96 recorded iterations</strong>Trace decisions, tracked energies and lifted flip perimeters passed the shared viewer checks.</div>
+  <div><strong>12 fresh positive-T steps</strong>Independent total-energy recomputations matched both runs to within 2.3 × 10⁻¹³ model energy units.</div>
+</div>
+
+<section id="geometry">
+<h2>1. Geometry, calibration and the learning views</h2>
+<p>The built-in topology validator passed when given the three archived paths explicitly. An independent edge-map reconstruction also found zero adjacency disagreements and zero edges owned by more than two active rhombi.</p>
+<table>
+<thead><tr><th>Archived layout</th><th>Active tiles</th><th>Removed tiles</th><th>Added pinned tiles</th></tr></thead>
+<tbody><tr><td>Clean</td><td>4,406</td><td>0</td><td>0</td></tr><tr><td>Pores</td><td>3,925</td><td>481</td><td>0</td></tr><tr><td>Pins</td><td>4,406</td><td>0</td><td>418</td></tr></tbody>
+</table>
+<p>The studio reproduced every stored pentagrid tag and all 17,624 physical corners. It checked both pairs of parallel sides for every tile. The independent phason validator reconstructed 120 sampled clean tile centers, with a maximum residual of 1.58 × 10⁻¹³ tiling units and all 120 gauge sums allowed. These checks cover the clean calibration and the archived polygons.</p>
+<p>The replay displays four versioned teaching traces. All four trace records matched their listed Desktop source hashes and clean-reference hash. The 3D view reconstructs the integer corners from recorded geometry. The original staged flip has its own archived fixture and energy ledger. Use the run settings on each view when comparing numbers. <a href="../?run=pores#monte-carlo">Open Monte Carlo replay</a> · <a href="field-guide.html#lesson-generation">Open construction lesson</a></p>
+</section>
+
+<section id="mc">
+<h2>2. Monte Carlo and flip correctness</h2>
+<article class="finding"><h3>Critical · A zero-temperature exception leaves a changed state</h3>
+<p>An uphill trial on tiles 3592, 3593 and 4362 at T = 0 raised <code>ZeroDivisionError</code> after changing three polygons and six neighbor lists. The tracked total stayed at <strong>705.187279</strong> while the recomputed total was <strong>708.215895</strong>. The same input at T = −0.1 accepted the uphill trial. NaN silently rejected it.</p>
+<p>Give the engine a documented temperature contract. Reject unsupported temperature values before mutation and restore state if an exception occurs after a trial starts. <a href="evidence/desktop-baseline/src/simulation/mc_engine.py.html#L162">Step implementation</a> · <a href="evidence/desktop-baseline/src/simulation/mc_engine.py.html#L419">Acceptance implementation</a></p></article>
+
+<article class="finding pass"><h3>Pass · A normal thermal rejection restored the tested state</h3>
+<p>Forcing the same uphill trial to reject at T = 0.8 restored every polygon and neighbor set, and tracked and fresh totals agreed at 705.187279. A separate forward and inverse flip on tiles 2971, 2972 and 3355 restored adjacency with a maximum nearest-corner difference of 2.45 × 10⁻⁷ tiling units. Coordinate comparisons after a recomputed inverse need a tolerance.</p></article>
+
+<article class="finding"><h3>High · Verification changes which cluster gets proposed</h3>
+<p>With seed 123 and T = 2.0, the first three proposals matched. Proposal 4 was <code>1319, 1320, 3489</code> with checks disabled and <code>2528, 2529, 3210</code> with checks enabled. The verification branch consumes a draw from the same random stream as proposals and acceptance. Both six-step runs still matched their own fresh totals.</p>
+<p>Use a run-owned generator for proposals and acceptance and a separate generator or deterministic schedule for diagnostics. Compare proposal IDs and decisions for the same seed with checks enabled and disabled. <a href="evidence/desktop-baseline/src/simulation/mc_engine.py.html#L356">Verification branch</a></p></article>
+
+<article class="finding"><h3>High · The baseline accepted state carried stale lattice labels</h3>
+<p>After the forward flip of tiles 2971, 2972 and 3355, projecting each stored lattice tag with its strip-pair correction missed the current center by <strong>0.3090–0.5878</strong> tiling units. The Desktop flip updates vertices, centers and shape type. The stored tags remain from the previous geometry. The Desktop phason calculator reconstructs a lift from the center and pair hint. The clean tile-57 test gave the same score before and after a stored-tag shift, even after clearing the cache. The earlier audit of the separately verified code lineage reported different behavior.</p>
+<p>Make the accepted geometry and its lift a single state update. Test shared integer corners after acceptance, inverse flips, rollback and save/reload. Add an immobile guard to the actual proposal and mutation paths. The candidate search admitted a tested tile with <code>immobile=true</code> and <code>flippable=true</code>.</p></article>
+
+<article class="finding"><h3>Scientific limit · The proposal probabilities are asymmetric</h3>
+<p>For the tested unique forward and reverse cluster, the candidate pool changed from <strong>2,142 to 2,140</strong>. The current acceptance rule uses the energy difference and temperature. A Boltzmann sampler would need symmetric proposals or an acceptance factor using the reverse-to-forward proposal ratio, here 2,142/2,140 for this move. Report current runs as finite relaxation or annealing under the implemented rule. Monte Carlo iteration counts measure computational effort. <a href="https://www.probability.ca/hastings/hastings.pdf">Hastings’s transition rule</a></p></article>
+</section>
+
+<section id="obstacles">
+<h2>3. Pores, pins and the healing metric</h2>
+<article class="finding"><h3>High · Input selection and zero-density controls are fragile</h3>
+<p>The default validation suite stops because its canonical processed path is missing from the Desktop checkout. The default obstacle validator exits successfully after finding no inputs. It scans the generated pore directory, while the checked sample layouts live elsewhere. Fixed-defect generation placed <strong>one pin at requested density zero</strong> and raised <code>ZeroDivisionError</code> when no site was eligible. Asking the region selector for fixed-defect measurements on the clean input returned <strong>422 sites</strong> through its fallback to the pinned crop edge.</p>
+<p>Use explicit input paths and make a skipped suite visible. Require declared obstacle mode to agree with the layout, preserve a genuinely clean control, and define expected behavior for an empty placement pool. <a href="evidence/desktop-baseline/scripts/validation/validate_obstacles.py.html">Obstacle validator</a> · <a href="evidence/desktop-baseline/src/obstacle_healing/regions.py.html">Region selection</a></p></article>
+<article class="finding"><h3>High · Saved energy fields can redefine the healing result</h3>
+<p>The healing threshold is estimated from saved local-energy fields before the baseline is recomputed. In two runs through the actual healing entry point, multiplying only those cached fields by 0.01 changed the threshold from <strong>0.133986</strong> to <strong>0.001340</strong>. Both recomputed the same baseline energy, 705.187279. The runner flagged <strong>0 of 2,856</strong> versus <strong>2,856 of 2,856</strong> measurement sites.</p>
+<p>Compute fresh energies before calibrating the threshold, save the threshold and measurement IDs, and report a structural observable alongside the energy flags. The short cooling replays show how proposals work near obstacles. A comparison of their accepted flip counts alone cannot establish material healing. <a href="evidence/desktop-baseline/src/obstacle_healing/experiment.py.html#L208">Healing baseline order</a></p></article>
+</section>
+
+<section id="growth">
+<h2>4. Growth and saved outputs</h2>
+<article class="finding"><h3>High · The normal runner and the growth tests target different implementations</h3>
+<p>The Desktop growth test stops at its import of the missing <code>src.growth.context</code>. The normal experiment entry point calls <code>GrowthSimulator</code>. In a one-layer clean smoke test, the runner attached 33 tiles and saved a full state. Its effective settings disabled both phason energy and the treatment of ungrown cells as vacuum, despite the phase 2 configuration enabling phason energy.</p>
+<p>Choose one growth entry point and make its integration test use the same path and resolved energy parameters. Record the input identity, effective settings and random seed in each run. <a href="evidence/desktop-baseline/scripts/experiments/04_run_growth.py.html">Desktop growth entry point</a></p></article>
+<article class="finding"><h3>High · Attachment changes occupancy without refreshing the tracked total</h3>
+<p>In a direct test with phason energy enabled and ungrown cells treated as vacuum, the clean model tracked <strong>14.923587</strong> after attaching 33 tiles. Fresh recomputation gave <strong>19.379275</strong>. The pinned case tracked <strong>14.306718</strong> after 29 attachments, compared with <strong>22.641931</strong> fresh. These are direct tests of occupancy-aware scoring. The Desktop entry point above uses a different energy configuration.</p>
+<p>Update the total after attachment and before saving metrics or starting the next sweep. Check a layer with zero Monte Carlo proposals so the attachment change can be measured on its own.</p></article>
+<article class="finding"><h3>High · The seed and frontier need an explicit occupancy contract</h3>
+<p>The centered radius-five seed occupied 95 tiles on the clean layout and zero on the pore layout. The empty pore run performed no moves and attached zero tiles. In the clean test, <strong>19 of 59</strong> candidates at the first frontier included an ungrown tile. Seed initialization also reset <strong>418</strong> pinned tiles to flippable before the temporary step mask was applied.</p>
+<p>Validate that every experimental seed occupies a usable region, decide whether unoccupied sites may change geometry, and distinguish occupancy from permission to move. Record the initial seed and exercise clean, pore and pin fixtures in the growth integration test.</p></article>
+</section>
+
+<section id="gate">
+<h2>5. What to add next</h2>
+<ol>
+<li><strong>A reproducible validation entry point for the Desktop project.</strong> Resolve the input layout and source version, fail when a required check skips, and run the engine, obstacle and growth regression cases by name.</li>
+<li><strong>Fix the simulation invariants in order.</strong> Start with temperature handling and transactional rollback. Then repair random-stream isolation and geometry/lift consistency. Recompute healing thresholds and post-attachment energy from the current state.</li>
+<li><strong>Run matched obstacle and growth controls.</strong> Compare runs with the same declared seed region and proposal budgets. Check a zero-proposal control and save cohorts, thresholds, energy drift and geometry. Report uncertainty over independent seeds before drawing a material conclusion.</li>
+<li><strong>Add the growth viewer after the entry point passes.</strong> Reuse the present atlas and lifted-flip component. Mark seed, mobile occupied, pinned, empty scaffold and newly attached cells. Step through relaxation, attachment and rescoring. A live stream can subsequently carry those same verified events.</li>
+</ol>
+</section>
+
+<section id="evidence">
+<h2>Evidence and scope</h2>
+<p>The audit targets the Desktop tree as found, including local changes. The runner hashed the Python source, configs and input archives before and after each probe. Fresh Monte Carlo runs were short and the growth and healing checks exercised a single layer or iteration. The checks establish specific invariants and reproduce specific failures. Long-run sampling, experimental calibration, and material kinetics require separate evidence.</p>
+<p><a href="evidence/reports/desktop-simulation-audit.json">Raw measurements, validator logs and input hashes</a> · <a href="../tools/audit_simulation.py">Reproducible audit runner</a> · <a href="evidence/reports/Qcrystal%20Scientific%20Audit%20and%20Completion%20Plan.md.html">Earlier audit of the verified code lineage</a></p>
+<p>From the project root, run each probe by replacing <code>mc</code> with <code>inputs</code>, <code>growth</code>, or <code>validators</code> and changing the output filename.</p>
+<pre>python -B -X utf8 learning-studio/tools/audit_simulation.py --project . --output audit-mc.json mc</pre>
+</section>
+<footer><a href="../index.html">Studio home</a> · <a href="field-guide.html">Field guide</a> · <a href="lesson-audit.html">Lesson audit</a></footer>
+</main>
+</body>
+</html>

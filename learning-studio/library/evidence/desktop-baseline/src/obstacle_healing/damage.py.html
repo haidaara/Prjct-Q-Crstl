@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>damage.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>damage.py</h1><pre><span id="L1"># src/obstacle_healing/damage.py</span>
+<span id="L2">from __future__ import annotations</span>
+<span id="L3"></span>
+<span id="L4">from typing import Any, Dict, List, Tuple</span>
+<span id="L5"></span>
+<span id="L6"></span>
+<span id="L7">def count_defects_fast(tiling: Dict, measurement_ids: List[int], *, defect_threshold: float) -&gt; int:</span>
+<span id="L8">    &quot;&quot;&quot;Fast defect count using tile[&#x27;local_energy&#x27;] initialized at baseline.&quot;&quot;&quot;</span>
+<span id="L9">    tiles = tiling[&quot;tiles&quot;]</span>
+<span id="L10">    c = 0</span>
+<span id="L11">    for tid in measurement_ids:</span>
+<span id="L12">        t = tiles[tid]</span>
+<span id="L13">        if t.get(&quot;removed&quot;, False) or t.get(&quot;immobile&quot;, False):</span>
+<span id="L14">            continue</span>
+<span id="L15">        e = t.get(&quot;local_energy&quot;)</span>
+<span id="L16">        if e is None:</span>
+<span id="L17">            continue</span>
+<span id="L18">        if float(e) &gt; defect_threshold:</span>
+<span id="L19">            c += 1</span>
+<span id="L20">    return c</span>
+<span id="L21"></span>
+<span id="L22"></span>
+<span id="L23">def damage_by_heating(</span>
+<span id="L24">    tiling: Dict,</span>
+<span id="L25">    *,</span>
+<span id="L26">    mc_engine: Any,</span>
+<span id="L27">    measurement_ids: List[int],</span>
+<span id="L28">    defect_threshold: float,</span>
+<span id="L29">    baseline_defects: int,</span>
+<span id="L30">    target_additional_defects: int,</span>
+<span id="L31">    max_steps: int,</span>
+<span id="L32">    temperature: float,</span>
+<span id="L33">    check_every: int,</span>
+<span id="L34">    log_cb=None,</span>
+<span id="L35">) -&gt; Tuple[int, int, int]:</span>
+<span id="L36">    &quot;&quot;&quot;</span>
+<span id="L37">    Run MC at high T until defects reaches baseline + target_additional_defects or max_steps.</span>
+<span id="L38">    Returns (target_total_defects, achieved_defects, steps_used).</span>
+<span id="L39">    &quot;&quot;&quot;</span>
+<span id="L40"></span>
+<span id="L41"></span>
+<span id="L42">    mc_engine.temperature = float(temperature)</span>
+<span id="L43">    if getattr(mc_engine, &quot;_step_counter&quot;, 0) == 0:</span>
+<span id="L44">        mc_engine.initialize_energy(tiling)</span>
+<span id="L45"></span>
+<span id="L46">    target_total = int(baseline_defects) + int(max(target_additional_defects, 0))</span>
+<span id="L47"></span>
+<span id="L48">    # Ensure defect counts reflect the current state:</span>
+<span id="L49">    # local_energy may be stale for measurement tiles not touched recently by the MC delta region.</span>
+<span id="L50">    mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L51"></span>
+<span id="L52">    current = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L53"></span>
+<span id="L54"></span>
+<span id="L55">    steps = 0</span>
+<span id="L56">    while current &lt; target_total and steps &lt; max_steps:</span>
+<span id="L57">        mc_engine.run_step(tiling, debug_mode=False)</span>
+<span id="L58">        steps += 1</span>
+<span id="L59">        if steps % max(1, int(check_every)) == 0 or steps == max_steps:</span>
+<span id="L60">            # Refresh measurement energies before counting defects</span>
+<span id="L61">            mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L62">        </span>
+<span id="L63">            current = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L64">            if log_cb is not None:</span>
+<span id="L65">                log_cb(steps=steps, defects=current, target=target_total)</span>
+<span id="L66">        </span>
+<span id="L67"></span>
+<span id="L68">    return target_total, current, steps</span></pre>

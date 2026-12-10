@@ -1,0 +1,4 @@
+# Keep the archived teaching fixtures when the parent project ignores experiment data.
+!data/
+!library/evidence/**/data/
+!library/evidence/**/*.csv

@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "experiment": "growth",
+    "obstacle_type": "fixed_defects",
+    "density": 0.1,
+    "density_token": "d0p100",
+    "run_id": 1,
+    "input_tiling": "C:\\Users\\USER\\Documents\\Codex\\2026-11-23\\our-goal-is-too-read-one\\Qcrystal-Verification\\data\\sample_example\\obstacles\\fixed_defects_density_0.1.json",
+    "config": "data/verification/growth/fixed_defects.toml",
+    "applied_obstacle_type": "fixed_defects",
+    "coverage": {
+      "removed_tiles": 0,
+      "fixed_defects": 418
+    },
+    "seed": 123
+  },
+  "params": {
+    "growth_steps": 3,
+    "mc_steps_per_growth": 8,
+    "seed_center": [
+      20.0,
+      30.0
+    ],
+    "seed_radius": 5.0,
+    "temperature": 0.8,
+    "phason_enabled": true,
+    "treat_ungrown_as_vacuum": true
+  },
+  "metrics": {
+    "final_energy": 3288.320850927922,
+    "defects_end": 533,
+    "defect_density_end": 0.6492082825822169,
+    "mean_acceptance_rate": 0.8333333333333334,
+    "total_new_tiles": 95
+  },
+  "series": {
+    "growth_steps": [
+      {
+        "step": 1,
+        "new_tiles": 30,
+        "active_tiles": 115,
+        "occupied_tiles": 756,
+        "accepted_flips": 8,
+        "total_flips": 8,
+        "acceptance_rate": 1.0,
+        "delta_mean": -0.3911969003393141,
+        "delta_std": 0.5000491976303301,
+        "positive_ratio": 0.375,
+        "total_energy": 3310.081768326935,
+        "defect_count": 539,
+        "defect_density": 0.7129629629629629,
+        "bulk_defects": 0,
+        "surface_defects": 539
+      },
+      {
+        "step": 2,
+        "new_tiles": 29,
+        "active_tiles": 144,
+        "occupied_tiles": 785,
+        "accepted_flips": 6,
+        "total_flips": 8,
+        "acceptance_rate": 0.75,
+        "delta_mean": -0.36871630937880556,
+        "delta_std": 0.5229273759545217,
+        "positive_ratio": 0.3333333333333333,
+        "total_energy": 3301.188410052682,
+        "defect_count": 537,
+        "defect_density": 0.6840764331210191,
+        "bulk_defects": 0,
+        "surface_defects": 537
+      },
+      {
+        "step": 3,
+        "new_tiles": 36,
+        "active_tiles": 180,
+        "occupied_tiles": 821,
+        "accepted_flips": 6,
+        "total_flips": 8,
+        "acceptance_rate": 0.75,
+        "delta_mean": -0.1996215816947912,
+        "delta_std": 0.37867125009158314,
+        "positive_ratio": 0.3333333333333333,
+        "total_energy": 3288.320850927922,
+        "defect_count": 533,
+        "defect_density": 0.6492082825822169,
+        "bulk_defects": 0,
+        "surface_defects": 533
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>core.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>core.py</h1><pre><span id="L1">&quot;&quot;&quot;Presence and frontier rules shared by growth runs and their verification.&quot;&quot;&quot;</span>
+<span id="L2"></span>
+<span id="L3"></span>
+<span id="L4">def is_present(tile):</span>
+<span id="L5">    return (</span>
+<span id="L6">        not tile.get(&quot;removed&quot;, False)</span>
+<span id="L7">        and tile.get(&quot;obstacle_type&quot;) != &quot;pore&quot;</span>
+<span id="L8">        and (tile.get(&quot;immobile&quot;, False)</span>
+<span id="L9">             or tile.get(&quot;growth_status&quot;) in (&quot;seed&quot;, &quot;grown&quot;, &quot;frontier&quot;, &quot;recently_grown&quot;))</span>
+<span id="L10">    )</span>
+<span id="L11"></span>
+<span id="L12"></span>
+<span id="L13">def compute_frontier(tiling_data, *, neighbors_of, sources=None):</span>
+<span id="L14">    &quot;&quot;&quot;Find mobile empty sites adjacent to present tiles, optionally from chosen sources.&quot;&quot;&quot;</span>
+<span id="L15">    tiles = tiling_data[&quot;tiles&quot;]</span>
+<span id="L16">    return {</span>
+<span id="L17">        i for i, tile in enumerate(tiles)</span>
+<span id="L18">        if tile.get(&quot;growth_status&quot;) == &quot;ungrown&quot;</span>
+<span id="L19">        and not tile.get(&quot;removed&quot;, False)</span>
+<span id="L20">        and not tile.get(&quot;immobile&quot;, False)</span>
+<span id="L21">        and tile.get(&quot;obstacle_type&quot;) != &quot;pore&quot;</span>
+<span id="L22">        and any(</span>
+<span id="L23">            is_present(tiles[j]) and (sources is None or j in sources)</span>
+<span id="L24">            for j in neighbors_of(i)</span>
+<span id="L25">        )</span>
+<span id="L26">    }</span></pre>
