@@ -1,0 +1,4 @@
+reference, 4,406 tiles: 21.3 us per flip carried out; uniform picks over all vertices 8.0 us per pick (0.26 of picks flip); faster than the old engine by 25,293 to 29,977
+periodic cell, 76 tiles: 22.6 us per flip carried out; uniform picks over all vertices 8.2 us per pick (0.29 of picks flip); faster than the old engine by 23,918 to 28,347
+periodic cell, 3,571 tiles: 26.4 us per flip carried out; uniform picks over all vertices 11.3 us per pick (0.28 of picks flip); faster than the old engine by 20,418 to 24,199
+RESULT: PASS (slowest case is 20,418 times faster; needed 1,000)
