@@ -1,7 +1,7 @@
 """M3 exit test. Every line of the plan's exit test for M3, as a number and PASS or FAIL.
 
-Run:  python scripts/m3/exit_test.py            (about 10 minutes)
-      python scripts/m3/exit_test.py --listing  (adds the full listing of the 29-tile cell, 10 more)
+Run:  python scripts/m3/exit_test.py            (about 3 minutes)
+      python scripts/m3/exit_test.py --listing  (only the full listing of the 29-tile cell, 9 minutes)
 Log:  docs/m3/logs/exit_test.log (and exit_test_listing.log)
 """
 import random
