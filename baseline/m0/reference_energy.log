@@ -1,0 +1,13 @@
+input: data/sample_example/processed/penrose_tiling_energy_initialized.json
+input sha256 (bytes as checked out): 149327ef97f5cb1d05114293869c34a7adda325073fe0ac2012893737e460256
+input sha256 (LF line endings):      149327ef97f5cb1d05114293869c34a7adda325073fe0ac2012893737e460256
+tiles: 4406 {'THICK': 2718, 'THIN': 1688}
+sum of stored local_energy: 705.1872785674103
+fresh total energy:         705.187278569786
+fresh - stored:             2.376e-09
+  surface                          350.000000
+  class penalty                    116.000000
+  phason (weighted)                143.259779
+  neighbour and angle (weighted)   95.927500
+  total                            705.187279
+|fresh - 705.187278569786| = 0.000e+00  -> PASS (tol 1e-08)

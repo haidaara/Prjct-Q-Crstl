@@ -1,0 +1,44 @@
+# Environment facts recorded 2026-12-10T02:27:49.0513739Z on the owner's computer (read-only commands)
+## python --version (system PATH)
+Python 3.14.7
+C:\Users\USER\AppData\Local\Programs\Python\Python314\python.exe
+
+## venv python --version (from the safety copy)
+Python 3.14.7
+
+## venv pyvenv.cfg (copy)
+home = C:\Users\USER\AppData\Local\Programs\Python\Python314
+include-system-site-packages = false
+version = 3.14.7
+executable = C:\Users\USER\AppData\Local\Programs\Python\Python314\python.exe
+command = C:\Users\USER\AppData\Local\Programs\Python\Python314\python.exe -m venv C:\Users\USER\OneDrive\Desktop\aberation master\Prjct-Q-Crstl\venv
+
+## venv python -m pip freeze (from the safety copy)
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+ImageIO==2.38.2
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.3
+pandas==3.1.1
+pillow==13.0.0
+pynrose==1.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scipy==1.18.1
+toml==0.10.2
+tqdm==4.70.1
+tzdata==2026.6
+
+## node --version
+v24.19.0
+
+## git --version
+git version 2.56.1.windows.1
+
+## Windows version
+Windows 10 Pro 26H2 build 26300.10248 (registry name; build 26300 is Windows 11)
+Microsoft Windows NT 10.0.26300.0
