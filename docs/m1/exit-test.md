@@ -25,7 +25,8 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 3. The reference labels need index = sum + 6. No shift by (1,1,1,1,1) can supply that, so the offset
    is stored as an integer of its own.
 4. The 11- and 29-tile cells are sound tori (no tile meets its own image).
-5. In the cells of 29, 76, 199 and 521 tiles one tile belongs to no hexagon.
+5. With the default shifts, one tile belongs to no hexagon in the cells of 29, 76, 199 and 521 tiles.
+   Other shifts give 0, 1 or 2 such tiles; the two mismatches stay (References cross-check, brain-map/11).
 
 ## Not done in this milestone
 
@@ -34,3 +35,9 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 - The pilot of the model choice step (energy at beta = 1 on the 76 and 199 cells). The cells and the
   flip are ready for it.
 - The comparison was run on Linux only, not on the owner's Windows computer.
+
+## Cross-check by the References thread (10 December)
+
+All ten reference statements confirmed (`/mnt/project-files/brain-map/11-m1-crosscheck.md`), with the
+cells rebuilt by an independent script and 1,063 random shift sets. Corrections folded into the
+research note: finding 5 above, the nine orientations of the 11 cell, and three citations.
