@@ -28,6 +28,7 @@ of the edge that leaves c along family a.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from enum import IntEnum
 from math import cos, pi, sin
 
@@ -454,7 +455,8 @@ class TilingState:
         sig = self.signature()
         new = TilingState(sig["faces"], periods=sig["periods"], index_offset=sig["index_offset"],
                           present=sig["present"], pinned=sig["pinned"],
-                          arrows=sig["arrows"], vertex_order=sig["vertex_order"], metadata=self.metadata)
+                          arrows=sig["arrows"], vertex_order=sig["vertex_order"],
+                          metadata=deepcopy(self.metadata))
         new.index_range = self.index_range
         new.rule = self.rule
         new.flip_count = self.flip_count

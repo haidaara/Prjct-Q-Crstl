@@ -143,6 +143,10 @@ def to_legacy(state):
     ``lattice_export`` says so: ``derived_fields_stale`` is true as soon as one flip has been
     carried out since loading, and names the fields concerned.
 
+    A legacy file is not a checkpoint. It does not hold the vertex slot order or the tile
+    arrow states, so a run reloaded from it will not continue identically under a seeded
+    sampler, and transported arrows are lost. Use ``to_native`` to save a run.
+
     A pin is written back through the field that caused it; a pin set in the core is written
     as ``immobile``. A file that had no ``immobile`` field does not gain one otherwise.
     """
