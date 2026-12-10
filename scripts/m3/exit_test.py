@@ -59,16 +59,17 @@ def perfect_tiling():
         state = load_reference()
         removed = cut_round_pore(state, radius) if radius else []
         found = low_states(state, 1, 4000)
-        levels = Counter(e for e, _ in found.values())
-        moved = sorted(n for e, n in found.values() if e == 0 and n)
+        levels = Counter(v[0] for v in found.values())
+        moved = sorted(v[1] for v in found.values() if v[0] == 0 and v[1])
         line(f"    pore of {len(removed)} tiles: {len(found)} states, by energy {dict(sorted(levels.items()))}; "
              f"other states of energy 0 differ from the perfect tiling by {moved} tiles")
 
 
 def low_states(state, e_max, cap):
-    """{set of changed faces: (energy, tiles moved)} reachable with energy <= e_max throughout."""
+    """{set of changed faces: (energy, tiles moved, flips from the start)} reachable with energy
+    <= e_max throughout."""
     start = frozenset(state.faces)
-    found = {frozenset(): (0, 0)}
+    found = {frozenset(): (0, 0, ())}
     queue = deque([()])
     while queue and len(found) < cap:
         path = queue.popleft()
@@ -85,7 +86,7 @@ def low_states(state, e_max, cap):
             _, new_centre = state.flip(vertex)
             key = frozenset(set(state.faces) ^ start)
             if key not in found:
-                found[key] = (here + delta, len(key) // 2)
+                found[key] = (here + delta, len(key) // 2, path + (vertex,))
                 queue.append(path + (vertex,))
             state.flip(new_centre)
         for vertex in reversed(back):
