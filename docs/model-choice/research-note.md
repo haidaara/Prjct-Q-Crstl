@@ -67,3 +67,28 @@ the pilot needs and what is new.
 - Flip connectivity of the four-level cells listed WITHOUT flips (M4). The lists above are one
   flip-connected group each.
 - Why 730 of 1,902 long-short hexagon pairs cost 4. Not looked at in this pilot.
+
+## After the References cross-check (10 December, brain-map/12-model-choice-pilot-crosscheck.md)
+
+Nothing contradicted; the References thread listed the 11- and 29-tile cells with its own code and
+found the same 20 and 13,888 tilings and the same exact energies. Precisions taken over:
+
+- The run lengths (20,000 to 50,000 sweeps, data every 10 to 50) are stated in Sec. VI C; Sec. VI D
+  refers back to it.
+- Specific heat at beta = 1: 0.1659 from Eq. 6.11 and 0.163 from Eq. 6.12. Eq. 6.13 as printed lacks
+  the factor N; the pilot uses beta^2 var(E)/N.
+- Item 3 above: flips conserve the phason strain but not the mean perpendicular coordinate, which
+  wanders (Tang and Jaric Fig. 27). The weight of a translation class is exp(-beta E) divided by the
+  number of translations that map the tiling onto itself. That number is 1 on the 11- and 29-tile
+  cells (checked for every class); cells with a composite number of tiles and supercells need the
+  factor. Any measure built on positions must remove the drift first.
+- Item 5 above, sharper: over all 116,656 allowed flips of the 29-tile cell the energy change is
+  -2, 0 or +2. The number of reversed pairs per edge family has a fixed parity, so "at least two" and
+  "always even" are one fact.
+- Item 7 above: on the 29-tile cell only 24 of the 32 lowest tilings come from a grid (3,000 shift
+  sets tried); 8 are reached only by flips.
+- Fixed-outline patch: scaling 0.160 by the share of hexagons free to flip, 2,142/2,326, gives 0.1473
+  against the measured 0.1469. Proposed test: energy per tile against distance from the outline.
+- Jeong and Steinhardt: PRB 48, 9394 (1993) confirmed (DOI 10.1103/PhysRevB.48.9394); still read
+  only through a summary; no single-layer energy is printed there.
+- Henley's review (Table 4, locking at T = 0) supports the choice of benchmark.
