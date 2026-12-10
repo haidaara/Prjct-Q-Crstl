@@ -105,6 +105,7 @@ generated state, first fifth discarded):
   plateau, which would raise the slope a little. Without that cell the slope from 199 to 1,364 tiles is 0.2089
   (K = 0.762). This is a check of the measures, not the equilibrium study: no correlation times and no error
   analysis beyond the spread of four chains (M4 and M5).
+- Note added 10 Dec 2026 (Master plan thread's check): the error 0.0048 quoted for the 3,571-tile cell is too small. Its two halves differ by 0.021, about four times that error, so the run is not yet stationary; M5 runs this cell longer. Refit without relying on it: slope 0.2106 +- 0.0031 on the three largest cells, 0.2079 +- 0.0010 on all five; both inside the published range.
 - The 29-tile cell gives W2 = 1.036562 exactly (table above); it lies on the same curve below the fitted range.
 
 Stiffness against wave vector, three estimators, 1,364-tile cell:
