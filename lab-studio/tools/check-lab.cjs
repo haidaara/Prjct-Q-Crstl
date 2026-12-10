@@ -81,6 +81,14 @@ async function screenEqualsEngine(page, source, label) {
   return snap;
 }
 
+// Paint check: what is drawn, not only what the page holds (Claude lab review, A9).
+async function paintTests(page, source, label) {
+  const r = await page.evaluate(() => window.qlab.paintAudit());
+  ok(r.red === r.redOk && r.tiles === r.tilesOk && r.tiles > 0 && r.dots === r.dotsOk,
+     `${source}: ${label}: painted pixels: ${r.redOk} of ${r.red} red-edge midpoints red, ${r.tilesOk} of ${r.tiles} tile centres in their tile's colour (${r.skipped} under a red line not judged), ${r.dotsOk} of ${r.dots} flippable vertices yellow`);
+  if (r.firstBad) console.log("   first failure:", JSON.stringify(r.firstBad));
+}
+
 // Undo takes back flips one at a time and Redo makes them again (independent review of L1, 10 Dec).
 async function undoTests(page, source) {
   const r = await page.evaluate(async () => {
@@ -137,6 +145,10 @@ async function undoTests(page, source) {
       ok(res.flips >= flips, `${source}: ${hand} flips by hand, then ${res.flips} Monte Carlo flips at T = ${T}`);
       ok(res.sync.startsWith("Screen = engine"), `${source}: live indicator says "${res.sync}"`);
       await screenEqualsEngine(page, source, `after ${hand + res.flips} flips`);
+      await paintTests(page, source, `after ${hand + res.flips} flips`);
+      for (let k = 0; k < 3; k++) await page.click("#zoom-in");
+      await paintTests(page, source, "zoomed in 2.7x");
+      await page.click("#fit");
       await pickingTests(page, source + " (after the flips)");
       // the saved run replays on a page with no engine (opened from disk)
       const runData = await (await fetch(base + "api/run")).json();
@@ -156,6 +168,20 @@ async function undoTests(page, source) {
       ok(back === fwd, `${source}: stepping back and forth at move ${mid} gives the same screen state`);
       await offline.close();
       fs.unlinkSync(file);
+    }
+    // a laptop-sized window: the tiling keeps the wide column, picking and painting still hold
+    for (const [w, h] of [[1366, 768], [1280, 720]]) {
+      const small = await browser.newPage({viewport: {width: w, height: h}});
+      small.on("pageerror", e => errors.push(String(e)));
+      await fetch(base + "api/open", {method: "POST", body: JSON.stringify({source: "cell-199", seed: 3, temperature: 2.0})});
+      await small.goto(base);
+      await small.evaluate(() => window.qlab.ready);
+      const box = await small.evaluate(() => { const m = document.getElementById("map").getBoundingClientRect(), s = document.querySelector(".side").getBoundingClientRect(); return {map: m.width, side: s.width, mapLeft: m.left, sideLeft: s.left}; });
+      ok(box.map > box.side && box.mapLeft < box.sideLeft, `${w}x${h}: tiling ${Math.round(box.map)} px wide on the left, controls ${Math.round(box.side)} px on the right`);
+      await small.evaluate(() => window.qlab.runUntilFlips(2000, 2.0));
+      await pickingTests(small, `cell-199 at ${w}x${h}`);
+      await paintTests(small, `cell-199 at ${w}x${h}`, "after 2,000 flips");
+      await small.close();
     }
     ok(errors.length === 0, `no page errors (${errors.length})`);
     if (errors.length) console.log(errors.slice(0, 5));

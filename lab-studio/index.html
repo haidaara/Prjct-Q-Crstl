@@ -52,17 +52,17 @@
         <button id="step" class="primary" title="Advance the current move by one stage, or start the next move">Next step</button>
         <button id="play">Play</button>
         <select id="speed" aria-label="Speed">
-          <option value="1">1 move/s (stages)</option>
-          <option value="3" selected>3 moves/s (stages)</option>
-          <option value="10">10 moves/s</option>
-          <option value="50">50 moves/s</option>
-          <option value="300">300 moves/s</option>
-          <option value="3000">3,000 moves/s</option>
+          <option value="1">1 pick/s (stages)</option>
+          <option value="3" selected>3 picks/s (stages)</option>
+          <option value="10">10 picks/s</option>
+          <option value="50">50 picks/s</option>
+          <option value="300">300 picks/s</option>
+          <option value="3000">3,000 picks/s</option>
         </select>
         <button id="undo" title="Take back the last flip">Undo</button>
         <button id="redo" title="Make again the flip taken back last">Redo</button>
       </div>
-      <label class="check"><input id="skip" type="checkbox" checked> While playing, pass quickly over picks that are not hexagons</label>
+      <label class="check"><input id="skip" type="checkbox" checked> While playing, pass quickly over picks that are not hexagons (the speed then counts hexagon picks only)</label>
       <p class="sync" id="sync">Screen and engine: not compared yet</p>
     </section>
 

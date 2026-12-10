@@ -159,7 +159,7 @@
   // or redo is not pushed as a new flip; any other flip clears the redo list.
   let undoStack = [], redoStack = [];
   const map = $("map"), ctx = map.getContext("2d");
-  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false;
+  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false, noDots = false;
 
   function setMode(next) {
     mode = next;
@@ -209,7 +209,7 @@
     }
     if (check && ev.n === check.n) {
       const ok = model.checksum() === check.value;
-      setSync(ok, ok ? `Screen = engine after move ${ev.n + 1} (checksum ${check.value.toString(16)})`
+      setSync(ok, ok ? `Screen = engine, last checked at move ${ev.n + 1} (checksum ${check.value.toString(16)})`
                      : `MISMATCH after move ${ev.n + 1}: screen ${model.checksum().toString(16)}, engine ${check.value.toString(16)}`);
       check = null;
     }
@@ -224,7 +224,8 @@
   function begin(ev) { current = {ev, stage: 0}; refresh(); }
   function advance() {
     const ev = current.ev;
-    current.stage = current.stage === 0 && ev.cube ? 1 : 2;
+    // only a flip that is carried out (and then kept or undone) has a trial stage to show
+    current.stage = current.stage === 0 && ev.moves ? 1 : 2;
     if (current.stage === 2) commit(ev);
     refresh();
   }
@@ -246,8 +247,10 @@
     if (!playing) return;
     const dt = Math.min(0.25, (now - lastTime) / 1000); lastTime = now;
     const speed = Number($("speed").value), skip = $("skip").checked;
-    if (mode === "live" && queue.length < Math.max(4, speed) && !inflight)
-      fetchTrials(Math.min(5000, Math.max(1, Math.ceil(speed * (skip ? 1.2 : 0.4))))).catch(showError);
+    // Keep the engine at most about 0.15 s of moves ahead of the screen, so a pause or a new
+    // temperature takes effect at once (settle() shows what is already made).
+    if (mode === "live" && queue.length < Math.max(4, speed * 0.15) && !inflight)
+      fetchTrials(Math.min(2000, Math.max(1, Math.ceil(speed * 0.15 * (skip ? 3 : 1))))).catch(showError);
     if (mode === "replay" && cursor >= run.events.length && finished()) { play(false); refresh(); return; }
     if (speed <= 3) {
       stageClock += dt;
@@ -273,6 +276,13 @@
       if (last) { current = {ev: last, stage: 2}; refresh(); }
     }
     requestAnimationFrame(tick);
+  }
+  // Show every move the engine has already made, so the next move uses the current settings
+  // and a saved run holds nothing that was not shown.
+  async function settle() {
+    if (mode !== "live") return;
+    if (inflight) await inflight.catch(() => {});
+    if (queue.length || (current && current.stage < 2)) { drain(); refresh(); }
   }
   function takeQueued() {
     if (mode === "replay") return cursor < run.events.length ? run.events[cursor++] : null;
@@ -442,6 +452,11 @@
         }
         ctx.setLineDash([5, 4]); ctx.strokeStyle = "#fff3ba"; ctx.lineWidth = 2; ctx.stroke(tp); ctx.setLineDash([]);
       }
+    }
+    // Second pass, after every repeat's tiles: lines and marks, so no faded repeat paints over
+    // a red edge on the cell's border.
+    for (const [ox, oy, main] of copies) {
+      ctx.globalAlpha = main ? 1 : 0.5;
       // mismatches (red); during a trial the hexagon's own edges show the trial values
       const red = new Path2D(), hidden = trialTiles ? new Set(ev.mismatch_before.map(ekey)) : null;
       for (const [k, [a, b]] of model.mis) {
@@ -469,7 +484,7 @@
         ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : 0.5; ctx.setLineDash([]);
       }
       // dots on the vertices that can flip, rings where the four-level rule forbids it
-      if (cam.z >= 9) {
+      if (cam.z >= 9 && !noDots) {
         const r = Math.max(2.2, Math.min(5.5, cam.z * 0.085)), can = new Path2D(), forbid = new Path2D();
         for (const {p, st} of model.vertices.values()) {
           if (st !== 0 && st !== 4) continue;
@@ -530,7 +545,14 @@
     if (ev.kind === "trial") rows.push(["Temperature", ev.T.toFixed(2)]);
     rows.push(["Picked vertex", `[${ev.vertex.join(", ")}] · index ${ev.index} · ${ev.n_tiles} tiles meet` + (ev.slot != null ? ` · ${ev.slot + 1} of ${model.vertices.size}` : "")]);
     rows.push(["Can it flip?", ev.status === "DONE" ? "Yes: three tiles close up a hexagon" : "No: " + STATUS_SHORT[{NOT_THREEFOLD: 1, OPEN: 2, PINNED: 3, FORBIDDEN: 4}[ev.status]]]);
-    if (ev.cube && stage >= 1) rows.push(["New centre", `[${ev.new_vertex.join(", ")}] · index ${ev.new_index}`]);
+    if (ev.cube && (stage >= 1 || !ev.moves)) {
+      // shown as the opposite cube corner (centre + signs); the stored name of a periodic image in small type
+      const far = ev.vertex.slice();
+      for (const [f, sg] of Object.entries(ev.cube.signs)) far[Number(f)] += sg;
+      const stored = far.join(",") === ev.new_vertex.join(",") ? "" : ` <small class="small">(stored as [${ev.new_vertex.join(", ")}])</small>`;
+      const moves = Object.entries(ev.cube.signs).map(([f, sg]) => `${sg > 0 ? "+" : "−"}e${f}`).join(" ");
+      rows.push([ev.moves ? "New centre" : "Would-be centre", `[${far.join(", ")}] = picked ${moves} · index ${ev.new_index}${stored}`]);
+    }
     if (ev.dE != null && stage >= 1) {
       rows.push(["Mismatches on the hexagon", `${ev.mismatch_before.length} before → ${ev.mismatch_after.length} after`]);
       rows.push(["Energy change ΔE", signed(ev.dE)]);
@@ -545,7 +567,7 @@
     }
     $("decision").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
     $("why").textContent = stage === 2 ? ev.why
-      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. Red edges inside the hexagon are the mismatches the flip would have."
+      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. Red edges on the hexagon's edges (six outline, three inner) are the mismatches the flip would have."
       : ev.kind === "trial" ? `The engine picked one vertex at random among all ${model.vertices.size} vertices (white ring).`
       : "You picked this vertex.";
   }
@@ -649,7 +671,8 @@
     const X = t => 30 + (w - 36) * t / tMax, Y = e => h - 14 - (h - 22) * e / eMax;
     cctx.strokeStyle = "#2a4d55"; cctx.beginPath(); cctx.moveTo(30, 6); cctx.lineTo(30, h - 14); cctx.lineTo(w - 6, h - 14); cctx.stroke();
     cctx.fillStyle = "#9fb8b4"; cctx.font = "10px Segoe UI, sans-serif";
-    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves`, w - 90, h - 2);
+    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); const sweeps = model.trials / Math.max(1, model.vertices.size);
+    cctx.textAlign = "right"; cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves (trials and hand flips) · ${sweeps.toFixed(2)} sweeps`, w - 6, h - 2); cctx.textAlign = "left";
     cctx.strokeStyle = "#ffd85e"; cctx.lineWidth = 1.5; cctx.beginPath();
     pts.forEach(([t, e], k) => { if (k) cctx.lineTo(X(t), Y(pts[k - 1][1])); k ? cctx.lineTo(X(t), Y(e)) : cctx.moveTo(X(t), Y(e)); });
     cctx.lineTo(X(model.nEvents), Y(model.energy)); cctx.stroke();
@@ -709,10 +732,10 @@
   $("fit").onclick = fitView;
 
   // ------------------------------------------------------------------ controls
-  $("temp-range").oninput = () => { $("temp").value = $("temp-range").value; };
-  $("temp").oninput = () => { $("temp-range").value = $("temp").value; };
+  $("temp-range").oninput = () => { $("temp").value = $("temp-range").value; settle(); };
+  $("temp").oninput = () => { $("temp-range").value = $("temp").value; settle(); };
   $("step").onclick = () => { play(false); step().catch(showError); };
-  $("play").onclick = () => play(!playing);
+  $("play").onclick = () => { if (playing) { play(false); settle(); } else play(true); };
   $("undo").onclick = () => undo();
   $("redo").onclick = () => redo();
   $("open").onclick = openSource;
@@ -729,7 +752,7 @@
   document.addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === " " || e.key === "n") { e.preventDefault(); play(false); step().catch(showError); }
-    if (e.key === "p") play(!playing);
+    if (e.key === "p") $("play").click();
     if (e.key === "u" || (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { e.preventDefault(); undo(); }
     if (e.key === "r" || (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) || (e.key === "y" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
   });
@@ -771,7 +794,59 @@
       return {flips: model.flips - start, checksum: model.checksum(), sync: $("sync").textContent};
     },
     flipByHand: v => flipByHand(v),
-    undo: () => undo(), redo: () => redo(),
+    undo: () => undo(), redo: () => redo(), settle: () => settle(),
+    queued: () => queue.length,
+    clearMarks() { current = null; selected = null; hover = null; refresh(); },
+    toScreen: (x, y) => G.project(cam, x, y), get dpr() { return dpr; },
+    // Paint check: the canvas pixel at every red edge's midpoint is red and the pixel at every
+    // tile centre has its tile's colour (main copy, on screen, away from the border).
+    paintAudit() {
+      current = null; selected = null; hover = null;
+      const W = map.width, H = map.height;
+      const grab = () => ctx.getImageData(0, 0, W, H).data;
+      const hex = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
+      const near = (p, q, tol) => p.every((v, k) => Math.abs(v - q[k]) <= tol);
+      // the pixels within one device pixel of a point (an antialiased 2 px line may straddle it)
+      const around = (img, x, y) => {
+        const [sx, sy] = G.project(cam, x, y);
+        if (sx < 8 || sy < 8 || sx > cam.w - 8 || sy > cam.h - 8) return null;
+        const cx = Math.round(sx * dpr), cy = Math.round(sy * dpr), out = [];
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const i = ((cy + dy) * W + cx + dx) * 4; out.push([img[i], img[i + 1], img[i + 2]]);
+        }
+        return out;
+      };
+      const out = {red: 0, redOk: 0, tiles: 0, tilesOk: 0, dots: 0, dotsOk: 0, firstBad: null};
+      noDots = true; draw(); let img = grab(); noDots = false;
+      for (const [a, b] of model.mis.values()) {
+        const ps = around(img, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); if (!ps) continue;
+        out.red++; if (ps.some(p => near(p, hex(COL.red), 30))) out.redOk++; else out.firstBad ??= ["red", ps[4]];
+      }
+      // a tile centre closer to a red line than the line's half width plus 2 px is not judged
+      // (at small zoom a 2 px line can cover the centre of a thin tile)
+      const lw = Math.max(2, Math.min(5, cam.z * 0.07)) / 2 + 2;
+      const segs = [...model.mis.values()].map(([a, b]) => [G.project(cam, a[0], a[1]), G.project(cam, b[0], b[1])]);
+      const segDist = ([x, y], [[ax, ay], [bx, by]]) => {
+        const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+        return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+      };
+      out.skipped = 0;
+      for (const t of model.tiles) {
+        if (!t.present) continue;
+        const ps = around(img, t.c[0], t.c[1]); if (!ps) continue;
+        const sc = G.project(cam, t.c[0], t.c[1]);
+        if (segs.some(seg => segDist(sc, seg) < lw)) { out.skipped++; continue; }
+        const want = hex(COL[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")]);
+        out.tiles++; if (near(ps[4], want, 12)) out.tilesOk++; else out.firstBad ??= ["tile", t.s, ps[4], want];
+      }
+      draw(); img = grab();
+      if (cam.z >= 9) for (const v of model.vertices.values()) {
+        if (v.st !== 0) continue;
+        const ps = around(img, v.p[0], v.p[1]); if (!ps) continue;
+        out.dots++; if (near(ps[4], hex(COL.can), 30)) out.dotsOk++; else out.firstBad ??= ["dot", v.v, ps[4]];
+      }
+      return out;
+    },
     get undoDepth() { return undoStack.length; }, get redoDepth() { return redoStack.length; },
     loadRun, scrubTo,
     playToEnd() { play(false); scrubTo(run.events.length); return {checksum: model.checksum(), sync: $("sync").textContent}; },
