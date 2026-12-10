@@ -55,7 +55,8 @@ overlapping tiles, an index offset that cannot be known, an unknown rule. The in
 the caller or from the file's record of how it was generated, with the vertex sums only as a check.
 `immobile = true` and `flippable = false` both pin a tile. Carried-over legacy fields are marked as
 snapshots in `lattice_export`.
-`checks.py`: full recount of the tables, edge-to-edge and angle-sum check from integers, censuses
+`checks.py`: full recount of the tables, local edge-to-edge check from integers (opposite sides of every
+shared edge, disjoint corner sectors and one ring at every vertex), overlap test in the plane for open patches, censuses
 (orientations, index, hexagons, vertex types), reversed single arrows as a counting tool.
 
 ## Exit test (from the plan) and where each line is tested

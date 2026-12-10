@@ -571,6 +571,119 @@ def test_no_public_way_to_carry_out_a_stale_plan(reference):
     checks.full_check(state)
 
 
+# ------------------------------------------------------------------ fixes from the independent review
+def test_tiles_overlapping_at_a_corner_are_refused():
+    """F1: two tiles that share one corner and no edge, with overlapping corner sectors."""
+    pair = TilingState([((0, 0, 0, 0, 0), 0, 1), ((-1, 0, 0, -1, 0), 0, 3)])
+    with pytest.raises(AssertionError, match="overlap at vertex"):
+        checks.full_check(pair)
+    with pytest.raises(ValueError, match="overlap at vertex"):
+        checks.validate_import(pair)
+    with pytest.raises(ValueError):
+        from_native(to_native(pair))
+
+
+def own_corner_overlap(face_a, face_b, corner):
+    """Independent of checks.py: do the two corner wedges at the shared point overlap? (floats)"""
+    import math
+
+    def wedge(face):
+        base, i, j = face
+        rays = []
+        for family in (i, j):
+            sign = 1 if base[family] == corner[family] else -1
+            rays.append(math.atan2(sign * E_PAR[family][1], sign * E_PAR[family][0]))
+        return rays
+
+    def inside(angle, rays):
+        d = [(angle - r + math.pi) % (2 * math.pi) - math.pi for r in rays]
+        span = (rays[1] - rays[0] + math.pi) % (2 * math.pi) - math.pi
+        return (0 < d[0] < span) if span > 0 else (span < d[0] < 0)
+
+    def probes(rays):
+        span = (rays[1] - rays[0] + math.pi) % (2 * math.pi) - math.pi
+        return [rays[0] + span * (k + 0.5) / 20 for k in range(20)]      # never on a 36-degree line
+
+    wa, wb = wedge(face_a), wedge(face_b)
+    return any(inside(p, wb) for p in probes(wa)) or any(inside(p, wa) for p in probes(wb))
+
+
+def test_every_pair_of_tiles_at_one_corner():
+    """Regression over all pairs of faces that share the origin: accepted exactly when their
+    corner wedges do not overlap. (The review found 180 overlapping pairs accepted.)"""
+    zero = (0, 0, 0, 0, 0)
+    faces = []
+    for i in range(5):
+        for j in range(i + 1, 5):
+            for di in (0, 1):
+                for dj in (0, 1):
+                    base = [0] * 5
+                    base[i], base[j] = -di, -dj
+                    faces.append((tuple(base), i, j))
+    assert len(faces) == 40
+    accepted_overlaps = refused = accepted = 0
+    for a in range(40):
+        for b in range(a + 1, 40):
+            overlap = own_corner_overlap(faces[a], faces[b], zero)
+            try:
+                checks.validate_import(TilingState([faces[a], faces[b]]))
+                accepted += 1
+                accepted_overlaps += overlap
+            except ValueError:
+                refused += 1
+                assert overlap, (faces[a], faces[b])
+    assert accepted_overlaps == 0 and refused > 180 and accepted > 0
+
+
+def test_plane_overlap_between_tiles_without_a_common_vertex():
+    """F2: two sheets over the same place, no shared vertex: only the plane test can see it."""
+    # e1 + e4 projects onto 0.618 e0: the second tile is the first one moved by 0.618 of an
+    # edge, with different integer corners and no common vertex.
+    sheets = TilingState([((0, 0, 0, 0, 0), 0, 1), ((0, 1, 0, 0, 1), 0, 1)])
+    checks.check_single_lift(sheets)
+    checks.check_edge_to_edge(sheets)                    # every local integer check passes
+    with pytest.raises(AssertionError, match="overlap in the plane"):
+        checks.check_plane_overlap(sheets)
+    with pytest.raises(ValueError, match="overlap in the plane"):
+        checks.validate_import(sheets)
+
+
+def test_copy_does_not_share_metadata():
+    cell = make_approximant(3, 2)
+    twin = cell.copy()
+    twin.metadata["shifts"].append("extra")
+    assert "extra" not in cell.metadata["shifts"] and twin.signature() == cell.signature()
+
+
+def test_legacy_file_is_not_a_checkpoint(reference):
+    reference.tile_arrow[5] = 3
+    reference.flip(reference.flippable_vertices()[0])
+    again = from_legacy(to_legacy(reference))
+    assert again.face_set() == reference.face_set() and again.tile_arrow[5] is None
+    assert "not a checkpoint" in to_legacy.__doc__
+
+
+def test_doubled_periodic_cell_is_refused():
+    """Two full copies of the 11-tile cell, the second shifted by d = (3,-3,3,-3,0): no common
+    vertex, every local test passes, V = T and E = 2T still hold. The orientation count sees it."""
+    for p, q in [(1, 1), (2, 1), (3, 2)]:
+        cell = make_approximant(p, q)
+        faces = cell.signature()["faces"]
+        d = (3, -3, 3, -3, 0)
+        doubled = faces + [(tuple(a + b for a, b in zip(base, d)), i, j) for base, i, j in faces]
+        state = TilingState(doubled, periods=cell.periods, four_level=True)
+        assert state.n_vertices == state.n_tiles == 2 * cell.n_tiles
+        with pytest.raises(ValueError, match="orientation"):
+            checks.validate_import(state)
+        with pytest.raises(AssertionError, match="orientation"):
+            checks.full_check(state)
+    # a cell with pores still passes: pore tiles count towards the area
+    cell = make_approximant(3, 2)
+    cell.remove_tile(10)
+    cell.remove_tile(11)
+    checks.validate_import(cell)
+
+
 # ------------------------------------------------------------------ periodic cells
 def test_period_reducer():
     rng = random.Random(3)

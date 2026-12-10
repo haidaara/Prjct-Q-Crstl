@@ -103,25 +103,43 @@ def _templates():
 
 
 TEMPLATES = _templates()
+CLUSTER_TILES = 13
 
 
-def _has(state, centre, face):
+def _key(state, centre, face):
     base = tuple(a + b for a, b in zip(face[0], centre))
     if state._reduce:
         base = state._reduce(base)
-    return (base, face[1], face[2]) in state.faces
+    return (base, face[1], face[2])
+
+
+def _present(state, centre, faces):
+    """The reduced keys of ``faces`` placed at ``centre`` if all are tiles of the state, else
+    None."""
+    keys = [_key(state, centre, f) for f in faces]
+    return keys if all(k in state.faces for k in keys) else None
 
 
 def c_cluster_centres(state):
-    """Vertices that are the centre of a complete C cluster (all thirteen tiles present)."""
+    """Vertices that are the centre of a complete C cluster: all thirteen tiles present and
+    all thirteen different. On a periodic cell smaller than the cluster the template wraps
+    onto the same tiles twice (the 11-tile cell); that is not a cluster and is not counted."""
     out = []
     for vertex in state.slot_vert:
         if len(state.vert_tiles[vertex]) != 5:
             continue
         for core, sides in TEMPLATES:
-            if all(_has(state, vertex, f) for f in core) and all(
-                    any(all(_has(state, vertex, f) for f in filling) for filling in side)
-                    for side in sides):
+            found = _present(state, vertex, core)
+            if found is None:
+                continue
+            for side in sides:
+                filling = next((keys for keys in (_present(state, vertex, f) for f in side)
+                                if keys is not None), None)
+                if filling is None:
+                    found = None
+                    break
+                found = found + filling
+            if found is not None and len(set(found)) == CLUSTER_TILES:
                 out.append(vertex)
                 break
     return out
