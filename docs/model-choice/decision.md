@@ -77,3 +77,9 @@ corrections make the wording exact.
   tiles and no pore. Pore support is shown by the M1 tests, not by the pilot.
 - **Table row "Comparing tilings up to a shift".** Precisely: index-labelled tilings up to
   translations that keep the index (shifts whose five components add up to zero).
+
+## Correction after the independent review (10 December 2026, late evening)
+
+Under "Why": the agreement with Fig. 17 is agreement within a tolerance fixed beforehand for values
+read off a printed figure. On 199 tiles the gap is about 6 of our own standard errors. The
+full-precision test is the exact comparison on the 11- and 29-tile cells. Details: `results.md`.

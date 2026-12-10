@@ -121,3 +121,21 @@ without flips.
 Later the same evening the M1 branch moved to ef0800f (stricter load checks, flips unchanged). It is
 merged in as well: 59 tests pass (13 pilot, 46 M1), the replay is again identical, and the reference
 patch still loads.
+
+## Corrections after the independent review's summary (10 December 2026, late evening)
+
+Source: `independent-review/pilot/review.md`, item 3, with `patch_rim_profile.py` and its log, in the
+project files; accepted by the Master plan thread. No number changes.
+
+- **What the agreement with Fig. 17 means.** On 199 tiles 0.15361 +- 0.00010 against 0.1542 is a gap
+  of about 6 of our standard errors. It passes because the tolerance of 0.003 was fixed beforehand
+  for a value read off a printed figure, not because the two agree to statistical precision. The
+  full-precision test of the sampler is the exact small-cell comparison (0.209442 on 11 tiles and
+  0.146506 on 29 tiles).
+- **The fixed-outline patch at 0.1469: the explanation now has evidence.** The review measured the
+  energy against distance from the outline. The whole deficit sits in a layer about 3 edge lengths
+  wide along the outline: 0.083 mismatches per single-arrow edge next to it, 0.155 to 0.161 more than
+  about 5 edge lengths away, near the published bulk value 0.160. Two causes share it: the 223 pinned
+  rim tiles account for about 0.005 of the 0.013 deficit (with the pins off the patch gives 0.1515),
+  and the free open rim for the rest. This replaces "hypothesis, not tested" above. A patch value is
+  not to be compared with bulk numbers.
