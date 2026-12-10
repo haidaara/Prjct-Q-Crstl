@@ -27,7 +27,16 @@ The old engines are not changed; they stay as the referee.
 5. `DONE`: each tile moves by the step of the family it does not contain. Only the three tiles, their
    twelve corners entries and twelve edge entries are touched. c' takes the vertex slot of c.
 
-Flipping c' is the exact inverse. Serial number, families, pin and arrow travel with the tile.
+Flipping c' is the inverse. "Restores exactly" covers: the face of every serial number, the present,
+pinned and arrow lists, periods, offset and rule, the vertex slot order, and the three tables as sets.
+It does not cover the order of serials inside a table entry, nor `flip_count`, which counts both moves.
+No sampler may depend on the order inside `vert_tiles` or `edge_tiles`; it picks through `slot_vert`.
+Serial number, families, pin and arrow travel with the tile.
+
+A plan returned by `flip_plan` is a description only. The state changes through `flip` and
+`flip_counted`, which decide at the moment of the move and check everything before the first change.
+Public calls take a vertex by any of its periodic images; a point that is not a vertex raises
+ValueError.
 
 ## Periodic cells
 
@@ -40,7 +49,12 @@ raises `SingularGrid`.
 
 `json_io.py`: the existing JSON to a state and back (labels, tile list, metadata and all fields the
 core does not own are kept exactly; corner decimals are recomputed), and the core's own save format
-(integers only, vertex slot order, optional random-generator state).
+(integers only, vertex slot order, the rule in force by name, optional random-generator state and
+provenance). Loading refuses, never repairs: missing or inconsistent labels, more than one lift,
+overlapping tiles, an index offset that cannot be known, an unknown rule. The index offset comes from
+the caller or from the file's record of how it was generated, with the vertex sums only as a check.
+`immobile = true` and `flippable = false` both pin a tile. Carried-over legacy fields are marked as
+snapshots in `lattice_export`.
 `checks.py`: full recount of the tables, edge-to-edge and angle-sum check from integers, censuses
 (orientations, index, hexagons, vertex types), reversed single arrows as a counting tool.
 

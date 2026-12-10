@@ -128,6 +128,14 @@ only a short hexagon whose centre has index 2 or 3 must be refused. After 80,000
 rule on, every three-fold closed vertex was classified: the move is refused exactly when the hexagon is
 short and its centre has index 2 or 3, with no exception (`test_four_level_rule_and_hook`). [C]
 
+**3.6 Why the rule has this form** (argument from the review of M1, checked on hand-written stars in
+`test_four_level_rule_on_stars_written_by_hand`). In a long hexagon the three edges at the centre do
+not all point the same way, so the six outline vertices already span four consecutive index values;
+the centre sits on one of the two middle values and the flip moves it to the other: 2 <-> 3, never
+out. In a short hexagon the three edges all point the same way, so the outline alternates between two
+values j and j+1 and the centre jumps by three, between j-1 and j+2. That stays inside four levels
+only for j = 2, centre 1 <-> 4. A short hexagon with centre 2 or 3 would land on 5 or 0.
+
 **3.4 Periodic cells.** Built for (P, Q) = (1,1), (2,1), (3,2), (5,3), (8,5), (13,8), (21,13): 11, 29,
 76, 199, 521, 1,364, 3,571 tiles. In every cell: vertices = tiles, edges = 2 x tiles, four index
 values, exactly 2 reversed single arrows, the ten orientation counts equal `|u_a v_b - u_b v_a|`, no
@@ -156,9 +164,11 @@ different sets of shifts give the same counts and the same two mismatches for th
 
 Fresh search, 10 December (two queries, titles and abstracts only, nothing read in full):
 Widom, Destainville, Mosseri and Bailly, "Random tilings of high symmetry II" (arXiv cond-mat/0310515):
-Monte Carlo of rhombus tilings with fixed boundaries; Destainville et al., "Flip dynamics in
-three-dimensional random tilings" (cond-mat/0406728); Bodini, Fernique and Regnault, "Distances on
-rhombus tilings" (arXiv 0911.2804), already in the plan. A page of M. Widom's group offering
+Monte Carlo of rhombus tilings with fixed boundaries; Desoutter and Destainville, "Flip dynamics in
+three-dimensional random tilings" (cond-mat/0406728; J. Phys. A 38, 17 (2005)); Bodini, Fernique, Rao
+and Remila, "Distances on rhombus tilings" (arXiv 0911.2804). (Author lists corrected after the review
+of M1. The paper already in the plan is a different one: Bodini, Fernique and Regnault,
+"Crystallization by stochastic flips", J. Phys.: Conf. Ser. 226, 012022 (2010).) A page of M. Widom's group offering
 "Monte Carlo simulation of random Penrose tilings" software exists but could not be opened from here.
 None of these was found to contradict the lattice statement of the flip. They are candidates for the M4
 reading (ergodicity, flip distances), not read here.
@@ -173,6 +183,16 @@ Second reading of this note, looking only for errors:
   function says so and M3 owns the energy.
 - The speed comparison is against a figure recorded on 9 December (0.54 to 0.64 s per proposal with the
   old energy). The geometry-only time of the old engine was measured again here (exit-test log).
+
+Corrections after the review of M1 (10 December, `/mnt/project-files/m1/fixes-from-m1-review.md`):
+the index offset of a loaded file is taken from how the file was generated (offset 5 + S for the
+project's generator with grid offsets adding to S), not from the vertices present; a tile marked
+`flippable = false` is pinned; imported tilings are checked for overlap (two tiles on the same side of
+an edge) and for a single ring of tiles round every closed vertex; public calls accept any periodic
+image of a vertex. Found by the Master plan thread and kept for M2 and M4: the window coordinate of a
+vertex is h plus the projection of the generator's grid offsets (which therefore stay in the state's
+metadata), and six flips on the 11-tile cell return the starting tiling shifted by a vector that is
+not a period, so listings must be made up to such shifts.
 
 **Still open, not blocking M1:**
 

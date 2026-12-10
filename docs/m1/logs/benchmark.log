@@ -1,4 +1,7 @@
-reference, 4,406 tiles: 21.3 us per flip carried out; uniform picks over all vertices 8.0 us per pick (0.26 of picks flip); faster than the old engine by 25,293 to 29,977
-periodic cell, 76 tiles: 22.6 us per flip carried out; uniform picks over all vertices 8.2 us per pick (0.29 of picks flip); faster than the old engine by 23,918 to 28,347
-periodic cell, 3,571 tiles: 26.4 us per flip carried out; uniform picks over all vertices 11.3 us per pick (0.28 of picks flip); faster than the old engine by 20,418 to 24,199
-RESULT: PASS (slowest case is 20,418 times faster; needed 1,000)
+old engine, geometry only (apply_flip, stub energy), 60 flips: median 135.1 ms, fastest 119.1 ms
+new core, reference, 4,406 tiles: 20.9 us per flip carried out; uniform picks over all vertices 7.2 us per pick (0.26 of picks flip)
+new core, periodic cell, 76 tiles: 22.2 us per flip carried out; uniform picks over all vertices 7.5 us per pick (0.29 of picks flip)
+new core, periodic cell, 3,571 tiles: 24.1 us per flip carried out; uniform picks over all vertices 9.3 us per pick (0.28 of picks flip)
+HEADLINE, geometry against geometry on the same 4,406-tile tiling: 6,468 times faster (135.1 ms against 20.9 us)
+Second line, against the old run with its energy (0.54 to 0.64 s per proposal, 9 December): 22,444 to 30,645 times
+RESULT: PASS (needed 1,000, geometry against geometry)
