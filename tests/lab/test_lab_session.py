@@ -155,3 +155,22 @@ def test_edge_kind_on_open_edges():
     st = open_source("reference-4406", ROOT)
     kinds = {edge_kind(st, e) for e in list(st.edge_tiles)[:3000]}
     assert kinds <= {"ok", "open"} and "open" in kinds
+
+
+def test_undo_and_redo_moves_replay_and_restore():
+    st = open_source("cell-199", ROOT)
+    lab = LabSession(st, seed=4, temperature=1.0)
+    start = checksum(st)
+    flippable = lambda: [v for v in st.slot_vert if st.flip_plan(v)[0] is FlipStatus.DONE]
+    a = lab.click(flippable()[0])
+    b = lab.click(flippable()[3])
+    ub = lab.click(tuple(b["new_vertex"]), "undo")
+    ua = lab.click(tuple(a["new_vertex"]), "undo")
+    assert ub["outcome"] == ua["outcome"] == "undone" and checksum(st) == start
+    assert ua["why"].startswith("Undo:") and lab.energy == 2
+    ra = lab.click(tuple(ua["new_vertex"]), "redo")
+    assert ra["outcome"] == "redone" and ra["new_vertex"] == a["new_vertex"]
+    with pytest.raises(ValueError):
+        lab.click(flippable()[0], "teleport")
+    run = json.loads(json.dumps(lab.run_record()))
+    assert checksum(replay_run(run)) == checksum(st)

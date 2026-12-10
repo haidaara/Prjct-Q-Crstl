@@ -146,6 +146,10 @@ def why_flip(ev):
                   "so the energy does not change: the mismatch has only moved."))
     if ev["kind"] == "click":
         return "You flipped it by hand (no Monte Carlo test). " + counted
+    if ev["kind"] == "undo":
+        return "Undo: this flip takes back your last flip (no Monte Carlo test). " + counted
+    if ev["kind"] == "redo":
+        return "Redo: this flip makes again the flip you took back (no Monte Carlo test). " + counted
     if d <= 0:
         return counted + " The energy does not rise, so Metropolis always accepts."
     p, r = ev["p_accept"], ev["draw"]
@@ -267,7 +271,7 @@ class LabSession:
                 keep = r < p
             ev["outcome"] = "accepted" if keep else "rejected"
         else:
-            ev["outcome"] = "flipped"
+            ev["outcome"] = {"click": "flipped", "undo": "undone", "redo": "redone"}[kind]
         if keep:
             self.mismatches.difference_update(before)
             self.mismatches.update(after)
@@ -293,10 +297,15 @@ class LabSession:
         self.events.append(ev)
         return ev
 
-    def click(self, vertex):
+    def click(self, vertex, kind="click"):
         """Flip by hand at the vertex (any periodic image). Always carried out when the core
-        allows it, whatever it costs; the event says what it cost."""
-        return self._move("click", tuple(vertex))
+        allows it, whatever it costs; the event says what it cost.
+
+        ``kind`` is "click", or "undo" / "redo" when the page takes back or makes again a flip
+        (it sends the centre to flip; the engine still decides and counts as for any flip)."""
+        if kind not in ("click", "undo", "redo"):
+            raise ValueError(f"Unknown kind of hand move {kind!r}.")
+        return self._move(kind, tuple(vertex))
 
     def trial(self, temperature=None):
         """One Metropolis trial: a uniform pick among all vertices, then the decision."""
@@ -366,7 +375,7 @@ def replay_run(run, check_random=True):
             else:
                 ev = _forced_trial(session, rec)
         else:
-            ev = session.click(tuple(rec["vertex"]))
+            ev = session.click(tuple(rec["vertex"]), rec["kind"])
         for key in ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
                     "mismatch_after", "dE", "p_accept", "draw", "E", "changed"):
             if rec.get(key) != ev.get(key):
