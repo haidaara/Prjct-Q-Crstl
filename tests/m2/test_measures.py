@@ -404,3 +404,40 @@ def test_spectrum_wavevectors_are_reciprocal():
         assert q @ r[:, 0] == pytest.approx(2 * pi * m1, abs=1e-9)
         assert q @ r[:, 1] == pytest.approx(2 * pi * m2, abs=1e-9)
     assert len(fourier.phason_spectrum(state, 2)) == 12
+
+
+def test_surface_transform_is_the_integral_over_the_tiles():
+    state = scramble(make_approximant(3, 2), 5, seed=3)
+    arrays = fourier.surface_arrays(state)
+    r0, ei, ej, h0, gi, gj, area = arrays
+    assert area.sum() == pytest.approx(fourier.cell_area(state))
+    (_, q), = fourier.small_wavevectors(state, 2)[4:5]
+    n = 30
+    s, t = (x.ravel() for x in np.meshgrid((np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n, indexing="ij"))
+    total = 0
+    for k in range(len(r0)):
+        pts = r0[k] + np.outer(s, ei[k]) + np.outer(t, ej[k])
+        values = h0[k] + np.outer(s, gi[k]) + np.outer(t, gj[k])
+        total = total + (values * np.exp(-1j * (pts @ q))[:, None]).sum(axis=0) * area[k] / len(s)
+    assert fourier.surface_power(arrays, q, 0.0) == pytest.approx(float((abs(total) ** 2).sum()), rel=1e-3)
+    # a constant added to h~ drops out on a reciprocal vector
+    shifted = (r0, ei, ej, h0 + np.array([0.7, -0.3]), gi, gj, area)
+    assert fourier.surface_power(shifted, q, 0.0) == pytest.approx(fourier.surface_power(arrays, q, 0.0), rel=1e-9)
+
+
+def test_smoothing_factor_of_the_jeong_steinhardt_kernel():
+    assert fourier.smoothing_factor(0.0) == 1.0
+    # (1/3) * integral_0^3 J_0 = 1.387567 / 3 (tabulated integral of the Bessel function)
+    assert fourier.smoothing_factor(1.5, 2.0) == pytest.approx(1.387567 / 3, abs=1e-5)
+    assert fourier.smoothing_factor(1.5, 0.0) == 1.0
+
+
+def test_surface_spectrum_does_not_change_under_a_shift():
+    state = scramble(make_approximant(5, 3), 3, seed=4)
+    moved = shifted_copy(state, (0, 0, 1, 0, -1))
+    for x, y in zip(fourier.phason_spectrum(state, 2, "surface"), fourier.phason_spectrum(moved, 2, "surface")):
+        assert x["power"] == pytest.approx(y["power"], rel=1e-9)
+    # long waves: both estimators see the same surface
+    a = fourier.phason_spectrum(state, 1)[0]
+    b = fourier.phason_spectrum(state, 1, "surface", 0.0)[0]
+    assert a["K"] == pytest.approx(b["K"], rel=0.15)

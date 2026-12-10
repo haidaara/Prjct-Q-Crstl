@@ -71,25 +71,103 @@ def mode_power(h, r, q):
     return float((abs(s) ** 2).sum())
 
 
-def phason_spectrum(state, max_index=2):
+def smoothing_factor(q_length, radius=2.0):
+    """Fourier transform of the smearing kernel of Jeong and Steinhardt (PRB 48, 9394 (1993),
+    Eq. 15, read on the page): K(x) = Theta(radius - r) / (2 pi radius r), which is
+    1/(4 pi r) inside r < 2 for their radius 2. It integrates to 1, and its transform is
+    (1/(q R)) * integral_0^(qR) J_0(t) dt. Radius 0 means no smoothing."""
+    x = q_length * radius
+    if x < 1e-9:
+        return 1.0
+    t = np.linspace(0.0, x, 400)
+    theta = np.linspace(0.0, pi, 400)
+    # J_0(t) = (1/pi) integral_0^pi cos(t sin theta) d theta, trapezoid rule (end values are 1)
+    j0 = (np.cos(np.outer(t, np.sin(theta))).sum(axis=1) - 1.0) / 399
+    return float(((j0[:-1] + j0[1:]) / 2).sum() * (t[1] - t[0]) / x)
+
+
+def _f0(a):
+    """integral_0^1 exp(-i a s) ds."""
+    small = abs(a) < 1e-6
+    safe = np.where(small, 1.0, a)
+    return np.where(small, 1 - 0.5j * a, (1 - np.exp(-1j * safe)) / (1j * safe))
+
+
+def _f1(a):
+    """integral_0^1 s exp(-i a s) ds."""
+    small = abs(a) < 1e-4
+    safe = np.where(small, 1.0, a)
+    return np.where(small, 0.5 - 1j * a / 3, (np.exp(-1j * safe) * (1j * safe + 1) - 1) / safe ** 2)
+
+
+def surface_arrays(state):
+    """Per present tile: position of the base, the two edge vectors, h~ at the base and its
+    two edge steps, and the area. h~ is affine on a tile, so these define the whole surface."""
+    columns = np.array(perp_map(resolve_strain(state, "auto")))
+    serials = [t for t in range(len(state.tile_base)) if state.tile_present[t]]
+    base = np.array([state.tile_base[t] for t in serials], dtype=float)
+    ti = np.array([state.tile_i[t] for t in serials])
+    tj = np.array([state.tile_j[t] for t in serials])
+    ei, ej = _EPAR[ti], _EPAR[tj]
+    area = abs(ei[:, 0] * ej[:, 1] - ei[:, 1] * ej[:, 0])
+    return base @ _EPAR, ei, ej, base @ columns, columns[ti], columns[tj], area
+
+
+def surface_power(arrays, q, radius=2.0):
+    """|h~_1(q)|^2 + |h~_2(q)|^2 for the continuous surface, h~(q) = integral d2r h~(r)
+    exp(-i q.r), done exactly tile by tile and multiplied by the smoothing factor.
+
+    The surface is the piecewise-linear interpolation of h~ over the tiles (h~ is affine on
+    each rhombus). On a periodic cell and a reciprocal vector q a constant added to h~ drops
+    out by itself, so nothing has to be subtracted.
+    """
+    r0, ei, ej, h0, gi, gj, area = arrays
+    q = np.asarray(q, dtype=float)
+    a, b = ei @ q, ej @ q
+    f0a, f0b, f1a, f1b = _f0(a), _f0(b), _f1(a), _f1(b)
+    weight = area * np.exp(-1j * (r0 @ q))
+    total = ((weight * f0a * f0b)[:, None] * h0 + (weight * f1a * f0b)[:, None] * gi
+             + (weight * f0a * f1b)[:, None] * gj).sum(axis=0)
+    total = total * smoothing_factor(float(np.hypot(*q)), radius)
+    return float((abs(total) ** 2).sum())
+
+
+def phason_spectrum(state, max_index=2, method="vertices", radius=2.0):
     """One sample of the fluctuation spectrum on a periodic cell.
 
-    Returns a list of {"m", "q", "q2", "power", "K"}: power = |S_1(q)|^2 + |S_2(q)|^2 of this
-    state and K = 2 N rho / (q2 power), the stiffness this single mode would give alone.
-    Average ``power`` over independent states before turning it into K
-    (``stiffness_from_power``).
+    method "vertices": plain sum over the vertices, S_j(q) = sum (h~_j - mean) exp(-i q.r);
+        power = |S_1|^2 + |S_2|^2 and K = 2 N rho / (q2 power).
+    method "surface": the interpolated surface smoothed with the kernel of Jeong and
+        Steinhardt 1993 (``surface_power``); K = 2 A / (q2 power). They report that the plain
+        sum gives the known constants only for |q| < 0.5 and the smoothed surface up to 1.5.
+
+    Returns a list of {"m", "q", "q2", "power", "K"}, K being what this single mode would give
+    alone. Average ``power`` over independent states before turning it into K
+    (``stiffness_from_power`` or ``stiffness_from_surface_power``).
     """
-    _, r, h = vertex_arrays(state)
-    h = h - h.mean(axis=0)
-    n = len(r)
-    rho = n / cell_area(state)
+    area = cell_area(state)
     out = []
+    if method == "vertices":
+        _, r, h = vertex_arrays(state)
+        h = h - h.mean(axis=0)
+        n = len(r)
+        scale = 2 * n * n / area
+    elif method == "surface":
+        arrays = surface_arrays(state)
+        scale = 2 * area
+    else:
+        raise ValueError(f"Unknown method {method!r}.")
     for m, q in small_wavevectors(state, max_index):
-        power = mode_power(h, r, q)
+        power = mode_power(h, r, q) if method == "vertices" else surface_power(arrays, q, radius)
         q2 = float(q @ q)
         out.append({"m": m, "q": (float(q[0]), float(q[1])), "q2": q2, "power": power,
-                    "K": 2 * n * rho / (q2 * power) if power > 0 else float("inf")})
+                    "K": scale / (q2 * power) if power > 0 else float("inf")})
     return out
+
+
+def stiffness_from_surface_power(q2, mean_power, area):
+    """K from the averaged power of one mode of the continuous surface: K = 2 A / (q^2 <power>)."""
+    return 2 * area / (q2 * mean_power)
 
 
 def stiffness_from_power(q2, mean_power, n_vertices, area):
