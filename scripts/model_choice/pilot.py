@@ -78,11 +78,10 @@ def flip_energy_change(state, c):
     if status is not DONE:
         return status, None, None
     before = _local_energy(state, plan[0])
-    state.apply_plan(c, plan)
+    _, c_new = state.flip(c)
     after = _local_energy(state, plan[0])
-    back = state.flip_plan(plan[2])
-    state.apply_plan(plan[2], back[1])
-    return status, after - before, plan[2]
+    state.flip(c_new)
+    return status, after - before, c_new
 
 
 class FourLevelSampler:
@@ -109,11 +108,10 @@ class FourLevelSampler:
             return name
         tiles = plan[0]
         before = _local_energy(state, tiles)
-        state.apply_plan(c, plan)
+        _, c_new = state.flip(c)
         d = _local_energy(state, tiles) - before
         if d > 0 and self.rng.random() >= self._boltz[d]:
-            back = state.flip_plan(plan[2])
-            state.apply_plan(plan[2], back[1])
+            state.flip(c_new)
             self.counts["THERMAL"] += 1
             return "THERMAL"
         self.energy += d

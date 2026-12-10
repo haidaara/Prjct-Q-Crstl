@@ -65,7 +65,7 @@ def enumerate_group(start, limit=2_000_000):
             status, d, c_new = flip_energy_change(state, c)
             if status is not FlipStatus.DONE:
                 continue
-            state.apply_plan(c, state.flip_plan(c)[1])
+            state.flip(c)
             new = key_of(state)
             moves += 1
             if new not in energies:
@@ -75,7 +75,7 @@ def enumerate_group(start, limit=2_000_000):
                     raise RuntimeError("more states than the limit")
             else:
                 assert energies[new] == e + d, "energy is not a function of the state"
-            state.apply_plan(c_new, state.flip_plan(c_new)[1])
+            state.flip(c_new)
     return energies, moves
 
 
