@@ -1,0 +1,62 @@
+PASS cell-199: 199 of 199 tiles found at their centres
+PASS cell-199: 199 of 199 tiles found at the centre of a repeat
+PASS cell-199: 796 of 796 points just inside an edge pick their own tile
+PASS cell-199: 796 of 796 edge midpoints pick the lowest serial of the tiles that hold them
+PASS cell-199: 199 of 199 vertices found at their own position
+PASS cell-199: 25 flips by hand, then 10000 Monte Carlo flips at T = 2
+PASS cell-199: live indicator says "Screen = engine after move 39797 (checksum df08d0e6)"
+PASS cell-199: after 10025 flips: faces on screen = engine (199 tiles)
+PASS cell-199: after 10025 flips: checksum on screen df08d0e6 = engine df08d0e6
+PASS cell-199: after 10025 flips: 199 vertex statuses on screen = engine
+PASS cell-199: after 10025 flips: 54 red edges and energy 54 on screen = engine
+PASS cell-199 (after the flips): 199 of 199 tiles found at their centres
+PASS cell-199 (after the flips): 199 of 199 tiles found at the centre of a repeat
+PASS cell-199 (after the flips): 796 of 796 points just inside an edge pick their own tile
+PASS cell-199 (after the flips): 796 of 796 edge midpoints pick the lowest serial of the tiles that hold them
+PASS cell-199 (after the flips): 199 of 199 vertices found at their own position
+PASS cell-199: page opened from disk has no engine
+PASS cell-199: saved run of 39797 events replays to the recorded final state (df08d0e6)
+PASS cell-199: replay indicator says "End of run: screen = recorded final state (checksum df08d0e6)"
+PASS cell-199: stepping back and forth at move 19898 gives the same screen state
+PASS cell-1364: 1364 of 1364 tiles found at their centres
+PASS cell-1364: 1364 of 1364 tiles found at the centre of a repeat
+PASS cell-1364: 5456 of 5456 points just inside an edge pick their own tile
+PASS cell-1364: 5456 of 5456 edge midpoints pick the lowest serial of the tiles that hold them
+PASS cell-1364: 1364 of 1364 vertices found at their own position
+PASS cell-1364: 25 flips by hand, then 10000 Monte Carlo flips at T = 1.5
+PASS cell-1364: live indicator says "Screen = engine after move 42643 (checksum c6187cdc)"
+PASS cell-1364: after 10025 flips: faces on screen = engine (1364 tiles)
+PASS cell-1364: after 10025 flips: checksum on screen c6187cdc = engine c6187cdc
+PASS cell-1364: after 10025 flips: 1364 vertex statuses on screen = engine
+PASS cell-1364: after 10025 flips: 302 red edges and energy 302 on screen = engine
+PASS cell-1364 (after the flips): 1364 of 1364 tiles found at their centres
+PASS cell-1364 (after the flips): 1364 of 1364 tiles found at the centre of a repeat
+PASS cell-1364 (after the flips): 5456 of 5456 points just inside an edge pick their own tile
+PASS cell-1364 (after the flips): 5456 of 5456 edge midpoints pick the lowest serial of the tiles that hold them
+PASS cell-1364 (after the flips): 1364 of 1364 vertices found at their own position
+PASS cell-1364: page opened from disk has no engine
+PASS cell-1364: saved run of 42643 events replays to the recorded final state (c6187cdc)
+PASS cell-1364: replay indicator says "End of run: screen = recorded final state (checksum c6187cdc)"
+PASS cell-1364: stepping back and forth at move 21321 gives the same screen state
+PASS reference-4406: 4406 of 4406 tiles found at their centres
+PASS reference-4406: 17624 of 17624 points just inside an edge pick their own tile
+PASS reference-4406: 17624 of 17624 edge midpoints pick the lowest serial of the tiles that hold them
+PASS reference-4406: a point outside the patch picks nothing
+PASS reference-4406: 4582 of 4582 vertices found at their own position
+PASS reference-4406: 25 flips by hand, then 10000 Monte Carlo flips at T = 1
+PASS reference-4406: live indicator says "Screen = engine after move 64167 (checksum f3d553da)"
+PASS reference-4406: after 10025 flips: faces on screen = engine (4406 tiles)
+PASS reference-4406: after 10025 flips: checksum on screen f3d553da = engine f3d553da
+PASS reference-4406: after 10025 flips: 4582 vertex statuses on screen = engine
+PASS reference-4406: after 10025 flips: 614 red edges and energy 614 on screen = engine
+PASS reference-4406 (after the flips): 4406 of 4406 tiles found at their centres
+PASS reference-4406 (after the flips): 17624 of 17624 points just inside an edge pick their own tile
+PASS reference-4406 (after the flips): 17624 of 17624 edge midpoints pick the lowest serial of the tiles that hold them
+PASS reference-4406 (after the flips): a point outside the patch picks nothing
+PASS reference-4406 (after the flips): 4582 of 4582 vertices found at their own position
+PASS reference-4406: page opened from disk has no engine
+PASS reference-4406: saved run of 64167 events replays to the recorded final state (f3d553da)
+PASS reference-4406: replay indicator says "End of run: screen = recorded final state (checksum f3d553da)"
+PASS reference-4406: stepping back and forth at move 32083 gives the same screen state
+PASS no page errors (0)
+All L1 acceptance checks passed.

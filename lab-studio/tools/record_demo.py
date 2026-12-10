@@ -1,0 +1,67 @@
+"""Record the demonstration run that the lab preview replays (no Python needed to watch it).
+
+Cell of 199 tiles in its lowest state (2 mismatches). Three moves by hand first:
+1. a flip that costs +2 (two new mismatches appear),
+2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect),
+3. the flip that undoes the first move's partner, then Monte Carlo trials at T = 1.0 and a short
+   stretch at T = 0.4. Every decision is the engine's (src/lab/session.py).
+
+    python lab-studio/tools/record_demo.py [--out lab-studio/runs/demo-cell-199.json]
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parents[1]
+ROOT = LAB.parent
+sys.path.insert(0, str(ROOT))
+
+from src.lab.session import LabSession, open_source  # noqa: E402
+from src.lattice.json_io import provenance  # noqa: E402
+from src.lattice.state import FlipStatus  # noqa: E402
+
+
+def cost_of(lab, v):
+    """Energy change of a hand flip at v, found by trying it on a copy of the state."""
+    trial = LabSession(lab.state.copy(), seed=0)
+    return trial.click(v)["dE"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--out", default=str(LAB / "runs" / "demo-cell-199.json"))
+    parser.add_argument("--seed", type=int, default=2026)
+    args = parser.parse_args()
+    lab = LabSession(open_source("cell-199", ROOT), name="cell-199", seed=args.seed, temperature=1.0)
+    st = lab.state
+    flippable = [v for v in st.slot_vert if st.flip_plan(v)[0] is FlipStatus.DONE]
+    far = [v for v in flippable if cost_of(lab, v) == 2]
+    # the first +2 flip (from the middle of the list) that has a free neighbour: a hexagon
+    # sharing a tile edge with it whose flip then costs nothing
+    for v in far[len(far) // 2:] + far[:len(far) // 2]:
+        probe = LabSession(st.copy(), seed=0)
+        first = probe.click(v)
+        near = set(m[0] for m in first["moves"])
+        for s in list(near):
+            near.update(probe.state.neighbours(s))
+        free = [w for w in probe.state.slot_vert
+                if probe.state.flip_plan(w)[0] is FlipStatus.DONE and w != tuple(first["new_vertex"])
+                and near & set(probe.state.vert_tiles[w]) and cost_of(probe, w) == 0]
+        if free:
+            lab.click(v)
+            lab.click(free[0])
+            break
+    else:
+        raise SystemExit("No +2 flip with a free neighbour found.")
+    lab.trials_batch(2400, temperature=1.0)
+    lab.trials_batch(900, temperature=0.4)
+    run = lab.run_record(provenance(seeds=[args.seed], model="four-level, lab teaching sampler",
+                                    note="demonstration run for the lab preview (record_demo.py)"))
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(run, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(run['events'])} events, final energy {lab.energy}, tally {dict(lab.tally)} -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()

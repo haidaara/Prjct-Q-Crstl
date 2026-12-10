@@ -1,0 +1,68 @@
+# Lab stage L1: acceptance test record (10 December 2026)
+
+Plan (rev 211, lab stages table), stage L1: "The picking tests of the panel criteria pass on
+all tiles. After 10,000 flips the state on screen equals the engine's state. A saved run
+replays to the same final state." All three are met.
+
+Run: `node lab-studio/tools/check-lab.cjs` (Node 22, Playwright with Chromium, Python 3.13),
+log `docs/lab/logs/check_lab.log`: **61 of 61 checks pass**. Engine tests:
+`python -m pytest tests/lab -q`, log `docs/lab/logs/unit_tests.log`: **12 passed** (31 s).
+
+## 1. Picking on all tiles
+
+On the 199-tile and 1,364-tile cells and the 4,406-tile reference patch, before and after
+10,000 flips:
+
+| Check (panel criteria, "Explore the plane") | Result |
+|---|---|
+| every tile is found at its centre | 199/199, 1,364/1,364, 4,406/4,406 |
+| every tile is found at its centre in a repeat of the cell | 199/199, 1,364/1,364 |
+| a point 1e-4 inside each of a tile's four edges picks that tile | 796/796, 5,456/5,456, 17,624/17,624 |
+| a point exactly on an edge picks the lowest serial of the tiles that hold it (the studio's tie rule) | same counts |
+| a point outside the open patch picks nothing | yes |
+| every vertex is found at its own position (the click target of a flip) | 199/199, 1,364/1,364, 4,582/4,582 |
+
+## 2. After 10,000 flips the screen equals the engine
+
+On each of the three tilings: 25 flips by hand, then Monte Carlo trials through the page until
+10,000 flips were made (T = 2.0, 1.5 and 1.0; 39,797, 42,643 and 64,167 events). Then the
+page's own state was compared with the engine's snapshot:
+
+| Compared | Result |
+|---|---|
+| all tile faces (lowest corner and families of every serial) | equal on all three |
+| checksum (FNV-1a, computed separately in Python and in the page) | df08d0e6, c6187cdc, f3d553da on both sides |
+| status and tile count of every vertex (the dots) | equal: 199, 1,364, 4,582 vertices |
+| red edges and energy | equal: 54, 302, 614 |
+
+The page also does this comparison by itself while running: after each batch it compares its
+checksum with the engine's and shows "Screen = engine after move n".
+
+## 3. A saved run replays to the same final state
+
+Each of the three runs was saved (`/api/run`) and loaded into the page opened from disk with
+no engine. Played to the end, the screen reached the recorded final checksum on all three.
+Stepping back and forth at the middle of the run gives the same screen state. In Python,
+`replay_run` re-makes every move from the seed and compares 13 fields of every event; a run
+with one random number changed is caught (test `test_saved_run_replays_and_a_changed_record_is_caught`).
+
+## 4. Engine tests (tests/lab)
+
+- The energy change counted on the hexagon's nine edges equals a full recount after every
+  move, with M2's violation census and with the model choice pilot's independent acute/obtuse
+  rule (29 and 199 cells, reference patch, 3,000 trials each). No double or mixed violation.
+- Lowest states: 2 mismatches on the 199 and 1,364 cells, 0 on the reference patch.
+- Metropolis: dE <= 0 is always accepted and draws no number; dE > 0 is accepted exactly when
+  r < exp(-dE/T).
+- Forbidden flips occur only at short hexagons (one thick, two thin) with centre index 2 or 3.
+- A hand flip followed by its inverse restores the state and the energy.
+- A snapshot rebuilds the same state, slot order and vertex statuses.
+- The teaching sampler on the 11-tile cell at T = 1: mean energy 2.2999 over 20,000 sweeps
+  against the exact 2.30387 (0.20908 against 0.209442 per tile).
+
+## Not part of L1 (later stages)
+
+Arrows on the edges, index colours, perpendicular space, diffraction (L2); the validated
+sampler, histograms against exact weights, movie mode measured on haidar's computer (L3).
+Hover, wheel, drag and touch were exercised only in headless Chromium, not in Edge on haidar's
+computer.
