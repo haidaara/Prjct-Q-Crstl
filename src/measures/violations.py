@@ -17,10 +17,13 @@ The decoration of one tile is one bit: at which of its two like corners the doub
   s = 2 puts it at the top corner (bit 1). For a thick tile these are its two 72-degree
   corners, for a thin tile its two 144-degree corners.
 * The two single arrows are the edges at the opposite corner O. A single arrow points to the
-  end of its edge where its own tile has an acute angle: to O in a thick tile, away from O in
-  a thin one. With this choice two single arrows agree exactly when the two tiles are both
-  acute or both obtuse at the same end, which is de Bruijn's condition (lemma before his
-  Theorem 5.1) and the rule ``checks.single_arrow_violations`` of M1 uses.
+  end of its edge where its own tile has an obtuse angle, as drawn in Tang and Jaric's
+  Fig. 1(a) and de Bruijn's Fig. 1: away from O in a thick tile, to O in a thin one. Two
+  single arrows agree exactly when the two tiles are both acute or both obtuse at the same
+  end, which is de Bruijn's condition (lemma before his Theorem 5.1) and the rule
+  ``checks.single_arrow_violations`` of M1 uses. (Until 10 December 2026 this module pointed
+  the single arrow to the acute end; reversing every single arrow changes no count, because
+  a mixed pair is a violation either way.)
 
 ``source="index"`` reads the bit from the vertex index, as the four-level model does. There a
 double or mixed violation cannot occur, and the single count is the energy of Tang and Jaric's
@@ -71,9 +74,10 @@ def arrow_on_edge(state, serial, edge, bit):
         return "D", ("low" if at_base else "high")
     # the edge touches the opposite corner O: low end when the apex is the top corner
     o_end = "low" if at_base else "high"
+    # single arrow: to the obtuse end, which is O in a thin tile and the other end in a thick one
     if is_thick(i, state.tile_j[serial]):
-        return "S", o_end
-    return "S", ("high" if o_end == "low" else "low")
+        return "S", ("high" if o_end == "low" else "low")
+    return "S", o_end
 
 
 def violation_census(state, source="index"):

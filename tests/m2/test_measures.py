@@ -220,7 +220,46 @@ def test_ground_state_of_a_cell(p, q):
     assert perp.window_report(state, "stored")["outside"] == 0
     report = perp.window_report(state, "minimax")
     assert report["outside"] == 0 and report["excess"] < 0
+    centres = clusters.c_cluster_centres(state)
     assert clusters.c_cluster_density(state)["ratio"] <= 1.0
+    if len(state.faces) < clusters.CLUSTER_TILES:
+        assert centres == []            # the 11-tile cell cannot hold a 13-tile cluster
+
+
+def test_c_clusters_have_thirteen_different_tiles():
+    """Independent review of M2, F1: on a small cell the template must not reuse tiles."""
+    for p, q in ((1, 1), (2, 1), (3, 2), (5, 3)):
+        state = make_approximant(p, q)
+        for centre in clusters.c_cluster_centres(state):
+            sets = []
+            for core, sides in clusters.TEMPLATES:
+                keys = clusters._present(state, centre, core)
+                if keys is None:
+                    continue
+                for side in sides:
+                    keys = keys + next(k for k in (clusters._present(state, centre, f) for f in side) if k)
+                sets.append(set(keys))
+            assert any(len(k) == 13 for k in sets)
+    assert clusters.c_cluster_centres(make_approximant(1, 1)) == []
+
+
+def test_single_arrow_points_to_the_obtuse_end(reference):
+    """Tang and Jaric 1990 Fig. 1(a), de Bruijn 1981 Fig. 1 (References note 14)."""
+    seen = 0
+    for edge, tiles in reference.edge_tiles.items():
+        low, family = edge
+        high = tuple(c + (k == family) for k, c in enumerate(low))
+        for serial in tiles:
+            kind, head = violations.arrow_on_edge(reference, serial, edge,
+                                                  violations.tile_bit(reference, serial))
+            if kind != "S":
+                continue
+            corner = reference.tile_corners[serial].index(low if head == "low" else high)
+            thick = is_thick(reference.tile_i[serial], reference.tile_j[serial])
+            # thick: 108 degrees at corners 1 and 2; thin: 144 degrees at corners 0 and 3
+            assert (corner in (1, 2)) == thick
+            seen += 1
+    assert seen > 8000
 
 
 def test_every_shift_set_gives_an_ideal_cut_with_two_mismatches():
@@ -354,12 +393,24 @@ def test_local_strain_whole_patch_and_pore(reference):
 
 def test_strain_field_of_a_cell_averages_to_zero():
     state = scramble(make_approximant(8, 5), 20, seed=2)
-    field = perp.strain_field(state, radius=1000.0, spacing=1000.0, min_cover=0.0)
-    (_, strain, _), = field
-    assert perp.strain_norm(strain) < 1e-12
+    everything, _ = perp.mean_tile_strain(state, range(len(state.tile_base)))
+    cell = perp.strain_from_periods(state.periods)
+    assert max(abs(everything[a][b] - cell[a][b]) for a in range(2) for b in range(2)) < 1e-12
     field = perp.strain_field(state, radius=4.0)
     assert len(field) > 4 and all(s is not None for _, s, _ in field)
     assert max(perp.strain_norm(s) for _, s, _ in field) > 0.05       # a scrambled cell has local slopes
+
+
+def test_local_strain_refuses_a_disc_wider_than_half_the_cell():
+    """One image per tile is used, so a disc above half the shortest side would miss tiles
+    (independent review of M2, F2)."""
+    state = make_approximant(3, 2)
+    r = perp.cell_matrix(state.periods)
+    shortest = min((r[0][k] ** 2 + r[1][k] ** 2) ** 0.5 for k in range(2))
+    (_, strain, cover), = perp.local_strain(state, [(0.0, 0.0)], 0.49 * shortest)
+    assert strain is not None and 0.9 < cover < 1.1
+    with pytest.raises(ValueError):
+        perp.local_strain(state, [(0.0, 0.0)], 0.51 * shortest)
 
 
 # ------------------------------------------------------------------ Fourier
