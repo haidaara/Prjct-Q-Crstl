@@ -82,29 +82,88 @@ def is_closed(state, vertex):
     return True
 
 
+def side_of_edge(state, serial, edge):
+    """+1 or -1: on which side of the edge (low, family) the tile lies, from integers alone.
+
+    The tile with families (a, b) on an edge of family a extends from it along +e_b or -e_b.
+    The side is the sign of the cross product of e_a with that direction; the sign of
+    e_a x e_b is + when (b - a) mod 5 is 1 or 2 (a mirror of the picture flips every sign).
+    """
+    low, family = edge
+    i, j = state.tile_i[serial], state.tile_j[serial]
+    other = j if family == i else i
+    corner = state.tile_corners[serial].index(low)
+    bit = (corner & 1) if other == i else (corner >> 1)
+    direction = 1 - 2 * bit
+    return direction if (other - family) % 5 in (1, 2) else -direction
+
+
+def check_fan(state, vertex):
+    """At a closed vertex the tiles form one ring: each ray is shared by two tiles, and walking
+    from tile to tile across the rays visits every tile once."""
+    rays = {}
+    for serial in state.vert_tiles[vertex]:
+        k = state.tile_corners[serial].index(vertex)
+        for ray in ((state.tile_i[serial], 1 - 2 * (k & 1)), (state.tile_j[serial], 1 - (k & 2))):
+            rays.setdefault(ray, []).append(serial)
+    assert all(len(t) == 2 for t in rays.values()), f"vertex {vertex}: a ray without two tiles"
+    tiles = state.vert_tiles[vertex]
+    seen, frontier = {tiles[0]}, [tiles[0]]
+    while frontier:
+        current = frontier.pop()
+        for pair in rays.values():
+            if current in pair:
+                for other in pair:
+                    if other not in seen:
+                        seen.add(other)
+                        frontier.append(other)
+    assert len(seen) == len(tiles) == len(rays), f"vertex {vertex}: the tiles do not form one ring"
+
+
 def check_edge_to_edge(state):
     """Edge-to-edge contact without overlap, from the integers alone.
 
-    Every edge carries one or two tiles; a vertex whose edges all carry two tiles has angle
-    sum exactly 360 degrees; any other vertex has less. In a periodic cell every edge carries
-    two tiles and vertices = tiles, edges = 2 x tiles (Euler on the torus).
+    Every edge carries one or two tiles, and two tiles on an edge lie on opposite sides of
+    it. A vertex whose edges all carry two tiles has angle sum exactly 360 degrees and its
+    tiles form one ring; any other vertex has less than 360 degrees. In a periodic cell
+    without pores every edge carries two tiles and vertices = tiles, edges = 2 x tiles
+    (Euler on the torus), and no tile meets its own image.
     """
+    whole = state.periods is not None and all(state.tile_present)
     for edge, tiles in state.edge_tiles.items():
         assert 1 <= len(tiles) <= 2, f"edge {edge} carries {len(tiles)} tiles"
-        if state.periods is not None:
-            assert len(tiles) == 2, f"open edge {edge} in a periodic cell"
+        if len(tiles) == 2:
+            assert side_of_edge(state, tiles[0], edge) != side_of_edge(state, tiles[1], edge), \
+                f"tiles {tiles} lie on the same side of edge {edge} (overlap)"
+        elif whole:
+            raise AssertionError(f"open edge {edge} in a periodic cell")
+    if state.periods is not None:
+        for serial in range(len(state.tile_base)):
+            if state.tile_present[serial]:
+                assert len(set(state.tile_corners[serial])) == 4, "a tile meets its own image"
     for vertex in state.slot_vert:
         total = angle_sum(state, vertex)
         if is_closed(state, vertex):
             assert total == 10, f"closed vertex {vertex} has angle sum {total} x 36 degrees"
+            check_fan(state, vertex)
         else:
             assert total < 10, f"open vertex {vertex} has angle sum {total} x 36 degrees"
-    if state.periods is not None:
+    if whole:
         assert state.n_vertices == state.n_tiles, "vertices != tiles in a periodic cell"
         assert len(state.edge_tiles) == 2 * state.n_tiles, "edges != 2 x tiles in a periodic cell"
-        for serial in range(len(state.tile_base)):
-            if state.tile_present[serial]:
-                assert len(set(state.tile_corners[serial])) == 4, "a tile meets its own image"
+
+
+def validate_import(state):
+    """What a loader runs before it hands out a state. Raises ValueError.
+
+    One lift (no two vertices differing by a multiple of (1,1,1,1,1)), and edge-to-edge
+    contact without overlap. A file that fails is refused, not repaired.
+    """
+    check_single_lift(state)
+    try:
+        check_edge_to_edge(state)
+    except AssertionError as error:
+        raise ValueError(f"Not a valid tiling: {error}") from None
 
 
 def orientation_counts(state):
@@ -157,6 +216,10 @@ def hexagon_census(state):
 def vertex_type_census(state):
     """Closed vertices by (edges, double arrows). Needs a four-level tiling.
 
+    A vertex is named by these two numbers only. Different rings of tiles with the same two
+    numbers get the same name, so this census cannot tell a Penrose star from a foreign star
+    that happens to share them. The census by full rings belongs to M2.
+
     A double arrow sits on every edge that ends at a vertex of index 1 or 4 (de Bruijn 1981,
     Sec. 5; Baake and Grimm pp. 298-299).
     """
@@ -205,25 +268,18 @@ def check_single_lift(state):
     vector projects to zero, but the tile then no longer shares its corners with its
     neighbours. Two different stored vertices that differ by a multiple of (1,1,1,1,1) would
     be drawn on the same point: that is the signature, and it needs no positions.
-    In a periodic cell the same fault leaves open edges, which the cell must not have.
+    In a periodic cell the same fault leaves open edges, which ``check_edge_to_edge`` refuses.
     """
-    if state.periods is None:
-        seen = {}
-        for vertex in state.slot_vert:
-            key = tuple(x - vertex[0] for x in vertex)
-            other = seen.setdefault(key, vertex)
-            if other != vertex:
-                raise ValueError(
-                    f"Vertices {other} and {vertex} differ by a multiple of (1,1,1,1,1): "
-                    "the tiles do not lie in one lift. The file is refused, not repaired.")
-    else:
-        for edge, tiles in state.edge_tiles.items():
-            if len(tiles) != 2:
-                raise ValueError(f"Edge {edge} of a periodic cell carries {len(tiles)} tile(s).")
-        if not all(state.tile_present):
-            return
-        if state.n_vertices != state.n_tiles:
-            raise ValueError("A periodic cell must have as many vertices as tiles.")
+    if state.periods is not None:
+        return
+    seen = {}
+    for vertex in state.slot_vert:
+        key = tuple(x - vertex[0] for x in vertex)
+        other = seen.setdefault(key, vertex)
+        if other != vertex:
+            raise ValueError(
+                f"Vertices {other} and {vertex} differ by a multiple of (1,1,1,1,1): "
+                "the tiles do not lie in one lift. The file is refused, not repaired.")
 
 
 def edge_kinds(state):
@@ -248,4 +304,5 @@ def edge_kinds(state):
 
 def full_check(state):
     check_tables(state)
+    check_single_lift(state)
     check_edge_to_edge(state)
