@@ -158,6 +158,9 @@ async function compareWithM2(page, label, expectRed) {
       await page.fill("#temp", "3");
       await page.selectOption("#speed", {index: (await page.$$eval("#speed option", o => o.length)) - 1});
       await page.click("#play"); await page.waitForTimeout(3000); await page.click("#play");
+      // wait for the pause to finish: the panel of the move on screen can already be shown
+      // while the batch the engine made ahead is still on its way
+      await page.evaluate(() => window.qlab.settle());
       await page.waitForFunction(() => window.qlab.panel && window.qlab.panel.n === window.qlab.model.nEvents - 1, null, {timeout: 20000}).catch(() => {});
       const r = await page.evaluate(() => ({n: window.qlab.panel.n, screen: window.qlab.model.nEvents, asof: window.qlab.panelText().asof}));
       const eng = await getJSON(base + "api/panels");

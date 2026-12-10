@@ -197,7 +197,7 @@
     return best;
   }
   let outsideSet = new Set();
-  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false;
+  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false, noDots = false;
 
   function setMode(next) {
     mode = next;
@@ -264,7 +264,8 @@
   function begin(ev) { current = {ev, stage: 0}; refresh(); }
   function advance() {
     const ev = current.ev;
-    current.stage = current.stage === 0 && ev.cube ? 1 : 2;
+    // only a flip that is carried out (and then kept or undone) has a trial stage to show
+    current.stage = current.stage === 0 && ev.moves ? 1 : 2;
     if (current.stage === 2) commit(ev);
     refresh();
   }
@@ -286,8 +287,10 @@
     if (!playing) return;
     const dt = Math.min(0.25, (now - lastTime) / 1000); lastTime = now;
     const speed = Number($("speed").value), skip = $("skip").checked;
-    if (mode === "live" && queue.length < Math.max(4, speed) && !inflight)
-      fetchTrials(Math.min(5000, Math.max(1, Math.ceil(speed * (skip ? 1.2 : 0.4))))).catch(showError);
+    // Keep the engine at most about 0.15 s of moves ahead of the screen, so a pause or a new
+    // temperature takes effect at once (settle() shows what is already made).
+    if (mode === "live" && queue.length < Math.max(4, speed * 0.15) && !inflight)
+      fetchTrials(Math.min(2000, Math.max(1, Math.ceil(speed * 0.15 * (skip ? 3 : 1))))).catch(showError);
     if (mode === "replay" && cursor >= run.events.length && finished()) { play(false); refresh(); return; }
     if (speed <= 3) {
       stageClock += dt;
@@ -476,7 +479,7 @@
   // (low corner, high corner). The page does not decide any direction.
   const EDGE_ENDS = [[0, 1], [1, 2], [3, 2], [0, 3]];
   const ARROW_ZOOM = 26, REPEAT_ALPHA = 0.3;
-  const showArrows = () => $("show-arrows").checked && model && model.hasArrows && cam.z >= ARROW_ZOOM;
+  const showArrows = () => $("show-arrows").checked && model && model.hasArrows && cam.z >= ARROW_ZOOM && !noDots;
   function drawArrows(list, ox, oy) {
     // chevrons of at most about 10 pixels, whatever the zoom
     const s = Math.min(0.1, 10 / cam.z), gap = s * 0.55, halo = new Path2D(), single = new Path2D(), double = new Path2D();
@@ -549,6 +552,11 @@
         }
         ctx.setLineDash([5, 4]); ctx.strokeStyle = "#fff3ba"; ctx.lineWidth = 2; ctx.stroke(tp); ctx.setLineDash([]);
       }
+    }
+    // Second pass, after every repeat's tiles: lines and marks, so no faded repeat paints over
+    // a red edge on the cell's border.
+    for (const [ox, oy, main] of copies) {
+      ctx.globalAlpha = main ? 1 : REPEAT_ALPHA;
       // mismatches (red); during a trial the hexagon's own edges show the trial values
       const red = new Path2D(), hidden = trialTiles ? new Set(ev.mismatch_before.map(ekey)) : null;
       for (const [k, [a, b]] of model.mis) {
@@ -584,7 +592,7 @@
           return [poly, c, codes];
         }), ox, oy);
       }
-      if (cam.z >= 9) {
+      if (cam.z >= 9 && !noDots) {
         const byIndex = $("dots").value === "index", r = Math.max(2.2, Math.min(byIndex ? 8 : 5.5, cam.z * 0.085));
         if (byIndex) {
           // vertex index colours (L2); the number itself is written when zoomed in
@@ -615,7 +623,7 @@
         }
       }
       // vertices outside their window in perpendicular space (L2, from the engine's panel)
-      if ($("show-outside").checked && outsideSet.size) {
+      if ($("show-outside").checked && outsideSet.size && !noDots) {
         const r = Math.max(4, Math.min(9, cam.z * 0.14)), ring = new Path2D();
         for (const kk of outsideSet) {
           const entry = model.vertices.get(kk);
@@ -646,7 +654,7 @@
       }
     }
     ctx.globalAlpha = 1;
-    if (model.pp) {
+    if (model.pp && !noDots) {
       // the fundamental cell: the parallelogram spanned by the two plane periods
       const [[ax, ay], [bx, by]] = model.pp, cell = new Path2D();
       trace(cell, [[0, 0], [ax, ay], [ax + bx, ay + by], [bx, by]], 0, 0);
@@ -809,7 +817,8 @@
     const X = t => 30 + (w - 36) * t / tMax, Y = e => h - 14 - (h - 22) * e / eMax;
     cctx.strokeStyle = "#2a4d55"; cctx.beginPath(); cctx.moveTo(30, 6); cctx.lineTo(30, h - 14); cctx.lineTo(w - 6, h - 14); cctx.stroke();
     cctx.fillStyle = "#9fb8b4"; cctx.font = "10px Segoe UI, sans-serif";
-    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves`, w - 90, h - 2);
+    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); const sweeps = model.trials / Math.max(1, model.vertices.size);
+    cctx.textAlign = "right"; cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves (trials and hand flips) · ${sweeps.toFixed(2)} sweeps`, w - 6, h - 2); cctx.textAlign = "left";
     cctx.strokeStyle = "#ffd85e"; cctx.lineWidth = 1.5; cctx.beginPath();
     pts.forEach(([t, e], k) => { if (k) cctx.lineTo(X(t), Y(pts[k - 1][1])); k ? cctx.lineTo(X(t), Y(e)) : cctx.moveTo(X(t), Y(e)); });
     cctx.lineTo(X(model.nEvents), Y(model.energy)); cctx.stroke();
@@ -1042,7 +1051,59 @@
       return {flips: model.flips - start, checksum: model.checksum(), sync: $("sync").textContent};
     },
     flipByHand: v => flipByHand(v),
-    undo: () => undo(), redo: () => redo(),
+    undo: () => undo(), redo: () => redo(), settle: () => settle(),
+    queued: () => queue.length,
+    clearMarks() { current = null; selected = null; hover = null; refresh(); },
+    toScreen: (x, y) => G.project(cam, x, y), get dpr() { return dpr; },
+    // Paint check: the canvas pixel at every red edge's midpoint is red and the pixel at every
+    // tile centre has its tile's colour (main copy, on screen, away from the border).
+    paintAudit() {
+      current = null; selected = null; hover = null;
+      const W = map.width, H = map.height;
+      const grab = () => ctx.getImageData(0, 0, W, H).data;
+      const hex = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
+      const near = (p, q, tol) => p.every((v, k) => Math.abs(v - q[k]) <= tol);
+      // the pixels within one device pixel of a point (an antialiased 2 px line may straddle it)
+      const around = (img, x, y) => {
+        const [sx, sy] = G.project(cam, x, y);
+        if (sx < 8 || sy < 8 || sx > cam.w - 8 || sy > cam.h - 8) return null;
+        const cx = Math.round(sx * dpr), cy = Math.round(sy * dpr), out = [];
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const i = ((cy + dy) * W + cx + dx) * 4; out.push([img[i], img[i + 1], img[i + 2]]);
+        }
+        return out;
+      };
+      const out = {red: 0, redOk: 0, tiles: 0, tilesOk: 0, dots: 0, dotsOk: 0, firstBad: null};
+      noDots = true; draw(); let img = grab(); noDots = false;
+      for (const [a, b] of model.mis.values()) {
+        const ps = around(img, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); if (!ps) continue;
+        out.red++; if (ps.some(p => near(p, hex(COL.red), 30))) out.redOk++; else out.firstBad ??= ["red", ps[4]];
+      }
+      // a tile centre closer to a red line than the line's half width plus 2 px is not judged
+      // (at small zoom a 2 px line can cover the centre of a thin tile)
+      const lw = Math.max(2, Math.min(5, cam.z * 0.07)) / 2 + 2;
+      const segs = [...model.mis.values()].map(([a, b]) => [G.project(cam, a[0], a[1]), G.project(cam, b[0], b[1])]);
+      const segDist = ([x, y], [[ax, ay], [bx, by]]) => {
+        const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+        return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+      };
+      out.skipped = 0;
+      for (const t of model.tiles) {
+        if (!t.present) continue;
+        const ps = around(img, t.c[0], t.c[1]); if (!ps) continue;
+        const sc = G.project(cam, t.c[0], t.c[1]);
+        if (segs.some(seg => segDist(sc, seg) < lw)) { out.skipped++; continue; }
+        const want = hex(COL[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")]);
+        out.tiles++; if (near(ps[4], want, 12)) out.tilesOk++; else out.firstBad ??= ["tile", t.s, ps[4], want];
+      }
+      draw(); img = grab();
+      if (cam.z >= 9) for (const v of model.vertices.values()) {
+        if (v.st !== 0) continue;
+        const ps = around(img, v.p[0], v.p[1]); if (!ps) continue;
+        out.dots++; if (near(ps[4], hex(COL.can), 30)) out.dotsOk++; else out.firstBad ??= ["dot", v.v, ps[4]];
+      }
+      return out;
+    },
     get undoDepth() { return undoStack.length; }, get redoDepth() { return redoStack.length; },
     get panel() { return panel; },
     lookAt(x, y, z) { cam.x = x; cam.y = y; if (z) cam.z = z; userMoved = true; schedule(); },

@@ -91,8 +91,8 @@ error). Applied here:
   already made on the screen, then ask for the panels of that state. The panel cache now keys on
   the screen's move, so "the state on screen" is only said when true. New check: after Pause the
   screen, the engine and the panels are at the same move.
-- A4-A6: a forbidden pick's middle stage says "Would-be flip, not allowed" and names the index
-  the centre would get; the mismatch text says "the hexagon's nine edges (six on its outline,
+- A4-A6: a forbidden pick skips the trial stage (L1's choice, merged from L1 1f78744; the
+  decision panel still names the index the centre would get); the mismatch text says "the hexagon's nine edges (six on its outline,
   three inside)"; the new centre is shown as old centre + the cube's signs, with the stored cell
   image in small type.
 - A8: the sync line says "last checked at move N".
@@ -109,4 +109,6 @@ error). Applied here:
 Not applied, passed on for weighing: A9 (paint checks on canvas pixels), A11 (slimmer event
 format and new event kinds before L3), A12 (one arrow per edge by default), and the part B ideas.
 
-Checks after these changes: check-l2 79/79, check-lab 85/85.
+Checks after these changes: check-l2 79/79, check-lab 85/85. After merging L1 1f78744 (its own
+review fixes, paint checks, sweeps on the energy axis, 0.15 s prefetch): check-l2 79/79,
+check-lab 105/105, pytest tests/lab 33.
