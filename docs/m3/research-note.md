@@ -36,7 +36,7 @@ The note is written so that Sections 1 to 6 can become the thesis section "The e
 
 ## 2. How the published simulations chose the energy
 
-| | Tang and Jaric 1990 (four-vertex) | Strandburg and Dressel 1990 | Transported arrows (9 December prototype) | This project, benchmark |
+| | Tang and Jaric 1990 (four-vertex) | Strandburg and Dressel 1990 | Transported arrows (Bodini, Fernique, Regnault; our reading, 9 December prototype) | This project, benchmark |
 |---|---|---|---|---|
 | single (SS)- | 1 | 1 | 1 | 1 |
 | double (DD)- | infinite | 1 (also run at infinity and at 0) | 1 | infinite |
@@ -46,10 +46,13 @@ The note is written so that Sections 1 to 6 can become the thesis section "The e
 | boundaries | periodic cells, 76 to 3,571 tiles, 2 forced mismatches | periodic cells, 94 to 1,686 tiles, 4 forced | fixed outline | periodic cells; fixed outline for obstacle work |
 | open edges | none exist | none exist | not counted | cost nothing |
 
-Sources: [B] note 01 for the first two columns; the third column is our own prototype, whose rule (energy =
-number of mismatched edges, the decoration travels with the tile) the plan takes from Bodini, Fernique and
-Regnault, "Crystallization by stochastic flips". That paper is not in the brain map and was not reopened here,
-so the column describes the prototype, not the paper [I]. [C] First-flip counts: Section 7. [B] Strandburg and Dressel report that with eps_d = infinity the low-temperature energy, the first
+Sources: [B] note 01 for the first two columns. Third column: [B] Bodini, Fernique and Regnault,
+"Quasicrystallization by stochastic flips" (HAL hal-00436517; read in full by the References thread, note 17):
+a decoration is a function on the tile boundary, a flip translates the tiles so the decoration travels with
+them (their footnote 1 names Penrose arrows), E = number of mismatches, fixed boundary. The paper does not say
+how a mismatch is counted and has no Penrose numbers; counting one per bad shared edge with the three kinds of
+Eq. 2.1 is our reading [I], and the first-flip costs are our own counts with nothing published to compare with.
+[C] First-flip counts: Section 7. [B] Strandburg and Dressel report that with eps_d = infinity the low-temperature energy, the first
 specific-heat peak and the h fluctuations are unchanged: below T of about 1 the two 1990 models are the same
 model in practice, which is one more reason to take the four-vertex model as the common ground.
 
