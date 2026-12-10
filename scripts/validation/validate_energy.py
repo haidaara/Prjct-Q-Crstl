@@ -7,6 +7,8 @@ Checks:
 3) MC drift (internal + ground-truth recompute with fresh model)
 
 """
+import argparse
+import random
 import sys
 import copy
 from pathlib import Path
@@ -51,14 +53,14 @@ def check_convention(tiling_data) -> bool:
     return False
 
 
-def check_mc_drift(tiling_data, steps: int = 100) -> bool:
+def check_mc_drift(tiling_data, steps: int = 100, *, seed: int = 123, temperature: float = 0.8) -> bool:
     print("\n3) MC drift (internal + ground truth)")
     t = copy.deepcopy(tiling_data)
     _, energy_model, flip_engine = setup_simulation_components()
 
     mc = MonteCarloEngine(
+        temperature=temperature,
         config={
-            "temperature": 0.5,
             "base_steps": steps,
             "neighborhood_radius": 3,
             "verify_energy": True,
@@ -66,6 +68,7 @@ def check_mc_drift(tiling_data, steps: int = 100) -> bool:
         },
         energy_model=energy_model,
         flip_engine=flip_engine,
+        rng=random.Random(seed),
     )
     mc.initialize_energy(t)
     stats = mc.run_sweep(t, steps=steps, debug_mode=True)
@@ -80,7 +83,7 @@ def check_mc_drift(tiling_data, steps: int = 100) -> bool:
     print(f"   MC internal max drift: {internal_max:.6f}")
     print(f"   True final drift:      {final_drift:.6f}")
 
-    if final_drift < 1e-3:
+    if max(internal_max, final_drift) < 1e-3:
         print("   PASS: drift contained")
         return True
     print("   FAIL: drift detected")
@@ -88,11 +91,20 @@ def check_mc_drift(tiling_data, steps: int = 100) -> bool:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tiling", default="data/processed/penrose_tiling_energy_initialized.json")
+    parser.add_argument("--steps", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument("--temperature", type=float, default=0.8)
+    args = parser.parse_args()
+    if args.steps < 1:
+        parser.error("--steps must be positive")
     print("ENERGY ENGINE VALIDATOR")
     print("=" * 60)
 
-    tiling = load_tiling()
-    checks = [check_determinism(tiling), check_convention(tiling), check_mc_drift(tiling, steps=100)]
+    tiling = load_tiling(args.tiling)
+    checks = [check_determinism(tiling), check_convention(tiling),
+              check_mc_drift(tiling, args.steps, seed=args.seed, temperature=args.temperature)]
     if all(checks):
         print("\nALL PHYSICS CHECKS PASSED.")
         sys.exit(0)

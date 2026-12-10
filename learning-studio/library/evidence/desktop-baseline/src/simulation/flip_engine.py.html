@@ -1,0 +1,498 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>flip_engine.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>flip_engine.py</h1><pre><span id="L1"># src/simulation/flip_engine.py</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">Penrose phason flip engine with robust physical constraints</span>
+<span id="L4">Consistent neighborhood radius handling (Radius 3)</span>
+<span id="L5">&quot;&quot;&quot;</span>
+<span id="L6"></span>
+<span id="L7">import math</span>
+<span id="L8">import numpy as np</span>
+<span id="L9">from typing import Dict, List, Set, Tuple, Any, Optional</span>
+<span id="L10">from collections import defaultdict, Counter</span>
+<span id="L11">import itertools</span>
+<span id="L12"></span>
+<span id="L13">class FlipEngine:</span>
+<span id="L14">    def __init__(self, vertex_classifier, energy_model, verbose=False): </span>
+<span id="L15">        self.classifier = vertex_classifier</span>
+<span id="L16">        self.energy_model = energy_model</span>
+<span id="L17">        self.L = None</span>
+<span id="L18">        self.tolerance_relative = 1e-4</span>
+<span id="L19">        self.tolerance_absolute = 1e-6</span>
+<span id="L20">        self.verbose = verbose</span>
+<span id="L21">    </span>
+<span id="L22">    def _rebuild_adjacency_global(self, tiling_data: Dict) -&gt; None:</span>
+<span id="L23">        &quot;&quot;&quot;</span>
+<span id="L24">        Global Adjacency Rebuild.</span>
+<span id="L25">        Recomputes the entire graph topology from scratch based on current geometry.</span>
+<span id="L26">        </span>
+<span id="L27">        Improvements over standard rebuild:</span>
+<span id="L28">        1. Deterministic: Neighbor lists are sorted.</span>
+<span id="L29">        2. Hygienic: &#x27;removed&#x27; tiles are explicitly cleared.</span>
+<span id="L30">        3. ID Discipline: Uses list index as canonical ID.</span>
+<span id="L31">        4. Geometry Safety: Detects non-manifold edges (shared by &gt;2 tiles).</span>
+<span id="L32">        &quot;&quot;&quot;</span>
+<span id="L33">        tiles = tiling_data[&quot;tiles&quot;]</span>
+<span id="L34">        edge_to_tiles = defaultdict(list)</span>
+<span id="L35">        </span>
+<span id="L36">        # --- PASS 1: Build Geometry Map (Active Tiles Only) ---</span>
+<span id="L37">        for idx, tile in enumerate(tiles):</span>
+<span id="L38">            # Enforce ID discipline: The index is the ID.</span>
+<span id="L39">            if tile.get(&quot;id&quot;) != idx:</span>
+<span id="L40">                tile[&quot;id&quot;] = idx</span>
+<span id="L41">            </span>
+<span id="L42">            # if tile.get(&quot;removed&quot;, False):</span>
+<span id="L43">            #     continue</span>
+<span id="L44"></span>
+<span id="L45">            vertices = tile[&quot;vertices&quot;]</span>
+<span id="L46">            for i in range(4):</span>
+<span id="L47">                # Normalize edge to ensure direction-independence</span>
+<span id="L48">                p1, p2 = vertices[i], vertices[(i + 1) % 4]</span>
+<span id="L49">                edge = self._normalize_edge(p1, p2)</span>
+<span id="L50">                edge_to_tiles[edge].append(idx)</span>
+<span id="L51"></span>
+<span id="L52">        # --- PASS 2: Reconstruct Graph (All Tiles) ---</span>
+<span id="L53">        adjacency_graph = {}</span>
+<span id="L54">        </span>
+<span id="L55">        for idx, tile in enumerate(tiles):</span>
+<span id="L56">            # Case A: Removed Tile -&gt; WIPE EVERYTHING</span>
+<span id="L57">            if tile.get(&quot;removed&quot;, False):</span>
+<span id="L58">                tile[&quot;neighbors&quot;] = []</span>
+<span id="L59">                tile[&quot;neighbors_full&quot;] = []</span>
+<span id="L60">                adjacency_graph[str(idx)] = []</span>
+<span id="L61">                continue</span>
+<span id="L62"></span>
+<span id="L63">            # Case B: Active Tile -&gt; Rebuild from map</span>
+<span id="L64">            full_neighbors = set()</span>
+<span id="L65">            active_neighbors = set()</span>
+<span id="L66"></span>
+<span id="L67">            vertices = tile[&quot;vertices&quot;]</span>
+<span id="L68">            for i in range(4):</span>
+<span id="L69">                p1, p2 = vertices[i], vertices[(i + 1) % 4]</span>
+<span id="L70">                edge = self._normalize_edge(p1, p2)</span>
+<span id="L71"></span>
+<span id="L72">                connected_indices = edge_to_tiles.get(edge, [])</span>
+<span id="L73"></span>
+<span id="L74">                if self.verbose and len(connected_indices) &gt; 2:</span>
+<span id="L75">                    print(f&quot;   WARN: Edge {edge} shared by {len(connected_indices)} tiles: {connected_indices}&quot;)</span>
+<span id="L76"></span>
+<span id="L77">                for neighbor_idx in connected_indices:</span>
+<span id="L78">                    if neighbor_idx == idx:</span>
+<span id="L79">                        continue</span>
+<span id="L80"></span>
+<span id="L81">                    # neighbors_full sees everything (including removed tiles)</span>
+<span id="L82">                    full_neighbors.add(neighbor_idx)</span>
+<span id="L83"></span>
+<span id="L84">                    # neighbors excludes removed tiles (active-only graph)</span>
+<span id="L85">                    if not tiles[neighbor_idx].get(&quot;removed&quot;, False):</span>
+<span id="L86">                        active_neighbors.add(neighbor_idx)</span>
+<span id="L87"></span>
+<span id="L88">            # Determinism: sort both lists</span>
+<span id="L89">            sorted_neighbors = sorted(active_neighbors)</span>
+<span id="L90">            sorted_neighbors_full = sorted(full_neighbors)</span>
+<span id="L91"></span>
+<span id="L92">            # Update both fields</span>
+<span id="L93">            tile[&quot;neighbors&quot;] = sorted_neighbors</span>
+<span id="L94">            tile[&quot;neighbors_full&quot;] = sorted_neighbors_full</span>
+<span id="L95"></span>
+<span id="L96">            # adjacency_graph remains the active-only graph</span>
+<span id="L97">            adjacency_graph[str(idx)] = sorted_neighbors</span>
+<span id="L98"></span>
+<span id="L99"></span>
+<span id="L100">        tiling_data[&quot;adjacency_graph&quot;] = adjacency_graph</span>
+<span id="L101"></span>
+<span id="L102">        # --- DEBUG: adjacency health check (high signal, low spam) ---</span>
+<span id="L103">        if getattr(self, &quot;verbosity&quot;, 0) &gt;= 2:</span>
+<span id="L104">            n_tiles = len(tiles)</span>
+<span id="L105">            n_keys = len(adjacency_graph)</span>
+<span id="L106">            n_removed = sum(1 for t in tiles if t.get(&quot;removed&quot;, False))</span>
+<span id="L107">        </span>
+<span id="L108">            if n_keys != n_tiles:</span>
+<span id="L109">                missing = [i for i in range(n_tiles) if str(i) not in adjacency_graph][:15]</span>
+<span id="L110">                print(</span>
+<span id="L111">                    f&quot;[ADJ-ERR] adjacency_graph keys={n_keys}/{n_tiles} removed={n_removed} &quot;</span>
+<span id="L112">                    f&quot;missing_keys(sample)={missing}&quot;,</span>
+<span id="L113">                    flush=True,</span>
+<span id="L114">                )</span>
+<span id="L115">            else:</span>
+<span id="L116">                # Optional: only print occasionally if you want (comment this out if too chatty)</span>
+<span id="L117">                print(</span>
+<span id="L118">                    f&quot;[ADJ-OK] adjacency_graph keys={n_keys}/{n_tiles} removed={n_removed}&quot;,</span>
+<span id="L119">                    flush=True,</span>
+<span id="L120">                )</span>
+<span id="L121">        </span>
+<span id="L122"></span>
+<span id="L123"></span>
+<span id="L124">    def compute_edge_length(self, tiling_data: Dict) -&gt; float:</span>
+<span id="L125">        &quot;&quot;&quot;Compute Penrose edge length from tiling data&quot;&quot;&quot;</span>
+<span id="L126">        if self.L is not None:</span>
+<span id="L127">            return self.L</span>
+<span id="L128">        </span>
+<span id="L129">        edge_lengths = []</span>
+<span id="L130">        for tile in tiling_data[&quot;tiles&quot;][:200]:</span>
+<span id="L131">            vertices = tile[&quot;vertices&quot;]</span>
+<span id="L132">            for i in range(4):</span>
+<span id="L133">                v1 = np.array(vertices[i], dtype=np.float64)</span>
+<span id="L134">                v2 = np.array(vertices[(i + 1) % 4], dtype=np.float64)</span>
+<span id="L135">                length = np.linalg.norm(v2 - v1)</span>
+<span id="L136">                if length &gt; 0.1:</span>
+<span id="L137">                    edge_lengths.append(length)</span>
+<span id="L138">        </span>
+<span id="L139">        edge_lengths = np.array(edge_lengths)</span>
+<span id="L140">        if len(edge_lengths) == 0:</span>
+<span id="L141">            self.L = 1.0</span>
+<span id="L142">        else:</span>
+<span id="L143">            self.L = float(np.median(edge_lengths))</span>
+<span id="L144">        return self.L</span>
+<span id="L145">    </span>
+<span id="L146">    def find_flippable_hexagons(self, tiling_data: Dict) -&gt; List[List[int]]:</span>
+<span id="L147">        &quot;&quot;&quot;Find flippable hexagons using EDGE-BASED detection&quot;&quot;&quot;</span>
+<span id="L148">        self.compute_edge_length(tiling_data)</span>
+<span id="L149">        </span>
+<span id="L150">        edge_to_tiles = defaultdict(set)</span>
+<span id="L151">        for tile_id, tile in enumerate(tiling_data[&quot;tiles&quot;]):</span>
+<span id="L152">            if tile.get(&quot;removed&quot;, False) or not tile.get(&quot;flippable&quot;, True):</span>
+<span id="L153">                continue</span>
+<span id="L154">            vertices = tile[&quot;vertices&quot;]</span>
+<span id="L155">            for i in range(4):</span>
+<span id="L156">                edge = self._normalize_edge(vertices[i], vertices[(i + 1) % 4])</span>
+<span id="L157">                edge_to_tiles[edge].add(tile_id)</span>
+<span id="L158">        </span>
+<span id="L159">        clusters = []</span>
+<span id="L160">        visited = set()</span>
+<span id="L161">        </span>
+<span id="L162">        # Build connectivity</span>
+<span id="L163">        tile_neighbors = defaultdict(set)</span>
+<span id="L164">        for edge, tiles in edge_to_tiles.items():</span>
+<span id="L165">            if len(tiles) == 2:</span>
+<span id="L166">                t1, t2 = list(tiles)</span>
+<span id="L167">                tile_neighbors[t1].add(t2)</span>
+<span id="L168">                tile_neighbors[t2].add(t1)</span>
+<span id="L169">        </span>
+<span id="L170">        # Find triangles</span>
+<span id="L171">        for tile_id in tile_neighbors:</span>
+<span id="L172">            for n1 in tile_neighbors[tile_id]:</span>
+<span id="L173">                if n1 &lt;= tile_id: continue</span>
+<span id="L174">                for n2 in tile_neighbors[tile_id]:</span>
+<span id="L175">                    if n2 &lt;= n1: continue</span>
+<span id="L176">                    if n2 in tile_neighbors[n1]:</span>
+<span id="L177">                        cluster = tuple(sorted([tile_id, n1, n2]))</span>
+<span id="L178">                        if cluster not in visited:</span>
+<span id="L179">                            if self._verify_hexagon_structure(cluster, tiling_data, edge_to_tiles):</span>
+<span id="L180">                                clusters.append(list(cluster))</span>
+<span id="L181">                                visited.add(cluster)</span>
+<span id="L182">        return clusters</span>
+<span id="L183"></span>
+<span id="L184">    def capture_state(self, tile_ids, tiling_data):</span>
+<span id="L185">        &quot;&quot;&quot;</span>
+<span id="L186">        Capture state for undo. </span>
+<span id="L187">        Accepts specific tile_ids (e.g., the energy calculation region).</span>
+<span id="L188">        &quot;&quot;&quot;</span>
+<span id="L189">        # If passed a list/set of specific IDs (like from MC engine), use those.</span>
+<span id="L190">        # Otherwise calculate neighborhood (legacy behavior fallback).</span>
+<span id="L191">        if (isinstance(tile_ids, list) or isinstance(tile_ids, set)) and len(tile_ids) &gt; 3:</span>
+<span id="L192">             affected_tiles = set(tile_ids)</span>
+<span id="L193">        else:</span>
+<span id="L194">             affected_tiles = self._get_k_ring_neighborhood(tile_ids, tiling_data, k=3)</span>
+<span id="L195"></span>
+<span id="L196">        undo_info = {</span>
+<span id="L197">            &quot;tile_states&quot;: {},</span>
+<span id="L198">            &quot;adjacency_graph&quot;: {},</span>
+<span id="L199">            &quot;captured_ids&quot;: list(affected_tiles)</span>
+<span id="L200">        }</span>
+<span id="L201">        </span>
+<span id="L202">        for tile_id in affected_tiles:</span>
+<span id="L203">            tile = tiling_data[&quot;tiles&quot;][tile_id]</span>
+<span id="L204">            undo_info[&quot;tile_states&quot;][tile_id] = {</span>
+<span id="L205">                &quot;type&quot;: tile[&quot;type&quot;],</span>
+<span id="L206">                &quot;vertex_class&quot;: tile.get(&quot;vertex_class&quot;),</span>
+<span id="L207">                &quot;local_energy&quot;: tile.get(&quot;local_energy&quot;),</span>
+<span id="L208">                &quot;phason_energy&quot;: tile.get(&quot;phason_energy&quot;),</span>
+<span id="L209">                &quot;neighbors&quot;: tile.get(&quot;neighbors&quot;, [])[:],</span>
+<span id="L210">                &quot;neighbors_full&quot;: tile.get(&quot;neighbors_full&quot;, [])[:],</span>
+<span id="L211">                &quot;vertices&quot;: [v[:] for v in tile[&quot;vertices&quot;]],</span>
+<span id="L212">                &quot;center&quot;: tile[&quot;center&quot;][:],</span>
+<span id="L213">                &quot;flippable&quot;: tile.get(&quot;flippable&quot;, True),</span>
+<span id="L214">                &quot;growth_status&quot;: tile.get(&quot;growth_status&quot;, &quot;ungrown&quot;)</span>
+<span id="L215">            }</span>
+<span id="L216">        </span>
+<span id="L217">        # Copy adjacency for affected tiles</span>
+<span id="L218">        for tile_id in affected_tiles:</span>
+<span id="L219">            key = str(tile_id)</span>
+<span id="L220">            if key in tiling_data[&quot;adjacency_graph&quot;]:</span>
+<span id="L221">                undo_info[&quot;adjacency_graph&quot;][key] = tiling_data[&quot;adjacency_graph&quot;][key][:]</span>
+<span id="L222">        </span>
+<span id="L223">        return undo_info</span>
+<span id="L224">    </span>
+<span id="L225">    def restore_state(self, undo_info, tiling_data):</span>
+<span id="L226">        &quot;&quot;&quot;Restore state from undo&quot;&quot;&quot;</span>
+<span id="L227">        # Restore tiles</span>
+<span id="L228">        for tile_id, state in undo_info[&quot;tile_states&quot;].items():</span>
+<span id="L229">            tile = tiling_data[&quot;tiles&quot;][tile_id]</span>
+<span id="L230">            for key, value in state.items():</span>
+<span id="L231">                tile[key] = value</span>
+<span id="L232">        </span>
+<span id="L233">        # If the flip attempt performed a global rebuild, we MUST rebuild globally again</span>
+<span id="L234">        # after restoring tile geometry; otherwise we leave neighbors/graph inconsistent.</span>
+<span id="L235">        did_rebuild = bool(tiling_data.get(&quot;_flip_did_global_rebuild&quot;, False))</span>
+<span id="L236">        </span>
+<span id="L237">        if did_rebuild:</span>
+<span id="L238">            # Reconstruct neighbors + adjacency from the restored geometry</span>
+<span id="L239">            self._rebuild_adjacency_global(tiling_data)</span>
+<span id="L240">        else:</span>
+<span id="L241">            # Lightweight restore path (used when apply_flip failed before rebuild)</span>
+<span id="L242">            for key, neighbors in undo_info[&quot;adjacency_graph&quot;].items():</span>
+<span id="L243">                tiling_data[&quot;adjacency_graph&quot;][key] = neighbors</span>
+<span id="L244">        </span>
+<span id="L245">        # Clear cache for a safety neighborhood (energies depend on neighbors)</span>
+<span id="L246">        if hasattr(self.energy_model, &quot;clear_cache&quot;):</span>
+<span id="L247">            self.energy_model.clear_cache(tile_ids=list(undo_info[&quot;tile_states&quot;].keys()))</span>
+<span id="L248"></span>
+<span id="L249"></span>
+<span id="L250"></span>
+<span id="L251">    def apply_flip(self, cluster_ids: List[int], tiling_data: Dict) -&gt; bool:</span>
+<span id="L252">        &quot;&quot;&quot;Apply phason flip&quot;&quot;&quot;</span>
+<span id="L253">        # Track whether we performed a full adjacency rebuild in this attempt</span>
+<span id="L254">        tiling_data[&quot;_flip_did_global_rebuild&quot;] = False</span>
+<span id="L255"></span>
+<span id="L256">        if len(cluster_ids) != 3:</span>
+<span id="L257">            return False</span>
+<span id="L258"></span>
+<span id="L259">        </span>
+<span id="L260">        L = self.compute_edge_length(tiling_data)</span>
+<span id="L261">        eps_len = self._get_tolerance(L)</span>
+<span id="L262">        eps_cross = self._get_tolerance(L * L)</span>
+<span id="L263">        </span>
+<span id="L264">        # Determine affected region (Radius 3 for physics)</span>
+<span id="L265">        affected_tiles = self._get_k_ring_neighborhood(cluster_ids, tiling_data, k=3)</span>
+<span id="L266">        edge_to_tiles, tile_to_edges = self._build_edge_maps(affected_tiles, tiling_data)</span>
+<span id="L267">        </span>
+<span id="L268">        # 1. Analyze Hexagon Structure</span>
+<span id="L269">        cluster_edges = []</span>
+<span id="L270">        for tile_id in cluster_ids: cluster_edges.extend(tile_to_edges[tile_id])</span>
+<span id="L271">        edge_counts = Counter(cluster_edges)</span>
+<span id="L272">        boundary_edges = [edge for edge, count in edge_counts.items() if count == 1]</span>
+<span id="L273">        internal_edges = [edge for edge, count in edge_counts.items() if count == 2]</span>
+<span id="L274">        </span>
+<span id="L275">        if len(boundary_edges) != 6 or len(internal_edges) != 3: return False</span>
+<span id="L276">        </span>
+<span id="L277">        boundary_cycle = self._trace_boundary_cycle(boundary_edges)</span>
+<span id="L278">        if len(boundary_cycle) != 6: return False</span>
+<span id="L279">        </span>
+<span id="L280">        interior_vertex = self._find_interior_vertex(internal_edges, L, eps_len)</span>
+<span id="L281">        if interior_vertex is None: return False</span>
+<span id="L282">        </span>
+<span id="L283">        connected_indices = []</span>
+<span id="L284">        for i, vertex in enumerate(boundary_cycle):</span>
+<span id="L285">            if abs(self._distance(vertex, interior_vertex) - L) &lt; 0.01 * L:</span>
+<span id="L286">                connected_indices.append(i)</span>
+<span id="L287">        </span>
+<span id="L288">        if len(connected_indices) != 3: return False</span>
+<span id="L289">        </span>
+<span id="L290">        is_even_parity = all(i % 2 == 0 for i in connected_indices)</span>
+<span id="L291">        is_odd_parity = all(i % 2 == 1 for i in connected_indices)</span>
+<span id="L292">        if not (is_even_parity or is_odd_parity): return False</span>
+<span id="L293">        </span>
+<span id="L294">        target_indices = [1, 3, 5] if is_even_parity else [0, 2, 4]</span>
+<span id="L295">        target_vertices = [boundary_cycle[i] for i in target_indices]</span>
+<span id="L296">        new_interior = self._compute_new_interior(target_vertices, L)</span>
+<span id="L297">        if new_interior is None: return False</span>
+<span id="L298">        if self._distance(new_interior, interior_vertex) &lt; 0.1 * L: return False</span>
+<span id="L299">        </span>
+<span id="L300">        V = boundary_cycle</span>
+<span id="L301">        if is_even_parity:</span>
+<span id="L302">            raw_rhombi = [[new_interior, V[1], V[2], V[3]], [new_interior, V[3], V[4], V[5]], [new_interior, V[5], V[0], V[1]]]</span>
+<span id="L303">        else:</span>
+<span id="L304">            raw_rhombi = [[new_interior, V[0], V[1], V[2]], [new_interior, V[2], V[3], V[4]], [new_interior, V[4], V[5], V[0]]]</span>
+<span id="L305">            </span>
+<span id="L306">        new_rhombi_vertices = [self._order_vertices_clockwise(verts) for verts in raw_rhombi]</span>
+<span id="L307">        </span>
+<span id="L308">        for vertices in new_rhombi_vertices:</span>
+<span id="L309">            if not self._verify_rhombus(vertices, L, eps_len, eps_cross): return False</span>
+<span id="L310">            </span>
+<span id="L311">        old_centers = [np.mean(tiling_data[&quot;tiles&quot;][tid][&quot;vertices&quot;], axis=0) for tid in cluster_ids]</span>
+<span id="L312">        new_centers = [np.mean(verts, axis=0) for verts in new_rhombi_vertices]</span>
+<span id="L313">        best_perm, _ = self._find_best_permutation(old_centers, new_centers)</span>
+<span id="L314">        </span>
+<span id="L315">        # Apply updates</span>
+<span id="L316">        for i, tile_id in enumerate(cluster_ids):</span>
+<span id="L317">            tile = tiling_data[&quot;tiles&quot;][tile_id]</span>
+<span id="L318">            rhombus_idx = best_perm[i]</span>
+<span id="L319">            tile[&quot;vertices&quot;] = new_rhombi_vertices[rhombus_idx]</span>
+<span id="L320">            tile[&quot;center&quot;] = new_centers[rhombus_idx].tolist()</span>
+<span id="L321">            tile[&quot;type&quot;] = self._determine_tile_type(tile[&quot;vertices&quot;])</span>
+<span id="L322">            </span>
+<span id="L323">        # ---------------------------------------------------------</span>
+<span id="L324">        # CRITICAL FIX: Replaced local updates with Global Rebuild</span>
+<span id="L325">        # ---------------------------------------------------------</span>
+<span id="L326">        self._rebuild_adjacency_global(tiling_data)</span>
+<span id="L327">        tiling_data[&quot;_flip_did_global_rebuild&quot;] = True</span>
+<span id="L328">        # ---------------------------------------------------------</span>
+<span id="L329">        </span>
+<span id="L330">        # CRITICAL: Recompute energy for the affected radius 3 region</span>
+<span id="L331">        # (Neighbors are now correct, so this calculation is safe)</span>
+<span id="L332">        self._recompute_energy_for_region(affected_tiles, tiling_data)</span>
+<span id="L333">        </span>
+<span id="L334">        return True</span>
+<span id="L335">    def _recompute_energy_for_region(self, tile_ids: Set[int], tiling_data: Dict):</span>
+<span id="L336">        &quot;&quot;&quot;Recompute energy for affected region, invalidating caches for 4-ring&quot;&quot;&quot;</span>
+<span id="L337">        # Get 4-ring neighborhood for cache invalidation (Safety margin)</span>
+<span id="L338">        four_ring = self._get_k_ring_neighborhood(list(tile_ids), tiling_data, k=4)</span>
+<span id="L339">        </span>
+<span id="L340">        # Clear cache for 4-ring</span>
+<span id="L341">        if hasattr(self.energy_model, &quot;clear_cache&quot;):</span>
+<span id="L342">            self.energy_model.clear_cache(tile_ids=list(four_ring))</span>
+<span id="L343"></span>
+<span id="L344">        </span>
+<span id="L345">        # Recompute for original region (3-ring)</span>
+<span id="L346">        for tile_id in tile_ids:</span>
+<span id="L347">            tile = tiling_data[&quot;tiles&quot;][tile_id]</span>
+<span id="L348">            if not tile.get(&quot;removed&quot;, False):</span>
+<span id="L349">                self.energy_model.compute_local_energy(tile_id, tiling_data)</span>
+<span id="L350"></span>
+<span id="L351">    def _get_k_ring_neighborhood(self, tile_ids: List[int], tiling_data: Dict, k: int = 3) -&gt; Set[int]:</span>
+<span id="L352">        &quot;&quot;&quot;Get tiles within k steps&quot;&quot;&quot;</span>
+<span id="L353">        neighborhood = set(tile_ids)</span>
+<span id="L354">        frontier = set(tile_ids)</span>
+<span id="L355">        for _ in range(k):</span>
+<span id="L356">            new_frontier = set()</span>
+<span id="L357">            for tile_id in frontier:</span>
+<span id="L358">                neighbors = tiling_data[&quot;adjacency_graph&quot;].get(str(tile_id), [])</span>
+<span id="L359">                for n in neighbors:</span>
+<span id="L360">                    nid = int(n) if isinstance(n, str) else n</span>
+<span id="L361">                    if nid not in neighborhood:</span>
+<span id="L362">                        new_frontier.add(nid)</span>
+<span id="L363">            neighborhood.update(new_frontier)</span>
+<span id="L364">            frontier = new_frontier</span>
+<span id="L365">        return neighborhood</span>
+<span id="L366">    </span>
+<span id="L367">    # Backward compatibility wrapper</span>
+<span id="L368">    def _get_two_ring_neighborhood(self, tile_ids: List[int], tiling_data: Dict) -&gt; Set[int]:</span>
+<span id="L369">        return self._get_k_ring_neighborhood(tile_ids, tiling_data, k=2)</span>
+<span id="L370"></span>
+<span id="L371"></span>
+<span id="L372">    def _verify_hexagon_structure(self, cluster, tiling_data, edge_to_tiles):</span>
+<span id="L373">        all_edges = []</span>
+<span id="L374">        for tile_id in cluster:</span>
+<span id="L375">            tile = tiling_data[&quot;tiles&quot;][tile_id]</span>
+<span id="L376">            vertices = tile[&quot;vertices&quot;]</span>
+<span id="L377">            for i in range(4):</span>
+<span id="L378">                edge = self._normalize_edge(vertices[i], vertices[(i + 1) % 4])</span>
+<span id="L379">                all_edges.append(edge)</span>
+<span id="L380">        edge_counts = Counter(all_edges)</span>
+<span id="L381">        boundary = sum(1 for c in edge_counts.values() if c==1)</span>
+<span id="L382">        internal = sum(1 for c in edge_counts.values() if c==2)</span>
+<span id="L383">        if boundary != 6 or internal != 3: return False</span>
+<span id="L384">        </span>
+<span id="L385">        # Check center vertex</span>
+<span id="L386">        internal_edges = [e for e, c in edge_counts.items() if c==2]</span>
+<span id="L387">        vertex_counts = Counter()</span>
+<span id="L388">        for e in internal_edges:</span>
+<span id="L389">            vertex_counts[e[0]] += 1</span>
+<span id="L390">            vertex_counts[e[1]] += 1</span>
+<span id="L391">        return len([v for v, c in vertex_counts.items() if c==3]) == 1</span>
+<span id="L392"></span>
+<span id="L393">    def _normalize_edge(self, v1, v2):</span>
+<span id="L394">        v1_t = tuple(round(float(x), 10) for x in v1)</span>
+<span id="L395">        v2_t = tuple(round(float(x), 10) for x in v2)</span>
+<span id="L396">        return tuple(sorted([v1_t, v2_t]))</span>
+<span id="L397"></span>
+<span id="L398">    def _get_tolerance(self, scale=1.0): return max(1e-6, abs(scale)*1e-4)</span>
+<span id="L399">    def _distance(self, v1, v2): return np.linalg.norm(np.array(v1)-np.array(v2))</span>
+<span id="L400">    def _trace_boundary_cycle(self, edges): </span>
+<span id="L401">        if not edges: return []</span>
+<span id="L402">        graph = defaultdict(set)</span>
+<span id="L403">        for u, v in edges:</span>
+<span id="L404">            graph[u].add(v); graph[v].add(u)</span>
+<span id="L405">        start = next((v for v, n in graph.items() if len(n)==2), None)</span>
+<span id="L406">        if not start: return []</span>
+<span id="L407">        cycle = [start]</span>
+<span id="L408">        curr, prev = start, None</span>
+<span id="L409">        for _ in range(6):</span>
+<span id="L410">            nxt = next((n for n in graph[curr] if n != prev), None)</span>
+<span id="L411">            if not nxt: return []</span>
+<span id="L412">            cycle.append(nxt)</span>
+<span id="L413">            prev, curr = curr, nxt</span>
+<span id="L414">        return cycle[:-1]</span>
+<span id="L415"></span>
+<span id="L416">    def _find_interior_vertex(self, edges, L, eps):</span>
+<span id="L417">        cnt = Counter()</span>
+<span id="L418">        for u, v in edges: cnt[u]+=1; cnt[v]+=1</span>
+<span id="L419">        return next((list(v) for v, c in cnt.items() if c==3), None)</span>
+<span id="L420"></span>
+<span id="L421">    def _compute_new_interior(self, target_verts, L):</span>
+<span id="L422">        A, B, C = [np.array(v) for v in target_verts]</span>
+<span id="L423">        AB = B - A</span>
+<span id="L424">        d = np.linalg.norm(AB)</span>
+<span id="L425">        if d &gt; 2*L or d &lt; 1e-6: return None</span>
+<span id="L426">        h = np.sqrt(max(0, L*L - (d/2)**2))</span>
+<span id="L427">        M = (A+B)/2</span>
+<span id="L428">        perp = np.array([-AB[1], AB[0]]) if abs(AB[0]) &lt; abs(AB[1]) else np.array([AB[1], -AB[0]])</span>
+<span id="L429">        perp /= np.linalg.norm(perp)</span>
+<span id="L430">        P1, P2 = M + h*perp, M - h*perp</span>
+<span id="L431">        return P1.tolist() if abs(np.linalg.norm(P1-C)-L) &lt; abs(np.linalg.norm(P2-C)-L) else P2.tolist()</span>
+<span id="L432"></span>
+<span id="L433">    def _order_vertices_clockwise(self, verts):</span>
+<span id="L434">        pts = np.array(verts)</span>
+<span id="L435">        center = np.mean(pts, axis=0)</span>
+<span id="L436">        angles = np.arctan2(pts[:,1]-center[1], pts[:,0]-center[0])</span>
+<span id="L437">        return pts[np.argsort(-angles)].tolist()</span>
+<span id="L438"></span>
+<span id="L439">    def _verify_rhombus(self, verts, L, eps_len, eps_cross):</span>
+<span id="L440">        if len(verts) != 4: return False</span>
+<span id="L441">        v = [np.array(x) for x in verts]</span>
+<span id="L442">        for i in range(4):</span>
+<span id="L443">            if abs(np.linalg.norm(v[(i+1)%4]-v[i])-L) &gt; eps_len: return False</span>
+<span id="L444">        return True</span>
+<span id="L445"></span>
+<span id="L446">    def _find_best_permutation(self, old, new):</span>
+<span id="L447">        best_p, best_d = None, float(&#x27;inf&#x27;)</span>
+<span id="L448">        for p in itertools.permutations(range(3)):</span>
+<span id="L449">            d = sum(np.linalg.norm(new[p[i]]-old[i]) for i in range(3))</span>
+<span id="L450">            if d &lt; best_d: best_p, best_d = p, d</span>
+<span id="L451">        return best_p, best_d</span>
+<span id="L452"></span>
+<span id="L453">    def _determine_tile_type(self, verts):</span>
+<span id="L454">        if len(verts) &lt; 3: return &quot;THICK&quot;</span>
+<span id="L455">        v = [np.array(x) for x in verts]</span>
+<span id="L456">        min_a = 360</span>
+<span id="L457">        for i in range(4):</span>
+<span id="L458">            v1, v2 = v[(i-1)%4]-v[i], v[(i+1)%4]-v[i]</span>
+<span id="L459">            n1, n2 = np.linalg.norm(v1), np.linalg.norm(v2)</span>
+<span id="L460">            if n1&lt;1e-6 or n2&lt;1e-6: continue</span>
+<span id="L461">            a = math.degrees(math.acos(np.clip(np.dot(v1, v2)/(n1*n2), -1, 1)))</span>
+<span id="L462">            min_a = min(min_a, a)</span>
+<span id="L463">        return &quot;THIN&quot; if abs(min_a-36)&lt;5 else &quot;THICK&quot;</span>
+<span id="L464"></span>
+<span id="L465">    def _build_edge_maps(self, tids, data):</span>
+<span id="L466">        e2t, t2e = defaultdict(set), defaultdict(set)</span>
+<span id="L467">        for tid in tids:</span>
+<span id="L468">            for i in range(4):</span>
+<span id="L469">                vs = data[&quot;tiles&quot;][tid][&quot;vertices&quot;]</span>
+<span id="L470">                e = self._normalize_edge(vs[i], vs[(i+1)%4])</span>
+<span id="L471">                e2t[e].add(tid); t2e[tid].add(e)</span>
+<span id="L472">        return e2t, t2e</span>
+<span id="L473"></span>
+<span id="L474">    def _update_edge_maps_after_flip(self, cids, t2e, e2t, data):</span>
+<span id="L475">        for tid in cids:</span>
+<span id="L476">            for e in t2e[tid]:</span>
+<span id="L477">                if tid in e2t[e]: e2t[e].remove(tid)</span>
+<span id="L478">                if not e2t[e]: del e2t[e]</span>
+<span id="L479">        for tid in cids:</span>
+<span id="L480">            new_es = set()</span>
+<span id="L481">            vs = data[&quot;tiles&quot;][tid][&quot;vertices&quot;]</span>
+<span id="L482">            for i in range(4):</span>
+<span id="L483">                e = self._normalize_edge(vs[i], vs[(i+1)%4])</span>
+<span id="L484">                e2t[e].add(tid); new_es.add(e)</span>
+<span id="L485">            t2e[tid] = new_es</span>
+<span id="L486"></span>
+<span id="L487">    def _update_adjacency_from_edges(self, cids, aff, e2t, data):</span>
+<span id="L488">        adj = data[&quot;adjacency_graph&quot;]</span>
+<span id="L489">        for tid in aff:</span>
+<span id="L490">            ns = set()</span>
+<span id="L491">            vs = data[&quot;tiles&quot;][tid][&quot;vertices&quot;]</span>
+<span id="L492">            for i in range(4):</span>
+<span id="L493">                e = self._normalize_edge(vs[i], vs[(i+1)%4])</span>
+<span id="L494">                if e in e2t:</span>
+<span id="L495">                    for oid in e2t[e]:</span>
+<span id="L496">                        if oid != tid: ns.add(oid)</span>
+<span id="L497">            adj[str(tid)] = list(ns)</span>
+<span id="L498">            data[&quot;tiles&quot;][tid][&quot;neighbors&quot;] = list(ns)</span></pre>

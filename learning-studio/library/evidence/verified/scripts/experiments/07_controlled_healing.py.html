@@ -1,0 +1,303 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>07_controlled_healing.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>07_controlled_healing.py</h1><pre><span id="L1">&quot;&quot;&quot;Seeded finite-annealing checks with a common, baseline-relative interior score.&quot;&quot;&quot;</span>
+<span id="L2"></span>
+<span id="L3">import argparse</span>
+<span id="L4">from copy import deepcopy</span>
+<span id="L5">import json</span>
+<span id="L6">from pathlib import Path</span>
+<span id="L7">import random</span>
+<span id="L8">from statistics import fmean</span>
+<span id="L9">import sys</span>
+<span id="L10">import tomllib</span>
+<span id="L11">from unittest.mock import patch</span>
+<span id="L12"></span>
+<span id="L13">import numpy as np</span>
+<span id="L14"></span>
+<span id="L15"></span>
+<span id="L16">ROOT = Path(__file__).resolve().parents[2]</span>
+<span id="L17">sys.path.insert(0, str(ROOT))</span>
+<span id="L18"></span>
+<span id="L19">from src.obstacle.obstacle_creator import ObstacleCreator, ObstacleSpec</span>
+<span id="L20">from src.obstacle_healing.experiment import _apply_flippable_mask</span>
+<span id="L21">from src.obstacle_healing.regions import select_measurement_tiles</span>
+<span id="L22">from src.simulation.mc_engine import MonteCarloEngine</span>
+<span id="L23">from src.tilings.penrose_p3 import PenroseTiling</span>
+<span id="L24">from src.utils.config import ConfigManager</span>
+<span id="L25">from src.utils.energy_utils import compute_total_energy_fresh</span>
+<span id="L26">from src.utils.script_utils import setup_simulation_components</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">PHASE_CONFIG = ROOT / &quot;configs/phase2_experiments.toml&quot;</span>
+<span id="L30">HEALING_CONFIG = ROOT / &quot;configs/obstacle_healing.toml&quot;</span>
+<span id="L31">SAMPLES = ROOT / &quot;data/sample_example&quot;</span>
+<span id="L32">EXCESS_CUTOFF = 0.01</span>
+<span id="L33"></span>
+<span id="L34"></span>
+<span id="L35">def load_settings():</span>
+<span id="L36">    with HEALING_CONFIG.open(&quot;rb&quot;) as stream:</span>
+<span id="L37">        return tomllib.load(stream)</span>
+<span id="L38"></span>
+<span id="L39"></span>
+<span id="L40">def load_samples():</span>
+<span id="L41">    paths = {</span>
+<span id="L42">        &quot;clean&quot;: &quot;processed/penrose_tiling_energy_initialized.json&quot;,</span>
+<span id="L43">        &quot;pores&quot;: &quot;obstacles/pores_density_0.1.json&quot;,</span>
+<span id="L44">        &quot;fixed_defects&quot;: &quot;obstacles/fixed_defects_density_0.1.json&quot;,</span>
+<span id="L45">    }</span>
+<span id="L46">    return {case: json.loads((SAMPLES / path).read_bytes()) for case, path in paths.items()}</span>
+<span id="L47"></span>
+<span id="L48"></span>
+<span id="L49">def is_mobile(tile):</span>
+<span id="L50">    return not tile.get(&quot;removed&quot;, False) and not tile.get(&quot;immobile&quot;, False)</span>
+<span id="L51"></span>
+<span id="L52"></span>
+<span id="L53">def scoring_regions(states, settings):</span>
+<span id="L54">    &quot;&quot;&quot;Use the same original interior IDs and fixed edge cohorts throughout a run.&quot;&quot;&quot;</span>
+<span id="L55">    regions = settings[&quot;regions&quot;]</span>
+<span id="L56">    native = [</span>
+<span id="L57">        set(select_measurement_tiles(</span>
+<span id="L58">            states[mode],</span>
+<span id="L59">            mode=mode,</span>
+<span id="L60">            inner=regions[&quot;annulus_inner&quot;],</span>
+<span id="L61">            outer=regions[&quot;annulus_outer&quot;],</span>
+<span id="L62">            relative_to_radius=regions[&quot;relative_to_obstacle_radius&quot;],</span>
+<span id="L63">            fixed_k=regions[&quot;fixed_k&quot;],</span>
+<span id="L64">        ))</span>
+<span id="L65">        for mode in (&quot;pores&quot;, &quot;fixed_defects&quot;)</span>
+<span id="L66">    ]</span>
+<span id="L67">    interior = sorted(</span>
+<span id="L68">        tile_id for tile_id in set.intersection(*native)</span>
+<span id="L69">        if all(</span>
+<span id="L70">            is_mobile(state[&quot;tiles&quot;][tile_id]) and len(state[&quot;tiles&quot;][tile_id][&quot;neighbors&quot;]) == 4</span>
+<span id="L71">            for state in states.values()</span>
+<span id="L72">        )</span>
+<span id="L73">    )</span>
+<span id="L74">    if not interior:</span>
+<span id="L75">        raise ValueError(&quot;The obstacle cases have no shared four-neighbor measurement sites&quot;)</span>
+<span id="L76">    return {</span>
+<span id="L77">        mode: {</span>
+<span id="L78">            &quot;interior&quot;: interior,</span>
+<span id="L79">            &quot;pore_rim&quot;: [</span>
+<span id="L80">                tile[&quot;id&quot;] for tile in state[&quot;tiles&quot;]</span>
+<span id="L81">                if is_mobile(tile) and tile.get(&quot;boundary_kind&quot;) == &quot;pore_edge&quot;</span>
+<span id="L82">            ],</span>
+<span id="L83">            &quot;outer_edge&quot;: [</span>
+<span id="L84">                tile[&quot;id&quot;] for tile in state[&quot;tiles&quot;]</span>
+<span id="L85">                if not tile.get(&quot;removed&quot;) and tile.get(&quot;is_outer_edge&quot;)</span>
+<span id="L86">            ],</span>
+<span id="L87">        }</span>
+<span id="L88">        for mode, state in states.items()</span>
+<span id="L89">    }</span>
+<span id="L90"></span>
+<span id="L91"></span>
+<span id="L92">def make_engine(state, active_ids, settings):</span>
+<span id="L93">    _apply_flippable_mask(state, active_ids)</span>
+<span id="L94">    _, energy, flip = setup_simulation_components(str(PHASE_CONFIG))</span>
+<span id="L95">    mc = MonteCarloEngine(</span>
+<span id="L96">        temperature=settings[&quot;damage&quot;][&quot;temperature&quot;],</span>
+<span id="L97">        energy_model=energy,</span>
+<span id="L98">        flip_engine=flip,</span>
+<span id="L99">        config={&quot;neighborhood_radius&quot;: settings[&quot;anneal&quot;][&quot;neighborhood_radius&quot;]},</span>
+<span id="L100">    )</span>
+<span id="L101">    mc.initialize_energy(state)</span>
+<span id="L102">    return mc</span>
+<span id="L103"></span>
+<span id="L104"></span>
+<span id="L105">def baseline_values(state):</span>
+<span id="L106">    return [</span>
+<span id="L107">        (tile[&quot;bulk_energy&quot;], tile[&quot;phason_energy&quot;], tuple(tile[&quot;center&quot;]))</span>
+<span id="L108">        for tile in state[&quot;tiles&quot;]</span>
+<span id="L109">    ]</span>
+<span id="L110"></span>
+<span id="L111"></span>
+<span id="L112">def measure(state, baseline, regions):</span>
+<span id="L113">    tiles = state[&quot;tiles&quot;]</span>
+<span id="L114">    result = {}</span>
+<span id="L115">    for region, ids in regions.items():</span>
+<span id="L116">        excess = [tiles[i][&quot;bulk_energy&quot;] - baseline[i][0] for i in ids]</span>
+<span id="L117">        phason = [tiles[i][&quot;phason_energy&quot;] - baseline[i][1] for i in ids]</span>
+<span id="L118">        result[region] = {</span>
+<span id="L119">            &quot;tiles&quot;: len(ids),</span>
+<span id="L120">            &quot;absolute_bulk_0p5&quot;: sum(tiles[i][&quot;bulk_energy&quot;] &gt; 0.5 for i in ids),</span>
+<span id="L121">            &quot;absolute_bulk_1p5&quot;: sum(tiles[i][&quot;bulk_energy&quot;] &gt; 1.5 for i in ids),</span>
+<span id="L122">            &quot;excess_flags&quot;: sum(value &gt; EXCESS_CUTOFF for value in excess),</span>
+<span id="L123">            &quot;mean_excess_bulk&quot;: fmean(excess) if excess else None,</span>
+<span id="L124">            &quot;mean_excess_phason&quot;: fmean(phason) if phason else None,</span>
+<span id="L125">        }</span>
+<span id="L126">    return result</span>
+<span id="L127"></span>
+<span id="L128"></span>
+<span id="L129">def verify_state(mc, state, baseline):</span>
+<span id="L130">    fresh = compute_total_energy_fresh(mc.energy_model, state)</span>
+<span id="L131">    drift = abs(fresh - mc.current_energy)</span>
+<span id="L132">    if drift &gt;= 1e-6:</span>
+<span id="L133">        raise AssertionError(f&quot;Tracked and fresh energy differ by {drift}&quot;)</span>
+<span id="L134">    moved = [</span>
+<span id="L135">        i for i, tile in enumerate(state[&quot;tiles&quot;])</span>
+<span id="L136">        if np.linalg.norm(np.asarray(tile[&quot;center&quot;]) - baseline[i][2]) &gt; 1e-6</span>
+<span id="L137">    ]</span>
+<span id="L138">    calc = mc.energy_model.phason_calculator</span>
+<span id="L139">    error = max((calc.diagnostics_for_tile(i, state)[&quot;reconstruction_error&quot;] for i in moved), default=0)</span>
+<span id="L140">    if error &gt;= 1e-8:</span>
+<span id="L141">        raise AssertionError(f&quot;A moved tile failed phason reconstruction with error {error}&quot;)</span>
+<span id="L142">    return {&quot;moved_tiles&quot;: len(moved), &quot;energy_drift&quot;: drift, &quot;max_moved_lift_error&quot;: error}</span>
+<span id="L143"></span>
+<span id="L144"></span>
+<span id="L145">def verify_criterion(seed, proposals):</span>
+<span id="L146">    settings = load_settings()</span>
+<span id="L147">    states = load_samples()</span>
+<span id="L148">    regions = scoring_regions(states, settings)</span>
+<span id="L149">    cases = {}</span>
+<span id="L150">    for case, state in states.items():</span>
+<span id="L151">        random.seed(seed)</span>
+<span id="L152">        mc = make_engine(state, regions[case][&quot;interior&quot;], settings)</span>
+<span id="L153">        baseline = baseline_values(state)</span>
+<span id="L154">        before = measure(state, baseline, regions[case])</span>
+<span id="L155">        with patch.object(mc, &quot;_metropolis_accept&quot;, return_value=False):</span>
+<span id="L156">            assert not mc.run_step(state)[0]</span>
+<span id="L157">        negative = verify_state(mc, state, baseline)</span>
+<span id="L158">        assert negative[&quot;moved_tiles&quot;] == 0</span>
+<span id="L159">        assert np.allclose(</span>
+<span id="L160">            [tile[&quot;bulk_energy&quot;] for tile in state[&quot;tiles&quot;]],</span>
+<span id="L161">            [energy for energy, _, _ in baseline],</span>
+<span id="L162">            rtol=0,</span>
+<span id="L163">            atol=1e-10,</span>
+<span id="L164">        )</span>
+<span id="L165"></span>
+<span id="L166">        random.seed(seed)</span>
+<span id="L167">        sweep = mc.run_sweep(state, steps=proposals)</span>
+<span id="L168">        validity = verify_state(mc, state, baseline)</span>
+<span id="L169">        after = measure(state, baseline, regions[case])</span>
+<span id="L170">        assert sweep[&quot;accepted&quot;] &gt; 0 and validity[&quot;moved_tiles&quot;] &gt; 0</span>
+<span id="L171">        cases[case] = {</span>
+<span id="L172">            &quot;accepted&quot;: sweep[&quot;accepted&quot;], &quot;before&quot;: before, &quot;after&quot;: after, &quot;validation&quot;: validity</span>
+<span id="L173">        }</span>
+<span id="L174">        print(</span>
+<span id="L175">            f&quot;Seed {seed}, {case}: moved={validity[&#x27;moved_tiles&#x27;]}, &quot;</span>
+<span id="L176">            f&quot;absolute 0.5={after[&#x27;interior&#x27;][&#x27;absolute_bulk_0p5&#x27;]}, &quot;</span>
+<span id="L177">            f&quot;relative excess={after[&#x27;interior&#x27;][&#x27;excess_flags&#x27;]}, drift={validity[&#x27;energy_drift&#x27;]:.3g}&quot;</span>
+<span id="L178">        )</span>
+<span id="L179">    return {</span>
+<span id="L180">        &quot;seed&quot;: seed, &quot;heat_proposals&quot;: proposals, &quot;heat_temperature&quot;: settings[&quot;damage&quot;][&quot;temperature&quot;],</span>
+<span id="L181">        &quot;bulk_excess_cutoff&quot;: EXCESS_CUTOFF, &quot;cases&quot;: cases,</span>
+<span id="L182">    }</span>
+<span id="L183"></span>
+<span id="L184"></span>
+<span id="L185">def study_states():</span>
+<span id="L186">    config = ConfigManager(str(PHASE_CONFIG))</span>
+<span id="L187">    config.tiling[&quot;window_size&quot;] = [30.0, 30.0]</span>
+<span id="L188">    clean = PenroseTiling(config).generate()</span>
+<span id="L189">    for tile in clean[&quot;tiles&quot;]:</span>
+<span id="L190">        tile[&quot;immobile&quot;] = len(tile[&quot;neighbors&quot;]) &lt; 4</span>
+<span id="L191">        tile[&quot;flippable&quot;] = not tile[&quot;immobile&quot;]</span>
+<span id="L192"></span>
+<span id="L193">    eligible = [tile for tile in clean[&quot;tiles&quot;] if is_mobile(tile)]</span>
+<span id="L194">    target = round(0.1 * len(eligible))</span>
+<span id="L195">    pore_center = (14.4, 15.3)</span>
+<span id="L196">    distances = sorted(float(np.linalg.norm(np.asarray(t[&quot;center&quot;]) - pore_center)) for t in eligible)</span>
+<span id="L197">    radius = (distances[target - 1] + distances[target]) / 2</span>
+<span id="L198">    density = target / len(eligible)</span>
+<span id="L199">    creator = ObstacleCreator(config)</span>
+<span id="L200">    pores = creator.create_obstacles(clean, ObstacleSpec(&quot;pores&quot;, [pore_center], [radius], density))</span>
+<span id="L201">    fixed = creator.create_obstacles(clean, ObstacleSpec(&quot;fixed_defects&quot;, [], [], density))</span>
+<span id="L202">    coverage = {</span>
+<span id="L203">        &quot;eligible_tiles&quot;: len(eligible),</span>
+<span id="L204">        &quot;pore_removed&quot;: sum(bool(t.get(&quot;removed&quot;)) for t in pores[&quot;tiles&quot;]),</span>
+<span id="L205">        &quot;new_fixed&quot;: sum(t.get(&quot;obstacle_type&quot;) == &quot;fixed_defect&quot; for t in fixed[&quot;tiles&quot;]),</span>
+<span id="L206">        &quot;pore_center&quot;: pore_center,</span>
+<span id="L207">        &quot;pore_radius&quot;: radius,</span>
+<span id="L208">    }</span>
+<span id="L209">    assert coverage[&quot;pore_removed&quot;] == coverage[&quot;new_fixed&quot;] == target</span>
+<span id="L210">    assert all(</span>
+<span id="L211">        not source.get(&quot;immobile&quot;) or not changed.get(&quot;removed&quot;)</span>
+<span id="L212">        for source, changed in zip(clean[&quot;tiles&quot;], pores[&quot;tiles&quot;])</span>
+<span id="L213">    )</span>
+<span id="L214">    states = {&quot;clean&quot;: clean, &quot;pores&quot;: pores, &quot;fixed_defects&quot;: fixed}</span>
+<span id="L215">    _, energy, _ = setup_simulation_components(str(PHASE_CONFIG))</span>
+<span id="L216">    for state in states.values():</span>
+<span id="L217">        energy.update_tiling_energy(state)</span>
+<span id="L218">    return states, coverage</span>
+<span id="L219"></span>
+<span id="L220"></span>
+<span id="L221">def run_study_arm(template, cohorts, settings, seed, heated, pre_proposals, cooling_proposals):</span>
+<span id="L222">    state = deepcopy(template)</span>
+<span id="L223">    random.seed(seed)</span>
+<span id="L224">    active_ids = [tile[&quot;id&quot;] for tile in state[&quot;tiles&quot;] if is_mobile(tile)]</span>
+<span id="L225">    mc = make_engine(state, active_ids, settings)</span>
+<span id="L226">    baseline = baseline_values(state)</span>
+<span id="L227">    temperatures = [float(stage[&quot;T&quot;]) for stage in settings[&quot;anneal&quot;][&quot;schedule&quot;]]</span>
+<span id="L228">    pre_temperature = float(settings[&quot;damage&quot;][&quot;temperature&quot;]) if heated else temperatures[0]</span>
+<span id="L229">    mc.temperature = pre_temperature</span>
+<span id="L230">    pre = mc.run_sweep(state, steps=pre_proposals)</span>
+<span id="L231">    pre_validation = verify_state(mc, state, baseline)</span>
+<span id="L232">    before = measure(state, baseline, cohorts)</span>
+<span id="L233">    cooling = []</span>
+<span id="L234">    for temperature in temperatures:</span>
+<span id="L235">        mc.temperature = temperature</span>
+<span id="L236">        sweep = mc.run_sweep(state, steps=cooling_proposals)</span>
+<span id="L237">        cooling.append({&quot;temperature&quot;: temperature, &quot;proposals&quot;: cooling_proposals, &quot;accepted&quot;: sweep[&quot;accepted&quot;]})</span>
+<span id="L238"></span>
+<span id="L239">    validation = verify_state(mc, state, baseline)</span>
+<span id="L240">    final = measure(state, baseline, cohorts)</span>
+<span id="L241">    start_flags = before[&quot;interior&quot;][&quot;excess_flags&quot;]</span>
+<span id="L242">    finish_flags = final[&quot;interior&quot;][&quot;excess_flags&quot;]</span>
+<span id="L243">    return {</span>
+<span id="L244">        &quot;heated&quot;: heated,</span>
+<span id="L245">        &quot;active_tiles&quot;: len(active_ids),</span>
+<span id="L246">        &quot;pre_temperature&quot;: pre_temperature,</span>
+<span id="L247">        &quot;pre_proposals&quot;: pre_proposals,</span>
+<span id="L248">        &quot;pre_accepted&quot;: pre[&quot;accepted&quot;],</span>
+<span id="L249">        &quot;after_preamble&quot;: before,</span>
+<span id="L250">        &quot;preamble_validation&quot;: pre_validation,</span>
+<span id="L251">        &quot;cooling&quot;: cooling,</span>
+<span id="L252">        &quot;final&quot;: final,</span>
+<span id="L253">        &quot;validation&quot;: validation,</span>
+<span id="L254">        &quot;recovery_fraction&quot;: (start_flags - finish_flags) / start_flags if start_flags else None,</span>
+<span id="L255">    }</span>
+<span id="L256"></span>
+<span id="L257"></span>
+<span id="L258">def run_study(seed, pre_proposals, cooling_proposals):</span>
+<span id="L259">    settings = load_settings()</span>
+<span id="L260">    states, coverage = study_states()</span>
+<span id="L261">    regions = scoring_regions(states, settings)</span>
+<span id="L262">    count = len(states[&quot;clean&quot;][&quot;tiles&quot;])</span>
+<span id="L263">    cases = {}</span>
+<span id="L264">    for mode, original in states.items():</span>
+<span id="L265">        cases[mode] = {}</span>
+<span id="L266">        for heated in (True, False):</span>
+<span id="L267">            label = &quot;heated&quot; if heated else &quot;unheated&quot;</span>
+<span id="L268">            row = run_study_arm(original, regions[mode], settings, seed, heated, pre_proposals, cooling_proposals)</span>
+<span id="L269">            cases[mode][label] = row</span>
+<span id="L270">            before = row[&quot;after_preamble&quot;][&quot;interior&quot;][&quot;excess_flags&quot;]</span>
+<span id="L271">            after = row[&quot;final&quot;][&quot;interior&quot;][&quot;excess_flags&quot;]</span>
+<span id="L272">            print(f&quot;Seed {seed}, {mode}, {label}, {row[&#x27;active_tiles&#x27;]} mobile: {before} -&gt; {after} interior flags&quot;)</span>
+<span id="L273">    return {</span>
+<span id="L274">        &quot;seed&quot;: seed,</span>
+<span id="L275">        &quot;window_size&quot;: [30.0, 30.0],</span>
+<span id="L276">        &quot;tiles&quot;: count,</span>
+<span id="L277">        &quot;coverage&quot;: coverage,</span>
+<span id="L278">        &quot;matched_interior_ids&quot;: regions[&quot;clean&quot;][&quot;interior&quot;],</span>
+<span id="L279">        &quot;bulk_excess_cutoff&quot;: EXCESS_CUTOFF,</span>
+<span id="L280">        &quot;cases&quot;: cases,</span>
+<span id="L281">    }</span>
+<span id="L282"></span>
+<span id="L283"></span>
+<span id="L284">def main():</span>
+<span id="L285">    parser = argparse.ArgumentParser(description=__doc__)</span>
+<span id="L286">    parser.add_argument(&quot;--seed&quot;, type=int, required=True)</span>
+<span id="L287">    parser.add_argument(&quot;--heat-proposals&quot;, type=int, default=20)</span>
+<span id="L288">    parser.add_argument(&quot;--study&quot;, action=&quot;store_true&quot;, help=&quot;Run the matched-dose heating and cooling comparison&quot;)</span>
+<span id="L289">    parser.add_argument(&quot;--cool-proposals-per-stage&quot;, type=int, default=20)</span>
+<span id="L290">    parser.add_argument(&quot;--output&quot;, type=Path, required=True)</span>
+<span id="L291">    args = parser.parse_args()</span>
+<span id="L292">    if args.heat_proposals &lt;= 0 or args.cool_proposals_per_stage &lt;= 0:</span>
+<span id="L293">        parser.error(&quot;proposal counts must be positive&quot;)</span>
+<span id="L294">    if args.study:</span>
+<span id="L295">        data = run_study(args.seed, args.heat_proposals, args.cool_proposals_per_stage)</span>
+<span id="L296">    else:</span>
+<span id="L297">        data = verify_criterion(args.seed, args.heat_proposals)</span>
+<span id="L298">    args.output.parent.mkdir(parents=True, exist_ok=True)</span>
+<span id="L299">    args.output.write_text(json.dumps(data, indent=2), encoding=&quot;utf-8&quot;)</span>
+<span id="L300"></span>
+<span id="L301"></span>
+<span id="L302">if __name__ == &quot;__main__&quot;:</span>
+<span id="L303">    main()</span></pre>

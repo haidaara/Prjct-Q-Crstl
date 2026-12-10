@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>03_obstacle_healing.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>03_obstacle_healing.py</h1><pre><span id="L1"># scripts/experiments/03_obstacle_healing.py</span>
+<span id="L2">from __future__ import annotations</span>
+<span id="L3"></span>
+<span id="L4">import argparse</span>
+<span id="L5">from pathlib import Path</span>
+<span id="L6">import sys</span>
+<span id="L7"></span>
+<span id="L8">ROOT = Path(__file__).resolve().parents[2]  # quasi-phason/</span>
+<span id="L9">if str(ROOT) not in sys.path:</span>
+<span id="L10">    sys.path.insert(0, str(ROOT))</span>
+<span id="L11"></span>
+<span id="L12"></span>
+<span id="L13">try:</span>
+<span id="L14">    import tomllib  # Python 3.11+</span>
+<span id="L15">except ModuleNotFoundError:</span>
+<span id="L16">    import tomli as tomllib  # type: ignore</span>
+<span id="L17"></span>
+<span id="L18">from src.obstacle_healing.experiment import ObstacleHealingExperiment</span>
+<span id="L19"></span>
+<span id="L20"></span>
+<span id="L21">def load_toml(path: str) -&gt; dict:</span>
+<span id="L22">    p = Path(path)</span>
+<span id="L23">    if not p.exists():</span>
+<span id="L24">        raise FileNotFoundError(f&quot;Config not found: {p}&quot;)</span>
+<span id="L25">    with open(p, &quot;rb&quot;) as f:</span>
+<span id="L26">        return tomllib.load(f)</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">def main() -&gt; None:</span>
+<span id="L30">    ap = argparse.ArgumentParser(description=&quot;Obstacle healing experiment (damage → anneal → snapshots)&quot;)</span>
+<span id="L31">    ap.add_argument(&quot;--config&quot;, required=True, help=&quot;Path to configs/obstacle_healing.toml&quot;)</span>
+<span id="L32">    ap.add_argument(&quot;--input&quot;, default=None, help=&quot;Override [run].input&quot;)</span>
+<span id="L33">    ap.add_argument(&quot;--out&quot;, default=None, help=&quot;Override [run].output_dir&quot;)</span>
+<span id="L34">    ap.add_argument(&quot;--run-name&quot;, default=None, help=&quot;Override [run].run_name&quot;)</span>
+<span id="L35">    args = ap.parse_args()</span>
+<span id="L36"></span>
+<span id="L37">    cfg = load_toml(args.config)</span>
+<span id="L38"></span>
+<span id="L39">    run_cfg = cfg.get(&quot;run&quot;, {}) or {}</span>
+<span id="L40">    input_path = args.input or run_cfg.get(&quot;input&quot;)</span>
+<span id="L41">    output_dir = args.out or run_cfg.get(&quot;output_dir&quot;)</span>
+<span id="L42">    run_name = args.run_name or run_cfg.get(&quot;run_name&quot;, &quot;obstacle_healing_run&quot;)</span>
+<span id="L43"></span>
+<span id="L44">    if not input_path:</span>
+<span id="L45">        raise ValueError(&quot;Missing [run].input in TOML (or pass --input)&quot;)</span>
+<span id="L46">    if not output_dir:</span>
+<span id="L47">        raise ValueError(&quot;Missing [run].output_dir in TOML (or pass --out)&quot;)</span>
+<span id="L48"></span>
+<span id="L49">    exp = ObstacleHealingExperiment(</span>
+<span id="L50">        input_path=str(input_path),</span>
+<span id="L51">        output_dir=str(output_dir),</span>
+<span id="L52">        run_name=str(run_name),</span>
+<span id="L53">        cfg=cfg,</span>
+<span id="L54">    )</span>
+<span id="L55">    exp.run()</span>
+<span id="L56"></span>
+<span id="L57"></span>
+<span id="L58">if __name__ == &quot;__main__&quot;:</span>
+<span id="L59">    main()</span></pre>

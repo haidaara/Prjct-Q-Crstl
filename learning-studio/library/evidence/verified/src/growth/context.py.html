@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>context.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>context.py</h1><pre><span id="L1">&quot;&quot;&quot;Growth run state and normalization of legacy tile identifiers.&quot;&quot;&quot;</span>
+<span id="L2"></span>
+<span id="L3">from copy import deepcopy</span>
+<span id="L4">from dataclasses import dataclass</span>
+<span id="L5">from random import Random</span>
+<span id="L6">from typing import Any</span>
+<span id="L7"></span>
+<span id="L8">from src.growth.gateway import detect_adjacency_source, validate_tiling_schema</span>
+<span id="L9"></span>
+<span id="L10"></span>
+<span id="L11">@dataclass</span>
+<span id="L12">class GrowthContext:</span>
+<span id="L13">    seed: int | None</span>
+<span id="L14">    rng: Random</span>
+<span id="L15">    id_mode: str = &quot;original&quot;</span>
+<span id="L16">    tiling_data: dict | None = None</span>
+<span id="L17">    energy_model: Any = None</span>
+<span id="L18">    mc_engine: Any = None</span>
+<span id="L19"></span>
+<span id="L20"></span>
+<span id="L21">def create_growth_context(config=None, seed=None):</span>
+<span id="L22">    if seed is None:</span>
+<span id="L23">        settings = getattr(config, &quot;_config&quot;, config) or {}</span>
+<span id="L24">        seed = settings.get(&quot;project&quot;, {}).get(&quot;random_seed&quot;)</span>
+<span id="L25">    resolved = None if seed is None else int(seed)</span>
+<span id="L26">    return GrowthContext(resolved, Random(resolved))</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">def make_working_copy_index_ids(tiling_data, *, ctx):</span>
+<span id="L30">    &quot;&quot;&quot;Copy the input and remap tile IDs and every adjacency reference to indices.&quot;&quot;&quot;</span>
+<span id="L31">    validate_tiling_schema(tiling_data)</span>
+<span id="L32">    source = detect_adjacency_source(tiling_data)</span>
+<span id="L33">    tiles = tiling_data[&quot;tiles&quot;]</span>
+<span id="L34">    original_ids = [int(tile[&quot;id&quot;]) for tile in tiles]</span>
+<span id="L35">    id_map = {tile_id: index for index, tile_id in enumerate(original_ids)}</span>
+<span id="L36">    if len(id_map) != len(tiles):</span>
+<span id="L37">        raise ValueError(&quot;Growth input contains duplicate tile IDs&quot;)</span>
+<span id="L38">    inverse = dict(enumerate(original_ids))</span>
+<span id="L39">    work = deepcopy(tiling_data)</span>
+<span id="L40">    graph = tiling_data.get(&quot;adjacency_graph&quot;, {})</span>
+<span id="L41"></span>
+<span id="L42">    def mapped(values, tile_id):</span>
+<span id="L43">        if not isinstance(values, list):</span>
+<span id="L44">            raise ValueError(f&quot;Tile {tile_id} has an invalid neighbor list&quot;)</span>
+<span id="L45">        try:</span>
+<span id="L46">            return sorted({id_map[int(value)] for value in values})</span>
+<span id="L47">        except (KeyError, TypeError, ValueError) as exc:</span>
+<span id="L48">            raise ValueError(f&quot;Tile {tile_id} refers to an unknown neighbor&quot;) from exc</span>
+<span id="L49"></span>
+<span id="L50">    adjacency = {}</span>
+<span id="L51">    for index, tile in enumerate(work[&quot;tiles&quot;]):</span>
+<span id="L52">        old_id = original_ids[index]</span>
+<span id="L53">        neighbors = (</span>
+<span id="L54">            tile[&quot;neighbors&quot;] if source == &quot;neighbors&quot;</span>
+<span id="L55">            else graph.get(str(old_id), graph.get(old_id, []))</span>
+<span id="L56">        )</span>
+<span id="L57">        tile[&quot;id&quot;] = index</span>
+<span id="L58">        tile[&quot;neighbors&quot;] = mapped(neighbors, old_id)</span>
+<span id="L59">        if index in tile[&quot;neighbors&quot;]:</span>
+<span id="L60">            raise ValueError(f&quot;Tile {old_id} lists itself as a neighbor&quot;)</span>
+<span id="L61">        if &quot;neighbors_full&quot; in tile:</span>
+<span id="L62">            tile[&quot;neighbors_full&quot;] = mapped(tile[&quot;neighbors_full&quot;], old_id)</span>
+<span id="L63">        adjacency[str(index)] = tile[&quot;neighbors&quot;][:]</span>
+<span id="L64">    for index, tile in enumerate(work[&quot;tiles&quot;]):</span>
+<span id="L65">        if any(index not in adjacency[str(j)] for j in tile[&quot;neighbors&quot;]):</span>
+<span id="L66">            raise ValueError(f&quot;Growth input has asymmetric adjacency at tile {original_ids[index]}&quot;)</span>
+<span id="L67"></span>
+<span id="L68">    work[&quot;adjacency_graph&quot;] = adjacency</span>
+<span id="L69">    ctx.id_mode = &quot;normalized&quot;</span>
+<span id="L70">    ctx.tiling_data = work</span>
+<span id="L71">    return work, id_map, inverse</span></pre>

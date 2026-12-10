@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>obstacle_healing.toml</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../index.html">Field Studio</a><h1>obstacle_healing.toml</h1><pre><span id="L1">[run]</span>
+<span id="L2">input = &quot;data/obstacles/fixed_defects/fixed_defects_density_0.1.json&quot;</span>
+<span id="L3">output_dir = &quot;data/experiments/obstacle_healing&quot;</span>
+<span id="L4">run_name = &quot;run_009_4150_steps_baseline&quot;</span>
+<span id="L5">seed = 123</span>
+<span id="L6"></span>
+<span id="L7">[notes]</span>
+<span id="L8">note = &quot;Baseline stability run with fixed defects and 4150 annealing steps.&quot;</span>
+<span id="L9"></span>
+<span id="L10">[logging]</span>
+<span id="L11">mode = &quot;debug&quot;      # only: &quot;normal&quot; or &quot;debug&quot;</span>
+<span id="L12">print_every = 50</span>
+<span id="L13">trace_every = 50</span>
+<span id="L14"></span>
+<span id="L15">[obstacles]</span>
+<span id="L16">mode = &quot;fixed_defects&quot;       # &quot;pores&quot; or &quot;fixed_defects&quot;</span>
+<span id="L17"></span>
+<span id="L18">[regions]</span>
+<span id="L19">annulus_inner = 2.0</span>
+<span id="L20">annulus_outer = 16.0</span>
+<span id="L21">relative_to_obstacle_radius = true</span>
+<span id="L22">active_buffer = 22.0</span>
+<span id="L23">fixed_k = 2</span>
+<span id="L24">fixed_active_k = 3</span>
+<span id="L25"></span>
+<span id="L26"></span>
+<span id="L27">[defects]</span>
+<span id="L28">threshold = 1.5</span>
+<span id="L29">auto_threshold = true</span>
+<span id="L30"></span>
+<span id="L31"></span>
+<span id="L32">[damage]</span>
+<span id="L33">enabled = false</span>
+<span id="L34">target_defects = 150      # interpreted as ADDITIONAL defects above baseline</span>
+<span id="L35">temperature = 10.0</span>
+<span id="L36">max_steps = 200</span>
+<span id="L37">check_every = 10</span>
+<span id="L38">print_every = 10</span>
+<span id="L39"></span>
+<span id="L40">[anneal]</span>
+<span id="L41"></span>
+<span id="L42">schedule = [</span>
+<span id="L43">  # # {t = 10.0,  steps = 10, name = &quot;T5.0&quot;},</span>
+<span id="L44">  # {T = 3.0,  steps = 10, name = &quot;T5.0&quot;},</span>
+<span id="L45">  # {T = 2.5,  steps = 20, name = &quot;T2.5&quot;},</span>
+<span id="L46">  # {T = 1.2,  steps = 100, name = &quot;T1.2&quot;},</span>
+<span id="L47">  {T = 0.6,  steps = 900, name = &quot;T0.6&quot;},</span>
+<span id="L48">  {T = 0.3,  steps = 950, name = &quot;T0.3&quot;},</span>
+<span id="L49">  {T = 0.15, steps = 1100, name = &quot;T0.15&quot;},</span>
+<span id="L50">  {T = 0.1,  steps = 1200, name = &quot;T0.1&quot;},</span>
+<span id="L51">]    # 4 temperatures, 4150 steps total</span>
+<span id="L52"></span>
+<span id="L53"></span>
+<span id="L54"># schedule = [</span>
+<span id="L55">#   {T = 3.0,  steps = 100, name = &quot;T3.0&quot;},</span>
+<span id="L56">#   {T = 2.5,  steps = 120, name = &quot;T2.5&quot;},</span>
+<span id="L57">#   {T = 1.2,  steps = 150, name = &quot;T1.2&quot;},</span>
+<span id="L58">#   {T = 0.6,  steps = 200, name = &quot;T0.6&quot;},</span>
+<span id="L59">#   {T = 0.3,  steps = 200, name = &quot;T0.3&quot;},</span>
+<span id="L60">#   {T = 0.15, steps = 200, name = &quot;T0.15&quot;},</span>
+<span id="L61">#   {T = 0.1,  steps = 300, name = &quot;T0.1&quot;},</span>
+<span id="L62"># ]    ## 7 temperatures, total 1260 steps </span>
+<span id="L63"></span>
+<span id="L64">metrics_every = 10</span>
+<span id="L65">snapshot_every = 50</span>
+<span id="L66">verify_every = 50</span>
+<span id="L67">initial_T = 0.3</span>
+<span id="L68">neighborhood_radius = 3</span></pre>

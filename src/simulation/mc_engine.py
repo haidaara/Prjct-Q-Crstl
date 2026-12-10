@@ -19,12 +19,15 @@ from src.utils.energy_utils import (
 
 class MonteCarloEngine:
     """
-    Monte Carlo engine that preserves detailed balance with verified energy consistency
+    Finite-temperature relaxation with an optional energy-consistency check.
     """
 
     def __init__(self, temperature: float = 0.3, energy_model=None,
-                 flip_engine=None, config: Optional[Dict] = None):
+                 flip_engine=None, config: Optional[Dict] = None, *, rng=None):
         self.temperature = temperature
+        # Existing callers can still seed the module-level stream. New callers can inject their own.
+        self.rng = random if rng is None else rng
+        self._verification_rng = random.Random()
         self.energy_model = energy_model
         self.flip_engine = flip_engine
         self.config = config or {}
@@ -63,6 +66,17 @@ class MonteCarloEngine:
             "energy_drift_history": [],
             "delta_energy_history": []
         }
+
+    @property
+    def temperature(self) -> float:
+        return self._temperature
+
+    @temperature.setter
+    def temperature(self, value: float) -> None:
+        value = float(value)
+        if not math.isfinite(value) or value < 0:
+            raise ValueError("Temperature must be finite and nonnegative.")
+        self._temperature = value
 
     def _ensure_adjacency_graph_int_keys(self, tiling_data: Dict) -> None:
         """
@@ -171,7 +185,7 @@ class MonteCarloEngine:
             self.metrics["computation_times"].append(time.time() - step_start)
             return False, 0.0
 
-        cluster_ids = random.choice(flippable_clusters)
+        cluster_ids = self.rng.choice(flippable_clusters)
 
         # ---------------------------------------------------------
         # OPTION A FIX: Split Physics Radius vs Energy Radius
@@ -225,6 +239,37 @@ class MonteCarloEngine:
         #    we restore the energy values of the 4th ring too.
         undo_info = self.flip_engine.capture_state(list(delta_region), tiling_data)
 
+        original_energy = self.current_energy
+        committed = False
+        try:
+            accepted, delta_energy = self._evaluate_trial(
+                tiling_data, cluster_ids, core_region, delta_region, do_detail
+            )
+            if accepted:
+                self.current_energy += delta_energy
+                if debug_mode or (self.verify_energy and self._verification_rng.random() < self.verify_frequency):
+                    # Independent verification must not overwrite the live tile fields.
+                    check_state = {**tiling_data, "tiles": [tile.copy() for tile in tiling_data["tiles"]]}
+                    self._verify_energy_consistency(check_state, f"step {self._step_counter}")
+                committed = True
+        except BaseException:
+            self._step_counter -= 1
+            self.metrics["flip_stats"]["proposed"] -= 1
+            raise
+        finally:
+            if not committed:
+                self.current_energy = original_energy
+                self.flip_engine.restore_state(undo_info, tiling_data)
+
+        outcome = "accepted" if accepted else "rejected"
+        self.metrics["flip_stats"][outcome] += 1
+        self.metrics["energy_history"].append(self.current_energy)
+        self.metrics["delta_energy_history"].append(delta_energy)
+        self.metrics["computation_times"].append(time.time() - step_start)
+        return accepted, delta_energy
+
+    def _evaluate_trial(self, tiling_data, cluster_ids, core_region, delta_region, do_detail):
+        """Score a temporary move. The caller owns the snapshot and the decision to commit."""
         # 4. Compute Energy BEFORE (Sum over Delta Region)
         if do_detail:
             energy_before, e_before_map = self._compute_region_energy_fresh(
@@ -252,9 +297,6 @@ class MonteCarloEngine:
         # 5. Apply Flip (Uses Core Region Logic internally)
         success = self.flip_engine.apply_flip(cluster_ids, tiling_data)
         if not success:
-            self.flip_engine.restore_state(undo_info, tiling_data)
-            self.metrics["flip_stats"]["rejected"] += 1
-            self.metrics["computation_times"].append(time.time() - step_start)
             return False, 0.0
 
         # HARD OBSTACLE CONSTRAINT: no non-removed tile center may enter a pore disk
@@ -270,10 +312,6 @@ class MonteCarloEngine:
                 cx, cy = t.get("center", (0.0, 0.0))
                 for (px, py), R in zip(positions, radii):
                     if (cx - px) ** 2 + (cy - py) ** 2 < (float(R) - tol) ** 2:
-                        # invalid move -> reject and restore
-                        self.flip_engine.restore_state(undo_info, tiling_data)
-                        self.metrics["flip_stats"]["rejected"] += 1
-                        self.metrics["computation_times"].append(time.time() - step_start)
                         return False, 0.0
 
 
@@ -352,30 +390,6 @@ class MonteCarloEngine:
                     f"class:{cb}->{ca} removed={row['removed']} immobile={row['immobile']}",
                     level=2
                 )
-
-        if accepted:
-            # Update global energy
-            self.current_energy += delta_energy
-            self.metrics["flip_stats"]["accepted"] += 1
-
-            if debug_mode:
-                self._verify_energy_consistency(tiling_data, f"step {len(self.metrics['energy_history'])}")
-            elif self.verify_energy and random.random() < self.verify_frequency:
-                self._verify_energy_consistency(tiling_data)
-        else:
-            # REJECT: Restore state (Restores Delta Region)
-            self.flip_engine.restore_state(undo_info, tiling_data)
-
-            # Safety: Wipe and recompute to ensure no stale cache remains after restore
-            self._compute_region_energy_fresh(list(delta_region), tiling_data, extra_ring=1)
-
-            self.metrics["flip_stats"]["rejected"] += 1
-
-        # Record metrics
-        self.metrics["energy_history"].append(self.current_energy)
-        self.metrics["delta_energy_history"].append(delta_energy)
-        self.metrics["computation_times"].append(time.time() - step_start)
-
         return accepted, delta_energy
 
     def run_debug_validation(self, tiling_data: Dict, steps: int = 200) -> Dict:
@@ -417,9 +431,13 @@ class MonteCarloEngine:
         return stats
 
     def _metropolis_accept(self, delta_energy: float) -> bool:
+        if not math.isfinite(delta_energy):
+            raise ValueError("Energy change must be finite.")
         if delta_energy <= 0:
             return True
-        return random.random() < math.exp(-delta_energy / self.temperature)
+        if self.temperature == 0:
+            return False
+        return self.rng.random() < math.exp(-delta_energy / self.temperature)
 
     def get_diagnostics(self) -> Dict[str, Any]:
         return {

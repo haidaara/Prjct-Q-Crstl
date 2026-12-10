@@ -1,0 +1,18 @@
+clusters 2142 interior 2040
+time per flip+rescore 3.877054540316264
+n ok 60 failed 0
+dE: min -0.05781 max 0.05854 mean -0.01868 ; negative: 45 zero: 0 positive: 15
+distinct dE values: [(np.float64(-0.02427), 21), (np.float64(-0.05781), 16), (np.float64(0.03354), 6), (np.float64(0.00927), 5), (np.float64(-0.00854), 5), (np.float64(0.05854), 3), (np.float64(-0.03354), 3), (np.float64(0.03427), 1)]
+class min 0.00000 max 0.00000 mean 0.00000
+surface min 0.00000 max 0.00000 mean 0.00000
+phason min -0.05781 max 0.03354 mean -0.02243
+cont min -0.00000 max 0.02500 mean 0.00375
+flips where an ID changed tile type: 60 of 60
+flips where scorer lift != saved lift on a flipped tile: 0
+interior tiles not LOW after one flip (summed over flips): {}
+by hexagon composition: [((('THICK', 'THICK', 'THIN'), -0.02427, 0), 21), ((('THICK', 'THICK', 'THIN'), -0.05781, 0), 10), ((('THICK', 'THIN', 'THIN'), -0.05781, 0), 6), ((('THICK', 'THICK', 'THIN'), 0.03354, 0), 6), ((('THICK', 'THIN', 'THIN'), 0.00927, 0), 5), ((('THICK', 'THICK', 'THIN'), -0.00854, 0), 5), ((('THICK', 'THICK', 'THIN'), 0.05854, 0), 3), ((('THICK', 'THICK', 'THIN'), -0.03354, 0), 3), ((('THICK', 'THIN', 'THIN'), 0.03427, 0), 1)]
+saved lift sums after flip: Counter({-3: 91, -2: 89})
+
+real	3m56.622s
+user	3m55.025s
+sys	0m0.048s

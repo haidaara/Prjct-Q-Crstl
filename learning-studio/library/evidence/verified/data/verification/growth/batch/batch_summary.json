@@ -1,0 +1,17 @@
+[
+  {
+    "final_energy": 1138.921946437505,
+    "defects_end": 169,
+    "defect_density_end": 0.528125,
+    "mean_acceptance_rate": 0.8125,
+    "total_new_tiles": 40,
+    "density": 0.1,
+    "file": "pores_density_0.1.json",
+    "input_tiling": "C:\\Users\\USER\\Documents\\Codex\\2026-11-23\\our-goal-is-too-read-one\\Qcrystal-Verification\\data\\obstacles\\pores\\pores_density_0.1.json",
+    "coverage": {
+      "removed_tiles": 481,
+      "fixed_defects": 0
+    },
+    "duration": 13.654917100007879
+  }
+]

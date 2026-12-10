@@ -73,7 +73,7 @@ def _forward_center_from_stored(
     return pred, key
 
 
-def main() -> None:
+def main() -> int:
     # --- CLI + TOML defaults (minimal, no heavy config machinery) ---
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/phase2_experiments.toml")
@@ -108,6 +108,8 @@ def main() -> None:
 
     tile_id = int(args.tile if args.tile is not None else val_cfg.get("tile_id", 100))
     samples = int(args.samples if args.samples is not None else val_cfg.get("samples", 200))
+    if samples <= 0:
+        ap.error("sample count must be positive")
 
     seed = args.seed if args.seed is not None else val_cfg.get("rng_seed", project_cfg.get("random_seed", None))
     topk = int(args.topk if args.topk is not None else val_cfg.get("print_top_k_worst", 0))
@@ -286,6 +288,8 @@ def main() -> None:
             json.dump(report, f, indent=2)
         print(f"report_saved: {report_path}")
 
+    return 1 if status == "FAIL" else 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

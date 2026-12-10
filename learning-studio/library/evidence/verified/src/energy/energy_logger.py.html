@@ -1,0 +1,465 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>energy_logger.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>energy_logger.py</h1><pre><span id="L1"># src/energy/energy_logger.py</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">energy landscape logging</span>
+<span id="L4">Better coordination validation and energy statistics</span>
+<span id="L5">&quot;&quot;&quot;</span>
+<span id="L6"></span>
+<span id="L7">import json</span>
+<span id="L8">import datetime</span>
+<span id="L9">import os</span>
+<span id="L10">import hashlib</span>
+<span id="L11"></span>
+<span id="L12">import numpy as np</span>
+<span id="L13">from typing import Dict, Any, List</span>
+<span id="L14">from collections import Counter</span>
+<span id="L15"></span>
+<span id="L16">class EnergyLogger:</span>
+<span id="L17">    &quot;&quot;&quot;Logs energy landscape concepts for research&quot;&quot;&quot;</span>
+<span id="L18">    </span>
+<span id="L19">    def __init__(self, base_data_dir: str = &quot;data&quot;):</span>
+<span id="L20">        self.base_data_dir = base_data_dir</span>
+<span id="L21">        self.timestamp = datetime.datetime.now().isoformat()</span>
+<span id="L22">        </span>
+<span id="L23">    def log_energy_parameters(self, energy_model) -&gt; str:</span>
+<span id="L24">        &quot;&quot;&quot;Log the fundamental energy model parameters&quot;&quot;&quot;</span>
+<span id="L25">        energy_params = {</span>
+<span id="L26">            &quot;timestamp&quot;: self.timestamp,</span>
+<span id="L27">            &quot;energy_model&quot;: &quot;WidomInspiredQuasicrystalHamiltonian&quot;,</span>
+<span id="L28">            &quot;version&quot;: &quot;OptionA_WithSurfaceTension&quot;,</span>
+<span id="L29"></span>
+<span id="L30">            # Widom Geometric Parameters</span>
+<span id="L31">            &quot;vertex_energy_hierarchy&quot;: {</span>
+<span id="L32">                &quot;high_energy_defect&quot;: energy_model.params.high_energy_penalty,</span>
+<span id="L33">                &quot;medium_energy_strained&quot;: energy_model.params.medium_energy_penalty,</span>
+<span id="L34">                &quot;low_energy_ideal&quot;: energy_model.params.low_energy_reference</span>
+<span id="L35">            },</span>
+<span id="L36"></span>
+<span id="L37">            # Continuous Strain Parameters</span>
+<span id="L38">            &quot;interaction_terms&quot;: {</span>
+<span id="L39">                &quot;neighbor_elastic_coupling&quot;: energy_model.params.neighbor_interaction_strength,</span>
+<span id="L40">                &quot;geometric_strain_penalty&quot;: energy_model.params.geometric_strain_penalty,</span>
+<span id="L41">                &quot;phason_strain_penalty&quot;: 0.0</span>
+<span id="L42">            },</span>
+<span id="L43"></span>
+<span id="L44">            # Surface Tension Parameters (Option A)</span>
+<span id="L45">            &quot;surface_tension_parameters&quot;: {</span>
+<span id="L46">                &quot;surface_tension_per_bond&quot;: energy_model.params.surface_tension_per_bond,</span>
+<span id="L47">                &quot;matching_rule_weight&quot;: energy_model.params.matching_rule_weight,</span>
+<span id="L48">                &quot;continuous_correction_weight&quot;: energy_model.params.continuous_correction_weight</span>
+<span id="L49">            },</span>
+<span id="L50"></span>
+<span id="L51">            # Classification Thresholds</span>
+<span id="L52">            &quot;classification_thresholds&quot;: {</span>
+<span id="L53">                &quot;energy_class_thresholds&quot;: list(energy_model.params.energy_class_thresholds),</span>
+<span id="L54">                &quot;treat_ungrown_as_vacuum&quot;: energy_model.params.treat_ungrown_as_vacuum</span>
+<span id="L55">            },</span>
+<span id="L56"></span>
+<span id="L57">        # Phason strain parameters</span>
+<span id="L58">        &quot;phason_parameters&quot;: self._phason_parameters_digest(energy_model),</span>
+<span id="L59"></span>
+<span id="L60">        # Physics Semantics Documentation</span>
+<span id="L61">        &quot;semantic_clarification&quot;: {</span>
+<span id="L62">                &quot;vertex_class&quot;: &quot;Geometric classification (pure Widom)&quot;,</span>
+<span id="L63">                &quot;energy_class&quot;: &quot;Physics outcome (geometry + surface + strain)&quot;,</span>
+<span id="L64">                &quot;boundary_kind&quot;: &quot;Type of boundary interface&quot;,</span>
+<span id="L65">                &quot;is_boundary&quot;: &quot;Missing bonds &gt; 0&quot;,</span>
+<span id="L66">                &quot;surface_energy&quot;: &quot;Energy from missing bonds only&quot;</span>
+<span id="L67">            }</span>
+<span id="L68">        }</span>
+<span id="L69">        </span>
+<span id="L70">        filepath = self._save_json(&quot;energy/energy_model_parameters.json&quot;, energy_params)</span>
+<span id="L71">        return filepath</span>
+<span id="L72">        </span>
+<span id="L73">    def log_vertex_environment_statistics(self, tiling_data: Dict) -&gt; str:</span>
+<span id="L74">        &quot;&quot;&quot;Log comprehensive vertex environment and energy statistics&quot;&quot;&quot;</span>
+<span id="L75">        # Calculate distributions from actual tiling data</span>
+<span id="L76">        active_tiles = [</span>
+<span id="L77">            t for t in tiling_data[&quot;tiles&quot;]</span>
+<span id="L78">            if (not t.get(&quot;removed&quot;, False))</span>
+<span id="L79">            and (t.get(&quot;obstacle_type&quot;) != &quot;pore&quot;)</span>
+<span id="L80">            and (t.get(&quot;growth_status&quot;) != &quot;ungrown&quot;)   # treat vacuum as non-matter in stats</span>
+<span id="L81">        ]</span>
+<span id="L82">        </span>
+<span id="L83">        # Use adjacency graph for coordination numbers (more reliable)</span>
+<span id="L84">        coordination_numbers = self._get_coordination_from_adjacency(tiling_data)</span>
+<span id="L85">        vertex_classes = [tile.get(&quot;vertex_class&quot;, &quot;UNCLASSIFIED&quot;) for tile in active_tiles]</span>
+<span id="L86">        energies = [tile.get(&quot;local_energy&quot;, 0.0) for tile in active_tiles]</span>
+<span id="L87">        </span>
+<span id="L88">        # Collect phason strain specific distributions</span>
+<span id="L89">        energy_classes = [tile.get(&quot;energy_class&quot;, &quot;UNCLASSIFIED&quot;) for tile in active_tiles]</span>
+<span id="L90">        boundary_kinds = [tile.get(&quot;boundary_kind&quot;, &quot;unknown&quot;) for tile in active_tiles]</span>
+<span id="L91">        is_boundary_flags = [tile.get(&quot;is_boundary&quot;, False) for tile in active_tiles]</span>
+<span id="L92">        missing_bonds_list = [tile.get(&quot;missing_bonds&quot;, 0) for tile in active_tiles]</span>
+<span id="L93">        surface_energies = [tile.get(&quot;surface_energy&quot;, 0.0) for tile in active_tiles]</span>
+<span id="L94">        </span>
+<span id="L95">        analysis = {</span>
+<span id="L96">            &quot;timestamp&quot;: self.timestamp,</span>
+<span id="L97">            &quot;tiling_reference&quot;: {</span>
+<span id="L98">                &quot;total_tiles&quot;: len(tiling_data[&quot;tiles&quot;]),</span>
+<span id="L99">                &quot;active_tiles&quot;: len(active_tiles),</span>
+<span id="L100">                &quot;pores_excluded&quot;: len(tiling_data[&quot;tiles&quot;]) - len(active_tiles),</span>
+<span id="L101">                &quot;thick_rhombus_count&quot;: sum(1 for t in tiling_data[&quot;tiles&quot;] if t.get(&quot;type&quot;) == &quot;THICK&quot;),</span>
+<span id="L102">                &quot;thin_rhombus_count&quot;: sum(1 for t in tiling_data[&quot;tiles&quot;] if t.get(&quot;type&quot;) == &quot;THIN&quot;)</span>
+<span id="L103">            },</span>
+<span id="L104">            &quot;vertex_classification_distribution&quot;: dict(Counter(vertex_classes)),</span>
+<span id="L105">            &quot;coordination_number_distribution&quot;: dict(Counter(coordination_numbers)),</span>
+<span id="L106">            &quot;energy_landscape_statistics&quot;: self._calculate_energy_statistics(energies),</span>
+<span id="L107">            &quot;coordination_quality_metrics&quot;: self._assess_coordination_quality(coordination_numbers),</span>
+<span id="L108">            </span>
+<span id="L109">            # Phason strain specific metrics</span>
+<span id="L110">            &quot;option_a_statistics&quot;: {</span>
+<span id="L111">                &quot;energy_class_distribution&quot;: dict(Counter(energy_classes)),</span>
+<span id="L112">                &quot;boundary_kind_distribution&quot;: dict(Counter(boundary_kinds)),</span>
+<span id="L113">                &quot;boundary_tile_count&quot;: sum(is_boundary_flags),</span>
+<span id="L114">                &quot;boundary_percentage&quot;: sum(is_boundary_flags) / len(active_tiles) * 100 if active_tiles else 0,</span>
+<span id="L115">                &quot;missing_bonds_distribution&quot;: dict(Counter(missing_bonds_list)),</span>
+<span id="L116">                &quot;surface_energy_statistics&quot;: self._calculate_energy_statistics(surface_energies),</span>
+<span id="L117">                &quot;surface_energy_total&quot;: sum(surface_energies),</span>
+<span id="L118">                &quot;surface_energy_per_boundary_tile&quot;: sum(surface_energies) / sum(is_boundary_flags) if sum(is_boundary_flags) &gt; 0 else 0</span>
+<span id="L119">            },</span>
+<span id="L120">            </span>
+<span id="L121">            # Enhanced quality metrics</span>
+<span id="L122">            &quot;energy_landscape_quality&quot;: {</span>
+<span id="L123">                &quot;percentage_low_energy&quot;: vertex_classes.count(&quot;LOW_ENERGY&quot;) / len(vertex_classes) * 100,</span>
+<span id="L124">                &quot;percentage_low_energy_class&quot;: energy_classes.count(&quot;LOW_ENERGY&quot;) / len(energy_classes) * 100,</span>
+<span id="L125">                &quot;energy_landscape_ruggedness&quot;: np.std(energies) / (np.mean(energies) + 1e-12),</span>
+<span id="L126">                &quot;energy_range_adequacy&quot;: &quot;GOOD&quot; if max(energies) &gt; 1.0 else &quot;LOW_CONTRAST&quot;,</span>
+<span id="L127">                &quot;surface_tension_active&quot;: any(e &gt; 0 for e in surface_energies)</span>
+<span id="L128">            }</span>
+<span id="L129">        }</span>
+<span id="L130">        </span>
+<span id="L131">        filepath = self._save_json(&quot;energy/vertex_environment_statistics.json&quot;, analysis)</span>
+<span id="L132">        return filepath</span>
+<span id="L133">            </span>
+<span id="L134">    # src/energy/energy_logger.py - UPDATED METHOD</span>
+<span id="L135">    def _get_coordination_from_adjacency(self, tiling_data: Dict) -&gt; List[int]:</span>
+<span id="L136">        &quot;&quot;&quot;Get coordination numbers from adjacency graph - FIXED KEY HANDLING&quot;&quot;&quot;</span>
+<span id="L137">        coordination_numbers = []</span>
+<span id="L138">        adjacency_graph = tiling_data[&quot;adjacency_graph&quot;]</span>
+<span id="L139">        </span>
+<span id="L140">        for tile in tiling_data[&quot;tiles&quot;]:</span>
+<span id="L141">            tile_id = tile[&quot;id&quot;]</span>
+<span id="L142">            </span>
+<span id="L143">            # Handle both integer and string keys</span>
+<span id="L144">            if tile_id in adjacency_graph:</span>
+<span id="L145">                neighbors = adjacency_graph[tile_id]</span>
+<span id="L146">            elif str(tile_id) in adjacency_graph:</span>
+<span id="L147">                neighbors = adjacency_graph[str(tile_id)]</span>
+<span id="L148">            else:</span>
+<span id="L149">                neighbors = []</span>
+<span id="L150">            </span>
+<span id="L151">            coordination_numbers.append(len(neighbors))</span>
+<span id="L152">        </span>
+<span id="L153">        # Validate the coordination data</span>
+<span id="L154">        if not self._validate_coordination_data(coordination_numbers):</span>
+<span id="L155">            print(&quot;  Coordination data validation failed - using fallback&quot;)</span>
+<span id="L156">            # Fallback: use tile neighbor lists</span>
+<span id="L157">            coordination_numbers = [len(tile.get(&quot;neighbors&quot;, [])) for tile in tiling_data[&quot;tiles&quot;]]</span>
+<span id="L158">        </span>
+<span id="L159">        return coordination_numbers</span>
+<span id="L160">    </span>
+<span id="L161">    def _validate_coordination_data(self, coordination_numbers: List[int]) -&gt; bool:</span>
+<span id="L162">        &quot;&quot;&quot;Validate coordination numbers are physically plausible&quot;&quot;&quot;</span>
+<span id="L163">        if not coordination_numbers:</span>
+<span id="L164">            return False</span>
+<span id="L165">            </span>
+<span id="L166">        zero_count = coordination_numbers.count(0)</span>
+<span id="L167">        max_coord = max(coordination_numbers)</span>
+<span id="L168">        avg_coord = sum(coordination_numbers) / len(coordination_numbers)</span>
+<span id="L169">        </span>
+<span id="L170">        # Basic sanity checks for Penrose tilings</span>
+<span id="L171">        if zero_count &gt; len(coordination_numbers) * 0.01:  # More than 1% isolated tiles</span>
+<span id="L172">            print(f&quot;    Suspicious: {zero_count} isolated tiles detected&quot;)</span>
+<span id="L173">            return False</span>
+<span id="L174">            </span>
+<span id="L175">        if max_coord &gt; 10:  # Physically impossible coordination for Penrose</span>
+<span id="L176">            print(f&quot;    Suspicious: max coordination {max_coord} too high&quot;)</span>
+<span id="L177">            return False</span>
+<span id="L178">            </span>
+<span id="L179">        if avg_coord &lt; 2.0 or avg_coord &gt; 5.0:  # Expected range for Penrose</span>
+<span id="L180">            print(f&quot;    Suspicious: average coordination {avg_coord:.2f} outside expected range&quot;)</span>
+<span id="L181">            return False</span>
+<span id="L182">            </span>
+<span id="L183">        return True</span>
+<span id="L184">        </span>
+<span id="L185">    def _assess_coordination_quality(self, coordination_numbers: List[int]) -&gt; Dict[str, Any]:</span>
+<span id="L186">        &quot;&quot;&quot;Assess the quality of coordination number distribution&quot;&quot;&quot;</span>
+<span id="L187">        coord_counts = Counter(coordination_numbers)</span>
+<span id="L188">        total_tiles = len(coordination_numbers)</span>
+<span id="L189">        </span>
+<span id="L190">        # Check for physically problematic distributions</span>
+<span id="L191">        has_coord_0 = coord_counts.get(0, 0) &gt; 0</span>
+<span id="L192">        coord_1_percentage = coord_counts.get(1, 0) / total_tiles * 100</span>
+<span id="L193">        coord_2_percentage = coord_counts.get(2, 0) / total_tiles * 100</span>
+<span id="L194">        typical_coord_percentage = (coord_counts.get(3, 0) + coord_counts.get(4, 0)) / total_tiles * 100</span>
+<span id="L195">        </span>
+<span id="L196">        return {</span>
+<span id="L197">            &quot;has_isolated_tiles&quot;: has_coord_0,</span>
+<span id="L198">            &quot;percentage_single_neighbor&quot;: coord_1_percentage,</span>
+<span id="L199">            &quot;percentage_boundary_tiles&quot;: coord_2_percentage,</span>
+<span id="L200">            &quot;percentage_typical_coordination&quot;: typical_coord_percentage,</span>
+<span id="L201">            &quot;coordination_distribution_quality&quot;: &quot;GOOD&quot; if (</span>
+<span id="L202">                not has_coord_0 and </span>
+<span id="L203">                coord_1_percentage &lt; 5.0 and</span>
+<span id="L204">                typical_coord_percentage &gt; 70.0</span>
+<span id="L205">            ) else &quot;POOR&quot;</span>
+<span id="L206">        }</span>
+<span id="L207">            </span>
+<span id="L208">    def log_energy_validation_report(</span>
+<span id="L209">        self,</span>
+<span id="L210">        validation_results: Dict,</span>
+<span id="L211">        computation_time: float,</span>
+<span id="L212">        *,</span>
+<span id="L213">        energy_model=None,</span>
+<span id="L214">        tiling_data: Dict | None = None</span>
+<span id="L215">    ) -&gt; str:</span>
+<span id="L216"></span>
+<span id="L217">        &quot;&quot;&quot;Log validation and performance metrics for energy calculations&quot;&quot;&quot;</span>
+<span id="L218">        sr = validation_results.get(&quot;simulation_readiness&quot;, {})</span>
+<span id="L219">        ready_for_healing = sr.get(&quot;ready_for_healing&quot;, sr.get(&quot;monte_carlo_ready&quot;, False))</span>
+<span id="L220">        ready_for_growth  = sr.get(&quot;ready_for_growth&quot;,  sr.get(&quot;growth_dynamics_ready&quot;, False))</span>
+<span id="L221"></span>
+<span id="L222">        qa_report = {</span>
+<span id="L223">            &quot;timestamp&quot;: self.timestamp,</span>
+<span id="L224">            &quot;energy_computation_performance&quot;: {</span>
+<span id="L225">                &quot;total_computation_time_seconds&quot;: computation_time,</span>
+<span id="L226">                &quot;tiles_processed_per_second&quot;: validation_results.get(&quot;total_tiles&quot;, 0) / computation_time,</span>
+<span id="L227">                &quot;computation_complexity&quot;: &quot;O(n)&quot;,</span>
+<span id="L228">                &quot;memory_efficiency&quot;: &quot;HIGH&quot;</span>
+<span id="L229">            },</span>
+<span id="L230">            &quot;energy_model_validation&quot;: validation_results.get(&quot;validation_checks&quot;, {}),</span>
+<span id="L231">            &quot;coordination_validation&quot;: validation_results.get(&quot;coordination_validation&quot;, {}),</span>
+<span id="L232">            &quot;simulation_readiness&quot;: validation_results.get(&quot;simulation_readiness&quot;, {}),</span>
+<span id="L233"></span>
+<span id="L234">            # phason strain Specific Validation</span>
+<span id="L235">            &quot;option_a_validation&quot;: {</span>
+<span id="L236">                &quot;surface_tension_active&quot;: validation_results.get(&quot;surface_tension_active&quot;, False),</span>
+<span id="L237">                &quot;boundary_tiles_detected&quot;: validation_results.get(&quot;boundary_tiles_detected&quot;, 0),</span>
+<span id="L238">                &quot;energy_class_computed&quot;: validation_results.get(&quot;energy_class_computed&quot;, False),</span>
+<span id="L239">                &quot;fields_present&quot;: {</span>
+<span id="L240">                    &quot;energy_class&quot;: validation_results.get(&quot;has_energy_class&quot;, False),</span>
+<span id="L241">                    &quot;boundary_kind&quot;: validation_results.get(&quot;has_boundary_kind&quot;, False),</span>
+<span id="L242">                    &quot;missing_bonds&quot;: validation_results.get(&quot;has_missing_bonds&quot;, False),</span>
+<span id="L243">                    &quot;surface_energy&quot;: validation_results.get(&quot;has_surface_energy&quot;, False)</span>
+<span id="L244">                }</span>
+<span id="L245">            },</span>
+<span id="L246">            </span>
+<span id="L247">            # Phason (lightweight logger; deep validation remains in validate_phason_strain.py)</span>
+<span id="L248">            &quot;phason_summary&quot;: self._phason_summary_for_report(energy_model, tiling_data),</span>
+<span id="L249"></span>
+<span id="L250"></span>
+<span id="L251">            &quot;overall_assessment&quot;: {</span>
+<span id="L252">                &quot;physics_correctness&quot;: &quot;OptionA_Implemented&quot; if validation_results.get(&quot;surface_tension_active&quot;, False) else &quot;WidomOnly&quot;,</span>
+<span id="L253">                &quot;ready_for_healing&quot;: bool(ready_for_healing),</span>
+<span id="L254">                &quot;ready_for_growth&quot;: bool(ready_for_growth),</span>
+<span id="L255">            }</span>
+<span id="L256">        }</span>
+<span id="L257">        </span>
+<span id="L258">        filepath = self._save_json(&quot;energy/energy_validation_report.json&quot;, qa_report)</span>
+<span id="L259">        return filepath</span>
+<span id="L260">            </span>
+<span id="L261">    def save_energy_initialized_tiling(self, tiling_data: Dict) -&gt; str:</span>
+<span id="L262">        &quot;&quot;&quot;Save tiling with energy landscape initialized for simulation phases&quot;&quot;&quot;</span>
+<span id="L263">        enhanced_tiling = {</span>
+<span id="L264">            &quot;metadata&quot;: {</span>
+<span id="L265">                **tiling_data.get(&quot;metadata&quot;, {}),</span>
+<span id="L266">                &quot;energy_model&quot;: &quot;WidomInspiredQuasicrystalHamiltonian&quot;,</span>
+<span id="L267">                &quot;energy_initialization_timestamp&quot;: self.timestamp,</span>
+<span id="L268">                &quot;simulation_ready&quot;: True,</span>
+<span id="L269">                &quot;next_phases&quot;: [&quot;monte_carlo_relaxation&quot;, &quot;growth_dynamics&quot;, &quot;phason_analysis&quot;]</span>
+<span id="L270">            },</span>
+<span id="L271">            &quot;tiles&quot;: tiling_data[&quot;tiles&quot;],</span>
+<span id="L272">            &quot;adjacency_graph&quot;: tiling_data[&quot;adjacency_graph&quot;]</span>
+<span id="L273">        }</span>
+<span id="L274">        </span>
+<span id="L275">        filepath = self._save_json(&quot;processed/penrose_tiling_energy_initialized.json&quot;, enhanced_tiling)</span>
+<span id="L276">        return filepath</span>
+<span id="L277">        </span>
+<span id="L278">    def _save_json(self, relative_path: str, data: Dict) -&gt; str:</span>
+<span id="L279">        &quot;&quot;&quot;Save JSON with directory creation, return filepath&quot;&quot;&quot;</span>
+<span id="L280">        full_path = os.path.join(self.base_data_dir, relative_path)</span>
+<span id="L281">        os.makedirs(os.path.dirname(full_path), exist_ok=True)</span>
+<span id="L282">        with open(full_path, &#x27;w&#x27;) as f:</span>
+<span id="L283">            json.dump(data, f, indent=2)</span>
+<span id="L284">        return full_path</span>
+<span id="L285">    </span>
+<span id="L286">    def _calculate_energy_statistics(self, energies: List[float]) -&gt; Dict[str, float]:</span>
+<span id="L287">        &quot;&quot;&quot;Calculate comprehensive energy statistics&quot;&quot;&quot;</span>
+<span id="L288">        if not energies:</span>
+<span id="L289">            return {}</span>
+<span id="L290">            </span>
+<span id="L291">        return {</span>
+<span id="L292">            &quot;total_configurational_energy&quot;: float(sum(energies)),</span>
+<span id="L293">            &quot;average_energy_per_tile&quot;: float(np.mean(energies)),</span>
+<span id="L294">            &quot;energy_standard_deviation&quot;: float(np.std(energies)),</span>
+<span id="L295">            &quot;min_energy_observed&quot;: float(min(energies)),</span>
+<span id="L296">            &quot;max_energy_observed&quot;: float(max(energies)),</span>
+<span id="L297">            &quot;energy_variance&quot;: float(np.var(energies)),</span>
+<span id="L298">            &quot;energy_skewness&quot;: float(self._calculate_skewness(energies)),</span>
+<span id="L299">            &quot;energy_kurtosis&quot;: float(self._calculate_kurtosis(energies))</span>
+<span id="L300">        }</span>
+<span id="L301">    </span>
+<span id="L302">    def _calculate_skewness(self, data: List[float]) -&gt; float:</span>
+<span id="L303">        &quot;&quot;&quot;Calculate skewness of energy distribution&quot;&quot;&quot;</span>
+<span id="L304">        if len(data) &lt; 2:</span>
+<span id="L305">            return 0.0</span>
+<span id="L306">        arr = np.array(data)</span>
+<span id="L307">        return float(((arr - arr.mean()) ** 3).mean() / (arr.std() ** 3 + 1e-12))</span>
+<span id="L308">    </span>
+<span id="L309">    def _calculate_kurtosis(self, data: List[float]) -&gt; float:</span>
+<span id="L310">        &quot;&quot;&quot;Calculate kurtosis of energy distribution&quot;&quot;&quot;</span>
+<span id="L311">        if len(data) &lt; 2:</span>
+<span id="L312">            return 0.0</span>
+<span id="L313">        arr = np.array(data)</span>
+<span id="L314">        return float(((arr - arr.mean()) ** 4).mean() / (arr.std() ** 4 + 1e-12))</span>
+<span id="L315">    </span>
+<span id="L316">    def log_boundary_analysis(self, tiling_data: Dict) -&gt; str:</span>
+<span id="L317">        &quot;&quot;&quot;</span>
+<span id="L318">        Detailed boundary analysis for phason strain implementation</span>
+<span id="L319">        &quot;&quot;&quot;</span>
+<span id="L320">        active_tiles = [t for t in tiling_data[&quot;tiles&quot;] if not t.get(&quot;removed&quot;, False)]</span>
+<span id="L321"></span>
+<span id="L322">        # Group tiles by boundary kind</span>
+<span id="L323">        by_boundary_kind = {}</span>
+<span id="L324">        for tile in active_tiles:</span>
+<span id="L325">            kind = tile.get(&quot;boundary_kind&quot;, &quot;unknown&quot;)</span>
+<span id="L326">            if kind not in by_boundary_kind:</span>
+<span id="L327">                by_boundary_kind[kind] = []</span>
+<span id="L328">            by_boundary_kind[kind].append(tile)</span>
+<span id="L329"></span>
+<span id="L330">        # Analyze each boundary type</span>
+<span id="L331">        boundary_analysis = {}</span>
+<span id="L332">        for kind, tiles in by_boundary_kind.items():</span>
+<span id="L333">            energies = [t.get(&quot;local_energy&quot;, 0.0) for t in tiles]</span>
+<span id="L334">            missing_bonds = [t.get(&quot;missing_bonds&quot;, 0) for t in tiles]</span>
+<span id="L335">            surface_energies = [t.get(&quot;surface_energy&quot;, 0.0) for t in tiles]</span>
+<span id="L336"></span>
+<span id="L337">            boundary_analysis[kind] = {</span>
+<span id="L338">                &quot;count&quot;: len(tiles),</span>
+<span id="L339">                &quot;percentage&quot;: len(tiles) / len(active_tiles) * 100,</span>
+<span id="L340">                &quot;avg_total_energy&quot;: np.mean(energies) if energies else 0,</span>
+<span id="L341">                &quot;avg_missing_bonds&quot;: np.mean(missing_bonds) if missing_bonds else 0,</span>
+<span id="L342">                &quot;avg_surface_energy&quot;: np.mean(surface_energies) if surface_energies else 0,</span>
+<span id="L343">                &quot;energy_std&quot;: np.std(energies) if len(energies) &gt; 1 else 0</span>
+<span id="L344">            }</span>
+<span id="L345"></span>
+<span id="L346">        # Calculate boundary transitions</span>
+<span id="L347">        analysis = {</span>
+<span id="L348">            &quot;timestamp&quot;: self.timestamp,</span>
+<span id="L349">            &quot;total_active_tiles&quot;: len(active_tiles),</span>
+<span id="L350">            &quot;boundary_type_analysis&quot;: boundary_analysis,</span>
+<span id="L351"></span>
+<span id="L352">            # Boundary statistics</span>
+<span id="L353">            &quot;boundary_statistics&quot;: {</span>
+<span id="L354">                &quot;total_boundary_tiles&quot;: sum(1 for t in active_tiles if t.get(&quot;is_boundary&quot;, False)),</span>
+<span id="L355">                &quot;boundary_tiles_percentage&quot;: sum(1 for t in active_tiles if t.get(&quot;is_boundary&quot;, False)) / len(active_tiles) * 100,</span>
+<span id="L356">                &quot;max_missing_bonds&quot;: max(t.get(&quot;missing_bonds&quot;, 0) for t in active_tiles),</span>
+<span id="L357">                &quot;avg_missing_bonds&quot;: np.mean([t.get(&quot;missing_bonds&quot;, 0) for t in active_tiles]),</span>
+<span id="L358">                &quot;total_surface_energy&quot;: sum(t.get(&quot;surface_energy&quot;, 0.0) for t in active_tiles)</span>
+<span id="L359">            },</span>
+<span id="L360"></span>
+<span id="L361">            # Comparison with vertex_class (geometric defects)</span>
+<span id="L362">            &quot;defect_comparison&quot;: {</span>
+<span id="L363">                &quot;geometric_defects_high&quot;: sum(1 for t in active_tiles if t.get(&quot;vertex_class&quot;) == &quot;HIGH_ENERGY&quot;),</span>
+<span id="L364">                &quot;energy_defects_high&quot;: sum(1 for t in active_tiles if t.get(&quot;energy_class&quot;) == &quot;HIGH_ENERGY&quot;),</span>
+<span id="L365">                &quot;geometric_defects_medium&quot;: sum(1 for t in active_tiles if t.get(&quot;vertex_class&quot;) == &quot;MEDIUM_ENERGY&quot;),</span>
+<span id="L366">                &quot;energy_defects_medium&quot;: sum(1 for t in active_tiles if t.get(&quot;energy_class&quot;) == &quot;MEDIUM_ENERGY&quot;)</span>
+<span id="L367">            }</span>
+<span id="L368">        }</span>
+<span id="L369"></span>
+<span id="L370">        filepath = self._save_json(&quot;energy/boundary_analysis.json&quot;, analysis)</span>
+<span id="L371">        return filepath</span>
+<span id="L372"></span>
+<span id="L373"></span>
+<span id="L374">    def _phason_parameters_digest(self, energy_model) -&gt; Dict[str, Any]:</span>
+<span id="L375">        &quot;&quot;&quot;Small, high-signal phason config + calibration digest (no heavy computation).&quot;&quot;&quot;</span>
+<span id="L376">        params = getattr(energy_model, &quot;params&quot;, None)</span>
+<span id="L377">        if params is None:</span>
+<span id="L378">            return {&quot;enabled&quot;: False, &quot;note&quot;: &quot;energy_model has no params&quot;}</span>
+<span id="L379"></span>
+<span id="L380">        out: Dict[str, Any] = {</span>
+<span id="L381">            &quot;enabled&quot;: bool(getattr(params, &quot;phason_enabled&quot;, False)),</span>
+<span id="L382">            &quot;stiffness_K&quot;: float(getattr(params, &quot;phason_stiffness&quot;, 0.0)),</span>
+<span id="L383">            &quot;weight&quot;: float(getattr(params, &quot;phason_weight&quot;, 0.0)),</span>
+<span id="L384">            &quot;normalize_by_degree&quot;: bool(getattr(params, &quot;phason_degree_normalize&quot;, True)),</span>
+<span id="L385">            &quot;cache_max&quot;: int(getattr(params, &quot;phason_cache_max&quot;, 0)),</span>
+<span id="L386">            &quot;calibration_file&quot;: getattr(params, &quot;phason_calibration_file&quot;, None),</span>
+<span id="L387">        }</span>
+<span id="L388"></span>
+<span id="L389">        calib_path = out[&quot;calibration_file&quot;]</span>
+<span id="L390">        if not calib_path or not os.path.exists(calib_path):</span>
+<span id="L391">            out[&quot;calibration_loaded&quot;] = False</span>
+<span id="L392">            return out</span>
+<span id="L393"></span>
+<span id="L394">        try:</span>
+<span id="L395">            raw = open(calib_path, &quot;rb&quot;).read()</span>
+<span id="L396">            sha = hashlib.sha256(raw).hexdigest()[:12]</span>
+<span id="L397">            cal = json.loads(raw.decode(&quot;utf-8&quot;))</span>
+<span id="L398">        except Exception as e:</span>
+<span id="L399">            out[&quot;calibration_loaded&quot;] = False</span>
+<span id="L400">            out[&quot;calibration_error&quot;] = str(e)</span>
+<span id="L401">            return out</span>
+<span id="L402"></span>
+<span id="L403">        out[&quot;calibration_loaded&quot;] = True</span>
+<span id="L404">        out[&quot;calibration_sha256_12&quot;] = sha</span>
+<span id="L405">        out[&quot;calibration_digest&quot;] = {</span>
+<span id="L406">            &quot;target_sum&quot;: cal.get(&quot;target_sum&quot;),</span>
+<span id="L407">            &quot;allowed_sums&quot;: cal.get(&quot;allowed_sums&quot;),</span>
+<span id="L408">            &quot;gauge_sum_distribution&quot;: cal.get(&quot;gauge_sum_distribution&quot;),</span>
+<span id="L409">            &quot;reconstruction_error_mean_per_tile&quot;: cal.get(&quot;reconstruction_error_mean_per_tile&quot;),</span>
+<span id="L410">            &quot;reconstruction_error_max_per_tile&quot;: cal.get(&quot;reconstruction_error_max_per_tile&quot;),</span>
+<span id="L411">            &quot;pair_offsets_count&quot;: len(cal.get(&quot;pair_offsets&quot;, {}) or {}),</span>
+<span id="L412">        }</span>
+<span id="L413"></span>
+<span id="L414">        gsd = cal.get(&quot;gauge_sum_distribution&quot;)</span>
+<span id="L415">        if isinstance(gsd, dict) and len(gsd) &gt; 1:</span>
+<span id="L416">            out[&quot;note&quot;] = &quot;multiple gauge sums present; lifting must allow more than one sum&quot;</span>
+<span id="L417"></span>
+<span id="L418">        return out</span>
+<span id="L419"></span>
+<span id="L420"></span>
+<span id="L421">    def _phason_summary_for_report(self, energy_model, tiling_data: Dict | None) -&gt; Dict[str, Any]:</span>
+<span id="L422">        &quot;&quot;&quot;Lightweight phason section for energy_validation_report.json.&quot;&quot;&quot;</span>
+<span id="L423">        if energy_model is None:</span>
+<span id="L424">            return {&quot;present&quot;: False, &quot;note&quot;: &quot;energy_model not provided to logger&quot;}</span>
+<span id="L425"></span>
+<span id="L426">        meta = self._phason_parameters_digest(energy_model)</span>
+<span id="L427">        enabled = bool(meta.get(&quot;enabled&quot;, False))</span>
+<span id="L428"></span>
+<span id="L429">        # If phason is disabled, still keep metadata + calibration digest.</span>
+<span id="L430">        if not enabled:</span>
+<span id="L431">            return {&quot;present&quot;: True, &quot;enabled&quot;: False, &quot;metadata&quot;: meta}</span>
+<span id="L432"></span>
+<span id="L433">        # If enabled but no tiling provided, we can’t summarize runtime energies.</span>
+<span id="L434">        if tiling_data is None:</span>
+<span id="L435">            return {&quot;present&quot;: True, &quot;enabled&quot;: True, &quot;metadata&quot;: meta, &quot;note&quot;: &quot;tiling_data not provided&quot;}</span>
+<span id="L436"></span>
+<span id="L437">        # Runtime phason energy stats (cheap): rely on fields written by update_tiling_energy().</span>
+<span id="L438">        active_tiles = [</span>
+<span id="L439">            t for t in tiling_data.get(&quot;tiles&quot;, [])</span>
+<span id="L440">            if (not t.get(&quot;removed&quot;, False))</span>
+<span id="L441">            and (t.get(&quot;obstacle_type&quot;) != &quot;pore&quot;)</span>
+<span id="L442">            and (t.get(&quot;growth_status&quot;) != &quot;ungrown&quot;)</span>
+<span id="L443">        ]</span>
+<span id="L444">        ph_vals = [float(t.get(&quot;phason_energy&quot;, 0.0)) for t in active_tiles if &quot;phason_energy&quot; in t]</span>
+<span id="L445">        if not ph_vals:</span>
+<span id="L446">            return {</span>
+<span id="L447">                &quot;present&quot;: True,</span>
+<span id="L448">                &quot;enabled&quot;: True,</span>
+<span id="L449">                &quot;metadata&quot;: meta,</span>
+<span id="L450">                &quot;note&quot;: &quot;no per-tile phason_energy fields found (did you enable phason before update_tiling_energy?)&quot;,</span>
+<span id="L451">            }</span>
+<span id="L452"></span>
+<span id="L453">        ph_vals = np.asarray(ph_vals, dtype=float)</span>
+<span id="L454">        return {</span>
+<span id="L455">            &quot;present&quot;: True,</span>
+<span id="L456">            &quot;enabled&quot;: True,</span>
+<span id="L457">            &quot;metadata&quot;: meta,</span>
+<span id="L458">            &quot;runtime_phason_energy&quot;: {</span>
+<span id="L459">                &quot;count&quot;: int(ph_vals.size),</span>
+<span id="L460">                &quot;mean&quot;: float(ph_vals.mean()),</span>
+<span id="L461">                &quot;max&quot;: float(ph_vals.max()),</span>
+<span id="L462">                &quot;std&quot;: float(ph_vals.std()),</span>
+<span id="L463">                &quot;fraction_nonzero&quot;: float(np.mean(ph_vals &gt; 0.0)),</span>
+<span id="L464">            },</span>
+<span id="L465">        }</span></pre>

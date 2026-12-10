@@ -1,0 +1,734 @@
+{
+  "python": "3.14.7",
+  "monte_carlo": {
+    "verification_off": {
+      "moves": [
+        [
+          3592,
+          3593,
+          4362
+        ],
+        [
+          1614,
+          1615,
+          3874
+        ],
+        [
+          201,
+          202,
+          1762
+        ],
+        [
+          1507,
+          1508,
+          2370
+        ],
+        [
+          1321,
+          1322,
+          2913
+        ],
+        [
+          1354,
+          1355,
+          4022
+        ]
+      ],
+      "accepted": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "final_energy": 704.1787663738579,
+      "verification_checks": 0
+    },
+    "verification_on": {
+      "moves": [
+        [
+          3592,
+          3593,
+          4362
+        ],
+        [
+          1070,
+          1071,
+          2143
+        ],
+        [
+          201,
+          202,
+          1762
+        ],
+        [
+          1322,
+          1323,
+          3913
+        ],
+        [
+          259,
+          260,
+          4374
+        ],
+        [
+          2582,
+          2583,
+          3251
+        ]
+      ],
+      "accepted": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "final_energy": 704.1302253541954,
+      "verification_checks": 6
+    },
+    "zero_temperature": {
+      "exception": "ZeroDivisionError",
+      "changed_tiles": [
+        3592,
+        3593,
+        4362
+      ],
+      "tracked_energy": 705.187278569786,
+      "fresh_energy": 705.2458195894486,
+      "difference": 0.058541019662584404
+    }
+  },
+  "lifts": {
+    "shifted_tile": 57,
+    "allowed_sums": [
+      -3,
+      -2
+    ],
+    "before_shift": {
+      "tile_id": 57,
+      "center": [
+        2.7725424859373686,
+        1.0633135104400502
+      ],
+      "indices": [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      "gauge_sum": -2,
+      "target_sum": -3,
+      "gauge_ok": true,
+      "perp": [
+        -0.8328944093416566,
+        -0.18152713394198805,
+        -0.6612615405648503
+      ],
+      "reconstruction_error": 1.6045945486338907e-13,
+      "best_pair_key": "0,1"
+    },
+    "after_shift": {
+      "tile_id": 57,
+      "center": [
+        2.7725424859373686,
+        1.0633135104400502
+      ],
+      "indices": [
+        2,
+        1,
+        -1,
+        0,
+        1
+      ],
+      "gauge_sum": 3,
+      "target_sum": -3,
+      "gauge_ok": false,
+      "perp": [
+        0.27620520266383847,
+        1.3362415068915428,
+        0.549637465773662
+      ],
+      "reconstruction_error": 7.071066137802049e-14,
+      "best_pair_key": "0,1"
+    },
+    "projected_all_ones_norm": 2.2992957394638386e-13,
+    "perpendicular_change_norm": 2.23606797749979,
+    "local_phason_energy_before": 0.04145898033750224,
+    "after_with_warm_cache": 0.04145898033750224,
+    "after_clearing_cache": 0.7914589803375176,
+    "shared_corner_checks": {
+      "reference": {
+        "tiles": 4406,
+        "unique_projected_vertices": 4582,
+        "contradictory_lift_assignments": 0,
+        "max_corner_residual": 5.869247233906205e-07
+      },
+      "growth_clean": {
+        "tiles": 4406,
+        "unique_projected_vertices": 4582,
+        "contradictory_lift_assignments": 0,
+        "max_corner_residual": 5.869247233906205e-07
+      },
+      "growth_pores": {
+        "tiles": 4406,
+        "unique_projected_vertices": 4582,
+        "contradictory_lift_assignments": 0,
+        "max_corner_residual": 5.869247233906205e-07
+      },
+      "growth_fixed_defects": {
+        "tiles": 4406,
+        "unique_projected_vertices": 4582,
+        "contradictory_lift_assignments": 0,
+        "max_corner_residual": 5.869247233906205e-07
+      }
+    }
+  },
+  "threshold": {
+    "archived": {
+      "threshold": 0.13398573478108528,
+      "baseline_energy": 705.187278569786,
+      "baseline_flags": 0,
+      "final_flags": 0,
+      "measurement_sites": 2856
+    },
+    "scaled_cached_values": {
+      "threshold": 0.0013398573478108527,
+      "baseline_energy": 705.187278569786,
+      "baseline_flags": 2856,
+      "final_flags": 2856,
+      "measurement_sites": 2856
+    },
+    "missing_cached_values": {
+      "threshold": 1.5,
+      "baseline_energy": 705.187278569786,
+      "baseline_flags": 0,
+      "final_flags": 0,
+      "measurement_sites": 2856
+    }
+  },
+  "obstacles": {
+    "clean_input_in_fixed_mode": {
+      "tagged_pins": 0,
+      "measured_sites": 422,
+      "mobile_sites": 648
+    },
+    "zero_requested_fixed_density": {
+      "realized_added_pins": 1
+    },
+    "zero_eligible_fixed_sites": "ZeroDivisionError",
+    "bundled_pores": {
+      "tile_count": 481,
+      "fraction_of_clean_eligible_sites": 0.1149892421706909,
+      "polygon_area_fraction": 0.11000995113735144,
+      "retained_centers_inside_nominal_disks": 0,
+      "retained_polygons_with_a_vertex_inside_nominal_disks": 128
+    },
+    "bundled_fixed": {
+      "tile_count": 418,
+      "fraction_of_clean_eligible_sites": 0.09992828113793928
+    },
+    "ideal_reference": {
+      "tiles": 4406,
+      "mobile_four_neighbor_sites": 4183,
+      "degree_counts": {
+        "1": 12,
+        "2": 103,
+        "3": 108,
+        "4": 4183
+      },
+      "interior_geometry_classes": {
+        "LOW_ENERGY": 4183
+      },
+      "interior_phason_min_mean_max": [
+        0.04145898033750161,
+        0.06511293269493183,
+        0.12000000000000406
+      ]
+    }
+  },
+  "pilot": {
+    "cooling_arms": [
+      {
+        "seed": 123,
+        "obstacle": "clean",
+        "arm": "heated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 39,
+        "final_flags": 73,
+        "flag_change": 34,
+        "pre_mean_excess_bulk": -0.0009238042086120104,
+        "final_mean_excess_bulk": -0.0027910825415231578,
+        "mean_bulk_change": -0.0018672783329111474,
+        "mean_phason_change": -0.002098855390778523,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          20,
+          15,
+          15
+        ]
+      },
+      {
+        "seed": 123,
+        "obstacle": "clean",
+        "arm": "unheated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 37,
+        "pre_flags": 30,
+        "final_flags": 65,
+        "flag_change": 35,
+        "pre_mean_excess_bulk": -0.0009173694075931746,
+        "final_mean_excess_bulk": -0.0025604919490767467,
+        "mean_bulk_change": -0.001643122541483572,
+        "mean_phason_change": -0.002011199545628268,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          20,
+          17,
+          15
+        ]
+      },
+      {
+        "seed": 123,
+        "obstacle": "pores",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 33,
+        "final_flags": 67,
+        "flag_change": 34,
+        "pre_mean_excess_bulk": -0.0005291671143555259,
+        "final_mean_excess_bulk": -0.0035205685234389397,
+        "mean_bulk_change": -0.0029914014090834137,
+        "mean_phason_change": -0.0035237864247265444,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          19,
+          17,
+          15
+        ]
+      },
+      {
+        "seed": 123,
+        "obstacle": "pores",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 33,
+        "final_flags": 67,
+        "flag_change": 34,
+        "pre_mean_excess_bulk": -0.0005291671143555259,
+        "final_mean_excess_bulk": -0.0035205685234389397,
+        "mean_bulk_change": -0.0029914014090834137,
+        "mean_phason_change": -0.0035237864247265444,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          19,
+          17,
+          15
+        ]
+      },
+      {
+        "seed": 123,
+        "obstacle": "fixed_defects",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 34,
+        "final_flags": 54,
+        "flag_change": 20,
+        "pre_mean_excess_bulk": -0.00023819057888174242,
+        "final_mean_excess_bulk": -0.002792963608480096,
+        "mean_bulk_change": -0.0025547730295983535,
+        "mean_phason_change": -0.0031131890464478353,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          18,
+          20,
+          18,
+          16
+        ]
+      },
+      {
+        "seed": 123,
+        "obstacle": "fixed_defects",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 39,
+        "pre_flags": 29,
+        "final_flags": 53,
+        "flag_change": 24,
+        "pre_mean_excess_bulk": -0.0005252777611391738,
+        "final_mean_excess_bulk": -0.0029018352110870547,
+        "mean_bulk_change": -0.0023765574499478807,
+        "mean_phason_change": -0.002020874462739036,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          18,
+          19,
+          14,
+          13
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "clean",
+        "arm": "heated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 39,
+        "final_flags": 75,
+        "flag_change": 36,
+        "pre_mean_excess_bulk": -0.00022065516720143555,
+        "final_mean_excess_bulk": -0.003711444697687564,
+        "mean_bulk_change": -0.0034907895304861283,
+        "mean_phason_change": -0.004067189261338538,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          20,
+          18,
+          17
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "clean",
+        "arm": "unheated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 39,
+        "pre_flags": 39,
+        "final_flags": 59,
+        "flag_change": 20,
+        "pre_mean_excess_bulk": -0.00026125811740635146,
+        "final_mean_excess_bulk": -0.0023606052385635157,
+        "mean_bulk_change": -0.0020993471211571643,
+        "mean_phason_change": -0.0033790221111678104,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          17,
+          19,
+          14
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "pores",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 33,
+        "final_flags": 59,
+        "flag_change": 26,
+        "pre_mean_excess_bulk": -0.0006562536532098532,
+        "final_mean_excess_bulk": -0.0033523711587242224,
+        "mean_bulk_change": -0.002696117505514369,
+        "mean_phason_change": -0.002015185830703471,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          20,
+          17,
+          14
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "pores",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 37,
+        "pre_flags": 30,
+        "final_flags": 67,
+        "flag_change": 37,
+        "pre_mean_excess_bulk": -7.436822823281733e-05,
+        "final_mean_excess_bulk": -0.001615599202309751,
+        "mean_bulk_change": -0.0015412309740769337,
+        "mean_phason_change": -0.0017163417295763448,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          19,
+          20,
+          18,
+          16
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "fixed_defects",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 24,
+        "final_flags": 55,
+        "flag_change": 31,
+        "pre_mean_excess_bulk": -0.0007735158408467034,
+        "final_mean_excess_bulk": -0.0020523396573762045,
+        "mean_bulk_change": -0.0012788238165295012,
+        "mean_phason_change": -0.001464751458196539,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          19,
+          19,
+          17,
+          12
+        ]
+      },
+      {
+        "seed": 124,
+        "obstacle": "fixed_defects",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 38,
+        "pre_flags": 18,
+        "final_flags": 38,
+        "flag_change": 20,
+        "pre_mean_excess_bulk": -0.000798598736714246,
+        "final_mean_excess_bulk": -0.002329684276552959,
+        "mean_bulk_change": -0.0015310855398387132,
+        "mean_phason_change": -0.0014228268173837497,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          19,
+          17,
+          15
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "clean",
+        "arm": "heated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 39,
+        "pre_flags": 25,
+        "final_flags": 58,
+        "flag_change": 33,
+        "pre_mean_excess_bulk": -0.0005288682461402868,
+        "final_mean_excess_bulk": -0.0018990504684016775,
+        "mean_bulk_change": -0.0013701822222613907,
+        "mean_phason_change": -0.0018296176321377427,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          19,
+          19,
+          19,
+          16
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "clean",
+        "arm": "unheated",
+        "eligible_sites": 1006,
+        "pre_proposals": 40,
+        "pre_accepted": 38,
+        "pre_flags": 28,
+        "final_flags": 70,
+        "flag_change": 42,
+        "pre_mean_excess_bulk": -0.0007544870896456457,
+        "final_mean_excess_bulk": -0.0020445084486953296,
+        "mean_bulk_change": -0.0012900213590496838,
+        "mean_phason_change": -0.0017603705869534152,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          18,
+          18,
+          17,
+          17
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "pores",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 36,
+        "final_flags": 68,
+        "flag_change": 32,
+        "pre_mean_excess_bulk": -0.0004764033725691715,
+        "final_mean_excess_bulk": -0.0033329173215607584,
+        "mean_bulk_change": -0.002856513948991587,
+        "mean_phason_change": -0.0033414431985311467,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          19,
+          19,
+          17
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "pores",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 39,
+        "pre_flags": 36,
+        "final_flags": 69,
+        "flag_change": 33,
+        "pre_mean_excess_bulk": -0.00041037422867119664,
+        "final_mean_excess_bulk": -0.0017503968016270963,
+        "mean_bulk_change": -0.0013400225729558997,
+        "mean_phason_change": -0.0014049996085723569,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          17,
+          16,
+          14
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "fixed_defects",
+        "arm": "heated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 40,
+        "pre_flags": 30,
+        "final_flags": 59,
+        "flag_change": 29,
+        "pre_mean_excess_bulk": -0.0014463042981495873,
+        "final_mean_excess_bulk": -0.0022512631188285445,
+        "mean_bulk_change": -0.0008049588206789572,
+        "mean_phason_change": -0.001336693597643386,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          17,
+          20,
+          18,
+          17
+        ]
+      },
+      {
+        "seed": 125,
+        "obstacle": "fixed_defects",
+        "arm": "unheated",
+        "eligible_sites": 905,
+        "pre_proposals": 40,
+        "pre_accepted": 38,
+        "pre_flags": 30,
+        "final_flags": 51,
+        "flag_change": 21,
+        "pre_mean_excess_bulk": -0.0006329548924404476,
+        "final_mean_excess_bulk": -0.0025191418283345398,
+        "mean_bulk_change": -0.001886186935894092,
+        "mean_phason_change": -0.001586581522062796,
+        "final_absolute_0p5": 0,
+        "final_absolute_1p5": 0,
+        "accepted_by_cooling_stage": [
+          20,
+          20,
+          17,
+          18
+        ]
+      }
+    ],
+    "flags_increased": 18,
+    "mean_bulk_excess_decreased": 18,
+    "mean_phason_excess_decreased": 18,
+    "last_temperature_acceptance_range": [
+      12,
+      18
+    ],
+    "paired_contrasts": {
+      "clean": {
+        "flag_change_heated_mean": 34.333333333333336,
+        "flag_change_unheated_mean": 32.333333333333336,
+        "paired_flag_change_difference": [
+          -1,
+          16,
+          -9
+        ],
+        "paired_difference_mean": 2.0,
+        "paired_difference_sd": 12.767145334803704,
+        "bulk_mean_change_heated": -0.0022427500285528887,
+        "bulk_mean_change_unheated": -0.0016774970072301401
+      },
+      "pores": {
+        "flag_change_heated_mean": 30.666666666666668,
+        "flag_change_unheated_mean": 34.666666666666664,
+        "paired_flag_change_difference": [
+          0,
+          -11,
+          -1
+        ],
+        "paired_difference_mean": -4.0,
+        "paired_difference_sd": 6.082762530298219,
+        "bulk_mean_change_heated": -0.00284801095452979,
+        "bulk_mean_change_unheated": -0.001957551652038749
+      },
+      "fixed_defects": {
+        "flag_change_heated_mean": 26.666666666666668,
+        "flag_change_unheated_mean": 21.666666666666668,
+        "paired_flag_change_difference": [
+          -4,
+          11,
+          8
+        ],
+        "paired_difference_mean": 5.0,
+        "paired_difference_sd": 7.937253933193772,
+        "bulk_mean_change_heated": -0.0015461852222689372,
+        "bulk_mean_change_unheated": -0.001931276641893562
+      }
+    }
+  },
+  "source_fingerprint_before_and_after": {
+    "files": 87,
+    "sha256": "d92add1403a3582c13e33dd7733c65e10136f7f69c43f95ba0627f55a7f9a7d2"
+  },
+  "input_sha256": {
+    "data/sample_example/processed/penrose_tiling_energy_initialized.json": "8cffc9536030d8514d67dc837c808acb4c6c14752bb53fff2075d0e33cdbf180",
+    "data/sample_example/obstacles/pores_density_0.1.json": "9435ddc6e972ac6ca9d52066363f10ca31a5a9f4d9e7bb481ea6c6b212f6870a",
+    "data/sample_example/obstacles/fixed_defects_density_0.1.json": "f041b5c8b72f36bcc1fdcad55c512580f4a8053b1c9690bce193e7643a84f430",
+    "configs/phase2_experiments.toml": "52e4ed44e8232e0b44be8dfd7e6879bb8d4ee8d6f3bdb8026b1a440fc8e4e127",
+    "configs/obstacle_healing.toml": "065798066703974eac56eccaef00c6bb098e067a54bafc79abee48d0ced0f431",
+    "configs/phason_calibration.json": "53953cb089710fb77b1550082359f82ebdd67bd4bb4e9967a6a5f0b63c4e55e3",
+    "data/verification/healing-123.json": "70025f552cd63253e364c77c75dc5095c7bb54c861a136a84ca985757bed7cd5",
+    "data/verification/healing-124.json": "cc3206502708ac57c449ba0a44359786c28308928292d0441e1fd2cfa2d80825",
+    "data/verification/healing-125.json": "d3e5538bd44aba800468b7d9bd71321728464e4772eb1ecabdabb60ab7a91b60"
+  }
+}

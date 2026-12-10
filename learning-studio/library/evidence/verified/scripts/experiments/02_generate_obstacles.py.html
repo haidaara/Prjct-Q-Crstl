@@ -1,0 +1,216 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>02_generate_obstacles.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>02_generate_obstacles.py</h1><pre><span id="L1">&quot;&quot;&quot;</span>
+<span id="L2">MILESTONE 2A: HIGH-PERFORMANCE OBSTACLE CREATION PIPELINE</span>
+<span id="L3">&quot;&quot;&quot;</span>
+<span id="L4"></span>
+<span id="L5">import sys</span>
+<span id="L6">import os</span>
+<span id="L7">from pathlib import Path</span>
+<span id="L8"></span>
+<span id="L9">project_root = Path(__file__).resolve().parents[2]   # .../quasi-phason</span>
+<span id="L10">if str(project_root) not in sys.path:</span>
+<span id="L11">    sys.path.insert(0, str(project_root))</span>
+<span id="L12"></span>
+<span id="L13">from src.utils.config import ConfigManager</span>
+<span id="L14">from src.obstacle.obstacle_creator import ObstacleCreator, ObstacleSpec, adjacency_intkeys_to_str</span>
+<span id="L15">from src.obstacle.obstacle_config import ObstacleConfig</span>
+<span id="L16">from src.obstacle.obstacle_visualizer import ObstacleVisualizer</span>
+<span id="L17">import json</span>
+<span id="L18"></span>
+<span id="L19">import time</span>
+<span id="L20"></span>
+<span id="L21"></span>
+<span id="L22">def main():</span>
+<span id="L23">    start_time = time.time()</span>
+<span id="L24">    </span>
+<span id="L25">    print(&quot;MILESTONE 2A: OBSTACLE CREATION PIPELINE&quot;)</span>
+<span id="L26">    print(&quot;=&quot; * 60)</span>
+<span id="L27">    </span>
+<span id="L28">    # Load configuration</span>
+<span id="L29">    config = ConfigManager(&quot;configs/phase2_experiments.toml&quot;)</span>
+<span id="L30">    print(f&quot;Using config: {config.config_path}&quot;)</span>
+<span id="L31">    </span>
+<span id="L32">    # Setup output directory structure</span>
+<span id="L33">    output_dir = setup_output_directory()</span>
+<span id="L34">    </span>
+<span id="L35">    # Check if output directory already has data</span>
+<span id="L36">    existing_files = list(output_dir.glob(&quot;**/*.json&quot;))</span>
+<span id="L37">    if existing_files:</span>
+<span id="L38">        print(f&quot;\nWARNING: {output_dir} already contains {len(existing_files)} JSON files&quot;)</span>
+<span id="L39">        print(&quot;   This will overwrite existing obstacle configurations&quot;)</span>
+<span id="L40">        print(&quot;   Run: python src/utils/archive_obstacles.py to archive existing data&quot;)</span>
+<span id="L41">        </span>
+<span id="L42">        response = input(&quot;\nContinue anyway? (y/n): &quot;)</span>
+<span id="L43">        if response.lower() != &#x27;y&#x27;:</span>
+<span id="L44">            print(&quot;Aborted&quot;)</span>
+<span id="L45">            return</span>
+<span id="L46">    </span>
+<span id="L47">    # Load base tiling</span>
+<span id="L48">    base_tiling = load_base_tiling()</span>
+<span id="L49">    if base_tiling is None:</span>
+<span id="L50">        return</span>
+<span id="L51">    </span>
+<span id="L52">    # Tag true window boundary once (before any removals)</span>
+<span id="L53">    for t in base_tiling[&quot;tiles&quot;]:</span>
+<span id="L54">        t.setdefault(&quot;is_outer_edge&quot;, t.get(&quot;boundary_kind&quot;) == &quot;outer_edge&quot;)</span>
+<span id="L55"></span>
+<span id="L56"></span>
+<span id="L57">    # Initialize components</span>
+<span id="L58">    obstacle_creator = ObstacleCreator(config)</span>
+<span id="L59">    obstacle_config = ObstacleConfig(config)</span>
+<span id="L60">    visualizer = ObstacleVisualizer(config)</span>
+<span id="L61">    </span>
+<span id="L62">    print(&quot;\nGenerating obstacle specifications...&quot;)</span>
+<span id="L63">    obstacle_specs = obstacle_config.generate_scalable_obstacles(base_tiling)</span>
+<span id="L64">    print(f&quot;Generated {len(obstacle_specs)} obstacle specs&quot;)</span>
+<span id="L65">    </span>
+<span id="L66">    # Create obstacles</span>
+<span id="L67">    results = create_obstacle_configurations(</span>
+<span id="L68">        obstacle_creator, visualizer,</span>
+<span id="L69">        base_tiling, obstacle_specs, output_dir</span>
+<span id="L70">    )</span>
+<span id="L71">    </span>
+<span id="L72">    # Save comprehensive experiment summary</span>
+<span id="L73">    save_experiment_summary(results, output_dir, start_time)</span>
+<span id="L74">    </span>
+<span id="L75">    print(f&quot;\ngenerate obstacles completed in {time.time() - start_time:.2f}s&quot;)</span>
+<span id="L76">    print(f&quot;   • Generated {len(results)} obstacle configurations&quot;)</span>
+<span id="L77">    print(f&quot;   • Output: {output_dir}&quot;)</span>
+<span id="L78">    print(f&quot;   • Run verification: python validation/validate_obstacles.py&quot;)</span>
+<span id="L79"></span>
+<span id="L80"></span>
+<span id="L81">def load_base_tiling():</span>
+<span id="L82">    &quot;&quot;&quot;</span>
+<span id="L83">    Load canonical tiling for obstacle generation.</span>
+<span id="L84"></span>
+<span id="L85">    Priority:</span>
+<span id="L86">      1) data/processed/penrose_tiling_energy_initialized.json (if it exists)</span>
+<span id="L87">      2) data/raw/penrose_tiling.json</span>
+<span id="L88">    &quot;&quot;&quot;</span>
+<span id="L89">    candidates = [</span>
+<span id="L90">        Path(&quot;data/processed/penrose_tiling_energy_initialized.json&quot;),</span>
+<span id="L91">        Path(&quot;data/raw/penrose_tiling.json&quot;),</span>
+<span id="L92">    ]</span>
+<span id="L93"></span>
+<span id="L94">    for path in candidates:</span>
+<span id="L95">        if path.exists():</span>
+<span id="L96">            with open(path, &#x27;r&#x27;) as f:</span>
+<span id="L97">                tiling_data = json.load(f)</span>
+<span id="L98"></span>
+<span id="L99">            print(f&quot;Loaded base tiling: {tiling_data[&#x27;metadata&#x27;][&#x27;tile_count&#x27;]} tiles&quot;)</span>
+<span id="L100">            print(f&quot;   Source: {path}&quot;)</span>
+<span id="L101">            return tiling_data</span>
+<span id="L102"></span>
+<span id="L103">    print(&quot;Error: Missing base tiling.&quot;)</span>
+<span id="L104">    raise FileNotFoundError(&quot;Processed tiling missing. Run 01_prepare_processed_tiling.py first.&quot;)</span>
+<span id="L105">    return None</span>
+<span id="L106"></span>
+<span id="L107"></span>
+<span id="L108">def setup_output_directory():</span>
+<span id="L109">    &quot;&quot;&quot;organize output directory structure&quot;&quot;&quot;</span>
+<span id="L110">    output_dir = Path(&quot;data/obstacles&quot;)</span>
+<span id="L111">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L112">    </span>
+<span id="L113">    # Create subdirectories for organization</span>
+<span id="L114">    (output_dir / &quot;pores&quot;).mkdir(exist_ok=True)</span>
+<span id="L115">    (output_dir / &quot;fixed_defects&quot;).mkdir(exist_ok=True)</span>
+<span id="L116">    (output_dir / &quot;visualizations&quot;).mkdir(exist_ok=True)</span>
+<span id="L117">    </span>
+<span id="L118">    return output_dir</span>
+<span id="L119"></span>
+<span id="L120"></span>
+<span id="L121">def create_obstacle_configurations(obstacle_creator, visualizer, base_tiling, obstacle_specs, output_dir):</span>
+<span id="L122">    &quot;&quot;&quot;Create all obstacle configurations efficiently&quot;&quot;&quot;</span>
+<span id="L123">    results = []</span>
+<span id="L124">    </span>
+<span id="L125">    for spec_name, obstacle_spec in obstacle_specs.items():</span>
+<span id="L126">        print(f&quot;\nCreating obstacles: {spec_name}&quot;)</span>
+<span id="L127">        </span>
+<span id="L128">        # Create obstacles</span>
+<span id="L129">        obstacle_tiling = obstacle_creator.create_obstacles(base_tiling, obstacle_spec)</span>
+<span id="L130"></span>
+<span id="L131">        # recompute topology-dependent energy fields after removal</span>
+<span id="L132">        from src.energy.widom_inspired_energy import WidomInspiredEnergy</span>
+<span id="L133">        energy_model = WidomInspiredEnergy.from_config(obstacle_creator.config)</span>
+<span id="L134">        energy_model.update_tiling_energy(obstacle_tiling)</span>
+<span id="L135"></span>
+<span id="L136">        # refresh coordination distribution AFTER topology edits ---</span>
+<span id="L137">        # (Otherwise pores configs keep the &quot;perfect tiling&quot; coordination stats, which becomes stale.)</span>
+<span id="L138">        coord = {}</span>
+<span id="L139">        for t in obstacle_tiling[&quot;tiles&quot;]:</span>
+<span id="L140">            deg = str(len(t.get(&quot;neighbors&quot;, [])))</span>
+<span id="L141">            coord[deg] = coord.get(deg, 0) + 1</span>
+<span id="L142"></span>
+<span id="L143">        md = obstacle_tiling.get(&quot;metadata&quot;, {})</span>
+<span id="L144">        if &quot;coordination_distribution&quot; in md and &quot;coordination_distribution_original&quot; not in md:</span>
+<span id="L145">            md[&quot;coordination_distribution_original&quot;] = md[&quot;coordination_distribution&quot;]</span>
+<span id="L146">        md[&quot;coordination_distribution&quot;] = dict(sorted(coord.items(), key=lambda kv: int(kv[0])))</span>
+<span id="L147"></span>
+<span id="L148">        # # --- Keep decomposition fields consistent with updated local_energy ---</span>
+<span id="L149">        # w = energy_model.params.matching_rule_weight</span>
+<span id="L150">        # for t in obstacle_tiling[&quot;tiles&quot;]:</span>
+<span id="L151">        #      if t.get(&quot;removed&quot;, False):</span>
+<span id="L152">        #         t[&quot;surface_contribution&quot;] = 0.0</span>
+<span id="L153">        #         t[&quot;bulk_energy&quot;] = 0.0</span>
+<span id="L154">        #         continue</span>
+<span id="L155">        #     sc = w * float(t.get(&quot;surface_energy&quot;, 0.0))</span>
+<span id="L156">        #     t[&quot;surface_contribution&quot;] = sc</span>
+<span id="L157">        #     t[&quot;bulk_energy&quot;] = float(t[&quot;local_energy&quot;]) - sc</span>
+<span id="L158"></span>
+<span id="L159">        </span>
+<span id="L160">        # Ensure adjacency keys are strings (JSON safe)</span>
+<span id="L161">        if &quot;adjacency_graph&quot; in obstacle_tiling:</span>
+<span id="L162">            obstacle_tiling[&quot;adjacency_graph&quot;] = adjacency_intkeys_to_str(</span>
+<span id="L163">                obstacle_tiling[&quot;adjacency_graph&quot;]</span>
+<span id="L164">            )</span>
+<span id="L165"></span>
+<span id="L166">        </span>
+<span id="L167">        # Save obstacle configuration</span>
+<span id="L168">        file_path = save_obstacle_config(obstacle_tiling, spec_name, output_dir)</span>
+<span id="L169">        </span>
+<span id="L170">        # Create visualization</span>
+<span id="L171">        viz_path = output_dir / &quot;visualizations&quot; / f&quot;{spec_name}.png&quot;</span>
+<span id="L172">        visualizer.plot_obstacles(obstacle_tiling, save_path=viz_path)</span>
+<span id="L173">        </span>
+<span id="L174">        results.append({</span>
+<span id="L175">            &quot;name&quot;: spec_name,</span>
+<span id="L176">            &quot;file&quot;: str(file_path),</span>
+<span id="L177">            &quot;visualization&quot;: str(viz_path),</span>
+<span id="L178">            &quot;metadata&quot;: obstacle_tiling[&quot;obstacle_metadata&quot;]</span>
+<span id="L179">        })</span>
+<span id="L180">        </span>
+<span id="L181">        print(f&quot; Saved: {file_path.name}&quot;)</span>
+<span id="L182">    </span>
+<span id="L183">    return results</span>
+<span id="L184"></span>
+<span id="L185"></span>
+<span id="L186">def save_obstacle_config(obstacle_tiling, spec_name, output_dir):</span>
+<span id="L187">    &quot;&quot;&quot;Save obstacle configuration to appropriate subdirectory&quot;&quot;&quot;</span>
+<span id="L188">    if &quot;pores&quot; in spec_name:</span>
+<span id="L189">        save_dir = output_dir / &quot;pores&quot;</span>
+<span id="L190">    else:</span>
+<span id="L191">        save_dir = output_dir / &quot;fixed_defects&quot;</span>
+<span id="L192">    </span>
+<span id="L193">    file_path = save_dir / f&quot;{spec_name}.json&quot;</span>
+<span id="L194">    with open(file_path, &#x27;w&#x27;) as f:</span>
+<span id="L195">        json.dump(obstacle_tiling, f, indent=2)</span>
+<span id="L196">    </span>
+<span id="L197">    return file_path</span>
+<span id="L198"></span>
+<span id="L199"></span>
+<span id="L200">def save_experiment_summary(results, output_dir, start_time):</span>
+<span id="L201">    &quot;&quot;&quot;Save comprehensive experiment summary&quot;&quot;&quot;</span>
+<span id="L202">    summary = {</span>
+<span id="L203">        &quot;duration_seconds&quot;: time.time() - start_time,</span>
+<span id="L204">        &quot;total_configurations&quot;: len(results),</span>
+<span id="L205">        &quot;configurations&quot;: results</span>
+<span id="L206">    }</span>
+<span id="L207">    </span>
+<span id="L208">    summary_file = output_dir / &quot;experiment_summary.json&quot;</span>
+<span id="L209">    with open(summary_file, &#x27;w&#x27;) as f:</span>
+<span id="L210">        json.dump(summary, f, indent=2)</span>
+<span id="L211">    </span>
+<span id="L212">    print(f&quot;\nSummary saved: {summary_file.name}&quot;)</span>
+<span id="L213"></span>
+<span id="L214"></span>
+<span id="L215">if __name__ == &quot;__main__&quot;:</span>
+<span id="L216">    main()</span></pre>

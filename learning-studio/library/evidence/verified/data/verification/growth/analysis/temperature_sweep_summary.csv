@@ -1,0 +1,3 @@
+file,temperature,n_steps,acceptance_mean,defects_start,defects_end,healed,heal_efficiency,energy_start,energy_end
+tempsweep_base_T0p100_run_001.json,0.1,2,0.75,167,169,-2,-0.011976047904191617,1124.653540306189,1134.0406860964556
+tempsweep_base_T0p800_run_002.json,0.8,2,0.9375,167,169,-2,-0.011976047904191617,1123.4963668029116,1135.0894566062868
