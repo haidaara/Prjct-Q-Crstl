@@ -23,7 +23,7 @@ h1{font:500 22px Georgia,serif;margin:0}
 #tip{position:absolute;pointer-events:none;background:rgba(8,24,28,.92);border:1px solid #3a6670;border-radius:6px;padding:5px 8px;font-size:12px;max-width:300px}
 .legend{position:absolute;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px 12px;background:rgba(8,24,28,.8);padding:5px 9px;border-radius:6px;font-size:12px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.sw{display:inline-block;width:14px;height:10px;border-radius:2px}.sw.thick{background:var(--thick)}.sw.thin{background:var(--thin)}.sw.red{background:var(--red);height:3px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}.sw.thick{background:var(--thick)}.sw.thin{background:var(--thin)}.sw.red{background:var(--red);height:3px}.sw.red.dash{background:repeating-linear-gradient(90deg,var(--red) 0 3px,transparent 3px 6px);opacity:.7}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%}.dot.can{background:var(--can)}.dot.forbid{border:2px solid var(--forbid)}
 .zoom{position:absolute;right:8px;top:8px;display:flex;gap:4px}
 .hint{color:var(--muted);margin:0;font-size:12.5px}

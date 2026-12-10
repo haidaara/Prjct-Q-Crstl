@@ -26,7 +26,7 @@
       <div id="tip" hidden></div>
       <div class="legend" id="legend">
         <span><i class="sw thick"></i>Thick</span><span><i class="sw thin"></i>Thin</span>
-        <span><i class="sw red"></i>Mismatch (costs 1)</span><span><i class="dot can"></i>Can flip</span>
+        <span><i class="sw red"></i>Mismatch (costs 1)</span><span><i class="sw red dash"></i>Removed by the last flip</span><span><i class="dot can"></i>Can flip</span>
         <span><i class="dot forbid"></i>Forbidden by the four-level rule</span>
       </div>
       <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
@@ -40,7 +40,7 @@
     </div>
     <div class="curve-card">
       <div class="curve-head"><span>Energy during the run</span><span id="curve-label"></span></div>
-      <canvas id="curve" aria-label="Energy against Monte Carlo trials"></canvas>
+      <canvas id="curve" aria-label="Energy against moves"></canvas>
     </div>
   </section>
 

@@ -52,7 +52,7 @@
       for (const e of snap.mismatches) this.addMis(e);
       this.energy = snap.energy; this.trials = snap.trials; this.flips = snap.flips;
       this.tally = Object.assign({}, snap.tally); this.nEvents = snap.n_events;
-      this.curve = [[snap.trials, snap.energy]];
+      this.curve = [[snap.n_events, snap.energy]];
     }
     proj(n) {
       let x = 0, y = 0;
@@ -96,7 +96,7 @@
       for (const [v, st, n] of ev.dots) this.setVertex(v, st, n);
       for (const e of ev.mismatch_before) this.mis.delete(ekey(e));
       for (const e of ev.mismatch_after) this.addMis(e);
-      this.energy = ev.E; this.curve.push([ev.trials, ev.E]);
+      this.energy = ev.E; this.curve.push([ev.n + 1, ev.E]);
     }
     faceText() {
       let out = "";
@@ -420,6 +420,18 @@
         red.moveTo(ax, ay); red.lineTo(bx, by);
       }
       ctx.strokeStyle = COL.red; ctx.lineWidth = Math.max(2, Math.min(5, cam.z * 0.07)); ctx.lineCap = "round"; ctx.stroke(red);
+      // after a flip: the mismatches it removed, dashed and faint, so a mismatch that moved is seen to move
+      if (ev && ev.changed && stage === 2) {
+        const now = new Set(ev.mismatch_after.map(ekey)), gone = new Path2D();
+        for (const e of ev.mismatch_before) {
+          if (now.has(ekey(e))) continue;
+          const a = model.proj(e[0]), f = model.basis[e[1]], b = [a[0] + f[0], a[1] + f[1]];
+          const [sx, sy] = model.wrapShift((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+          const [ax, ay] = G.project(cam, a[0] + sx + ox, a[1] + sy + oy), [bx, by] = G.project(cam, b[0] + sx + ox, b[1] + sy + oy);
+          gone.moveTo(ax, ay); gone.lineTo(bx, by);
+        }
+        ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : 0.5; ctx.setLineDash([]);
+      }
       // dots on the vertices that can flip, rings where the four-level rule forbids it
       if (cam.z >= 9) {
         const r = Math.max(2.2, Math.min(5.5, cam.z * 0.085)), can = new Path2D(), forbid = new Path2D();
@@ -596,14 +608,14 @@
     curve.width = Math.round(w * dpr); curve.height = Math.round(h * dpr);
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0); cctx.clearRect(0, 0, w, h);
     if (!model) return;
-    const pts = model.curve, tMax = Math.max(1, model.trials), eMax = Math.max(4, ...pts.map(p => p[1]));
+    const pts = model.curve, tMax = Math.max(1, model.nEvents), eMax = Math.max(4, ...pts.map(p => p[1]));
     const X = t => 30 + (w - 36) * t / tMax, Y = e => h - 14 - (h - 22) * e / eMax;
     cctx.strokeStyle = "#2a4d55"; cctx.beginPath(); cctx.moveTo(30, 6); cctx.lineTo(30, h - 14); cctx.lineTo(w - 6, h - 14); cctx.stroke();
     cctx.fillStyle = "#9fb8b4"; cctx.font = "10px Segoe UI, sans-serif";
-    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.trials.toLocaleString("en-US")} trials`, w - 90, h - 2);
+    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves`, w - 90, h - 2);
     cctx.strokeStyle = "#ffd85e"; cctx.lineWidth = 1.5; cctx.beginPath();
     pts.forEach(([t, e], k) => { if (k) cctx.lineTo(X(t), Y(pts[k - 1][1])); k ? cctx.lineTo(X(t), Y(e)) : cctx.moveTo(X(t), Y(e)); });
-    cctx.lineTo(X(model.trials), Y(model.energy)); cctx.stroke();
+    cctx.lineTo(X(model.nEvents), Y(model.energy)); cctx.stroke();
     $("curve-label").textContent = `E = ${model.energy}`;
   }
 
