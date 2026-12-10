@@ -81,6 +81,18 @@ Cost with arrows carried by the tiles: 8 mismatches for 2,142 flips, 7 for 51, 6
 Cost with arrows read from the vertex index (four-level model): 2 for 2,205 flips, 1 for 53 (rim).
 Old energy: 45 of 60 random flips from the perfect tiling lower it.
 
+These three statistics were rerun on a fresh clone of the baseline commit (10 Dec, after the exit test), with the
+`/tmp/qc` links of `prototypes/2026-12-09-sandbox/HOW-TO-RUN.md`: `proto.py` gives {5: 22, 6: 43, 7: 51, 8: 2142}
+on 2,258 flippable vertices (4,582 vertices, 4,406 tiles); `worm_walk2.py` reproduces its 9 December log line for line
+(E after one flip: 2 for 479 + 621 + 1,105 = 2,205, 1 for 24 + 29 = 53); `verify2.py 60` (seed 7) gives 45 negative,
+0 zero, 15 positive energy changes of the old model, 0 failed flips. Logs: `singleflip_worm_walk2.log`,
+`singleflip_verify2_60.log`.
+
+Notes from the References cross-check (brain map file 10): 0.528 flippable vertices per vertex holds for an infinite
+tiling (Steurer-Deloudi Fig. 1.7; Henley Table 3); the patch has 1,634 long (D) and 624 short (Q) hexagons against
+1,683 and 643 expected, both 97.1 % (rim deficit). The cost 2 of one flip in the four-level model is stated by
+Tang-Jaric, Strandburg-Dressel and Ingersent; the 53 flips of cost 1 come from the open outline (rim), not from the model.
+
 ## 5. Validation and environment
 
 | Check | Result | Log |
