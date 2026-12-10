@@ -492,3 +492,29 @@ def test_surface_spectrum_does_not_change_under_a_shift():
     a = fourier.phason_spectrum(state, 1)[0]
     b = fourier.phason_spectrum(state, 1, "surface", 0.0)[0]
     assert a["K"] == pytest.approx(b["K"], rel=0.15)
+
+
+def test_counts_do_not_depend_on_the_single_arrow_direction(reference, monkeypatch):
+    """Turning every single arrow round (the acute-end rule used until 10 December 2026)
+    leaves the single, double and mixed counts unchanged, for both decoration sources."""
+    states = [reference, scramble(reference.copy(), 3, seed=4),
+              make_approximant(2, 1), make_approximant(5, 3),
+              scramble(make_approximant(3, 2), 20, seed=5),
+              scramble(make_approximant(8, 5), 10, seed=6)]
+    for state in states:
+        violations.decorate_from_index(state)
+    scrambled_stored = scramble(reference.copy(), 0, seed=0)
+    violations.decorate_from_index(scrambled_stored)
+    scramble(scrambled_stored, 3, seed=7)              # arrows travel with the tiles
+    states.append(scrambled_stored)
+    new = [violations.violation_census(s, source)["counts"] for s in states for source in ("index", "stored")]
+    original = violations.arrow_on_edge
+
+    def reversed_single(state, serial, edge, bit):
+        kind, head = original(state, serial, edge, bit)
+        return (kind, head) if kind == "D" else (kind, "high" if head == "low" else "low")
+
+    monkeypatch.setattr(violations, "arrow_on_edge", reversed_single)
+    old = [violations.violation_census(s, source)["counts"] for s in states for source in ("index", "stored")]
+    assert new == old
+    assert any(c["mixed"] > 0 for c in new) and any(c["single"] > 2 for c in new)
