@@ -97,7 +97,10 @@ angles are obtuse and two are acute, namely the far vertex of the thick tile and
 inside tile is the single tile that ends at Q, so its angle at P is 5 - theta(Q). After the flip the inside tile
 is the single tile that ends at P, with angle theta(P) there. The inside tile therefore changes between acute
 and obtuse at P exactly when theta(P) and theta(Q) are alike (both obtuse or both acute). The outside tile
-does not move and the indices of P and Q do not change. By de Bruijn's lemma a single-arrow pair is bad exactly
+does not move and the indices of P and Q do not change. (Assumed here: the tile on the outside of an outline
+edge is not one of the three hexagon tiles. On a periodic cell so small that a hexagon touches its own image this
+can fail; the core refuses cells where a tile meets its own image, and the rule was counted on every flip of the
+11- and 29-tile cells, by this code and by the References thread's own listing.) By de Bruijn's lemma a single-arrow pair is bad exactly
 when its two tiles differ at one end. So: **a single-arrow outline edge turns over (bad to good or good to bad)
 exactly when the hexagon's angles at its two ends are alike.**
 
@@ -136,7 +139,10 @@ leaves it. Each of them, if it is shared by two tiles, turns over; if it is open
   to any other shared edge of two hexagons in the same worm". [B] Ingersent (ch. 7, pp. 213-214, Fig. 6): a flip
   "alters the marking of two exterior edges of the hexagon - those connecting the hexagon to other tiles in the
   same worm". The rule above is the same fact, shown for every state of the four-level model, ordered or not,
-  with the two edges named. I did not find this general statement in the sources read so far [I].
+  with the two edges named and the short hexagon included. The References cross-check (brain-map/16) confirms
+that the sources state it for worms of a Penrose tiling only. It is their observation, proven in general: the
+index values round a hexagon that can flip, and so its arrows, are the same in every state. It should be
+presented that way, not as a new result; no full literature search was made.
 - [B] Jeong and Steinhardt 1993: one worm is like a chain of spins. The rule makes this exact for any state:
   an edge of family m between two tiles of a ribbon is a link of the chain; a flip turns over two links that are
   neighbours along the ribbon (they are the entry and exit of one hexagon). Two walls are made (+2), one wall
@@ -177,9 +183,19 @@ What follows from the decision [C] (exit test, lines 1-2 and 11):
 - **Energy 0 does not mean "the perfect tiling" when there are open edges.** From the perfect 4,406-tile patch
   with the rim free there is a second state of energy 0, reached through states of energy 1: a chain of
   flips that starts at one open rim edge and ends at another (24 tiles moved). With the 245-tile pore there are 4 such states (3, 24 and 27
-  tiles moved). These are other legal Penrose patches with the same outline. For M6 and M7: "healed" is
+  tiles moved). Tang-Jaric p. 4532 describes the first kind: Penrose tilings are brought to one another by
+  flips of worms that run across the system. Are they legal Penrose patches? "All shared edges matched" does not
+  show it, so each state was put through the M2 window test (`logs/zero_energy_states.log`): the 24-tile state
+  lies strictly inside one window (excess -0.0041, the perfect patch -0.0091), a piece of a grid tiling. The
+  3-tile state, the single free flip on the pore wall, does not (excess +0.276), and neither does the 27-tile
+  state that contains it. So a pore can hide a state with every shared edge matched that is not a piece of any
+  Penrose tiling: the mismatch sits inside the hole (compare Socolar's decapod, note 08). For M6 and M7: "healed" is
   "energy 0", not "identical to the reference"; overlap with the reference is not the test (the same was found
   on the periodic cells in the pilot).
+- So with pores "energy 0" and "piece of a Penrose tiling" are two different tests, and M7 should report both
+  (energy and window excess).
+- [B] Joseph and Elser 1997, Eq. 1, has a cohesion term per covered angle. A flip keeps the covered region, so
+  the term is constant here; it matters only where tiles attach (M8b, M9).
 - Odd energies and steps of -1 and +1 occur only through open edges.
 
 ## 6. The explicit-arrow cross-check

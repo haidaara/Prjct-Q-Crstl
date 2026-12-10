@@ -33,7 +33,9 @@ sink for mistakes.
 
 **A surprise.** With a free rim or a hole, energy 0 does not single out one tiling. Flip a whole worm segment
 from one open edge to another and you get a different tiling that also has no mistake. So "healed" has to mean
-"no mistakes left", not "exactly the picture we started from".
+"no mistakes left", not "exactly the picture we started from". And one more twist: next to a hole there can be
+a tiling with no visible mistake that still is not a true Penrose patch, because its mistake is hidden inside
+the hole. A second test (do all corners fit in one "window"?) catches that.
 
 **Try it (lab, stage L3).** Click a vertex: two edges on opposite sides of its hexagon light up. Click the next
 hexagon along the same worm and watch one red edge move instead of two new ones appearing.
