@@ -686,7 +686,7 @@
 
   // ------------------------------------------------------------------ start
   async function start() {
-    if (window.QLAB_EMBEDDED_RUN) { loadRun(window.QLAB_EMBEDDED_RUN); return; }
+    if (window.QLAB_EMBEDDED_RUN) { $("save-run").hidden = true; loadRun(window.QLAB_EMBEDDED_RUN); return; }
     try {
       const s = await api("/api/sources");
       $("source").replaceChildren(...s.sources.map(x => new Option(x.label, x.name)));

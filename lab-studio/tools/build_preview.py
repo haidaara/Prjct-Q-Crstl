@@ -11,6 +11,10 @@ import sys
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[1]
+SEARCH_META = ('<meta name="claude:search" content="Replay of a recorded Monte Carlo run on a Penrose-type '
+               'rhombus tiling. Step through each trial flip, see whether it is accepted or rejected and why, '
+               'with the energy change, acceptance probability and random number. Dark teal tiling view with '
+               'red mismatch edges, a decision panel, a lifted-flip cube and an energy curve.">')
 
 
 def build(run_path, out_path):
@@ -21,6 +25,7 @@ def build(run_path, out_path):
         raise SystemExit("Not a lab run file.")
     data = json.dumps(run, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace('<link rel="stylesheet" href="app/lab.css">', "<style>\n" + css + "</style>")
+    html = html.replace("</title>\n", "</title>\n" + SEARCH_META + "\n", 1)
     scripts = ""
     for name in ("geometry.js", "lab.js"):
         scripts += "<script>\n" + (LAB / "app" / name).read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>\n"
