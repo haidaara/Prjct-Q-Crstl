@@ -105,3 +105,15 @@ was repeated.
   value (outline held, rim without energy) is a hypothesis that was not tested; pinning changes the
   ensemble, and the direction of the effect needs a matched comparison with rim and interior counted
   apart.
+
+## Change after the independent review (10 December 2026, evening)
+
+The final M1 core (d68d8c8) made `apply_plan` private, and the pilot called it in six places, so 8 of
+the 13 pilot tests failed on that core although the merge showed no conflict (found by the
+independent review, `independent-review/pilot/review.md` in the project files). The pilot now flips
+and undoes through the public `state.flip`. The final M1 branch is merged in. All 13 pilot tests and
+the 40 M1 tests pass. A replay of seeds 1 and 2 on the 76- and 199-tile cells (2,000 sweeps discarded,
+8,192 measured) reproduces the stored production series sweep by sweep
+(`logs/recheck_final_m1.json`). No number on this page moved. The same review reproduced both beta = 1
+targets with a heat-bath sampler of its own and confirmed the small-cell lists against a listing made
+without flips.
