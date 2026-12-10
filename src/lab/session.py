@@ -30,10 +30,15 @@ from collections import Counter
 
 from ..lattice.state import E_PAR, FlipStatus, TilingState, project
 from ..measures.violations import arrow_on_edge, tile_bit, violation_census
+from .panels import all_arrows, panels, tile_arrows
 
-EVENT_FORMAT = "qlab-events/1"
-SNAPSHOT_FORMAT = "qlab-snapshot/1"
-RUN_FORMAT = "qlab-run/1"
+# Version 2 (stage L2) adds the arrows of every tile to the snapshot, the arrows of the three
+# moved tiles to each flip event, and keyframes of the L2 panels to a run. Version 1 runs
+# (stage L1) still replay.
+EVENT_FORMAT = "qlab-events/2"
+SNAPSHOT_FORMAT = "qlab-snapshot/2"
+RUN_FORMAT = "qlab-run/2"
+RUN_FORMATS = ("qlab-run/1", "qlab-run/2")
 
 DONE = FlipStatus.DONE
 
@@ -204,6 +209,9 @@ class LabSession:
             # Slot order: the list a uniform pick draws from.
             "vertices": [[list(v), self.vertex_status(v), len(st.vert_tiles[v])] for v in st.slot_vert],
             "mismatches": [_edge_json(e) for e in sorted(self.mismatches)],
+            # Four arrows per tile in polygon edge order (src/lab/panels.py: +-1 double,
+            # +-2 single, sign = head at the high / low end; single heads at the obtuse end).
+            "arrows": all_arrows(st),
             "energy": self.energy,
             "n_events": len(self.events),
             "trials": self.trials,
@@ -248,6 +256,7 @@ class LabSession:
             raise RuntimeError(f"Flip at {c} was planned but not carried out ({done}).")
         after = local_mismatches(st, tiles)
         ev["moves"] = [[s, old, list(st.tile_base[s])] for s, old in zip(tiles, old_bases)]
+        ev["arrows"] = [[s, tile_arrows(st, s)] for s in tiles]       # after the flip
         ev["mismatch_before"] = [_edge_json(e) for e in before]
         ev["mismatch_after"] = [_edge_json(e) for e in after]
         d = len(after) - len(before)
@@ -320,7 +329,20 @@ class LabSession:
         return out
 
     # ------------------------------------------------------------------ runs
-    def run_record(self, provenance=None):
+    def panel(self, parts=("perp", "diffraction")):
+        """The L2 panels of the state now, as of the last event."""
+        return panels(self.state, len(self.events) - 1, parts)
+
+    def run_record(self, provenance=None, keyframes=0):
+        """The run so far. With ``keyframes`` > 0 the L2 panels are added at about that many
+        moments (the start, evenly spaced state changes, the end), computed by replaying the
+        run, so that the panels can be watched in a replay without Python."""
+        run = self._record(provenance)
+        if keyframes:
+            run["panels"] = panels_along(run, keyframe_numbers(run["events"], keyframes))
+        return run
+
+    def _record(self, provenance):
         return {
             "format": RUN_FORMAT,
             "event_format": EVENT_FORMAT,
@@ -345,6 +367,42 @@ def state_from_snapshot(snap):
     return st
 
 
+def keyframe_numbers(events, count):
+    """-1 (the start), about ``count`` - 2 event numbers spread evenly over the events that
+    changed the state, and the last event."""
+    changed = [ev["n"] for ev in events if ev["changed"]]
+    out = {-1}
+    if events:
+        out.add(events[-1]["n"])
+    inner = max(0, count - 2)
+    for k in range(inner):
+        if changed:
+            out.add(changed[min(len(changed) - 1, (k + 1) * len(changed) // (inner + 1))])
+    return sorted(out)
+
+
+def panels_along(run, numbers, parts=("perp", "diffraction")):
+    """The L2 panels as of each event number in ``numbers`` (-1 = before any event), found by
+    making the run's state changes again on a copy of its initial state."""
+    st = state_from_snapshot(run["initial"])
+    wanted = sorted(set(numbers))
+    out, k = [], 0
+    if wanted and wanted[0] == -1:
+        out.append(panels(st, -1, parts))
+        k = 1
+    for ev in run["events"]:
+        if k >= len(wanted):
+            break
+        if ev["changed"]:
+            done, landed = st.flip(st.canonical(tuple(ev["vertex"])))
+            if done is not DONE or list(landed) != ev["new_vertex"]:
+                raise AssertionError(f"Event {ev['n']} does not replay ({done}).")
+        if ev["n"] == wanted[k]:
+            out.append(panels(st, ev["n"], parts))
+            k += 1
+    return out
+
+
 def replay_run(run, check_random=True):
     """Re-make every move of a saved run with the engine and compare it with the record.
 
@@ -352,7 +410,7 @@ def replay_run(run, check_random=True):
     and must agree; with ``check_random`` the picks and random numbers are drawn again from
     the seed and must agree too. Returns the final state; raises AssertionError on the first
     disagreement."""
-    if run.get("format") != RUN_FORMAT:
+    if run.get("format") not in RUN_FORMATS:
         raise ValueError("Not a lab run file.")
     snap = run["initial"]
     st = state_from_snapshot(snap)
@@ -366,14 +424,30 @@ def replay_run(run, check_random=True):
                 ev = _forced_trial(session, rec)
         else:
             ev = session.click(tuple(rec["vertex"]))
-        for key in ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
-                    "mismatch_after", "dE", "p_accept", "draw", "E", "changed"):
+        keys = ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
+                "mismatch_after", "dE", "p_accept", "draw", "E", "changed")
+        for key in keys + (("arrows",) if "arrows" in rec else ()):
             if rec.get(key) != ev.get(key):
                 raise AssertionError(f"Event {rec['n']}: {key} recorded {rec.get(key)!r}, "
                                      f"engine {ev.get(key)!r}.")
     if checksum(st) != run["final_checksum"]:
         raise AssertionError("Final checksum differs from the record.")
+    if run.get("panels"):
+        _check_panels(run)
     return st
+
+
+def _check_panels(run, tol=1e-9):
+    """The panel keyframes of a run, computed again, must agree with the record."""
+    again = panels_along(run, [p["n"] for p in run["panels"]])
+    for rec, new in zip(run["panels"], again):
+        for key in ("W2", "excess", "outside"):
+            if abs(rec["perp"][key] - new["perp"][key]) > tol:
+                raise AssertionError(f"Panel at event {rec['n']}: {key} recorded {rec['perp'][key]}, "
+                                     f"engine {new['perp'][key]}.")
+        for a, b in zip(rec["diffraction"]["tracked"], new["diffraction"]["tracked"]):
+            if abs(a["height"] - b["height"]) > tol:
+                raise AssertionError(f"Panel at event {rec['n']}: {a['name']} differs.")
 
 
 def _forced_trial(session, rec):

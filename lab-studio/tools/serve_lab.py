@@ -89,9 +89,12 @@ class Handler(SimpleHTTPRequestHandler):
                 if self.path == "/api/state":
                     return self._json(lab.session.snapshot())
                 if self.path == "/api/run":
+                    keyframes = 24 if lab.session.state.n_vertices <= 1500 else 8
                     return self._json(lab.session.run_record(provenance(
                         seeds=[lab.session.seed], model="four-level, lab teaching sampler",
-                        note="saved from the lab studio")))
+                        note="saved from the lab studio"), keyframes=keyframes))
+                if self.path == "/api/panels":
+                    return self._json(lab.session.panel())
                 if self.path == "/api/measures":
                     return self._json(measures(lab.session))
             except Exception as error:  # report to the page, keep serving
@@ -111,19 +114,30 @@ class Handler(SimpleHTTPRequestHandler):
                 s = lab.session
                 if self.path == "/api/flip":
                     ev = s.click(tuple(int(x) for x in data["vertex"]))
-                    return self._json({"events": [ev], "checksum": _checksum(s)})
+                    return self._json(_with_panel({"events": [ev], "checksum": _checksum(s)}, s, data))
                 if self.path == "/api/trials":
                     count = max(1, min(MAX_BATCH, int(data.get("count", 1))))
                     temperature = data.get("temperature")
                     until = data.get("until_flips")
                     evs = s.trials_batch(count, None if temperature is None else float(temperature),
                                          None if until is None else int(until))
-                    return self._json({"events": evs, "checksum": _checksum(s)})
+                    return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
             except (KeyError, ValueError, TypeError) as error:
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 400)
             except Exception as error:
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
         self._json({"error": "unknown request"}, 404)
+
+
+def _with_panel(answer, session, data):
+    """Add the L2 panels as of the last event when the page asks for them ("panels": true).
+    The page shows them when its screen reaches that event."""
+    if data.get("panels"):
+        try:
+            answer["panel"] = session.panel()
+        except ImportError as error:  # numpy missing
+            answer["panel_error"] = f"The L2 panels need numpy ({error}). Install it with: pip install numpy"
+    return answer
 
 
 def _checksum(session):
