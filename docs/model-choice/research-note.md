@@ -92,3 +92,34 @@ found the same 20 and 13,888 tilings and the same exact energies. Precisions tak
 - Jeong and Steinhardt: PRB 48, 9394 (1993) confirmed (DOI 10.1103/PhysRevB.48.9394); still read
   only through a summary; no single-layer energy is printed there.
 - Henley's review (Table 4, locking at T = 0) supports the choice of benchmark.
+
+## Corrections after the ChatGPT review (10 December 2026)
+
+Weighed by the Master plan thread (`fixes-from-pilot-review.md`, checks in `review-checks/` of the
+project files).
+
+- **Item 3, what a state is.** "Tilings up to a translation" means index-labelled tilings up to
+  translations that keep the index (shifts whose five components add up to zero); `key_of` does this.
+  A tiling that uses three index values, moved one level up, is another state with another energy.
+- **Why every listed class has weight exp(-beta E).** "11 and 29 are prime" is not the complete
+  reason. A translation that maps a tiling onto itself without being a period would have an order
+  k > 1 dividing the number of tiles of every orientation, since a translation keeps a tile's
+  orientation. The ten orientation counts of each cell have no common factor, so there is none. It
+  was also checked directly for every class.
+- **Item 5, the even energy, is now proven** (Master plan thread; Tang and Jaric's counting of
+  Sec. III A, Eq. 3.1, with one more step). Every tile has exactly one index 2-3 edge in each of its
+  two edge families, so the single-arrow edges pair the tiles off within a family, N edges in all.
+  In family a call a tile (a, b) forward-leaning if b - a = 1 or 3 (mod 5), else backward-leaning. A
+  pair is reversed exactly when its two tiles lean the same way. Hence (reversed forward pairs) -
+  (reversed backward pairs) = D_a/2, with D_a the excess of forward over backward tiles, which flips
+  cannot change. For all seven cells D = (0, 0, +-2, 0, -+2): at least one reversed pair in each of
+  two families, a fixed parity (0, 0, 1, 0, 1) per family, an even total. Checked on cells of 11 to
+  521 tiles (`review-checks/lean_pairing_check.log`). Still only counted: that one flip changes one
+  family at most and the energy by at most 2.
+- **Item 7, grid shifts.** Narrowed to: for the shift sets tested (three per small cell here, 300 by
+  the Master plan thread, 3,000 by References on the 29-tile cell, one other set on the 76-tile cell).
+- **Item 9, Jeong and Steinhardt 1993.** Now read in full by the Master plan and References threads
+  (brain-map/13). The journal version prints no single-layer number; with the coupling off they "got
+  the known 2D Penrose model results". The 1989 letter of Strandburg, Tang and Jaric has no
+  four-level number, and Jeong and Steinhardt 1994 and 1997 have no energy curve against temperature.
+- **Run lengths in the table** are stated in Sec. VI C (p. 4538); Sec. VI D refers back to it.

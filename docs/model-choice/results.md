@@ -72,3 +72,36 @@ test of it.
   uncertainty of 0.001, so the pilot cannot say more than "agrees".
 - Flip connectivity is shown only inside one flip-connected group on the 11- and 29-tile cells.
 - The pilot code is throwaway. The energy model is M3 and the sampler is M4.
+
+## Corrections after the ChatGPT review (10 December 2026)
+
+Weighed by the Master plan thread (`fixes-from-pilot-review.md`). No number above changes and no run
+was repeated.
+
+- **Tolerance and targets.** 0.003 is a practical agreement tolerance fixed beforehand, not a standard
+  error. The targets are read off Fig. 17. The 0.0005 on p. 4540 is the error of the extrapolated data
+  of Fig. 18. Eqs. 6.11 and 6.12 give 0.159990 and 0.160000 at beta = 1, both for infinite size at
+  zero strain. Fig. 17's legend lists N = 76, 304, 684 on one line and 199, 796 on the other.
+- **Specific heat.** The published side has two values at beta = 1: 0.1659 from the derivative of
+  Eq. 6.11 and 0.1630 from Eq. 6.12 (the two fits meet there with different slopes). Pilot: 0.1554
+  (76 tiles) and 0.1634 (199 tiles), from beta^2 var(E)/N with E the total energy of the cell.
+- **What the "agrees" flag covers.** In `run_pilot.py` the flag tests the tolerance and the size of
+  our error only. The two other checks of the protocol were verified separately on the stored runs
+  and pass: every run has a plateau, and the low and scrambled starts differ by 0.42 (76) and 0.17
+  (199) combined standard errors, against a limit of three.
+- **What "reached a plateau" means here.** The rule in `pilot.blocking` tests one direction: no later
+  blocking level with at least 16 blocks rises above the chosen level beyond the two uncertainties,
+  and at least one later level exists. It is weaker than a plateau held over several levels both
+  ways. The scatter of the eight run means (0.000168 and 0.000070) supports the error bars
+  independently.
+- **Equilibration remark.** "Far longer than needed" holds for the mean energy only. No phason
+  quantity was measured, and the slowest phason fluctuation relaxes in a number of sweeps that grows
+  with the number of tiles (Henley, as read by the References thread).
+- **States in the exact tests.** The 20 and 13,888 are index-labelled tilings up to translations that
+  keep the index (zero-sum shifts). The same tiles one index level up or down are a different state:
+  on the 11-tile cell the energies 4 and 6 swap under that relabelling
+  (`review-checks/three_level_shift.log`).
+- **Fixed-outline patch.** It has 223 pinned tiles and no pore. The explanation given for its lower
+  value (outline held, rim without energy) is a hypothesis that was not tested; pinning changes the
+  ensemble, and the direction of the effect needs a matched comparison with rim and interior counted
+  apart.

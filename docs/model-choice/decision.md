@@ -46,3 +46,34 @@
 
 The benchmark rests on one paper of 1990 and on two numbers read off a figure. One temperature and
 two sizes were run. The pilot code is not the production energy model or sampler.
+
+## Corrections after the ChatGPT review (10 December 2026, after the approval)
+
+The approved points 1 to 5 above are left as written. The review (weighed by the Master plan thread
+against the papers, `fixes-from-pilot-review.md`) rejected nothing and changes no result. These
+corrections make the wording exact.
+
+- **Order of events.** The M1 core was built before the pilot ran, on the plan's proposed outcome.
+  The approval therefore confirms a working choice after M1 was built, not before its design.
+  Nothing had to be rebuilt.
+- **Citations for point 2.** Tile counts: Eq. 6.9, N_k = F_(2k+1) + 2 F_(2k), "Systems of 76, 199,
+  521, 1364, and 3571 tiles are obtained for k ranging from 4 to 8" (p. 4537). Two unavoidable
+  mismatches: Sec. III A with Eq. 3.1 (p. 4531) and p. 4539, "two or more (SS) bonds due to the
+  periodic boundary conditions, which can be calculated using Eqs. (3.3) and (6.6)". The printed
+  Eq. 6.6 has the opposite sign to Eqs. 6.4 and 6.5.
+- **Citations for point 3.** Sweep: p. 4538. Run lengths: pp. 4538-4539.
+- **Strandburg and Dressel.** What their paper leaves unspecified (labelling outside the four index
+  values, cell construction, how a hexagon is picked): pp. 2469-2472; the four defects and the 250
+  attempted flips per tile: p. 2472.
+- **Point 4.** "It has no published benchmark" is narrowed to: no published equilibrium numbers that
+  it could be tested against. (ChatGPT reports a cooling run with transported decorations in Bodini,
+  Fernique and Regnault 2010, Fig. 5; not rechecked.)
+- **The tolerance.** 0.003 is a practical agreement tolerance fixed beforehand, not a standard error.
+  The published values are read off Fig. 17. The error of about 0.0005 quoted on p. 4540 belongs to
+  the extrapolated data of Fig. 18, not to Fig. 17.
+- **The 29-tile exact test.** The sampler's value lies about one standard error (1.02) from the exact
+  one.
+- **Table row "Fixed outline, pins, pores".** The patch test has a fixed outline and 223 pinned
+  tiles and no pore. Pore support is shown by the M1 tests, not by the pilot.
+- **Table row "Comparing tilings up to a shift".** Precisely: index-labelled tilings up to
+  translations that keep the index (shifts whose five components add up to zero).
