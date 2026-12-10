@@ -11,6 +11,9 @@ Conventions (fixed here, see docs/m1/research-note.md):
 * The vertex index is ``sum(n) + index_offset``. The offset is chosen once when a tiling is
   loaded or generated, so that a four-level tiling has indices 1, 2, 3, 4 (de Bruijn 1981,
   Sec. 5; Tang and Jaric 1990, Sec. III A). Labels are never refitted from positions.
+* ``flip_count`` counts the moves carried out. A flip that is undone by its inverse counts as two.
+  The order of the serials inside ``vert_tiles`` and ``edge_tiles`` entries has no meaning and is not
+  restored by an inverse flip; no sampler may depend on it (it picks through ``slot_vert``).
 * Positions are computed by projection (``project``), never stored.
 * With periodic boundaries the two integer period vectors are part of the state. Vertices that
   differ by a period are one vertex, stored under one canonical representative.
@@ -125,7 +128,8 @@ class TilingState:
         self.index_offset = int(index_offset)
         # Allowed index values (low, high), or None for no restriction. (1, 4) is the
         # four-level model; (1, 3) would be the binary tiling of Tang and Jaric Sec. VI C.
-        self.index_range = (1, 4) if four_level else None
+        self.index_range = None
+        self.four_level = four_level
         self.rule = None          # optional hook: rule(state, c, c_new, tiles) -> bool
         self.metadata = dict(metadata or {})
         self.flip_count = 0
@@ -167,7 +171,23 @@ class TilingState:
 
     @four_level.setter
     def four_level(self, value):
+        if value and self.periods is not None and (sum(self.periods[0]) or sum(self.periods[1])):
+            raise ValueError("Period vectors whose components do not add to zero change the index "
+                             "from one image to the next: four levels cannot be promised.")
         self.index_range = (1, 4) if value else None
+
+    def canonical(self, vertex):
+        """The stored name of a vertex given by any of its periodic images.
+
+        Raises ValueError when the point is not a vertex of the tiling.
+        """
+        vertex = tuple(vertex)
+        if vertex not in self.vert_tiles:
+            if self._reduce:
+                vertex = self._reduce(vertex)
+            if vertex not in self.vert_tiles:
+                raise ValueError(f"{vertex} is not a vertex of this tiling.")
+        return vertex
 
     # ------------------------------------------------------------------ geometry of one tile
     def corners_of(self, base, i, j):
@@ -245,10 +265,15 @@ class TilingState:
     def flip_plan(self, c):
         """Decide whether the vertex c can flip, without changing anything.
 
-        Returns (status, plan). plan is None unless status is DONE or FORBIDDEN or PINNED;
-        otherwise (tiles, signs, c_new) with signs = {family: +1 or -1}.
+        c may be given by any periodic image. Returns (status, plan). plan is None for
+        NOT_THREEFOLD and OPEN; otherwise (tiles, signs, c_new, c) with signs =
+        {family: +1 or -1} and c, c_new in their stored form. A plan is a description, not a
+        permit: only ``flip`` and ``flip_counted`` change the state, and they decide afresh.
         """
-        tiles = self.vert_tiles[c]
+        tiles = self.vert_tiles.get(c)
+        if tiles is None:
+            c = self.canonical(c)
+            tiles = self.vert_tiles[c]
         if len(tiles) != 3:
             return FlipStatus.NOT_THREEFOLD, None
         signs = {}
@@ -266,7 +291,7 @@ class TilingState:
         c_new = tuple(c_new)
         if self._reduce:
             c_new = self._reduce(c_new)
-        plan = (tuple(tiles), signs, c_new)
+        plan = (tuple(tiles), signs, c_new, c)
         pinned = self.tile_pinned
         if pinned[tiles[0]] or pinned[tiles[1]] or pinned[tiles[2]]:
             return FlipStatus.PINNED, plan
@@ -284,18 +309,21 @@ class TilingState:
         """Flip the hexagon centred on vertex c. Returns (status, new centre or None).
 
         A refused move leaves the state untouched. The new centre takes the vertex slot of
-        the old one, and flipping the new centre is the exact inverse.
+        the old one, and flipping the new centre is the inverse move.
         """
         status, plan = self.flip_plan(c)
         if status is not FlipStatus.DONE:
             return status, None
-        self.apply_plan(c, plan)
+        self._apply_plan(plan)
         return status, plan[2]
 
-    def apply_plan(self, c, plan):
-        tiles, signs, c_new = plan
+    def _apply_plan(self, plan):
+        """Carry out a plan made by ``flip_plan`` in this same call. Not for outside use:
+        a plan kept across other changes may no longer be valid."""
+        tiles, signs, c_new, c = plan
         faces, vert_tiles, edge_tiles = self.faces, self.vert_tiles, self.edge_tiles
         reduce = self._reduce
+        # Everything is decided before the first change, so a refused move leaves no trace.
         moved = []
         for serial in tiles:
             base, i, j = self.tile_base[serial], self.tile_i[serial], self.tile_j[serial]
@@ -303,6 +331,14 @@ class TilingState:
             new_base = step(base, k, signs[k])
             if reduce:
                 new_base = reduce(new_base)
+            if (new_base, i, j) in faces:
+                raise RuntimeError(f"Flip at {c} would put two tiles on face {(new_base, i, j)}; "
+                                   "nothing was changed.")
+            moved.append((serial, base, new_base, i, j))
+        if c_new in vert_tiles:
+            raise RuntimeError(f"Flip at {c} would land on the existing vertex {c_new}; "
+                               "nothing was changed.")
+        for serial, base, new_base, i, j in moved:
             del faces[(base, i, j)]
             corners = self.tile_corners[serial]
             for vertex in corners:
@@ -312,12 +348,8 @@ class TilingState:
                 on_edge.remove(serial)
                 if not on_edge:
                     del edge_tiles[edge]
-            moved.append((serial, new_base, i, j))
-        for serial, new_base, i, j in moved:
-            key = (new_base, i, j)
-            if key in faces:
-                raise RuntimeError(f"Flip at {c} would put two tiles on face {key}.")
-            faces[key] = serial
+        for serial, base, new_base, i, j in moved:
+            faces[(new_base, i, j)] = serial
             self.tile_base[serial] = new_base
             corners = self.corners_of(new_base, i, j)
             self.tile_corners[serial] = corners
@@ -333,8 +365,6 @@ class TilingState:
                     edge_tiles[edge] = [serial]
                 else:
                     on_edge.append(serial)
-        if vert_tiles[c]:
-            raise RuntimeError(f"Vertex {c} still has tiles after its flip.")
         del vert_tiles[c]
         slot = self.vert_slot.pop(c)
         self.slot_vert[slot] = c_new
@@ -355,10 +385,10 @@ class TilingState:
         outline = set()
         for serial in plan[0]:
             outline.update(self.tile_corners[serial])
-        outline.discard(c)
+        outline.discard(plan[3])
         done = FlipStatus.DONE
         before = 1 + sum(1 for v in outline if self.flip_plan(v)[0] is done)
-        self.apply_plan(c, plan)
+        self._apply_plan(plan)
         after = sum(1 for v in outline if self.flip_plan(v)[0] is done)
         after += self.flip_plan(plan[2])[0] is done
         return status, plan[2], after - before
@@ -389,7 +419,8 @@ class TilingState:
         return out
 
     def edges_at(self, vertex):
-        """{(family, sign)} of the edges that leave a vertex."""
+        """{(family, sign)} of the edges that leave a vertex (any periodic image)."""
+        vertex = self.canonical(vertex)
         out = set()
         for serial in self.vert_tiles[vertex]:
             k = self.tile_corners[serial].index(vertex)

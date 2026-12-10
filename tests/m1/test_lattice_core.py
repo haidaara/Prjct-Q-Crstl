@@ -154,7 +154,17 @@ def test_legacy_round_trip(reference, reference_data):
 
 
 def test_flip_inverse_and_invariants(reference):
+    """What "a flip and its inverse restore the state exactly" covers: the face of every serial
+    number, the present, pinned and arrow lists, the periods, offset and rule, the vertex slot
+    order (all in ``signature()``), and the three tables as sets. Not covered, on purpose: the
+    order of serials inside a table entry, and ``flip_count``, which counts both moves."""
     state = reference
+    vertex = state.flippable_vertices()[0]
+    count = state.flip_count
+    tables = checks.rebuilt_tables(state)
+    state.flip(state.flip(vertex)[1])
+    assert state.flip_count == count + 2 and checks.rebuilt_tables(state) == tables
+    checks.check_tables(state)
     rng = random.Random(7)
     orientations, area = checks.orientation_counts(state), checks.total_area(state)
     outline = {e for e, tiles in state.edge_tiles.items() if len(tiles) == 1}
@@ -187,7 +197,7 @@ def test_refused_moves_change_nothing(reference):
         if status is not FlipStatus.DONE:
             assert state.flip(vertex) == (status, None)
     assert state.signature() == before and state.flip_count == 0
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError, match="not a vertex"):
         state.flip((99, 99, 99, 99, 99))
 
 
@@ -383,16 +393,182 @@ def test_saved_state_carries_its_conventions(reference, tmp_path):
     record = provenance(inputs=[REFERENCE], seeds={"walk": 5}, model="geometry only")
     assert len(record["commit"]) >= 7 and len(record["input_sha256"][str(REFERENCE)]) == 64
     stored = to_native(reference, provenance=record)
-    for key in ("format", "version", "periods", "index_offset", "index_range", "provenance"):
+    for key in ("format", "version", "periods", "index_offset", "rule", "provenance"):
         assert key in stored
-    assert stored["index_offset"] == 6 and stored["index_range"] == [1, 4] and stored["periods"] is None
+    assert stored["index_offset"] == 6 and stored["periods"] is None
+    assert stored["rule"] == {"name": "index_range", "range": [1, 4]}
+    # the generator's grid offsets stay with the state (needed for the window coordinate in M2)
+    assert stored["metadata"]["legacy_metadata"]["offsets"] == [0.0625, 0.1875, 0.34375, 0.15625, 0.25]
     loaded, _ = from_native(json.loads(json.dumps(stored)))
     assert loaded.metadata["provenance"]["seeds"] == {"walk": 5}
     cell = to_native(make_approximant(5, 3))
     assert cell["periods"] == [list(v) for v in period_vectors(5, 3)]
+    # the rule in force is part of a checkpoint: unknown rules and unnamed hooks are refused
+    unknown = dict(stored, rule={"name": "something_else"})
+    with pytest.raises(ValueError, match="does not know"):
+        from_native(unknown)
+    off, _ = from_native(json.loads(json.dumps(to_native(from_legacy(to_legacy(reference), four_level=False)))))
+    assert off.index_range is None
+    reference.rule = lambda s, c, c_new, tiles: True
+    with pytest.raises(ValueError, match="unnamed rule"):
+        to_native(reference)
+    reference.rule = None
     stored["version"] = 99
     with pytest.raises(ValueError):
         from_native(stored)
+
+
+# ------------------------------------------------------------------ fixes from the review of M1
+def cut_out(data, keep):
+    out = {"metadata": data["metadata"], "tiles": [copy.deepcopy(data["tiles"][t]) for t in keep]}
+    return out
+
+
+def test_index_offset_is_not_guessed(reference, reference_data):
+    full = {reference.face(t): [reference.index(c) for c in reference.tile_corners[t]]
+            for t in range(4406)}
+    # tile 1 alone shows three index values; it must keep the ones it has in the full file
+    for keep in ([1], [0], [5], list(range(300, 700))):
+        part = from_legacy(cut_out(reference_data, keep))
+        assert part.index_offset == 6 and part.metadata["index_offset_source"] == "file"
+        for t in range(len(keep)):
+            assert [part.index(c) for c in part.tile_corners[t]] == full[part.face(t)]
+    # without a record of how the labels were made a small piece is refused ...
+    bare = cut_out(reference_data, [1])
+    bare["metadata"] = {}
+    with pytest.raises(ValueError, match="cannot be known"):
+        from_legacy(bare)
+    assert from_legacy(bare, index_offset=6).index_offset == 6
+    # ... a piece spanning exactly four values is accepted, and a wrong offset is refused
+    whole = copy.deepcopy(reference_data)
+    whole["metadata"] = {}
+    assert from_legacy(whole).metadata["index_offset_source"] == "four consecutive sums"
+    with pytest.raises(ValueError, match="wrong offset"):
+        from_legacy(whole, index_offset=5)
+    # a state that did not come from a file writes its offset down and reads it back
+    cell = make_approximant(2, 1, four_level=False)
+    cell_legacy = to_legacy(TilingState(cell.signature()["faces"], index_offset=0))
+    assert cell_legacy["metadata"]["lattice_index_offset"] == 0
+
+
+def test_flippable_false_is_a_pin(reference_data):
+    data = copy.deepcopy(reference_data)
+    free = from_legacy(data)
+    vertex = free.flippable_vertices()[40]
+    serial = free.vert_tiles[vertex][0]
+    data["tiles"][serial]["flippable"] = False           # not immobile
+    state = from_legacy(data)
+    assert state.can_flip(vertex) is FlipStatus.PINNED
+    assert state.metadata["legacy_pinned_by"][str(serial)] == ["flippable"]
+    assert sum(state.tile_pinned) == 224
+    out = to_legacy(state)
+    assert out["tiles"][serial]["flippable"] is False and out["tiles"][serial]["immobile"] is False
+    assert from_legacy(out).tile_pinned == state.tile_pinned
+
+
+def test_raw_file_round_trip_adds_no_field_and_marks_snapshots(reference_data):
+    raw_path = ROOT / "data/sample_example/raw/penrose_tiling.json"
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert "immobile" not in raw["tiles"][0]
+    state = from_legacy(raw)
+    out = to_legacy(state)
+    assert all(set(new) == set(old) for old, new in zip(raw["tiles"], out["tiles"]))
+    assert out["metadata"] == raw["metadata"]
+    assert out["lattice_export"]["derived_fields_stale"] is False
+    assert "local_energy" in out["lattice_export"]["snapshot_fields"]
+    state.flip(state.flippable_vertices()[0])
+    out = to_legacy(state)
+    assert out["lattice_export"] == dict(out["lattice_export"], flips_since_load=1, derived_fields_stale=True)
+    assert "lattice_export" not in from_legacy(out).metadata["legacy_extra"]
+
+
+def test_overlapping_tiles_are_refused():
+    faces = [((0, 0, 0, 0, 0), 0, 1), ((0, 0, 0, 0, 0), 0, 2)]      # both on the same side of edge e0
+    state = TilingState(faces)
+    with pytest.raises(AssertionError, match="same side"):
+        checks.full_check(state)
+    with pytest.raises(ValueError, match="same side"):
+        checks.validate_import(state)
+    record = to_native(state)
+    with pytest.raises(ValueError):
+        from_native(record)
+    # opposite sides: fine
+    checks.full_check(TilingState([((0, 0, 0, 0, 0), 0, 1), ((0, 0, -1, 0, 0), 0, 2)]))
+
+
+def test_four_level_rule_on_stars_written_by_hand():
+    """Stars chosen on paper, not found by the code (research note, 3.6)."""
+    zero = (0, 0, 0, 0, 0)
+    # long hexagon, centre 3 -> 2 and back 2 -> 3: always allowed
+    long_star = hand_hexagon()
+    long_star.four_level = True
+    assert long_star.index(zero) == 3
+    _, centre = long_star.flip(zero)
+    assert long_star.index(centre) == 2 and long_star.flip(centre) == (FlipStatus.DONE, zero)
+    # short hexagon: edges +e0, +e2, +e4 (144 + 144 + 72 degrees), centre moves by 3
+    short = [(zero, 0, 2), (zero, 2, 4), (zero, 0, 4)]
+    ok = TilingState(short, index_offset=1, four_level=True)       # centre 1 -> 4
+    checks.full_check(ok)
+    assert checks.angle_sum(ok, zero) == 10
+    assert ok.flip(zero) == (FlipStatus.DONE, (1, 0, 1, 0, 1)) and ok.index((1, 0, 1, 0, 1)) == 4
+    bad = TilingState(short, index_offset=2, four_level=True)      # centre 2 -> 5
+    before = bad.signature()
+    assert bad.flip(zero) == (FlipStatus.FORBIDDEN, None) and bad.signature() == before
+    bad.four_level = False
+    assert bad.flip(zero)[0] is FlipStatus.DONE and checks.outside_four_levels(bad) == 1
+    # three tiles at a vertex that are not a hexagon: a fan of three thick tiles
+    fan = TilingState([(zero, 0, 1), (zero, 1, 2), (zero, 2, 3)], index_offset=1, four_level=True)
+    checks.full_check(fan)
+    assert fan.can_flip(zero) is FlipStatus.OPEN
+
+
+def test_public_calls_accept_any_periodic_image():
+    state = make_approximant(3, 2)
+    u, v = state.periods
+    c = state.flippable_vertices()[3]
+    images = [tuple(a + b for a, b in zip(c, u)), tuple(a + b for a, b in zip(c, v)),
+              tuple(a - b - d for a, b, d in zip(c, u, v))]
+    for image in images:
+        assert image not in state.vert_tiles
+        assert state.can_flip(image) is FlipStatus.DONE
+        assert state.index(image) == state.index(c) and state.edges_at(image) == state.edges_at(c)
+        assert state.canonical(image) == c
+    status, centre = state.flip(images[0])
+    assert status is FlipStatus.DONE
+    back = tuple(a + 2 * b - d for a, b, d in zip(centre, u, v))
+    assert state.flip_counted(back)[:2] == (FlipStatus.DONE, c)
+    checks.full_check(state)
+    for call in (state.can_flip, state.flip, state.flip_counted, state.edges_at, state.canonical):
+        with pytest.raises(ValueError, match="not a vertex"):
+            call((50, 50, 50, 50, 50))
+    # periods that change the index cannot carry the four-level promise
+    faces = state.signature()["faces"]
+    with pytest.raises(ValueError, match="add to zero"):
+        TilingState(faces, periods=((3, 0, -3, -2, 3), v), four_level=True)
+
+
+def test_no_public_way_to_carry_out_a_stale_plan(reference):
+    state = reference
+    vertex = state.flippable_vertices()[7]
+    status, plan = state.flip_plan(vertex)
+    assert status is FlipStatus.DONE and not hasattr(state, "apply_plan")
+    state.pin(plan[0][0])
+    before = state.signature()
+    assert state.flip(vertex) == (FlipStatus.PINNED, None) and state.signature() == before
+    # a move that cannot be completed is refused before anything changes
+    state.pin(plan[0][0], False)
+    before = state.signature()
+    planted = None                                   # plant a collision on the last new face
+    for serial in plan[0]:
+        base, i, j = state.face(serial)
+        k = next(f for f in plan[1] if f not in (i, j))
+        planted = (step(base, k, plan[1][k]), i, j)
+    state.faces[planted] = 10 ** 6
+    with pytest.raises(RuntimeError, match="nothing was changed"):
+        state.flip(vertex)
+    del state.faces[planted]
+    assert state.signature() == before
+    checks.full_check(state)
 
 
 # ------------------------------------------------------------------ periodic cells
@@ -446,7 +622,7 @@ def test_76_tile_cell_details():
 def crosses_seam(state, vertex):
     """True when the flip at this vertex needs a period vector to name one of its new objects."""
     _, plan = state.flip_plan(vertex)
-    tiles, signs, _ = plan
+    tiles, signs = plan[0], plan[1]
     raw = list(vertex)
     for family, sign in signs.items():
         raw[family] += sign
@@ -474,7 +650,7 @@ def test_every_flip_and_its_reverse_seam_included(p, q):
     for vertex in state.flippable_vertices():
         before = state.signature()
         on_seam = crosses_seam(state, vertex)
-        _, signs, _ = state.flip_plan(vertex)[1]
+        signs = state.flip_plan(vertex)[1][1]
         raw = list(vertex)
         for family, sign in signs.items():
             raw[family] += sign

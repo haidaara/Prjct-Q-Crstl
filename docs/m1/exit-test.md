@@ -9,11 +9,18 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 | The same few thousand flips in the old and the new engine give identical tilings as sets of integer faces | **Pass.** 3,000 flips chosen at random among the clusters the old engine offers; face sets compared after every flip; the two lists of flippable places compared 12 times (2,142 at the start, 1,421 at the end); largest corner difference 1.78e-6 | `compare_with_old_engine.log` |
 | A flip followed by its inverse restores the state exactly | **Pass**, including the vertex slot order, on the reference and on every flippable vertex of the 29, 76 and 199 cells | unit tests |
 | Tile counts by type, area and edge-to-edge contact hold after any flip sequence | **Pass.** Ten orientation counts, area, outline edges, vertex and edge numbers unchanged after 60,000 picks (reference) and 30,000 (76 cell); angle sum 360 degrees at every closed vertex | unit tests |
-| At least 1,000 times faster per real flip proposal than the old engine | **Pass.** 21 to 26 microseconds per flip carried out, against 0.54 to 0.64 s recorded for the old engine with its energy: 20,000 to 30,000 times. Geometry alone, old engine measured here: 158 ms per flip | `benchmark.log`, `compare_with_old_engine.log` |
+| At least 1,000 times faster per real flip proposal than the old engine | **Pass.** Geometry against geometry, measured in one script on one machine: about 6,500 times (old `apply_flip` without energy 135 ms, new flip 21 microseconds; the comparison run, timed call by call under load, gave about 2,100). Second line, not like for like: against the old run with its energy (0.54 to 0.64 s recorded on 9 December) 22,000 to 31,000 times | `benchmark.log`, `compare_with_old_engine.log` |
 | Tests cover arrow states, pinned tiles, neighbour tables and the random-generator state | **Pass.** A run saved after 20,000 picks and reloaded continues to the same state and the same generator state as the uninterrupted run | unit tests |
 | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two unavoidable reversed single arrows; a flip across the seam behaves like one in the middle | **Pass.** Also the 11 and 29 cells. The same 4,000 picks on six copies with the seam moved elsewhere give the same tiling each time | unit tests |
 
-28 unit tests at first, 33 after the additions below, all passing (`unit_tests.log`).
+28 unit tests at first, 33 after the requirements from the M0 review, 40 after the review of M1, all
+passing (`unit_tests.log`).
+
+**Status of "pass" (revised after ChatGPT's review of M1).** At the first record (e7788f2) four of the
+seven lines were met in substance but their tests had gaps: the round trip (index offset guessed,
+`flippable` ignored, stale fields unmarked), the inverse (what "exactly" covers was not stated), the
+invariants (an overlap could pass the checks) and the seam (public calls needed a reduced vertex).
+These gaps are closed in the commit that adds this paragraph; the table of fixes is at the end.
 
 ## What the tests found beyond the plan's list
 
@@ -62,3 +69,26 @@ research note: finding 5 above, the nine orientations of the 11 cell, and three 
 | 14 | Number of places that can flip before and after a move | Met. `flip_counted` returns the change, counted on the seven vertices that can change; `count_flippable` recounts. `test_flippable_count_before_and_after`. |
 
 33 unit tests pass after these additions.
+
+## Fixes from ChatGPT's review of M1 (`/mnt/project-files/m1/fixes-from-m1-review.md`)
+
+| # | Fix asked | Answer |
+| --- | --- | --- |
+| A1 | Index offset not guessed from the vertices present | Done. `json_io.legacy_index_offset`: argument first, then the file's record (`cut_and_project` with offsets adding to S gives 5 + S; `lattice_index_offset` written by `to_legacy`). Sums are only a check; with no record and fewer or more than four values the file is refused. `test_index_offset_is_not_guessed`: tiles 1, 0, 5 alone and a cut-out of 400 tiles keep the indices they have in the full file. |
+| A2 | `flippable = false` is a pin | Done. `immobile = true` or `flippable = false` pins; `metadata["legacy_pinned_by"]` records the field. `test_flippable_false_is_a_pin`. |
+| A3 | Carried-over fields are snapshots; no new `immobile` field | Done. `to_legacy` writes `lattice_export` with `derived_fields_stale`, the flip count and the list of snapshot fields; the raw fixture keeps exactly its field names. `test_raw_file_round_trip_adds_no_field_and_marks_snapshots`. |
+| B | What "exactly" covers after flip plus inverse | Option (b): stated in `design.md`, in `state.py` and in the docstring of `test_flip_inverse_and_invariants`, which now also asserts the tables as sets and `flip_count` + 2. The order inside table entries is declared meaningless. |
+| C1, C2, C3 | Opposite-side check, one ring per closed vertex, run at import | Done. `checks.side_of_edge`, `checks.check_fan`, both inside `check_edge_to_edge`; `checks.validate_import` is called by `from_legacy` and `from_native`. `test_overlapping_tiles_are_refused`. |
+| C4 | Rule tested on hand-written stars | Done. `test_four_level_rule_on_stars_written_by_hand` (long 3 to 2 and back, short 1 to 4, short 2 to 5 forbidden, three-tile fan open). Argument added to the research note, 3.6. |
+| D1, D2 | Public calls reduce their vertex; no bare KeyError | Done. `flip_plan`, `can_flip`, `flip`, `flip_counted`, `edges_at`, `canonical` take any periodic image; a non-vertex raises ValueError "not a vertex". `index` needs no reduction (period sums are zero). `test_public_calls_accept_any_periodic_image` passes c + u, c + v, c - u - v unreduced. |
+| D3 | Refuse periods with non-zero sums when four levels are promised | Done, in the `four_level` setter. Same test. |
+| E | Speed headline geometry against geometry | Done. `scripts/m1/benchmark.py` measures both sides and says what each includes. |
+| F1 | Soften "all seven pass" | Done above and in `M1-result-summary.md`. |
+| F2 | Author lists | Corrected in the research note, round 4. |
+| F3 | Census docstring | Done, `checks.vertex_type_census`. |
+| G1 | Stale plan cannot be carried out | Done now. `apply_plan` is private (`_apply_plan`); `flip` and `flip_counted` decide and act in one call. `test_no_public_way_to_carry_out_a_stale_plan`. |
+| G2 | No half-changed tables | Done now. All new faces and the new centre are checked before the first change. Same test, with a planted collision. |
+| G3 | Checkpoint stores the rule | Done now. `"rule": {"name": "index_range", "range": [1, 4]}` or `{"name": "none"}`; an unknown name is refused on load; a state with an unnamed hook refuses to be saved. `test_saved_state_carries_its_conventions`. |
+
+The 500-flip comparison with the old engine was rerun after these changes: identical
+(`compare_with_old_engine_after_review.log`). The 3,000-flip run was not repeated.

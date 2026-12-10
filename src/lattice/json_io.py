@@ -12,7 +12,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from .checks import check_single_lift
+from .checks import validate_import
 from .state import TilingState, is_thick, project, step
 
 LEGACY_TOLERANCE = 2e-6          # same value as penrose_lift.VERTEX_TOLERANCE
@@ -41,34 +41,81 @@ def legacy_face(tile):
     return tuple(base), i, j
 
 
+def legacy_index_offset(metadata):
+    """Index offset that follows from how a file was generated, or None when it does not say.
+
+    ``lattice_index_offset`` (written by ``to_legacy``) is taken as it stands. A file made by
+    the project's generator (``method == "cut_and_project"``, labels floor(x.e_a - offset_a))
+    with offsets adding to an integer S has label sums -S-4 .. -S-1, so the offset is 5 + S.
+    """
+    if not isinstance(metadata, dict):
+        return None
+    if type(metadata.get("lattice_index_offset")) is int:
+        return metadata["lattice_index_offset"]
+    offsets = metadata.get("offsets")
+    if metadata.get("method") == "cut_and_project" and isinstance(offsets, list) and len(offsets) == 5:
+        total = sum(offsets)
+        if abs(total - round(total)) < 1e-9:
+            return 5 + round(total)
+    return None
+
+
 def from_legacy(data, four_level=None, index_offset=None):
     """Build a TilingState from a legacy tiling dictionary.
 
     The stored integer labels are the truth. A file whose labels are missing, disagree with
-    its strips, or do not lie in one lift (``checks.check_single_lift``) is refused with
-    ValueError; nothing is rebuilt from positions here.
+    its strips, do not lie in one lift or overlap (``checks.validate_import``) is refused
+    with ValueError; nothing is rebuilt from positions here.
 
-    The serial number of a tile is its position in ``data["tiles"]``. The index offset is
-    fixed here, once: the value that puts the most vertices on the indices 1..4 (for a
-    tiling within four consecutive sums that is all of them), unless ``index_offset`` is
-    given. ``four_level=None`` switches the rule on exactly when no vertex lies outside;
-    ``four_level=True`` refuses a file that has vertices of index 0 or 5 or beyond;
+    The serial number of a tile is its position in ``data["tiles"]``.
+
+    Index offset, fixed here once. It is NOT guessed from the vertices that happen to be
+    present (a small cut-out can show fewer than four index values). Order of sources:
+    the ``index_offset`` argument; the file's own record (``legacy_index_offset``). The
+    vertex sums are then only a check: an offset that leaves vertices outside 1..4 while a
+    shifted one would hold them all is refused. With no source, the offset is accepted from
+    the sums only when they span exactly four consecutive values; otherwise the file is
+    refused until the caller passes ``index_offset``.
+
+    ``four_level=None`` switches the rule on exactly when no vertex lies outside 1..4;
+    ``four_level=True`` refuses a file that has vertices outside;
     ``four_level=False`` accepts it (count them with ``checks.outside_four_levels``).
-    Tiles marked ``removed`` become pore tiles, tiles marked ``immobile`` become pinned.
+
+    Tiles marked ``removed`` become pore tiles. Tiles marked ``immobile = true`` or
+    ``flippable = false`` become pinned; ``metadata["legacy_pinned_by"]`` records which
+    field did it.
     """
     tiles = data["tiles"]
     faces = [legacy_face(tile) for tile in tiles]
     present = [not tile.get("removed", False) for tile in tiles]
-    pinned = [bool(tile.get("immobile", False)) for tile in tiles]
+    pinned_by = {}
+    for serial, tile in enumerate(tiles):
+        reasons = [name for name, binding in (("immobile", tile.get("immobile") is True),
+                                              ("flippable", tile.get("flippable") is False)) if binding]
+        if reasons:
+            pinned_by[serial] = reasons
+    pinned = [serial in pinned_by for serial in range(len(tiles))]
     state = TilingState(faces, present=present, pinned=pinned)
-    check_single_lift(state)
+    validate_import(state)
+
     sums = Counter(sum(v) for v in state.slot_vert)
+    low, high = min(sums), max(sums)
+    source = "argument"
     if index_offset is None:
-        low = max(range(min(sums), max(sums) + 1),
-                  key=lambda start: (sum(sums.get(start + d, 0) for d in range(4)), -start))
-        index_offset = 1 - low
+        index_offset = legacy_index_offset(data.get("metadata"))
+        source = "file"
+    if index_offset is None:
+        if high - low != 3:
+            raise ValueError(
+                f"The file does not say how its labels were made and its vertex sums span "
+                f"{high - low + 1} value(s), so the index offset cannot be known. "
+                "Pass index_offset.")
+        index_offset, source = 1 - low, "four consecutive sums"
+    outside = sum(n for value, n in sums.items() if not 1 <= value + index_offset <= 4)
+    if outside and high - low <= 3:
+        raise ValueError(f"Index offset {index_offset} (from {source}) leaves {outside} vertices "
+                         "outside 1..4 although the sums fit in four values: wrong offset.")
     state.index_offset = int(index_offset)
-    outside = sum(n for value, n in sums.items() if not 1 <= value + state.index_offset <= 4)
     if four_level and outside:
         raise ValueError(f"{outside} vertices lie outside the four index levels; "
                          "load with four_level=False to accept and count them.")
@@ -78,7 +125,10 @@ def from_legacy(data, four_level=None, index_offset=None):
         "legacy_tile_fields": [
             {k: v for k, v in tile.items() if k not in ("lattice_coords", "strips")} for tile in tiles
         ],
-        "legacy_extra": {k: v for k, v in data.items() if k not in ("metadata", "tiles", "adjacency_graph")},
+        "legacy_extra": {k: v for k, v in data.items()
+                         if k not in ("metadata", "tiles", "adjacency_graph", "lattice_export")},
+        "legacy_pinned_by": {str(k): v for k, v in pinned_by.items()},
+        "index_offset_source": source,
     }
     return state
 
@@ -86,13 +136,20 @@ def from_legacy(data, four_level=None, index_offset=None):
 def to_legacy(state):
     """Legacy dictionary from a state. Geometry fields are recomputed from the integers.
 
-    Fields the core does not own (energies, classes, growth status ...) are carried over
-    unchanged from the loaded file when the state came from one. ``vertices`` are projected
-    and rounded to six decimals as in the stored files, ``neighbors`` and the adjacency graph
-    are rebuilt from the edge table, ``type`` follows from the two families.
+    ``vertices`` (rounded to six decimals as in the stored files), ``center``, ``type``,
+    ``lattice_coords``, ``strips``, ``neighbors`` and the adjacency graph describe the state
+    as it is now. Every other field of a loaded file (energies, classes, growth status ...)
+    is carried over unchanged: it is a snapshot of the loaded tiling. The top-level entry
+    ``lattice_export`` says so: ``derived_fields_stale`` is true as soon as one flip has been
+    carried out since loading, and names the fields concerned.
+
+    A pin is written back through the field that caused it; a pin set in the core is written
+    as ``immobile``. A file that had no ``immobile`` field does not gain one otherwise.
     """
     carried = state.metadata.get("legacy_tile_fields")
+    pinned_by = state.metadata.get("legacy_pinned_by", {})
     tiles, adjacency = [], {}
+    snapshot_fields = set()
     for serial in range(len(state.tile_base)):
         base, i, j = state.face(serial)
         upper = step(step(base, i, 1), j, 1)
@@ -100,7 +157,7 @@ def to_legacy(state):
         present = state.tile_present[serial]
         polygon = [project(upper), project(step(upper, j, -1)), project(base), project(step(upper, i, -1))]
         neighbours = sorted(set(state.neighbours(serial))) if present else []
-        record.update({
+        fresh = {
             "id": serial,
             "type": "THICK" if is_thick(i, j) else "THIN",
             "vertices": [[round(x, 6), round(y, 6)] for x, y in polygon],
@@ -108,8 +165,21 @@ def to_legacy(state):
             "lattice_coords": list(upper),
             "strips": [{"family": i, "multiple": upper[i]}, {"family": j, "multiple": upper[j]}],
             "neighbors": neighbours,
-            "immobile": state.tile_pinned[serial],
-        })
+        }
+        snapshot_fields.update(k for k in record if k not in fresh
+                               and k not in ("immobile", "flippable", "removed"))
+        record.update(fresh)
+        pinned, reasons = state.tile_pinned[serial], pinned_by.get(str(serial), [])
+        if pinned:
+            if "flippable" in reasons:
+                record["flippable"] = False
+            if "immobile" in reasons or "flippable" not in reasons:
+                record["immobile"] = True
+        else:
+            if "immobile" in record:
+                record["immobile"] = False
+            if record.get("flippable") is False:
+                record["flippable"] = True
         if not present:
             record["removed"] = True
         elif "removed" in record:
@@ -117,9 +187,18 @@ def to_legacy(state):
         tiles.append(record)
         adjacency[str(serial)] = neighbours
     out = dict(state.metadata.get("legacy_extra", {}))
-    out["metadata"] = state.metadata.get("legacy_metadata", {})
+    metadata = dict(state.metadata.get("legacy_metadata", {}))
+    if legacy_index_offset(metadata) != state.index_offset:
+        metadata["lattice_index_offset"] = state.index_offset
+    out["metadata"] = metadata
     out["tiles"] = tiles
     out["adjacency_graph"] = adjacency
+    out["lattice_export"] = {
+        "flips_since_load": state.flip_count,
+        "derived_fields_stale": bool(snapshot_fields) and state.flip_count > 0,
+        "snapshot_fields": sorted(snapshot_fields),
+        "note": "snapshot_fields were copied from the loaded file and are not recomputed by the lattice core",
+    }
     return out
 
 
@@ -154,13 +233,17 @@ def to_native(state, rng_state=None, include_metadata=True, provenance=None):
     index offset, index rule. ``provenance`` (see the function of that name) adds the commit,
     input hashes and seeds.
     """
+    if state.rule is not None:
+        raise ValueError("This state has an unnamed rule hook (a Python function). It cannot be "
+                         "saved; a checkpoint must be able to restore the rule in force.")
     sig = state.signature()
     return {
         "format": NATIVE_FORMAT,
         "version": NATIVE_VERSION,
         "periods": None if sig["periods"] is None else [list(p) for p in sig["periods"]],
         "index_offset": sig["index_offset"],
-        "index_range": None if sig["index_range"] is None else list(sig["index_range"]),
+        "rule": ({"name": "none"} if sig["index_range"] is None
+                 else {"name": "index_range", "range": list(sig["index_range"])}),
         "tiles": [list(base) + [i, j] for base, i, j in sig["faces"]],
         "present": [int(x) for x in sig["present"]],
         "pinned": [int(x) for x in sig["pinned"]],
@@ -182,9 +265,17 @@ def from_native(data):
                         present=data["present"], pinned=data["pinned"],
                         arrows=data["arrows"], vertex_order=data["vertex_order"],
                         metadata=data.get("metadata"))
-    state.index_range = None if data["index_range"] is None else tuple(data["index_range"])
+    rule = data.get("rule") or {}
+    if rule.get("name") == "index_range":
+        low, high = rule["range"]
+        if (low, high) == (1, 4):
+            state.four_level = True
+        else:
+            state.index_range = (int(low), int(high))
+    elif rule.get("name") != "none":
+        raise ValueError(f"The file names a rule this program does not know: {rule!r}.")
     state.flip_count = data.get("flip_count", 0)
-    check_single_lift(state)
+    validate_import(state)
     if data.get("provenance") is not None:
         state.metadata = dict(state.metadata, provenance=data["provenance"])
     return state, data.get("rng_state")

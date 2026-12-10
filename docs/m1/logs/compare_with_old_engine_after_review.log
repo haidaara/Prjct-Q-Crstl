@@ -1,0 +1,2 @@
+RESULT: PASS. 500 flips, compared every 1; pools compared 2 times; largest corner difference 1.38e-06; index histogram {0: 1, 1: 630, 2: 1663, 3: 1655, 4: 632, 5: 1}; vertices outside four levels 2
+time per flip, geometry only: old 150.5 ms, new 72.5 us, ratio 2075
