@@ -41,7 +41,7 @@ def chain(args):
             state.flip(state.slot_vert[rng.randrange(n)])
         if k < burn:
             continue
-        spectra = [phason_spectrum(state, MAX_INDEX, method, radius if radius is not None else 2.0)
+        spectra = [phason_spectrum(state, MAX_INDEX, method, radius or 0.0)
                    for method, radius in METHODS]
         if totals is None:
             totals = [[0.0] * len(spectra[0]) for _ in METHODS]

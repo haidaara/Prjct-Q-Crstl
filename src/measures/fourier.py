@@ -20,6 +20,7 @@ selects, Q.r(u) = 2 pi m.u and Q.r(v) = 2 pi m.v (the shifted position of Eqs. 2
 taken from the integers). |S|^2 does not change under any translation.
 """
 
+from functools import lru_cache
 from math import pi
 
 import numpy as np
@@ -71,6 +72,7 @@ def mode_power(h, r, q):
     return float((abs(s) ** 2).sum())
 
 
+@lru_cache(maxsize=4096)
 def smoothing_factor(q_length, radius=2.0):
     """Fourier transform of the smearing kernel of Jeong and Steinhardt (PRB 48, 9394 (1993),
     Eq. 15, read on the page): K(x) = Theta(radius - r) / (2 pi radius r), which is
@@ -113,7 +115,7 @@ def surface_arrays(state):
     return base @ _EPAR, ei, ej, base @ columns, columns[ti], columns[tj], area
 
 
-def surface_power(arrays, q, radius=2.0):
+def surface_power(arrays, q, radius=0.0):
     """|h~_1(q)|^2 + |h~_2(q)|^2 for the continuous surface, h~(q) = integral d2r h~(r)
     exp(-i q.r), done exactly tile by tile and multiplied by the smoothing factor.
 
@@ -132,14 +134,20 @@ def surface_power(arrays, q, radius=2.0):
     return float((abs(total) ** 2).sum())
 
 
-def phason_spectrum(state, max_index=2, method="vertices", radius=2.0):
+def phason_spectrum(state, max_index=2, method="vertices", radius=0.0):
     """One sample of the fluctuation spectrum on a periodic cell.
 
     method "vertices": plain sum over the vertices, S_j(q) = sum (h~_j - mean) exp(-i q.r);
         power = |S_1|^2 + |S_2|^2 and K = 2 N rho / (q2 power).
-    method "surface": the interpolated surface smoothed with the kernel of Jeong and
-        Steinhardt 1993 (``surface_power``); K = 2 A / (q2 power). They report that the plain
-        sum gives the known constants only for |q| < 0.5 and the smoothed surface up to 1.5.
+    method "surface": the interpolated surface (``surface_power``); K = 2 A / (q2 power).
+        ``radius`` > 0 smears it with the kernel of Jeong and Steinhardt 1993 (their radius: 2).
+
+    Measured at infinite temperature on the 1,364-tile cell (scripts/m2/spectrum_methods.py;
+    published K = 0.740 +/- 0.032): the surface without smoothing gives 0.73 to 0.75 at every
+    |q| up to 1.5; the vertex sum agrees below |q| = 0.5 and falls to 0.65 at 1 to 1.5, as
+    Jeong and Steinhardt report for it; the smeared surface rises to 2.1, because the kernel
+    damps the short waves and this estimator does not divide its transform out again. So the
+    surface with radius 0 is the estimator to use, and the kernel is kept as an option.
 
     Returns a list of {"m", "q", "q2", "power", "K"}, K being what this single mode would give
     alone. Average ``power`` over independent states before turning it into K

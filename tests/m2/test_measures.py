@@ -435,7 +435,7 @@ def test_smoothing_factor_of_the_jeong_steinhardt_kernel():
 def test_surface_spectrum_does_not_change_under_a_shift():
     state = scramble(make_approximant(5, 3), 3, seed=4)
     moved = shifted_copy(state, (0, 0, 1, 0, -1))
-    for x, y in zip(fourier.phason_spectrum(state, 2, "surface"), fourier.phason_spectrum(moved, 2, "surface")):
+    for x, y in zip(fourier.phason_spectrum(state, 2, "surface", 2.0), fourier.phason_spectrum(moved, 2, "surface", 2.0)):
         assert x["power"] == pytest.approx(y["power"], rel=1e-9)
     # long waves: both estimators see the same surface
     a = fourier.phason_spectrum(state, 1)[0]
