@@ -13,7 +13,7 @@ M0 baseline dc9a07f. Logs in `docs/m1/logs/`.
 | Tests cover arrow states, pinned tiles, neighbour tables and the random-generator state | **Pass.** A run saved after 20,000 picks and reloaded continues to the same state and the same generator state as the uninterrupted run | unit tests |
 | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two unavoidable reversed single arrows; a flip across the seam behaves like one in the middle | **Pass.** Also the 11 and 29 cells. The same 4,000 picks on six copies with the seam moved elsewhere give the same tiling each time | unit tests |
 
-28 unit tests at first, 33 after the requirements from the M0 review, 40 after the review of M1, all
+28 unit tests at first, 33 after the requirements from the M0 review, 40 after the review of M1, 46 after the independent review, all
 passing (`unit_tests.log`).
 
 **Status of "pass" (revised after ChatGPT's review of M1).** At the first record (e7788f2) four of the
@@ -92,3 +92,15 @@ research note: finding 5 above, the nine orientations of the 11 cell, and three 
 
 The 500-flip comparison with the old engine was rerun after these changes: identical
 (`compare_with_old_engine_after_review.log`). The 3,000-flip run was not repeated.
+
+## Fixes from the independent review of M1 (`/mnt/project-files/independent-review/m1/review.md`)
+
+| # | Finding | Answer |
+| --- | --- | --- |
+| F1 | Two tiles overlapping at a shared corner without a shared edge were accepted (angle sum below 360 degrees was the only test at an open vertex) | Fixed. `checks.corner_sector` and `checks.vertex_sectors`: at every vertex the tile corners must cover pairwise different 36-degree slots; a closed vertex has all ten. This replaces the angle-sum test. `test_tiles_overlapping_at_a_corner_are_refused` (the reviewer's minimal pair) and `test_every_pair_of_tiles_at_one_corner` (all 780 pairs at one corner, against a separate wedge test in floats). The reviewer's own script now reports 0 accepted overlaps, was 180 (`overlap_minimal_after_fix.log`). |
+| F2 | The integer checks are local; sheets with no common vertex can overlap | Docstring of `check_edge_to_edge` says "locally". New `checks.check_plane_overlap` for tilings with an open rim: projected tiles whose centres are closer than two edges and that share no vertex are compared by the separating-axis test. It runs in `validate_import` and `full_check` (0.05 s on the reference). Periodic cells are not covered by it. `test_plane_overlap_between_tiles_without_a_common_vertex`. |
+| F3 | Legacy files do not keep the vertex slot order or the arrows | Stated in the `to_legacy` docstring: a legacy file is not a checkpoint; use the native format to save a run. `test_legacy_file_is_not_a_checkpoint`. |
+| F4 | `copy()` shared nested metadata | Fixed with a deep copy. `test_copy_does_not_share_metadata`. |
+| extra | Found by the Master plan thread while rechecking: a periodic file holding two full copies of a tiling, one shifted, passed every local test | Fixed. A periodic cell must hold exactly \|u_i v_j - u_j v_i\| tiles of each orientation, pores counted. `test_doubled_periodic_cell_is_refused` (11, 29 and 76 cells). |
+
+The comparison with the old engine was rerun on 250 flips after the F1 change: identical.
