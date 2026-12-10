@@ -1,4 +1,6 @@
-# Model choice: one-page decision (for haidar to approve)
+# Model choice: one-page decision
+
+**Approved by haidar on 10 December 2026 (11:46 UTC), points 1 to 5 as written.**
 
 10 December 2026. Evidence: `results.md`, `research-note.md`, `pilot-protocol.md` in this folder.
 
@@ -44,8 +46,3 @@
 
 The benchmark rests on one paper of 1990 and on two numbers read off a figure. One temperature and
 two sizes were run. The pilot code is not the production energy model or sampler.
-
-## Asked of haidar
-
-Approve points 1 to 5, or say what to change. Until then the later milestones treat them as the
-working assumption, which is what the plan already proposes.
