@@ -1,0 +1,20 @@
+Pairs of hexagons of the reference tiling that share an outline edge and no tile: 4817
+shared edge | shapes | hexagons that have it as a worm edge | energy after first | after second : pairs
+  double-arrow edge | long-long | 0 | 1 | 2 : 12
+  double-arrow edge | long-long | 0 | 1 | 3 : 4
+  double-arrow edge | long-long | 0 | 2 | 3 : 34
+  double-arrow edge | long-long | 0 | 2 | 4 : 2135
+  single-arrow edge | long-long | 2 | 1 | 1 : 10
+  single-arrow edge | long-long | 2 | 2 | 1 : 2
+  single-arrow edge | long-long | 2 | 2 | 2 : 229
+  single-arrow edge | long-short | 1 | 1 | 2 : 5
+  single-arrow edge | long-short | 1 | 1 | 3 : 3
+  single-arrow edge | long-short | 1 | 2 | 3 : 8
+  single-arrow edge | long-short | 1 | 2 | 4 : 730
+  single-arrow edge | long-short | 2 | 1 | 1 : 6
+  single-arrow edge | long-short | 2 | 2 | 1 : 11
+  single-arrow edge | long-short | 2 | 2 | 2 : 1172
+  single-arrow edge | short-short | 0 | 1 | 3 : 8
+  single-arrow edge | short-short | 0 | 2 | 3 : 5
+  single-arrow edge | short-short | 0 | 2 | 4 : 443
+Energy does not rise at the second flip in 1430 pairs; in all of them the shared edge is a worm edge of both hexagons. Predictions wrong: 0
