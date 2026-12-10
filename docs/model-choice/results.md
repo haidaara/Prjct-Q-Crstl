@@ -117,3 +117,7 @@ the 40 M1 tests pass. A replay of seeds 1 and 2 on the 76- and 199-tile cells (2
 (`logs/recheck_final_m1.json`). No number on this page moved. The same review reproduced both beta = 1
 targets with a heat-bath sampler of its own and confirmed the small-cell lists against a listing made
 without flips.
+
+Later the same evening the M1 branch moved to ef0800f (stricter load checks, flips unchanged). It is
+merged in as well: 59 tests pass (13 pilot, 46 M1), the replay is again identical, and the reference
+patch still loads.
