@@ -107,7 +107,10 @@ can fail; the core refuses cells where a tile meets its own image, and the rule 
 when its two tiles differ at one end. So: **a single-arrow outline edge turns over (bad to good or good to bad)
 exactly when the hexagon's angles at its two ends are alike.**
 
-**Step 3: long hexagon** (centre index 2 or 3; say 2, the other case is its mirror). The centre moves from
+**Step 3: long hexagon.** Its three edges at the centre cannot all have one sign (the angles 3, 3, 4 need two
+pairs of opposite signs), so the outline spans four index values, centre - 1 to centre + 2 or centre - 2 to
+centre + 1. With only the values 1 to 4 allowed, the centre has index 2 or 3; at index 1 or 4 an outline vertex
+would need index 0 or 5. Say the centre has index 2 and moves to 3; the other case is its mirror. The centre moves from
 index 2 to 3, so two signs are + (families a, b) and one is - (family m). Near vertices have index 3, 3, 1 and
 far vertices 4, 2, 2. The outline edges between index 2 and 3 are the two edges of family m that start at
 c + e_a and c + e_b; the other four are double-arrow edges. All outline angles are obtuse, so both single-arrow
@@ -116,7 +119,9 @@ All three tiles are obtuse at the centre, so these pairs are matched. After the 
 the inner edges never count. Which family is m: tiles at c with equal signs span 72 or 144 degrees, with opposite
 signs 108 or 36; the angles 3, 3, 4 force the thin tile to be the one of a and b, and the two thick tiles share m.
 
-**Step 4: short hexagon** (allowed only with centre index 1 or 4, the forbidden-flip rule of M1). All outline
+**Step 4: short hexagon** (allowed only with centre index 1 or 4, the forbidden-flip rule of M1). Its angles
+4, 4, 2 at the centre are all between edges of equal sign, so the three signs are equal: all + at index 1, all -
+at index 4 (the other choice would put the near vertices at index 0 or 5). All outline
 vertices have index 2 or 3, alternating, so all six outline edges are single-arrow edges, and all inner edges
 are double-arrow edges before and after (always matched in the four-level model). By Step 2 an outline edge
 turns over only if both its ends are obtuse. Going round, with (a, b) the thick tile and t the third family:
@@ -183,7 +188,9 @@ What follows from the decision [C] (exit test, lines 1-2 and 11):
   flips for the five pores) and once 0 (245-tile pore: a hexagon with both worm edges on the wall).
 - So a pore wall, like the free rim, is a place where a single mismatch can be made for 1 and can leave again.
   A mismatch that walks along its ribbon into a pore is gone.
-- **Energy 0 does not mean "the perfect tiling" when there are open edges.** From the perfect 4,406-tile patch
+- **Energy 0 does not mean "the perfect tiling" when there are open edges.** The counts that follow are lower
+  bounds: they list only the states reached without passing energy 2 (the Independent review searched 80,000
+  states through energy 2 on the free rim and found no third one, without exhausting the search). From the perfect 4,406-tile patch
   with the rim free there is a second state of energy 0, reached through states of energy 1: a chain of
   flips that starts at one open rim edge and ends at another (24 tiles moved). With the 245-tile pore there are 4 such states (3, 24 and 27
   tiles moved). Tang-Jaric p. 4532 describes the first kind: Penrose tilings are brought to one another by

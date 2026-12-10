@@ -34,7 +34,7 @@ the neighbours' double arrows, two mixed edges, cost 2 with unit weights and inf
 1. The two-edge rule (proof in the research note): a four-level flip turns over exactly the two outline edges
    through which the ribbon of its two like tiles passes.
 2. It explains the 9 December puzzle of the 1,172 against 730 long-short pairs (`logs/second_flip_table.log`).
-3. With open edges, energy 0 is not unique: 2 states for the free-rim reference, 4 with a 245-tile pore, reached
+3. With open edges, energy 0 is not unique: at least 2 states for the free-rim reference, at least 4 with a 245-tile pore, reached
    through energy 1 (log 1-2). By the M2 window test the rim-to-rim state is a piece of a grid tiling; the two
    states that use the free flip on the pore wall are not (`logs/zero_energy_states.log`).
 4. A pore wall and the rim let a single mismatch be born for 1 and absorb it again.
