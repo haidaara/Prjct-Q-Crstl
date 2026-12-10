@@ -442,6 +442,14 @@ def window_report(state, placement="minimax"):
     ``on_edge`` those within 1e-9 of its edge, ``no_window`` vertices whose index is not 1..4
     (counted as outside too), ``excess`` the largest distance by which a vertex sticks out
     (negative = margin inside).
+
+    Note (10 December 2026): under "minimax" only ``excess`` is a sound gauge, as the yes/no
+    test of one window holding every vertex. Its ``outside`` count is not local: one vertex
+    that cannot be fitted drags the window so that hundreds of good vertices are split (one
+    flip at a pore wall of the 4,406-tile reference: 680 outside under minimax, 1 under
+    "mean" or "stored"). To count misplaced vertices use "mean", or "stored" on a fixed
+    outline; those counts can read a few on a state that is ideal but sits in a shifted
+    window (8 on a 24-tile rearrangement of the reference that minimax passes).
     """
     columns = perp_map(resolve_strain(state, "auto"))
     coords = {v: project(v, columns) for v in state.slot_vert}
