@@ -20,7 +20,7 @@
 | `GET /api/sources` | the tilings offered: periodic cells of 11, 29, 76, 199, 521, 1,364 tiles (`make_approximant`, Fibonacci P, Q) and the 4,406-tile reference patch with its rim pinned |
 | `POST /api/open {source, seed, temperature}` | a new session; answer = snapshot |
 | `GET /api/state` | snapshot of the current state |
-| `POST /api/flip {vertex}` | one move by hand at a vertex (any periodic image); answer = `{events: [event], checksum}` |
+| `POST /api/flip {vertex, kind}` | one move by hand at a vertex (any periodic image); `kind` = `click` (default), `undo` or `redo`; answer = `{events: [event], checksum}` |
 | `POST /api/trials {count, temperature, until_flips}` | up to `count` Monte Carlo trials (at most 20,000), stopping early after `until_flips` changes; answer = `{events, checksum}` |
 | `GET /api/run` | the whole run (format `qlab-run/1`) |
 | `GET /api/measures` | M2 `measure_all` of the current state (needs numpy; the page says so if it is missing) |
@@ -40,7 +40,7 @@ as `[low endpoint, family]`, `energy`, counters, seed, temperature, `checksum`.
 
 | Field | Meaning |
 |---|---|
-| `n`, `kind` | sequence number; `"click"` (by hand) or `"trial"` (Monte Carlo) |
+| `n`, `kind` | sequence number; `"click"` (by hand), `"undo"`, `"redo"` (the page takes back or makes again a flip) or `"trial"` (Monte Carlo) |
 | `vertex`, `index`, `n_tiles`, `slot` | picked vertex (stored form), its index, how many tiles meet there, its slot (trials) |
 | `status` | `DONE`, `NOT_THREEFOLD`, `OPEN`, `PINNED` or `FORBIDDEN` (M1 `FlipStatus`) |
 | `new_vertex`, `new_index`, `cube` | when the vertex is a hexagon centre: the opposite corner, its index, and `{centre, signs, tiles}` for the cube |
@@ -48,7 +48,7 @@ as `[low endpoint, family]`, `energy`, counters, seed, temperature, `checksum`.
 | `mismatch_before`, `mismatch_after` | reversed single pairs on the hexagon's nine edges before and after |
 | `dE`, `e_before`, `e_trial` | energy change and energies |
 | `T`, `p_accept`, `draw` | temperature, min(1, exp(-dE/T)), the random number (`null` when dE <= 0: none is drawn) |
-| `outcome` | `accepted`, `rejected` (flip undone), `flipped` (by hand), `refused` (pinned or forbidden), `no-hexagon` |
+| `outcome` | `accepted`, `rejected` (flip undone), `flipped` (by hand), `undone`, `redone`, `refused` (pinned or forbidden), `no-hexagon` |
 | `changed`, `dots` | whether the state changed; then the statuses of the seven vertices of the new hexagon |
 | `why` | one sentence, written by the engine |
 | `E`, `flips`, `trials` | energy and counters after the event |

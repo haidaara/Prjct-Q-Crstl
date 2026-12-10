@@ -18,6 +18,8 @@
     accepted: "Accepted: the flip is kept",
     rejected: "Rejected: the flip is undone",
     flipped: "Flipped by hand",
+    undone: "Undone: your last flip is taken back",
+    redone: "Redone: the flip is made again",
     refused: "Refused",
     "no-hexagon": "Nothing to flip",
   };
@@ -153,6 +155,9 @@
   // ------------------------------------------------------------------ state of the page
   let model = null, mode = "none", run = null, cursor = 0, current = null, selected = null, hover = null;
   const queue = []; let inflight = null, playing = false, check = null, log = [];
+  // Flips that Undo can take back (newest last) and flips that Redo can make again. An undo
+  // or redo is not pushed as a new flip; any other flip clears the redo list.
+  let undoStack = [], redoStack = [];
   const map = $("map"), ctx = map.getContext("2d");
   const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false;
 
@@ -161,7 +166,7 @@
     const badge = $("mode-badge");
     badge.className = "badge " + (next === "live" ? "live" : next === "replay" ? "replay" : "");
     badge.textContent = next === "live" ? "Live engine" : next === "replay" ? "Replay of a saved run" : "No engine";
-    for (const id of ["source-control", "seed-control", "open", "undo", "measure"])
+    for (const id of ["source-control", "seed-control", "open", "undo", "redo", "measure"])
       $(id).style.display = next === "live" ? "" : "none";
     $("timeline").hidden = next !== "replay";
     $("temp").disabled = $("temp-range").disabled = next !== "live";
@@ -195,7 +200,13 @@
   // ------------------------------------------------------------------ applying and staging
   function commit(ev) {
     model.apply(ev);
-    if (mode === "live") log.push(ev);
+    if (mode === "live") {
+      log.push(ev);
+      if (ev.changed && ev.kind === "undo") redoStack.push(ev);
+      else if (ev.changed && ev.kind === "redo") undoStack.push(ev);
+      else if (ev.changed) { undoStack.push(ev); redoStack = []; }
+      updateUndoButtons();
+    }
     if (check && ev.n === check.n) {
       const ok = model.checksum() === check.value;
       setSync(ok, ok ? `Screen = engine after move ${ev.n + 1} (checksum ${check.value.toString(16)})`
@@ -278,33 +289,51 @@
     play(false);
     try {
       const snap = await api("/api/open", {source: $("source").value, seed: Number($("seed").value) || 0, temperature: temperature()});
-      queue.length = 0; check = null; log = [];
+      queue.length = 0; check = null; log = []; undoStack = []; redoStack = [];
       load(snap);
     } catch (e) { showError(e); }
   }
   function load(snap) {
     model = new Model(snap); current = null; selected = null; hover = null;
+    undoStack = []; redoStack = []; updateUndoButtons();
     fitView(); setSync(true, "Screen and engine: not compared yet"); $("sync").className = "sync";
     refresh();
   }
-  async function flipByHand(v) {
+  async function flipByHand(v, kind = "click") {
     play(false);
     if (inflight) await inflight.catch(() => {});
     drain();
     try {
-      const r = await api("/api/flip", {vertex: v});
+      const r = await api("/api/flip", {vertex: v, kind});
       expectChecksum(r.events, r.checksum);
       const ev = r.events[0];
       current = {ev, stage: 2}; commit(ev); refresh();
     } catch (e) { showError(e); }
   }
+  // Take back the newest flip still standing: flip again at its new centre. All later flips
+  // have been taken back already (stack order), so that hexagon is still there.
   async function undo() {
     if (mode !== "live") return;
     play(false);
     if (inflight) await inflight.catch(() => {});
     drain();
-    const last = [...log].reverse().find(ev => ev.changed);
-    if (last) flipByHand(last.new_vertex);
+    const last = undoStack.pop();
+    if (last) await flipByHand(last.new_vertex, "undo");
+    updateUndoButtons();
+  }
+  async function redo() {
+    if (mode !== "live") return;
+    play(false);
+    if (inflight) await inflight.catch(() => {});
+    drain();
+    const back = redoStack.pop();
+    if (back) await flipByHand(back.new_vertex, "redo");
+    updateUndoButtons();
+  }
+  function updateUndoButtons() {
+    $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length;
+    $("undo").title = undoStack.length ? `Take back flip #${undoStack[undoStack.length - 1].n + 1} (${undoStack.length} can be taken back)` : "No flip to take back";
+    $("redo").title = redoStack.length ? `Make again the flip taken back last (${redoStack.length} can be made again)` : "Nothing to redo";
   }
   async function measure() {
     play(false);
@@ -489,7 +518,7 @@
     }
     const {ev, stage} = current;
     stages.forEach(li => li.classList.toggle("on", Number(li.dataset.s) === stage));
-    $("move-no").textContent = `#${ev.n + 1} · ${ev.kind === "click" ? "by hand" : "Monte Carlo trial"}`;
+    $("move-no").textContent = `#${ev.n + 1} · ${{click: "by hand", undo: "undo", redo: "redo"}[ev.kind] || "Monte Carlo trial"}`;
     const rows = [];
     if (ev.kind === "trial") rows.push(["Temperature", ev.T.toFixed(2)]);
     rows.push(["Picked vertex", `[${ev.vertex.join(", ")}] · index ${ev.index} · ${ev.n_tiles} tiles meet` + (ev.slot != null ? ` · ${ev.slot + 1} of ${model.vertices.size}` : "")]);
@@ -524,6 +553,7 @@
       ["… rejected by Metropolis", g("rejected"), ""],
       ["… accepted", g("accepted"), allowed ? `${(100 * g("accepted") / allowed).toFixed(1)} % of allowed flips` : ""],
       ["Flipped by hand", g("flipped"), ""],
+      ["Undone / redone", g("undone") + " / " + g("redone"), ""],
       ["Energy E (red edges)", model.energy, `${(model.energy / model.tiles.length).toFixed(4)} per tile`],
       ["Red edges on screen", model.mis.size, model.mis.size === model.energy ? "= E" : "≠ E (error)"],
     ] : [];
@@ -677,6 +707,7 @@
   $("step").onclick = () => { play(false); step().catch(showError); };
   $("play").onclick = () => play(!playing);
   $("undo").onclick = () => undo();
+  $("redo").onclick = () => redo();
   $("open").onclick = openSource;
   $("measure").onclick = measure;
   $("save-run").onclick = saveRun;
@@ -692,6 +723,8 @@
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === " " || e.key === "n") { e.preventDefault(); play(false); step().catch(showError); }
     if (e.key === "p") play(!playing);
+    if (e.key === "u" || (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { e.preventDefault(); undo(); }
+    if (e.key === "r" || (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) || (e.key === "y" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
   });
   new ResizeObserver(resize).observe(map);
   new ResizeObserver(() => renderCurve()).observe(curve);
@@ -731,6 +764,8 @@
       return {flips: model.flips - start, checksum: model.checksum(), sync: $("sync").textContent};
     },
     flipByHand: v => flipByHand(v),
+    undo: () => undo(), redo: () => redo(),
+    get undoDepth() { return undoStack.length; }, get redoDepth() { return redoStack.length; },
     loadRun, scrubTo,
     playToEnd() { play(false); scrubTo(run.events.length); return {checksum: model.checksum(), sync: $("sync").textContent}; },
     ready: null,

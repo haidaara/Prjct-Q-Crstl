@@ -4,7 +4,8 @@
 //      vertex is found at its own position (also in the repeats of a periodic cell);
 //   2. after 10,000 flips the state on screen equals the engine's state (faces, vertex statuses,
 //      red edges, energy, checksum);
-//   3. a saved run replays without Python to the same final state.
+//   3. a saved run replays without Python to the same final state;
+//   4. Undo takes back flips one at a time, Redo makes them again.
 // Needs Node with Playwright and Python 3 for the engine. Run from the repository folder:
 //   node lab-studio/tools/check-lab.cjs [--port 8799]
 const {chromium} = require("playwright");
@@ -80,6 +81,34 @@ async function screenEqualsEngine(page, source, label) {
   return snap;
 }
 
+// Undo takes back flips one at a time and Redo makes them again (independent review of L1, 10 Dec).
+async function undoTests(page, source) {
+  const r = await page.evaluate(async () => {
+    const q = window.qlab, flippable = () => [...q.model.vertices.values()].filter(e => e.st === 0);
+    const start = q.checksum();
+    await q.flipByHand(flippable()[0].v);
+    const one = q.checksum();
+    await q.flipByHand(flippable()[3].v);
+    const two = q.checksum();
+    await q.undo(); const u1 = q.checksum();
+    await q.undo(); const u2 = q.checksum(), emptyUndo = q.undoDepth;
+    await q.redo(); const r1 = q.checksum();
+    await q.redo(); const r2 = q.checksum();
+    await q.undo(); await q.flipByHand(flippable()[5].v); const redoAfterNew = q.redoDepth;
+    await q.undo(); await q.undo(); const back = q.checksum();
+    // Monte Carlo flips are taken back too
+    const mc = await q.runUntilFlips(3, 3.0); const depth = q.undoDepth;
+    for (let k = 0; k < depth; k++) await q.undo();
+    return {start, one, two, u1, u2, r1, r2, emptyUndo, redoAfterNew, back, mcFlips: mc.flips, depth, end: q.checksum(),
+            sync: document.getElementById("sync").textContent};
+  });
+  ok(r.u1 === r.one && r.u2 === r.start && r.emptyUndo === 0, `${source}: two Undos after two flips restore the starting tiling, one flip at a time`);
+  ok(r.r1 === r.one && r.r2 === r.two, `${source}: two Redos make the two flips again`);
+  ok(r.redoAfterNew === 0 && r.back === r.start, `${source}: a new flip clears Redo; undoing back restores the start`);
+  ok(r.depth === r.mcFlips && r.end === r.start, `${source}: ${r.mcFlips} Monte Carlo flips are taken back by Undo too (${r.sync})`);
+  await screenEqualsEngine(page, source, "after undo and redo");
+}
+
 (async () => {
   const server = spawn("python3", [path.join(LAB, "tools", "serve_lab.py"), "--no-open", "--port", String(port)], {stdio: ["ignore", "pipe", "inherit"]});
   await new Promise(res => server.stdout.once("data", res));
@@ -94,6 +123,7 @@ async function screenEqualsEngine(page, source, label) {
       await page.goto(base);
       await page.evaluate(() => window.qlab.ready);
       await pickingTests(page, source);
+      await undoTests(page, source);
       // 25 flips by hand, then Monte Carlo trials until 10,000 flips are made
       const hand = await page.evaluate(async () => {
         let n = 0;

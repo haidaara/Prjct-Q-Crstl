@@ -23,8 +23,8 @@ use **Load run** and pick a file such as `runs/demo-cell-199.json`.
   forbids. Red edges are mismatches; each costs 1.
 - **Next step** walks one Monte Carlo trial through its three stages: Selected, Trial flip,
   Result. **Play** runs on at the chosen speed; the temperature slider acts on the next trials.
-- **Undo last flip**, **Save run**, **Load run**, **Measure this state**.
-- Keys: space or n = next step, p = play / pause.
+- **Undo** takes back flips one at a time (Monte Carlo or by hand), **Redo** makes them again; **Save run**, **Load run**, **Measure this state**.
+- Keys: space or n = next step, p = play / pause, u or Ctrl+Z = undo, r or Ctrl+Y = redo.
 
 ## For developers
 
