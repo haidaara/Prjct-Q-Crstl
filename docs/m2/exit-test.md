@@ -1,0 +1,157 @@
+# M2 exit test (10 December 2026)
+
+Record: `docs/m2/logs/exit_test.log` (`scripts/m2/exit_test.py`), `unit_tests.log` (43 tests),
+`infinite_temperature_width.log`, `spectrum_methods.log`, `derive_c_cluster.log`.
+
+The plan's exit test, line by line.
+
+## 1. "The perfect tiling gives zero violations, four index values, zero strain within finite-size error, and the perpendicular-space width predicted by the reading"
+
+Reference tiling, 4,406 tiles, fixed outline:
+
+| Measure | Value | Expected |
+| --- | --- | --- |
+| Violations (single, double, mixed) | 0, 0, 0 on 8,637 shared edges | 0 |
+| Index values | 4 (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0.362, 0.138 |
+| Strain, plane fit | norm 0.00013 | 0; a patch of 60 edges with h bounded by 1.6 cannot show less than about 1e-4 |
+| Strain, tile average | norm 0.010 | 0 up to the rim (77 rim tiles of 4,406) |
+| Width W2 | 0.8322 | 0.8354 for uniformly filled windows |
+| Vertices outside the window | 0 (stored shifts), 0 (mean), 0 (minimax); excess -0.009 | 0; 629 without the shifts |
+| Foreign stars | 0 of 4,232 closed vertices; eight rings | 0; eight |
+| Peak heights | 0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577, 0.814 |
+| Peak width | 0.091 by 0.091 | patch size: 0.093 |
+| C clusters | 938 for 995 J vertices, ratio 0.902 | at most 1; the rim cuts 57 |
+
+## 2. "On a periodic cell the reference values are those of the ideal cell, which has two unavoidable mismatches"
+
+Cells as generated (one lowest state each):
+
+| Tiles | Violations | W2 | W2 of the strained windows | Outside (stored / minimax / mean) | Excess | Foreign stars | C ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0.38 |
+| 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 |
+| 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 |
+| 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 |
+| 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 |
+| 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 |
+| 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0.0011 | 4 | 0.996 |
+
+The lowest states are a set, so the reference values are ranges. Over 200 shift sets of the 76-tile cell:
+violations 2 always; W2 0.820 to 0.837; excess -0.059 to -0.006; outside at the mean 0 to 3 vertices;
+foreign stars 3 to 4; hexagons 38 to 41; C ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.589.
+
+All 13,888 tilings of the 29-tile cell (listed here a fourth time, with this milestone's own code: same count
+and the same ten energy levels):
+
+| Energy | Tilings | Strictly inside a window | On the window edge | Mean W2 | Mean foreign share | Mean C clusters | Mean peak |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 |
+| 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 |
+| 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 |
+| 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 |
+| 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 |
+| 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 |
+| 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 |
+| 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 |
+| 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 |
+| 20 | 8 | 0 | 0 | 1.458 | 0.71 | 0 | 0.355 |
+
+Every reference-free measure is monotonic in the energy on average, though none of them is the energy: the
+W2 ranges of neighbouring levels overlap. 24 lowest tilings lie strictly inside a window, the number of grid
+tilings the References thread counted by another route. Exact mean W2 with equal weights (infinite
+temperature) on this cell: 1.036562, a fixture for M4.
+
+## 3. "A scrambled tiling is clearly worse on the mismatch count and the perpendicular-space width, and on the index spread where the four-level rule is switched off"
+
+100 sweeps with every allowed flip accepted (300 on the cells):
+
+| Measure | Reference, perfect | Reference, rule on | Reference, rule off | 1,364 cell, lowest | 1,364 cell, hot |
+| --- | --- | --- | --- | --- | --- |
+| Reversed single pairs | 0 | 1,564 | 1,136 (+3,476 edges without decoration) | 2 | 534 |
+| Index values | 4 | 4 | 10 (462 vertices outside 1..4) | 4 | 4 |
+| W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 |
+| Outside the window (mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 |
+| Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 |
+| Foreign stars | 0 | 0.51 | 0.78 | 0.003 | 0.54 |
+| Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 |
+| Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 |
+| C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |
+
+The index spread moves only with the rule off, as the plan says. With the rule on, the test rests on the
+other rows. The flippable share at infinite temperature, 0.31, is Henley's 0.32 +/- 0.03 for the random
+tiling (brain-map/11, item 7); 0.528 is the ideal value tau^-2 + tau^-4.
+
+## 4. "In the four-level model the test rests on the perpendicular-space width against size, the diffraction pattern and the C-cluster density"
+
+Width against size at infinite temperature (every allowed flip accepted; four chains per cell from the
+generated state, first fifth discarded):
+
+| Tiles | Sweeps per chain | W2 | Two halves of the run | Energy per tile | Flippable share | K from the two longest modes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 |
+| 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 |
+| 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 |
+| 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 |
+| 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |
+
+- Straight line through the five cells, W2 against ln N: slope 0.2079 +- 0.0010, so K = 0.766 +- 0.004
+  (statistical error only). Through the three largest cells: slope 0.2105, K = 0.756.
+- Published for this ensemble: K = 0.740 +- 0.032 (Tang and Jaric, Table I), slope 0.2151 (0.206 to 0.225). Both
+  routes of M2, the size law and the longest Fourier modes, land inside the published error bar.
+- Energy per tile at infinite temperature: 0.3837 on 3,571 tiles. Tang and Jaric's Eq. 6.12 gives 0.3841 for
+  the infinite system at beta = 0. The values rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837).
+- The two halves of each run agree within the errors up to 1,364 tiles. On 3,571 tiles the second half is
+  higher by 0.02, about three standard errors: that run is 30 N sweeps long and may not have reached its
+  plateau, which would raise the slope a little. Without that cell the slope from 199 to 1,364 tiles is 0.2089
+  (K = 0.762). This is a check of the measures, not the equilibrium study: no correlation times and no error
+  analysis beyond the spread of four chains (M4 and M5).
+- The 29-tile cell gives W2 = 1.036562 exactly (table above); it lies on the same curve below the fitted range.
+
+Stiffness against wave vector, three estimators, 1,364-tile cell:
+
+| Wave vector | Modes | Vertex sum | Interpolated surface | Surface with the kernel of radius 2 |
+| --- | --- | --- | --- | --- |
+| below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 |
+| 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 |
+| 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 |
+| 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 |
+| 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 |
+| 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |
+
+(54,560 sweeps in each of four chains, 1,616 samples each; errors from the spread of the chains.)
+
+- The interpolated surface gives one constant, 0.73 to 0.75, at every wave vector up to 1.5. Published:
+  0.740 +- 0.032.
+- The vertex sum agrees with it below 0.5 and falls beyond, which is what Jeong and Steinhardt report for the
+  plain sum ("recovered for only |p| below 0.5").
+- With their kernel applied and not divided out again, the estimate rises with the wave vector. The flat
+  result up to 1.5 that they report is reached here by the interpolation alone. Whether they divided the
+  kernel out is not stated on the page I read; a point for the References thread.
+- Consequence for M5: use `phason_spectrum(state, method="surface")`, all modes up to |q| = 1.5, which is 81
+  modes on this cell against 11 for the vertex sum.
+
+## 5. "Every measure is also checked by hand on a patch of fewer than 50 tiles"
+
+Worked example in the tests (`test_hand_example_star_of_five_thick_tiles`): five thick tiles round one
+vertex, 11 vertices. Centre at h = 0, five vertices at |h| = 1, five at |e_a + e_(a+1)| = 2 cos 72 = 1/tau:
+W2 = (5 + 5/tau^2)/11 = 0.6282, mean 0. Five-fold symmetry: strain 0 by both routes. All five tiles have base
+index 1, so every shared edge is a double arrow pointing to the centre: 0 violations; ring = five thick
+corners at the apex = the star S. Diffraction against the direct sum over the 11 points.
+Also by direct count: the 29-tile cell (table above) and the 11-tile cell (2 violations on edges of two
+different directions, 3 foreign stars, 1 C cluster).
+The closed forms that replace hand work elsewhere: ideal W2 (pentagon moments), strain of a cell (Eqs. 6.4-6.5
+of Tang and Jaric against the integers), the surface transform against a brute-force sum.
+
+## 6. Shift rule
+
+`test_measures_do_not_change_under_a_shift_of_the_whole_tiling`: a scrambled 199-tile cell moved by
+(0,0,1,0,-1), not a period. Every entry of `measure_all` and both spectra agree to 1e-9; the mean of h~ moves
+by T d = the predicted vector. `test_measures_do_not_depend_on_the_stored_periodic_image`: same state stored
+through other periodic images, same record.
+
+## Not met or left open
+
+- The C-cluster template rests on my reading of a small drawing (research note, section 9).
+- Lane widths, trail magnetisation and Bragg filtering (plan rev 192) are not built (research note, section 11).
+- One state gives one sample of the spectrum; error bars and temperature scans are M5.
+- Peak widths on a periodic cell are not defined (delta peaks on the reciprocal lattice); only heights are.

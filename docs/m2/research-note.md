@@ -151,6 +151,9 @@ gradients G_ij over the tiles present within a radius. Nothing is differentiated
   tile in closed form (h~ is affine on a rhombus), times the transform of the kernel,
   (1/(qR)) integral_0^(qR) J_0. Checked against a brute-force sum over 900 points per tile. On a reciprocal
   vector of the cell a constant in h~ drops out by itself, so this estimator needs no mean.
+  [C] Result of the comparison at infinite temperature (exit test, section 4): the interpolated surface alone
+  gives K = 0.73 to 0.75 flat up to |q| = 1.5; the vertex sum falls beyond 0.5; the kernel, applied and not
+  divided out, inflates K. Default is therefore the surface with radius 0.
   [I] Their Eq. 14 interpolates inside a face by the half-sum of the two edge projections; I use the affine
   interpolation of the rhombus, which is the continuous surface through the four corners. To be compared by
   the References thread if the difference matters.
