@@ -198,6 +198,54 @@ def single_arrow_violations(state):
     return bad
 
 
+def check_single_lift(state):
+    """Refuse a tiling whose tiles do not agree on their shared corners as integers.
+
+    Adding (1,1,1,1,1) to the label of one tile leaves the picture unchanged, because that
+    vector projects to zero, but the tile then no longer shares its corners with its
+    neighbours. Two different stored vertices that differ by a multiple of (1,1,1,1,1) would
+    be drawn on the same point: that is the signature, and it needs no positions.
+    In a periodic cell the same fault leaves open edges, which the cell must not have.
+    """
+    if state.periods is None:
+        seen = {}
+        for vertex in state.slot_vert:
+            key = tuple(x - vertex[0] for x in vertex)
+            other = seen.setdefault(key, vertex)
+            if other != vertex:
+                raise ValueError(
+                    f"Vertices {other} and {vertex} differ by a multiple of (1,1,1,1,1): "
+                    "the tiles do not lie in one lift. The file is refused, not repaired.")
+    else:
+        for edge, tiles in state.edge_tiles.items():
+            if len(tiles) != 2:
+                raise ValueError(f"Edge {edge} of a periodic cell carries {len(tiles)} tile(s).")
+        if not all(state.tile_present):
+            return
+        if state.n_vertices != state.n_tiles:
+            raise ValueError("A periodic cell must have as many vertices as tiles.")
+
+
+def edge_kinds(state):
+    """Every edge as 'shared', 'pore' or 'rim', from the tables alone.
+
+    A pore tile keeps its serial number and its face, and no flip can move the outline of a
+    pore (a hexagon that flips consists of present tiles and keeps its own outline). An edge
+    with one tile is a pore edge when an absent tile's face has it, otherwise it is on the
+    outer rim. Edges between two absent tiles are not listed.
+    """
+    pore_edges = set()
+    for serial in range(len(state.tile_base)):
+        if not state.tile_present[serial]:
+            base, i, j = state.face(serial)
+            corners = state.corners_of(base, i, j)
+            pore_edges.update(((corners[0], i), (corners[0], j), (corners[2], i), (corners[1], j)))
+    kinds = {}
+    for edge, tiles in state.edge_tiles.items():
+        kinds[edge] = "shared" if len(tiles) == 2 else "pore" if edge in pore_edges else "rim"
+    return kinds
+
+
 def full_check(state):
     check_tables(state)
     check_edge_to_edge(state)

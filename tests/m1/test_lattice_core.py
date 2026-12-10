@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT))
 from src.lattice import checks  # noqa: E402
 from src.lattice.approximant import (SingularGrid, approximant_faces, expected_tile_count,  # noqa: E402
                                      fibonacci_cell, make_approximant, period_vectors)
-from src.lattice.json_io import (LEGACY_TOLERANCE, from_legacy, from_native, to_legacy,  # noqa: E402
-                                 to_native)
+from src.lattice.json_io import (LEGACY_TOLERANCE, from_legacy, from_native, provenance,  # noqa: E402
+                                 to_legacy, to_native)
 from src.lattice.state import (E_PAR, E_PERP, FlipStatus, PeriodReducer, TilingState,  # noqa: E402
                                project, step)
 
@@ -287,6 +287,114 @@ def test_native_save_load_continues_identically(reference, tmp_path):
     assert not loaded.tile_present[1234] and loaded.tile_pinned == state.tile_pinned
 
 
+# ------------------------------------------------------------------ requirements from the M0 review
+def test_corrupted_lift_is_refused(reference_data):
+    """One tile shifted by (1,1,1,1,1): same picture, different integers. Must be refused."""
+    data = copy.deepcopy(reference_data)
+    tile = data["tiles"][2000]
+    before = [project(tuple(tile["lattice_coords"]))]
+    tile["lattice_coords"] = [x + 1 for x in tile["lattice_coords"]]
+    for strip in tile["strips"]:
+        strip["multiple"] += 1
+    assert np.allclose(project(tuple(tile["lattice_coords"])), before[0])   # the picture is the same
+    with pytest.raises(ValueError, match="one lift"):
+        from_legacy(data)
+    # missing or inconsistent labels are refused too, never rebuilt
+    for damage in ("missing", "float", "strips"):
+        data = copy.deepcopy(reference_data)
+        if damage == "missing":
+            del data["tiles"][17]["lattice_coords"]
+        elif damage == "float":
+            data["tiles"][17]["lattice_coords"][0] = 1.0
+        else:
+            data["tiles"][17]["strips"][0]["multiple"] += 1
+        with pytest.raises(ValueError):
+            from_legacy(data)
+    # the same fault in a periodic cell and in the native format
+    cell = to_native(make_approximant(3, 2))
+    cell["tiles"][5][:5] = [x + 1 for x in cell["tiles"][5][:5]]
+    with pytest.raises(ValueError):
+        from_native(cell)
+
+
+def test_files_with_index_outside_four_levels(reference):
+    state = reference
+    state.tile_pinned = [False] * len(state.tile_pinned)
+    state.four_level = False
+    random_walk(state, random.Random(21), 60000)
+    outside = checks.outside_four_levels(state)
+    assert outside > 0 and state.index_offset == 6
+    legacy = to_legacy(state)
+    loaded = from_legacy(legacy)                      # rule decided by the content: off
+    assert not loaded.four_level and loaded.index_offset == 6
+    assert checks.outside_four_levels(loaded) == outside
+    assert checks.index_histogram(loaded) == checks.index_histogram(state)
+    assert from_legacy(legacy, four_level=False).face_set() == state.face_set()
+    with pytest.raises(ValueError, match="outside the four index levels"):
+        from_legacy(legacy, four_level=True)
+
+
+def test_edge_kinds_and_flips_beside_a_pore(reference):
+    state = reference
+    state.tile_pinned = [False] * len(state.tile_pinned)
+    kinds = Counter(checks.edge_kinds(state).values())
+    assert kinds == {"shared": 8637, "rim": 350}
+    pore = [1500] + state.neighbours(1500)[:2]
+    for serial in pore:
+        state.remove_tile(serial)
+    kinds = checks.edge_kinds(state)
+    pore_edges = {e for e, kind in kinds.items() if kind == "pore"}
+    assert pore_edges and Counter(kinds.values())["rim"] == 350
+    beside = {v for (low, family) in pore_edges for v in (low, step(low, family, 1))}
+    flipped_beside = 0
+    rng = random.Random(4)
+    for _ in range(40000):
+        vertex = state.slot_vert[rng.randrange(state.n_vertices)]
+        status, plan = state.flip_plan(vertex)
+        touches = plan is not None and any(c in beside for t in plan[0] for c in state.tile_corners[t])
+        if state.flip(vertex)[0] is FlipStatus.DONE and touches:
+            flipped_beside += 1
+            checks.check_tables(state)
+    assert flipped_beside > 20
+    checks.full_check(state)
+    assert {e for e, kind in checks.edge_kinds(state).items() if kind == "pore"} == pore_edges
+    assert all(not state.tile_present[s] for s in pore) and state.n_tiles == 4403
+
+
+def test_flippable_count_before_and_after(reference):
+    state = reference
+    assert state.count_flippable() == 2142
+    rng = random.Random(8)
+    total, changes = 2142, Counter()
+    for _ in range(3000):
+        status, _, change = state.flip_counted(state.slot_vert[rng.randrange(state.n_vertices)])
+        total += change
+        if status is FlipStatus.DONE:
+            changes[change] += 1
+    assert total == state.count_flippable() and len(changes) > 1
+    cell = make_approximant(3, 2)
+    total = cell.count_flippable()
+    for _ in range(3000):
+        total += cell.flip_counted(cell.slot_vert[rng.randrange(76)])[2]
+    assert total == cell.count_flippable()
+
+
+def test_saved_state_carries_its_conventions(reference, tmp_path):
+    record = provenance(inputs=[REFERENCE], seeds={"walk": 5}, model="geometry only")
+    assert len(record["commit"]) >= 7 and len(record["input_sha256"][str(REFERENCE)]) == 64
+    stored = to_native(reference, provenance=record)
+    for key in ("format", "version", "periods", "index_offset", "index_range", "provenance"):
+        assert key in stored
+    assert stored["index_offset"] == 6 and stored["index_range"] == [1, 4] and stored["periods"] is None
+    loaded, _ = from_native(json.loads(json.dumps(stored)))
+    assert loaded.metadata["provenance"]["seeds"] == {"walk": 5}
+    cell = to_native(make_approximant(5, 3))
+    assert cell["periods"] == [list(v) for v in period_vectors(5, 3)]
+    stored["version"] = 99
+    with pytest.raises(ValueError):
+        from_native(stored)
+
+
 # ------------------------------------------------------------------ periodic cells
 def test_period_reducer():
     rng = random.Random(3)
@@ -361,9 +469,19 @@ def crosses_seam(state, vertex):
 def test_every_flip_and_its_reverse_seam_included(p, q):
     state = make_approximant(p, q, four_level=False)
     seam = 0
+    wraps = set()
+    reducer = state._reduce
     for vertex in state.flippable_vertices():
         before = state.signature()
         on_seam = crosses_seam(state, vertex)
+        _, signs, _ = state.flip_plan(vertex)[1]
+        raw = list(vertex)
+        for family, sign in signs.items():
+            raw[family] += sign
+        q1 = raw[reducer.c1] // reducer.b1[reducer.c1]
+        wraps.add((q1 != 0, 'first'))
+        rest = [a - q1 * b for a, b in zip(raw, reducer.b1)]
+        wraps.add((rest[reducer.c2] // reducer.b2[reducer.c2] != 0, 'second'))
         status, centre = state.flip(vertex)
         assert status is FlipStatus.DONE
         checks.full_check(state)
@@ -371,6 +489,8 @@ def test_every_flip_and_its_reverse_seam_included(p, q):
         assert state.flip(centre) == (FlipStatus.DONE, vertex)
         assert state.signature() == before
     assert seam > 0
+    # the new centre itself wrapped round each of the two period directions at least once
+    assert (True, 'first') in wraps and (True, 'second') in wraps
 
 
 @pytest.mark.parametrize("p,q", [(2, 1), (3, 2), (5, 3)])

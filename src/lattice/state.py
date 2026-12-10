@@ -341,6 +341,32 @@ class TilingState:
         self.vert_slot[c_new] = slot
         self.flip_count += 1
 
+    def flip_counted(self, c):
+        """Flip c and report how the number of places that can flip changed.
+
+        Returns (status, new centre or None, change). Only the centre and the six outline
+        vertices of the hexagon can change their answer, so the change is counted there.
+        A sampler that picks from the list of flippable places needs n_old / n_new
+        (Newman and Barkema Sec. 2.3); n_new = n_old + change.
+        """
+        status, plan = self.flip_plan(c)
+        if status is not FlipStatus.DONE:
+            return status, None, 0
+        outline = set()
+        for serial in plan[0]:
+            outline.update(self.tile_corners[serial])
+        outline.discard(c)
+        done = FlipStatus.DONE
+        before = 1 + sum(1 for v in outline if self.flip_plan(v)[0] is done)
+        self.apply_plan(c, plan)
+        after = sum(1 for v in outline if self.flip_plan(v)[0] is done)
+        after += self.flip_plan(plan[2])[0] is done
+        return status, plan[2], after - before
+
+    def count_flippable(self):
+        done = FlipStatus.DONE
+        return sum(1 for v in self.slot_vert if self.flip_plan(v)[0] is done)
+
     # ------------------------------------------------------------------ queries
     @property
     def n_tiles(self):

@@ -6,8 +6,13 @@ its two edge families (src/tilings/penrose_lift.py, ``lattice_corners``). The co
 in those files are decimals rounded to six places; the integers are exact.
 """
 
+import hashlib
 import json
+import subprocess
+from collections import Counter
+from pathlib import Path
 
+from .checks import check_single_lift
 from .state import TilingState, is_thick, project, step
 
 LEGACY_TOLERANCE = 2e-6          # same value as penrose_lift.VERTEX_TOLERANCE
@@ -17,23 +22,38 @@ NATIVE_VERSION = 1
 
 def legacy_face(tile):
     """(base, i, j) of a legacy tile record."""
-    upper = tile["lattice_coords"]
-    i, j = sorted(strip["family"] for strip in tile["strips"])
-    if len(upper) != 5 or not all(type(x) is int for x in upper):
-        raise ValueError(f"Tile {tile.get('id')}: lattice_coords must be five integers.")
+    upper = tile.get("lattice_coords")
+    strips = tile.get("strips")
+    if (not isinstance(upper, (list, tuple)) or len(upper) != 5
+            or not all(type(x) is int for x in upper)):
+        raise ValueError(f"Tile {tile.get('id')}: lattice_coords must be five integers. "
+                         "Files without integer labels are refused, not repaired.")
+    try:
+        i, j = sorted(strip["family"] for strip in strips)
+        multiples = {strip["family"]: strip["multiple"] for strip in strips}
+    except (TypeError, KeyError, ValueError):
+        raise ValueError(f"Tile {tile.get('id')}: strips must name two edge families.") from None
+    if not 0 <= i < j < 5 or multiples != {i: upper[i], j: upper[j]}:
+        raise ValueError(f"Tile {tile.get('id')}: strips disagree with lattice_coords.")
     base = list(upper)
     base[i] -= 1
     base[j] -= 1
     return tuple(base), i, j
 
 
-def from_legacy(data, four_level=None):
+def from_legacy(data, four_level=None, index_offset=None):
     """Build a TilingState from a legacy tiling dictionary.
 
+    The stored integer labels are the truth. A file whose labels are missing, disagree with
+    its strips, or do not lie in one lift (``checks.check_single_lift``) is refused with
+    ValueError; nothing is rebuilt from positions here.
+
     The serial number of a tile is its position in ``data["tiles"]``. The index offset is
-    fixed here, once: if the vertex sums span at most four consecutive values the offset
-    makes them 1..4 (when they span fewer than four the lowest becomes 1). ``four_level``
-    defaults to True exactly when the loaded tiling is within four levels.
+    fixed here, once: the value that puts the most vertices on the indices 1..4 (for a
+    tiling within four consecutive sums that is all of them), unless ``index_offset`` is
+    given. ``four_level=None`` switches the rule on exactly when no vertex lies outside;
+    ``four_level=True`` refuses a file that has vertices of index 0 or 5 or beyond;
+    ``four_level=False`` accepts it (count them with ``checks.outside_four_levels``).
     Tiles marked ``removed`` become pore tiles, tiles marked ``immobile`` become pinned.
     """
     tiles = data["tiles"]
@@ -41,11 +61,18 @@ def from_legacy(data, four_level=None):
     present = [not tile.get("removed", False) for tile in tiles]
     pinned = [bool(tile.get("immobile", False)) for tile in tiles]
     state = TilingState(faces, present=present, pinned=pinned)
-    sums = [sum(v) for v in state.slot_vert]
-    low, high = min(sums), max(sums)
-    state.index_offset = 1 - low
-    within = high - low <= 3
-    state.four_level = within if four_level is None else bool(four_level)
+    check_single_lift(state)
+    sums = Counter(sum(v) for v in state.slot_vert)
+    if index_offset is None:
+        low = max(range(min(sums), max(sums) + 1),
+                  key=lambda start: (sum(sums.get(start + d, 0) for d in range(4)), -start))
+        index_offset = 1 - low
+    state.index_offset = int(index_offset)
+    outside = sum(n for value, n in sums.items() if not 1 <= value + state.index_offset <= 4)
+    if four_level and outside:
+        raise ValueError(f"{outside} vertices lie outside the four index levels; "
+                         "load with four_level=False to accept and count them.")
+    state.four_level = (outside == 0) if four_level is None else bool(four_level)
     state.metadata = {
         "legacy_metadata": data.get("metadata", {}),
         "legacy_tile_fields": [
@@ -102,8 +129,31 @@ def load_legacy(path, **kwargs):
 
 
 # ---------------------------------------------------------------------- native format
-def to_native(state, rng_state=None, include_metadata=True):
-    """Plain dictionary holding the whole state as integers (plus an optional generator state)."""
+def provenance(commit=None, inputs=(), seeds=None, model=None, note=None):
+    """Record of where a saved state comes from: commit, input hashes, seeds, model name.
+
+    ``inputs`` are file paths; each is stored with its SHA-256. ``commit`` defaults to the
+    current git commit of the working directory when it can be read.
+    """
+    if commit is None:
+        try:
+            commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                    check=True, cwd=Path(__file__).resolve().parent).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            commit = "unknown"
+    hashes = {}
+    for path in inputs:
+        hashes[str(path)] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return {"commit": commit, "input_sha256": hashes, "seeds": seeds, "model": model, "note": note}
+
+
+def to_native(state, rng_state=None, include_metadata=True, provenance=None):
+    """Plain dictionary holding the whole state as integers (plus an optional generator state).
+
+    The boundary and model convention travel with the state: format version, period vectors,
+    index offset, index rule. ``provenance`` (see the function of that name) adds the commit,
+    input hashes and seeds.
+    """
     sig = state.signature()
     return {
         "format": NATIVE_FORMAT,
@@ -118,6 +168,7 @@ def to_native(state, rng_state=None, include_metadata=True):
         "vertex_order": [list(v) for v in sig["vertex_order"]],
         "flip_count": state.flip_count,
         "rng_state": rng_state,
+        "provenance": provenance,
         "metadata": state.metadata if include_metadata else {},
     }
 
@@ -133,12 +184,15 @@ def from_native(data):
                         metadata=data.get("metadata"))
     state.index_range = None if data["index_range"] is None else tuple(data["index_range"])
     state.flip_count = data.get("flip_count", 0)
+    check_single_lift(state)
+    if data.get("provenance") is not None:
+        state.metadata = dict(state.metadata, provenance=data["provenance"])
     return state, data.get("rng_state")
 
 
-def save_native(state, path, rng_state=None, include_metadata=True):
+def save_native(state, path, rng_state=None, include_metadata=True, provenance=None):
     with open(path, "w", encoding="utf-8") as handle:
-        json.dump(to_native(state, rng_state, include_metadata), handle, separators=(",", ":"))
+        json.dump(to_native(state, rng_state, include_metadata, provenance), handle, separators=(",", ":"))
 
 
 def load_native(path):
