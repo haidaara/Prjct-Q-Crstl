@@ -200,7 +200,9 @@ def check_edge_to_edge(state):
     (no two tiles overlap there, whether or not they share an edge). A vertex whose edges all
     carry two tiles has all ten slots covered and its tiles form one ring. In a periodic cell
     without pores every edge carries two tiles and vertices = tiles, edges = 2 x tiles
-    (Euler on the torus), and no tile meets its own image.
+    (Euler on the torus), and no tile meets its own image. A periodic cell also holds exactly
+    |u_i v_j - u_j v_i| tiles of each orientation (pores counted), which rules out a second
+    layer of tiles over the first.
     """
     whole = state.periods is not None and all(state.tile_present)
     for edge, tiles in state.edge_tiles.items():
@@ -214,6 +216,19 @@ def check_edge_to_edge(state):
         for serial in range(len(state.tile_base)):
             if state.tile_present[serial]:
                 assert len(set(state.tile_corners[serial])) == 4, "a tile meets its own image"
+        # One layer only. The cell's area fixes how many tiles of each orientation it holds:
+        # |u_i v_j - u_j v_i| for the pair (i, j), pores counted. A second sheet lying over
+        # the first shares no vertex with it and passes every local test; this count does not.
+        u, v = state.periods
+        counted = {}
+        for serial in range(len(state.tile_base)):
+            pair = (state.tile_i[serial], state.tile_j[serial])
+            counted[pair] = counted.get(pair, 0) + 1
+        for i in range(5):
+            for j in range(i + 1, 5):
+                expected = abs(u[i] * v[j] - u[j] * v[i])
+                assert counted.get((i, j), 0) == expected, \
+                    f"{counted.get((i, j), 0)} tiles of orientation {(i, j)}, the cell holds {expected}"
     for vertex in state.slot_vert:
         covered = len(vertex_sectors(state, vertex))
         if is_closed(state, vertex):

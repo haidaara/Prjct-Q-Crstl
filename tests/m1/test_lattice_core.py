@@ -663,6 +663,27 @@ def test_legacy_file_is_not_a_checkpoint(reference):
     assert "not a checkpoint" in to_legacy.__doc__
 
 
+def test_doubled_periodic_cell_is_refused():
+    """Two full copies of the 11-tile cell, the second shifted by d = (3,-3,3,-3,0): no common
+    vertex, every local test passes, V = T and E = 2T still hold. The orientation count sees it."""
+    for p, q in [(1, 1), (2, 1), (3, 2)]:
+        cell = make_approximant(p, q)
+        faces = cell.signature()["faces"]
+        d = (3, -3, 3, -3, 0)
+        doubled = faces + [(tuple(a + b for a, b in zip(base, d)), i, j) for base, i, j in faces]
+        state = TilingState(doubled, periods=cell.periods, four_level=True)
+        assert state.n_vertices == state.n_tiles == 2 * cell.n_tiles
+        with pytest.raises(ValueError, match="orientation"):
+            checks.validate_import(state)
+        with pytest.raises(AssertionError, match="orientation"):
+            checks.full_check(state)
+    # a cell with pores still passes: pore tiles count towards the area
+    cell = make_approximant(3, 2)
+    cell.remove_tile(10)
+    cell.remove_tile(11)
+    checks.validate_import(cell)
+
+
 # ------------------------------------------------------------------ periodic cells
 def test_period_reducer():
     rng = random.Random(3)
