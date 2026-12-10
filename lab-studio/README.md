@@ -16,6 +16,12 @@ Needs Python 3.10 or later; numpy only for the "Order measures (M2)" panel.
 Opened without the server (double-clicking `index.html`), the page replays saved runs only:
 use **Load run** and pick a file such as `runs/demo-cell-199.json`.
 
+The demonstration run starts with two flips by hand on the 199-tile cell: the first costs +2
+(two mismatches appear), the second is a neighbouring flip picked because it costs nothing, so
+one mismatch is seen to move on for free. Not every neighbouring flip is free: on the reference
+tiling about 6 in 10 long-short neighbours across a single-arrow edge keep the energy, the rest
+cost 2 more. Then come 3,300 Monte Carlo trials at T = 1.0 and T = 0.4.
+
 ## What you can do
 
 - Pick a tiling: periodic cells of 11 to 1,364 tiles, or the 4,406-tile reference patch.

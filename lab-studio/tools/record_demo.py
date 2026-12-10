@@ -2,9 +2,12 @@
 
 Cell of 199 tiles in its lowest state (2 mismatches). Three moves by hand first:
 1. a flip that costs +2 (two new mismatches appear),
-2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect),
-3. the flip that undoes the first move's partner, then Monte Carlo trials at T = 1.0 and a short
-   stretch at T = 0.4. Every decision is the engine's (src/lab/session.py).
+2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect,
+   Janot pp. 312-313). This second flip is CHOSEN to be free: not every neighbouring flip is.
+   On the reference tiling, of the long-short neighbours across a single-arrow edge, 1,172 keep
+   the energy and 730 cost 2 more (counted on 9 Dec; References, brain map 15);
+then Monte Carlo trials at T = 1.0 and a short stretch at T = 0.4. Every decision is the
+engine's (src/lab/session.py).
 
     python lab-studio/tools/record_demo.py [--out lab-studio/runs/demo-cell-199.json]
 """
