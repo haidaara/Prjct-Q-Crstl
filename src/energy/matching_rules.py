@@ -384,7 +384,13 @@ def four_level_delta(energy, state, plan):
     shared by two tiles turns over; an open one counts nothing. Unit: e_single.
 
     Same number as ``flip_cost`` (tested on every flip of the exit test), at a sixth of the work.
+    Only for index-derived arrows (ValueError otherwise). A plan whose new centre would leave
+    the four index levels costs +inf, whatever status the core gave it.
     """
+    if energy.source != "index":
+        raise ValueError("The two-edge rule holds for index-derived arrows only.")
+    if not 1 <= sum(plan[2]) + state.index_offset <= 4:
+        return INF
     delta = 0
     for edge in toggled_edges(state, plan):
         on_edge = state.edge_tiles[edge]

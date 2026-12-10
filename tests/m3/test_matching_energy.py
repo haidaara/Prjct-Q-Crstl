@@ -177,6 +177,8 @@ def test_turning_a_tile_equals_recount():
         total = new_total
     with pytest.raises(ValueError):
         FOUR.turn_delta(state, 0)
+    with pytest.raises(ValueError):      # the two-edge rule is not for stored arrows
+        four_level_delta(energy, state, state.flip_plan(state.flippable_vertices()[0])[1])
 
 
 # ------------------------------------------------------------------ periodic cells
@@ -249,6 +251,7 @@ def test_a_move_out_of_the_four_levels_costs_infinity_and_is_refused_by_the_core
             if status.name == "FORBIDDEN":
                 seen += 1
                 assert FOUR.flip_cost(state, vertex).delta == inf
+                assert four_level_delta(FOUR, state, state.flip_plan(vertex)[1]) == inf
                 assert loose.can_flip(vertex) is DONE and FOUR.flip_delta(loose, vertex) == inf
         for _ in range(60):
             vertex = state.slot_vert[rng.randrange(state.n_vertices)]
