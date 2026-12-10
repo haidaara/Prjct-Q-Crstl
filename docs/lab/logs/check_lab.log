@@ -6,13 +6,13 @@ PASS cell-199: 199 of 199 vertices found at their own position
 PASS cell-199: two Undos after two flips restore the starting tiling, one flip at a time
 PASS cell-199: two Redos make the two flips again
 PASS cell-199: a new flip clears Redo; undoing back restores the start
-PASS cell-199: 3 Monte Carlo flips are taken back by Undo too (Screen = engine after move 19 (checksum 9f1326b2))
+PASS cell-199: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 19 (checksum 9f1326b2))
 PASS cell-199: after undo and redo: faces on screen = engine (199 tiles)
 PASS cell-199: after undo and redo: checksum on screen 9f1326b2 = engine 9f1326b2
 PASS cell-199: after undo and redo: 199 vertex statuses on screen = engine
 PASS cell-199: after undo and redo: 2 red edges and energy 2 on screen = engine
 PASS cell-199: 25 flips by hand, then 10000 Monte Carlo flips at T = 2
-PASS cell-199: live indicator says "Screen = engine after move 39925 (checksum 34be73ad)"
+PASS cell-199: live indicator says "Screen = engine, last checked at move 39,925 (checksum 34be73ad)"
 PASS cell-199: after 10025 flips: faces on screen = engine (199 tiles)
 PASS cell-199: after 10025 flips: checksum on screen 34be73ad = engine 34be73ad
 PASS cell-199: after 10025 flips: 199 vertex statuses on screen = engine
@@ -34,13 +34,13 @@ PASS cell-1364: 1364 of 1364 vertices found at their own position
 PASS cell-1364: two Undos after two flips restore the starting tiling, one flip at a time
 PASS cell-1364: two Redos make the two flips again
 PASS cell-1364: a new flip clears Redo; undoing back restores the start
-PASS cell-1364: 3 Monte Carlo flips are taken back by Undo too (Screen = engine after move 21 (checksum 58258da7))
+PASS cell-1364: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 21 (checksum 58258da7))
 PASS cell-1364: after undo and redo: faces on screen = engine (1364 tiles)
 PASS cell-1364: after undo and redo: checksum on screen 58258da7 = engine 58258da7
 PASS cell-1364: after undo and redo: 1364 vertex statuses on screen = engine
 PASS cell-1364: after undo and redo: 2 red edges and energy 2 on screen = engine
 PASS cell-1364: 25 flips by hand, then 10000 Monte Carlo flips at T = 1.5
-PASS cell-1364: live indicator says "Screen = engine after move 43182 (checksum a97920dd)"
+PASS cell-1364: live indicator says "Screen = engine, last checked at move 43,182 (checksum a97920dd)"
 PASS cell-1364: after 10025 flips: faces on screen = engine (1364 tiles)
 PASS cell-1364: after 10025 flips: checksum on screen a97920dd = engine a97920dd
 PASS cell-1364: after 10025 flips: 1364 vertex statuses on screen = engine
@@ -62,13 +62,13 @@ PASS reference-4406: 4582 of 4582 vertices found at their own position
 PASS reference-4406: two Undos after two flips restore the starting tiling, one flip at a time
 PASS reference-4406: two Redos make the two flips again
 PASS reference-4406: a new flip clears Redo; undoing back restores the start
-PASS reference-4406: 3 Monte Carlo flips are taken back by Undo too (Screen = engine after move 20 (checksum 4190fa6b))
+PASS reference-4406: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 20 (checksum 4190fa6b))
 PASS reference-4406: after undo and redo: faces on screen = engine (4406 tiles)
 PASS reference-4406: after undo and redo: checksum on screen 4190fa6b = engine 4190fa6b
 PASS reference-4406: after undo and redo: 4582 vertex statuses on screen = engine
 PASS reference-4406: after undo and redo: 0 red edges and energy 0 on screen = engine
 PASS reference-4406: 25 flips by hand, then 10000 Monte Carlo flips at T = 1
-PASS reference-4406: live indicator says "Screen = engine after move 64296 (checksum b101cbb2)"
+PASS reference-4406: live indicator says "Screen = engine, last checked at move 64,296 (checksum b101cbb2)"
 PASS reference-4406: after 10025 flips: faces on screen = engine (4406 tiles)
 PASS reference-4406: after 10025 flips: checksum on screen b101cbb2 = engine b101cbb2
 PASS reference-4406: after 10025 flips: 4582 vertex statuses on screen = engine

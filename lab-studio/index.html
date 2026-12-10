@@ -36,11 +36,12 @@
         <label><input id="show-arrows" type="checkbox" checked> Arrows</label>
         <label>Dots <select id="dots"><option value="status">Can it flip?</option><option value="index">Vertex index 1–4</option></select></label>
         <label><input id="show-outside" type="checkbox" checked> Ring vertices outside their window</label>
+        <label id="repeats-control"><input id="show-repeats" type="checkbox" checked> Repeats of the cell</label>
         <span id="arrow-note" class="small"></span>
       </div>
       <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
     </div>
-    <p class="hint">Click a <b>yellow dot</b> to flip its hexagon by hand · click a tile to inspect it · drag to pan · scroll to zoom · zoom in to see the arrows. Faded copies around a periodic cell are its repeats.</p>
+    <p class="hint">Click a <b>yellow dot</b> to flip its hexagon by hand · click a tile to inspect it · drag to pan · scroll to zoom · zoom in to see the arrows. On a periodic cell the dashed outline is the cell itself; the faded copies around it are its repeats, so one mismatch near the outline can show up more than once.</p>
     <div class="timeline" id="timeline" hidden>
       <button id="back" title="One move back">◀</button>
       <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move number">
@@ -59,7 +60,7 @@
       <p class="small panel-asof" id="perp-asof"></p>
       <canvas id="perp" aria-label="Every vertex at its perpendicular-space position, one window per vertex index"></canvas>
       <table id="perp-stats"></table>
-      <p class="small">Each vertex is a point; its index picks one of four pentagon windows. A perfect tiling puts every point inside its window. Disorder pushes points out (ringed). Hover a point to find its vertex in the tiling.</p>
+      <details class="small"><summary>What this shows</summary>Each vertex is a point; its index picks one of four pentagon windows. A perfect tiling puts every point inside its window. Disorder pushes points out (ringed). Hover a point to find its vertex in the tiling.</details>
     </div>
     <div class="card diff-card">
       <h2>Diffraction <small id="diff-grid"></small></h2>

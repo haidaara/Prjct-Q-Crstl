@@ -47,7 +47,7 @@ async function screenValues(page, sample) {
   return page.evaluate(sample => {
     const num = sel => { const el = document.querySelector(sel); return el ? Number(el.textContent.replace(/,/g, "")) : NaN; };
     const cell = label => document.querySelector(`#perp-stats td[data-k="${label}"]`).textContent;
-    const outside = cell("Vertices outside their window");
+    const outside = cell("outside");
     const peaks = {};
     for (const td of document.querySelectorAll("#diff-stats td[data-peak]")) peaks[td.dataset.peak] = Number(td.textContent);
     const inspector = {};
@@ -57,7 +57,7 @@ async function screenValues(page, sample) {
       inspector[label.join(",")] = e ? (div.textContent.includes("outside") ? 1 : -1) * Number(e.textContent) : null;
     }
     return {outside: Number(outside.split(" of ")[0].replace(/,/g, "")), of: Number(outside.split(" of ")[1].replace(/,/g, "")),
-      excess: Number(cell("Window excess (worst vertex)")), W2: Number(cell("Width W² (spread of the points)")), peaks, inspector,
+      excess: Number(cell("excess")), W2: Number(cell("W2")), peaks, inspector,
       audit: window.qlab.arrowAudit(), energy: window.qlab.model.energy, points: window.qlab.panel.perp.points.length};
   }, sample);
 }
@@ -148,6 +148,29 @@ async function compareWithM2(page, label, expectRed) {
       ok(oldEnd.checksum === old.final_checksum && oldEnd.note.includes("no arrows") && oldEnd.asof.includes("no panel"),
          `${source}: an L1 run still replays, saying it has no arrows and no panels`);
       await offline.close();
+    }
+    // 6. Pause: the moves the engine made ahead of the screen go on screen, and the panels are
+    //    then the state on screen (Claude lab review A2/A3).
+    {
+      await postJSON(base + "api/open", {source: "cell-199", seed: 4, temperature: 3});
+      await page.goto(base);
+      await page.evaluate(() => window.qlab.ready);
+      await page.fill("#temp", "3");
+      await page.selectOption("#speed", {index: (await page.$$eval("#speed option", o => o.length)) - 1});
+      await page.click("#play"); await page.waitForTimeout(3000); await page.click("#play");
+      await page.waitForFunction(() => window.qlab.panel && window.qlab.panel.n === window.qlab.model.nEvents - 1, null, {timeout: 20000}).catch(() => {});
+      const r = await page.evaluate(() => ({n: window.qlab.panel.n, screen: window.qlab.model.nEvents, asof: window.qlab.panelText().asof}));
+      const eng = await getJSON(base + "api/panels");
+      ok(r.screen > 1000 && r.n === r.screen - 1 && eng.n === r.n && r.asof.includes("the state on screen"),
+         `after Pause the screen is at the engine's move (${r.screen} = ${eng.n + 1}) and the panels say "${r.asof}"`);
+    }
+    // 7. Narrow screens (1366x768): the tiling keeps the wide column, controls on the right (A1).
+    {
+      await page.setViewportSize({width: 1366, height: 768}); await page.waitForTimeout(500);
+      const b = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect();
+        const st = r(".stage-wrap"), sd = r(".side"); return {stageW: st.width, stageR: st.right, sideL: sd.left, sideTop: sd.top, stageTop: st.top}; });
+      ok(b.stageW > 700 && b.sideL >= b.stageR && Math.abs(b.sideTop - b.stageTop) < 2, `at 1366x768 the tiling is ${Math.round(b.stageW)} px wide with the controls beside it`);
+      await page.setViewportSize({width: 1700, height: 1000});
     }
     ok(errors.length === 0, `no page errors (${errors.length})`);
     if (errors.length) console.log(errors.slice(0, 5));

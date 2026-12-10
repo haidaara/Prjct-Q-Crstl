@@ -28,8 +28,9 @@ the reference patch: zero red edges anywhere.
 
 ## 2. Vertex index colours
 
-Switch **Dots** to **Vertex index 1-4**. Every vertex has an index, the sum of its five integer
-coordinates. In a Penrose tiling it is always 1, 2, 3 or 4, and in this model a flip is
+Switch **Dots** to **Vertex index 1-4**. Every vertex has an index: the sum of its five integer
+coordinates, plus a fixed offset that belongs to the tiling (`index_offset`, the same for every
+vertex). In a Penrose tiling it is always 1, 2, 3 or 4, and in this model a flip is
 forbidden if it would make it 0 or 5. Look for patterns: index 1 and 4 vertices are the rarer
 ones (about 28 per cent together).
 
@@ -53,8 +54,10 @@ a pink ring, here and in the tiling). The numbers under the panel:
 - **window excess**: how far the worst point sticks out (negative means every point is
   strictly inside);
 - **width W²**: how spread out the points are. A perfect tiling has 0.835. A disordered
-  tiling's width keeps growing with the size of the tiling (slowly, like the logarithm), which
-  is how Tang and Jarić measure the stiffness of the phason field in M5.
+  tiling at high enough temperature keeps growing with the size of the tiling (slowly, like
+  the logarithm), which is how Tang and Jarić measure the stiffness of the phason field. Below
+  some temperature it may stop growing: Strandburg and Dressel report such a locking near
+  beta = 2.5, which Tang and Jarić dispute (brain map note 01). M5 tests where the growth holds.
 
 Hover a point in the panel: its vertex lights up in the tiling. A point outside its window
 does not need a red edge next to it: a flip moves the hexagon's centre in hidden space, and

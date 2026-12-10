@@ -79,3 +79,34 @@ an edge is red.
   one update every 0.5 s (1.5 s above 600 vertices) and can be switched off.
 - The arrow picture was checked by the rule above, not by comparing pixels with the papers'
   figures. A reviewer should look at screenshot 02 (a red edge zoomed in).
+
+## Changes after the Claude lab review (10 December 2026)
+
+Review: `/mnt/project-files/lab/claude-lab-review.md` (L1 + L2, run on head 26a4adb; no physics
+error). Applied here:
+
+- A1: below 1,400 px the tiling keeps the wide column and the controls sit beside it (it was
+  squeezed into 400 px). New check at 1366x768.
+- A2, A3: Pause, a step taken while playing, and a temperature change put the moves the engine
+  already made on the screen, then ask for the panels of that state. The panel cache now keys on
+  the screen's move, so "the state on screen" is only said when true. New check: after Pause the
+  screen, the engine and the panels are at the same move.
+- A4-A6: a forbidden pick's middle stage says "Would-be flip, not allowed" and names the index
+  the centre would get; the mismatch text says "the hexagon's nine edges (six on its outline,
+  three inside)"; the new centre is shown as old centre + the cube's signs, with the stored cell
+  image in small type.
+- A8: the sync line says "last checked at move N".
+- A13: dashed outline of the fundamental cell, repeats at 0.3 opacity, and a "Repeats of the
+  cell" toggle.
+- A14: on a periodic cell the window panel says its points form a finite lattice.
+- A15: tracked peaks show I/I0 beside the height (I0 = the same peak when the view opened).
+- A16: lesson qualifies the log growth of W² (high enough temperature; locking near beta 2.5
+  reported by Strandburg-Dressel, disputed by Tang-Jaric) and gives index = coordinate sum +
+  `index_offset`.
+- A17: smaller panel canvases and a wider panel column, so the diffraction pattern is above the
+  fold at 1440x900.
+
+Not applied, passed on for weighing: A9 (paint checks on canvas pixels), A11 (slimmer event
+format and new event kinds before L3), A12 (one arrow per edge by default), and the part B ideas.
+
+Checks after these changes: check-l2 79/79, check-lab 85/85.

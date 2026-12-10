@@ -168,7 +168,7 @@
   // A panel record (qlab-panel/1) belongs to one event number n: it shows the state after
   // move n + 1 (n = -1: the start). Live, it comes with a batch of trials and is shown when the
   // screen reaches that move; in a replay it is the latest keyframe recorded in the run.
-  let panel = null, lastAsk = 0, panelKey = "";
+  let panel = null, lastAsk = 0, panelKey = "", peakBase = null;
   const pendingPanels = new Map();
   const panelsOn = () => !$("perp").closest(".panels").hidden;
   function wantPanel(small) {
@@ -249,7 +249,7 @@
     }
     if (check && ev.n === check.n) {
       const ok = model.checksum() === check.value;
-      setSync(ok, ok ? `Screen = engine after move ${ev.n + 1} (checksum ${check.value.toString(16)})`
+      setSync(ok, ok ? `Screen = engine, last checked at move ${(ev.n + 1).toLocaleString("en-US")} (checksum ${check.value.toString(16)})`
                      : `MISMATCH after move ${ev.n + 1}: screen ${model.checksum().toString(16)}, engine ${check.value.toString(16)}`);
       check = null;
     }
@@ -323,6 +323,26 @@
     let ev;
     while ((ev = queue.shift())) { commit(ev); current = {ev, stage: 2}; }
   }
+  // The engine works ahead of the screen while playing (a batch of trials is fetched before it
+  // is shown). On Pause, on a step taken while playing, and when the temperature changes, the
+  // moves the engine has already made are put on the screen at once, so the screen, the saved
+  // run and the next move all start from the engine's own state; the panels are then asked for
+  // that state, so "the state on screen" is true.
+  let settling = null;
+  function settle() {
+    if (mode !== "live") return Promise.resolve();
+    if (settling) return settling;
+    settling = (async () => {
+      if (inflight) await inflight.catch(() => {});
+      const behind = queue.length > 0 || !finished();
+      drain(); refresh();
+      if (!playing && (behind || (panel && model && panel.n !== model.nEvents - 1))) {
+        if (panelsOn()) setPanel(await api("/api/panels"));
+      }
+    })().catch(showError).finally(() => { settling = null; });
+    return settling;
+  }
+  function pause() { const was = playing; play(false); return was ? settle() : Promise.resolve(); }
 
   // ------------------------------------------------------------------ actions
   async function openSource() {
@@ -335,7 +355,8 @@
   }
   function load(snap) {
     model = new Model(snap); current = null; selected = null; hover = null;
-    panel = null; pendingPanels.clear();
+    $("repeats-control").hidden = !model.pp;
+    panel = null; pendingPanels.clear(); peakBase = null;
     if (mode === "live") api("/api/panels").then(setPanel).catch(e => { $("perp-asof").textContent = String(e.message || e); });
     undoStack = []; redoStack = []; updateUndoButtons();
     fitView(); setSync(true, "Screen and engine: not compared yet"); $("sync").className = "sync";
@@ -454,7 +475,7 @@
   // sign + = head at the high end of the edge. Polygon edges: (0,1) (1,2) (3,2) (0,3) as
   // (low corner, high corner). The page does not decide any direction.
   const EDGE_ENDS = [[0, 1], [1, 2], [3, 2], [0, 3]];
-  const ARROW_ZOOM = 26;
+  const ARROW_ZOOM = 26, REPEAT_ALPHA = 0.3;
   const showArrows = () => $("show-arrows").checked && model && model.hasArrows && cam.z >= ARROW_ZOOM;
   function drawArrows(list, ox, oy) {
     // chevrons of at most about 10 pixels, whatever the zoom
@@ -493,7 +514,7 @@
     path.closePath();
   }
   function visibleCopies() {
-    if (model.copies.length === 1) return model.copies;
+    if (model.copies.length === 1 || !$("show-repeats").checked) return model.copies.filter(c => c[2]);
     const b = model.bounds(), [x0, y1] = G.world(cam, 0, 0), [x1, y0] = G.world(cam, cam.w, cam.h);
     return model.copies.filter(([ox, oy]) => b[2] + ox >= x0 && b[0] + ox <= x1 && b[3] + oy >= y0 && b[1] + oy <= y1);
   }
@@ -509,7 +530,7 @@
     const ev = current && current.ev, stage = current ? current.stage : -1;
     const trialTiles = ev && ev.moves && stage === 1 ? new Set(ev.moves.map(m => m[0])) : null;
     for (const [ox, oy, main] of copies) {
-      ctx.globalAlpha = main ? 1 : 0.5;
+      ctx.globalAlpha = main ? 1 : REPEAT_ALPHA;
       const paths = {thick: new Path2D(), thin: new Path2D(), thickPin: new Path2D(), thinPin: new Path2D()}, outline = new Path2D();
       for (const t of model.tiles) {
         if (!t.present) continue;
@@ -552,7 +573,7 @@
           const [ax, ay] = G.project(cam, a[0] + sx + ox, a[1] + sy + oy), [bx, by] = G.project(cam, b[0] + sx + ox, b[1] + sy + oy);
           gone.moveTo(ax, ay); gone.lineTo(bx, by);
         }
-        ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : 0.5; ctx.setLineDash([]);
+        ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : REPEAT_ALPHA; ctx.setLineDash([]);
       }
       // arrows (L2): each tile's own four arrows, drawn just inside the tile
       if (showArrows()) {
@@ -625,6 +646,12 @@
       }
     }
     ctx.globalAlpha = 1;
+    if (model.pp) {
+      // the fundamental cell: the parallelogram spanned by the two plane periods
+      const [[ax, ay], [bx, by]] = model.pp, cell = new Path2D();
+      trace(cell, [[0, 0], [ax, ay], [ax + bx, ay + by], [bx, by]], 0, 0);
+      ctx.setLineDash([7, 5]); ctx.strokeStyle = "#f2f7f8"; ctx.lineWidth = 1.5; ctx.stroke(cell); ctx.setLineDash([]);
+    }
   }
 
   // ------------------------------------------------------------------ panels
@@ -656,7 +683,13 @@
     if (ev.kind === "trial") rows.push(["Temperature", ev.T.toFixed(2)]);
     rows.push(["Picked vertex", `[${ev.vertex.join(", ")}] · index ${ev.index} · ${ev.n_tiles} tiles meet` + (ev.slot != null ? ` · ${ev.slot + 1} of ${model.vertices.size}` : "")]);
     rows.push(["Can it flip?", ev.status === "DONE" ? "Yes: three tiles close up a hexagon" : "No: " + STATUS_SHORT[{NOT_THREEFOLD: 1, OPEN: 2, PINNED: 3, FORBIDDEN: 4}[ev.status]]]);
-    if (ev.cube && stage >= 1) rows.push(["New centre", `[${ev.new_vertex.join(", ")}] · index ${ev.new_index}`]);
+    if (ev.cube && stage >= 1) {
+      // the centre moves to the opposite corner of the cube: old centre + the three signs.
+      // On a periodic cell the engine stores the reduced image; show that in small type.
+      const far = cubeModel(ev).far, same = far.join() === ev.new_vertex.join();
+      rows.push([ev.changed || ev.status === "DONE" ? "New centre" : "Centre would move to",
+        `[${far.join(", ")}] · index ${ev.new_index}` + (same ? "" : ` <span class="small">(stored as its cell image [${ev.new_vertex.join(", ")}])</span>`)]);
+    }
     if (ev.dE != null && stage >= 1) {
       rows.push(["Mismatches on the hexagon", `${ev.mismatch_before.length} before → ${ev.mismatch_after.length} after`]);
       rows.push(["Energy change ΔE", signed(ev.dE)]);
@@ -671,7 +704,8 @@
     }
     $("decision").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
     $("why").textContent = stage === 2 ? ev.why
-      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. Red edges inside the hexagon are the mismatches the flip would have."
+      : stage === 1 && !ev.moves ? `Would-be flip, not allowed: the three tiles would move to the opposite faces of the cube and the centre would get index ${ev.new_index}, which the four-level rule forbids (only 1 to 4 are allowed). Nothing moves.`
+      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. Red edges on the hexagon's nine edges (six on its outline, three inside) are the mismatches the flip would have."
       : ev.kind === "trial" ? `The engine picked one vertex at random among all ${model.vertices.size} vertices (white ring).`
       : "You picked this vertex.";
   }
@@ -756,7 +790,7 @@
     for (const f of faces) flat.append(el("polygon", {points: f.corners.map(n => P(n).join(",")).join(" "), fill: FACE[f.k], "fill-opacity": 0.8, stroke: "#10292e", "stroke-width": 1.5}));
     const [fx, fy] = P(centre);
     flat.append(el("circle", {cx: fx, cy: fy, r: 5, fill: "#10292e", stroke: "#fff", "stroke-width": 2}));
-    flat.append(el("text", {x: 8, y: 16, fill: "#cfe", "font-size": 11}, showAfter ? (stage === 1 ? "trial (after)" : "after") : stage === 2 ? "before (kept)" : "before"));
+    flat.append(el("text", {x: 8, y: 16, fill: "#cfe", "font-size": 11}, showAfter ? (stage === 1 ? (ev.moves ? "trial (after)" : "would-be (not allowed)") : "after") : stage === 2 ? "before (kept)" : "before"));
     $("cube-label").textContent = `Families n${m.fams.join(", n")} · centre [${(showAfter ? m.far : m.c).join(", ")}] · tiles ${ev.cube.tiles.map(t => t[0]).join(", ")}. A flip moves the centre to the opposite corner of the cube.`;
   }
   let drag3 = null;
@@ -795,7 +829,7 @@
   }
   function renderPanels() {
     const mark = perpMark || (hover && hover.v ? key(hover.v) : null);
-    const k = [panel && panel.n, panel && panel.perp ? panel.perp.points.length : 0, mark, diffMark && diffMark.join(), $("diff-mode").value,
+    const k = [panel && panel.n, model ? model.nEvents : -1, panel && panel.perp ? panel.perp.points.length : 0, mark, diffMark && diffMark.join(), $("diff-mode").value,
                perpCanvas.clientWidth, perpCanvas.clientHeight, diffCanvas.clientWidth, mode].join("|");
     if (k === panelKey) return;
     panelKey = k;
@@ -813,14 +847,19 @@
     $("perp-asof").textContent = $("diff-asof").textContent = asOf(panel);
     const n = perp.points.length;
     $("perp-stats").innerHTML = [
-      ["Vertices outside their window", `${perp.outside.toLocaleString("en-US")} of ${n.toLocaleString("en-US")}`, `${(100 * perp.fraction).toFixed(2)} %`],
-      ["Window excess (worst vertex)", fmt6(perp.excess), perp.excess < 0 ? "< 0: every point strictly inside" : perp.excess === 0 ? "on the edge" : "> 0: sticks out"],
-      ["Width W² (spread of the points)", fmt6(perp.W2), `ideal ${perp.ideal_W2.toFixed(4)}`],
-      ["Phason strain |E| (of the cell)", fmt6(perp.strain_norm), perp.strain_norm ? "removed before drawing" : "none"],
-    ].map(([a, b, c]) => `<tr><td>${a}</td><td class="n" data-k="${a}">${b}</td><td class="small">${c}</td></tr>`).join("");
+      ["outside", "Outside their window", `${perp.outside.toLocaleString("en-US")} of ${n.toLocaleString("en-US")}`, `${(100 * perp.fraction).toFixed(2)} %`],
+      ["excess", "Worst window excess", fmt6(perp.excess), perp.excess < 0 ? "< 0: all strictly inside" : perp.excess === 0 ? "on the edge" : "> 0: sticks out"],
+      ["W2", "Width W² (spread)", fmt6(perp.W2), `ideal ${perp.ideal_W2.toFixed(4)}`],
+      ["strain", "Cell strain |E|", fmt6(perp.strain_norm), perp.strain_norm ? "removed before drawing" : "none"],
+    ].map(([k, a, b, c]) => `<tr><td>${a}</td><td class="n" data-k="${k}">${b}</td><td class="small">${c}</td></tr>`).join("") +
+      (model && model.pp ? `<tr><td colspan="3" class="small">Periodic cell: finitely many points, on a regular lattice in each window (the approximant's signature), not the dense filling of the infinite tiling.</td></tr>` : "");
     $("diff-grid").textContent = `(${d.grid})`;
-    $("diff-stats").innerHTML = `<tr><td colspan="3" class="small">Tracked peaks (M2): height |S(Q)|²/N² (lab normalisation; Tang-Jarić divide by N), 1 = every vertex in phase</td></tr>` +
-      d.tracked.map((t, a) => `<tr><td>${a + 1} · m = (${t.m.join(", ")})</td><td class="n" data-peak="${t.name}">${fmt6(t.height)}</td><td class="small">|Q| ${Math.hypot(...t.Q).toFixed(2)}</td></tr>`).join("") +
+    if (!peakBase || peakBase.name !== model.name) peakBase = {name: model.name, n: panel.n, h: Object.fromEntries(d.tracked.map(t => [t.name, t.height]))};
+    const base = peakBase.n < 0 ? "at the start" : `at move ${peakBase.n + 1}`;
+    $("diff-stats").innerHTML = `<tr><td colspan="3" class="small">Tracked peaks (M2): height |S(Q)|²/N² (lab normalisation; Tang-Jarić divide by N), 1 = every vertex in phase. I/I₀ compares with the same peak ${base}, so a weak peak is not mistaken for a faded one.</td></tr>` +
+      `<tr class="small"><td>peak</td><td class="n">height</td><td class="n">I/I₀</td></tr>` +
+      d.tracked.map((t, a) => { const h0 = peakBase.h[t.name];
+        return `<tr><td>${a + 1} · m = (${t.m.join(", ")}) <span class="small">|Q| ${Math.hypot(...t.Q).toFixed(2)}</span></td><td class="n" data-peak="${t.name}">${fmt6(t.height)}</td><td class="n" data-ratio="${t.name}">${h0 ? (t.height / h0).toFixed(3) : "–"}</td></tr>`; }).join("") +
       `<tr><td colspan="3" class="small">${d.spots.length.toLocaleString("en-US")} spots above ${d.floor} of ${d.computed.toLocaleString("en-US")} wave vectors computed; each also at −Q.</td></tr>`;
   }
   const fmt6 = v => v === null || v === undefined ? "–" : Number.isInteger(v) ? String(v) : v.toFixed(6);
@@ -846,7 +885,7 @@
   });
   diffCanvas.addEventListener("pointerleave", () => { diffMark = null; $("diff-hover").textContent = ""; renderPanels(); });
   $("diff-mode").onchange = () => renderPanels();
-  for (const id of ["show-arrows", "show-outside", "dots"]) $(id).onchange = () => { updateLegend(); schedule(); };
+  for (const id of ["show-arrows", "show-outside", "show-repeats", "dots"]) $(id).onchange = () => { updateLegend(); schedule(); };
   function updateLegend() {
     const idx = $("dots").value === "index";
     document.querySelectorAll(".lg-status").forEach(e => { e.hidden = idx; });
@@ -938,8 +977,11 @@
   // ------------------------------------------------------------------ controls
   $("temp-range").oninput = () => { $("temp").value = $("temp-range").value; };
   $("temp").oninput = () => { $("temp-range").value = $("temp").value; };
-  $("step").onclick = () => { play(false); step().catch(showError); };
-  $("play").onclick = () => play(!playing);
+  // Moves already made at the old temperature go on the screen now, so the next move shown
+  // is the first one at the new temperature.
+  $("temp-range").onchange = $("temp").onchange = () => { if (mode === "live" && (queue.length || inflight)) settle(); };
+  $("step").onclick = () => { pause().then(step).catch(showError); };
+  $("play").onclick = () => playing ? pause() : play(true);
   $("undo").onclick = () => undo();
   $("redo").onclick = () => redo();
   $("open").onclick = openSource;
@@ -955,8 +997,8 @@
   $("fwd").onclick = () => { play(false); step(); };
   document.addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-    if (e.key === " " || e.key === "n") { e.preventDefault(); play(false); step().catch(showError); }
-    if (e.key === "p") play(!playing);
+    if (e.key === " " || e.key === "n") { e.preventDefault(); pause().then(step).catch(showError); }
+    if (e.key === "p") playing ? pause() : play(true);
     if (e.key === "u" || (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { e.preventDefault(); undo(); }
     if (e.key === "r" || (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) || (e.key === "y" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
   });
