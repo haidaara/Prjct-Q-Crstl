@@ -979,7 +979,7 @@
     }
   }
 
-  // Hooks for the acceptance tests (tools/check_lab.py) and for the curious.
+  // Hooks for the acceptance tests (tools/check-lab.cjs, check-l2.cjs) and for the curious.
   window.qlab = {
     get model() { return model; }, get mode() { return mode; }, get cursor() { return cursor; },
     pickTile: (x, y) => { const t = pickTile(x, y); return t ? t.s : null; },
