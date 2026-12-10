@@ -42,7 +42,7 @@ is meant; only the integers can.
 **Which class of tiling.** The grid gives a Penrose tiling only when the shifts add up to an integer
 (de Bruijn Sec. 5 uses zero; Socolar and Steinhardt 1986, Theorem 4.1). [N, note 04]
 
-**Perpendicular space.** Tang and Jaric Eq. 2.9: `h = sum n_a e_perp_a`, `h_z = sum n_a`, with
+**Perpendicular space.** Tang and Jaric Eqs. 2.9 and 2.10 (basis vectors: Eqs. 2.3 and 2.10): `h = sum n_a e_perp_a`, `h_z = sum n_a`, with
 `e_par_a = (cos 2 pi a/5, sin 2 pi a/5)`, `e_perp_a = (cos 4 pi a/5, sin 4 pi a/5)`, no prefactor. [N,
 checked against p. 4528 where the same vectors appear in Eqs. 2.17 to 2.21]
 
@@ -53,6 +53,11 @@ given, standard methods can be used to construct the tiling (see Ref. 24)", Ref.
 Cell vectors Eq. 6.4, strain Eq. 6.6, `P = F_k, Q = F_(k-1)` (6.7), `N_k = F_(2k+1) + 2 F_(2k)` (6.9):
 76, 199, 521, 1364, 3571 for k = 4 to 8. Appendix (p. 4543): with the shifts adding to zero "or any
 other integral value" the number of non-empty `h_z` sections is four. [R]
+Taking `ceil` on this plane gives a proper tiling because the grid crosses the same way round as the
+star: sign(u_a v_b - u_b v_a) = sign(e_a x e_b) for every pair of families when P > Q > 0 (checked pair
+by pair; confirmed by the References thread). That the two mismatches do not depend on the shifts is
+supported by the last two paragraphs of the Appendix (p. 4545, as read by the References thread):
+shifting the window does not change the number of points in the parallelograms.
 
 **The flip in lattice terms.** [I, from the above; confirmed in Round 3] A vertex c where exactly three
 tiles meet and close up has three edges, in three different families i, j, k, leaving in directions
@@ -84,7 +89,7 @@ Fixed notation for the project:
 
 | Paper | State | Move | Boundaries | Index rule |
 | --- | --- | --- | --- | --- |
-| Tang and Jaric 1990 | vertices with 5D labels; arrows follow from the index in the four-vertex model | pick one of the N vertices at random; "solid circles indicate vertices which identify the corresponding cluster" (Fig. 12); flip with min(1, exp(-beta dE)); sweep = N picks | rhombic periodic cells from Eq. 6.3 | h_z kept in 1..4 at every T "by convention" (Sec. VI D); for the binary tiling they restrict to three values (p. 4538) |
+| Tang and Jaric 1990 | vertices with 5D labels; arrows follow from the index in the four-vertex model | pick one of the N vertices at random; "solid circles indicate vertices which identify the corresponding cluster" (Fig. 12); flip with min(1, exp(-beta dE)); sweep = N picks | rhombic periodic cells from Eq. 6.3 | h_z kept in 1..4 (Sec. III A; the "by convention" of Sec. VI D refers to the infinite SD and DD energies); for the binary tiling they restrict to three values (p. 4538) |
 | Strandburg and Dressel 1990 | not given | hexagon flip, selection not given | periodic, 94 to 1686 tiles, construction not given | none; index multiple of 5 linked to double-arrow violations [N] |
 | Old engine of this project | polygons with decimals; labels attached later (`penrose_lift.py`) | three-tile cluster from a list; ids reassigned to the nearest new centre | fixed outline, 223 rim tiles pinned | none |
 | 9 December prototype | integer vertices, Python dictionaries | vertex flip | fixed outline | none (transported arrows) |
@@ -139,9 +144,13 @@ different sets of shifts give the same counts and the same two mismatches for th
 3. The old engine has no index rule. In the comparison run it took vertices outside the four levels
    (2 after 500 random flips, 87 after 3,000). This is audit item B1 seen from the
    other side: `phason_strain.py` searched label sums in two values only, and the engine can leave them.
-4. Baake and Grimm (p. 184) say every rhombus of a Penrose tiling lies in at least one hexagon. In the
-   periodic cells of 29, 76, 199 and 521 tiles one tile lies in none. Not a contradiction: these cells
-   are not Penrose tilings. Recorded because it means one tile there cannot move until a neighbour has.
+4. Baake and Grimm (p. 184) say every rhombus of a Penrose tiling lies in at least one hexagon. With
+   the default shifts, one tile lies in none in the cells of 29, 76, 199 and 521 tiles. Not a
+   contradiction: these cells are not Penrose tilings. Corrected after the References cross-check
+   (brain-map/11): the count depends on the shifts, not on the cell. Over random regular shifts the 76
+   cell has 0, 1 or 2 such tiles and 38 to 41 hexagons, always with exactly 2 reversed single arrows.
+   It is a property of the particular lowest-energy tiling, and no test fixes it.
+5. The 11-tile cell has only nine of the ten orientations: with P = Q families 2 and 4 are parallel.
 
 ## Round 4. Challenge
 
