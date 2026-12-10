@@ -308,7 +308,8 @@
       expectChecksum(r.events, r.checksum);
       const ev = r.events[0];
       current = {ev, stage: 2}; commit(ev); refresh();
-    } catch (e) { showError(e); }
+      return ev;
+    } catch (e) { showError(e); return null; }
   }
   // Take back the newest flip still standing: flip again at its new centre. All later flips
   // have been taken back already (stack order), so that hexagon is still there.
@@ -318,7 +319,10 @@
     if (inflight) await inflight.catch(() => {});
     drain();
     const last = undoStack.pop();
-    if (last) await flipByHand(last.new_vertex, "undo");
+    if (last) {
+      const ev = await flipByHand(last.new_vertex, "undo");
+      if (!ev || !ev.changed) undoStack.push(last);  // refused or failed: keep it for another try
+    }
     updateUndoButtons();
   }
   async function redo() {
@@ -327,7 +331,10 @@
     if (inflight) await inflight.catch(() => {});
     drain();
     const back = redoStack.pop();
-    if (back) await flipByHand(back.new_vertex, "redo");
+    if (back) {
+      const ev = await flipByHand(back.new_vertex, "redo");
+      if (!ev || !ev.changed) redoStack.push(back);
+    }
     updateUndoButtons();
   }
   function updateUndoButtons() {
