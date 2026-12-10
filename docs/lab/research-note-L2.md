@@ -30,11 +30,13 @@ reopened: every point below is settled in those notes or in M2's tested code.
 
 ## 2. Choices made here
 
-**Single arrows point to the obtuse end.** M2's internal rule points them to the acute end.
-Turning every single arrow round keeps which pairs agree, so no count changes (note 14), but
-drawn as M2 has them every single arrow would be backwards against the papers' figures. The
-lab therefore does not reverse M2's arrow: it finds the obtuse end from the corner positions,
-so the picture stays right whether or not M2's internal convention is later turned round. The
+**Single arrows point to the obtuse end.** When L2 was built, M2's internal rule pointed them
+to the acute end. Turning every single arrow round keeps which pairs agree, so no count changed
+(note 14), but drawn that way every single arrow would have been backwards against the papers'
+figures. The lab therefore finds the obtuse end itself, from the corner positions. Since the
+M2 corrections of 10 December (commit f36c5f1) M2's `arrow_on_edge` also points to the obtuse
+end, and `test_drawn_heads_agree_with_m2_arrow_on_edge` checks that the two agree on every
+arrow. The
 tests check the figure's description directly: double arrows meet at a 72-degree corner of a
 thick tile and at a 144-degree corner of a thin one; in a thick tile both single arrows leave
 the opposite corner, in a thin one both point into it.

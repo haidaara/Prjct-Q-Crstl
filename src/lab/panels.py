@@ -7,14 +7,13 @@ from one (``src.measures``). Nothing here is new physics.
 Arrows
     Each tile carries two double arrows and two single arrows (Tang and Jaric 1990, Fig. 1a;
     de Bruijn 1981, Fig. 1). The kind of arrow on each edge and the end a DOUBLE arrow points
-    to (the apex) come from M2's ``violations.arrow_on_edge``. The end a SINGLE arrow points
-    to is drawn as in the figures of both 1990 papers: the end of its edge where its own tile
-    is OBTUSE (References thread, brain map note 14, read at 900 and 1500 dpi). M2's internal
-    rule points it to the acute end; the reversal changes no count (a global reversal keeps
-    which pairs disagree) but would draw every single arrow backwards. So the drawn head of a
-    single arrow is found here from the geometry of the tile, independent of M2's internal
-    choice, and ``tests/lab/test_panels.py`` checks that matched and reversed pairs are the
-    same with either rule.
+    to (the apex) come from M2's ``violations.arrow_on_edge``. A SINGLE arrow points to the end
+    of its edge where its own tile is OBTUSE, as in the figures of the 1990 papers (Tang-Jaric
+    Fig. 1(a), Strandburg-Dressel Fig. 2(a), de Bruijn 1981 Fig. 1; References notes 01, 14,
+    15). Since the M2 corrections of 10 December (commit f36c5f1) ``arrow_on_edge`` points it
+    there too. The lab still finds that end independently, from the corner angles, and
+    ``tests/lab/test_panels.py`` checks that the two agree on every arrow, so a later change in
+    either one is caught before it is drawn.
 
 Perpendicular space
     Every vertex is drawn at its window coordinate relative to the window placement:

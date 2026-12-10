@@ -136,7 +136,7 @@ def test_checksum_is_fnv1a():
 
 def test_teaching_sampler_matches_exact_energy_on_11_tile_cell():
     """20 tilings up to translation: 8 at E = 2, 10 at E = 4, 2 at E = 6 (model choice pilot).
-    At T = 1 the exact mean energy is 2.30387 (0.209442 per tile)."""
+    At T = 1 the exact mean energy is 2.30386 (0.209442 per tile)."""
     w = {2: 8, 4: 10, 6: 2}
     z = sum(n * math.exp(-e) for e, n in w.items())
     exact = sum(e * n * math.exp(-e) for e, n in w.items()) / z

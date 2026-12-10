@@ -204,7 +204,8 @@ def local_strain(state, centres, radius, min_cover=0.5):
     tiled the strain is reported as None. (This answers the plan's question for M2; it is a
     definition of this project, not one taken from a paper.)
     On a periodic cell the exact uniform strain is subtracted, so the field is the deviation
-    from the cell's own strain and its average over the cell is zero.
+    from the cell's own strain and its average over the cell is zero. One image per tile is
+    used there, so a radius above half the shortest cell side is refused (ValueError).
     """
     tiles = [(t, _tile_centre(state, t)) for t in range(len(state.tile_base)) if state.tile_present[t]]
     wrap = None
@@ -213,6 +214,11 @@ def local_strain(state, centres, radius, min_cover=0.5):
         r = cell_matrix(state.periods)
         wrap = (r, _inverse(r))
         offset = strain_from_periods(state.periods)
+        shortest = min((r[0][k] ** 2 + r[1][k] ** 2) ** 0.5 for k in range(2))
+        if radius > 0.5 * shortest:
+            raise ValueError(
+                f"radius {radius:.3f} is above half the shortest cell side ({shortest:.3f}): "
+                "one image per tile is used, so a wider disc would miss tiles.")
     out = []
     disc = pi * radius * radius
     for centre in centres:
@@ -313,8 +319,8 @@ def polygon_area_and_moment(polygon):
 def ideal_width(strain=ZERO_STRAIN):
     """W2 of an ideal tiling whose vertices fill the four windows uniformly.
 
-    Zero strain: (2 + cos 72)/6 * (2 + 2 tau^2)/(2 + 2 tau^2) weighted over pentagons of
-    circumradius 1 and tau, = 0.8354 (computed here from the polygons, no reference file).
+    Zero strain: (2 + cos 72)/6 * (1 + tau^4)/(1 + tau^2), the area-weighted mean over pentagons
+    of circumradius 1 and tau, = 0.8354 (computed here from the polygons, no reference file).
     A finite patch or cell samples the windows with N points, so it differs at order 1/N.
     """
     polygons = window_polygons(perp_map(strain))
@@ -415,8 +421,9 @@ def window_report(state, placement="minimax"):
     placement:
       "stored"   the window stands where the stored grid shifts put it. For a state that has
                  not shifted as a whole: fixed outlines, or a cell as generated.
-      "mean"     the window is centred on the mean of h~ over all vertices (the centroid of
-                 every ideal window is the same point). Unchanged by a shift of the tiling.
+      "mean"     the window is centred on the mean of h~ over all vertices. (On a strained
+                 cell the four window centroids differ, but W_k and W_(5-k) are point mirrors
+                 of equal area, so the area-weighted mean is still the common origin.) Unchanged by a shift of the tiling.
                  A finite ideal tiling samples its windows unevenly, so a few vertices near a
                  window edge can count as outside even in a ground state.
       (x, y)     the window centre is put at this point of the h~ plane.

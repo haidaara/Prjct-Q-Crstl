@@ -181,3 +181,18 @@ def test_snapshot_and_events_carry_the_arrows_of_the_engine():
             for s, codes in ev["arrows"]:
                 assert codes == tile_arrows(lab.state, s)
     assert lab.snapshot()["arrows"] == all_arrows(lab.state)
+
+
+@pytest.mark.parametrize("name", ["cell-29", "cell-199", "reference-4406"])
+def test_drawn_heads_agree_with_m2_arrow_on_edge(name):
+    """The geometric obtuse end the lab draws equals M2's own arrow_on_edge on every edge of
+    every tile (single arrows to the obtuse end since the M2 corrections of 10 December)."""
+    from src.measures.violations import arrow_on_edge, tile_bit
+
+    st = disorder(name).state
+    for s, codes in enumerate(all_arrows(st)):
+        bit = tile_bit(st, s)
+        corners, fam = st.tile_corners[s], {"i": st.tile_i[s], "j": st.tile_j[s]}
+        for k, (corner, f, _, _) in enumerate(POLY_EDGES):
+            kind, head = arrow_on_edge(st, s, (corners[corner], fam[f]), bit)
+            assert codes[k] == (1 if kind == "D" else 2) * (1 if head == "high" else -1)

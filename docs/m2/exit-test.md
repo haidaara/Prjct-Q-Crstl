@@ -28,7 +28,7 @@ Cells as generated (one lowest state each):
 
 | Tiles | Violations | W2 | W2 of the strained windows | Outside (stored / minimax / mean) | Excess | Foreign stars | C ratio |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0.38 |
+| 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0 (was 0.38, see Corrections 4) |
 | 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 |
 | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 |
 | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 |
@@ -86,7 +86,7 @@ tiling (brain-map/11, item 7); 0.528 is the ideal value tau^-2 + tau^-4.
 Width against size at infinite temperature (every allowed flip accepted; four chains per cell from the
 generated state, first fifth discarded):
 
-| Tiles | Sweeps per chain | W2 | Two halves of the run | Energy per tile | Flippable share | K from the two longest modes |
+| Tiles | Sweeps per chain | W2 | Two halves of the run | Energy per tile | Flippable share | K from the two longest modes (vertex sum, see Corrections 8) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 |
 | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 |
@@ -156,3 +156,35 @@ through other periodic images, same record.
 - Lane widths, trail magnetisation and Bragg filtering (plan rev 192) are not built (research note, section 11).
 - One state gives one sample of the spectrum; error bars and temperature scans are M5.
 - Peak widths on a periodic cell are not defined (delta peaks on the reciprocal lattice); only heights are.
+
+## Corrections after the cross-checks (10 December 2026)
+
+From the References cross-check (brain-map/14-m2-crosscheck.md) and the independent review
+(/mnt/project-files/independent-review/m2/review.md), weighed by the Master plan thread. No headline number of M2
+changes.
+
+1. Single arrow direction. Tang and Jaric's Fig. 1(a) and de Bruijn's Fig. 1 point the single arrow to the end
+   where its own tile is OBTUSE. The code and the summary said acute. `arrow_on_edge` now follows the figures. No
+   count changes, because reversing every single arrow keeps matched pairs matched and a mixed pair is a violation
+   either way (test `test_single_arrow_points_to_the_obtuse_end`).
+2. "0.7236 vertices per unit area" is per area of one thin rhombus; per unit area with edge 1 it is 1.2311.
+3. Jeong-Steinhardt 1993 Eq. 14: the printed half-sum (1/2)[S(x1) + S(x2)] does not reach the corner values, so it
+   cannot be coded as it stands. The affine rule S(x1) + S(x2) - S(O), which the code uses, is the right reading.
+4. C cluster on the 11-tile cell (review F1). The template wrapped onto 11 distinct tiles and was counted as one
+   cluster (ratio 0.38). A cluster now needs 13 different tiles; the 11-tile cell has none (ratio 0). Cells of 29
+   tiles and more are unchanged.
+5. `local_strain` (review F2) refuses a radius above half the shortest cell side, because it uses one image per
+   tile. Summing over images is left to M7 if it is needed.
+6. Docstrings (review F3, F4): the factor in `ideal_width` is (1 + tau^4)/(1 + tau^2); on a strained cell the four
+   window centroids differ and only their area-weighted mean is the common origin.
+7. Errors of the infinite-temperature run (review F5). The error 0.0006 of the 199-tile W2 is about five times too
+   small (four chain means; ten independent chains of the review scatter by 0.0057 each, so about 0.0029 for four).
+   Refit of the five W2 values with realistic errors: slope 0.2076 +- 0.0012, K = 0.767 +- 0.004. That error is
+   statistical only. The three estimators of M2 span 0.73 to 0.77, and that spread is the honest uncertainty.
+8. The column "K from the two longest modes" (review F6) was the vertex sum, which reads low above |q| = 0.5, so
+   its rise from 0.695 to 0.757 with cell size is mostly estimator bias. With the interpolated surface the review
+   finds 0.744, 0.734 and 0.748 on 76, 199 and 521 tiles: flat. No rerun; M5 uses the surface estimator and at
+   least eight chains or binning for errors.
+9. New from the review: a listing of the 11- and 29-tile cells made without flips gives exactly the same 20 and
+   13,888 states, and "excess < 0 means grid tiling" holds on every level of the 29-tile cell. On the 11-tile cell
+   all 12 higher tilings have excess exactly 0.

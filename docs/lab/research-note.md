@@ -16,7 +16,7 @@ learning studio. Sources were re-opened only for the transport question (two web
 |---|---|---|
 | Whether a vertex can flip, and why not | `TilingState.flip_plan` (M1): DONE, NOT_THREEFOLD, OPEN, PINNED, FORBIDDEN | M1 tests; forbidden = short hexagon with centre index 2 or 3 (M1 finding, re-tested in `tests/lab`) |
 | The energy and the red edges | reversed single-arrow pairs with the index-derived decoration, M2 `violations.arrow_on_edge` / `tile_bit` | full recount with M2 `violation_census` AND the pilot's independent acute/obtuse rule after every move in 3,000 trials on three tilings |
-| Energy change of a flip | recount of the nine edges of the hexagon before and after | the recount above; de Bruijn 1981 part I Sec. 5 (only the hexagon's edges change) |
+| Energy change of a flip | recount on the hexagon's edges: nine before and nine after (six outline edges, the same in both, plus three inner edges that differ), twelve edges in all, the twelve edges of the cube | the recount above; de Bruijn 1981 part I Sec. 5 (only the hexagon's edges change) |
 | The Metropolis decision | uniform pick among ALL vertices, accept with min(1, exp(-dE/T)), random number drawn only when dE > 0 | Tang-Jaric 1990 Sec. VI A, Eq. 6.1; Newman-Barkema Eqs. 2.16-2.17 [R in brain map 05]: the reverse move is picked with the same probability 1/N, so no correction factor is needed |
 | The lifted flip (cube) | centre, three families and their signs from the flip plan | a flip moves the centre to the opposite corner of the unit 3-cube (M1 design) |
 
@@ -25,8 +25,10 @@ which reproduced the published beta = 1 energies. It is shown so that haidar can
 The validated sampler with its own clock, rejection-free variants and the transition table is
 M4; L3 will switch the lab to it. The lab's sampler was checked once more against an exact
 number: on the 11-tile cell (20 tilings up to translation: 8 at E = 2, 10 at E = 4, 2 at E = 6)
-the exact mean energy at T = 1 is 2.30387 (0.209442 per tile, as in the pilot). 220,000 trials
-of the lab engine gave 2.2999 (0.20908 per tile), within the test's tolerance of 0.04.
+the exact mean energy at T = 1 is 2.30386 (0.209442 per tile, as in the pilot). 220,000 trials
+of the lab engine gave 2.2999 (0.20908 per tile), within the test's tolerance of 0.04. That
+tolerance is several times the statistical error (References, brain map 15): enough for a
+teaching sampler, too loose to catch a small bias. M4 needs proper error bars.
 
 **Trap from the pilot cross-check (brain map 12):** on a periodic cell flips can shift the
 whole pattern, so any picture tied to positions drifts. In L1 this is harmless: the cell is

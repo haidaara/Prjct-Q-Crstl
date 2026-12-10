@@ -100,8 +100,8 @@ panels.
   base + e_j, each written low corner to high corner). Code +-1 = double arrow, +-2 = single
   arrow; + = head at the high end. Single heads point to the end of the edge where the tile is
   obtuse (Tang-Jaric 1990 Fig. 1(a), Strandburg-Dressel 1990 Fig. 2(a), de Bruijn 1981 Fig. 1; References notes 01, 14, 15). The head is
-  found from the corner angles, not from M2's internal rule (which points to the acute end and
-  is equivalent for every count).
+  found from the corner angles; since the M2 corrections of 10 December (commit f36c5f1) M2's
+  `arrow_on_edge` points there too, and a test checks the two agree on every arrow.
 - Event `qlab-events/2` adds `arrows`: `[serial, codes]` for the three tiles of an allowed flip,
   after the flip (shown in the Trial flip stage, applied when the flip is kept).
 - Run `qlab-run/2` adds `panels`: panel records at keyframes (the start, evenly spaced state

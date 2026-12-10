@@ -3,7 +3,10 @@
 Cell of 199 tiles in its lowest state (2 mismatches, every point inside its window, sharp
 diffraction spots). Two moves by hand first:
 1. a flip that costs +2 (two new mismatches appear),
-2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect),
+2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect,
+   Janot pp. 312-313). This second flip is CHOSEN to be free: not every neighbouring flip is.
+   On the reference tiling, of the long-short neighbours across a single-arrow edge, 1,172 keep
+   the energy and 730 cost 2 more (counted on 9 Dec; References, brain map 15);
 then Monte Carlo trials: a stretch at T = 2.5 (the tiling disorders, points leave their windows,
 the spots fade), then T = 0.4 (it partly heals). Every decision is the engine's
 (src/lab/session.py), and the L2 panels are recorded at 30 moments (src/lab/panels.py).

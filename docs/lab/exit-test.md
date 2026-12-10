@@ -59,7 +59,8 @@ with one random number changed is caught (test `test_saved_run_replays_and_a_cha
 - A hand flip followed by its inverse restores the state and the energy.
 - A snapshot rebuilds the same state, slot order and vertex statuses.
 - The teaching sampler on the 11-tile cell at T = 1: mean energy 2.2999 over 20,000 sweeps
-  against the exact 2.30387 (0.20908 against 0.209442 per tile).
+  against the exact 2.30386 (0.20908 against 0.209442 per tile). The tolerance (0.04) is loose on
+  purpose; it would not catch a small bias, which is M4's job with error bars.
 
 ## 5. Undo and Redo (fix from the independent review, 10 December)
 
@@ -73,6 +74,13 @@ three tilings: two Undos after two flips restore the starting tiling one flip at
 Redos make both flips again, a new flip clears Redo, Monte Carlo flips are taken back too, and
 the screen still equals the engine afterwards. Engine test:
 `test_undo_and_redo_moves_replay_and_restore`.
+
+## 6. References cross-check (10 December)
+
+Brain map note 15 (`brain-map/15-lab-L1-L2-crosscheck.md`): none of the eight statements of the
+result summary fails. Folded in: the edge count is nine before and nine after (six shared outline
+edges, three inner edges that differ, twelve in all); the exact 11-tile mean is 2.30386; the
+demonstration's second flip is chosen to be free (see the demo note in `lab-studio/README.md`).
 
 ## Not part of L1 (later stages)
 

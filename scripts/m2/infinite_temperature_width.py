@@ -51,7 +51,7 @@ def chain(args):
         w2.append(perp_width(state)["W2"])
         energy.append(violation_counts(state)["single"] / n)
         flippable.append(hexagon_census(state)["hexagons"] / n)
-        spectrum = phason_spectrum(state, 1)
+        spectrum = phason_spectrum(state, 1)        # vertex sum: reads low above |q| = 0.5
         if power is None:
             power = {str(e["m"]): [e["q2"], 0.0] for e in spectrum}
         for e in spectrum:
@@ -95,7 +95,7 @@ def main():
             results.append(result)
     rows = []
     print(f"{'N':>5} {'chains':>6} {'sweeps':>7} {'W2':>8} {'+-':>7} {'halves':>15} {'e/tile':>7} "
-          f"{'flippable':>9} {'K (longest modes)':>18}")
+          f"{'flippable':>9} {'K (vertex sum)':>18}")
     for p, q in sorted({(r["P"], r["Q"]) for r in results}, key=lambda c: c[0]):
         chains = [r for r in results if (r["P"], r["Q"]) == (p, q)]
         n = chains[0]["N"]
