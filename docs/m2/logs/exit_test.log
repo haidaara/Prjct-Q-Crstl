@@ -1,0 +1,121 @@
+==============================================================================
+PART 1. Reference tiling, fixed outline (4,406 tiles)
+==============================================================================
+
+All measures
+    n_tiles                          4406
+    n_vertices                       4582
+    violations_single                0
+    violations_double                0
+    violations_mixed                 0
+    violations_undecorated_edges     0
+    undecorated_tiles                0
+    index_values                     4
+    index_outside_1_4                0
+    index_share_1                    0.141641
+    index_share_2                    0.362069
+    index_share_3                    0.362505
+    index_share_4                    0.133784
+    W2                               0.832203
+    perp_mean_x                      0.140041
+    perp_mean_y                      -0.210699
+    strain_norm                      0
+    strain_fit_norm                  0.00012859
+    strain_tiles_norm                0.0100988
+    window_outside_minimax           0
+    window_excess                    -0.00909031
+    window_outside_mean              0
+    window_outside_stored            0
+    foreign_star_fraction            0
+    hexagons                         2258
+    flippable_fraction               0.492798
+    peak_1_1_0_-1_0                  0.148037
+    peak_1_1_-1_-1_0                 0.216332
+    peak_2_1_-1_-2_0                 0.578357
+    peak_3_2_-2_-3_0                 0.814928
+    c_cluster_ratio                  0.902286
+
+    ideal W2 (uniformly filled windows, zero strain)  0.835410
+    fitted strain (plane fit, Tang-Jaric Eq. 2.11): [[8e-06, -1.8e-05], [-2.3e-05, -0.000125]]
+    window, no grid shifts used: outside = 629
+
+Rings found (closed vertices: 4232, open: 350):
+    D    1634  0.3861  ((3, 'S'), (3, 'S'), (4, 'O'))
+    J     995  0.2351  ((1, 'S'), (2, 'O'), (1, 'S'), (3, 'S'), (3, 'S'))
+    Q     624  0.1474  ((2, 'A'), (4, 'A'), (4, 'A'))
+    K     374  0.0884  ((2, 'A'), (2, 'A'), (2, 'A'), (4, 'A'))
+    S3    236  0.0558  ((1, 'S'), (1, 'S'), (2, 'O'), (1, 'S'), (1, 'S'), (2, 'O'), (2, 'O'))
+    S     164  0.0388  ((2, 'A'), (2, 'A'), (2, 'A'), (2, 'A'), (2, 'A'))
+    S4    141  0.0333  ((1, 'S'), (1, 'S'), (2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'))
+    S5     64  0.0151  ((2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'))
+
+Peaks: indices m, |Q|, measured I/N, window transform
+    (1, 1, 0, -1, 0)  |Q| =  6.5798  0.1480  0.1458
+    (1, 1, -1, -1, 0)  |Q| =  7.7351  0.2163  0.2143
+    (2, 1, -1, -2, 0)  |Q| = 12.5156  0.5784  0.5766
+    (3, 2, -2, -3, 0)  |Q| = 20.2507  0.8149  0.8140
+    profile of (2,1,-1,-2,0): {'Q': (11.903037092012168, -3.867531196185609), 'height': 0.5784, 'max_height': 0.5784, 'max_offset': (0.0, 0.0), 'fwhm_x': 0.0911, 'fwhm_y': 0.0914}
+
+C clusters: {'count': 938, 'density': 0.15412886968844033, 'ratio': 0.9022861190989401} | J vertices: 995
+
+Local strain, discs of radius 8: 64 discs, largest norm 0.0897
+
+==============================================================================
+PART 2. Periodic cells as generated (lowest states)
+==============================================================================
+    N viol      W2   ideal      |E| out_st out_mm   excess out_mean foreign   hex C ratio  peaks (measured/window)
+   11    2  0.7422  0.8499  0.39246      0      0  -0.2206        0       3     6  0.3820  0.627/0.574 0.840/0.813
+   29    2  0.8179  0.8376  0.14991      0      0  -0.0376        1       4    14  0.5836  0.564/0.576 0.807/0.813
+   76    2  0.8226  0.8357  0.05726      0      0  -0.0182        1       4    39  0.7802  0.588/0.577 0.820/0.814
+  199    2  0.8334  0.8355  0.02187      0      0  -0.0108        4       4   104  0.9153  0.576/0.577 0.813/0.814
+  521    2  0.8333  0.8354  0.00835      0      0  -0.0015        1       4   274  0.9675  0.579/0.577 0.815/0.814
+ 1364    2  0.8348  0.8354  0.00319      0      0  -0.0033        5       4   720  0.9938  0.576/0.577 0.814/0.814
+ 3571    2  0.8354  0.8354  0.00122      0      0  -0.0011       14       4  1884  0.9964  0.577/0.577 0.814/0.814
+
+76-tile cell, 200 random shift sets: range of each measure over the lowest states
+    violations_single            2.0000 .. 2.0000
+    W2                           0.8204 .. 0.8366
+    window_excess                -0.0585 .. -0.0061
+    window_outside_minimax       0.0000 .. 0.0000
+    window_outside_mean          0.0000 .. 0.0395
+    foreign_star_fraction        0.0395 .. 0.0526
+    hexagons                     38.0000 .. 41.0000
+    c_cluster_ratio              0.6687 .. 0.8916
+    peak_2_1_-1_-2_0             0.5687 .. 0.5885
+
+==============================================================================
+PART 3. Scrambled states (every allowed flip accepted)
+==============================================================================
+reference, four-level rule on, 100 sweeps: {'NOT_THREEFOLD': 311883, 'DONE': 115735, 'PINNED': 7569, 'OPEN': 8087, 'FORBIDDEN': 14926}
+reference, rule off (control), 100 sweeps: {'NOT_THREEFOLD': 312826, 'DONE': 129481, 'PINNED': 7881, 'OPEN': 8012}
+
+                                        reference, perfect  reference, four-level, hot    reference, rule off, hot            521 cell, lowest               521 cell, hot           1364 cell, lowest              1364 cell, hot
+violations_single                                   0.0000                   1564.0000                   1136.0000                      2.0000                    180.0000                      2.0000                    534.0000
+violations_undecorated_edges                        0.0000                      0.0000                   3476.0000                      0.0000                      0.0000                      0.0000                      0.0000
+index_values                                        4.0000                      4.0000                     10.0000                      4.0000                      4.0000                      4.0000                      4.0000
+index_outside_1_4                                   0.0000                      0.0000                    462.0000                      0.0000                      0.0000                      0.0000                      0.0000
+W2                                                  0.8322                      1.5574                      1.6052                      0.8333                      1.6586                      0.8348                      1.9004
+window_outside_mean                                 0.0000                      0.3608                      0.4725                      0.0019                      0.3973                      0.0037                      0.4531
+window_excess                                      -0.0091                      1.8906                      2.0451                     -0.0015                      1.2295                     -0.0033                      1.8089
+foreign_star_fraction                               0.0000                      0.5125                      0.7812                      0.0077                      0.4894                      0.0029                      0.5396
+flippable_fraction                                  0.4928                      0.3082                      0.3023                      0.5259                      0.3301                      0.5279                      0.3079
+peak_2_1_-1_-2_0                                    0.5784                      0.3743                      0.3631                      0.5787                      0.3573                      0.5764                      0.2887
+peak_3_2_-2_-3_0                                    0.8149                      0.6903                      0.6816                      0.8152                      0.6801                      0.8139                      0.6241
+c_cluster_ratio                                     0.9023                      0.0173                      0.0058                      0.9675                      0.0244                      0.9938                      0.0093
+
+==============================================================================
+PART 4. All tilings of the 29-tile cell, up to a shift
+==============================================================================
+tilings: 13888  (75 s)
+energy  tilings  inside on edge  mean W2  min W2  max W2 mean excess  foreign C clusters    peak
+     2       32      24       4   0.8162  0.7944  0.8448     -0.0408   0.1315      3.625  0.5856
+     4      356       0     184   0.8527  0.8097  0.9459      0.0492   0.2588      1.663  0.5705
+     6     1478       0     458   0.8972  0.8300  1.0113      0.1116   0.3659      0.671  0.5534
+     8     3038       0     480   0.9509  0.8559  1.0739      0.1930   0.4536      0.283  0.5344
+    10     3706       0     142   1.0159  0.8814  1.1763      0.2722   0.5212      0.131  0.5134
+    12     2916       0      20   1.0935  0.9244  1.2726      0.3334   0.5737      0.021  0.4890
+    14     1626       0       0   1.1865  0.9894  1.3920      0.3760   0.6134      0.000  0.4582
+    16      618       0       0   1.3015  1.1095  1.4284      0.3920   0.6380      0.000  0.4101
+    18      110       0       0   1.3842  1.2516  1.4478      0.3986   0.6602      0.000  0.3726
+    20        8       0       0   1.4583  1.4148  1.5019      0.4712   0.7069      0.000  0.3552
+mean W2 over all tilings with equal weight (infinite temperature, exact): 1.036562
