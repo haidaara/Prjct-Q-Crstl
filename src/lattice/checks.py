@@ -1,0 +1,203 @@
+"""Independent checks and censuses of a TilingState. Everything here recounts from the tiles.
+
+Nothing in this module is used by the flip itself; it exists so that the fast local updates
+of ``state.py`` can be compared with a slow recount at any time.
+"""
+
+from collections import Counter
+from math import pi, sin
+
+from .state import FlipStatus, TilingState, is_thick, step
+
+# Vertex types of the Penrose rhombus tiling by (number of edges, number of double arrows),
+# with their frequencies per vertex of the infinite tiling (Steurer and Deloudi, Fig. 1.7,
+# as read by the References thread, brain-map/07; names of de Bruijn 1981, Fig. 7).
+TAU = (1 + 5 ** 0.5) / 2
+VERTEX_TYPES = {
+    (3, 1): ("D", TAU ** -2),
+    (5, 2): ("J", TAU ** -3),
+    (3, 3): ("Q", TAU ** -4),
+    (4, 4): ("K", TAU ** -5),
+    (5, 5): ("S", TAU ** -5 / 5 ** 0.5),
+    (7, 2): ("S3", TAU ** -6),
+    (6, 1): ("S4", TAU ** -7),
+    (5, 0): ("S5", TAU ** -7 / 5 ** 0.5),
+}
+
+
+def rebuilt_tables(state):
+    """Vertex, edge and face tables recomputed from the tile list, as comparable sets."""
+    faces, vert_tiles, edge_tiles = {}, {}, {}
+    for serial in range(len(state.tile_base)):
+        if not state.tile_present[serial]:
+            continue
+        base, i, j = state.face(serial)
+        faces[(base, i, j)] = serial
+        corners = state.corners_of(base, i, j)
+        for vertex in corners:
+            vert_tiles.setdefault(vertex, set()).add(serial)
+        for edge in ((corners[0], i), (corners[0], j), (corners[2], i), (corners[1], j)):
+            edge_tiles.setdefault(edge, set()).add(serial)
+    return faces, vert_tiles, edge_tiles
+
+
+def check_tables(state):
+    """Raise AssertionError unless the incrementally kept tables equal a full recount."""
+    faces, vert_tiles, edge_tiles = rebuilt_tables(state)
+    assert faces == state.faces, "face table differs from recount"
+    assert {v: set(t) for v, t in state.vert_tiles.items()} == vert_tiles, "vertex table differs"
+    assert all(len(t) == len(set(t)) for t in state.vert_tiles.values()), "repeated tile at a vertex"
+    assert {e: set(t) for e, t in state.edge_tiles.items()} == edge_tiles, "edge table differs"
+    assert set(state.slot_vert) == set(vert_tiles) and len(state.slot_vert) == len(vert_tiles), "slots"
+    assert all(state.vert_slot[v] == s for s, v in enumerate(state.slot_vert)), "slot index"
+    for serial in range(len(state.tile_base)):
+        if state.tile_present[serial]:
+            assert state.tile_corners[serial] == state.corners_of(*state.face(serial)), "corner cache"
+
+
+def corner_angle(i, j, si, sj):
+    """Angle between the edges si*e_i and sj*e_j in units of 36 degrees (1, 2, 3 or 4)."""
+    d = (j - i) % 5
+    units = 2 * min(d, 5 - d)
+    return units if si * sj > 0 else 5 - units
+
+
+def angle_sum(state, vertex):
+    """Sum of the tile angles at a vertex in units of 36 degrees (10 = closed, no overlap)."""
+    total = 0
+    for serial in state.vert_tiles[vertex]:
+        k = state.tile_corners[serial].index(vertex)
+        total += corner_angle(state.tile_i[serial], state.tile_j[serial], 1 - 2 * (k & 1), 1 - (k & 2))
+    return total
+
+
+def is_closed(state, vertex):
+    """True when every edge at the vertex has a tile on both sides."""
+    for family, sign in state.edges_at(vertex):
+        low = vertex if sign > 0 else step(vertex, family, -1)
+        if state._reduce:
+            low = state._reduce(low)
+        if len(state.edge_tiles[(low, family)]) != 2:
+            return False
+    return True
+
+
+def check_edge_to_edge(state):
+    """Edge-to-edge contact without overlap, from the integers alone.
+
+    Every edge carries one or two tiles; a vertex whose edges all carry two tiles has angle
+    sum exactly 360 degrees; any other vertex has less. In a periodic cell every edge carries
+    two tiles and vertices = tiles, edges = 2 x tiles (Euler on the torus).
+    """
+    for edge, tiles in state.edge_tiles.items():
+        assert 1 <= len(tiles) <= 2, f"edge {edge} carries {len(tiles)} tiles"
+        if state.periods is not None:
+            assert len(tiles) == 2, f"open edge {edge} in a periodic cell"
+    for vertex in state.slot_vert:
+        total = angle_sum(state, vertex)
+        if is_closed(state, vertex):
+            assert total == 10, f"closed vertex {vertex} has angle sum {total} x 36 degrees"
+        else:
+            assert total < 10, f"open vertex {vertex} has angle sum {total} x 36 degrees"
+    if state.periods is not None:
+        assert state.n_vertices == state.n_tiles, "vertices != tiles in a periodic cell"
+        assert len(state.edge_tiles) == 2 * state.n_tiles, "edges != 2 x tiles in a periodic cell"
+        for serial in range(len(state.tile_base)):
+            if state.tile_present[serial]:
+                assert len(set(state.tile_corners[serial])) == 4, "a tile meets its own image"
+
+
+def orientation_counts(state):
+    """Number of present tiles for each of the ten family pairs (i, j)."""
+    counts = Counter((i, j) for (_, i, j) in state.faces)
+    return {(i, j): counts.get((i, j), 0) for i in range(5) for j in range(i + 1, 5)}
+
+
+def shape_counts(state):
+    thick = sum(1 for (_, i, j) in state.faces if is_thick(i, j))
+    return {"thick": thick, "thin": state.n_tiles - thick}
+
+
+def total_area(state):
+    """Area in units of the squared edge: thick sin 72, thin sin 36."""
+    shapes = shape_counts(state)
+    return shapes["thick"] * sin(2 * pi / 5) + shapes["thin"] * sin(pi / 5)
+
+
+def index_histogram(state):
+    return dict(sorted(Counter(state.index(v) for v in state.slot_vert).items()))
+
+
+def outside_four_levels(state):
+    """Vertices whose index is not 1, 2, 3 or 4 (a flip that left the four-level ensemble)."""
+    return sum(1 for v in state.slot_vert if not 1 <= state.index(v) <= 4)
+
+
+def hexagon_census(state):
+    """Three-fold closed vertices by hexagon shape, flips refused by each cause, tiles in none."""
+    out = Counter()
+    in_hexagon = set()
+    for vertex in state.slot_vert:
+        status, plan = state.flip_plan(vertex)
+        if plan is None:
+            out[status.name] += 1
+            continue
+        tiles = plan[0]
+        thick = sum(1 for t in tiles if is_thick(state.tile_i[t], state.tile_j[t]))
+        out["long" if thick == 2 else "short" if thick == 1 else f"thick{thick}"] += 1
+        out[f"centre_index_{state.index(vertex)}"] += 1
+        in_hexagon.update(tiles)
+        if status is not FlipStatus.DONE:
+            out[status.name] += 1
+    out["hexagons"] = out["long"] + out["short"]
+    out["tiles_in_no_hexagon"] = state.n_tiles - len(in_hexagon)
+    return dict(out)
+
+
+def vertex_type_census(state):
+    """Closed vertices by (edges, double arrows). Needs a four-level tiling.
+
+    A double arrow sits on every edge that ends at a vertex of index 1 or 4 (de Bruijn 1981,
+    Sec. 5; Baake and Grimm pp. 298-299).
+    """
+    counts = Counter()
+    for vertex in state.slot_vert:
+        if not is_closed(state, vertex):
+            counts["open"] += 1
+            continue
+        edges = state.edges_at(vertex)
+        if state.index(vertex) in (1, 4):
+            doubles = len(edges)
+        else:
+            doubles = sum(1 for family, sign in edges if state.index(vertex) + sign in (1, 4))
+        name = VERTEX_TYPES.get((len(edges), doubles), (f"other{(len(edges), doubles)}", 0))[0]
+        counts[name] += 1
+    return dict(counts)
+
+
+def single_arrow_violations(state):
+    """Edges between an index-2 and an index-3 vertex whose two tiles disagree.
+
+    Arrow-free form of the four-level energy of Tang and Jaric (their Sec. III A), from the
+    lemma before Theorem 5.1 of de Bruijn 1981: at a single-arrow edge the two rhombi must
+    both be acute or both obtuse at the same end. Returns the list of violated edges.
+    Only meaningful when every index is 1..4. Kept here as a counting tool for the M1 tests;
+    the energy model itself is M3.
+    """
+    bad = []
+    for (low, family), tiles in state.edge_tiles.items():
+        if len(tiles) != 2 or state.index(low) != 2:
+            continue
+        acute = []
+        for serial in tiles:
+            k = state.tile_corners[serial].index(low)
+            angle = corner_angle(state.tile_i[serial], state.tile_j[serial], 1 - 2 * (k & 1), 1 - (k & 2))
+            acute.append(angle < 2.5)
+        if acute[0] != acute[1]:
+            bad.append((low, family))
+    return bad
+
+
+def full_check(state):
+    check_tables(state)
+    check_edge_to_edge(state)
