@@ -51,7 +51,8 @@ Tests: `python -m pytest tests/model_choice -q`, 13 pass.
 | Speed | about 20 microseconds per pick in pure Python | | |
 
 The equilibration of 2,000 sweeps that Tang and Jaric used is far longer than needed at beta = 1:
-a scrambled 76-tile cell is at its equilibrium energy within the first 100 sweeps.
+the energy forgets its past in 2 to 3 sweeps, and for the scrambled starts the mean over the first
+100 sweeps is already within 0.035 of the equilibrium value on 76 tiles and 0.015 on 199 tiles.
 
 ## Separate test: the fixed-outline patch (no published number)
 
