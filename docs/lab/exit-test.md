@@ -5,8 +5,9 @@ all tiles. After 10,000 flips the state on screen equals the engine's state. A s
 replays to the same final state." All three are met.
 
 Run: `node lab-studio/tools/check-lab.cjs` (Node 22, Playwright with Chromium, Python 3.13),
-log `docs/lab/logs/check_lab.log`: **61 of 61 checks pass**. Engine tests:
-`python -m pytest tests/lab -q`, log `docs/lab/logs/unit_tests.log`: **12 passed** (31 s).
+log `docs/lab/logs/check_lab.log`: **85 of 85 checks pass** (61 at first; 24 added on
+10 December for Undo and Redo, section 5). Engine tests: `python -m pytest tests/lab -q`, log
+`docs/lab/logs/unit_tests.log`: **13 passed** (31 s).
 
 ## 1. Picking on all tiles
 
@@ -59,6 +60,19 @@ with one random number changed is caught (test `test_saved_run_replays_and_a_cha
 - A snapshot rebuilds the same state, slot order and vertex statuses.
 - The teaching sampler on the 11-tile cell at T = 1: mean energy 2.2999 over 20,000 sweeps
   against the exact 2.30387 (0.20908 against 0.209442 per tile).
+
+## 5. Undo and Redo (fix from the independent review, 10 December)
+
+The first Undo flipped back the newest changed event; since the undo was itself a changed
+event, pressing it twice made the flip again. Now the page keeps a stack of done flips (Monte
+Carlo or by hand): Undo takes back the newest one still standing by flipping at its new centre
+(all later flips are already taken back, so that hexagon is still there) and moves it to a Redo
+stack; Redo makes it again; any other flip clears Redo. The engine records these moves as kinds
+`undo` and `redo` (outcomes `undone`, `redone`), so a saved run replays them. Checked on all
+three tilings: two Undos after two flips restore the starting tiling one flip at a time, two
+Redos make both flips again, a new flip clears Redo, Monte Carlo flips are taken back too, and
+the screen still equals the engine afterwards. Engine test:
+`test_undo_and_redo_moves_replay_and_restore`.
 
 ## Not part of L1 (later stages)
 

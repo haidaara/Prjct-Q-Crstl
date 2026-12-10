@@ -19,6 +19,8 @@
     accepted: "Accepted: the flip is kept",
     rejected: "Rejected: the flip is undone",
     flipped: "Flipped by hand",
+    undone: "Undone: your last flip is taken back",
+    redone: "Redone: the flip is made again",
     refused: "Refused",
     "no-hexagon": "Nothing to flip",
   };
@@ -55,7 +57,7 @@
       for (const e of snap.mismatches) this.addMis(e);
       this.energy = snap.energy; this.trials = snap.trials; this.flips = snap.flips;
       this.tally = Object.assign({}, snap.tally); this.nEvents = snap.n_events;
-      this.curve = [[snap.trials, snap.energy]];
+      this.curve = [[snap.n_events, snap.energy]];
     }
     proj(n) {
       let x = 0, y = 0;
@@ -100,7 +102,7 @@
       for (const [v, st, n] of ev.dots) this.setVertex(v, st, n);
       for (const e of ev.mismatch_before) this.mis.delete(ekey(e));
       for (const e of ev.mismatch_after) this.addMis(e);
-      this.energy = ev.E; this.curve.push([ev.trials, ev.E]);
+      this.energy = ev.E; this.curve.push([ev.n + 1, ev.E]);
     }
     faceText() {
       let out = "";
@@ -157,6 +159,9 @@
   // ------------------------------------------------------------------ state of the page
   let model = null, mode = "none", run = null, cursor = 0, current = null, selected = null, hover = null;
   const queue = []; let inflight = null, playing = false, check = null, log = [];
+  // Flips that Undo can take back (newest last) and flips that Redo can make again. An undo
+  // or redo is not pushed as a new flip; any other flip clears the redo list.
+  let undoStack = [], redoStack = [];
   const map = $("map"), ctx = map.getContext("2d");
 
   // ------------------------------------------------------------------ L2 panels (engine records)
@@ -199,7 +204,7 @@
     const badge = $("mode-badge");
     badge.className = "badge " + (next === "live" ? "live" : next === "replay" ? "replay" : "");
     badge.textContent = next === "live" ? "Live engine" : next === "replay" ? "Replay of a saved run" : "No engine";
-    for (const id of ["source-control", "seed-control", "open", "undo", "measure"])
+    for (const id of ["source-control", "seed-control", "open", "undo", "redo", "measure"])
       $(id).style.display = next === "live" ? "" : "none";
     $("timeline").hidden = next !== "replay";
     $("temp").disabled = $("temp-range").disabled = next !== "live";
@@ -235,7 +240,13 @@
   function commit(ev) {
     model.apply(ev);
     if (pendingPanels.has(ev.n)) { setPanel(pendingPanels.get(ev.n)); pendingPanels.delete(ev.n); }
-    if (mode === "live") log.push(ev);
+    if (mode === "live") {
+      log.push(ev);
+      if (ev.changed && ev.kind === "undo") redoStack.push(ev);
+      else if (ev.changed && ev.kind === "redo") undoStack.push(ev);
+      else if (ev.changed) { undoStack.push(ev); redoStack = []; }
+      updateUndoButtons();
+    }
     if (check && ev.n === check.n) {
       const ok = model.checksum() === check.value;
       setSync(ok, ok ? `Screen = engine after move ${ev.n + 1} (checksum ${check.value.toString(16)})`
@@ -318,7 +329,7 @@
     play(false);
     try {
       const snap = await api("/api/open", {source: $("source").value, seed: Number($("seed").value) || 0, temperature: temperature()});
-      queue.length = 0; check = null; log = [];
+      queue.length = 0; check = null; log = []; undoStack = []; redoStack = [];
       load(snap);
     } catch (e) { showError(e); }
   }
@@ -326,28 +337,46 @@
     model = new Model(snap); current = null; selected = null; hover = null;
     panel = null; pendingPanels.clear();
     if (mode === "live") api("/api/panels").then(setPanel).catch(e => { $("perp-asof").textContent = String(e.message || e); });
+    undoStack = []; redoStack = []; updateUndoButtons();
     fitView(); setSync(true, "Screen and engine: not compared yet"); $("sync").className = "sync";
     refresh();
   }
-  async function flipByHand(v) {
+  async function flipByHand(v, kind = "click") {
     play(false);
     if (inflight) await inflight.catch(() => {});
     drain();
     try {
-      const r = await api("/api/flip", {vertex: v, panels: true});
+      const r = await api("/api/flip", {vertex: v, kind, panels: true});
       takePanel(r);
       expectChecksum(r.events, r.checksum);
       const ev = r.events[0];
       current = {ev, stage: 2}; commit(ev); refresh();
     } catch (e) { showError(e); }
   }
+  // Take back the newest flip still standing: flip again at its new centre. All later flips
+  // have been taken back already (stack order), so that hexagon is still there.
   async function undo() {
     if (mode !== "live") return;
     play(false);
     if (inflight) await inflight.catch(() => {});
     drain();
-    const last = [...log].reverse().find(ev => ev.changed);
-    if (last) flipByHand(last.new_vertex);
+    const last = undoStack.pop();
+    if (last) await flipByHand(last.new_vertex, "undo");
+    updateUndoButtons();
+  }
+  async function redo() {
+    if (mode !== "live") return;
+    play(false);
+    if (inflight) await inflight.catch(() => {});
+    drain();
+    const back = redoStack.pop();
+    if (back) await flipByHand(back.new_vertex, "redo");
+    updateUndoButtons();
+  }
+  function updateUndoButtons() {
+    $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length;
+    $("undo").title = undoStack.length ? `Take back flip #${undoStack[undoStack.length - 1].n + 1} (${undoStack.length} can be taken back)` : "No flip to take back";
+    $("redo").title = redoStack.length ? `Make again the flip taken back last (${redoStack.length} can be made again)` : "Nothing to redo";
   }
   async function measure() {
     play(false);
@@ -506,6 +535,18 @@
         red.moveTo(ax, ay); red.lineTo(bx, by);
       }
       ctx.strokeStyle = COL.red; ctx.lineWidth = Math.max(2, Math.min(5, cam.z * 0.07)); ctx.lineCap = "round"; ctx.stroke(red);
+      // after a flip: the mismatches it removed, dashed and faint, so a mismatch that moved is seen to move
+      if (ev && ev.changed && stage === 2) {
+        const now = new Set(ev.mismatch_after.map(ekey)), gone = new Path2D();
+        for (const e of ev.mismatch_before) {
+          if (now.has(ekey(e))) continue;
+          const a = model.proj(e[0]), f = model.basis[e[1]], b = [a[0] + f[0], a[1] + f[1]];
+          const [sx, sy] = model.wrapShift((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+          const [ax, ay] = G.project(cam, a[0] + sx + ox, a[1] + sy + oy), [bx, by] = G.project(cam, b[0] + sx + ox, b[1] + sy + oy);
+          gone.moveTo(ax, ay); gone.lineTo(bx, by);
+        }
+        ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : 0.5; ctx.setLineDash([]);
+      }
       // arrows (L2): each tile's own four arrows, drawn just inside the tile
       if (showArrows()) {
         const moved = trialTiles ? ev.arrows : null;
@@ -603,7 +644,7 @@
     }
     const {ev, stage} = current;
     stages.forEach(li => li.classList.toggle("on", Number(li.dataset.s) === stage));
-    $("move-no").textContent = `#${ev.n + 1} · ${ev.kind === "click" ? "by hand" : "Monte Carlo trial"}`;
+    $("move-no").textContent = `#${ev.n + 1} · ${{click: "by hand", undo: "undo", redo: "redo"}[ev.kind] || "Monte Carlo trial"}`;
     const rows = [];
     if (ev.kind === "trial") rows.push(["Temperature", ev.T.toFixed(2)]);
     rows.push(["Picked vertex", `[${ev.vertex.join(", ")}] · index ${ev.index} · ${ev.n_tiles} tiles meet` + (ev.slot != null ? ` · ${ev.slot + 1} of ${model.vertices.size}` : "")]);
@@ -638,6 +679,7 @@
       ["… rejected by Metropolis", g("rejected"), ""],
       ["… accepted", g("accepted"), allowed ? `${(100 * g("accepted") / allowed).toFixed(1)} % of allowed flips` : ""],
       ["Flipped by hand", g("flipped"), ""],
+      ["Undone / redone", g("undone") + " / " + g("redone"), ""],
       ["Energy E (red edges)", model.energy, `${(model.energy / model.tiles.length).toFixed(4)} per tile`],
       ["Red edges on screen", model.mis.size, model.mis.size === model.energy ? "= E" : "≠ E (error)"],
     ] : [];
@@ -722,14 +764,14 @@
     curve.width = Math.round(w * dpr); curve.height = Math.round(h * dpr);
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0); cctx.clearRect(0, 0, w, h);
     if (!model) return;
-    const pts = model.curve, tMax = Math.max(1, model.trials), eMax = Math.max(4, ...pts.map(p => p[1]));
+    const pts = model.curve, tMax = Math.max(1, model.nEvents), eMax = Math.max(4, ...pts.map(p => p[1]));
     const X = t => 30 + (w - 36) * t / tMax, Y = e => h - 14 - (h - 22) * e / eMax;
     cctx.strokeStyle = "#2a4d55"; cctx.beginPath(); cctx.moveTo(30, 6); cctx.lineTo(30, h - 14); cctx.lineTo(w - 6, h - 14); cctx.stroke();
     cctx.fillStyle = "#9fb8b4"; cctx.font = "10px Segoe UI, sans-serif";
-    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.trials.toLocaleString("en-US")} trials`, w - 90, h - 2);
+    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves`, w - 90, h - 2);
     cctx.strokeStyle = "#ffd85e"; cctx.lineWidth = 1.5; cctx.beginPath();
     pts.forEach(([t, e], k) => { if (k) cctx.lineTo(X(t), Y(pts[k - 1][1])); k ? cctx.lineTo(X(t), Y(e)) : cctx.moveTo(X(t), Y(e)); });
-    cctx.lineTo(X(model.trials), Y(model.energy)); cctx.stroke();
+    cctx.lineTo(X(model.nEvents), Y(model.energy)); cctx.stroke();
     $("curve-label").textContent = `E = ${model.energy}`;
   }
 
@@ -892,6 +934,7 @@
   $("step").onclick = () => { play(false); step().catch(showError); };
   $("play").onclick = () => play(!playing);
   $("undo").onclick = () => undo();
+  $("redo").onclick = () => redo();
   $("open").onclick = openSource;
   $("measure").onclick = measure;
   $("save-run").onclick = saveRun;
@@ -907,6 +950,8 @@
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === " " || e.key === "n") { e.preventDefault(); play(false); step().catch(showError); }
     if (e.key === "p") play(!playing);
+    if (e.key === "u" || (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { e.preventDefault(); undo(); }
+    if (e.key === "r" || (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) || (e.key === "y" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
   });
   new ResizeObserver(resize).observe(map);
   new ResizeObserver(() => renderCurve()).observe(curve);
@@ -948,7 +993,10 @@
       return {flips: model.flips - start, checksum: model.checksum(), sync: $("sync").textContent};
     },
     flipByHand: v => flipByHand(v),
+    undo: () => undo(), redo: () => redo(),
+    get undoDepth() { return undoStack.length; }, get redoDepth() { return redoStack.length; },
     get panel() { return panel; },
+    lookAt(x, y, z) { cam.x = x; cam.y = y; if (z) cam.z = z; userMoved = true; schedule(); },
     describeVertex: label => { const e = model.vertices.get(label.join(",")); return e ? describeVertex(e) : null; },
     describeTile: s => describeTile(model.tiles[s]),
     panelText: () => ({perp: $("perp-stats").innerText, diff: $("diff-stats").innerText, asof: $("perp-asof").textContent}),

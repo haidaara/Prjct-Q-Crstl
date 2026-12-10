@@ -113,7 +113,7 @@ class Handler(SimpleHTTPRequestHandler):
                     lab.open("cell-199")
                 s = lab.session
                 if self.path == "/api/flip":
-                    ev = s.click(tuple(int(x) for x in data["vertex"]))
+                    ev = s.click(tuple(int(x) for x in data["vertex"]), data.get("kind", "click"))
                     return self._json(_with_panel({"events": [ev], "checksum": _checksum(s)}, s, data))
                 if self.path == "/api/trials":
                     count = max(1, min(MAX_BATCH, int(data.get("count", 1))))

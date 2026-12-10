@@ -26,7 +26,7 @@
       <div id="tip" hidden></div>
       <div class="legend" id="legend">
         <span><i class="sw thick"></i>Thick</span><span><i class="sw thin"></i>Thin</span>
-        <span><i class="sw red"></i>Mismatch (costs 1)</span>
+        <span><i class="sw red"></i>Mismatch (costs 1)</span><span><i class="sw red dash"></i>Removed by the last flip</span>
         <span class="lg-arrows"><i class="ar single">›</i>Single arrow (to the obtuse end)</span><span class="lg-arrows"><i class="ar double">››</i>Double arrow (to the apex)</span>
         <span class="lg-status"><i class="dot can"></i>Can flip</span><span class="lg-status"><i class="dot forbid"></i>Forbidden by the four-level rule</span>
         <span class="lg-index"><i class="dot i1"></i>1</span><span class="lg-index"><i class="dot i2"></i>2</span><span class="lg-index"><i class="dot i3"></i>3</span><span class="lg-index"><i class="dot i4"></i>4 <small>vertex index</small></span>
@@ -49,7 +49,7 @@
     </div>
     <div class="curve-card">
       <div class="curve-head"><span>Energy during the run</span><span id="curve-label"></span></div>
-      <canvas id="curve" aria-label="Energy against Monte Carlo trials"></canvas>
+      <canvas id="curve" aria-label="Energy against moves"></canvas>
     </div>
   </section>
 
@@ -86,7 +86,8 @@
           <option value="300">300 moves/s</option>
           <option value="3000">3,000 moves/s</option>
         </select>
-        <button id="undo" title="Flip back the last hexagon that changed">Undo last flip</button>
+        <button id="undo" title="Take back the last flip">Undo</button>
+        <button id="redo" title="Make again the flip taken back last">Redo</button>
       </div>
       <label class="check"><input id="skip" type="checkbox" checked> While playing, pass quickly over picks that are not hexagons</label>
       <p class="sync" id="sync">Screen and engine: not compared yet</p>
