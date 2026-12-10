@@ -142,7 +142,8 @@ def why_flip(ev):
     """One sentence on the decision for a flip that is geometrically allowed."""
     d, a, b = ev["dE"], len(ev["mismatch_before"]), len(ev["mismatch_after"])
     counted = (f"On the nine edges of the hexagon the mismatches go from {a} to {b}, "
-               f"so the energy changes by {d:+d}.")
+               + (f"so the energy changes by {d:+d}." if d else
+                  "so the energy does not change: the mismatch has only moved."))
     if ev["kind"] == "click":
         return "You flipped it by hand (no Monte Carlo test). " + counted
     if d <= 0:
