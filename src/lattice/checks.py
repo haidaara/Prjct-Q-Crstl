@@ -7,7 +7,7 @@ of ``state.py`` can be compared with a slow recount at any time.
 from collections import Counter
 from math import pi, sin
 
-from .state import FlipStatus, TilingState, is_thick, step
+from .state import E_PAR, FlipStatus, TilingState, is_thick, project, step
 
 # Vertex types of the Penrose rhombus tiling by (number of edges, number of double arrows),
 # with their frequencies per vertex of the infinite tiling (Steurer and Deloudi, Fig. 1.7,
@@ -98,6 +98,75 @@ def side_of_edge(state, serial, edge):
     return direction if (other - family) % 5 in (1, 2) else -direction
 
 
+def corner_sector(i, j, si, sj):
+    """The 36-degree slots (numbers 0..9 round the vertex) that a tile corner covers.
+
+    The ray +e_a lies at slot boundary 2a, the ray -e_a at 2a + 5 (the mirror of the picture
+    reverses the sense of rotation for every tile alike). The corner covers the slots between
+    its two rays, the short way round.
+    """
+    a = (2 * i + (0 if si > 0 else 5)) % 10
+    b = (2 * j + (0 if sj > 0 else 5)) % 10
+    width = (b - a) % 10
+    if width > 5:
+        a, width = b, 10 - width
+    return frozenset((a + k) % 10 for k in range(width))
+
+
+def vertex_sectors(state, vertex):
+    """Slots covered at a vertex, or AssertionError when two tile corners overlap there."""
+    covered = {}
+    for serial in state.vert_tiles[vertex]:
+        k = state.tile_corners[serial].index(vertex)
+        sector = corner_sector(state.tile_i[serial], state.tile_j[serial], 1 - 2 * (k & 1), 1 - (k & 2))
+        for slot in sector:
+            other = covered.setdefault(slot, serial)
+            assert other == serial, f"tiles {other} and {serial} overlap at vertex {vertex}"
+    return covered
+
+
+def check_plane_overlap(state, tolerance=1e-9):
+    """Overlap test in the plane, for tilings with an open rim (not periodic cells).
+
+    The integer checks are local: they look at one edge or one vertex. Two tiles that share
+    no vertex can still lie on top of each other when a patch wraps round (for example round
+    a pore). This test projects the tiles and compares every pair whose centres are closer
+    than two edges and that share no vertex, with the separating-axis test for convex
+    polygons. Pairs that share a vertex are covered by the sector test.
+    """
+    cells, polygons = {}, {}
+    for serial in range(len(state.tile_base)):
+        if not state.tile_present[serial]:
+            continue
+        base, i, j = state.face(serial)
+        x0, y0 = project(base)
+        (ax, ay), (bx, by) = E_PAR[i], E_PAR[j]
+        polygon = ((x0, y0), (x0 + ax, y0 + ay), (x0 + ax + bx, y0 + ay + by), (x0 + bx, y0 + by))
+        cx, cy = x0 + (ax + bx) / 2, y0 + (ay + by) / 2
+        polygons[serial] = (polygon, (i, j), cx, cy)
+        cells.setdefault((int(cx // 2), int(cy // 2)), []).append(serial)
+    for (gx, gy), members in cells.items():
+        nearby = [t for dx in (-1, 0, 1) for dy in (-1, 0, 1) for t in cells.get((gx + dx, gy + dy), ())]
+        for first in members:
+            polygon_a, families_a, ax, ay = polygons[first]
+            corners_a = set(state.tile_corners[first])
+            for second in nearby:
+                if second <= first:
+                    continue
+                polygon_b, families_b, bx, by = polygons[second]
+                if (ax - bx) ** 2 + (ay - by) ** 2 >= 4 or corners_a & set(state.tile_corners[second]):
+                    continue
+                separated = False
+                for family in set(families_a + families_b):
+                    nx, ny = -E_PAR[family][1], E_PAR[family][0]
+                    pa = [x * nx + y * ny for x, y in polygon_a]
+                    pb = [x * nx + y * ny for x, y in polygon_b]
+                    if max(pa) <= min(pb) + tolerance or max(pb) <= min(pa) + tolerance:
+                        separated = True
+                        break
+                assert separated, f"tiles {first} and {second} overlap in the plane"
+
+
 def check_fan(state, vertex):
     """At a closed vertex the tiles form one ring: each ray is shared by two tiles, and walking
     from tile to tile across the rays visits every tile once."""
@@ -121,11 +190,15 @@ def check_fan(state, vertex):
 
 
 def check_edge_to_edge(state):
-    """Edge-to-edge contact without overlap, from the integers alone.
+    """Edge-to-edge contact without overlap, checked locally, from the integers alone.
+
+    "Locally": one edge or one vertex at a time. Tiles that share no vertex are not compared
+    here; for open patches ``check_plane_overlap`` does that in the plane.
 
     Every edge carries one or two tiles, and two tiles on an edge lie on opposite sides of
-    it. A vertex whose edges all carry two tiles has angle sum exactly 360 degrees and its
-    tiles form one ring; any other vertex has less than 360 degrees. In a periodic cell
+    it. At every vertex the corners of its tiles cover pairwise different 36-degree slots
+    (no two tiles overlap there, whether or not they share an edge). A vertex whose edges all
+    carry two tiles has all ten slots covered and its tiles form one ring. In a periodic cell
     without pores every edge carries two tiles and vertices = tiles, edges = 2 x tiles
     (Euler on the torus), and no tile meets its own image.
     """
@@ -142,12 +215,12 @@ def check_edge_to_edge(state):
             if state.tile_present[serial]:
                 assert len(set(state.tile_corners[serial])) == 4, "a tile meets its own image"
     for vertex in state.slot_vert:
-        total = angle_sum(state, vertex)
+        covered = len(vertex_sectors(state, vertex))
         if is_closed(state, vertex):
-            assert total == 10, f"closed vertex {vertex} has angle sum {total} x 36 degrees"
+            assert covered == 10, f"closed vertex {vertex} covers {covered} x 36 degrees"
             check_fan(state, vertex)
         else:
-            assert total < 10, f"open vertex {vertex} has angle sum {total} x 36 degrees"
+            assert covered < 10, f"open vertex {vertex} is covered all round"
     if whole:
         assert state.n_vertices == state.n_tiles, "vertices != tiles in a periodic cell"
         assert len(state.edge_tiles) == 2 * state.n_tiles, "edges != 2 x tiles in a periodic cell"
@@ -156,12 +229,15 @@ def check_edge_to_edge(state):
 def validate_import(state):
     """What a loader runs before it hands out a state. Raises ValueError.
 
-    One lift (no two vertices differing by a multiple of (1,1,1,1,1)), and edge-to-edge
-    contact without overlap. A file that fails is refused, not repaired.
+    One lift (no two vertices differing by a multiple of (1,1,1,1,1)), edge-to-edge contact
+    without overlap at every edge and vertex, and, for a tiling with an open rim, no overlap
+    in the plane between tiles that share no vertex. A file that fails is refused, not repaired.
     """
     check_single_lift(state)
     try:
         check_edge_to_edge(state)
+        if state.periods is None:
+            check_plane_overlap(state)
     except AssertionError as error:
         raise ValueError(f"Not a valid tiling: {error}") from None
 
@@ -306,3 +382,5 @@ def full_check(state):
     check_tables(state)
     check_single_lift(state)
     check_edge_to_edge(state)
+    if state.periods is None:
+        check_plane_overlap(state)
