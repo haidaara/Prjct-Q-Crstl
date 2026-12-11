@@ -26,7 +26,7 @@ def run(build):
     (work / "bin").mkdir()
     wrapper = work / "bin" / "cc"
     wrapper.write_text("#!/bin/sh\nargs=\nfor a in \"$@\"; do case \"$a\" in -O*) ;; *) args=\"$args $a\";; esac; done\n"
-                       f"exec {compiler} {level} -ffp-contract=off $args\n")
+                       f"exec {compiler} {level} $args\n")
     wrapper.chmod(0o755)
     env = dict(os.environ, PATH=f"{work / 'bin'}:{os.environ['PATH']}", OMP_NUM_THREADS="1")
     out = subprocess.run(["python", "child.py"], cwd=work, env=env, capture_output=True, text=True)
