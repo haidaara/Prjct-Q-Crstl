@@ -252,7 +252,8 @@ What holds the mismatches apart was found by the References cross-check of M6 (b
 note 20, A1, its own listing code on 76 tiles; not rerun here): every mismatch is a rung of
 one ribbon and has a side; a trap holds a pair of opposite sides on one ribbon, each in its
 own worm, the worms not joined, so the pair moves freely and never meets. The way out
-creates a new pair on another ribbon at cost 2. This is the ribbon measure to build in M7.
+creates a new pair on another ribbon at cost 2. That the net side per ribbon is conserved is
+proved for every periodic cell in the master plan (rev 273). This is the ribbon measure to build in M7.
 
 **7.2 Which lowest tiling comes back.** The lowest states of a cell fall into two sets,
 one holding the ideal cell and one its half-turn image, of 16, 49, 144, 400, 1,089, 2,916
@@ -273,7 +274,10 @@ between 2,000 runs from each half-turn image on 76 tiles: 102(6), 254(10), 663(3
 at beta = 3, 3.5, 4, the same from the exact set indicator and from the two torus
 quantities. The References thread's 95, 241, 744 are confirmed within 20% or three errors;
 the largest difference is at beta = 4 (663(35) against 744). Slope of ln(time) against
-beta: 1.87(8), for one step of cost 2: 2.
+beta: 1.87(8), for one step of cost 2: 2. The Independent review measured the same times
+by another route (autocorrelation in equilibrium): 98.4(3.8), 253(3), 688(7) sweeps, slope
+1.95. The difference between 1.87 and 2 is within the spread between the two methods, not a
+physical correction.
 
 Read after the exit test: runs caught in a trap at a fixed temperature leave it with a time
 constant of 107(28), 152(38), 891(238) sweeps at the same three temperatures on 76 tiles
@@ -347,7 +351,7 @@ outside) from a healed one (10) more clearly than the width does (0.0105 above W
 |---|---|---|
 | 1 | traps from 76 tiles on, share rising, depth 2 | held |
 | 2 | time near N^1 sweeps; moves near N^1.5 | N^1.08; local exponent 1.83 falling to 1.54 |
-| 3 | odd-mode times near 100, 245, 840; slope 2 | 102, 254, 663; slope 1.87(8) (two errors below 2) |
+| 3 | odd-mode times near 100, 245, 840; slope 2 | 102, 254, 663; slope 1.87(8); 1.95 by the Independent review's route |
 | 4 | best beta rising by about 0.5 per factor 2.7 in size | from 3 to 4 between 76 and 3,571 tiles (predicted 1.9; the minimum is flat) |
 | 5 | time is needed at the cold end, not at the peak | not supported; no difference seen |
 | 6 | no memory after full damage | held |

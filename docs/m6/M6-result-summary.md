@@ -44,10 +44,13 @@ then `python scripts/m6/exit_test.py`; `--dry` for a tenth on pilot seeds.
    pair of opposite sides on one ribbon of family 0 or 1, each in its own worm, the worms not
    joined, so the two can move freely but never meet; at energy 6 there are two such pairs. The
    shortest way out (7 flips) creates a new pair on another ribbon at cost 2.
-   Not derived or rerun in M6.
+   Not derived or rerun in M6. The conserved net side per ribbon is proved for every
+   periodic cell in the master plan (rev 273; `/mnt/project-files/m6-review-checks/ribbon_sign_check.py`).
 3. **One activated step rules the low-temperature dynamics.** Changing between the two sets
    of lowest states (odd mode) and leaving a trap take times of the same order with the same growth,
-   exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8).
+   exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8). The Independent
+   review's equilibrium values confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;
+   1.87 against 2 is within the spread between methods.
 4. **Best holding temperature rises with size**, because a cell holds thermal mismatches in a number that falls as
    exp(-2 beta) (about 5 N exp(-2 beta) at beta = 4 on the large cells; Tang and Jarić's
    Eq. 6.11 has the leading term (2 beta - 1.38) exp(-2 beta) per tile, so the factor is not a
@@ -103,7 +106,8 @@ then `python scripts/m6/exit_test.py`; `--dry` for a tenth on pilot seeds.
    the one scrambled 906 times against 781 (three standard errors, counted after the fact).
    A direct test finds no memory of the start in the odd quantities after N/4 sweeps at
    beta = 0. Record 3.9 item 5. **Closed as chance** by the References cross-check (note
-   20, C1): 10,000 new quenches give 3,163 same against 3,032 opposite; all runs together
+   20, C1): 10,000 new quenches give 3,163 same against 3,032 opposite, and by the Independent
+   review (12,000 more: 1,881 against 1,875); References' and M6's runs together
    3,944 against 3,938.
 
 ## 4. Method

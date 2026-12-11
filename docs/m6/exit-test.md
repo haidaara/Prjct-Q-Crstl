@@ -358,7 +358,8 @@ with 4.0(5) mismatches above 2, width 0.0105(14) above W0 and 48(3) vertices out
    opposite with 8 N): item 5 is chance. Traps: 65 stuck runs, every one a closed plateau
    of 8 or 32 states of depth exactly 2. Odd-mode times by another route (autocorrelation
    in equilibrium): 98(4), 253(3), 688(7) sweeps at beta 3, 3.5, 4, slope 1.95, against
-   102(6), 254(10), 663(35) here. The decay-time fit of part 2 returns the exact times on
+   102(6), 254(10), 663(35) here; the slope 1.87(8) of part 2 lies within the spread
+   between the two methods and is not a physical correction to 2. The decay-time fit of part 2 returns the exact times on
    the exact 29-tile curves.
 
 ### 3.10 An incident during production
@@ -384,6 +385,8 @@ depends on it; it is an unplanned test that a run is fixed by its seed.
    **Closed as chance** by the References cross-check (brain-map note 20, C1; M6's
    protocol and `which_set`, new seeds): 10,000 quenches, 6,195 healed, same image as the
    start 3,163, the other 3,032. All runs together: 3,944 same against 3,938 opposite.
+   The Independent review, 12,000 further quenches: 1,881 same against 1,875 opposite
+   after N sweeps of scrambling, 1,868 against 1,774 after 8 N.
 
 ## 4. Amendments
 
@@ -396,8 +399,9 @@ Known weak points, for the reviewers:
 * 4.1's thresholds were set after seeing the dry run (pilot seeds). The production numbers
   would also pass the first thresholds (0.95 on three sizes, 0.90 on the largest).
 * 5.1 and 5.2 test "reaches energy 2", which is the weaker reading of the paper's sentence.
-* 4.2, 6.3, 7.1 and 2.2 have little power: they are checks of consistency, not sharp tests
-  (Independent review).
+* 2.1, 2.2, 4.2, 6.3 and 7.1 are one-sided or overlap tests with little power: checks of
+  consistency, not measurements (Independent review). 2.2 is judged against another
+  thread's number with a margin of 20%.
 * 2.1 compares quantities measured on the same runs.
 * The 521-tile end-set split (98 / 138, p = 0.011) passes a bound of 0.001 chosen for three
   tests. Followed up in 3.9 item 5 and closed as chance after 10,000 more runs by the
