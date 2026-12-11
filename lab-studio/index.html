@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qcrystal Lab · L1 click-to-flip</title>
+<link rel="stylesheet" href="app/lab.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>Qcrystal Lab</h1><span class="stage-tag">L1 · click-to-flip and Monte Carlo microscope</span></div>
+  <div class="source">
+    <span id="mode-badge" class="badge">Starting…</span>
+    <label id="source-control">Tiling <select id="source"></select></label>
+    <label id="seed-control">Seed <input id="seed" type="number" value="1" min="0" step="1"></label>
+    <button id="open">Open</button>
+    <label class="file-button">Load run <input id="load-run" type="file" accept=".json,application/json"></label>
+    <button id="save-run">Save run</button>
+  </div>
+</header>
+
+<main class="lab">
+  <section class="stage-wrap">
+    <div id="stage">
+      <canvas id="map" tabindex="0" aria-label="Tiling. Click a dot to flip that hexagon. Drag to pan, scroll to zoom."></canvas>
+      <div id="tip" hidden></div>
+      <div class="legend" id="legend">
+        <span><i class="sw thick"></i>Thick</span><span><i class="sw thin"></i>Thin</span>
+        <span><i class="sw red"></i>Mismatch (costs 1)</span><span><i class="sw red dash"></i>Removed by the last flip</span><span><i class="dot can"></i>Can flip</span>
+        <span><i class="dot forbid"></i>Forbidden by the four-level rule</span>
+      </div>
+      <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+    </div>
+    <p class="hint">Click a <b>yellow dot</b> to flip its hexagon by hand · click a tile to inspect it · drag to pan · scroll to zoom. Faded copies around a periodic cell are its repeats.</p>
+    <div class="timeline" id="timeline" hidden>
+      <button id="back" title="One move back">◀</button>
+      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move number">
+      <button id="fwd" title="One move forward">▶</button>
+      <span id="scrub-label">0 / 0</span>
+    </div>
+    <div class="curve-card">
+      <div class="curve-head"><span>Energy during the run</span><span id="curve-label"></span></div>
+      <canvas id="curve" aria-label="Energy against moves"></canvas>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card controls">
+      <h2>Monte Carlo</h2>
+      <label class="temp">Temperature T <input id="temp-range" type="range" min="0.1" max="5" step="0.05" value="1"><input id="temp" type="number" min="0" max="50" step="0.05" value="1"></label>
+      <div class="buttons">
+        <button id="step" class="primary" title="Advance the current move by one stage, or start the next move">Next step</button>
+        <button id="play">Play</button>
+        <select id="speed" aria-label="Speed">
+          <option value="1">1 pick/s (stages)</option>
+          <option value="3" selected>3 picks/s (stages)</option>
+          <option value="10">10 picks/s</option>
+          <option value="50">50 picks/s</option>
+          <option value="300">300 picks/s</option>
+          <option value="3000">3,000 picks/s</option>
+        </select>
+        <button id="undo" title="Take back the last flip">Undo</button>
+        <button id="redo" title="Make again the flip taken back last">Redo</button>
+      </div>
+      <label class="check"><input id="skip" type="checkbox" checked> While playing, pass quickly over picks that are not hexagons (the speed then counts hexagon picks only)</label>
+      <p class="sync" id="sync">Screen and engine: not compared yet</p>
+    </section>
+
+    <section class="card decision">
+      <h2>Current move <span id="move-no"></span></h2>
+      <ol class="stages" id="stages"><li data-s="0">Selected</li><li data-s="1">Trial flip</li><li data-s="2">Result</li></ol>
+      <dl id="decision"><dt>Waiting</dt><dd>Press <b>Next step</b> for a Monte Carlo trial, or click a yellow dot.</dd></dl>
+      <p id="why" class="why"></p>
+    </section>
+
+    <section class="card cube-card">
+      <h2>Lifted flip <small>(the three tiles as faces of a cube in Z<sup>5</sup>; drag to turn)</small></h2>
+      <div class="cube-views"><svg id="cube" viewBox="0 0 240 200"></svg><svg id="flat" viewBox="0 0 240 200"></svg></div>
+      <p id="cube-label" class="small"></p>
+    </section>
+
+    <section class="card tally-card">
+      <h2>Tally</h2>
+      <table id="tally"></table>
+    </section>
+
+    <section class="card inspector">
+      <h2>Inspector</h2>
+      <div id="inspect">Hover a vertex or a tile.</div>
+    </section>
+
+    <section class="card measures-card">
+      <h2>Order measures (M2)</h2>
+      <button id="measure">Measure this state</button>
+      <div id="measures" class="small">Computed by the engine on request.</div>
+    </section>
+
+    <section class="card about small">
+      <p><b>Model.</b> Tang and Jarić's four-level model: a vertex index runs 1 to 4, energy = number of reversed single-arrow pairs (each red edge costs 1). The Monte Carlo trial picks one vertex uniformly among all vertices and accepts with probability min(1, e<sup>−ΔE/T</sup>). This is a teaching sampler (the rule of the model choice pilot); the validated sampler is milestone M4.</p>
+      <p><b>One engine.</b> Every number here comes from the Python engine (<code>src/lab/session.py</code> on the M1 core). The page only draws. A saved run replays here without Python.</p>
+    </section>
+  </aside>
+</main>
+
+<script src="app/geometry.js"></script>
+<script src="app/lab.js"></script>
+</body>
+</html>
