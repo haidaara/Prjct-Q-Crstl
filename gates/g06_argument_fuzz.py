@@ -74,6 +74,8 @@ def fuzz(gate, name, calls, make_call, n_calls=10_000):
     limit = 20
     if name.endswith("Sampler.run") and name[0] in "MR":
         n_calls, limit = 500, 1  # Python samplers: a sweep costs milliseconds; a huge count runs for ever
+    if name == "schedules.linear_beta":
+        n_calls, limit = 2_000, 1  # a huge step count builds a list for ever
     """make_call(rng) -> (thunk, expected, check): expected True / False / None as above."""
     rng = random.Random(f"G06/{name}")
     accepted_bad, refused_good, unclean, broken, slow = [], [], [], [], []
