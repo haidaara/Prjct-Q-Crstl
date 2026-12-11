@@ -29,6 +29,13 @@ G43 (pass line: the laws hold at every step)
      1..4 (M7: a hole height h would shift the index by 5h).
   The exact part of G43 (both open kernels against the exact tables of a 29-tile cell with a
   3-tile pore and with 3 pinned tiles, 6,624 states each) is G18's pore29 and pin29 lines.
+AMENDMENT 1 (after the first run, log gates/records/first-runs/G42-run1.log; before the second):
+  a. compiled kernels: the state checked is the kernel's present tiles PLUS the removed tiles of
+     the start layout marked absent (OpenSampler.to_state drops them, so on a periodic cell with
+     pores full_check refused every state: 35 walks, all compiled kernels on cells with pores;
+     recorded as an S3 finding on to_state, not as a geometry fault);
+  b. a walk that makes no move is accepted when a fresh OpenSampler on its start layout makes
+     no move in 1,000 sweeps at beta 0 (a layout with no allowed flip; 2 walks in the first run).
 Run: python gates/g42_g43_obstacle_walks.py   (4 worker processes)
 """
 import math
@@ -43,6 +50,7 @@ from src.energy.matching_rules import MatchingRuleEnergy
 from src.lattice import checks
 from src.lattice import obstacles as O
 from src.lattice.approximant import make_approximant
+from src.lattice.state import TilingState
 from src.measures import ribbons as R
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
@@ -116,6 +124,8 @@ class Walker:
     def __init__(self, kind, state, seed, rng):
         self.kind = kind
         self.n = state.n_vertices
+        self.start = state
+        self.absent = [state.face(t) for t in range(len(state.tile_base)) if not state.tile_present[t]]
         if kind == "open_plain":
             self.s = OpenSampler(state.copy(), 0.0, seed=seed)
         elif kind == "open_rf_zones":
@@ -154,7 +164,13 @@ class Walker:
         return s.step() is not None
 
     def state(self):
-        return self.s.state if self.kind.startswith("py") else self.s.to_state()
+        if self.kind.startswith("py"):
+            return self.s.state
+        faces = list(self.s.faces())          # amendment 1a: removed tiles kept, marked absent
+        st = TilingState(faces + self.absent, periods=self.start.periods,
+                         index_offset=self.start.index_offset, four_level=True,
+                         present=[True] * len(faces) + [False] * len(self.absent))
+        return st
 
 
 def walk(w):
@@ -223,7 +239,12 @@ def walk(w):
             v43.append(f"{where}: not a single lift: {str(error)[:60]}")
         if checks.outside_four_levels(st):
             v43.append(f"{where}: index outside 1..4")
-    return {"walk": w, "kind": kind, "layout": label, "tiles": n_tiles0, "moves": moves,
+    frozen = False
+    if moves < MOVES:                         # amendment 1b
+        probe = OpenSampler(start.copy(), 0.0, seed="G42-probe")
+        probe.run_plain(1000 * probe.n)
+        frozen = probe.moves == 0
+    return {"walk": w, "kind": kind, "layout": label, "tiles": n_tiles0, "moves": moves, "frozen": frozen,
             "v42": v42[:5], "n42": len(v42), "v43": v43[:5], "n43": len(v43)}
 
 
@@ -232,13 +253,15 @@ if __name__ == "__main__":
     with Pool(4) as pool:
         results = pool.map(walk, range(walks), chunksize=1)
     moves = sum(r["moves"] for r in results)
-    short = [f"walk {r['walk']} ({r['kind']}, {r['layout']}): {r['moves']}" for r in results if r["moves"] < MOVES]
+    short = [f"walk {r['walk']} ({r['kind']}, {r['layout']}): {r['moves']}" for r in results
+             if r["moves"] < MOVES and not r.get("frozen")]
+    frozen = [r["walk"] for r in results if r["moves"] < MOVES and r.get("frozen")]
     kinds = {}
     for r in results:
         k = ("patch" if "patch" in r["layout"] else "cell") + (" pore" if "pore" in r["layout"] else "") + (" pin" if "pin" in r["layout"] else "")
         kinds[k] = kinds.get(k, 0) + 1
     scope = (f"{walks} layouts, {moves} checked moves; tiles {min(r['tiles'] for r in results)}.."
-             f"{max(r['tiles'] for r in results)}; layouts by kind {kinds}; short walks {len(short)} {short[:3]}")
+             f"{max(r['tiles'] for r in results)}; layouts by kind {kinds}; short walks {len(short)} {short[:3]}; walks on layouts with no allowed flip {frozen}")
     for gid, title, key in (("G42", "Pores, pins, rims, zones: invariants, class lists, energies after every move", "42"),
                             ("G43", "M7 laws after every move: ribbon balance, invariants, bound, hole height", "43")):
         gate = Gate(gid, title)
