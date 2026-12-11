@@ -223,3 +223,137 @@ temperature times of M6 are to be read.
 Why the traps exist (which local arrangement holds a pair of mismatches apart); whether the
 growth of the healing time with size is N with a logarithm or a larger power; whether the
 stuck share tends to one for large cells.
+
+## 7. Results of the production runs [C]
+
+41,424 runs under the protocol of `exit-test.md` (commit `55b1ba2`, before production).
+Exit test: 41 of 41 lines pass as committed, no amendment. All tables are in the record,
+`exit-test.md` Section 3; this section says what they mean. Figures in `figures/`.
+
+**7.1 Zero temperature is not enough (Fig. `traps_by_size`).** A quench that accepts only
+moves of cost 0 or less heals every time on 29 tiles and gets stuck in 12, 22, 41, 54, 65%
+of the runs on 76 to 3,571 tiles. On 76 tiles every one of the 48 stuck runs is a trap in
+the strict sense: its closed set of states joined by free flips (8 states at energy 4, 32
+at energy 6) contains no state with a lowering flip. This settles M5's question about its
+3 stuck quenches of 20 (12% here, p = 0.73 against 3 of 20). On 199 tiles 87 of 89 are
+traps and two are undecided; no plateau on any size showed a lowering flip.
+
+Every trap on 76 tiles has depth 2: a path to energy 2 that never stands more than 2 above
+the trap. In Hajek's terms the depth of the deepest local minimum seen is 2 (one accepted
+step of cost 2), so cooling with beta rising no faster than (1/2) ln t reaches the lowest
+energy with probability one [X]; any practical schedule is faster and is judged by
+measurement.
+
+The traps are not made by the rule that forbids flips leaving the four index levels: no
+forbidden hexagon touches a mismatch in any trap state on 76 tiles (`trap_anatomy.py`).
+What local arrangement holds the mismatches apart is still open.
+
+**7.2 Which lowest tiling comes back.** The lowest states of a cell fall into two sets,
+one holding the ideal cell and one its half-turn image, of 16, 49, 144, 400, 1,089, 2,916
+states each on 29 to 3,571 tiles. These are (F - 1)^2 for the Fibonacci numbers F = 5, 8,
+13, 21, 34, 55 (an observation; no derivation is offered here). Every healed run of M6, on
+every size and under every protocol where it was read, ends in one of the two sets, never
+in a third. The split is even within the committed bound on 76, 199 and 521 tiles; the
+521-tile split (98 / 138) was followed up and is left open (record 3.9, item 5).
+
+Healed runs have the equal-weight average width of the lowest states: 0.83528(3) after a
+hold, 0.83530(4) after cooling, 0.83521(4) after a quench, against M5's W0 = 0.83531(8) on
+1,364 tiles. So the zero-temperature reference of M5 (an average over all lowest tilings,
+not the ideal tiling) is what annealing delivers. Healed cells keep about 10 of 1,364
+vertices outside the window placed at the mean: a healed tiling is not the ideal tiling.
+
+**7.3 The odd mode, remeasured (brief; References note 19).** Decay of the difference
+between 2,000 runs from each half-turn image on 76 tiles: 102(6), 254(10), 663(35) sweeps
+at beta = 3, 3.5, 4, the same from the exact set indicator and from the two torus
+quantities. The References thread's 95, 241, 744 are confirmed within 20% or three errors;
+the largest difference is at beta = 4 (663(35) against 744). Slope of ln(time) against
+beta: 1.87(8), for one step of cost 2: 2.
+
+Read after the exit test: runs caught in a trap at a fixed temperature leave it with a time
+constant of 107(28), 152(38), 891(238) sweeps at the same three temperatures on 76 tiles
+(111, 225, 502 on 199), and 2,600 and 5,400 at beta 4.5 and 5. Leaving a trap and changing
+set are the same activated step: same order of time, same exp(2 beta). The time a schedule
+must grant at its cold end is the odd-mode time there.
+
+**7.4 Holding at one temperature (Fig. `hold_time_by_temperature`).** Two limits, as
+Tang and Jarić wrote [P]. Too hot, the cell is never free of thermal mismatches: no run of
+200 healed on 1,364 tiles at beta 2.5 or below, none of 100 on 3,571 at beta 3 or below.
+Too cold, the trapped share waits: on 76 tiles at beta 5, 14% are unhealed after 608
+sweeps. The best temperature rises with size: beta 3 (76, 199), 3.5 to 4 (521), 3.5
+(1,364), 4 (3,571). The temperatures chosen from the pilot were within a factor 1.17 of
+the best measured median on every size.
+
+**7.5 Cooling (Fig. `cooling_rate`): the plan's exit test.** With a schedule linear in beta
+from 0 to 4 of 16 N sweeps, followed by zero temperature, the cell returns to energy 2 in
+400 of 400 runs on 76 tiles (lower 95% bound 0.990), 400 of 400 on 521 (0.990), 397 of 400
+on 1,364 (0.978) and 100 of 100 on 3,571 (0.963). The mean number of mismatches left falls
+with the length of the schedule on every size and for all three kinds of schedule; at N/16
+sweeps it is 0.3, 1.4, 3.2, 7.0 on the four sizes, at N sweeps 0.02 to 0.06. Linear in T
+is the weakest kind at equal length, as it spends its steps hot.
+
+Where the time goes makes no measurable difference at N sweeps in all: half of the time at
+the specific-heat peak, half at the three coldest steps, or evenly spread heal 99.0, 97.0,
+97.5% on 521 tiles and 96.0, 98.3, 97.3% on 1,364. Expectation 5 of Section 4 (time is
+needed at the cold end, not at the peak) is **not supported**, and neither is the opposite
+rule of Kirkpatrick and co-workers [X]: 400 runs per schedule cannot tell them apart.
+
+**7.6 The published schedule.** With the fourteen temperatures of Tang and Jarić and 2,000
+sweeps each, every run on 76 to 1,364 tiles and 99 of 100 on 3,571 reach energy 2 at some
+attempt; with 22,000 sweeps each, all do. Their sentence that the lowest energy "is always
+obtained" [P] holds in this sense. It does not mean the cell *stands* at energy 2 at
+beta = 4: when that step ends, 196 of 200 runs do on 76 tiles, 153 of 200 on 521, 65 of 200
+on 1,364 and 4 of 100 on 3,571, where the mean excess is 6.8 mismatches. These shares equal
+exp(-excess/2) on every cell, so the thermal mismatches at beta = 4 are independent pairs.
+The excess per vertex in units of exp(-8) rises with size (1.2 to 1.6 on the two smallest
+cells, 3.1, 4.9, 5.3 to 5.6): small cells hold fewer thermal pairs per vertex.
+
+**7.7 Healing after damage (Fig. `healing_time_by_size`).** An ideal cell heated for N
+sweeps at beta = 0 and then held at its holding temperature heals with median 11.6, 32.0,
+125, 398, 1,167 sweeps on 76 to 3,571 tiles (intervals in the record), the same as a cell
+started hot (rank test, smallest p = 0.15): no memory of the ideal tiling survives the
+damage. The growth is N^1.23(2) over the five sizes; the chi-square (10.8 on 3) and the
+holding temperature changing with size say this is a description, not a law. Less damage
+heals faster (beta 2, 1, 0: 216, 296, 398 sweeps on 1,364 tiles), and a hot disc of 10% or
+30% of the cell heals in 175 or 252 sweeps against 398 for the whole cell: healing time is
+not proportional to the damaged area.
+
+**7.8 The process of Bodini, Fernique and Regnault as background.** Their conjecture, for a
+different process on planar tilings without our index rule, is N^1.5 flips on average [P].
+Healed zero-temperature quenches here take a mean number of accepted moves with local
+exponent 1.83, 1.70, 1.62, 1.59, 1.54 between neighbouring sizes: falling towards 1.5, not
+a single power (the fit gives 1.606(7) with chi-square 21 on 3). Only healed runs count,
+and their share falls with size, so this is not a test of the conjecture.
+
+**7.9 A second acceptance rule.** With the heat-bath rule the stuck shares are the same
+(62 against 48 of 400 on 76 tiles, 166 against 164 on 521): the traps belong to the energy,
+not to the rule. Healed quenches take 1.39 [1.26, 1.55] and 1.76 [1.61, 1.92] times as
+long, inside the expected band from one to two.
+
+**7.10 Order against time (Fig. `order_against_time`).** Energy, width and the count of
+vertices outside the window fall together. The quench is the fastest of the three
+protocols down to about 5 mismatches and then stops for ever (4.0(5) above 2 on average);
+hold and cooling arrive at zero. The window count separates a trapped cell (48 vertices
+outside) from a healed one (10) more clearly than the width does (0.0105 above W0).
+
+## 8. Expectations of Section 4 against the results
+
+| | Expectation | Result |
+|---|---|---|
+| 1 | traps from 76 tiles on, share rising, depth 2 | held |
+| 2 | time near N^1 sweeps; moves near N^1.5 | N^1.08; local exponent 1.83 falling to 1.54 |
+| 3 | odd-mode times near 100, 245, 840; slope 2 | 102, 254, 663; slope 1.87(8) (two errors below 2) |
+| 4 | best beta rising by about 0.5 per factor 2.7 in size | from 3 to 4 between 76 and 3,571 tiles (predicted 1.9; the minimum is flat) |
+| 5 | time is needed at the cold end, not at the peak | not supported; no difference seen |
+| 6 | no memory after full damage | held |
+| 7 | heat bath: same traps, times 1 to 2 times longer | held |
+
+## 9. Open after M6
+
+* What local arrangement makes a trap; whether the stuck share tends to one (it rises by
+  about 0.1 per factor 2.6 in size up to 3,571 tiles).
+* The end-set count of record 3.9 item 5.
+* Whether the growth of the healing time is N with a logarithm or a power above 1; M6 has
+  five sizes and a holding temperature that changes with size.
+* Fixed outlines, pores and pins: M7. The compiled sampler does not have them.
+* Sources read only as text extracts [X] (Kirkpatrick, Gelatt and Vecchi 1983; Hajek 1985)
+  must be read on the page before the paper cites them.

@@ -1,0 +1,45 @@
+M6, readings made after the exit test (no pass/fail)
+
+1. Escape from traps at fixed temperature: runs above energy 2 after the cut, time constant of their wait
+    76 tiles, beta 3.0: 16 of 200 runs above energy 2 after 60 sweeps, 15 of them heal before 608; time constant 107(28) sweeps
+    76 tiles, beta 3.5: 16 of 200 runs above energy 2 after 60 sweeps, 16 of them heal before 608; time constant 152(38) sweeps
+    76 tiles, beta 4.0: 30 of 200 runs above energy 2 after 60 sweeps, 14 of them heal before 608; time constant 891(238) sweeps
+    76 tiles, beta 4.5: 31 of 200 runs above energy 2 after 60 sweeps, 6 of them heal before 608; time constant 2594(1059) sweeps
+    76 tiles, beta 5.0: 31 of 200 runs above energy 2 after 60 sweeps, 3 of them heal before 608; time constant 5398(3116) sweeps
+   199 tiles, beta 3.0: 11 of 200 runs above energy 2 after 150 sweeps, 11 of them heal before 1592; time constant 111(34) sweeps
+   199 tiles, beta 3.5: 26 of 200 runs above energy 2 after 150 sweeps, 26 of them heal before 1592; time constant 225(44) sweeps
+   199 tiles, beta 4.0: 37 of 200 runs above energy 2 after 150 sweeps, 34 of them heal before 1592; time constant 502(86) sweeps
+   199 tiles, beta 4.5: 34 of 200 runs above energy 2 after 150 sweeps, 19 of them heal before 1592; time constant 1764(405) sweeps
+   199 tiles, beta 5.0: 39 of 200 runs above energy 2 after 150 sweeps, 11 of them heal before 1592; time constant 4297(1296) sweeps
+  odd-mode times of part 2 (76 tiles): beta 3.0: 102(6); beta 3.5: 254(10); beta 4.0: 663(35)
+
+2. Published schedule: share at energy 2 when the beta = 4 step ends, against exp(-mean excess / 2)
+  tj2000_76    : 196/200 = 0.980; exp(-excess/2) = 0.980; excess 0.04 = 1.57 N exp(-8)
+  tj2000_199   : 192/200 = 0.960; exp(-excess/2) = 0.961; excess 0.08 = 1.20 N exp(-8)
+  tj2000_521   : 153/200 = 0.765; exp(-excess/2) = 0.763; excess 0.54 = 3.09 N exp(-8)
+  tj2000_1364  : 65/200 = 0.325; exp(-excess/2) = 0.323; excess 2.26 = 4.94 N exp(-8)
+  tj2000_3571  : 4/100 = 0.040; exp(-excess/2) = 0.034; excess 6.76 = 5.64 N exp(-8)
+  tj22000_76   : 99/100 = 0.990; exp(-excess/2) = 0.990; excess 0.02 = 0.78 N exp(-8)
+  tj22000_521  : 77/100 = 0.770; exp(-excess/2) = 0.763; excess 0.54 = 3.09 N exp(-8)
+  tj22000_3571 : 2/24 = 0.083; exp(-excess/2) = 0.042; excess 6.33 = 5.29 N exp(-8)
+
+3. Healed zero-temperature quenches: mean accepted moves and local exponent between neighbouring sizes
+     29 tiles:      17.3 moves over 400 healed runs
+     76 tiles:     100.8 moves over 352 healed runs; local exponent 1.83
+    199 tiles:     517.4 moves over 311 healed runs; local exponent 1.70
+    521 tiles:    2448.9 moves over 236 healed runs; local exponent 1.62
+   1364 tiles:   11308.5 moves over 184 healed runs; local exponent 1.59
+   3571 tiles:   49569.5 moves over 70 healed runs; local exponent 1.54
+
+5. End sets of healed zero-temperature quenches on 521 tiles, new seeds (m6/after/...)
+  scrambled from the ideal cell: healed 726 of 1200; end set A / B / neither: 337 / 389 / 0
+  scrambled from the turned cell: healed 725 of 1200; end set A / B / neither: 379 / 346 / 0
+  together: A 716, B 735; A minus half, in standard errors: -0.50
+
+6. Memory of the start through the scrambling at beta = 0 on 521 tiles (4000 runs from the ideal cell)
+  after    0 N sweeps: odd (1,0) +0.9723(0.0000); odd (0,1) +0.9998(0.0000); mean index - 2.5 +0.0029(0.0000)
+  after 0.25 N sweeps: odd (1,0) +0.0055(0.0112); odd (0,1) +0.0067(0.0111); mean index - 2.5 -0.0003(0.0007)
+  after  0.5 N sweeps: odd (1,0) +0.0115(0.0111); odd (0,1) +0.0219(0.0113); mean index - 2.5 +0.0008(0.0006)
+  after    1 N sweeps: odd (1,0) +0.0140(0.0113); odd (0,1) -0.0101(0.0112); mean index - 2.5 +0.0004(0.0006)
+  after    2 N sweeps: odd (1,0) +0.0033(0.0111); odd (0,1) -0.0201(0.0111); mean index - 2.5 +0.0017(0.0006)
+  after    4 N sweeps: odd (1,0) +0.0142(0.0112); odd (0,1) -0.0217(0.0112); mean index - 2.5 -0.0005(0.0006)

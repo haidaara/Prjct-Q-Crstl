@@ -183,3 +183,205 @@ intervals (6.1, on five). The other lines test the method and the points of the 
 
 It stays failed in the record. A cause is looked for and written down; a second outcome may
 be added beside it, labelled as made after the result.
+
+## 3. Record of the production run (11 December 2026)
+
+Protocol commit `55b1ba2`; production started after it. 41,424 runs, 8.3 core-hours, stored
+under `data/m6/runs` (not in git). Log: `logs/exit_test.log`; numbers: `logs/results.json`;
+figures: `figures/`. Command: `python scripts/m6/production.py p1 p2 p3 p6 p7 p8 p4 p5`,
+then `python scripts/m6/exit_test.py`.
+
+**Result: 41 of 41 lines pass as committed.** (Section 2 has 19 numbered criteria; several
+are one line per size or per kind of schedule, which makes 41 printed lines.) No amendment
+was made after the protocol commit.
+
+### 3.1 Part 1: traps
+
+| tiles | runs | stuck above energy 2 | share [95%] | stop at energy | healed: median sweeps | healed: mean accepted moves | end set A / B |
+|---|---|---|---|---|---|---|---|
+| 29 | 400 | 0 | 0.000 [0.000, 0.010] | | 2.7 | 17(1) | 186 / 214 |
+| 76 | 400 | 48 | 0.120 [0.092, 0.156] | 4: 29, 6: 19 | 9.5 | 101(2) | 177 / 175 |
+| 199 | 400 | 89 | 0.223 [0.184, 0.266] | 4 to 14 | 27.6 | 517(9) | 152 / 159 |
+| 521 | 400 | 164 | 0.410 [0.363, 0.459] | 4 to 34 | 80.3 | 2,449(40) | 98 / 138 |
+| 1,364 | 400 | 216 | 0.540 [0.491, 0.588] | 4 to 54 | 218.8 | 11,308(179) | 89 / 95 |
+| 3,571 | 200 | 130 | 0.650 [0.582, 0.713] | 4 to 66 | 640.9 | 49,570(1,010) | 31 / 39 |
+
+* 1.1 PASS: 400 of 400 on 29 tiles. 1.2 PASS: 48 of 400 against M5's 3 of 20, p = 0.73.
+* 1.3 PASS: all 48 stuck runs on 76 tiles are decided, and all 48 are traps. Plateaus: 8
+  states at energy 4 (29 runs), 32 states at energy 6 (19 runs).
+* 1.4 PASS: 48 of 48 traps have a way down that climbs by 2 at most.
+* 1.5 PASS on 76, 199, 521 tiles (p = 0.96, 0.73, 0.011); no healed run on any size ends
+  outside the two sets. The 521-tile split, 98 against 138, is the least even; it passes
+  the committed bound and is noted here.
+* Reported: 199 tiles: 87 of 89 stuck runs are traps, 2 undecided (plateau above 20,000
+  states); plateau sizes 112 (energy 4), 1,792 (6), 200 (8), 288 and 6,896 (10), 19,968
+  (14). 521 tiles: 19 of the first 40 are traps (all on a plateau of 1,344 states at
+  energy 4), 21 undecided. No stuck run on any size had a lowering flip on its plateau.
+* Reported: healed runs, five sizes: mean time grows as N^1.082(10) in sweeps (chi-square
+  1.3 on 3), mean accepted moves as N^1.606(7) (chi-square 21 on 3: not a single power).
+
+### 3.2 Part 2: odd mode on 76 tiles
+
+| beta | set indicator | torus (1,0) | torus (0,1) | mean index | References thread |
+|---|---|---|---|---|---|
+| 3 | 102(6) | 103(5) | 101(6) | 106(8) | 95 |
+| 3.5 | 254(10) | 259(11) | 252(10) | 256(12) | 241 |
+| 4 | 663(35) | 658(35) | 662(41) | 639(36) | 744 |
+
+Sweeps; 2,000 starts in each half-turn image. 2.1 PASS (largest difference 0.4 errors; the
+quantities share their chains, so this is a loose test). 2.2 PASS. Slope of ln(time)
+against beta: 1.87(8). Amplitudes: set indicator 0.88 to 1.00, torus quantities 0.60 to
+0.64, mean index 0.012 to 0.014.
+
+### 3.3 Part 3: holding temperature
+
+Median sweeps to energy 2 (share healed within 8 N sweeps where below 1):
+
+| beta | 76 | 199 | 521 | 1,364 | 3,571 |
+|---|---|---|---|---|---|
+| 2 | 12.5 | 68.1 | none (5/200) | none (0/200) | none (0/100) |
+| 2.5 | 11.2 | 42.9 | 251 | none (0/200) | none (0/100) |
+| 3 | **10.2** (199/200) | **36.4** | 127 | 1,058 | none (0/100) |
+| 3.5 | 10.5 | 32.7 | **125** | **346** | 3,955 (99/100) |
+| 4 | 11.0 (184/200) | 31.3 (197/200) | 108 | 387 | **1,156** |
+| 4.5 | 10.7 (175/200) | 33.6 (185/200) | 110 (194/200) | 411 | 1,316 |
+| 5 | 10.2 (172/200) | 31.0 (172/200) | 115 (173/200) | 561 (193/200) | 1,857 |
+
+Bold: the holding temperature chosen from the pilot. 3.1 PASS on all five sizes (ratios to
+the best median 1.00, 1.17, 1.15, 1.00, 1.00). The median hides the cold side's cost, which
+is in the tail: the time by which nine runs in ten have healed is 29, 27, 425, not reached,
+not reached sweeps on 76 tiles at beta 3, 3.5, 4, 4.5, 5 (log for all sizes).
+
+### 3.4 Part 4: cooling rate
+
+Linear in beta, then 2 N sweeps at zero temperature. Mean mismatches left above 2 / share
+healed:
+
+| length (N sweeps) | 76 | 521 | 1,364 | 3,571 |
+|---|---|---|---|---|
+| 1/16 | 0.300(46) / 0.890 | 1.45(16) / 0.680 | 3.19(30) / 0.575 | 6.98(92) / 0.41 |
+| 1/4 | 0.225(37) / 0.907 | 0.340(50) / 0.875 | 0.500(64) / 0.835 | 0.340(86) / 0.85 |
+| 1 | 0.020(10) / 0.990 | 0.050(16) / 0.975 | 0.060(18) / 0.973 | 0.060(34) / 0.97 |
+| 4 | 0.005(5) / 0.998 | 0.010(7) / 0.995 | 0.000 / 1.000 | 0.020(20) / 0.99 |
+| 16 | 0.000 / 1.000 | 0.000 / 1.000 | 0.015(9) / 0.993 | 0.000 / 1.00 |
+
+* 4.1 PASS: 400/400 [0.990, 1.000], 400/400 [0.990, 1.000], 397/400 [0.978, 0.997],
+  100/100 [0.963, 1.000] on 76, 521, 1,364, 3,571 tiles.
+* 4.2 PASS for all ten curves (linear in beta on four sizes, linear in T and geometric in
+  T on three; tables in the log). Linear in T is the weakest kind at equal length (1,364
+  tiles, 4 N sweeps: 186 of 200 healed against 400 of 400 and 198 of 200).
+* Reported, N sweeps in all: half of the time at the specific-heat peak against half at the
+  three coldest steps against evenly spread: healed 396, 388, 390 of 400 on 521 tiles and
+  384, 393, 389 of 400 on 1,364 tiles. No difference beyond two standard errors, and the
+  two sizes point in opposite directions.
+
+### 3.5 Part 5: the published schedule
+
+| tiles | sweeps per step | reached energy 2 at some attempt | at energy 2 when the beta = 4 step ends | mean excess there |
+|---|---|---|---|---|
+| 76 | 2,000 | 200/200 | 196/200 | 0.04 |
+| 199 | 2,000 | 200/200 | 192/200 | 0.08 |
+| 521 | 2,000 | 200/200 | 153/200 | 0.54 |
+| 1,364 | 2,000 | 200/200 | 65/200 | 2.26 |
+| 3,571 | 2,000 | 99/100 [0.946, 0.998] | 4/100 | 6.76 |
+| 76 | 22,000 | 100/100 | 99/100 | 0.02 |
+| 521 | 22,000 | 100/100 | 77/100 | 0.54 |
+| 3,571 | 22,000 | 24/24 | 2/24 | 6.33 |
+
+5.1 PASS, 5.2 PASS. Both criteria are about *reaching* energy 2, as committed. The last two
+columns show what the criteria do not: at beta = 4 a large cell reaches energy 2 and leaves
+it again.
+
+### 3.6 Part 6: damage and healing
+
+| damage | 76 | 199 | 521 | 1,364 | 3,571 |
+|---|---|---|---|---|---|
+| whole cell, beta 0 | 11.6 [10.4, 12.7] | 32.0 [29.7, 35.6] | 125 [112, 139] | 398 [358, 420] | 1,167 [1,042, 1,303] |
+| whole cell, beta 1 | 4.7 [3.9, 5.4] | | 81.0 [70.2, 89.5] | 296 [263, 322] | |
+| whole cell, beta 2 | 0.5 [0.1, 0.9] | | 49.8 [43.0, 56.6] | 216 [201, 240] | |
+| disc of 10%, beta 0 | | | 46.3 [40.1, 55.1] | 175 [156, 193] | |
+| disc of 30%, beta 0 | | | 75.1 [68.7, 83.0] | 252 [237, 268] | |
+
+Median healing time in sweeps with its 95% interval. All runs healed within 8 N sweeps but
+one (76 tiles). 6.1 PASS. 6.2 PASS (smallest p = 0.148). 6.3 PASS on the three sizes.
+Reported: median after full damage grows as N^1.227(17) (chi-square 10.8 on 3; the holding
+temperature differs between sizes, so this is not one law), accepted moves as N^1.600(17).
+
+### 3.7 Part 7: heat bath
+
+| | heat bath | Metropolis |
+|---|---|---|
+| quench, 76 tiles: stuck | 62/400 | 48/400 (difference 1.4 errors) |
+| quench, 76 tiles: median time of healed runs | 13.2 | 9.5, ratio 1.39 [1.26, 1.55] |
+| quench, 521 tiles: stuck | 166/400 | 164/400 |
+| quench, 521 tiles: median time of healed runs | 141.4 | 80.3, ratio 1.76 [1.61, 1.92] |
+| 521 tiles, linear in beta, N/4, N, 4 N sweeps: healed | 303, 383, 397 of 400 | 350, 390, 398 of 400 |
+| 521 tiles held at beta 3.5: median | 183 [168, 217] | 125 [110, 139] |
+
+7.1 PASS on both sizes.
+
+### 3.8 Part 8: order against time (1,364 tiles)
+
+8.1 PASS: healed runs after 'hold' have width 0.83528(3) against W0 = 0.83531(8), -0.4
+errors. Healed runs of the other two protocols: 0.83521(4) (quench, 100 runs) and
+0.83530(4) (cool, 199 runs). 8.2 PASS three times (largest deviation 2.4, 2.7, 2.7
+standard errors). Healed runs keep 9.4(4), 9.7(4), 10.5(5) vertices outside the window
+placed at the mean: the lowest tilings are not the ideal tiling. Quenches as a whole end
+with 4.0(5) mismatches above 2, width 0.0105(14) above W0 and 48(3) vertices outside.
+
+### 3.9 Readings made after the exit test (no criteria; `scripts/m6/after_the_fact.py`)
+
+1. **Escape from traps against the odd-mode time.** Runs of part 3 still above energy 2
+   after 60 sweeps (76 tiles) or 150 sweeps (199 tiles) wait further with a time constant
+   of 107(28), 152(38), 891(238), 2,594(1,059), 5,398(3,116) sweeps at beta 3 to 5 on 76
+   tiles and 111(34), 225(44), 502(86), 1,764(405), 4,297(1,296) on 199. The odd-mode
+   times of part 2 are 102(6), 254(10), 663(35). Same order, same growth by about exp(2)
+   per unit of beta.
+2. **Thermal mismatches at beta = 4 come as independent pairs.** The share of runs standing
+   at energy 2 when the published schedule ends equals exp(-excess/2) on every cell: 0.980
+   against 0.980, 0.960 / 0.961, 0.765 / 0.763, 0.325 / 0.323, 0.040 / 0.034.
+3. **Accepted moves of healed quenches.** Local exponent between neighbouring sizes: 1.83,
+   1.70, 1.62, 1.59, 1.54 (29 to 3,571 tiles): falling towards the 1.5 of Bodini and
+   co-workers, not settled at it. Only healed runs are counted, and their share falls with
+   size.
+4. `scripts/m6/trap_anatomy.py`: in none of the trap states on 76 tiles does a hexagon whose
+   flip is forbidden by the four index levels touch a mismatch (0 forbidden hexagons in
+   the final states of all 48 stuck runs). The traps are not held by the index rule.
+
+### 3.10 An incident during production
+
+While production was still running part 4, the exit-test script was started on parts 3, 6
+and 7. Its part 7 reads part 4, and the script runs whatever it does not find stored, so
+for some minutes two programs ran the same part-4 conditions and both appended to the
+store. It was stopped by hand. 4,030 runs were stored twice; all 4,030 pairs are identical
+in every stored number except the wall-clock seconds. The loader keeps one line per seed,
+so every condition has exactly its planned number of runs (41,424 in all). No result
+depends on it; it is an unplanned test that a run is fixed by its seed.
+
+5. **The uneven end sets on 521 tiles, followed up with new seeds** (`after_the_fact.py
+   sets memory`). 1,200 more quenches scrambled from the ideal cell: healed runs end in A /
+   B 337 / 389. 1,200 scrambled from the half-turn image: 379 / 346. Together 716 / 735:
+   even. But counted as "same image as the start" against "the other image", with the
+   production runs added: 781 against 906, three standard errors, in the direction *away*
+   from the start. A direct test finds no memory: the odd torus quantities of 4,000 runs
+   from the ideal cell average +0.006(11), +0.014(11), +0.014(11) and +0.007(11),
+   -0.010(11), -0.022(11) after N/4, N, 4 N sweeps at beta = 0 (start: +0.97, +1.00). This
+   count was put together after seeing the numbers, so three standard errors overstate it.
+   It is left open and handed to the reviewers; the hot start of M6 is max(200, N) sweeps.
+
+## 4. Amendments
+
+None after the protocol commit. Changes made before it (thresholds of 4.1 after the dry
+run, 1.3 restricted to 76 tiles, caps of the plateau listing, the like-for-like length of
+the heat-bath schedules) are described in Section 2 and in the commit message of `55b1ba2`.
+
+Known weak points, for the reviewers:
+
+* 4.1's thresholds were set after seeing the dry run (pilot seeds). The production numbers
+  would also pass the first thresholds (0.95 on three sizes, 0.90 on the largest).
+* 5.1 and 5.2 test "reaches energy 2", which is the weaker reading of the paper's sentence.
+* 2.1 compares quantities measured on the same runs.
+* The 521-tile end-set split (98 / 138, p = 0.011) passes a bound of 0.001 chosen for three
+  tests. Followed up in 3.9 item 5: not explained, left open.
+* The trap listing is complete only on 76 tiles; on 199 two runs and on 521 twenty-one of
+  forty are undecided.
