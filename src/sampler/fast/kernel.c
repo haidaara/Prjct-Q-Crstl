@@ -228,3 +228,54 @@ int qc_flippable(int n, const int32_t *nb, const int32_t *idx) {
     }
     return count;
 }
+
+/* M6.  The general run: the moves of qc_run, attempt by attempt, with three additions.
+ *
+ * 1. Stop at a target.  The run ends after the attempt that brings the energy to `target` or
+ *    below (at once if it is there already), or after `attempts` attempts.  It returns the
+ *    number of attempts made, so a first-passage time is read at the flip where it happens.
+ *    A target below any possible energy (the caller passes a large negative number) never
+ *    stops the run.
+ * 2. A full acceptance table.  table[25 z + 12 + d] is the probability of accepting a move
+ *    of energy change d (-12..12) picked at a vertex of zone z.  Metropolis has 1 for d <= 0
+ *    and exp(-beta d) for d > 0; heat bath (Glauber) has 1 / (1 + exp(beta d)).
+ * 3. Zones.  zone[v] (0 .. zones-1) chooses the row of the table by the picked vertex, so
+ *    parts of the cell can be held at different temperatures (damage of a region in M6,
+ *    a moving front later).  A vertex keeps its slot, and with it its zone, when it flips.
+ *
+ * Streams: one number of the pick stream per attempt; one number of the accept stream when
+ * the move costs energy (as qc_run does, also at beta = 0) or its acceptance probability is
+ * below 1.  With one zone and the Metropolis table the moves and the use of both streams are
+ * those of qc_run exactly (tested). */
+long long qc_run_general(int n, int32_t *nb, int32_t *idx, int32_t *coord, const int32_t *zone,
+                         const double *table, long long attempts, uint64_t *pick, uint64_t *acc,
+                         long long *counts, long long *energy, long long target) {
+    const uint64_t un = (uint64_t)n;
+    const uint64_t limit = (UINT64_MAX / un) * un;
+    Hexagon h;
+    long long e = *energy, t = 0;
+    while (t < attempts && e > target) {
+        t++;
+        int c = (int)below(pick, un, limit);
+        int status = hexagon_at(nb, idx, c, &h);
+        if (status) { counts[status]++; continue; }
+        int delta = flip_and_cost(nb, idx, coord, c, &h);
+        int d = delta < -12 ? -12 : (delta > 12 ? 12 : delta);
+        double p = table[25 * zone[c] + 12 + d];
+        int go = 1;
+        if (delta > 0 || p < 1.0) {
+            double u = (double)(next(acc) >> 11) * (1.0 / 9007199254740992.0);
+            go = u < p;
+        }
+        if (go) {
+            e += delta;
+            counts[0]++;
+            counts[4 + 12 + d]++;
+        } else {
+            undo_flip(nb, idx, coord, c, &h);
+            counts[1]++;
+        }
+    }
+    *energy = e;
+    return t;
+}
