@@ -1,13 +1,15 @@
 """Record the demonstration run that the lab preview replays (no Python needed to watch it).
 
-Cell of 199 tiles in its lowest state (2 mismatches). Three moves by hand first:
+Cell of 199 tiles in its lowest state (2 mismatches, every point inside its window, sharp
+diffraction spots). Two moves by hand first:
 1. a flip that costs +2 (two new mismatches appear),
 2. a flip next to it that costs nothing (one mismatch moves on: the free walk of a defect,
    Janot pp. 312-313). This second flip is CHOSEN to be free: not every neighbouring flip is.
    On the reference tiling, of the long-short neighbours across a single-arrow edge, 1,172 keep
    the energy and 730 cost 2 more (counted on 9 Dec; References, brain map 15);
-then Monte Carlo trials at T = 1.0 and a short stretch at T = 0.4. Every decision is the
-engine's (src/lab/session.py).
+then Monte Carlo trials: a stretch at T = 2.5 (the tiling disorders, points leave their windows,
+the spots fade), then T = 0.4 (it partly heals). Every decision is the engine's
+(src/lab/session.py), and the L2 panels are recorded at 30 moments (src/lab/panels.py).
 
     python lab-studio/tools/record_demo.py [--out lab-studio/runs/demo-cell-199.json]
 """
@@ -35,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=str(LAB / "runs" / "demo-cell-199.json"))
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--keyframes", type=int, default=30)
     args = parser.parse_args()
     lab = LabSession(open_source("cell-199", ROOT), name="cell-199", seed=args.seed, temperature=1.0)
     st = lab.state
@@ -57,13 +60,18 @@ def main():
             break
     else:
         raise SystemExit("No +2 flip with a free neighbour found.")
-    lab.trials_batch(2400, temperature=1.0)
-    lab.trials_batch(900, temperature=0.4)
+    lab.trials_batch(2400, temperature=2.5)
+    lab.trials_batch(2400, temperature=0.4)
     run = lab.run_record(provenance(seeds=[args.seed], model="four-level, lab teaching sampler",
-                                    note="demonstration run for the lab preview (record_demo.py)"))
+                                    note="demonstration run for the lab preview (record_demo.py)"),
+                         keyframes=args.keyframes)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(run, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(run['events'])} events, final energy {lab.energy}, tally {dict(lab.tally)} -> {args.out}")
+    print(f"{len(run['events'])} events, final energy {lab.energy}, tally {dict(lab.tally)}, "
+          f"{len(run['panels'])} panel keyframes -> {args.out}")
+    for p in run["panels"]:
+        print(f"  move {p['n'] + 1:5d}: outside {p['perp']['outside']:3d}, W2 {p['perp']['W2']:.4f}, "
+              f"peak 4 {p['diffraction']['tracked'][3]['height']:.4f}")
 
 
 if __name__ == "__main__":
