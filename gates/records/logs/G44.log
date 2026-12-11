@@ -1,0 +1,21 @@
+  K1: caught by tests/m7 (1 failed, 1 passed in 1.51s)
+  K2: caught by tests/m7 (1 failed, 9 passed in 1.76s)
+  K3: caught by tests/m7 (1 failed, 6 passed in 1.65s)
+  K4: caught by tests/m7 (1 failed in 1.45s)
+  K5: NOT caught by tests/m7 pass (26 passed in 7.49s); G42/G43 smoke pass
+  K6: caught by tests/m7 (1 failed, 15 passed in 3.52s)
+  O1: caught by tests/m7 (1 failed, 6 passed in 1.32s)
+  O2: NOT caught by tests/m7 pass (26 passed in 6.87s); G42/G43 smoke pass
+  O3: NOT caught by tests/m7 pass (26 passed in 6.78s); G42/G43 smoke pass
+  O4: caught by tests/m7 (1 failed, 22 passed in 3.26s)
+[FAIL] A every broken copy caught: K1: caught (tests/m7 (1 failed, 1 passed in 1.51s)); K2: caught (tests/m7 (1 failed, 9 passed in 1.76s)); K3: caught (tests/m7 (1 failed, 6 passed in 1.65s)); K4: caught (tests/m7 (1 failed in 1.45s)); K5: SURVIVED (tests/m7 pass (26 passed in 7.49s); G42/G43 smoke pass); K6: caught (tests/m7 (1 failed, 15 passed in 3.52s)); O1: caught (tests/m7 (1 failed, 6 passed in 1.32s)); O2: SURVIVED (tests/m7 pass (26 passed in 6.87s); G42/G43 smoke pass); O3: SURVIVED (tests/m7 pass (26 passed in 6.78s); G42/G43 smoke pass); O4: caught (tests/m7 (1 failed, 22 passed in 3.26s))
+  finding S2: mutant K5 (src/sampler/fast/kernel_open.c: wait = 1.0 + floor(log(u) / log1p(-q)); -> wait = floor(log(u) / log1p(-q));) passes the M7 unit tests and the G42/G43 smoke walks
+  finding S2: mutant O2 (src/lattice/obstacles.py: hit = inside(shape, centres, state.periods) & ~taken -> hit = inside(shape, centres, state.periods) & ~np.array([not) passes the M7 unit tests and the G42/G43 smoke walks
+  finding S2: mutant O3 (src/measures/ribbons.py: total += (d + 1) // 2 -> total += d // 2) passes the M7 unit tests and the G42/G43 smoke walks
+  rerun damage_patch_pin: 100 runs, differing keys []
+  rerun damage_pin_4s: 100 runs, differing keys []
+  rerun damage_pin_m: 100 runs, differing keys []
+  rerun damage_pore_ell: 100 runs, differing keys []
+  rerun damage_pore_m: 100 runs, differing keys []
+[pass] B 5% rerun equals the M7 exit-test numbers: layouts ['patch_pin', 'pin_4s', 'pin_m', 'pore_ell', 'pore_m'], 500 runs; differing: none
+G44 FAILED: 1 of 2 lines, 3 findings, 248.0 s
