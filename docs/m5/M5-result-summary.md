@@ -17,6 +17,9 @@ Where things are: protocol and record `docs/m5/exit-test.md`; thesis-style note
   from the width, a misreading of the paper fixed in the protocol. With the zero-temperature
   value (average over all lowest tilings) the same chains agree with Fig. 22 at 13 of 13
   temperatures. Found after the fact by both reviewers; the line stays failed.
+* Addendum asked by the Master plan thread (9,349 tiles at beta 2.5, 3, 3.5; protocol first):
+  12 of 16 lines, four left failed (chain length at two temperatures; six-cell against
+  five-cell fit at two). Answer by its rule: the product is still rising, as in Fig. 22.
 * Error-tool calibration (a condition of the plan, not part of the exit test): 6 of 8 lines
   with the final tool; the M4 line that had failed (windowed time 5% low on the patch) passes.
 * The plan's three conditions before production were met first: plateau rule recalibrated on
@@ -48,21 +51,22 @@ Where things are: protocol and record `docs/m5/exit-test.md`; thesis-style note
    same chains under the same criterion agree at 13 of 13 temperatures (0.707, 0.784, 0.848,
    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),
    1.002(90), 1.10(30), 1.10(40)). The line stays failed as committed.
-3. Low temperature: with the right subtraction the width grows with the size on all five
-   cells down to beta = 3.5, and slope times exp(2 beta) levels off at 0.93 to 0.95 (systematic
-   0.03; the line in ln N is still rejected by chi-square). Wave by wave, K exp(-2 beta) is
-   independent of the temperature from beta = 2 to 3.5 and falls with the size (0.42, 0.31,
-   0.25, 0.21, 0.18 from 76 to 3,571 tiles at beta = 3). No sign of locking in the four-level
-   model up to 3,571 tiles; this does not test Strandburg and Dressel's different model. Open:
-   whether the growth is logarithmic at beta of 3 and more (9,349 and 24,476 tiles).
+3. Low temperature (with the addendum, `docs/m5/addendum-9349.md`, a 9,349-tile cell under
+   its own protocol): the width grows with the size on all six cells down to beta = 3.5. From
+   the three largest cells slope times exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at
+   beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1.10. The levelling near 0.94 seen over
+   five cells was made by the small cells and is withdrawn. No sign of locking in the
+   four-level model; nothing new beyond Tang and Jarić's figure except smaller errors. This
+   does not test Strandburg and Dressel's different model.
 4. The odd slow mode of M4 is the position of the whole tiling on a torus in perpendicular
    space; s_b = sin(b . (x - x0/2)) follows the exact slowest mode with correlation 0.87 to
    0.90 (single) and 0.95 to 0.96 (three combined) on 29 tiles, where the mean index gave 0.30.
    Tested on 11 and 29 tiles only.
 5. Fixed-outline patch of 4,406 tiles at beta = 1: 0.14681(11) as a whole, 0.1045 in the outer
    three edge lengths, 0.161 beyond nine. The deficit of the pilot is a rim effect.
-6. Low-temperature energies are below Eq. 6.11 by 0.0006 and 0.0007 at beta = 3 and 3.5, that
-   is 1.2 and 1.4 published errors. The size extrapolation is not clean there (see 3.3 of the record).
+6. Low-temperature energies: the exit test's infinite-size values were below Eq. 6.11 by
+   0.0006 and 0.0007 at beta = 3 and 3.5. The addendum shows this was our extrapolation (the
+   energy is not monotonic in the size); the 9,349-tile cell lies within 0.00015 of Eq. 6.11. The size extrapolation is not clean there (see 3.3 of the record).
 
 ## 2. Computation
 

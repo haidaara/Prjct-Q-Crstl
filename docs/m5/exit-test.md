@@ -336,6 +336,13 @@ tiling's) removes the scatter of 3.7: the three longest waves now agree with eac
 the size at every low temperature (at beta = 3: 0.42, 0.31, 0.25, 0.21, 0.18 from 76 to 3,571
 tiles) and has not converged; Fig. 22 corresponds to 0.145.
 
+**Corrected by the addendum** (`docs/m5/addendum-9349.md`, a 9,349-tile cell run under its
+own protocol): the levelling at 0.93 to 0.95 is made by the small cells. The three largest
+cells give 0.994(11), 1.130(9), 1.150(17) at beta = 2.5, 3, 3.5: still rising, as in
+Fig. 22. The addendum also shows that the infinite-size energies of 3.3 at beta of 2.5 and
+more were too low (the energy is not monotonic in the size there); the new cell lies within
+0.00015 of Eq. 6.11.
+
 **The line of the exit test stays failed as committed.** What failed was our reading of
 "zero-temperature value", fixed in the protocol before the runs, not the sampler and not the
 paper. This is the second outcome of that line, obtained after the result and after a

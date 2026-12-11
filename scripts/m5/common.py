@@ -30,7 +30,7 @@ STORE = ROOT / "data" / "m5" / "chains"
 # Tiles: (P, Q). 304, 684 and 796 are 2 x 2 and 3 x 3 copies of the 76-tile cell and 2 x 2
 # copies of the 199-tile cell (their Fig. 17).
 CELLS = {11: (1, 1), 29: (2, 1), 76: (3, 2), 199: (5, 3), 521: (8, 5), 1364: (13, 8),
-         3571: (21, 13), 304: (6, 4), 684: (9, 6), 796: (10, 6)}
+         3571: (21, 13), 304: (6, 4), 684: (9, 6), 796: (10, 6), 9349: (34, 21)}
 BASIC = (76, 199, 521, 1364, 3571)
 STRAIN_FAMILY = {76: 76, 304: 76, 684: 76, 199: 199, 796: 199, 521: 521, 1364: 1364, 3571: 3571}
 N_MODES = 6      # the six shortest wave vectors of the cell (three stars of two at most)

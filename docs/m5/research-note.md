@@ -307,16 +307,29 @@ fixed size:
 (mean of the three longest waves; errors from 0.002 on the largest cell to 0.1 on the
 smallest at beta = 3.5, `zero_temperature.log`). Fig. 22 corresponds to 0.145 at its plateau.
 
+**One more cell** (`docs/m5/addendum-9349.md`, protocol committed before the runs). The
+9,349-tile cell at beta = 2.5, 3, 3.5 shows that the levelling near 0.94 is made by the small
+cells. Slope times exp(2 beta) from the three largest cells (1,364, 3,571, 9,349), where the
+line in ln N is acceptable: 0.994(11), 1.130(9), 1.150(17), against Fig. 22: 1.00(9),
+1.10(30), 1.10(40). It rises between 2.5 and 3 as their figure does. The thermal stiffness
+of the longest waves of the new cell is K exp(-2 beta) = 0.181, 0.167, 0.165, lower than on
+3,571 tiles (0.187, 0.180, 0.187).
+
+The same cell corrects the energies of Section 7 at low temperature. The energy per tile is
+not monotonic in the size there (beta = 3: 0.01594, 0.01167, 0.01103, 0.01135, 0.01162 from
+199 to 9,349 tiles), so the line in 1/N gave infinite-size values that were too low. The new
+cell lies 0.00015, 0.00012, 0.00003 above Eq. 6.11 at beta = 2.5, 3, 3.5, inside the
+published error of 0.0005. The published fit is right; our "5% and 15% below" is withdrawn.
+
 **Conclusion, with its limits.** In the four-level model the width grows with the size on
-all five cells down to beta = 3.5, at the rate of Tang and Jarić's Fig. 22, and the thermal
-stiffness follows K proportional to exp(2 beta) and falls as the cell grows, where a locked
-phase would show a stiffness growing without bound. No sign of locking up to 3,571 tiles.
-This supports Tang and Jarić for their model. It does not test Strandburg and Dressel, whose
-model is a different one. What remains open: whether the growth is truly logarithmic at
-beta of 3 and more (the wave values have not converged with size: 0.209 to 0.180 between
-1,364 and 3,571 tiles at beta = 3; on cells with one thermal mismatch or fewer the law
-exp(-2 beta) is only the chance of having that mismatch). One run each on 9,349 and 24,476
-tiles would settle it.
+every cell up to 9,349 tiles down to beta = 3.5, at the rate of Tang and Jarić's Fig. 22, and
+the thermal stiffness of the longest waves falls as the cell grows, where a locked phase
+would show a stiffness growing without bound. No sign of locking. This confirms Tang and
+Jarić for their model and adds nothing beyond their figure except smaller errors. It does
+not test Strandburg and Dressel, whose model is a different one. Not decided: whether the
+product levels off above beta = 3, and the limit of the stiffness for an infinite tiling.
+A fit of the width over all cells has a systematic error of at least 0.1 at beta of 3 and
+more; only fits to the largest cells may be quoted.
 
 ## 11. The odd slow mode, found
 
@@ -376,8 +389,8 @@ must be compared ring by ring or in the interior, never as a whole with the bulk
 * Published numbers taken from figures (17, 19, 22) carry our reading error; the comparison
   has no power below it. The exact 29-tile targets are the precision test of the sampler.
 * Size extrapolation against temperature is a straight line in 1/N that the data reject from
-  beta = 1.75 on. Energies at infinite size there are good to about 0.0005, not to the printed
-  statistical errors.
+  beta = 1.75 on, and the 9,349-tile cell shows that it gave values too low by up to 0.0008 at
+  beta of 2.5 and more. The entropy integral inherits a small error from this (not estimated).
 * The low-temperature stiffness and the agreement with Fig. 22 come from an analysis made
   after the results were seen and after the Independent review; the committed line failed.
 * The odd quantity was tested on exact tables of 11 and 29 tiles only.
