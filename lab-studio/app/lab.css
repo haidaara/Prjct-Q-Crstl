@@ -86,3 +86,6 @@ code{font-size:12px}
 .keys{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:#14323a;border:1px solid #3a6670;border-radius:10px;padding:12px 16px;z-index:10;min-width:340px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .keys h2{margin:0 0 8px;font-size:15px}
 .out .shape{font-weight:900;margin-right:3px}
+/* L4: link between the microscope and the annealing console */
+.nav{color:#bfe3da;text-decoration:none;border:1px solid #3a6670;border-radius:6px;padding:4px 10px}
+.nav:hover{background:#25545e}
