@@ -62,6 +62,9 @@ def library():
         lib.qc_run.argtypes = [ctypes.c_int, i32, i32, i32, f64, ctypes.c_longlong, u64, u64, i64,
                                ctypes.c_longlong]
         lib.qc_run.restype = ctypes.c_longlong
+        lib.qc_run_general.argtypes = [ctypes.c_int, i32, i32, i32, i32, f64, ctypes.c_longlong, u64,
+                                       u64, i64, ctypes.POINTER(ctypes.c_longlong), ctypes.c_longlong]
+        lib.qc_run_general.restype = ctypes.c_longlong
         lib.qc_flip.argtypes = [i32, i32, i32, ctypes.c_int, ctypes.c_int]
         lib.qc_flip.restype = ctypes.c_int
         lib.qc_draw.argtypes = [ctypes.c_int, u64, u64, ctypes.c_int, i32, ctypes.c_int, f64]
@@ -90,6 +93,26 @@ def direction(family, sign):
 def stream_seed(seed, name):
     """A 64-bit seed for one named stream of one run, from a hash (as M4's streams do)."""
     return int.from_bytes(hashlib.sha256(f"{seed!r}/{name}".encode()).digest()[:8], "little")
+
+
+def acceptance_table(beta, rule="metropolis"):
+    """Probability of accepting a move of energy change -12 .. 12 (25 numbers)."""
+    beta = float(beta)
+    if beta != beta or beta < 0:
+        raise ValueError(f"beta = {beta} is not a temperature.")
+    out = []
+    for d in range(-MAX_DELTA, MAX_DELTA + 1):
+        if rule == "metropolis":
+            out.append(1.0 if d <= 0 else (0.0 if beta == math.inf else math.exp(-beta * d)))
+        elif rule == "heat_bath":
+            if beta == math.inf:
+                out.append(1.0 if d < 0 else (0.5 if d == 0 else 0.0))
+            else:
+                x = beta * d
+                out.append(1.0 / (1.0 + math.exp(x)) if x < 700 else 0.0)
+        else:
+            raise ValueError(f"Unknown acceptance rule {rule!r}.")
+    return out
 
 
 class FastSampler:
@@ -138,6 +161,7 @@ class FastSampler:
         self._lib.qc_seed(stream_seed(seed, "pick"), self.pick)
         self._lib.qc_seed(stream_seed(seed, "accept"), self.accept)
         self._counts = np.zeros(4 + 2 * MAX_DELTA + 1, dtype=np.int64)
+        self._zone0 = np.zeros(n, dtype=np.int32)
         self.attempts = 0
         self.set_beta(beta)
         # geometry that never changes during a run
@@ -165,6 +189,39 @@ class FastSampler:
 
     def run(self, sweeps):
         self.run_attempts(int(sweeps) * self.n)
+
+    # -- M6: stop at a target energy, other acceptance rules, zones of different temperature
+    def run_general(self, attempts, betas=None, rule="metropolis", zone=None, target=None):
+        """``attempts`` attempts of the same uniform-pick dynamics, with the additions of M6.
+
+        ``target``: stop after the attempt that brings the energy to ``target`` or below; the
+        return value says whether it was reached, and ``attempts`` is then the number of the
+        attempt at which it happened. ``rule``: "metropolis", min(1, exp(-beta dE)), or
+        "heat_bath", 1 / (1 + exp(beta dE)) (a free move is then accepted half the time).
+        ``zone`` (one small integer per vertex slot) and ``betas`` (one beta per zone): the
+        picked vertex decides the temperature of the move. Without them the sampler's own
+        beta is used everywhere. With the defaults the moves are those of ``run_attempts``.
+        """
+        if zone is None:
+            zone = self._zone0
+            betas = [self.beta] if betas is None else betas
+        zone = np.ascontiguousarray(zone, dtype=np.int32)
+        if zone.shape != (self.n,) or zone.min() < 0 or zone.max() >= len(betas):
+            raise ValueError("zone needs one entry per vertex, each below the number of betas.")
+        table = np.ascontiguousarray([acceptance_table(b, rule) for b in betas])
+        e = ctypes.c_longlong(self.energy)
+        floor = -(1 << 62) if target is None else int(target)
+        done = int(self._lib.qc_run_general(self.n, self.nb, self.idx, self.coord, zone, table,
+                                            int(attempts), self.pick, self.accept, self._counts,
+                                            ctypes.byref(e), floor))
+        self.energy = int(e.value)
+        self.attempts += done
+        return target is not None and self.energy <= target
+
+    def run_until(self, target, max_attempts, rule="metropolis"):
+        """Run until the energy is ``target`` or below, at most ``max_attempts`` attempts.
+        True if it was reached; ``attempts`` then is the attempt at which it happened."""
+        return self.run_general(max_attempts, rule=rule, target=target)
 
     def flip_cost(self, slot):
         """Energy change of the flip at vertex slot ``slot`` without doing it; "NOT_THREEFOLD"
@@ -287,4 +344,4 @@ class FastSampler:
         return [surface_power(arrays, q) for q in qs]
 
 
-__all__ = ["FastSampler", "available", "direction", "library", "stream_seed"]
+__all__ = ["FastSampler", "acceptance_table", "available", "direction", "library", "stream_seed"]
