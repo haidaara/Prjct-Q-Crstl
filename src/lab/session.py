@@ -1,24 +1,23 @@
-"""Lab session (stage L1 of the lab studio): one tiling, the moves made on it, and why.
+"""Lab session: one tiling, the moves made on it, and why (stages L1 to L3 of the lab studio).
 
-The lab page only draws. Every number it shows comes from here, computed with the M1 core
-(``src.lattice``) and the M2 violation rule (``src.measures.violations``):
+The lab page only draws. Every number it shows comes from here:
 
-* whether the picked vertex can flip, and if not, why (the five ``FlipStatus`` values);
-* the mismatches on the nine edges of the hexagon before and after the flip;
-* the energy of the four-level model of Tang and Jaric (1990, Sec. VI D): the number of
-  reversed single-arrow pairs, eps_SS = 1 (the other two kinds cannot occur when the four-level
-  rule holds; a state where they do is refused);
-* for a Monte Carlo trial, the Metropolis decision: pick one vertex uniformly among ALL
-  vertices (their Sec. VI A; the reverse move is picked with the same probability 1/N, so the
-  plain acceptance min(1, exp(-dE/T)) is correct, Newman and Barkema Eqs. 2.16-2.17, 3.7), draw
-  a random number only when dE > 0, keep or undo.
+* the M1 core (``src.lattice``) says whether the picked vertex can flip, and if not, why (the
+  five ``FlipStatus`` values), and carries the flip out;
+* the M3 energy (``src.energy.matching_rules``, the four-level model of Tang and Jaric 1990,
+  Sec. VI D: energy = reversed single-arrow pairs, eps_SS = 1) says what a flip costs;
+  ``src.lab.microscope`` lists the twelve edges of the flip so the page can show why;
+* the M4 sampler (``src.sampler.metropolis.MetropolisSampler``, stage L3) makes every Monte
+  Carlo decision: one vertex picked uniformly among ALL vertices (Tang and Jaric Eq. 6.1), a
+  random number drawn only when dE > 0, accepted when it falls below exp(-dE/T). The lab
+  reads the sampler's own record of the attempt (``sampler.last``) and never decides itself.
+  Stages L1 and L2 used a teaching sampler with the same rule; their runs still replay.
 
-This is a teaching sampler, the same rule as the model choice pilot. The validated sampler is
-M4; nothing measured here is a result.
-
-Every move is reported as one event (format ``qlab-events/1``, docs/lab/design.md). The same
-events are what a saved run holds, so a run can be replayed on screen without Python and
-checked in Python with ``replay_run``.
+Every move is reported as one event (format ``qlab-events/3``, docs/lab/design-L3.md). The
+same events are what a saved run holds, so a run can be replayed on screen without Python and
+checked in Python with ``replay_run``. Two speeds: a microscope trial is one full event; a
+movie stretch is one event holding a short row per ACCEPTED flip (a rejected attempt changes
+nothing), with full snapshots (keyframes) every so often so the page can jump in a long run.
 """
 
 from __future__ import annotations
@@ -28,17 +27,29 @@ import math
 import random
 from collections import Counter
 
+from ..energy.matching_rules import MatchingRuleEnergy
 from ..lattice.state import E_PAR, FlipStatus, TilingState, project
 from ..measures.violations import arrow_on_edge, tile_bit, violation_census
-from .panels import all_arrows, panels, tile_arrows
+from ..sampler.metropolis import INF, MetropolisSampler, acceptance
+from .microscope import (MismatchNames, changes_of, check_strip, hexagon_edges, movie_row,
+                         strip_delta, tiles_after)
+from .panels import POLY_EDGES, all_arrows, panels, tile_arrows
 
-# Version 2 (stage L2) adds the arrows of every tile to the snapshot, the arrows of the three
-# moved tiles to each flip event, and keyframes of the L2 panels to a run. Version 1 runs
-# (stage L1) still replay.
-EVENT_FORMAT = "qlab-events/2"
-SNAPSHOT_FORMAT = "qlab-snapshot/2"
-RUN_FORMAT = "qlab-run/2"
-RUN_FORMATS = ("qlab-run/1", "qlab-run/2")
+# Version 3 (stage L3): the M4 sampler decides; trial events carry the twelve-edge strip, the
+# attempt number and the mismatch names, and no stored sentence (the page writes it from the
+# numbers with the template WHY_TEMPLATE); new kinds "set-T", "movie" and "keyframe".
+# Version 2 (stage L2) added arrows and panel keyframes. Versions 1 and 2 still replay.
+EVENT_FORMAT = "qlab-events/3"
+SNAPSHOT_FORMAT = "qlab-snapshot/3"
+RUN_FORMAT = "qlab-run/3"
+RUN_FORMATS = ("qlab-run/1", "qlab-run/2", "qlab-run/3")
+WHY_TEMPLATE = "qlab-why/1"
+MOVE_KINDS = ("trial", "click", "undo", "redo")
+KINDS = MOVE_KINDS + ("set-T", "movie", "keyframe")
+# Names kept for stages L4 to L6 (pins, pores, the damage brush, the growth front). Their
+# contents are fixed in those stages; until then a reader refuses them, as it refuses any kind
+# it does not know, instead of skipping it.
+RESERVED_KINDS = ("pin", "pore", "brush", "front")
 
 DONE = FlipStatus.DONE
 
@@ -120,12 +131,14 @@ def _edge_json(edge):
     return [list(edge[0]), edge[1]]
 
 
-# ---------------------------------------------------------------------- explanations
+# ---------------------------------------------------------------------- refusals
 STATUS_CODE = {s.name: int(s) for s in FlipStatus}
+OUTCOME_OF = {"ACCEPTED": "accepted", "THERMAL": "rejected"}
 
 
 def why_refused(state, c, status, plan):
-    """One sentence on why the vertex c cannot flip (status is not DONE)."""
+    """One sentence on why the vertex c cannot flip (status is not DONE). Kept for the replay
+    of version 1 and 2 runs, which stored their sentence; version 3 events store none."""
     n = len(state.vert_tiles[c])
     if status is FlipStatus.NOT_THREEFOLD:
         return (f"{n} tiles meet at this vertex. A flip needs exactly three tiles closing up a "
@@ -143,33 +156,33 @@ def why_refused(state, c, status, plan):
     raise ValueError(status)
 
 
-def why_flip(ev):
-    """One sentence on the decision for a flip that is geometrically allowed."""
-    d, a, b = ev["dE"], len(ev["mismatch_before"]), len(ev["mismatch_after"])
-    counted = (f"On the nine edges of the hexagon the mismatches go from {a} to {b}, "
-               + (f"so the energy changes by {d:+d}." if d else
-                  "so the energy does not change: the mismatch has only moved."))
-    if ev["kind"] == "click":
-        return "You flipped it by hand (no Monte Carlo test). " + counted
-    if ev["kind"] == "undo":
-        return "Undo: this flip takes back your last flip (no Monte Carlo test). " + counted
-    if ev["kind"] == "redo":
-        return "Redo: this flip makes again the flip you took back (no Monte Carlo test). " + counted
-    if d <= 0:
-        return counted + " The energy does not rise, so Metropolis always accepts."
-    p, r = ev["p_accept"], ev["draw"]
-    if ev["outcome"] == "accepted":
-        return (counted + f" It costs energy: accepted only with probability exp(-{d}/T) = {p:.4f}. "
-                f"The random number {r:.4f} is below it, so the flip is kept.")
-    return (counted + f" It costs energy: accepted only with probability exp(-{d}/T) = {p:.4f}. "
-            f"The random number {r:.4f} is not below it, so the flip is undone.")
+def beta_of(temperature):
+    t = float(temperature)
+    if t != t or t < 0:
+        raise ValueError("Temperature must be zero or positive.")
+    return INF if t == 0 else 1.0 / t
+
+
+def paper_arrows(tile):
+    """The page's four arrow codes of a tile (polygon edge order), from M3's ``arrow``."""
+    fam = {"i": tile.i, "j": tile.j}
+    out = []
+    for corner, f, _, _ in POLY_EDGES:
+        kind, head = _m3_arrow(tile, (tile.corners[corner], fam[f]))
+        out.append((1 if kind == "D" else 2) * head)
+    return out
+
+
+def _m3_arrow(tile, edge):
+    from ..energy.matching_rules import arrow
+    return arrow(tile, edge)
 
 
 # ---------------------------------------------------------------------- the session
 class LabSession:
-    """A tiling under the four-level model, with an event log."""
+    """A tiling under the four-level model, the M4 sampler that moves it, and an event log."""
 
-    def __init__(self, state, name="tiling", seed=1, temperature=1.0):
+    def __init__(self, state, name="tiling", seed=1, temperature=1.0, generator="mt19937"):
         if not state.four_level:
             raise ValueError("The lab runs the four-level model only: switch the rule on.")
         if state.rule is not None:
@@ -177,20 +190,47 @@ class LabSession:
         self.state = state
         self.name = name
         self.seed = int(seed)
-        self.rng = random.Random(self.seed)
+        self.generator = generator
         self.temperature = float(temperature)
         census = violation_census(state, "index")
         bad = {k: v for k, v in census["counts"].items() if k != "single" and v}
         if bad or census["undecorated_tiles"]:
             raise ValueError(f"State outside the four-level model: {bad}, "
                              f"{census['undecorated_tiles']} undecorated tiles.")
+        self.model = MatchingRuleEnergy.four_level()
+        self.sampler = MetropolisSampler(state, self.model, beta_of(self.temperature), seed=self.seed,
+                                         generator=generator)
         self.mismatches = set(census["single"])
         self.energy = len(self.mismatches)
+        if self.sampler.energy != self.energy:      # M2's census and M3's count must agree
+            raise AssertionError(f"M2 counts {self.energy} mismatches, M3 {self.sampler.energy}.")
+        self.names = MismatchNames(self.mismatches)
         self.events = []
-        self.tally = Counter()
-        self.trials = 0
+        self.hand = Counter()       # outcomes of moves by hand
         self.flips = 0
+        self.histogram = None       # src.lab.histogram.StateHistogram, on the small cells
+        self._snapshot_bytes = None
+        self._rows_since_key = 0
         self.initial = self.snapshot()
+
+    # ------------------------------------------------------------------ counters
+    @property
+    def trials(self):
+        """Monte Carlo attempts so far (the sampler's clock)."""
+        return self.sampler.attempts
+
+    @property
+    def tally(self):
+        out = Counter()
+        for name, n in self.sampler.counts.items():
+            if n:
+                out[OUTCOME_OF.get(name, name)] += n
+        out.update(self.hand)
+        return out
+
+    def counts(self):
+        """The sampler's own counters, by its outcome names."""
+        return dict(self.sampler.counts)
 
     # ------------------------------------------------------------------ what the page draws
     def vertex_status(self, v):
@@ -204,6 +244,7 @@ class LabSession:
             "format": SNAPSHOT_FORMAT,
             "name": self.name,
             "model": "four-level (Tang-Jaric 1990 Sec. VI D): energy = reversed single-arrow pairs, eps_SS = 1",
+            "sampler": self.sampler.name,
             "periods": None if periods is None else [list(p) for p in periods],
             "plane_periods": None if periods is None else [list(project(p)) for p in periods],
             "basis": [list(e) for e in E_PAR],
@@ -211,137 +252,250 @@ class LabSession:
             "tiles": [list(st.tile_base[s]) + [st.tile_i[s], st.tile_j[s]] for s in range(len(st.tile_base))],
             "present": [int(x) for x in st.tile_present],
             "pinned": [int(x) for x in st.tile_pinned],
-            # Slot order: the list a uniform pick draws from.
+            # Slot order: the list a uniform pick draws from. A flip puts the new centre in the
+            # slot of the old one (M1 core), so movie rows name vertices by slot.
             "vertices": [[list(v), self.vertex_status(v), len(st.vert_tiles[v])] for v in st.slot_vert],
             "mismatches": [_edge_json(e) for e in sorted(self.mismatches)],
-            # Four arrows per tile in polygon edge order (src/lab/panels.py: +-1 double,
-            # +-2 single, sign = head at the high / low end; single heads at the obtuse end).
+            "mismatch_names": self.names.as_list(),
             "arrows": all_arrows(st),
             "energy": self.energy,
             "n_events": len(self.events),
             "trials": self.trials,
+            "attempts": self.trials,
             "flips": self.flips,
             "tally": dict(self.tally),
+            "counts": self.counts(),
             "seed": self.seed,
             "temperature": self.temperature,
             "checksum": checksum(st),
         }
 
-    # ------------------------------------------------------------------ moves
+    # ------------------------------------------------------------------ describing a move
     def _cube(self, plan):
         tiles, signs, c_new, c = plan
         st = self.state
         return {"centre": list(c), "signs": {str(f): s for f, s in sorted(signs.items())},
                 "tiles": [[s, st.tile_i[s], st.tile_j[s]] for s in tiles]}
 
-    def _move(self, kind, c, temperature=None):
+    def _describe(self, kind, c, temperature=None):
+        """The event of a move at c, before anything is decided: what the core plans and what
+        the flip would cost, edge by edge. The state is not changed."""
         st = self.state
-        c = st.canonical(c)
         status, plan = st.flip_plan(c)
         ev = {"n": len(self.events), "kind": kind, "vertex": list(c), "index": st.index(c),
-              "n_tiles": len(st.vert_tiles[c]), "status": status.name, "T": temperature}
+              "n_tiles": len(st.vert_tiles[c]), "status": status.name}
         if kind == "trial":
-            self.trials += 1
+            ev["T"] = temperature
             ev["slot"] = st.vert_slot[c]
         if plan is None:
-            ev.update(outcome="no-hexagon", why=why_refused(st, c, status, plan))
-            return self._finish(ev, changed=False)
+            ev["outcome"] = "no-hexagon"
+            return ev, None, None
         tiles, signs, c_new, _ = plan
         ev["new_vertex"] = list(c_new)
         ev["new_index"] = st.index(c_new)
         ev["cube"] = self._cube(plan)
         if status is not DONE:
-            ev.update(outcome="refused", why=why_refused(st, c, status, plan))
-            return self._finish(ev, changed=False)
-
-        before = local_mismatches(st, tiles)
-        old_bases = [list(st.tile_base[s]) for s in tiles]
-        done, landed = st.flip(c)
-        if done is not DONE or landed != c_new:
-            raise RuntimeError(f"Flip at {c} was planned but not carried out ({done}).")
-        after = local_mismatches(st, tiles)
-        ev["moves"] = [[s, old, list(st.tile_base[s])] for s, old in zip(tiles, old_bases)]
-        ev["arrows"] = [[s, tile_arrows(st, s)] for s in tiles]       # after the flip
-        ev["mismatch_before"] = [_edge_json(e) for e in before]
-        ev["mismatch_after"] = [_edge_json(e) for e in after]
-        d = len(after) - len(before)
+            ev["outcome"] = "refused"
+            return ev, plan, None
+        strip = hexagon_edges(st, self.model, plan)
+        ev["toggled"] = check_strip(st, plan, strip)      # the two edges of M3's rule
+        ev["edges"] = strip
+        after = tiles_after(st, self.model, plan)
+        ev["moves"] = [[s, list(st.tile_base[s]), list(after[s].corners[0])] for s in tiles]
+        ev["arrows"] = [[s, paper_arrows(after[s])] for s in tiles]       # after the flip
+        ev["mismatch_before"] = sorted(r["edge"] for r in strip if r["before"] == "single")
+        ev["mismatch_after"] = sorted(r["edge"] for r in strip if r["after"] == "single")
+        d = strip_delta(strip)
         ev["dE"] = d
         ev["e_before"] = self.energy
         ev["e_trial"] = self.energy + d
+        return ev, plan, strip
 
-        keep = True
-        if kind == "trial":
-            if d <= 0:
-                ev["p_accept"], ev["draw"] = 1.0, None
-            else:
-                p = math.exp(-d / temperature) if temperature > 0 else 0.0
-                r = self.rng.random()
-                ev["p_accept"], ev["draw"] = p, r
-                keep = r < p
-            ev["outcome"] = "accepted" if keep else "rejected"
-        else:
-            ev["outcome"] = {"click": "flipped", "undo": "undone", "redo": "redone"}[kind]
-        if keep:
-            self.mismatches.difference_update(before)
-            self.mismatches.update(after)
-            self.energy += d
-            self.flips += 1
-            outline = set()
-            for s in tiles:
-                outline.update(st.tile_corners[s])
-            ev["dots"] = [[list(v), self.vertex_status(v), len(st.vert_tiles[v])] for v in sorted(outline)]
-        else:
-            back, home = st.flip(c_new)
-            if back is not DONE or home != c:
-                raise RuntimeError(f"Undoing the flip at {c} failed ({back}).")
-        ev["why"] = why_flip(ev)
-        return self._finish(ev, changed=keep)
+    def _carried_out(self, ev, plan, strip):
+        """Bookkeeping after a flip the core has made: mismatches, names, energy, dots."""
+        st = self.state
+        for s, _, new in ev["moves"]:
+            if list(st.tile_base[s]) != new:
+                raise AssertionError(f"Tile {s} landed at {st.tile_base[s]}, the strip said {new}.")
+        healed, created = changes_of(strip)
+        self.mismatches.difference_update(healed)
+        self.mismatches.update(created)
+        self.energy += ev["dE"]
+        self.flips += 1
+        ev["mis"] = self.names.apply(healed, created)
+        outline = set()
+        for s in plan[0]:
+            outline.update(st.tile_corners[s])
+        ev["dots"] = [[list(v), self.vertex_status(v), len(st.vert_tiles[v])] for v in sorted(outline)]
 
     def _finish(self, ev, changed):
         ev["changed"] = changed
         ev["E"] = self.energy
         ev["flips"] = self.flips
         ev["trials"] = self.trials
-        self.tally[ev["outcome"] if ev["status"] in ("DONE",) else ev["status"]] += 1
         self.events.append(ev)
         return ev
 
+    # ------------------------------------------------------------------ moves by hand
     def click(self, vertex, kind="click"):
         """Flip by hand at the vertex (any periodic image). Always carried out when the core
-        allows it, whatever it costs; the event says what it cost.
+        allows it, whatever it costs; the event says what it cost. No Monte Carlo test, no
+        attempt counted.
 
         ``kind`` is "click", or "undo" / "redo" when the page takes back or makes again a flip
         (it sends the centre to flip; the engine still decides and counts as for any flip)."""
         if kind not in ("click", "undo", "redo"):
             raise ValueError(f"Unknown kind of hand move {kind!r}.")
-        return self._move(kind, tuple(vertex))
+        st = self.state
+        c = st.canonical(tuple(vertex))
+        ev, plan, strip = self._describe(kind, c)
+        if strip is None:
+            self.hand[ev["status"]] += 1
+            return self._finish(ev, changed=False)
+        done, landed = st.flip(c)
+        if done is not DONE or tuple(landed) != tuple(plan[2]):
+            raise RuntimeError(f"Flip at {c} was planned but not carried out ({done}).")
+        ev["outcome"] = {"click": "flipped", "undo": "undone", "redo": "redone"}[kind]
+        self._carried_out(ev, plan, strip)
+        self.sampler.energy = self.energy          # the sampler's running total follows the hand
+        self.hand[ev["outcome"]] += 1
+        if self.histogram is not None:
+            self.histogram.restart(self, "a flip by hand")
+        return self._finish(ev, changed=True)
+
+    # ------------------------------------------------------------------ temperature
+    def set_temperature(self, temperature):
+        """Change T for the next attempts; logged as a "set-T" event at the attempt number
+        where it takes effect (nothing is logged when T does not change)."""
+        t = float(temperature)
+        beta = beta_of(t)
+        if t == self.temperature:
+            return None
+        self.sampler.set_beta(beta)
+        self.temperature = t
+        ev = {"n": len(self.events), "kind": "set-T", "T": t, "attempt": self.trials}
+        if self.histogram is not None:
+            self.histogram.restart(self, f"T changed to {t:g}")
+        return self._finish(ev, changed=False)
+
+    # ------------------------------------------------------------------ the microscope
+    def _peek(self):
+        """The vertex the sampler will pick next: its pick stream read and put back (the
+        stream's own mark/rewind, as a failed attempt does), so the lab can describe the move
+        before the sampler makes it. The sampler then draws the same number again; ``trial``
+        checks that it picked this vertex."""
+        stream = self.sampler.pick_stream
+        slots = self.state.slot_vert
+        stream.mark()
+        c = slots[stream.below(len(slots))]
+        stream.rewind()
+        return c
 
     def trial(self, temperature=None):
-        """One Metropolis trial: a uniform pick among all vertices, then the decision."""
-        t = self.temperature if temperature is None else float(temperature)
-        if t < 0:
-            raise ValueError("Temperature must be zero or positive.")
-        self.temperature = t
-        slots = self.state.slot_vert
-        c = slots[self.rng.randrange(len(slots))]
-        return self._move("trial", c, temperature=t)
+        """One Monte Carlo attempt of the M4 sampler, described in full."""
+        if temperature is not None:
+            self.set_temperature(temperature)
+        sm, st = self.sampler, self.state
+        c = self._peek()
+        ev, plan, strip = self._describe("trial", c, self.temperature)
+        outcome = sm.step()
+        picked, _, delta, drawn, new_centre = sm.last
+        if picked != c:
+            raise AssertionError(f"The sampler picked {picked}, the lab described {c}.")
+        ev["attempt"] = sm.attempts
+        if strip is None:
+            if outcome != ev["status"]:
+                raise AssertionError(f"Core says {ev['status']}, sampler {outcome}.")
+            self._sample()
+            return self._finish(ev, changed=False)
+        if delta != ev["dE"]:
+            raise AssertionError(f"Strip gives dE = {ev['dE']}, the sampler {delta}.")
+        ev["p_accept"] = acceptance(sm.beta, delta)
+        ev["draw"] = drawn
+        ev["outcome"] = OUTCOME_OF[outcome]
+        changed = outcome == "ACCEPTED"
+        if changed:
+            if tuple(new_centre) != tuple(plan[2]):
+                raise AssertionError(f"The sampler moved the centre to {new_centre}, not {plan[2]}.")
+            self._carried_out(ev, plan, strip)
+            if self.energy != sm.energy:
+                raise AssertionError(f"Lab energy {self.energy}, sampler {sm.energy}.")
+        self._sample()
+        return self._finish(ev, changed=changed)
 
     def trials_batch(self, count, temperature=None, until_flips=None):
-        """Up to ``count`` trials; stops early once ``until_flips`` state changes were made in
-        this batch."""
+        """Up to ``count`` attempts described in full; stops early once ``until_flips``
+        state changes were made in this batch."""
         out, made = [], 0
+        if temperature is not None:
+            ev = self.set_temperature(temperature)
+            if ev is not None:
+                out.append(ev)
         for _ in range(int(count)):
-            ev = self.trial(temperature)
+            ev = self.trial()
             out.append(ev)
             made += ev["changed"]
             if until_flips is not None and made >= until_flips:
                 break
         return out
 
+    def _sample(self):
+        if self.histogram is not None and self.sampler.attempts % len(self.state.slot_vert) == 0:
+            self.histogram.record(self.state)
+
+    # ------------------------------------------------------------------ the movie
+    def movie(self, attempts, temperature=None):
+        """``attempts`` attempts of the M4 sampler at full speed. Returns the new events: one
+        "movie" event with a row per accepted flip (``microscope.movie_row``), the counters at
+        its end, and a "keyframe" snapshot when the rows written since the last one have grown
+        as large as a snapshot (so keyframes stay at most about half of a saved movie)."""
+        out = []
+        if temperature is not None:
+            ev = self.set_temperature(temperature)
+            if ev is not None:
+                out.append(ev)
+        sm, st, model, names = self.sampler, self.state, self.model, self.names
+        n_slots = len(st.slot_vert)
+        rows, start = [], sm.attempts
+        e0 = self.energy
+        for _ in range(int(attempts)):
+            slot = None
+            if sm.step() == "ACCEPTED":
+                c, _, delta, _, new_centre = sm.last
+                slot = st.vert_slot[new_centre]
+                rows.append(movie_row(st, model, names, sm.attempts, c, new_centre, delta, slot))
+            if self.histogram is not None and sm.attempts % n_slots == 0:
+                self.histogram.record(st)
+        for row in rows:
+            for name, low, fam, sign in row[6]:
+                (self.mismatches.add if sign > 0 else self.mismatches.discard)((tuple(low), fam))
+        self.energy = sm.energy
+        self.flips += len(rows)
+        if self.energy - e0 != sum(r[3] for r in rows) or len(self.mismatches) != self.energy:
+            raise AssertionError("Movie rows do not add up to the sampler's energy.")
+        ev = {"n": len(self.events), "kind": "movie", "T": self.temperature, "from": start,
+              "to": sm.attempts, "rows": rows, "counts": self.counts()}
+        out.append(self._finish(ev, changed=bool(rows)))
+        self._rows_since_key += len(dumps(rows))
+        if self._snapshot_bytes is None:
+            self._snapshot_bytes = len(dumps(self.initial))
+        if self._rows_since_key >= self._snapshot_bytes:
+            out.append(self.keyframe())
+        return out
+
+    def keyframe(self):
+        """A full snapshot as an event: a replay can start here instead of at the beginning."""
+        self._rows_since_key = 0
+        ev = {"n": len(self.events), "kind": "keyframe"}
+        ev["snapshot"] = self.snapshot()
+        return self._finish(ev, changed=False)
+
     # ------------------------------------------------------------------ runs
     def panel(self, parts=("perp", "diffraction")):
         """The L2 panels of the state now, as of the last event."""
-        return panels(self.state, len(self.events) - 1, parts)
+        out = panels(self.state, len(self.events) - 1, parts)
+        out["attempts"] = self.trials
+        return out
 
     def run_record(self, provenance=None, keyframes=0):
         """The run so far. With ``keyframes`` > 0 the L2 panels are added at about that many
@@ -356,9 +510,11 @@ class LabSession:
         return {
             "format": RUN_FORMAT,
             "event_format": EVENT_FORMAT,
+            "why_template": WHY_TEMPLATE,
             "provenance": provenance,
-            "settings": {"seed": self.seed, "name": self.name,
-                         "sampler": "uniform pick over all vertices, Metropolis (teaching sampler, not M4)"},
+            "settings": {"seed": self.seed, "name": self.name, "generator": self.generator,
+                         "sampler": "M4 MetropolisSampler: " + self.sampler.name,
+                         "temperature": self.initial["temperature"]},
             "initial": self.initial,
             "events": self.events,
             "final_checksum": checksum(self.state),
@@ -377,10 +533,20 @@ def state_from_snapshot(snap):
     return st
 
 
+def check_kind(ev):
+    kind = ev.get("kind")
+    if kind in KINDS:
+        return kind
+    if kind in RESERVED_KINDS:
+        raise ValueError(f"Event {ev.get('n')} is of kind {kind!r}, a name kept for stages L4 to L6 "
+                         "whose contents are not fixed yet: this reader cannot apply it.")
+    raise ValueError(f"Event {ev.get('n')} is of an unknown kind {kind!r}: refused, not skipped.")
+
+
 def keyframe_numbers(events, count):
     """-1 (the start), about ``count`` - 2 event numbers spread evenly over the events that
     changed the state, and the last event."""
-    changed = [ev["n"] for ev in events if ev["changed"]]
+    changed = [ev["n"] for ev in events if ev.get("changed")]
     out = {-1}
     if events:
         out.add(events[-1]["n"])
@@ -389,6 +555,23 @@ def keyframe_numbers(events, count):
         if changed:
             out.add(changed[min(len(changed) - 1, (k + 1) * len(changed) // (inner + 1))])
     return sorted(out)
+
+
+def _replay_changes(st, ev):
+    """Make the state changes of one recorded event again on ``st`` (no decisions)."""
+    kind = check_kind(ev)
+    if kind in MOVE_KINDS:
+        if ev["changed"]:
+            done, landed = st.flip(st.canonical(tuple(ev["vertex"])))
+            if done is not DONE or list(landed) != ev["new_vertex"]:
+                raise AssertionError(f"Event {ev['n']} does not replay ({done}).")
+    elif kind == "movie":
+        for row in ev["rows"]:
+            slot, new_centre = row[1], row[2]
+            old = st.slot_vert[slot]
+            done, landed = st.flip(old)
+            if done is not DONE or list(landed) != new_centre:
+                raise AssertionError(f"Movie row at attempt {row[0]} does not replay ({done}).")
 
 
 def panels_along(run, numbers, parts=("perp", "diffraction")):
@@ -403,10 +586,7 @@ def panels_along(run, numbers, parts=("perp", "diffraction")):
     for ev in run["events"]:
         if k >= len(wanted):
             break
-        if ev["changed"]:
-            done, landed = st.flip(st.canonical(tuple(ev["vertex"])))
-            if done is not DONE or list(landed) != ev["new_vertex"]:
-                raise AssertionError(f"Event {ev['n']} does not replay ({done}).")
+        _replay_changes(st, ev)
         if ev["n"] == wanted[k]:
             out.append(panels(st, ev["n"], parts))
             k += 1
@@ -414,32 +594,160 @@ def panels_along(run, numbers, parts=("perp", "diffraction")):
 
 
 def replay_run(run, check_random=True):
-    """Re-make every move of a saved run with the engine and compare it with the record.
+    """Re-make every event of a saved run with the engine and compare it with the record.
 
-    Each event's status, new vertex, tile moves, mismatches and energy change are recomputed
-    and must agree; with ``check_random`` the picks and random numbers are drawn again from
-    the seed and must agree too. Returns the final state; raises AssertionError on the first
-    disagreement."""
+    Version 3: a new session on the initial snapshot with the recorded seed; every trial is
+    made again by the M4 sampler (so the picks and random numbers are drawn again from the
+    seed) and every field the page uses must agree; every movie stretch is run again and its
+    rows must agree exactly; every keyframe must equal the state reached. With
+    ``check_random=False`` (or for version 1 and 2 runs, made with the teaching sampler) the
+    recorded vertex and random number are used instead of new draws: the geometry, the energy
+    change, the probability and the outcome are still recomputed and compared. Returns the
+    final state; raises AssertionError on the first disagreement."""
     if run.get("format") not in RUN_FORMATS:
         raise ValueError("Not a lab run file.")
+    if run["format"] != RUN_FORMAT:
+        return _replay_legacy(run, check_random)
+    snap = run["initial"]
+    st = state_from_snapshot(snap)
+    session = LabSession(st, name=snap["name"], seed=run["settings"]["seed"],
+                         temperature=snap["temperature"],
+                         generator=run["settings"].get("generator", "mt19937"))
+    session.events = []
+    trial_keys = ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
+                  "mismatch_after", "dE", "p_accept", "draw", "E", "changed", "arrows", "edges",
+                  "toggled", "mis", "dots", "attempt")
+    for rec in run["events"]:
+        kind = check_kind(rec)
+        if kind == "set-T":
+            ev = session.set_temperature(rec["T"])
+            if ev is None or (check_random and ev["attempt"] != rec["attempt"]):
+                raise AssertionError(f"Event {rec['n']}: temperature change does not replay.")
+            continue
+        if kind == "keyframe":
+            if checksum(st) != rec["snapshot"]["checksum"]:
+                raise AssertionError(f"Keyframe {rec['n']}: the state differs from the record.")
+            session.events.append(rec)
+            continue
+        if kind == "movie":
+            if session.temperature != rec["T"]:
+                raise AssertionError(f"Event {rec['n']}: recorded at T = {rec['T']}, session at {session.temperature}.")
+            if check_random and session.trials != rec["from"]:
+                raise AssertionError(f"Event {rec['n']}: starts at attempt {rec['from']}, session at {session.trials}.")
+            if check_random:
+                new = session.movie(rec["to"] - rec["from"])
+                ev = next(e for e in new if e["kind"] == "movie")
+                if json.loads(dumps(ev["rows"])) != rec["rows"] or ev["counts"] != rec["counts"]:
+                    raise AssertionError(f"Event {rec['n']}: the movie rows differ from the record.")
+                # a keyframe the replay wrote is matched by the recorded one that follows
+                session.events = [e for e in session.events if e["kind"] != "keyframe"]
+                session._rows_since_key = 0
+            else:
+                _apply_rows(session, rec)
+            continue
+        if kind == "trial":
+            ev = session.trial(rec["T"]) if check_random else _forced_trial(session, rec)
+            if ev["kind"] == "set-T":
+                raise AssertionError("Unexpected temperature change.")
+            session.events = [e for e in session.events if e["kind"] != "set-T"]
+            if check_random:
+                session.events = session.events[:-1] + [ev]
+        else:
+            ev = session.click(tuple(rec["vertex"]), kind)
+        for key in trial_keys:
+            if key == "attempt" and not check_random:
+                continue
+            if key in rec and json.loads(dumps(rec.get(key))) != json.loads(dumps(ev.get(key))):
+                raise AssertionError(f"Event {rec['n']}: {key} recorded {rec.get(key)!r}, "
+                                     f"engine {ev.get(key)!r}.")
+    if checksum(st) != run["final_checksum"]:
+        raise AssertionError("Final checksum differs from the record.")
+    if run.get("panels"):
+        _check_panels(run)
+    return st
+
+
+def _apply_rows(session, ev):
+    """Make the flips of a recorded movie stretch with the core and take its mismatch changes
+    and names as recorded (used when new draws are not wanted); the energy must add up."""
+    st = session.state
+    _replay_changes(st, ev)
+    for row in ev["rows"]:
+        for name, low, fam, sign in row[6]:
+            e = (tuple(low), fam)
+            if sign > 0:
+                session.mismatches.add(e)
+                session.names.names[e] = name
+                session.names.next = max(session.names.next, name + 1)
+            else:
+                session.mismatches.discard(e)
+                session.names.names.pop(e, None)
+        session.energy += row[3]
+        session.flips += 1
+    census = violation_census(st, "index")
+    if set(census["single"]) != session.mismatches or len(session.mismatches) != session.energy:
+        raise AssertionError(f"Event {ev['n']}: the recorded rows do not give the state's mismatches.")
+    session.sampler.energy = session.energy
+
+
+def _forced_trial(session, rec):
+    """A trial at the recorded vertex with the recorded random number: the lab's own reading
+    of the Metropolis rule, used only when new draws are not wanted. The sampler's clock is
+    not advanced; the state change is made by the core."""
+    st = session.state
+    c = st.canonical(tuple(rec["vertex"]))
+    ev, plan, strip = session._describe("trial", c, rec["T"])
+    ev["attempt"] = rec.get("attempt")
+    if strip is None:
+        ev["changed"], ev["E"] = False, session.energy
+        return ev
+    d = ev["dE"]
+    p = acceptance(beta_of(rec["T"]), d)
+    keep = d <= 0 or (rec.get("draw") is not None and rec["draw"] < p)
+    ev["p_accept"], ev["draw"] = p, (rec.get("draw") if d > 0 else None)
+    ev["outcome"] = "accepted" if keep else "rejected"
+    if keep:
+        done, _ = st.flip(c)
+        if done is not DONE:
+            raise AssertionError(f"Event {rec['n']}: the core refuses the recorded flip.")
+        session._carried_out(ev, plan, strip)
+    ev["changed"], ev["E"] = keep, session.energy
+    return ev
+
+
+def _replay_legacy(run, check_random):
+    """Replay of a version 1 or 2 run (teaching sampler: one ``random.Random(seed)``, a
+    ``randrange`` for the pick and a ``random()`` only when dE > 0)."""
     snap = run["initial"]
     st = state_from_snapshot(snap)
     session = LabSession(st, name=snap["name"], seed=run["settings"]["seed"])
-    session.events = []  # the new session repeats the moves and records its own
+    rng = random.Random(run["settings"]["seed"])
     for rec in run["events"]:
         if rec["kind"] == "trial":
             if check_random:
-                ev = session.trial(rec["T"])
-            else:
-                ev = _forced_trial(session, rec)
+                c = st.slot_vert[rng.randrange(len(st.slot_vert))]
+                if list(c) != rec["vertex"]:
+                    raise AssertionError(f"Event {rec['n']}: pick {c} differs from the record.")
+            fake = dict(rec)
+            if check_random and rec.get("dE") is not None and rec["dE"] > 0:
+                fake["draw"] = rng.random()
+            ev = _forced_trial(session, fake)
         else:
             ev = session.click(tuple(rec["vertex"]), rec["kind"])
-        keys = ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
-                "mismatch_after", "dE", "p_accept", "draw", "E", "changed")
-        for key in keys + (("arrows",) if "arrows" in rec else ()):
-            if rec.get(key) != ev.get(key):
+        # (the order of the three tiles may differ: the L1/L2 engine flipped a rejected trial
+        # and back, which reorders the core's lists of tiles at a vertex; the set is compared)
+        for key in ("vertex", "status", "outcome", "new_vertex", "moves", "mismatch_before",
+                    "mismatch_after", "dE", "draw", "E", "changed"):
+            a, b = json.loads(dumps(rec.get(key))), json.loads(dumps(ev.get(key)))
+            if key == "moves" and a and b:
+                a, b = sorted(a), sorted(b)
+            if a != b:
                 raise AssertionError(f"Event {rec['n']}: {key} recorded {rec.get(key)!r}, "
                                      f"engine {ev.get(key)!r}.")
+        if rec.get("p_accept") is not None and abs(rec["p_accept"] - ev["p_accept"]) > 1e-12:
+            raise AssertionError(f"Event {rec['n']}: p_accept differs.")
+        if "arrows" in rec and rec["changed"] and sorted(rec["arrows"]) != sorted(ev["arrows"]):
+            raise AssertionError(f"Event {rec['n']}: arrows differ.")
     if checksum(st) != run["final_checksum"]:
         raise AssertionError("Final checksum differs from the record.")
     if run.get("panels"):
@@ -458,23 +766,6 @@ def _check_panels(run, tol=1e-9):
         for a, b in zip(rec["diffraction"]["tracked"], new["diffraction"]["tracked"]):
             if abs(a["height"] - b["height"]) > tol:
                 raise AssertionError(f"Panel at event {rec['n']}: {a['name']} differs.")
-
-
-def _forced_trial(session, rec):
-    """A trial at the recorded vertex with the recorded random number (no generator)."""
-    class Fixed:
-        def __init__(self, value):
-            self.value = value
-
-        def random(self):
-            return self.value
-
-    saved = session.rng
-    session.rng = Fixed(rec.get("draw"))
-    try:
-        return session._move("trial", tuple(rec["vertex"]), temperature=rec["T"])
-    finally:
-        session.rng = saved
 
 
 def dumps(obj):

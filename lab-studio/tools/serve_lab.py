@@ -22,10 +22,13 @@ ROOT = LAB.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.lab.histogram import StateHistogram  # noqa: E402
 from src.lab.session import LabSession, dumps, open_source, sources  # noqa: E402
 from src.lattice.json_io import provenance  # noqa: E402
 
 MAX_BATCH = 20000
+MAX_MOVIE = 400000
+HISTOGRAM_SOURCES = ("cell-11", "cell-29")    # small enough to list every state exactly (M4)
 
 
 class Lab:
@@ -35,12 +38,51 @@ class Lab:
         self.lock = threading.Lock()
         self.session = None
         self.source = None
+        self.listings = {}          # source name -> exact listing (M4), or "computing"
 
     def open(self, name, seed=1, temperature=1.0):
         state = open_source(name, ROOT)
         self.session = LabSession(state, name=name, seed=seed, temperature=temperature)
         self.source = name
+        self.attach_histogram()
         return self.session.snapshot()
+
+    def attach_histogram(self):
+        """Give the session its histogram when the exact list of states is ready; start the
+        listing in the background the first time (29-tile cell: about 20 s)."""
+        name, session = self.source, self.session
+        if name not in HISTOGRAM_SOURCES or session.histogram is not None:
+            return
+        listing = self.listings.get(name)
+        if listing is None:
+            self.listings[name] = "computing"
+            start = open_source(name, ROOT)
+
+            def work():
+                from src.sampler.exact import list_states
+                result = list_states(start, session.model)
+                with self.lock:
+                    self.listings[name] = result
+                    if self.source == name:
+                        self.attach_histogram()
+            threading.Thread(target=work, daemon=True).start()
+            return
+        if listing == "computing":
+            return
+        session.histogram = StateHistogram(listing)
+        session.histogram.restart(session, "opened" if not session.trials else "the exact list became ready")
+
+    def histogram(self):
+        name, session = self.source, self.session
+        if name not in HISTOGRAM_SOURCES:
+            return {"available": False, "why": "The exact list of states exists only for the 11- and 29-tile cells."}
+        if session.histogram is None:
+            return {"available": False, "why": "Listing every state of the cell exactly (M4), about 20 s…",
+                    "computing": True}
+        report = session.histogram.report(session.temperature)
+        report["available"] = True
+        report["n_events"] = len(session.events)
+        return report
 
 
 LAB_STATE = Lab()
@@ -91,12 +133,14 @@ class Handler(SimpleHTTPRequestHandler):
                 if self.path == "/api/run":
                     keyframes = 24 if lab.session.state.n_vertices <= 1500 else 8
                     return self._json(lab.session.run_record(provenance(
-                        seeds=[lab.session.seed], model="four-level, lab teaching sampler",
+                        seeds=[lab.session.seed], model="four-level, M4 Metropolis sampler (lab L3)",
                         note="saved from the lab studio"), keyframes=keyframes))
                 if self.path == "/api/panels":
                     return self._json(lab.session.panel())
                 if self.path == "/api/measures":
                     return self._json(measures(lab.session))
+                if self.path == "/api/histogram":
+                    return self._json(lab.histogram())
             except Exception as error:  # report to the page, keep serving
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
         self._json({"error": "unknown request"}, 404)
@@ -122,6 +166,15 @@ class Handler(SimpleHTTPRequestHandler):
                     evs = s.trials_batch(count, None if temperature is None else float(temperature),
                                          None if until is None else int(until))
                     return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
+                if self.path == "/api/movie":
+                    attempts = max(1, min(MAX_MOVIE, int(data.get("attempts", 1000))))
+                    temperature = data.get("temperature")
+                    evs = s.movie(attempts, None if temperature is None else float(temperature))
+                    return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
+                if self.path == "/api/histogram":
+                    if s.histogram is not None and data.get("action") == "restart":
+                        s.histogram.restart(s, "restarted by hand")
+                    return self._json(lab.histogram())
             except (KeyError, ValueError, TypeError) as error:
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 400)
             except Exception as error:
