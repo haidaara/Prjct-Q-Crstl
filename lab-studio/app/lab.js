@@ -1,10 +1,14 @@
 "use strict";
-// Lab studio, stages L1 and L2. The page draws and explains; the Python engine
-// (src/lab/session.py, src/lab/panels.py) decides every move and computes every number.
-// Events follow the format qlab-events/2 (docs/lab/design.md; version 1 runs still replay):
-// the live stream and a saved run are the same list, so a run replays here without Python.
+// Lab studio, stages L1 to L3. The page draws and explains; the Python engine
+// (src/lab/session.py, src/lab/panels.py, src/lab/microscope.py, src/lab/histogram.py) decides
+// every move with the M4 sampler and computes every number. Events follow the format
+// qlab-events/3 (docs/lab/design-L3.md; version 1 and 2 runs still replay): the live stream and
+// a saved run are the same list, so a run replays here without Python.
 (() => {
-  const G = AtlasGeometry, P = LabPanels;
+  const G = AtlasGeometry, P = LabPanels, L3 = LabL3;
+  const KINDS = ["trial", "click", "undo", "redo", "set-T", "movie", "keyframe"];
+  const RESERVED = ["pin", "pore", "brush", "front"];      // kept for stages L4 to L6
+  const MC_NAME = {ACCEPTED: "accepted", THERMAL: "rejected", NOT_THREEFOLD: "NOT_THREEFOLD", OPEN: "OPEN", PINNED: "PINNED", FORBIDDEN: "FORBIDDEN"};
   const $ = id => document.getElementById(id);
   const key = v => v.join(",");
   const ekey = e => e[0].join(",") + "|" + e[1];
@@ -18,6 +22,7 @@
   const OUTCOME = {
     accepted: "Accepted: the flip is kept",
     rejected: "Rejected: the flip is undone",
+    movie: "Movie stretch",
     flipped: "Flipped by hand",
     undone: "Undone: your last flip is taken back",
     redone: "Redone: the flip is made again",
@@ -49,15 +54,76 @@
           this.copies.push([m * ax + n * bx, m * ay + n * by, m === 0 && n === 0]);
       } else this.copies = [[0, 0, true]];
       for (const t of this.tiles) this.place(t);
+      this.dirty = [];        // plane boxes whose tiles must be painted again (tile layer)
       this.hasArrows = Array.isArray(snap.arrows);
       if (this.hasArrows) for (const t of this.tiles) t.arrows = snap.arrows[t.s];
       this.vertices = new Map();
       for (const [v, st, n] of snap.vertices) this.setVertex(v, st, n);
+      // slot order (the list the sampler picks from); a flip puts the new centre in the old slot
+      this.slotVert = snap.vertices.map(r => r[0]);
+      this.slotOf = new Map(this.slotVert.map((v, k) => [key(v), k]));
       this.mis = new Map();
       for (const e of snap.mismatches) this.addMis(e);
+      // mismatch names (L3): edge -> name, and the recent places of every name (its trail)
+      this.names = new Map(); this.trails = new Map();
+      for (const [id, low, fam] of snap.mismatch_names || []) { this.names.set(ekey([low, fam]), id); this.trails.set(id, [this.midpoint([low, fam])]); }
       this.energy = snap.energy; this.trials = snap.trials; this.flips = snap.flips;
+      this.attempts = snap.attempts ?? snap.trials; this.T = snap.temperature;
       this.tally = Object.assign({}, snap.tally); this.nEvents = snap.n_events;
-      this.curve = [[snap.n_events, snap.energy]];
+      this.curve = [[this.attempts, snap.energy]]; this.tSeries = [[this.attempts, this.T]];
+      this.accSeries = []; this.accMark = [this.attempts, this.tally.accepted || 0];
+      this.w2Series = []; this.peakSeries = [];
+    }
+    midpoint(e) {
+      const a = this.proj(e[0]), f = this.basis[e[1]], mx = a[0] + f[0] / 2, my = a[1] + f[1] / 2;
+      const [sx, sy] = this.wrapShift(mx, my);
+      return [mx + sx, my + sy];
+    }
+    // The names of one flip: [[name, low, family, +1 arrives / -1 leaves]] (engine's bookkeeping)
+    applyNames(mis) {
+      if (!mis) return;
+      const arriving = new Set(mis.filter(m => m[3] > 0).map(m => m[0]));
+      for (const [id, low, fam, sign] of mis) {
+        const k = ekey([low, fam]);
+        if (sign > 0) {
+          this.names.set(k, id);
+          const trail = this.trails.get(id) || [];
+          trail.push(this.midpoint([low, fam])); this.trails.set(id, trail.slice(-40));
+        } else {
+          this.names.delete(k);
+          if (!arriving.has(id)) this.trails.delete(id);
+        }
+      }
+    }
+    moveSlot(oldV, newV) {
+      const slot = this.slotOf.get(key(oldV));
+      if (slot === undefined) return;
+      this.slotOf.delete(key(oldV)); this.slotVert[slot] = newV; this.slotOf.set(key(newV), slot);
+    }
+    // Acceptance rate over the last stretch (at least max(N, 200) attempts): accepted / attempts.
+    sampleRate() {
+      const gap = Math.max(this.vertices.size, 200), [a0, c0] = this.accMark, acc = this.tally.accepted || 0;
+      if (this.attempts - a0 >= gap) { this.accSeries.push([this.attempts, (acc - c0) / (this.attempts - a0)]); this.accMark = [this.attempts, acc]; }
+    }
+    // One accepted flip of a movie stretch (row of microscope.movie_row).
+    applyRow(row) {
+      const [att, slot, nc, dE, moves, arrows, mis, dots] = row;
+      const old = this.slotVert[slot];
+      this.vertices.delete(key(old)); this.moveSlot(old, nc);
+      moves.forEach(([s, nb], k) => { const t = this.tiles[s]; t.base = nb; this.place(t); t.arrows = arrows[k]; });
+      for (const [sl, st, n] of dots) this.setVertex(this.slotVert[sl], st, n);
+      for (const [, low, fam, sign] of mis) { if (sign > 0) this.addMis([low, fam]); else this.mis.delete(ekey([low, fam])); }
+      this.applyNames(mis);
+      this.energy += dE; this.flips++; this.attempts = att;
+      this.curve.push([att, this.energy]); this.thin();
+    }
+    // Long runs: keep the curve at most a few thousand points (every other point dropped).
+    thin() { if (this.curve.length > 6000) this.curve = this.curve.filter((p, k) => k % 2 === 0 || k === this.curve.length - 1); }
+    // The end of a movie stretch: the sampler's own counters, the energy check.
+    finishMovie(ev) {
+      for (const [name, n] of Object.entries(ev.counts)) this.tally[MC_NAME[name] || name] = n;
+      this.attempts = ev.to; this.trials = ev.to; this.T = ev.T;
+      this.curve.push([ev.to, this.energy]); this.sampleRate();
     }
     proj(n) {
       let x = 0, y = 0;
@@ -80,8 +146,12 @@
       return {poly: pts.map(([x, y]) => [x + sx, y + sy]), c: [cx + sx, cy + sy]};
     }
     place(t) {
+      if (t.bb && this.dirty) this.dirty.push(t.bb);          // where the tile was
       const {poly, c} = this.polyOf(t.base, t.i, t.j);
       t.poly = poly; t.c = c; t.thick = [1, 4].includes((t.j - t.i + 5) % 5);
+      const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+      t.bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      if (this.dirty) this.dirty.push(t.bb);                  // where it is now
     }
     vpos(v) { const [x, y] = this.proj(v), [sx, sy] = this.wrapShift(x, y); return [x + sx, y + sy]; }
     setVertex(v, st, n) { this.vertices.set(key(v), {v, st, n, p: this.vpos(v)}); }
@@ -91,18 +161,31 @@
       this.mis.set(ekey(e), [[a[0] + sx, a[1] + sy], [b[0] + sx, b[1] + sy]]);
     }
     index(v) { return v.reduce((s, x) => s + x, 0) + this.offset; }
-    apply(ev) {
-      this.nEvents = ev.n + 1; this.trials = ev.trials; this.flips = ev.flips;
+    apply(ev, rowsDone = 0) {
+      this.nEvents = ev.n + 1;
+      if (ev.kind === "set-T") { this.T = ev.T; this.tSeries.push([this.attempts, ev.T]); return; }
+      if (ev.kind === "keyframe") return;
+      if (ev.kind === "movie") {
+        for (let k = rowsDone; k < ev.rows.length; k++) this.applyRow(ev.rows[k]);
+        this.finishMovie(ev); return;
+      }
+      this.trials = ev.trials; this.flips = ev.flips;
+      if (ev.kind === "trial") {
+        this.attempts = ev.attempt ?? ev.trials;
+        if (ev.T != null && ev.T !== this.T) { this.T = ev.T; this.tSeries.push([this.attempts, ev.T]); }   // version 1 and 2 runs
+      }
       const label = ev.status === "DONE" ? ev.outcome : ev.status;
       this.tally[label] = (this.tally[label] || 0) + 1;
+      if (ev.kind === "trial") this.sampleRate();
       if (!ev.changed) return;
       for (const [s, , nb] of ev.moves) { const t = this.tiles[s]; t.base = nb; this.place(t); }
       if (ev.arrows) for (const [s, codes] of ev.arrows) this.tiles[s].arrows = codes;
-      this.vertices.delete(key(ev.vertex));
+      this.vertices.delete(key(ev.vertex)); this.moveSlot(ev.vertex, ev.new_vertex);
       for (const [v, st, n] of ev.dots) this.setVertex(v, st, n);
       for (const e of ev.mismatch_before) this.mis.delete(ekey(e));
       for (const e of ev.mismatch_after) this.addMis(e);
-      this.energy = ev.E; this.curve.push([ev.n + 1, ev.E]);
+      this.applyNames(ev.mis);
+      this.energy = ev.E; this.curve.push([this.attempts, ev.E]); this.thin();
     }
     faceText() {
       let out = "";
@@ -173,7 +256,8 @@
   const panelsOn = () => !$("perp").closest(".panels").hidden;
   function wantPanel(small) {
     if (mode !== "live" || !panelsOn()) return false;
-    const now = performance.now(), gap = model && model.vertices.size > 600 ? 1500 : 500;
+    const movie = playing && $("speed").value.startsWith("m");
+    const now = performance.now(), gap = (model && model.vertices.size > 600 ? 1500 : 500) * (movie ? 2 : 1);
     if (!small && !$("follow").checked) return false;
     if (now - lastAsk < gap && !(small && !playing)) return false;
     lastAsk = now; return true;
@@ -187,9 +271,21 @@
     if (p === panel) return;
     panel = p || null;
     outsideSet = new Set();
-    if (panel && panel.perp) for (const q of panel.perp.points) if (q[4] === null || q[4] > 1e-9) outsideSet.add(q[0].join(","));
-    schedule(); renderPanels();
+    if (panel && panel.perp) {
+      const e = runPlacement() ? 5 : 4;
+      for (const q of panel.perp.points) { const x = q.length > 5 ? q[e] : q[4]; if (x === null || x > 1e-9) outsideSet.add(q[0].join(",")); }
+      if (model) {
+        const t = panel.attempts ?? model.attempts;
+        if (!model.w2Series.length || model.w2Series[model.w2Series.length - 1][0] !== t) {
+          model.w2Series.push([t, panel.perp.W2]);
+          const pk = panel.diffraction && panel.diffraction.tracked[3];
+          if (pk) { if (model.peak0 === undefined) model.peak0 = pk.height; model.peakSeries.push([t, model.peak0 ? pk.height / model.peak0 : null]); }
+        }
+      }
+    }
+    schedule(); renderPanels(); renderCurve();
   }
+  const runPlacement = () => $("placement").value === "run";
   function keyframe() {
     if (!run || !run.panels || !model) return null;
     let best = null;
@@ -197,7 +293,7 @@
     return best;
   }
   let outsideSet = new Set();
-  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false, noDots = false;
+  const cam = {x: 0, y: 0, z: 40, w: 1, h: 1}; let dpr = 1, pending = false, userMoved = false, noDots = false, noOverlays = false;
 
   function setMode(next) {
     mode = next;
@@ -221,12 +317,25 @@
   function expectChecksum(events, value) {
     if (events.length) check = {n: events[events.length - 1].n, value};
   }
-  async function fetchTrials(count, untilFlips) {
+  async function fetchTrials(count, untilFlips, bulk = false) {
     if (inflight) return inflight;
     const withPanel = wantPanel(count <= 3);
-    inflight = api("/api/trials", {count, temperature: temperature(), until_flips: untilFlips, panels: withPanel})
+    // the twelve-edge strip is sent only when the moves are watched one by one (up to 50 per second)
+    const sp = $("speed").value, detail = !bulk && (!playing || (!sp.startsWith("m") && Number(sp) <= 50));
+    inflight = api("/api/trials", {count, temperature: temperature(), until_flips: untilFlips, panels: withPanel, detail})
       .then(r => { queue.push(...r.events); expectChecksum(r.events, r.checksum); takePanel(r); return r; })
       .finally(() => { inflight = null; });
+    return inflight;
+  }
+  // Movie mode: a stretch of attempts made by the engine at full speed; only kept flips come back.
+  let movieAhead = 0;
+  async function fetchMovie(attempts) {
+    if (inflight) return inflight;
+    const withPanel = wantPanel(false);
+    movieAhead += attempts;
+    inflight = api("/api/movie", {attempts, temperature: temperature(), panels: withPanel})
+      .then(r => { queue.push(...r.events); expectChecksum(r.events, r.checksum); takePanel(r); return r; })
+      .finally(() => { inflight = null; movieAhead -= attempts; });
     return inflight;
   }
   async function nextEvent() {
@@ -238,7 +347,12 @@
 
   // ------------------------------------------------------------------ applying and staging
   function commit(ev) {
-    model.apply(ev);
+    model.apply(ev, current && current.ev === ev && current.rows ? current.rows : 0);
+    if (ev.kind === "keyframe") {
+      const ok = model.checksum() === ev.snapshot.checksum;
+      setSync(ok, ok ? `Keyframe at move ${ev.n + 1}: screen = the engine's full copy (checksum ${ev.snapshot.checksum.toString(16)})`
+                     : `KEYFRAME MISMATCH at move ${ev.n + 1}: screen ${model.checksum().toString(16)}, record ${ev.snapshot.checksum.toString(16)}`);
+    }
     if (pendingPanels.has(ev.n)) { setPanel(pendingPanels.get(ev.n)); pendingPanels.delete(ev.n); }
     if (mode === "live") {
       log.push(ev);
@@ -264,6 +378,7 @@
   function begin(ev) { current = {ev, stage: 0}; refresh(); }
   function advance() {
     const ev = current.ev;
+    if (!["trial", "click", "undo", "redo"].includes(ev.kind)) { current.stage = 2; commit(ev); refresh(); return; }
     // only a flip that is carried out (and then kept or undone) has a trial stage to show
     current.stage = current.stage === 0 && ev.moves ? 1 : 2;
     if (current.stage === 2) commit(ev);
@@ -281,11 +396,14 @@
   let lastTime = 0, due = 0, stageClock = 0;
   function play(on) {
     playing = on; $("play").textContent = on ? "Pause" : "Play";
-    if (on) { lastTime = performance.now(); due = 0; stageClock = 0; requestAnimationFrame(tick); }
+    if (on) { lastTime = performance.now(); due = 0; stageClock = 0; screenClock = model ? model.attempts : 0; frameStats = {n: 0, t0: lastTime, shown0: model ? model.attempts : 0}; requestAnimationFrame(tick); }
+    else $("frame-time").textContent = "";
   }
+  let frameStats = {n: 0, t0: 0, drawMs: 0, shown0: 0};
   function tick(now) {
     if (!playing) return;
     const dt = Math.min(0.25, (now - lastTime) / 1000); lastTime = now;
+    if ($("speed").value.startsWith("m")) { movieTick(now, dt); requestAnimationFrame(tick); return; }
     const speed = Number($("speed").value), skip = $("skip").checked;
     // Keep the engine at most about 0.15 s of moves ahead of the screen, so a pause or a new
     // temperature takes effect at once (settle() shows what is already made).
@@ -317,12 +435,56 @@
     }
     requestAnimationFrame(tick);
   }
+  // Movie: the screen's attempt clock runs at the chosen rate; the kept flips whose attempt number
+  // it has passed are put on the screen, so the flips appear at their own moments in the run.
+  let screenClock = 0, lastSide = 0;
+  function movieTick(now, dt) {
+    const rate = Number($("speed").value.slice(1)), fastest = rate >= 1000000;
+    if (mode === "live") {
+      const ahead = queuedAttempts();
+      const want = fastest ? 60000 : Math.max(200, Math.round(rate * 0.25));
+      if (!inflight && ahead < (fastest ? 1 : rate * 0.5)) fetchMovie(want).catch(showError);
+    }
+    screenClock = fastest ? Infinity : Math.max(screenClock, model.attempts) + rate * dt;
+    let budget = fastest ? 1e9 : 200000;
+    while (budget > 0) {
+      if (!current || current.stage === 2 || !current.ev.rows) {
+        const ev = takeQueued();
+        if (!ev) break;
+        if (ev.kind !== "movie") { if (["trial", "click", "undo", "redo"].includes(ev.kind)) { commit(ev); current = {ev, stage: 2}; } else { commit(ev); } continue; }
+        current = {ev, stage: 1, rows: 0};
+      }
+      const ev = current.ev;
+      while (current.rows < ev.rows.length && ev.rows[current.rows][0] <= screenClock && budget-- > 0) {
+        model.applyRow(ev.rows[current.rows]); current.rows++;
+      }
+      if (current.rows < ev.rows.length || ev.to > screenClock) { if (mode === "replay" && fastest) {} else break; }
+      current.stage = 2; commit(ev); current.rows = ev.rows.length;
+    }
+    if (mode === "replay" && cursor >= run.events.length && finished()) { play(false); refresh(); }
+    // the map every frame; the side panels, curves and window panels four times a second
+    schedule();
+    if (now - lastSide > 250 || !playing) { lastSide = now; refresh(); }
+    const t1 = performance.now();
+    frameStats.n++;
+    if (t1 - frameStats.t0 > 700) {
+      const frames = frameStats.n, ms = (t1 - frameStats.t0) / frames, shown = model.attempts - frameStats.shown0;
+      $("frame-time").textContent = `Movie: ${(1000 / ms).toFixed(0)} frames/s (${ms.toFixed(1)} ms each, last draw ${lastDrawMs.toFixed(1)} ms) · ${Math.round(shown * 1000 / (t1 - frameStats.t0)).toLocaleString("en-US")} attempts/s on screen`;
+      frameStats = {n: 0, t0: t1, shown0: model.attempts};
+    }
+  }
+  function queuedAttempts() {
+    let a = movieAhead;
+    for (const ev of queue) if (ev.kind === "movie") a += ev.to - ev.from;
+    if (current && current.ev.kind === "movie" && current.stage !== 2) a += current.ev.to - Math.max(current.ev.from, model.attempts);
+    return a;
+  }
   function takeQueued() {
     if (mode === "replay") return cursor < run.events.length ? run.events[cursor++] : null;
     return queue.shift() || null;
   }
   function drain() {
-    if (!finished()) { current.stage = 2; commit(current.ev); }
+    if (!finished()) { current.stage = 2; commit(current.ev); if (current.rows !== undefined) current.rows = current.ev.rows.length; }
     let ev;
     while ((ev = queue.shift())) { commit(ev); current = {ev, stage: 2}; }
   }
@@ -441,15 +603,24 @@
     } catch (e) { showError(e); }
   }
   function loadRun(data) {
-    if (!["qlab-run/1", "qlab-run/2"].includes(data.format)) throw Error("Not a lab run file (format qlab-run/1 or 2).");
+    if (!["qlab-run/1", "qlab-run/2", "qlab-run/3"].includes(data.format)) throw Error("Not a lab run file (format qlab-run/1, 2 or 3).");
+    for (const ev of data.events) {
+      if (KINDS.includes(ev.kind)) continue;
+      throw Error(RESERVED.includes(ev.kind) ? `Event ${ev.n} is of kind "${ev.kind}", a name kept for stages L4 to L6 whose contents are not fixed yet: this page cannot show it.`
+                                             : `Event ${ev.n} is of an unknown kind "${ev.kind}": refused, not skipped.`);
+    }
     play(false); queue.length = 0; check = null;
     run = data; cursor = 0; setMode("replay"); load(run.initial);
     $("scrub").max = run.events.length; refresh();
   }
+  // Jump to move k: start from the last keyframe before it (a full snapshot), not from the start.
   function scrubTo(k) {
     k = Math.max(0, Math.min(run.events.length, k));
+    let from = 0;
     model = new Model(run.initial);
-    for (cursor = 0; cursor < k; cursor++) commit(run.events[cursor]);
+    for (let j = k - 1; j >= 0; j--) if (run.events[j].kind === "keyframe") { model = new Model(run.events[j].snapshot); from = j; break; }
+    current = null;
+    for (cursor = from; cursor < k; cursor++) commit(run.events[cursor]);
     current = k ? {ev: run.events[k - 1], stage: 2} : null;
     if (k === run.events.length) checkEnd();
     refresh();
@@ -478,8 +649,61 @@
   // sign + = head at the high end of the edge. Polygon edges: (0,1) (1,2) (3,2) (0,3) as
   // (low corner, high corner). The page does not decide any direction.
   const EDGE_ENDS = [[0, 1], [1, 2], [3, 2], [0, 3]];
-  const ARROW_ZOOM = 26, REPEAT_ALPHA = 0.3;
-  const showArrows = () => $("show-arrows").checked && model && model.hasArrows && cam.z >= ARROW_ZOOM && !noDots;
+  // L3: arrows appear from a closer zoom, so that they do not turn into texture (lab review A12).
+  const ARROW_ZOOM = 45, REPEAT_ALPHA = 0.3;
+  const arrowMode = () => $("arrow-mode").value;
+  const showArrows = () => arrowMode() !== "off" && model && model.hasArrows && cam.z >= ARROW_ZOOM && !noDots;
+  // One arrow per edge (L3 default): the arrows of the two tiles on an edge are grouped by the
+  // edge's midpoint. A matched edge (both point the same way) shows one arrow on the line; a
+  // mismatched edge shows its two opposite single arrows, each just on its own tile's side, so
+  // the clash sits on the red line; an open edge shows its one arrow on the line. The codes and
+  // so every direction are the engine's; the page only groups and places them.
+  let lastArrowTips = [];
+  function drawEdgeArrows(tiles, ox, oy) {
+    const s = Math.min(0.1, 10 / cam.z), gap = s * 0.55, groups = new Map(), halo = new Path2D(), single = new Path2D(), double = new Path2D();
+    const [x0, y1] = G.world(cam, -40, -40), [x1, y0] = G.world(cam, cam.w + 40, cam.h + 40);
+    for (const t of tiles) {
+      if (!t.arrows) continue;
+      const cx = t.c[0] + ox, cy = t.c[1] + oy;
+      if (cx < x0 - 1 || cx > x1 + 1 || cy < y0 - 1 || cy > y1 + 1) continue;
+      t.arrows.forEach((code, k) => {
+        const [lo, hi] = EDGE_ENDS[k], a = t.poly[code > 0 ? lo : hi], b = t.poly[code > 0 ? hi : lo];
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, id = Math.round(mx * 1e4) + "," + Math.round(my * 1e4);
+        if (!groups.has(id)) groups.set(id, []);
+        groups.get(id).push({code, a, b, c: t.c});
+      });
+    }
+    const tips = [];
+    for (const list of groups.values()) {
+      const one = list[0];
+      let ux = one.b[0] - one.a[0], uy = one.b[1] - one.a[1]; const L = Math.hypot(ux, uy); ux /= L; uy /= L;
+      const clash = list.length === 2 && ((list[1].b[0] - list[1].a[0]) * ux + (list[1].b[1] - list[1].a[1]) * uy) < 0;
+      const draws = clash ? list : [one];
+      for (const e of draws) {
+        let vx = e.b[0] - e.a[0], vy = e.b[1] - e.a[1]; const M = Math.hypot(vx, vy); vx /= M; vy /= M;
+        const mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
+        const pull = clash ? 0.16 : 0;
+        const qx = mx + (e.c[0] - mx) * pull + ox, qy = my + (e.c[1] - my) * pull + oy;
+        const isDouble = Math.abs(e.code) === 1, offs = isDouble ? [gap + s * 0.3, s * 0.3 - gap] : [s * 0.35];
+        const path = isDouble ? double : single;
+        for (const o of offs) {
+          const tx = qx + vx * o, ty = qy + vy * o;
+          const p1 = G.project(cam, tx - s * vx + 0.62 * s * vy, ty - s * vy - 0.62 * s * vx);
+          const p0 = G.project(cam, tx, ty);
+          const p2 = G.project(cam, tx - s * vx - 0.62 * s * vy, ty - s * vy + 0.62 * s * vx);
+          for (const pth of [path, halo]) { pth.moveTo(p1[0], p1[1]); pth.lineTo(p0[0], p0[1]); pth.lineTo(p2[0], p2[1]); }
+          // a point on the chevron's arm, a little behind the tip (for the paint check)
+          tips.push({x: tx - 0.45 * s * vx, y: ty - 0.45 * s * vy, double: isDouble, clash});
+        }
+      }
+    }
+    const w = Math.max(1.4, Math.min(2.6, cam.z * 0.03));
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(5,16,19,0.55)"; ctx.lineWidth = w + 2.2; ctx.stroke(halo);
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = w; ctx.stroke(single);
+    ctx.strokeStyle = "#a8e8ff"; ctx.lineWidth = w; ctx.stroke(double);
+    return tips;
+  }
   function drawArrows(list, ox, oy) {
     // chevrons of at most about 10 pixels, whatever the zoom
     const s = Math.min(0.1, 10 / cam.z), gap = s * 0.55, halo = new Path2D(), single = new Path2D(), double = new Path2D();
@@ -512,6 +736,47 @@
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = w; ctx.stroke(single);
     ctx.strokeStyle = "#a8e8ff"; ctx.lineWidth = w; ctx.stroke(double);
   }
+  // The tiles are painted on their own layer, kept between frames: when flips move a few
+  // tiles, only the small boxes around their old and new places are painted again (movie mode
+  // on the 4,406-tile patch). Any change of view, size or tiling paints the whole layer.
+  const layer = {canvas: document.createElement("canvas"), key: "", model: null};
+  function paintTiles(g, copies, box) {
+    for (const [ox, oy, main] of copies) {
+      g.globalAlpha = main ? 1 : REPEAT_ALPHA;
+      const paths = {thick: new Path2D(), thin: new Path2D(), thickPin: new Path2D(), thinPin: new Path2D()}, outline = new Path2D();
+      for (const t of model.tiles) {
+        if (!t.present) continue;
+        if (box && (t.bb[0] + ox > box[2] || t.bb[2] + ox < box[0] || t.bb[1] + oy > box[3] || t.bb[3] + oy < box[1])) continue;
+        const p = paths[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")];
+        trace(p, t.poly, ox, oy); trace(outline, t.poly, ox, oy);
+      }
+      for (const k of Object.keys(paths)) { g.fillStyle = COL[k]; g.fill(paths[k]); }
+      g.strokeStyle = COL.edge; g.lineWidth = 1; g.stroke(outline);
+    }
+    g.globalAlpha = 1;
+  }
+  function paintTileLayer(copies) {
+    const c = layer.canvas, key = [cam.x, cam.y, cam.z, cam.w, cam.h, dpr, map.width, map.height, copies.length].join("|");
+    const g = c.getContext("2d");
+    if (key !== layer.key || layer.model !== model || model.dirty.length > 400) {
+      c.width = map.width; c.height = map.height;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = COL.bg; g.fillRect(0, 0, cam.w, cam.h);
+      paintTiles(g, copies, null);
+      layer.key = key; layer.model = model; model.dirty = [];
+      return;
+    }
+    const pad = 3 / cam.z;      // the outline's width and its antialiasing, in plane units
+    for (const bb of model.dirty) for (const [ox, oy] of copies) {
+      const box = [bb[0] + ox - pad, bb[1] + oy - pad, bb[2] + ox + pad, bb[3] + oy + pad];
+      const [sx0, sy0] = G.project(cam, box[0], box[3]), [sx1, sy1] = G.project(cam, box[2], box[1]);
+      if (sx1 < 0 || sy1 < 0 || sx0 > cam.w || sy0 > cam.h) continue;
+      g.save(); g.beginPath(); g.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); g.clip();
+      g.fillStyle = COL.bg; g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+      paintTiles(g, copies, [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad]);
+      g.restore();
+    }
+    model.dirty = [];
+  }
   function trace(path, poly, ox, oy) {
     poly.forEach(([x, y], k) => { const [px, py] = G.project(cam, x + ox, y + oy); k ? path.lineTo(px, py) : path.moveTo(px, py); });
     path.closePath();
@@ -521,27 +786,29 @@
     const b = model.bounds(), [x0, y1] = G.world(cam, 0, 0), [x1, y0] = G.world(cam, cam.w, cam.h);
     return model.copies.filter(([ox, oy]) => b[2] + ox >= x0 && b[0] + ox <= x1 && b[3] + oy >= y0 && b[1] + oy <= y1);
   }
+  let lastDrawMs = 0;
   function draw() {
+    const t0 = performance.now();
+    drawInner();
+    lastDrawMs = performance.now() - t0;
+  }
+  function drawInner() {
     pending = false;
-    $("arrow-note").textContent = !$("show-arrows").checked || !model ? ""
+    $("arrow-note").textContent = arrowMode() === "off" || !model ? ""
       : !model.hasArrows ? "This run has no arrows (recorded before stage L2)."
       : cam.z < ARROW_ZOOM ? "Zoom in to see the arrows." : "";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, cam.w, cam.h);
     if (!model) return;
     const copies = visibleCopies();
-    const ev = current && current.ev, stage = current ? current.stage : -1;
+    // only a move (not a movie stretch, a temperature change or a keyframe) is marked on the map
+    const ev = current && ["trial", "click", "undo", "redo"].includes(current.ev.kind) ? current.ev : null, stage = current ? current.stage : -1;
     const trialTiles = ev && ev.moves && stage === 1 ? new Set(ev.moves.map(m => m[0])) : null;
+    paintTileLayer(copies);
+    ctx.globalAlpha = 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer.canvas, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (const [ox, oy, main] of copies) {
       ctx.globalAlpha = main ? 1 : REPEAT_ALPHA;
-      const paths = {thick: new Path2D(), thin: new Path2D(), thickPin: new Path2D(), thinPin: new Path2D()}, outline = new Path2D();
-      for (const t of model.tiles) {
-        if (!t.present) continue;
-        const p = paths[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")];
-        trace(p, t.poly, ox, oy); trace(outline, t.poly, ox, oy);
-      }
-      for (const k of Object.keys(paths)) { ctx.fillStyle = COL[k]; ctx.fill(paths[k]); }
-      ctx.strokeStyle = COL.edge; ctx.lineWidth = 1; ctx.stroke(outline);
       // the trial flip: the three tiles drawn at their new places, over the old ones
       if (trialTiles) {
         const tp = new Path2D();
@@ -583,14 +850,37 @@
         }
         ctx.setLineDash([3, 4]); ctx.globalAlpha *= 0.6; ctx.stroke(gone); ctx.globalAlpha = main ? 1 : REPEAT_ALPHA; ctx.setLineDash([]);
       }
-      // arrows (L2): each tile's own four arrows, drawn just inside the tile
+      // arrows: one per edge (L3 default) or each tile's own four, drawn just inside the tile (L2)
       if (showArrows()) {
         const moved = trialTiles ? ev.arrows : null;
-        drawArrows(model.tiles.filter(t => t.present && !(trialTiles && trialTiles.has(t.s))).map(t => [t.poly, t.c, t.arrows]), ox, oy);
-        if (trialTiles && moved) drawArrows(moved.map(([s, codes]) => {
+        const trialView = trialTiles && moved ? moved.map(([s, codes]) => {
           const t = model.tiles[s], {poly, c} = model.polyOf(ev.moves.find(m => m[0] === s)[2], t.i, t.j);
-          return [poly, c, codes];
-        }), ox, oy);
+          return {poly, c, arrows: codes};
+        }) : [];
+        const still = model.tiles.filter(t => t.present && !(trialTiles && trialTiles.has(t.s)));
+        if (arrowMode() === "edge") {
+          const tips = drawEdgeArrows([...still, ...trialView], ox, oy);
+          if (main) lastArrowTips = tips;
+        } else {
+          drawArrows(still.map(t => [t.poly, t.c, t.arrows]), ox, oy);
+          drawArrows(trialView.map(t => [t.poly, t.c, t.arrows]), ox, oy);
+        }
+      }
+      // mismatch names and trails (L3): where each named mismatch has been
+      if ($("show-trails").checked && model.trails && model.trails.size && !noDots && !noOverlays) {
+        const tr = new Path2D(), labels = [];
+        for (const [id, pts] of model.trails) {
+          for (let k = 1; k < pts.length; k++) {
+            const [ax, ay] = pts[k - 1], [bx, by] = pts[k];
+            if (Math.hypot(bx - ax, by - ay) > 2.5) continue;       // a jump across the cell border
+            const p = G.project(cam, ax + ox, ay + oy), q = G.project(cam, bx + ox, by + oy);
+            tr.moveTo(p[0], p[1]); tr.lineTo(q[0], q[1]);
+          }
+          if (cam.z >= 40 && main) { const [x, y] = pts[pts.length - 1]; labels.push([id, ...G.project(cam, x + ox, y + oy)]); }
+        }
+        ctx.strokeStyle = "rgba(255,216,94,0.75)"; ctx.lineWidth = 2; ctx.setLineDash([2, 3]); ctx.stroke(tr); ctx.setLineDash([]);
+        ctx.font = "bold 11px Segoe UI, sans-serif"; ctx.fillStyle = "#ffd85e";
+        for (const [id, x, y] of labels) if (x > 0 && y > 0 && x < cam.w && y < cam.h) ctx.fillText("#" + id, x + 5, y - 5);
       }
       if (cam.z >= 9 && !noDots) {
         const byIndex = $("dots").value === "index", r = Math.max(2.2, Math.min(byIndex ? 8 : 5.5, cam.z * 0.085));
@@ -623,7 +913,7 @@
         }
       }
       // vertices outside their window in perpendicular space (L2, from the engine's panel)
-      if ($("show-outside").checked && outsideSet.size && !noDots) {
+      if ($("show-outside").checked && outsideSet.size && !noDots && !noOverlays) {
         const r = Math.max(4, Math.min(9, cam.z * 0.14)), ring = new Path2D();
         for (const kk of outsideSet) {
           const entry = model.vertices.get(kk);
@@ -667,6 +957,7 @@
   const signed = d => (d > 0 ? "+" : "") + d;
   function refresh() {
     if (mode === "replay") setPanel(keyframe());
+    if (histWanted()) fetchHistogram(false); else $("hist-card").hidden = true;
     schedule(); renderDecision(); renderTally(); renderCube(); renderCurve(); renderPanels();
     if (mode === "replay") {
       $("scrub").value = cursor; $("scrub-label").textContent = `${cursor} / ${run.events.length}`;
@@ -674,8 +965,34 @@
       if (cursor < run.events.length) { $("sync").className = "sync"; $("sync").textContent = `Replay at move ${cursor} of ${run.events.length}; checked against the recorded final state at the end`; }
     }
   }
+  function renderFigures(ev, stage) {
+    const trial = ev && ev.kind === "trial" && ev.status === "DONE" && stage >= 1;
+    $("bar-wrap").hidden = !(trial && ev.dE > 0);
+    $("boltz-wrap").hidden = !trial;
+    $("strip-wrap").hidden = !(ev && ev.edges && stage >= 1);
+    if (trial && ev.dE > 0) L3.drawBar($("bar"), stage === 2 ? ev : Object.assign({}, ev, {draw: null}));
+    if (trial) L3.drawBoltzmann($("boltz"), ev.T, ev.dE);
+    if (ev && ev.edges && stage >= 1) {
+      L3.drawStrip($("strip"), ev);
+      const outline = ev.edges.filter(e => e.place === "outline"), changed = outline.filter(e => e.before !== e.after);
+      const innerBad = ev.edges.filter(e => e.place !== "outline" && (e.before === "single" || e.after === "single")).length;
+      let names = "";
+      if (stage === 2 && ev.changed && ev.mis) {
+        const out = ev.mis.filter(m => m[3] < 0).map(m => m[0]), inn = ev.mis.filter(m => m[3] > 0).map(m => m[0]);
+        const walk = out.filter(id => inn.includes(id));
+        names = walk.length ? ` Mismatch #${walk[0]} walks one step along its ribbon.`
+          : inn.length === 2 ? ` A pair is born: #${inn[0]} and #${inn[1]}.`
+          : out.length === 2 ? ` A pair is gone: #${out[0]} and #${out[1]} meet and vanish.`
+          : inn.length === 1 ? ` Mismatch #${inn[0]} is born at the open outline.`
+          : out.length === 1 ? ` Mismatch #${out[0]} leaves through the open outline.` : "";
+      }
+      $("strip-note").textContent = `${changed.length} of the 6 outline edges change` + (changed.length ? " (both boxed edges; an open one cannot)" : "") +
+        `; inner edges with a mismatch: ${innerBad} (the two-edge rule of M3 says 0). ΔE = ${ev.dE > 0 ? "+" : ""}${ev.dE}.` + names;
+    }
+  }
   function renderDecision() {
     const stages = [...$("stages").children];
+    renderFigures(current && current.ev, current ? current.stage : -1);
     if (!current) {
       stages.forEach(li => li.classList.remove("on"));
       $("move-no").textContent = ""; $("why").textContent = "";
@@ -686,7 +1003,21 @@
     }
     const {ev, stage} = current;
     stages.forEach(li => li.classList.toggle("on", Number(li.dataset.s) === stage));
-    $("move-no").textContent = `#${ev.n + 1} · ${{click: "by hand", undo: "undo", redo: "redo"}[ev.kind] || "Monte Carlo trial"}`;
+    if (!["trial", "click", "undo", "redo"].includes(ev.kind)) {
+      $("move-no").textContent = `#${ev.n + 1} · ${{"set-T": "temperature", movie: "movie stretch", keyframe: "keyframe"}[ev.kind]}`;
+      const rows = [];
+      if (ev.kind === "movie") {
+        const a = ev.to - ev.from;
+        rows.push(["Attempts", `${(ev.from + 1).toLocaleString("en-US")} to ${ev.to.toLocaleString("en-US")} (${a.toLocaleString("en-US")}, ${(a / model.vertices.size).toFixed(1)} sweeps)`]);
+        rows.push(["Temperature", String(ev.T)]);
+        rows.push(["Flips kept", `${ev.rows.length.toLocaleString("en-US")} (${(100 * ev.rows.length / Math.max(1, a)).toFixed(2)} % of attempts)`]);
+        rows.push(["Sampler", "M4 plain Metropolis, uniform pick (no rejection-free speed-up)"]);
+      } else if (ev.kind === "set-T") rows.push(["New temperature", `${ev.T} from attempt ${ev.attempt.toLocaleString("en-US")}`]);
+      $("decision").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+      $("why").textContent = L3.whyText(ev, model.vertices.size);
+      return;
+    }
+    $("move-no").textContent = `#${ev.n + 1} · ${{click: "by hand", undo: "undo", redo: "redo"}[ev.kind] || "Monte Carlo trial" + (ev.attempt ? ` (attempt ${ev.attempt.toLocaleString("en-US")})` : "")}`;
     const rows = [];
     if (ev.kind === "trial") rows.push(["Temperature", ev.T.toFixed(2)]);
     rows.push(["Picked vertex", `[${ev.vertex.join(", ")}] · index ${ev.index} · ${ev.n_tiles} tiles meet` + (ev.slot != null ? ` · ${ev.slot + 1} of ${model.vertices.size}` : "")]);
@@ -707,14 +1038,15 @@
       }
     }
     if (stage === 2) {
-      rows.push(["Outcome", `<span class="out ${ev.outcome}">${OUTCOME[ev.outcome]}</span>`]);
+      const shape = {accepted: "✓", flipped: "✓", redone: "✓", rejected: "✗", undone: "↶", refused: "⊘", "no-hexagon": "·"}[ev.outcome] || "";
+      rows.push(["Outcome", `<span class="out ${ev.outcome}"><span class="shape">${shape}</span>${OUTCOME[ev.outcome]}</span>`]);
       rows.push(["Energy", `${ev.E}` + (ev.changed ? ` (was ${ev.e_before})` : "")]);
     }
     $("decision").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-    $("why").textContent = stage === 2 ? ev.why
+    $("why").textContent = stage === 2 ? L3.whyText(ev, model.vertices.size)
       : stage === 1 && !ev.moves ? `Would-be flip, not allowed: the three tiles would move to the opposite faces of the cube and the centre would get index ${ev.new_index}, which the four-level rule forbids (only 1 to 4 are allowed). Nothing moves.`
-      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. Red edges on the hexagon's nine edges (six on its outline, three inside) are the mismatches the flip would have."
-      : ev.kind === "trial" ? `The engine picked one vertex at random among all ${model.vertices.size} vertices (white ring).`
+      : stage === 1 ? "Trial flip (dashed): each tile moves to the opposite face of the cube. The strip below shows the hexagon's edges before and after: the six outline edges stay, the three inner edges are replaced by three new ones at the new centre. Red = a mismatch."
+      : ev.kind === "trial" ? `The M4 sampler picked one vertex at random among all ${model.vertices.size} vertices (white ring).`
       : "You picked this vertex.";
   }
   function renderTally() {
@@ -809,21 +1141,57 @@
   // ------------------------------------------------------------------ energy curve
   const curve = $("curve"), cctx = curve.getContext("2d");
   function renderCurve() {
-    const r = curve.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height);
-    curve.width = Math.round(w * dpr); curve.height = Math.round(h * dpr);
-    cctx.setTransform(dpr, 0, 0, dpr, 0, 0); cctx.clearRect(0, 0, w, h);
-    if (!model) return;
-    const pts = model.curve, tMax = Math.max(1, model.nEvents), eMax = Math.max(4, ...pts.map(p => p[1]));
-    const X = t => 30 + (w - 36) * t / tMax, Y = e => h - 14 - (h - 22) * e / eMax;
-    cctx.strokeStyle = "#2a4d55"; cctx.beginPath(); cctx.moveTo(30, 6); cctx.lineTo(30, h - 14); cctx.lineTo(w - 6, h - 14); cctx.stroke();
-    cctx.fillStyle = "#9fb8b4"; cctx.font = "10px Segoe UI, sans-serif";
-    cctx.fillText(String(eMax), 4, 12); cctx.fillText("0", 18, h - 12); const sweeps = model.trials / Math.max(1, model.vertices.size);
-    cctx.textAlign = "right"; cctx.fillText(`${model.nEvents.toLocaleString("en-US")} moves (trials and hand flips) · ${sweeps.toFixed(2)} sweeps`, w - 6, h - 2); cctx.textAlign = "left";
-    cctx.strokeStyle = "#ffd85e"; cctx.lineWidth = 1.5; cctx.beginPath();
-    pts.forEach(([t, e], k) => { if (k) cctx.lineTo(X(t), Y(pts[k - 1][1])); k ? cctx.lineTo(X(t), Y(e)) : cctx.moveTo(X(t), Y(e)); });
-    cctx.lineTo(X(model.nEvents), Y(model.energy)); cctx.stroke();
-    $("curve-label").textContent = `E = ${model.energy}`;
+    if (!model) { L3.drawCurves(curve, [], 1, 1); return; }
+    const tMax = Math.max(1, model.attempts), N = Math.max(1, model.vertices.size);
+    const strips = [
+      {name: "E", colour: "#ffd85e", points: model.curve.concat([[tMax, model.energy]]), step: true, min: 0},
+      {name: "T", colour: "#ff9a3c", points: model.tSeries.concat([[tMax, model.T]]), step: true, min: 0},
+      {name: "accept", colour: "#5fd39a", points: model.accSeries, min: 0, dots: model.accSeries.length < 60},
+      {name: "W²", colour: "#9ee6ff", points: model.w2Series, dots: true},
+      {name: "I/I₀ pk4", colour: "#c9a4ff", points: model.peakSeries, dots: true, min: 0},
+    ];
+    L3.drawCurves(curve, strips, tMax, N);
+    $("curve-label").textContent = `E = ${model.energy} · T = ${model.T}`;
   }
+
+  // ------------------------------------------------------------------ L3 histogram (engine record)
+  let hist = null, histAsk = 0, histBusy = null;
+  const histSources = ["cell-11", "cell-29"];
+  function histWanted() { return mode === "live" && model && histSources.includes(model.name); }
+  async function fetchHistogram(force, body) {
+    if (!histWanted()) return;
+    if (histBusy) { if (!force) return; await histBusy; }
+    const now = performance.now();
+    if (!force && now - histAsk < 1000) return;
+    histAsk = now;
+    const job = (async () => {
+      try { hist = await api("/api/histogram", body); renderHistogram(); } catch (e) { $("hist-note").textContent = String(e.message || e); }
+    })();
+    histBusy = job;
+    try { await job; } finally { if (histBusy === job) histBusy = null; }
+  }
+  let histLayout = null;
+  function renderHistogram() {
+    $("hist-card").hidden = !histWanted();
+    if (!histWanted()) return;
+    if (!hist || !hist.available) {
+      $("hist-note").textContent = hist ? hist.why : "Waiting for the engine…";
+      L3.drawHistogram($("hist"), null); $("hist-stats").innerHTML = ""; histLayout = null; return;
+    }
+    $("hist-note").textContent = `State after every sweep since attempt ${hist.since_attempt.toLocaleString("en-US")} (${hist.reason}), at T = ${hist.T}. Bars: share of sweeps in each ${hist.per}; white ticks: the exact Boltzmann probability.`;
+    histLayout = L3.drawHistogram($("hist"), hist);
+    const rows = [["Sweeps counted", hist.sweeps.toLocaleString("en-US"), hist.unknown ? `${hist.unknown} in no listed state (error)` : ""]];
+    if (hist.chi2 !== undefined) {
+      const pc = hist.p_corrected, verdict = hist.sweeps < 200 ? "too few sweeps to judge"
+        : !hist.trusted ? "correction not yet reliable (blocking plateau not found): run longer"
+        : pc >= 1e-3 ? "consistent with the exact weights" : "NOT consistent with the exact weights";
+      rows.push(["Pearson χ² / dof", `${hist.chi2.toFixed(1)} / ${hist.dof}`, `p = ${hist.p_value.toExponential(2)} (as if every sweep were independent)`]);
+      rows.push(["Inefficiency s = 2τ", hist.inefficiency.toFixed(2), `largest over ${hist.inefficiency_from} bars (M4 blocking${hist.no_plateau ? `; no plateau on ${hist.no_plateau} rare bar(s)` : ""})`]);
+      rows.push(["χ² / s", `${hist.chi2_corrected.toFixed(1)} / ${hist.dof}`, `p = ${pc == null ? "–" : pc.toExponential(2)}: ${verdict}`]);
+    }
+    $("hist-stats").innerHTML = rows.map(([a, b, c]) => `<tr><td>${a}</td><td class="n">${b}</td><td class="small">${c}</td></tr>`).join("");
+  }
+  $("hist-restart").onclick = () => { settle().then(() => fetchHistogram(true, {action: "restart"})); };
 
   // ------------------------------------------------------------------ L2 panels: drawing
   const perpCanvas = $("perp"), diffCanvas = $("diff");
@@ -838,7 +1206,7 @@
   }
   function renderPanels() {
     const mark = perpMark || (hover && hover.v ? key(hover.v) : null);
-    const k = [panel && panel.n, model ? model.nEvents : -1, panel && panel.perp ? panel.perp.points.length : 0, mark, diffMark && diffMark.join(), $("diff-mode").value,
+    const k = [panel && panel.n, model ? model.nEvents : -1, $("placement").value, panel && panel.perp ? panel.perp.points.length : 0, mark, diffMark && diffMark.join(), $("diff-mode").value,
                perpCanvas.clientWidth, perpCanvas.clientHeight, diffCanvas.clientWidth, mode].join("|");
     if (k === panelKey) return;
     panelKey = k;
@@ -850,14 +1218,17 @@
       $("perp-stats").innerHTML = $("diff-stats").innerHTML = ""; $("diff-grid").textContent = "";
       return;
     }
-    const {perp, diffraction: d} = panel;
+    const {diffraction: d} = panel, perp = perpView(panel.perp);
     P.drawPerp(perpCanvas, perp, {mark});
     P.drawDiffraction(diffCanvas, d, {mode: $("diff-mode").value, mark: diffMark});
     $("perp-asof").textContent = $("diff-asof").textContent = asOf(panel);
     const n = perp.points.length;
+    const runRow = panel.perp.run_outside !== undefined
+      ? [["run-outside", `Outside (run placement: ${panel.perp.run_placement})`, `${panel.perp.run_outside.toLocaleString("en-US")} of ${n.toLocaleString("en-US")}`, `${(100 * panel.perp.run_fraction).toFixed(2)} % · followed in a run`]] : [];
     $("perp-stats").innerHTML = [
-      ["outside", "Outside their window", `${perp.outside.toLocaleString("en-US")} of ${n.toLocaleString("en-US")}`, `${(100 * perp.fraction).toFixed(2)} %`],
-      ["excess", "Worst window excess", fmt6(perp.excess), perp.excess < 0 ? "< 0: all strictly inside" : perp.excess === 0 ? "on the edge" : "> 0: sticks out"],
+      ...runRow,
+      ["outside", runRow.length ? "Outside (minimax placement)" : "Outside their window", `${panel.perp.outside.toLocaleString("en-US")} of ${n.toLocaleString("en-US")}`, `${(100 * panel.perp.fraction).toFixed(2)} %` + (runRow.length ? " · jumps" : "")],
+      ["excess", "Worst excess (minimax)", fmt6(panel.perp.excess), panel.perp.excess < 0 ? "< 0: ideal cut (yes/no test)" : panel.perp.excess === 0 ? "on the edge" : "> 0: sticks out"],
       ["W2", "Width W² (spread)", fmt6(perp.W2), `ideal ${perp.ideal_W2.toFixed(4)}`],
       ["strain", "Cell strain |E|", fmt6(perp.strain_norm), perp.strain_norm ? "removed before drawing" : "none"],
     ].map(([k, a, b, c]) => `<tr><td>${a}</td><td class="n" data-k="${k}">${b}</td><td class="small">${c}</td></tr>`).join("") +
@@ -871,11 +1242,20 @@
         return `<tr><td>${a + 1} · m = (${t.m.join(", ")}) <span class="small">|Q| ${Math.hypot(...t.Q).toFixed(2)}</span></td><td class="n" data-peak="${t.name}">${fmt6(t.height)}</td><td class="n" data-ratio="${t.name}">${h0 ? (t.height / h0).toFixed(3) : "–"}</td></tr>`; }).join("") +
       `<tr><td colspan="3" class="small">${d.spots.length.toLocaleString("en-US")} spots above ${d.floor} of ${d.computed.toLocaleString("en-US")} wave vectors computed; each also at −Q.</td></tr>`;
   }
+  // The window panel drawn at the chosen placement: the engine gives every point relative to the
+  // minimax placement and its excess at both placements; moving all points by the difference of
+  // the two origins is the only arithmetic done here.
+  function perpView(perp) {
+    if (!runPlacement() || perp.run_origin === undefined) return perp;
+    const dx = perp.origin[0] - perp.run_origin[0], dy = perp.origin[1] - perp.run_origin[1];
+    return Object.assign({}, perp, {points: perp.points.map(q => [q[0], q[1], q[2] + dx, q[3] + dy, q[5], q[4]]),
+      outside: perp.run_outside, excess: perp.run_excess, placement: perp.run_placement});
+  }
   const fmt6 = v => v === null || v === undefined ? "–" : Number.isInteger(v) ? String(v) : v.toFixed(6);
   function pointer(canvas, e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   perpCanvas.addEventListener("pointermove", e => {
     if (!panel) return;
-    const p = P.hitPerp(perpCanvas, panel.perp, ...pointer(perpCanvas, e));
+    const p = P.hitPerp(perpCanvas, perpView(panel.perp), ...pointer(perpCanvas, e));
     perpMark = p ? p[0].join(",") : null;
     hover = p ? (model.vertices.get(perpMark) || null) : null;
     perpCanvas.title = p ? `Vertex [${p[0].join(", ")}] · index ${p[1]} · window coordinate (${p[2].toFixed(4)}, ${p[3].toFixed(4)}) · ` +
@@ -894,12 +1274,14 @@
   });
   diffCanvas.addEventListener("pointerleave", () => { diffMark = null; $("diff-hover").textContent = ""; renderPanels(); });
   $("diff-mode").onchange = () => renderPanels();
-  for (const id of ["show-arrows", "show-outside", "show-repeats", "dots"]) $(id).onchange = () => { updateLegend(); schedule(); };
+  $("placement").onchange = () => { const p = panel; panel = null; setPanel(p); };
+  for (const id of ["arrow-mode", "show-trails", "show-outside", "show-repeats", "dots"]) $(id).onchange = () => { updateLegend(); schedule(); };
   function updateLegend() {
     const idx = $("dots").value === "index";
     document.querySelectorAll(".lg-status").forEach(e => { e.hidden = idx; });
     document.querySelectorAll(".lg-index").forEach(e => { e.hidden = !idx; });
-    document.querySelectorAll(".lg-arrows").forEach(e => { e.hidden = !$("show-arrows").checked; });
+    document.querySelectorAll(".lg-arrows").forEach(e => { e.hidden = arrowMode() === "off"; });
+    document.querySelectorAll(".lg-trails").forEach(e => { e.hidden = !$("show-trails").checked; });
     document.querySelectorAll(".lg-outside").forEach(e => { e.hidden = !$("show-outside").checked; });
   }
   updateLegend();
@@ -1006,11 +1388,17 @@
   $("fwd").onclick = () => { play(false); step(); };
   document.addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (!$("keys").hidden) { $("keys").hidden = true; if (e.key === "?") return; }
+    if (e.key === "?") { $("keys").hidden = false; return; }
+    if (e.key === "a") { const sel = $("arrow-mode"), opts = ["edge", "tile", "off"]; sel.value = opts[(opts.indexOf(sel.value) + 1) % 3]; updateLegend(); schedule(); }
+    if (mode === "replay" && e.key === "ArrowLeft") { play(false); scrubTo(cursor - 1); }
+    if (mode === "replay" && e.key === "ArrowRight") { play(false); step(); }
     if (e.key === " " || e.key === "n") { e.preventDefault(); pause().then(step).catch(showError); }
     if (e.key === "p") playing ? pause() : play(true);
     if (e.key === "u" || (e.key === "z" && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { e.preventDefault(); undo(); }
     if (e.key === "r" || (e.key === "z" && (e.ctrlKey || e.metaKey) && e.shiftKey) || (e.key === "y" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
   });
+  $("keys").onclick = () => { $("keys").hidden = true; };
   new ResizeObserver(resize).observe(map);
   new ResizeObserver(() => renderCurve()).observe(curve);
   new ResizeObserver(() => renderPanels()).observe(perpCanvas);
@@ -1043,7 +1431,7 @@
       if (T !== undefined) { $("temp").value = T; }
       const start = model.flips;
       while (model.flips - start < n) {
-        const r = await fetchTrials(5000, n - (model.flips - start));
+        const r = await fetchTrials(5000, n - (model.flips - start), true);   // bulk: no strips
         drain();
         if (!r.events.length) break;
       }
@@ -1093,16 +1481,103 @@
         const ps = around(img, t.c[0], t.c[1]); if (!ps) continue;
         const sc = G.project(cam, t.c[0], t.c[1]);
         if (segs.some(seg => segDist(sc, seg) < lw)) { out.skipped++; continue; }
+        // a thin tile seen small: its own 1 px outline (antialiased) can reach its centre
+        const own = t.poly.map(q => G.project(cam, q[0], q[1]));
+        if (own.some((q, k) => segDist(sc, [q, own[(k + 1) % 4]]) < 3)) { out.skipped++; continue; }
         const want = hex(COL[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")]);
         out.tiles++; if (near(ps[4], want, 12)) out.tilesOk++; else out.firstBad ??= ["tile", t.s, ps[4], want];
       }
-      draw(); img = grab();
+      noOverlays = true; draw(); img = grab(); noOverlays = false;
+      // the dashed outline of the periodic cell is drawn over the dots; a dot within 3 px of it
+      // is not judged
+      const cellSegs = model.pp ? (([[ax, ay], [bx, by]]) => { const c = [[0, 0], [ax, ay], [ax + bx, ay + by], [bx, by]].map(q => G.project(cam, q[0], q[1]));
+        return c.map((q, k) => [q, c[(k + 1) % 4]]); })(model.pp) : [];
       if (cam.z >= 9) for (const v of model.vertices.values()) {
         if (v.st !== 0) continue;
         const ps = around(img, v.p[0], v.p[1]); if (!ps) continue;
+        if (cellSegs.some(seg => segDist(G.project(cam, v.p[0], v.p[1]), seg) < 3)) { out.skipped++; continue; }
         out.dots++; if (near(ps[4], hex(COL.can), 30)) out.dotsOk++; else out.firstBad ??= ["dot", v.v, ps[4]];
       }
       return out;
+    },
+    // L3 paint checks: read the drawn pixels, not the page's data.
+    // Arrows (one per edge): at a point on each chevron's arm the canvas must show the arrow's
+    // colour (white single, blue double), and the number of chevrons must be what the engine's
+    // codes give: one per matched or open edge, two per red edge (two for a double arrow).
+    arrowPaintAudit() {
+      current = null; selected = null; hover = null;
+      $("arrow-mode").value = "edge"; noOverlays = true; draw(); noOverlays = false;
+      const W = map.width, H = map.height, img = ctx.getImageData(0, 0, W, H).data;
+      const out = {tips: 0, ok: 0, clash: 0, firstBad: null};
+      for (const t of lastArrowTips) {
+        const [sx, sy] = G.project(cam, t.x, t.y);
+        if (sx < 6 || sy < 6 || sx > cam.w - 6 || sy > cam.h - 6) continue;
+        out.tips++; if (t.clash) out.clash++;
+        const want = t.double ? [168, 232, 255] : [255, 255, 255];
+        let good = false;
+        for (let dy = -1; dy <= 1 && !good; dy++) for (let dx = -1; dx <= 1 && !good; dx++) {
+          const i = ((Math.round(sy * dpr) + dy) * W + Math.round(sx * dpr) + dx) * 4;
+          good = Math.abs(img[i] - want[0]) <= 40 && Math.abs(img[i + 1] - want[1]) <= 40 && Math.abs(img[i + 2] - want[2]) <= 40;
+        }
+        if (good) out.ok++; else out.firstBad ??= [t, [sx, sy]];
+      }
+      return out;
+    },
+    // The decision figures: the bar is filled up to p, empty after it, and the marker sits at r;
+    // the strip paints red exactly the edges the engine calls a mismatch.
+    figureAudit() {
+      const res = {};
+      if (current && current.ev.kind === "trial" && current.ev.dE > 0 && current.stage === 2) {
+        const ev = current.ev, c = $("bar"), lay = L3.drawBar(c, ev), g = c.getContext("2d"), d = Math.min(2, window.devicePixelRatio || 1);
+        const px = (x, y) => Array.from(g.getImageData(Math.round(x * d), Math.round(y * d), 1, 1).data.slice(0, 3));
+        const mid = lay.y + lay.h / 2, away = x => lay.marker == null || Math.abs(x - lay.marker) > 6;
+        const fillIn = lay.fill - 3 > lay.x0 + 1 && away(lay.fill - 3) ? px(lay.fill - 3, mid) : null;
+        const empty = lay.fill + 3 < lay.x1 - 1 && away(lay.fill + 3) ? px(lay.fill + 3, mid) : null;
+        res.bar = {p: ev.p_accept, fillFraction: (lay.fill - lay.x0) / (lay.x1 - lay.x0), fillIn, empty, marker: lay.marker != null ? px(lay.marker, mid) : null,
+                   markerFraction: lay.marker != null ? (lay.marker - lay.x0) / (lay.x1 - lay.x0) : null, r: ev.draw};
+      }
+      if (current && current.ev.edges && current.stage >= 1) {
+        const c = $("strip"), lay = L3.drawStrip(c, current.ev), g = c.getContext("2d"), d = Math.min(2, window.devicePixelRatio || 1);
+        res.strip = lay.cells.map(([x, y, kind, row]) => ({kind, row, rgb: Array.from(g.getImageData(Math.round(x * d), Math.round(y * d), 1, 1).data.slice(0, 3))}));
+      }
+      return res;
+    },
+    // The histogram: every bar's top, read from the pixels of its column, against its count.
+    histPaintAudit() {
+      if (!histLayout || !hist) return null;
+      const c = $("hist"), g = c.getContext("2d"), d = Math.min(2, window.devicePixelRatio || 1), out = [];
+      histLayout.bars.forEach(([x, yTop, yTick, count], k) => {
+        let y = histLayout.base - 1;
+        while (y > 0) { const px = g.getImageData(Math.round(x * d), Math.round(y * d), 1, 1).data; if (!(Math.abs(px[0] - 60) < 20 && Math.abs(px[1] - 143) < 20 && Math.abs(px[2] - 155) < 20)) break; y -= 0.5; }
+        out.push({count, share: count / Math.max(1, hist.sweeps), paintedTop: y, expectedTop: yTop});
+      });
+      return {bars: out, sweeps: hist.sweeps, base: histLayout.base};
+    },
+    async runMovie(attempts, T) {
+      play(false); await settle();
+      if (T !== undefined) $("temp").value = T;
+      let left = attempts;
+      while (left > 0) { const a = Math.min(100000, left); await fetchMovie(a); left -= a; }
+      drain(); refresh();
+      return {attempts: model.attempts, energy: model.energy, flips: model.flips, checksum: model.checksum(), sync: $("sync").textContent,
+              red: model.mis.size, names: model.names.size};
+    },
+    histogram: () => hist, fetchHistogram: (body) => fetchHistogram(true, body),
+    get frameText() { return $("frame-time").textContent; },
+    setSpeed(v) { $("speed").value = v; },
+    play: () => play(true), pause: () => pause(),
+    get current() { return current; },
+    stepOne: () => step(),
+    // The tile layer kept between frames (only the boxes round moved tiles painted again)
+    // against a layer painted whole from the same state: how many pixels differ.
+    layerCheck() {
+      draw();
+      const W = layer.canvas.width, H = layer.canvas.height, a = layer.canvas.getContext("2d").getImageData(0, 0, W, H).data;
+      layer.key = ""; draw();
+      const b = layer.canvas.getContext("2d").getImageData(0, 0, W, H).data;
+      let differ = 0, worst = 0;
+      for (let i = 0; i < a.length; i += 4) { const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (d > 8) differ++; worst = Math.max(worst, d); }
+      return {pixels: W * H, differ, worst};
     },
     get undoDepth() { return undoStack.length; }, get redoDepth() { return redoStack.length; },
     get panel() { return panel; },

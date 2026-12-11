@@ -164,7 +164,7 @@ class Handler(SimpleHTTPRequestHandler):
                     temperature = data.get("temperature")
                     until = data.get("until_flips")
                     evs = s.trials_batch(count, None if temperature is None else float(temperature),
-                                         None if until is None else int(until))
+                                         None if until is None else int(until), bool(data.get("detail", True)))
                     return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
                 if self.path == "/api/movie":
                     attempts = max(1, min(MAX_MOVIE, int(data.get("attempts", 1000))))

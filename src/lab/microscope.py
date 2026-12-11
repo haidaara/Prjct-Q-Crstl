@@ -40,7 +40,7 @@ from __future__ import annotations
 from ..energy.matching_rules import (Tile, arrow, index_bit, pair_kind, tile_edges,
                                      toggled_edges)
 from ..lattice.state import FlipStatus, step
-from .panels import tile_arrows
+from .panels import POLY_EDGES
 
 DONE = FlipStatus.DONE
 
@@ -50,6 +50,14 @@ def _code(tile, edge):
     end (low + e_family)."""
     kind, head = arrow(tile, edge)
     return (1 if kind == "D" else 2) * head
+
+
+def paper_arrows(tile):
+    """The page's four arrow codes of a tile (polygon edge order of ``panels.POLY_EDGES``),
+    from M3's ``arrow``: +-1 double, +-2 single, sign + = head at the high end. The lab's
+    angle-based ``panels.tile_arrows`` gives the same codes (tested on every flip)."""
+    fam = {"i": tile.i, "j": tile.j}
+    return [_code(tile, (tile.corners[corner], fam[f])) for corner, f, _, _ in POLY_EDGES]
 
 
 def _ej(edge):
@@ -257,10 +265,10 @@ def movie_row(state, energy, names, attempt, old_centre, new_centre, delta, slot
                              f"the sampler {delta}.")
     return [attempt, slot, list(new_centre), delta,
             [[s, list(state.tile_base[s])] for s in tiles],
-            [tile_arrows(state, s) for s in tiles],
+            [paper_arrows(energy.tile(state, s)) for s in tiles],
             names.apply(healed, created),
             outline_dots(state, tiles)]
 
 
-__all__ = ["MismatchNames", "changes_after_flip", "changes_of", "check_strip", "hexagon_edges",
+__all__ = ["MismatchNames", "paper_arrows", "changes_after_flip", "changes_of", "check_strip", "hexagon_edges",
            "movie_row", "outline_dots", "strip_delta", "tiles_after"]

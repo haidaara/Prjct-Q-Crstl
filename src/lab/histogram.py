@@ -20,8 +20,10 @@ Barkema Sec. 3.3; Landau and Binder Sec. 4.2.2). For every bar with an expected 
 least 5 the inefficiency of its indicator series is measured with M4's blocking tool
 (``errors.mean_with_error``: error from blocking over the naive error, squared), and the
 chi-square is divided by the largest of them (never by less than 1). That is conservative
-(the slowest bar sets it). The tool's "trusted" flag says whether every blocking plateau
-was found; when it is not, the panel says the correction is not yet reliable.
+(the slowest bar sets it). The tool's "trusted" flag says whether the blocking plateau was
+found; the record is called trusted when it was found for every bar with at least 100
+expected sweeps (rare bars seldom show a clean plateau, and their s is still used). When it
+is not, the panel says the correction is not yet reliable.
 """
 
 from __future__ import annotations
@@ -101,7 +103,7 @@ class StateHistogram:
         if n < 2:
             return out
         chi2, dof, prob = errors.pooled_chi2(counts, [n * q for q in expected_p])
-        worst, trusted, used = 1.0, True, 0
+        worst, trusted, used, missing = 1.0, True, 0, 0
         for k in range(len(labels)):
             if n * expected_p[k] < 5 or not 0 < counts[k] < n:
                 continue
@@ -110,10 +112,12 @@ class StateHistogram:
             if r["naive"] > 0:
                 worst = max(worst, (r["error"] / r["naive"]) ** 2)
                 used += 1
-            trusted = trusted and bool(r["trusted"])
+            if n * expected_p[k] >= 100 and not r["trusted"]:
+                trusted = False
+            missing += not r["trusted"]
         corrected = chi2 / worst
         out.update({"chi2": chi2, "dof": dof, "p_value": prob, "inefficiency": worst,
-                    "inefficiency_from": used, "trusted": trusted and used > 0,
+                    "inefficiency_from": used, "trusted": trusted and used > 0, "no_plateau": missing,
                     "chi2_corrected": corrected,
                     "p_corrected": errors.chi2_probability(corrected, dof) if dof > 0 else None})
         return out

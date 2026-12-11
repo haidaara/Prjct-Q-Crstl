@@ -86,7 +86,7 @@ async function screenEqualsEngine(page, source, label) {
 async function paintTests(page, source, label) {
   const r = await page.evaluate(() => window.qlab.paintAudit());
   ok(r.red === r.redOk && r.tiles === r.tilesOk && r.tiles > 0 && r.dots === r.dotsOk,
-     `${source}: ${label}: painted pixels: ${r.redOk} of ${r.red} red-edge midpoints red, ${r.tilesOk} of ${r.tiles} tile centres in their tile's colour (${r.skipped} under a red line not judged), ${r.dotsOk} of ${r.dots} flippable vertices yellow`);
+     `${source}: ${label}: painted pixels: ${r.redOk} of ${r.red} red-edge midpoints red, ${r.tilesOk} of ${r.tiles} tile centres in their tile's colour (${r.skipped} not judged: under a red line, a thin tile's own outline or the cell outline), ${r.dotsOk} of ${r.dots} flippable vertices yellow`);
   if (r.firstBad) console.log("   first failure:", JSON.stringify(r.firstBad));
 }
 

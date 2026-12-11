@@ -32,8 +32,8 @@ from ..lattice.state import E_PAR, FlipStatus, TilingState, project
 from ..measures.violations import arrow_on_edge, tile_bit, violation_census
 from ..sampler.metropolis import INF, MetropolisSampler, acceptance
 from .microscope import (MismatchNames, changes_of, check_strip, hexagon_edges, movie_row,
-                         strip_delta, tiles_after)
-from .panels import POLY_EDGES, all_arrows, panels, tile_arrows
+                         paper_arrows, strip_delta, tiles_after)
+from .panels import all_arrows, panels
 
 # Version 3 (stage L3): the M4 sampler decides; trial events carry the twelve-edge strip, the
 # attempt number and the mismatch names, and no stored sentence (the page writes it from the
@@ -163,21 +163,6 @@ def beta_of(temperature):
     return INF if t == 0 else 1.0 / t
 
 
-def paper_arrows(tile):
-    """The page's four arrow codes of a tile (polygon edge order), from M3's ``arrow``."""
-    fam = {"i": tile.i, "j": tile.j}
-    out = []
-    for corner, f, _, _ in POLY_EDGES:
-        kind, head = _m3_arrow(tile, (tile.corners[corner], fam[f]))
-        out.append((1 if kind == "D" else 2) * head)
-    return out
-
-
-def _m3_arrow(tile, edge):
-    from ..energy.matching_rules import arrow
-    return arrow(tile, edge)
-
-
 # ---------------------------------------------------------------------- the session
 class LabSession:
     """A tiling under the four-level model, the M4 sampler that moves it, and an event log."""
@@ -277,9 +262,11 @@ class LabSession:
         return {"centre": list(c), "signs": {str(f): s for f, s in sorted(signs.items())},
                 "tiles": [[s, st.tile_i[s], st.tile_j[s]] for s in tiles]}
 
-    def _describe(self, kind, c, temperature=None):
+    def _describe(self, kind, c, temperature=None, detail=True):
         """The event of a move at c, before anything is decided: what the core plans and what
-        the flip would cost, edge by edge. The state is not changed."""
+        the flip would cost, edge by edge. The state is not changed. The twelve-edge strip is
+        always computed and checked; with ``detail`` False it is not put in the event (fast
+        play and long runs, where no one reads it: it is about 1.6 KB per allowed flip)."""
         st = self.state
         status, plan = st.flip_plan(c)
         ev = {"n": len(self.events), "kind": kind, "vertex": list(c), "index": st.index(c),
@@ -298,8 +285,10 @@ class LabSession:
             ev["outcome"] = "refused"
             return ev, plan, None
         strip = hexagon_edges(st, self.model, plan)
-        ev["toggled"] = check_strip(st, plan, strip)      # the two edges of M3's rule
-        ev["edges"] = strip
+        toggled = check_strip(st, plan, strip)      # the two edges of M3's rule
+        if detail:
+            ev["toggled"] = toggled
+            ev["edges"] = strip
         after = tiles_after(st, self.model, plan)
         ev["moves"] = [[s, list(st.tile_base[s]), list(after[s].corners[0])] for s in tiles]
         ev["arrows"] = [[s, paper_arrows(after[s])] for s in tiles]       # after the flip
@@ -391,13 +380,14 @@ class LabSession:
         stream.rewind()
         return c
 
-    def trial(self, temperature=None):
-        """One Monte Carlo attempt of the M4 sampler, described in full."""
+    def trial(self, temperature=None, detail=True):
+        """One Monte Carlo attempt of the M4 sampler, described in full (``detail``: with the
+        twelve-edge strip in the event)."""
         if temperature is not None:
             self.set_temperature(temperature)
         sm, st = self.sampler, self.state
         c = self._peek()
-        ev, plan, strip = self._describe("trial", c, self.temperature)
+        ev, plan, strip = self._describe("trial", c, self.temperature, detail)
         outcome = sm.step()
         picked, _, delta, drawn, new_centre = sm.last
         if picked != c:
@@ -423,7 +413,7 @@ class LabSession:
         self._sample()
         return self._finish(ev, changed=changed)
 
-    def trials_batch(self, count, temperature=None, until_flips=None):
+    def trials_batch(self, count, temperature=None, until_flips=None, detail=True):
         """Up to ``count`` attempts described in full; stops early once ``until_flips``
         state changes were made in this batch."""
         out, made = [], 0
@@ -432,7 +422,7 @@ class LabSession:
             if ev is not None:
                 out.append(ev)
         for _ in range(int(count)):
-            ev = self.trial()
+            ev = self.trial(detail=detail)
             out.append(ev)
             made += ev["changed"]
             if until_flips is not None and made >= until_flips:
@@ -646,7 +636,7 @@ def replay_run(run, check_random=True):
                 _apply_rows(session, rec)
             continue
         if kind == "trial":
-            ev = session.trial(rec["T"]) if check_random else _forced_trial(session, rec)
+            ev = session.trial(rec["T"], detail="edges" in rec) if check_random else _forced_trial(session, rec)
             if ev["kind"] == "set-T":
                 raise AssertionError("Unexpected temperature change.")
             session.events = [e for e in session.events if e["kind"] != "set-T"]
