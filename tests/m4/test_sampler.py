@@ -579,6 +579,30 @@ def test_failed_move_of_the_rejection_free_sampler_is_retried_on_the_same_number
     assert a.time == b.time and a.state.signature() == b.state.signature()
 
 
+def test_both_samplers_run_the_transported_arrow_model():
+    """The second model (arrows carried by the tiles, unit weights): the samplers use the general
+    twelve-edge cost, the class lists hold more values, and running totals equal recounts."""
+    from src.measures import violations
+
+    unit = MatchingRuleEnergy.transported()
+    for build in (lambda: make_approximant(3, 2, four_level=False), lambda: reference_patch(3.0)):
+        state = build()
+        state.four_level = False                       # the transported model has no index rule
+        assert violations.decorate_from_index(state) == 0
+        s = MetropolisSampler(state, unit, 0.4, seed=3)
+        s.run(40)
+        s.verify()
+        assert s.counts["ACCEPTED"] > 50 and len(s.accepted_by_delta) > 3
+        r = RejectionFreeSampler(state, unit, 0.4, seed=4)
+        for _ in range(150):
+            assert r.step() is not None
+            r.classes.check()
+        r.verify()
+        saved = json.loads(json.dumps(r.checkpoint()))
+        rest = r.run_moves(50)
+        assert RejectionFreeSampler.restore(saved, unit).run_moves(50) == rest
+
+
 def test_rule_hook_is_refused_by_the_class_lists():
     state = make_approximant(1, 1)
     state.rule = lambda *args: True
