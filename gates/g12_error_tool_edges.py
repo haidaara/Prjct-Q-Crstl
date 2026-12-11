@@ -15,6 +15,7 @@ Pass lines (fixed before the run):
 12. the chi-square tools give probability 0 (or refuse) when a count stands in a cell of zero expectation.
 """
 import math
+import signal
 
 import numpy as np
 from scipy.signal import lfilter
@@ -37,13 +38,31 @@ def finite(x):
     return math.isfinite(x)
 
 
-def outcome(f):
+class Hang(Exception):
+    pass
+
+
+def _alarm(signum, frame):
+    raise Hang()
+
+
+signal.signal(signal.SIGALRM, _alarm)
+
+
+def outcome(f, limit=30):
+    """("ok", value), ("refused", text) or ("other", text); a call still running after
+    ``limit`` seconds is stopped and counted as "other" (a hang)."""
+    signal.setitimer(signal.ITIMER_REAL, limit)
     try:
         return "ok", f()
     except REFUSE as e:
         return "refused", str(e)[:60]
+    except Hang:
+        return "other", f"HANG (still running after {limit} s)"
     except Exception as e:
         return "other", f"{type(e).__name__}: {str(e)[:60]}"
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
 
 
 if __name__ == "__main__":
@@ -69,7 +88,7 @@ if __name__ == "__main__":
         for name, tool in tools.items():
             kind, value = outcome(lambda: tool(series))
             if kind != "refused":
-                wrong.append(f"{name}: {kind}")
+                wrong.append(f"{name}: {kind if kind == 'ok' else value}")
         gate.line(f"1. {bad_name} in the input is refused by every tool", not wrong, f"{len(tools) - len(wrong)} of {len(tools)} refuse; not: {wrong}")
         if wrong:
             gate.finding("S2", f"{len(wrong)} tools take {bad_name} without refusing: {wrong}")
