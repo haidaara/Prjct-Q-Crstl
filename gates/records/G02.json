@@ -1,0 +1,31 @@
+{
+ "gate": "G02",
+ "title": "Fresh clone, environment from requirements.txt alone, no compiler",
+ "commit": "ad5b9f726213775da1989bee216ed2a3456f0c7b",
+ "passed": true,
+ "lines_passed": 3,
+ "lines": [
+  {
+   "name": "1. requirements.txt (plus pytest) installs in a new virtual environment",
+   "passed": true,
+   "detail": "exit 0; numpy 2.5.5, scipy 1.18.1 (Python 3.13)"
+  },
+  {
+   "name": "2. all unit tests pass in a fresh clone of the gates branch (no test reads an untracked file)",
+   "passed": true,
+   "detail": "289 passed in 246 s"
+  },
+  {
+   "name": "3. with no C compiler on the path every test passes or skips with a reason; none errors",
+   "passed": true,
+   "detail": "225 passed, 64 skipped, every skip reason 'no C compiler' (tests/m6/test_annealing.py, tests/m7/test_obstacles.py)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "requirements.txt pins no versions (imageio, matplotlib, numpy, pandas, pynrose, scipy, toml, tqdm); a later install may differ from the one used for the records. pytest is not listed."
+  }
+ ],
+ "seconds": 0.0
+}

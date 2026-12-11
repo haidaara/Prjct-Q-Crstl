@@ -1,0 +1,16 @@
+{
+ "gate": "G17",
+ "title": "Compiled measures against M2/M3 functions and own code, after label drift",
+ "commit": "9902bf23b1bdcfaad922cf5602fa010a6c270095",
+ "passed": true,
+ "lines_passed": 1,
+ "lines": [
+  {
+   "name": "every quantity equal by every route on every state",
+   "passed": true,
+   "detail": "2650 states; largest |label| after drift per cell [((1, 1), 79), ((2, 1), 204), ((3, 2), 126), ((5, 3), 76), ((8, 5), 20), ((13, 8), 22)]; W2 ratio compiled/own per cell [((1, 1), 6.25, 6.25), ((2, 1), 6.25, 6.25), ((3, 2), 6.25, 6.25), ((5, 3), 6.25, 6.25), ((8, 5), 6.25, 6.25), ((13, 8), 6.25, 6.25)]; differences 0: []"
+  }
+ ],
+ "findings": [],
+ "seconds": 26.7
+}
