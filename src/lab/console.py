@@ -174,6 +174,7 @@ class AnnealRun:
         self.keyframes = []     # light frames at the end of every stage (for replay without Python)
         self._watch = None      # attempt from which a first passage is being watched
         self._watch_moves = 0
+        self._watch_e0 = None   # energy when the damage began (for a passage timed after damage)
         self._beta_now = math.inf if not stages else None
         self._read(self._observe(self.sampler))
         if self.target is not None:
@@ -196,9 +197,11 @@ class AnnealRun:
             raise ValueError(f"More than {MAX_READINGS:,} readings: start the run with a longer reading step.")
         self.readings.append(row)
 
-    def _open_watch(self):
+    def _open_watch(self, energy_before_damage=None):
+        self._watch_e0 = energy_before_damage
         if self.sampler.energy <= self.target:
-            self.passages.append({"from": self.sampler.attempts, "at": self.sampler.attempts, "moves": 0})
+            self.passages.append({"from": self.sampler.attempts, "at": self.sampler.attempts, "moves": 0,
+                                  "energy_before_damage": energy_before_damage})
             self._watch = None
         else:
             self._watch = self.sampler.attempts
@@ -271,7 +274,10 @@ class AnnealRun:
         if not slots:
             raise ValueError("The brush touched no vertex.")
         if rest_beta is None:
-            rest_beta = self.queue[0]["beta"] if self.queue else (self._beta_now or math.inf)
+            if self.queue:
+                rest_beta = self.queue[0]["beta"]
+            else:   # plan finished: the beta it ended on (0 stays 0); inf before any stage ran
+                rest_beta = math.inf if self._beta_now is None else self._beta_now
         zid = f"z{len(self.zones) + 1}"
         array = np.zeros(self.n, dtype=np.int32)
         array[slots] = 1
@@ -297,6 +303,8 @@ class AnnealRun:
             k = min(left, st["sweeps"] - st["done"])
             if k > 0:
                 start = s.attempts
+                if st["done"] == 0:     # the stage's own record: first attempt, energy then, readings
+                    st["first"], st["energy0"], st["own"] = start, int(s.energy), []
                 end = start + k * self.n
                 first_grid = (start // self.read_step + 1) * self.read_step
                 grid = list(range(first_grid, end + 1, self.read_step))
@@ -309,29 +317,29 @@ class AnnealRun:
                              observe=self._observe)
                 for row in res["observed"]:
                     self._read(row, st["beta"], st["zone"])
+                    st["own"].append((st["done"] * self.n + row[0] - start, row[2]))
                 if watching and st["zone"] is None and res["first_passage"] is not None:
                     self.passages.append({"from": self._watch, "at": start + res["first_passage"],
-                                          "moves": moves_before - self._watch_moves + res["first_passage_moves"]})
+                                          "moves": moves_before - self._watch_moves + res["first_passage_moves"],
+                                          "energy_before_damage": self._watch_e0})
                     self._watch = None
                 st["done"] += k
                 left -= k
                 self._beta_now = st["beta"]
             if st["done"] >= st["sweeps"]:
                 self.queue.pop(0)
-                begin = s.attempts - st["sweeps"] * self.n
-                half = begin + (st["sweeps"] * self.n) // 2
-                late = []
-                for row in reversed(self.readings):
-                    if row[0] <= half:
-                        break
-                    late.append(row[2])
-                self.stage_log.append({"stage": stage_out(st), "from": begin, "to": s.attempts,
+                # A stage may be cut by a brush: its late half is counted in its OWN attempts,
+                # from its own readings only (never the brush's), and "from" is where it began.
+                half = (st["sweeps"] * self.n) // 2
+                late = [e for off, e in st.get("own", ()) if off > half]
+                self.stage_log.append({"stage": stage_out(st), "from": st.get("first", s.attempts),
+                                       "to": s.attempts, "own_attempts": st["sweeps"] * self.n,
                                        "energy": int(s.energy), "late_readings": len(late),
                                        "late_mean_energy": (sum(late) / len(late)) if late else None})
                 if len(self.keyframes) < MAX_KEYFRAMES:
                     self.keyframes.append(self.light_frame())
                 if st["zone"] is not None and self.target is not None:
-                    self._open_watch()          # healing is timed from the end of the damage
+                    self._open_watch(st.get("energy0"))   # healing is timed from the end of the damage
         return self.readings[first_new:]
 
     @property
@@ -570,9 +578,9 @@ def scripted(rec):
     watch = None
     if target is not None:
         if sampler.energy <= target:
-            passages.append({"from": 0, "at": 0, "moves": 0})
+            passages.append({"from": 0, "at": 0, "moves": 0, "energy_before_damage": None})
         else:
-            watch = (0, 0)
+            watch = (0, 0, None)
     plan = []
     for ev, until in zip(events, ends):
         if ev["kind"] == "plan":
@@ -592,6 +600,7 @@ def scripted(rec):
             k = min(st["sweeps"], length)
             length -= k
             if k:
+                st.setdefault("_e0", int(sampler.energy))     # energy when this stage began
                 beta, hot = beta_in(st["beta"]), beta_in(st.get("hot_beta"))
                 heats = st.get("zone") is not None
                 start = sampler.attempts
@@ -607,16 +616,18 @@ def scripted(rec):
                     readings.append(row)
                 if watch and not heats and res["first_passage"] is not None:
                     passages.append({"from": watch[0], "at": start + res["first_passage"],
-                                     "moves": moves_before - watch[1] + res["first_passage_moves"]})
+                                     "moves": moves_before - watch[1] + res["first_passage_moves"],
+                                     "energy_before_damage": watch[2]})
                     watch = None
             if k == st["sweeps"]:                       # this stage is finished
                 stage_energies.append(int(sampler.energy))
                 if st.get("zone") is not None and target is not None:
                     if sampler.energy <= target:
-                        passages.append({"from": sampler.attempts, "at": sampler.attempts, "moves": 0})
+                        passages.append({"from": sampler.attempts, "at": sampler.attempts, "moves": 0,
+                                         "energy_before_damage": st.get("_e0")})
                         watch = None
                     else:
-                        watch = (sampler.attempts, sampler.counts["ACCEPTED"])
+                        watch = (sampler.attempts, sampler.counts["ACCEPTED"], st.get("_e0"))
             else:
                 rest.append(dict(st, sweeps=st["sweeps"] - k))
         plan = rest

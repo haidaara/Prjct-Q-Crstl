@@ -99,10 +99,43 @@ def test_healing_time_is_m6s_first_passage_after_the_damage():
     anneal(s, S.damage(0.0, 30, beta_rest=3.0), target=None, zone=np.ones(s.n, dtype=np.int32))
     start = s.attempts
     heal = anneal(s, S.hold(3.0, 400))
-    assert run.passages[0] == {"from": 0, "at": 0, "moves": 0}         # the ideal start is healed
+    assert run.passages[0] == {"from": 0, "at": 0, "moves": 0, "energy_before_damage": None}         # the ideal start is healed
     assert run.passages[1]["from"] == start
     assert run.passages[1]["at"] == start + heal["first_passage"]
     assert run.passages[1]["moves"] == heal["first_passage_moves"]
+    assert run.passages[1]["energy_before_damage"] == 2                  # healed before the damage
+
+
+def test_stage_cut_by_a_brush_keeps_its_own_start_and_late_mean():
+    """Independent review L4, F1: hold at beta 3 for 1,000 sweeps on 76 tiles, a brush at
+    sweep 700 for 200 sweeps. The hold began at 0 and its late mean holds only its own readings."""
+    run = AnnealRun(cell=76, seed=3, start="hot", stages=[{"beta": 3.0, "sweeps": 1000}])
+    run.advance(700)
+    run.brush({"mode": "disc", "x": 0.0, "y": 0.0, "fraction": 0.4}, hot_beta=0.0, sweeps=200)
+    run.advance(10_000)
+    assert run.finished
+    brush_log, hold_log = run.stage_log
+    assert brush_log["stage"].get("zone") and hold_log["stage"]["beta"] == 3.0
+    assert hold_log["from"] == 0 and hold_log["to"] == 1200 * run.n
+    assert hold_log["own_attempts"] == 1000 * run.n
+    n = run.n
+    own = [r for r in run.readings if r[7] is None and 0 < r[0] <= 1200 * n]
+    assert len(own) == 1000
+    late = [r[2] for k, r in enumerate(own) if k + 1 > 500]          # the hold's own second half
+    assert hold_log["late_readings"] == 500
+    assert hold_log["late_mean_energy"] == pytest.approx(sum(late) / len(late))
+    assert all(r[7] is None for r in run.readings if r[0] > 900 * n)   # the brush ended at sweep 900
+
+
+def test_brush_after_a_plan_that_ended_hot_rests_at_that_beta():
+    """Independent review L4, F2: rest beta after a finished plan ending at beta 0 is 0, not inf."""
+    run = AnnealRun(cell=29, seed=2, stages=[{"beta": 0.0, "sweeps": 5}])
+    run.advance(5)
+    run.brush({"mode": "disc", "x": 0.0, "y": 0.0, "fraction": 0.5}, hot_beta=0.0, sweeps=3)
+    assert run.queue[0]["beta"] == 0.0
+    fresh = AnnealRun(cell=29, seed=2, stages=[])
+    fresh.brush({"mode": "disc", "x": 0.0, "y": 0.0, "fraction": 0.5}, hot_beta=0.0, sweeps=3)
+    assert math.isinf(fresh.queue[0]["beta"])
 
 
 def test_replay_catches_a_changed_reading_and_refuses_unknown_kinds():
