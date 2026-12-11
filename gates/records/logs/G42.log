@@ -1,0 +1,6 @@
+[pass] 0 violations after every move: 200 layouts, 59400 checked moves; tiles 16..521; layouts by kind {'cell pin': 46, 'patch pore': 21, 'cell pore pin': 39, 'patch pin': 23, 'patch pore pin': 37, 'cell pore': 34}; short walks 0 []; walks on layouts with no allowed flip [64, 101]; walks with violations 0, violations 0; e.g. []
+[pass] harness: every walk made its moves: 0 short walks
+G42 PASSED: 2 of 2 lines, 0 findings, 0.0 s
+[pass] 0 violations after every move: 200 layouts, 59400 checked moves; tiles 16..521; layouts by kind {'cell pin': 46, 'patch pore': 21, 'cell pore pin': 39, 'patch pin': 23, 'patch pore pin': 37, 'cell pore': 34}; short walks 0 []; walks on layouts with no allowed flip [64, 101]; walks with violations 0, violations 0; e.g. []
+[pass] harness: every walk made its moves: 0 short walks
+G43 PASSED: 2 of 2 lines, 1 findings, 0.0 s
