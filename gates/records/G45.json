@@ -1,0 +1,41 @@
+{
+ "gate": "G45",
+ "title": "Lab page engine against the Python core, 50,000 flips per source",
+ "commit": "709581600c2c4d18582949c65838c883de6397b7",
+ "passed": true,
+ "lines_passed": 5,
+ "lines": [
+  {
+   "name": "cell-199",
+   "passed": true,
+   "detail": "50000 Monte Carlo flips at T = 2; screen = engine at 50 of 50 checks"
+  },
+  {
+   "name": "cell-199",
+   "passed": true,
+   "detail": "saved run of 197347 events replays without the engine to the recorded final state"
+  },
+  {
+   "name": "reference-4406",
+   "passed": true,
+   "detail": "50000 Monte Carlo flips at T = 1; screen = engine at 50 of 50 checks"
+  },
+  {
+   "name": "reference-4406",
+   "passed": true,
+   "detail": "saved run of 295659 events replays without the engine to the recorded final state"
+  },
+  {
+   "name": "no page errors (0)",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "amendment 1: a 50,000-flip saved run is about 130 MB of JSON; passing it through page.evaluate crashed the page (first run); loaded through the page's own Load run input it replays"
+  }
+ ],
+ "seconds": 0.0
+}
