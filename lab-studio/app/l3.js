@@ -184,8 +184,9 @@ window.LabL3 = (() => {
   // ---------------------------------------------------------------- histogram
   // Bars = fraction of sweeps spent in each tiling (or energy level); white ticks = the exact
   // Boltzmann probability at the current T (M4's exact list). Returns the layout for the paint
-  // check: [[x, yTop of bar, yTick, count]].
-  function drawHistogram(canvas, rep) {
+  // check: [[x, yTop of bar, yTick, count, x of the tick's end beside the bar]]. With ticks false
+  // the ticks are left out (the paint check reads the bars alone, then the ticks).
+  function drawHistogram(canvas, rep, ticks = true) {
     const {ctx, w, h} = setup(canvas);
     if (!rep || !rep.bars) return null;
     const bars = rep.bars, n = Math.max(1, rep.sweeps), l = 34, r = w - 6, t = 8, b = h - 26;
@@ -197,9 +198,9 @@ window.LabL3 = (() => {
     bars.forEach((x, k) => {
       const cx = l + bw * (k + 0.5), f = x.count / n;
       ctx.fillStyle = "#3c8f9b"; ctx.fillRect(cx - bw * 0.36, Y(f), bw * 0.72, b - Y(f));
-      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - bw * 0.45, Y(x.p)); ctx.lineTo(cx + bw * 0.45, Y(x.p)); ctx.stroke();
+      if (ticks) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - bw * 0.45, Y(x.p)); ctx.lineTo(cx + bw * 0.45, Y(x.p)); ctx.stroke(); }
       if (x.E !== lastE) { ctx.fillStyle = MUTED; ctx.fillText(`E=${x.E}`, cx, b + 12); lastE = x.E; }
-      out.push([cx, Y(f), Y(x.p), x.count]);
+      out.push([cx, Y(f), Y(x.p), x.count, cx + bw * 0.405]);
     });
     ctx.textAlign = "left"; ctx.fillStyle = MUTED;
     ctx.fillText(rep.per === "tiling" ? `${bars.length} tilings (up to a shift), sorted by energy` : `${rep.states.toLocaleString("en-US")} tilings in ${bars.length} energy levels`, l, h - 2);

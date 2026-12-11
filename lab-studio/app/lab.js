@@ -88,7 +88,7 @@
         if (sign > 0) {
           this.names.set(k, id);
           const trail = this.trails.get(id) || [];
-          trail.push(this.midpoint([low, fam])); this.trails.set(id, trail.slice(-40));
+          trail.push(this.midpoint([low, fam])); this.trails.set(id, trail.slice(-12));
         } else {
           this.names.delete(k);
           if (!arriving.has(id)) this.trails.delete(id);
@@ -396,7 +396,7 @@
   let lastTime = 0, due = 0, stageClock = 0;
   function play(on) {
     playing = on; $("play").textContent = on ? "Pause" : "Play";
-    if (on) { lastTime = performance.now(); due = 0; stageClock = 0; screenClock = model ? model.attempts : 0; frameStats = {n: 0, t0: lastTime, shown0: model ? model.attempts : 0}; requestAnimationFrame(tick); }
+    if (on) { lastTime = performance.now(); due = 0; stageClock = 0; screenClock = model ? model.attempts : 0; frameStats = {n: 0, t0: lastTime, shown0: model ? model.attempts : 0, draws: [], full0: layer.full}; requestAnimationFrame(tick); }
     else $("frame-time").textContent = "";
   }
   let frameStats = {n: 0, t0: 0, drawMs: 0, shown0: 0};
@@ -437,7 +437,7 @@
   }
   // Movie: the screen's attempt clock runs at the chosen rate; the kept flips whose attempt number
   // it has passed are put on the screen, so the flips appear at their own moments in the run.
-  let screenClock = 0, lastSide = 0;
+  let screenClock = 0, lastSide = 0, engineBound = false;
   function movieTick(now, dt) {
     const rate = Number($("speed").value.slice(1)), fastest = rate >= 1000000;
     if (mode === "live") {
@@ -446,6 +446,12 @@
       if (!inflight && ahead < (fastest ? 1 : rate * 0.5)) fetchMovie(want).catch(showError);
     }
     screenClock = fastest ? Infinity : Math.max(screenClock, model.attempts) + rate * dt;
+    // the screen never runs ahead of the attempts the engine has sent: when the chosen rate is
+    // faster than the engine, the movie shows the engine's own pace (and says so)
+    if (!fastest && mode === "live") {
+      const sent = model.attempts + queuedAttempts() - movieAhead;
+      engineBound = screenClock > sent; if (engineBound) screenClock = sent;
+    }
     let budget = fastest ? 1e9 : 200000;
     while (budget > 0) {
       if (!current || current.stage === 2 || !current.ev.rows) {
@@ -467,10 +473,12 @@
     if (now - lastSide > 250 || !playing) { lastSide = now; refresh(); }
     const t1 = performance.now();
     frameStats.n++;
-    if (t1 - frameStats.t0 > 700) {
+    if (t1 - frameStats.t0 > 1500) {
       const frames = frameStats.n, ms = (t1 - frameStats.t0) / frames, shown = model.attempts - frameStats.shown0;
-      $("frame-time").textContent = `Movie: ${(1000 / ms).toFixed(0)} frames/s (${ms.toFixed(1)} ms each, last draw ${lastDrawMs.toFixed(1)} ms) · ${Math.round(shown * 1000 / (t1 - frameStats.t0)).toLocaleString("en-US")} attempts/s on screen`;
-      frameStats = {n: 0, t0: t1, shown0: model.attempts};
+      const dr = (frameStats.draws || []).slice().sort((a, b) => a - b), med = dr.length ? dr[dr.length >> 1] : lastDrawMs, worst = dr.length ? dr[dr.length - 1] : lastDrawMs;
+      const full = layer.full - (frameStats.full0 ?? layer.full);
+      $("frame-time").textContent = `Movie: ${(1000 / ms).toFixed(0)} frames/s (${ms.toFixed(1)} ms each; map drawn in ${med.toFixed(1)} ms typical, ${worst.toFixed(1)} ms slowest, ${full} full repaint${full === 1 ? "" : "s"}) · ${Math.round(shown * 1000 / (t1 - frameStats.t0)).toLocaleString("en-US")} attempts/s on screen${engineBound ? " (the engine is slower than the chosen speed: the movie runs at the engine's pace)" : ""}`;
+      frameStats = {n: 0, t0: t1, shown0: model.attempts, draws: [], full0: layer.full};
     }
   }
   function queuedAttempts() {
@@ -618,7 +626,9 @@
     k = Math.max(0, Math.min(run.events.length, k));
     let from = 0;
     model = new Model(run.initial);
-    for (let j = k - 1; j >= 0; j--) if (run.events[j].kind === "keyframe") { model = new Model(run.events[j].snapshot); from = j; break; }
+    // start from the last keyframe BEFORE the event scrubbed to, so that landing on a keyframe
+    // checks the replayed screen against the engine's copy rather than the copy against itself
+    for (let j = k - 2; j >= 0; j--) if (run.events[j].kind === "keyframe") { model = new Model(run.events[j].snapshot); from = j; break; }
     current = null;
     for (cursor = from; cursor < k; cursor++) commit(run.events[cursor]);
     current = k ? {ev: run.events[k - 1], stage: 2} : null;
@@ -692,8 +702,8 @@
           const p0 = G.project(cam, tx, ty);
           const p2 = G.project(cam, tx - s * vx - 0.62 * s * vy, ty - s * vy + 0.62 * s * vx);
           for (const pth of [path, halo]) { pth.moveTo(p1[0], p1[1]); pth.lineTo(p0[0], p0[1]); pth.lineTo(p2[0], p2[1]); }
-          // a point on the chevron's arm, a little behind the tip (for the paint check)
-          tips.push({x: tx - 0.45 * s * vx, y: ty - 0.45 * s * vy, double: isDouble, clash});
+          // a point on the chevron's arm (on the segment tip -> p1), a little behind the tip (for the paint check)
+          tips.push({x: tx - 0.45 * s * vx + 0.279 * s * vy, y: ty - 0.45 * s * vy - 0.279 * s * vx, double: isDouble, clash});
         }
       }
     }
@@ -739,14 +749,14 @@
   // The tiles are painted on their own layer, kept between frames: when flips move a few
   // tiles, only the small boxes around their old and new places are painted again (movie mode
   // on the 4,406-tile patch). Any change of view, size or tiling paints the whole layer.
-  const layer = {canvas: document.createElement("canvas"), key: "", model: null};
-  function paintTiles(g, copies, box) {
+  const layer = {canvas: document.createElement("canvas"), key: "", model: null, full: 0, why: ""};
+  // Paints the tiles of every copy; with a filter, only the tiles it lets through.
+  function paintTiles(g, copies, keep) {
     for (const [ox, oy, main] of copies) {
       g.globalAlpha = main ? 1 : REPEAT_ALPHA;
       const paths = {thick: new Path2D(), thin: new Path2D(), thickPin: new Path2D(), thinPin: new Path2D()}, outline = new Path2D();
       for (const t of model.tiles) {
-        if (!t.present) continue;
-        if (box && (t.bb[0] + ox > box[2] || t.bb[2] + ox < box[0] || t.bb[1] + oy > box[3] || t.bb[3] + oy < box[1])) continue;
+        if (!t.present || (keep && !keep(t, ox, oy))) continue;
         const p = paths[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")];
         trace(p, t.poly, ox, oy); trace(outline, t.poly, ox, oy);
       }
@@ -755,27 +765,55 @@
     }
     g.globalAlpha = 1;
   }
+  // The tile layer is kept between frames; after flips only the boxes round the moved tiles are
+  // painted again, in ONE pass: the boxes are clipped together, the tiles touching any of them
+  // (found through a coarse grid of the boxes) painted once.
   function paintTileLayer(copies) {
     const c = layer.canvas, key = [cam.x, cam.y, cam.z, cam.w, cam.h, dpr, map.width, map.height, copies.length].join("|");
     const g = c.getContext("2d");
-    if (key !== layer.key || layer.model !== model || model.dirty.length > 400) {
+    if (key !== layer.key || layer.model !== model || model.dirty.length > 6000) {
+      layer.full++; layer.why = key !== layer.key ? `view changed (${layer.key} -> ${key})` : layer.model !== model ? "new model" : `${model.dirty.length} moved tiles`;
+      layer.whys = [...(layer.whys || []).slice(-9), layer.why];
       c.width = map.width; c.height = map.height;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = COL.bg; g.fillRect(0, 0, cam.w, cam.h);
       paintTiles(g, copies, null);
       layer.key = key; layer.model = model; model.dirty = [];
       return;
     }
+    if (!model.dirty.length) return;
     const pad = 3 / cam.z;      // the outline's width and its antialiasing, in plane units
+    const T0 = performance.now();
+    const clip = new Path2D(), grid = new Map(), cell = 2;
+    let any = false;
     for (const bb of model.dirty) for (const [ox, oy] of copies) {
       const box = [bb[0] + ox - pad, bb[1] + oy - pad, bb[2] + ox + pad, bb[3] + oy + pad];
       const [sx0, sy0] = G.project(cam, box[0], box[3]), [sx1, sy1] = G.project(cam, box[2], box[1]);
       if (sx1 < 0 || sy1 < 0 || sx0 > cam.w || sy0 > cam.h) continue;
-      g.save(); g.beginPath(); g.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); g.clip();
-      g.fillStyle = COL.bg; g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
-      paintTiles(g, copies, [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad]);
-      g.restore();
+      clip.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); any = true;
+      const wide = box;   // a tile whose box misses this one cannot paint inside it (its outline's antialiasing reaches 1 px out, less than pad)
+      for (let gx = Math.floor(wide[0] / cell); gx <= Math.floor(wide[2] / cell); gx++)
+        for (let gy = Math.floor(wide[1] / cell); gy <= Math.floor(wide[3] / cell); gy++) {
+          const k = gx + "," + gy; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(wide);
+        }
     }
     model.dirty = [];
+    if (!any) return;
+    const keep = (t, ox, oy) => {
+      const x0 = t.bb[0] + ox, y0 = t.bb[1] + oy, x1 = t.bb[2] + ox, y1 = t.bb[3] + oy;
+      for (let gx = Math.floor(x0 / cell); gx <= Math.floor(x1 / cell); gx++)
+        for (let gy = Math.floor(y0 / cell); gy <= Math.floor(y1 / cell); gy++) {
+          const list = grid.get(gx + "," + gy); if (!list) continue;
+          for (const b of list) if (!(x0 > b[2] || x1 < b[0] || y0 > b[3] || y1 < b[1])) return true;
+        }
+      return false;
+    };
+    const T1 = performance.now();
+    let kept = 0; const keep2 = (t, ox, oy) => keep(t, ox, oy) && ++kept;
+    g.save(); g.clip(clip); g.fillStyle = COL.bg; g.fill(clip);
+    const T2 = performance.now();
+    paintTiles(g, copies, keep2);
+    g.restore();
+    layer.t = [T1 - T0, T2 - T1, performance.now() - T2, kept];
   }
   function trace(path, poly, ox, oy) {
     poly.forEach(([x, y], k) => { const [px, py] = G.project(cam, x + ox, y + oy); k ? path.lineTo(px, py) : path.moveTo(px, py); });
@@ -791,6 +829,7 @@
     const t0 = performance.now();
     drawInner();
     lastDrawMs = performance.now() - t0;
+    if (frameStats.draws) frameStats.draws.push(lastDrawMs);
   }
   function drawInner() {
     pending = false;
@@ -878,7 +917,7 @@
           }
           if (cam.z >= 40 && main) { const [x, y] = pts[pts.length - 1]; labels.push([id, ...G.project(cam, x + ox, y + oy)]); }
         }
-        ctx.strokeStyle = "rgba(255,216,94,0.75)"; ctx.lineWidth = 2; ctx.setLineDash([2, 3]); ctx.stroke(tr); ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(255,216,94,0.55)"; ctx.lineWidth = 1.5; ctx.stroke(tr);   // solid: a dashed path costs several times more
         ctx.font = "bold 11px Segoe UI, sans-serif"; ctx.fillStyle = "#ffd85e";
         for (const [id, x, y] of labels) if (x > 0 && y > 0 && x < cam.w && y < cam.h) ctx.fillText("#" + id, x + 5, y - 5);
       }
@@ -962,7 +1001,7 @@
     if (mode === "replay") {
       $("scrub").value = cursor; $("scrub-label").textContent = `${cursor} / ${run.events.length}`;
       if (current && current.ev.T != null) $("temp").value = $("temp-range").value = current.ev.T;
-      if (cursor < run.events.length) { $("sync").className = "sync"; $("sync").textContent = `Replay at move ${cursor} of ${run.events.length}; checked against the recorded final state at the end`; }
+      if (cursor < run.events.length && !(current && current.ev.kind === "keyframe")) { $("sync").className = "sync"; $("sync").textContent = `Replay at move ${cursor} of ${run.events.length}; checked against the recorded final state at the end`; }
     }
   }
   function renderFigures(ev, stage) {
@@ -1420,6 +1459,7 @@
 
   // Hooks for the acceptance tests (tools/check-lab.cjs, check-l2.cjs) and for the curious.
   window.qlab = {
+    draw: () => draw(), get lastDrawMs() { return lastDrawMs; },
     get model() { return model; }, get mode() { return mode; }, get cursor() { return cursor; },
     pickTile: (x, y) => { const t = pickTile(x, y); return t ? t.s : null; },
     pickVertex: (x, y, r) => { const v = pickVertex(x, y, r); return v ? v.v : null; },
@@ -1483,7 +1523,7 @@
         if (segs.some(seg => segDist(sc, seg) < lw)) { out.skipped++; continue; }
         // a thin tile seen small: its own 1 px outline (antialiased) can reach its centre
         const own = t.poly.map(q => G.project(cam, q[0], q[1]));
-        if (own.some((q, k) => segDist(sc, [q, own[(k + 1) % 4]]) < 3)) { out.skipped++; continue; }
+        if (own.some((q, k) => segDist(sc, [q, own[(k + 1) % 4]]) < 2.5)) { out.skipped++; continue; }
         const want = hex(COL[(t.thick ? "thick" : "thin") + (t.pinned ? "Pin" : "")]);
         out.tiles++; if (near(ps[4], want, 12)) out.tilesOk++; else out.firstBad ??= ["tile", t.s, ps[4], want];
       }
@@ -1546,11 +1586,17 @@
     histPaintAudit() {
       if (!histLayout || !hist) return null;
       const c = $("hist"), g = c.getContext("2d"), d = Math.min(2, window.devicePixelRatio || 1), out = [];
-      histLayout.bars.forEach(([x, yTop, yTick, count], k) => {
+      const px = (x, y) => g.getImageData(Math.round(x * d), Math.round(y * d), 1, 1).data;
+      // the white ticks cross the bars, so the bars are read with the ticks left out ...
+      L3.drawHistogram(c, hist, false);
+      histLayout.bars.forEach(([x, yTop, yTick, count]) => {
         let y = histLayout.base - 1;
-        while (y > 0) { const px = g.getImageData(Math.round(x * d), Math.round(y * d), 1, 1).data; if (!(Math.abs(px[0] - 60) < 20 && Math.abs(px[1] - 143) < 20 && Math.abs(px[2] - 155) < 20)) break; y -= 0.5; }
-        out.push({count, share: count / Math.max(1, hist.sweeps), paintedTop: y, expectedTop: yTop});
+        while (y > 0) { const p = px(x, y); if (!(Math.abs(p[0] - 60) < 20 && Math.abs(p[1] - 143) < 20 && Math.abs(p[2] - 155) < 20)) break; y -= 0.5; }
+        out.push({count, share: count / Math.max(1, hist.sweeps), paintedTop: y + 0.5, expectedTop: yTop});
       });
+      // ... and the ticks beside the bar, where nothing else is drawn
+      L3.drawHistogram(c, hist);
+      histLayout.bars.forEach(([x, yTop, yTick, count, xt], k) => { const p = px(xt, yTick); out[k].tick = p[0] > 200 && p[1] > 200 && p[2] > 200; });
       return {bars: out, sweeps: hist.sweeps, base: histLayout.base};
     },
     async runMovie(attempts, T) {
@@ -1564,6 +1610,7 @@
     },
     histogram: () => hist, fetchHistogram: (body) => fetchHistogram(true, body),
     get frameText() { return $("frame-time").textContent; },
+    get layerInfo() { return {full: layer.full, why: layer.why, whys: layer.whys, t: layer.t}; },
     setSpeed(v) { $("speed").value = v; },
     play: () => play(true), pause: () => pause(),
     get current() { return current; },
