@@ -12,7 +12,7 @@ M4 exit test; chi-square passes above p = 0.001, means within 3.5 errors
   [PASS] patch36: every pick accounted for; as many picks lead from mu to nu as back: largest number of picks joining one pair of states: 1
   [PASS] cell11: the census without flips finds exactly the states that flips reach: 20 states, each found once from each of its 11 vertices (220 rooted tilings)
   [PASS] cell29: the census without flips finds exactly the states that flips reach: 13888 states, each found once from each of its 29 vertices (402752 rooted tilings)
-  (census of the two cells: 202 s)
+  (census of the two cells: 203 s)
     patch36: 36 free tiles, flips reach 3930, census without flips 3930, same set True; 1 states at the lowest energy 0
     patch19: 19 free tiles, flips reach 69, census without flips 69, same set True; 2 states at the lowest energy 0
     patch27: 27 free tiles, flips reach 398, census without flips 398, same set True; 2 states at the lowest energy 0
@@ -124,7 +124,7 @@ M4 exit test; chi-square passes above p = 0.001, means within 3.5 errors
   [PASS] cell29: old rule with the cure 'hastings' gives the Boltzmann mean: <E> 4.2384(0.0073), exact 4.2487 (z -1.4)
   [PASS] cell29: old rule with the cure 'weight' gives the Boltzmann mean: <E> 4.2472(0.0089), exact 4.2487 (z -0.2)
 9. Plain and rejection-free sampler on larger systems; published values at beta = 1
-  (24 of 48 runs read back from before a restart)
+  (48 of 48 runs read back from before a restart)
   [PASS] system (3, 2), beta 1.0: the two samplers give the same energy and specific heat: e = 0.14610(0.00031) plain, 0.14630(0.00028) rejection-free (z -0.5); c = 0.1548(0.0010), 0.1537(0.0013) (z +0.6); agreement of the runs Q = 0.18, 0.49; all error bars trusted: True
       cost: plain 16.9 microseconds per attempt, 0.1890 moves per attempt; rejection-free 174 microseconds per move, 32.89 per attempt stood for: speed ratio 0.51
   [PASS] system (5, 3), beta 1.0: the two samplers give the same energy and specific heat: e = 0.15354(0.00021) plain, 0.15355(0.00021) rejection-free (z -0.0); c = 0.1624(0.0011), 0.1638(0.0011) (z -0.9); agreement of the runs Q = 0.39, 0.68; all error bars trusted: True
@@ -135,17 +135,23 @@ M4 exit test; chi-square passes above p = 0.001, means within 3.5 errors
       cost: plain 12.6 microseconds per attempt, 0.1830 moves per attempt; rejection-free 148 microseconds per move, 27.10 per attempt stood for: speed ratio 0.47
   [PASS] system (3, 2), beta 1: energy per tile against the published figure and the pilot: 0.14621(0.00021); Fig. 17: 0.1462 (difference +0.0000, tolerance 0.003); pilot 0.14645(0.00013) (z -1.0)
   [PASS] system (5, 3), beta 1: energy per tile against the published figure and the pilot: 0.15354(0.00015); Fig. 17: 0.1542 (difference -0.0007, tolerance 0.003); pilot 0.15361(0.0001) (z -0.4)
+11. The law at a set attempt number, across changes of temperature (independent short runs)
+    schedule: 2 sweep(s) at beta 3.0, then 1 sweep(s) at beta 0.5, then 1 sweep(s) at beta 3.0; each run starts from the same state; the temperature changes at attempt numbers fixed in advance
+  [PASS] cell29 metropolis: the states of 50000 runs follow the exact law at the set attempt numbers: after the first stretch chi2/dof 132/114 (p 0.121); at the end chi2/dof 911/877 (p 0.209); levels at the end chi2/dof 3/5 (p 0.628); the same counts against the equilibrium law of beta 3.0: chi2/dof 467059/32 (p 0.0e+00), so the test can tell them apart
+  [PASS] cell29 rejection_free: the states of 50000 runs follow the exact law at the set attempt numbers: after the first stretch chi2/dof 111/114 (p 0.556); at the end chi2/dof 940/877 (p 0.068); levels at the end chi2/dof 5/5 (p 0.476); the same counts against the equilibrium law of beta 3.0: chi2/dof 473997/32 (p 0.0e+00), so the test can tell them apart
+  [PASS] patch36 metropolis: the states of 50000 runs follow the exact law at the set attempt numbers: after the first stretch chi2/dof 43/56 (p 0.906); at the end chi2/dof 587/527 (p 0.037); levels at the end chi2/dof 8/8 (p 0.468); the same counts against the equilibrium law of beta 3.0: chi2/dof 285037/60 (p 0.0e+00), so the test can tell them apart
+  [PASS] patch36 rejection_free: the states of 50000 runs follow the exact law at the set attempt numbers: after the first stretch chi2/dof 57/56 (p 0.440); at the end chi2/dof 502/527 (p 0.775); levels at the end chi2/dof 3/8 (p 0.949); the same counts against the equilibrium law of beta 3.0: chi2/dof 274413/60 (p 0.0e+00), so the test can tell them apart
 10. Where the rejection-free sampler pays (199-tile cell, one core)
-    beta 1.0: 19.69% of the picks move; one sweep costs 2.32 ms plain, 4.945 ms rejection-free: gain 0.5
-    beta 2.0: 7.44% of the picks move; one sweep costs 1.87 ms plain, 1.996 ms rejection-free: gain 0.9
-    beta 3.0: 2.69% of the picks move; one sweep costs 1.38 ms plain, 0.716 ms rejection-free: gain 1.9
-    beta 4.0: 2.05% of the picks move; one sweep costs 1.35 ms plain, 0.554 ms rejection-free: gain 2.4
+    beta 1.0: 19.69% of the picks move; one sweep costs 2.33 ms plain, 4.940 ms rejection-free: gain 0.5
+    beta 2.0: 7.44% of the picks move; one sweep costs 1.73 ms plain, 1.919 ms rejection-free: gain 0.9
+    beta 3.0: 2.69% of the picks move; one sweep costs 1.44 ms plain, 0.742 ms rejection-free: gain 1.9
+    beta 4.0: 2.05% of the picks move; one sweep costs 1.37 ms plain, 0.532 ms rejection-free: gain 2.6
   [PASS] 199-tile cell: the rejection-free sampler is slower at beta = 1 and faster at beta = 3 and 4
     Fixed outline (the 4,406-tile reference tiling, no forced mismatches), from the perfect tiling:
-    beta 2.0: 4.750% of the picks move; one sweep costs 43.2 ms plain, 32.20 ms rejection-free: gain 1.3 (energy after 12 sweeps 154 and 172)
-    beta 3.0: 1.184% of the picks move; one sweep costs 35.1 ms plain, 5.70 ms rejection-free: gain 6.2 (energy after 12 sweeps 40 and 30)
-    beta 4.0: 0.200% of the picks move; one sweep costs 32.8 ms plain, 1.49 ms rejection-free: gain 22.0 (energy after 12 sweeps 6 and 13)
-    beta 6.0: 0.013% of the picks move; one sweep costs 33.5 ms plain, 0.01 ms rejection-free: gain 2951.1 (energy after 12 sweeps 1 and 0)
+    beta 2.0: 4.750% of the picks move; one sweep costs 41.8 ms plain, 31.97 ms rejection-free: gain 1.3 (energy after 12 sweeps 154 and 172)
+    beta 3.0: 1.184% of the picks move; one sweep costs 34.0 ms plain, 5.94 ms rejection-free: gain 5.7 (energy after 12 sweeps 40 and 30)
+    beta 4.0: 0.200% of the picks move; one sweep costs 32.5 ms plain, 1.63 ms rejection-free: gain 19.9 (energy after 12 sweeps 6 and 13)
+    beta 6.0: 0.013% of the picks move; one sweep costs 31.4 ms plain, 0.01 ms rejection-free: gain 2959.8 (energy after 12 sweeps 1 and 0)
   [PASS] fixed outline: the gain grows without bound as the temperature falls
 
-92 of 92 lines pass  (15 minutes)
+96 of 96 lines pass  (36 minutes)

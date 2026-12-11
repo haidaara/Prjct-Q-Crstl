@@ -3231,70 +3231,180 @@
    "tau_int": 3.248816537499672
   }
  },
+ "law": [
+  {
+   "system": "cell29",
+   "kind": "metropolis",
+   "runs": 50000,
+   "tests": {
+    "after the first stretch": [
+     131.89611313538518,
+     114,
+     0.12061365342136741
+    ],
+    "at the end": [
+     910.7322056672459,
+     877,
+     0.2086248972018524
+    ],
+    "levels at the end": [
+     3.471634896052143,
+     5,
+     0.6276839097674507
+    ]
+   },
+   "against_equilibrium": [
+    467059.13601245097,
+    32,
+    0.0
+   ]
+  },
+  {
+   "system": "cell29",
+   "kind": "rejection_free",
+   "runs": 50000,
+   "tests": {
+    "after the first stretch": [
+     111.22290981461614,
+     114,
+     0.5561332069088798
+    ],
+    "at the end": [
+     940.2076158889465,
+     877,
+     0.06807968646419746
+    ],
+    "levels at the end": [
+     4.532503320585495,
+     5,
+     0.4755464194689608
+    ]
+   },
+   "against_equilibrium": [
+    473996.7884972412,
+    32,
+    0.0
+   ]
+  },
+  {
+   "system": "patch36",
+   "kind": "metropolis",
+   "runs": 50000,
+   "tests": {
+    "after the first stretch": [
+     42.62811344412035,
+     56,
+     0.9060055213859628
+    ],
+    "at the end": [
+     586.600288645737,
+     527,
+     0.03663142338657097
+    ],
+    "levels at the end": [
+     7.6493827072157305,
+     8,
+     0.46844649713390585
+    ]
+   },
+   "against_equilibrium": [
+    285036.7792165229,
+    60,
+    0.0
+   ]
+  },
+  {
+   "system": "patch36",
+   "kind": "rejection_free",
+   "runs": 50000,
+   "tests": {
+    "after the first stretch": [
+     56.9253607093474,
+     56,
+     0.4404128014389893
+    ],
+    "at the end": [
+     502.1557935281078,
+     527,
+     0.775475516669019
+    ],
+    "levels at the end": [
+     2.7529511382915888,
+     8,
+     0.948892048741519
+    ]
+   },
+   "against_equilibrium": [
+    274413.1323746754,
+    60,
+    0.0
+   ]
+  }
+ ],
  "speed": [
   {
    "beta": 1.0,
    "accepted_share": 0.19688442211055276,
-   "plain_ms_per_sweep": 2.3179705937703448,
-   "rejection_free_ms_per_sweep": 4.944905440012614,
-   "gain": 0.46875933663241737
+   "plain_ms_per_sweep": 2.3336394627889,
+   "rejection_free_ms_per_sweep": 4.940063953399658,
+   "gain": 0.4723905368032601
   },
   {
    "beta": 2.0,
    "accepted_share": 0.07435175879396985,
-   "plain_ms_per_sweep": 1.8701354662577312,
-   "rejection_free_ms_per_sweep": 1.9959990183512368,
-   "gain": 0.9369420771571956
+   "plain_ms_per_sweep": 1.731695334116618,
+   "rejection_free_ms_per_sweep": 1.919123331705729,
+   "gain": 0.9023366583623763
   },
   {
    "beta": 3.0,
    "accepted_share": 0.026904522613065328,
-   "plain_ms_per_sweep": 1.3822054862976074,
-   "rejection_free_ms_per_sweep": 0.7159252961476644,
-   "gain": 1.9306560247768063
+   "plain_ms_per_sweep": 1.4387091000874836,
+   "rejection_free_ms_per_sweep": 0.7421834468841553,
+   "gain": 1.938481794666119
   },
   {
    "beta": 4.0,
    "accepted_share": 0.020542713567839196,
-   "plain_ms_per_sweep": 1.3512500127156575,
-   "rejection_free_ms_per_sweep": 0.5542560418446858,
-   "gain": 2.437952698212185
+   "plain_ms_per_sweep": 1.3665390014648438,
+   "rejection_free_ms_per_sweep": 0.5320518811543783,
+   "gain": 2.568431857622422
   }
  ],
  "speed_reference": [
   {
    "beta": 2.0,
    "accepted_share": 0.04750472864833406,
-   "plain_ms_per_sweep": 43.1985060373942,
-   "rejection_free_ms_per_sweep": 32.19590584437052,
-   "gain": 1.3417391095069156,
+   "plain_ms_per_sweep": 41.764140129089355,
+   "rejection_free_ms_per_sweep": 31.969130039215088,
+   "gain": 1.306389635184291,
    "energy_plain": 154,
    "energy_rejection_free": 172
   },
   {
    "beta": 3.0,
    "accepted_share": 0.011839807944129201,
-   "plain_ms_per_sweep": 35.11162598927816,
-   "rejection_free_ms_per_sweep": 5.698362986246745,
-   "gain": 6.161703997099105,
+   "plain_ms_per_sweep": 33.97862116495768,
+   "rejection_free_ms_per_sweep": 5.944271882375081,
+   "gain": 5.716195664889617,
    "energy_plain": 40,
    "energy_rejection_free": 30
   },
   {
    "beta": 4.0,
    "accepted_share": 0.002000581987487269,
-   "plain_ms_per_sweep": 32.817999521891274,
-   "rejection_free_ms_per_sweep": 1.4903148015340169,
-   "gain": 22.020850553259564,
+   "plain_ms_per_sweep": 32.4893593788147,
+   "rejection_free_ms_per_sweep": 1.630723476409912,
+   "gain": 19.923279359625717,
    "energy_plain": 6,
    "energy_rejection_free": 13
   },
   {
    "beta": 6.0,
    "accepted_share": 0.00012730976284009893,
-   "plain_ms_per_sweep": 33.479928970336914,
-   "rejection_free_ms_per_sweep": 0.01134475072224935,
-   "gain": 2951.1383537653237,
+   "plain_ms_per_sweep": 31.40244881312052,
+   "rejection_free_ms_per_sweep": 0.010609626770019531,
+   "gain": 2959.807116104869,
    "energy_plain": 1,
    "energy_rejection_free": 0
   }
@@ -3658,6 +3768,22 @@
   ],
   [
    "system (5, 3), beta 1: energy per tile against the published figure and the pilot",
+   true
+  ],
+  [
+   "cell29 metropolis: the states of 50000 runs follow the exact law at the set attempt numbers",
+   true
+  ],
+  [
+   "cell29 rejection_free: the states of 50000 runs follow the exact law at the set attempt numbers",
+   true
+  ],
+  [
+   "patch36 metropolis: the states of 50000 runs follow the exact law at the set attempt numbers",
+   true
+  ],
+  [
+   "patch36 rejection_free: the states of 50000 runs follow the exact law at the set attempt numbers",
    true
   ],
   [

@@ -67,7 +67,7 @@ agree.
 with the same energy. On a periodic cell the tilings therefore come in mirror-like pairs. At low temperature
 the cell lives in one half of the pairs for a long time before it crosses to the other half, and the crossing
 slows down as exp(2/T). The energy cannot see this at all, because both halves have the same energies. So
-"the energy has settled" does not mean "the system has settled". A quantity that can see it is the average
+"the energy has settled" does not mean "every part of the system has settled". A quantity that can see it is the average
 of the corner numbers (the index, 1 to 4): its true mean is exactly 2.5.
 
 This does not spoil the energy itself. Quantities that look the same after the half turn (the energy, the

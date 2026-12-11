@@ -83,6 +83,9 @@ PINNED, FORBIDDEN (index rule, rule hook, or infinite cost).
   watch besides the energy is one that changes sign under the half turn. The mean vertex index is the one at
   hand (exact average 2.5), but it shows only part of the slowest mode (correlation 0.30 on the 29-tile cell,
   0.90 on the 11-tile cell). The mode itself is "which of the two sets of lowest states" (exit test, part 4;
-  `scripts/m4/slow_mode.py`); M5 should look for a measurable odd quantity that follows it more closely.
+  `scripts/m4/slow_mode.py`). Even quantities are not affected by it (symmetry). No simple count of vertices
+  follows the two sets on both small cells (References cross-check, note 18).
+- M6: with the rejection-free sampler, change the temperature at attempt numbers fixed in advance, through
+  `advance()`, never right after a `step()`.
 - M6 to M9: time axes in attempts from the plain sampler or the geometric clock, never from the mean clock.
 - Pores and pins are supported by both samplers (odd energy steps at open edges are separate classes).
