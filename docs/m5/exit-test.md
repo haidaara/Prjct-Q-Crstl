@@ -129,3 +129,165 @@ A failed line stays failed in the record. A point that is not trusted is rerun l
 new seeds added to the old chains, and both the first and the second outcome are recorded.
 No target, tolerance, seed or run length is changed after a production chain has been seen,
 except as an amendment in Section 4.
+
+## 3. Record (11 December 2026)
+
+Logs: `docs/m5/logs/exit_test.log` (and `.json`), `error_tools.log`, `times.json`,
+`odd_quantity.log`, `ring_profile.log`, `rerun_untrusted.log`, `low_temperature.log`,
+`unit_tests.log`. The chains themselves (576 of the scan, 128 of the 29-tile cell, 16 of the
+rerun; about 3 GB) are in `data/m5/chains`, which is not in git; every script rebuilds a
+missing chain from its seed.
+
+**Headline: 38 of 40 lines of the exit test pass as committed. Two lines failed and stay
+failed.** The error-tool calibration, which is a condition and not a part of the exit test,
+passes 6 of its 8 lines with the final tool.
+
+### 3.1 Parts 1 to 3: the sampler against exact answers (13 of 13)
+
+* Part 1. The compiled sampler makes the same moves as the M1 core with the M3 energy from
+  all 20 states of the 11-tile cell (68 moves) and all 13,888 states of the 29-tile cell
+  (116,656 moves). Sixteen histograms of visited states against the exact weights: smallest
+  probability 0.068, none below 0.05.
+* Part 2. On the 76-tile cell 60,000 attempts at beta = 1, 0 and 3 were mirrored one by one in
+  a state moved by the M1 core: same state and energy after every attempt (10,425 accepted
+  moves, 3,523 of them across the seam of the cell). The lowest energy is 2: 20 quenches from
+  random tilings ended at 2 (17 times), 4 (twice) and 6 (once) after 5,000 sweeps at zero
+  temperature, never below 2. (The three that stopped above 2 are a note for M6.)
+* Part 3. 29-tile cell at sixteen temperatures: energy rms z 0.91 (largest 2.19), specific
+  heat rms z 0.74 (largest 1.32). At beta = 1: e = 0.146526(48) against 0.146506, c =
+  0.11989(14) against 0.11989. Entropy difference from the measured energies 0.20946(4)
+  against 0.20943 for the same sum over exact energies and 0.20942 exactly.
+
+### 3.2 Part 4: beta = 1 on eight cells (11 of 11)
+
+| tiles | this work | Fig. 17 | difference |
+|------:|----------:|--------:|-----------:|
+| 76 | 0.14642(26) | 0.1462 | +0.0002 |
+| 199 | 0.15374(19) | 0.1542 | -0.0005 |
+| 304 | 0.16039(15) | 0.1600 | +0.0004 |
+| 521 | 0.15760(11) | 0.1574 | +0.0002 |
+| 684 | 0.16279(9) | 0.1630 | -0.0002 |
+| 796 | 0.15905(9) | 0.1596 | -0.0006 |
+| 1,364 | 0.15925(5) | 0.1590 | +0.0003 |
+| 3,571 | 0.15974(3) | 0.1597 | +0.0000 |
+
+Allowed: 0.0022 to 0.0023 each. Lines of equal strain: slopes -1.398(23) and -1.410(55)
+(figure: about -1.45), common slope -1.400(21) with chi-square 0.9 on 2; the intercept is
+higher by 0.0041 at the larger strain. Infinite size and zero strain: 0.16016(2) with the
+form quadratic in the strain (chi-square 5.7 on 3, p = 0.13); linear in the strain 0.16004(3)
+(chi-square 25 on 3: rejected by the data); line in 1/N through the three largest cells
+0.16010(4). Published: 0.1600. The spread between estimators (0.0001) is larger than the
+statistical error and is the error to quote: **e(beta = 1) = 0.1601(1)**.
+
+### 3.3 Part 5: against temperature (4 of 4)
+
+Energy at infinite size against the published fits: largest difference -0.0006 (at beta = 3)
+against the allowed 0.0015. To be said plainly: from beta = 1.75 on the straight line in 1/N
+does not describe the four cells (chi-square 63 to 1,540 on 2), so the statistical error of
+the extrapolated value there means nothing; the differences from the published fit are of one
+sign from beta = 1.5 on (-0.0002 to -0.0006, and -0.0007 at 3.5 and 4, where no criterion was
+set). In relative terms our energy is 5% below Eq. 6.11 at beta = 3 and 15% below at 3.5.
+Specific heat of the largest cell against the thirteen points of Fig. 19: all within two
+combined errors (closest to the limit: beta = 4, -0.0115 of 0.0117, measured on 1,364 tiles).
+Largest value on the grid 0.2649(13) at beta = 2 (their fit: 0.268 at 1.91). Entropy at
+infinite temperature 0.3914 against 0.393(2); the error of our number is the error of the
+integration and of the size extrapolation at low temperature, not the printed statistical one,
+and was not estimated.
+
+### 3.4 Part 6: phason fluctuations (2 of 3)
+
+* Passed: at beta = 0 the slope of the width (ideal width taken out) against ln N is
+  0.2062(5), that is K = 0.772, against 1/(2 pi K) = 0.2151(93) for K = 0.740(32). The
+  stiffness from the longest wave of the largest cell is 0.739(5), and all 30 waves of the five
+  cells give 0.70 to 0.78.
+* **Failed: slope times exp(2 beta) against Fig. 22.** Inside two combined errors up to
+  beta = 1.5, below the figure from 1.75 on (1.75: -0.095 of an allowed 0.073; 2: -0.114 of
+  0.102; 2.25: -0.238 of 0.142; 2.5: -0.228 of 0.181; 3: -0.650 of 0.600; 3.5: -1.345 of
+  0.801). The straight line in ln N does not describe the five cells at any temperature
+  (chi-square 29 to 7,200 on 3). The estimator fixed beforehand uses all five cells; from the
+  three largest (reported beside it, without a criterion) the product is 0.70, 0.78, 0.85,
+  0.86, 0.77 at beta = 1.75, 2, 2.25, 2.5, 3, inside the allowed band there, and 0.2 at 3.5,
+  outside it. Section 3.7 gives what was found about the cause.
+* Passed: every width comes from chains with a plateau.
+* Reported: at beta = 2.5 and 3 the width grows with the size (W2 from 0.8371 to 0.8647 and
+  from 0.8333 to 0.8465 between 76 and 3,571 tiles); at 3.5 and 4 the growth is that of the
+  ideal cell's own width and no more (slope after subtraction -0.0002 and -0.0009).
+
+### 3.5 Part 7: equilibrium (8 of 9)
+
+* Chains heated from the lowest energy against chains cooled from a random tiling, 72 points:
+  energy rms z 0.99 (largest 2.62), width rms z 1.06 (largest 3.01, both at 796 tiles).
+* Energy and width: a plateau in at least six of eight chains at all 72 points; the eight
+  chains disagree (Q below 0.01) at 1 and 2 points of 72.
+* **Failed: the longest wave is trusted at 70 of 72 points.** Not trusted: 1,364 and 3,571
+  tiles at beta = 3.5 (plateau in 4 and 3 of 8 chains). These are reduced runs of 4,000
+  readings; the wave's correlation time there is 46 and 141 sweeps, so the chains are 1,700 and
+  900 correlation times long, where the calibration finds a plateau in 70 to 95% of runs.
+  Second outcome, by Section 2.4: see 3.6.
+* Independent readings: at least 8,950 at every point against the floor of 5,000 (2,000).
+* Diagnostic, the mean vertex index (odd under the half turn), all chains together: zero
+  within errors at every point of the 76- and 199-tile cells from beta = 2 to 4 (largest
+  +0.0017(9) on 76 tiles at beta = 3.5). On 76 tiles its correlation time rises from 3 sweeps
+  at beta = 2 to 78 at beta = 4 and its plateau is found in 0 of 8 chains from beta = 3 on:
+  the chains are too short for this odd quantity there, as the plan expected. One group stands
+  out, the two chains from the half-turn image on 76 tiles at beta = 4: +0.0059(13). Taken at
+  face value that is 4.5 standard errors, but these chains are 10,000 sweeps, about 130
+  correlation times of this quantity, and at 300 correlation times the calibration shows its
+  error bar to be 25 to 50% too small: 2 to 3.5 standard errors. It is not a condition; it is
+  flagged for the reviewers, and M6 should run the odd quantity far longer at low temperature.
+
+### 3.6 Second outcome for the two points without a plateau
+
+@@RERUN@@
+
+### 3.7 After the exit test: why the width falls short of Fig. 22 at low temperature
+
+`scripts/m5/low_temperature.py` was written after the failed line was seen. It has no
+criterion. The ideal tiling of a cell is itself a rough surface in perpendicular space (width
+0.82 to 0.84), so it has a power of its own at every wave vector, different from cell to cell
+and from wave to wave. At beta = 0 this static part is under 1% of the measured power of the
+longest waves on 3,571 tiles and 9 to 15% on 76 tiles; at beta = 3 it is 18 to 28% on 3,571
+tiles and 68 to 98% on 76. The number of thermal mismatches in the whole cell (N e - 2) is 175
+at beta = 2 on 3,571 tiles, 39 at beta = 3 and 16 at 3.5; on 76 tiles it is below 1 from
+beta = 2.5 on. A fit over the five cells at low temperature therefore mixes cells that hold
+thermal fluctuations with cells that hold almost none.
+
+With the ideal cell's power taken out wave by wave, the three longest waves of the largest
+cell give K exp(-2 beta) = 0.216, 0.186, 0.179, 0.189 at beta = 2, 2.5, 3, 3.5, that is slope
+times exp(2 beta) = 0.74, 0.86, 0.89, 0.84, against Fig. 22: 0.80(5), 1.00(9), 1.10(30),
+1.10(40). The three waves differ among themselves by more than their statistical errors (at
+beta = 3.5: 0.150 to 0.235), because one ideal tiling is not the static part of every low
+state, so these numbers carry a systematic error of about 20%. Within it they agree with the
+figure and with its claim that the stiffness grows as exp(2 beta) and stays finite.
+
+## 4. Amendments and things done after results were seen
+
+Nothing in Sections 1 and 2 was changed: no target, tolerance, seed or run length. What was
+done after a result had been seen:
+
+1. **Tail step of `tau_int`, short-run fix (commit 422adcf).** The first calibration run
+   (kept as `error_tools_before_short_run_fix.log`, 7 of 8 lines) showed windowed errors far
+   too small in a few short runs: the tail test had taken noise for a tail. The step now
+   refuses an extension that lowers the sum. This changes the analysis tool, not a chain. It
+   was made while the scan was running and before any scan point was analysed with it; part 3
+   had been seen with the earlier tool and gives the same lines with the final one. The
+   calibration was run again in full with the final tool: 6 of 8 lines. The two failed lines:
+   the windowed time of the energy on the 29-tile cell at beta = 2 reads 2.01% high against a
+   line of 2% (the tail step adds only when the sum grows, which leaves a bias of this size);
+   and where a plateau is found the rms z is 0.81 to 1.25 against the line 0.85 to 1.2 (low end:
+   the 36-tile patch, whose runs scatter less than its error bars say; high end: the odd mean
+   index in runs of 1,000 to 3,000 correlation times, whose error bar is 10 to 20% small).
+   The line that failed in M4 (windowed time 5% low on the patch) passes: 192 runs, rms z 1.17,
+   largest 3.67; without the tail step rms z 29.8.
+2. **Section 1.4 quoted the first calibration** ("90 to 97% at 3,000 correlation times, rms z
+   0.98 to 1.10"). With the final tool the plateau is found there in 90 to 97.5% of the runs of
+   the three energy fixtures and the width on the cells, and in 80% on the 36-tile patch; where
+   found, rms z is 0.98 to 1.10 on the cells and 0.81 on the patch. For the odd mean index it
+   is found in 41 to 47% of such runs. The trust rule (six of eight) was not changed.
+3. **The settings of the scan were committed a minute after the scan was started** (commit
+   8c27a9e says so): a commit failed on an ignored log file while the run command went
+   through. The settings are those of the commit.
+4. **`rerun_untrusted.py` and `low_temperature.py`** were written after the exit test of the
+   scan. The first carries out Section 2.4; the second is an analysis without a criterion.
+5. The first exit-test run of parts 1 to 3 was made before the scan had finished; the log in
+   the record is from one run of all seven parts on the finished scan.

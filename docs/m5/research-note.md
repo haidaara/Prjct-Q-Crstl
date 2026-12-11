@@ -129,10 +129,13 @@ stretches. If the second still stands above its noise, the ratio of the two sums
 decay time of the tail, and the window is moved out to where *that* time falls below the
 noise. Repeated until nothing changes. Result on eight fixtures with exact answers, 24 runs
 of 100,000 sweeps each (`docs/m5/logs/error_tools.log`): the mean windowed time is within 2%
-of the exact one for every energy (patch: -0.8% where it was -4.8% and -7.0%), the mean index
-at beta = 2 reads 2.49 against 2.50 (was 1.92), at beta = 3 13.5 against 12.3 (was 3.3), and
-over all 192 runs the deviations in units of the quoted error have rms 1.11, largest 3.7 (were
-rms 30, largest 96). The price: on a series with one decay time the step takes noise for a
+of the exact one for four of the five energies and 2.01% high for the fifth (patch: +1.2% and
+-0.3% where it was -4.8% and -7.0%), the mean index at beta = 2 reads 2.49 against 2.50 (was
+1.92), at beta = 3 13.6 against 12.3 (was 3.3), and over all 192 runs the deviations in units
+of the quoted error have rms 1.17, largest 3.7 (were rms 30, largest 96). In short runs the
+step could take noise for a tail and then sum noise only; it now refuses an extension that
+lowers the sum. That makes it one-sided, and the reading of a series with a single decay time
+comes out 1 to 2% high. The price: on a series with one decay time the step takes noise for a
 tail about once in eight runs and the quoted error of tau then grows; the value stays right.
 
 **Plateau rule on real chains.** See Section 8.
@@ -152,3 +155,193 @@ therefore the one quoted at beta = 1, with the linear form beside it.
 
 For the curve against temperature a line in 1/N through the basic cells is used: along the
 family both corrections fall at least as fast as 1/N.
+
+## 7. Results against the published numbers
+
+All numbers are from `docs/m5/logs/exit_test.log`; the protocol and the full record are in
+`docs/m5/exit-test.md`. 576 chains: five basic cells at fourteen temperatures and three
+supercells at beta = 1, eight chains each (two from the ideal cell, two from its half-turn
+image, four from a random tiling).
+
+**Energy at beta = 1.** All eight cells agree with Fig. 17 within 0.0006, well inside the
+reading error of the figure and their bar of 0.001. The two lines of equal strain have the
+slopes -1.398(23) and -1.410(55); the paper quotes about -1.45 for both. At infinite size and
+zero strain we find 0.1601(1), where the error is the spread between three ways of removing
+the strain, against their 0.1600. The data reject a correction linear in the strain
+(chi-square 25 on 3) and accept a quadratic one (5.7 on 3): at beta = 1 the energy behaves as
+that of a phase with a free phason field (Section 6).
+
+**Energy against temperature.** At infinite size, from a line in 1/N through the cells of 199
+to 3,571 tiles: within 0.0002 of Eq. 6.12 for beta below 1 and of Eq. 6.11 at beta = 1 and
+1.25; below Eq. 6.11 by 0.0002 to 0.0006 from beta = 1.5 to 3 and by 0.0007 at 3.5 and 4.
+From beta = 1.75 on the four cells do not lie on a line in 1/N (chi-square 63 and more on 2),
+so the last digits of the extrapolated values are not established. In relative terms the
+published fit is 5% above our value at beta = 3 and 15% above at 3.5. Their fit is an
+expansion fitted to their points, which are not printed, so this is a statement about the fit
+formula at its low-temperature end and not about their data.
+
+**Specific heat.** The largest cell agrees with all thirteen points of Fig. 19. The maximum on
+our grid is 0.2649(13) at beta = 2; the derivative of their fit has its maximum, 0.268, at
+beta = 1.91.
+
+**Entropy.** The integral of the infinite-size energy gives 0.3914 per tile at infinite
+temperature (above the lowest states), against their 0.393(2). The 29-tile cell, where the
+answer is known exactly, tests the integration: 0.20946(4) against 0.20942.
+
+**Stiffness at infinite temperature.** K = 0.739(5) from the longest wave of 3,571 tiles, and
+0.745 on average over the three longest waves of the three largest cells, against the
+published 0.740(32). The slope of the width against ln N over all five cells gives K = 0.772;
+the three largest cells give 0.760. The wave estimate is the better one: it does not mix
+sizes and it is free of the ideal cell's own roughness there (below 1% of the power).
+
+## 8. The plateau rule on real chains
+
+M4's rule calls a blocking curve flat when two neighbouring levels agree within their own
+uncertainty on both sides. On series cut from the exact autocorrelation function it missed 2
+runs in 100. On real chains (200 chains per fixture and length, `error_tools.log`):
+
+| run length in correlation times | plateau found, even quantities on the cells | error / true error where found |
+|---|---|---|
+| 300 | 1 to 70% | 0.74 to 0.91 |
+| 1,000 | 70 to 95% | 0.95 to 0.97 |
+| 3,000 | 90 to 97.5% | 0.99 to 1.00 |
+| 10,000 | 98 to 99% | 1.00 to 1.01 |
+| 30,000 | 98 to 100% | 1.00 to 1.01 |
+
+So a found plateau in a run of 1,000 correlation times or more is a sound error bar, and a
+run without one is usually just short. For the mean index, which is odd under the half turn
+and carries the slow mode, the plateau is found far later (in 41 to 47% of runs of 3,000 of
+its own integrated times, 92 to 99% at 30,000), and where it is found early the error is 10 to
+20% small. The reason is that the integrated time understates the slowest time of such a
+quantity: at beta = 3 on the 29-tile cell its integrated time is 12 sweeps and its slowest
+mode 125. Run lengths for an odd quantity must be set from the slowest mode. Without a
+plateau the tool now reports the largest level with 32 blocks or more: for even quantities 1.07 to 1.19
+of the true error at 1,000 correlation times and beyond (0.78 to 1.16 for the mean index),
+and down to 0.5 at 300.
+
+## 9. Correlation times
+
+Slowest of the measured even quantities (energy, width, six longest waves), in sweeps, from
+the pilot (`times.json`):
+
+| tiles | beta 0 | beta 1 | beta 2 | beta 3 | beta 3.5 | beta 4 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 76 | 5 | 4 | 8 | 3 | 3 | 3 |
+| 199 | 17 | 8 | 12 | 10 | 7 | 11 |
+| 521 | 38 | 20 | 18 | 20 | 14 | 19 |
+| 1,364 | 91 | 47 | 31 | 65 | 76 | 190 |
+| 3,571 | 290 | 121 | 74 | 132 | 125 | not run |
+
+(Rounded; the file has every value with its error.) At infinite temperature the slowest
+quantity is always one of the longest waves and its time grows in proportion to the number of
+tiles, 0.07 to 0.08 sweeps per tile, as a diffusing wave must (time proportional to 1/q
+squared). The energy needs 2 to 3 sweeps on 76 tiles at every temperature and up to 65 on 3,571
+tiles (at beta = 0; 15 to 44 below). Each value is from one pilot chain and good to about 10
+to 20%. On the cells up to 521 tiles cooling does not slow the even quantities: the two
+mismatches that the cell forces move at no cost and carry the tiling around. On 1,364 tiles
+the time triples between beta = 3 and 4. The production chains were 2,500 slowest times long
+(1,000 for the three coldest points of the two largest cells: 1,364 tiles at beta = 3.5 and 4,
+3,571 tiles at 3.5).
+
+A trap met on the way: a series read every d sweeps cannot show a correlation time below d/2.
+The first exploration read the cold chains too coarsely and returned this floor as if it were
+a measurement. The pilot now reads again more closely until the time is at least two reading
+intervals.
+
+## 10. The width at low temperature, and the question of an ordered phase
+
+Strandburg and Dressel reported an ordered phase of this model below T = 0.5 (beta = 2); Tang
+and Jarić found none down to their lowest temperature, with a stiffness that grows as
+exp(2 beta) and stays finite. Their Fig. 22 shows the slope of the width against ln N times
+exp(2 beta) rising to a plateau near 1.1. The plan asked M5 to look.
+
+**What the committed test found.** The slope over all five cells follows Fig. 22 up to
+beta = 1.5 and falls below it from 1.75 on; at beta = 3.5 it is zero. The line of the exit
+test failed.
+
+**Why.** The ideal tiling of a cell is itself rough in perpendicular space, and at low
+temperature on a small cell that static roughness is most of what is measured: the 76-tile
+cell holds less than one thermal mismatch from beta = 2.5 on, the 3,571-tile cell 16 at
+beta = 3.5. Subtracting the ideal width, as Tang and Jarić do, removes the static part only
+on average; the fit over five cells then asks cells with no thermal fluctuation to lie on a
+line with cells that have some. The paper does not say which cells entered the fit at each
+temperature.
+
+**What the largest cell shows** (analysis made after the test, `low_temperature.log`). With
+the ideal cell's power removed wave by wave, the three longest waves of 3,571 tiles give
+K exp(-2 beta) = 0.216, 0.186, 0.179, 0.189 at beta = 2, 2.5, 3, 3.5. In the units of
+Fig. 22 this is 0.74, 0.86, 0.89, 0.84 against 0.80(5), 1.00(9), 1.10(30), 1.10(40). The
+systematic error is about 20% (the three waves disagree by that much at beta = 3.5).
+
+**Conclusion, with its limits.** Down to beta = 2.5 the thermal fluctuations of the longest
+waves are unlocked on cells that hold many mismatches: the stiffness is finite, the same for
+the three longest waves within 8%, and converges with size (at beta = 2: 0.224 on 1,364 tiles,
+0.216 on 3,571). This contradicts an ordered phase setting in at beta = 2. At beta = 3 and 3.5
+the largest cell continues the same exp(2 beta) law, but it holds only 39 and 16 thermal
+mismatches, the smaller cells cannot confirm it, and the estimate rests on a subtraction of
+our own design. For beta of 3 and more the question is therefore open at these sizes, with the
+evidence on the side of Tang and Jarić. Settling it needs cells with N e well above 100 at
+beta = 3.5, that is of the order of 25,000 tiles and more (the next cells of the family have
+9,349 and 24,476), which the compiled sampler can reach.
+
+## 11. The odd slow mode, found
+
+M4 found that at low temperature the slowest mode of the small cells is odd under the half
+turn and invisible to the energy; the mean vertex index followed it with a correlation of only
+0.30 on 29 tiles. M5 looked for a quantity that sees it (`odd_quantity.py`).
+
+A flip moves the mean perpendicular coordinate of the tiling, so the tiling as a whole has a
+position x in perpendicular space. Two positions that differ by a shift of the form T w, with
+w an integer vector of zero sum, describe the same tiling moved along itself; x is therefore a
+point on a torus, the plane modulo the lattice L of these shifts (its cell has an area of
+17.1/N). The half turn sends x to x0 - x. An odd quantity is then s_b = sin(b . (x - x0/2))
+for b in the lattice reciprocal to L. On the 29-tile cell the best single s_b has a
+correlation of 0.87 (beta = 2) and 0.90 (beta = 3) with the exact slowest mode, and the best
+combination of three reaches 0.95 and 0.96; on 11 tiles 0.95 and 0.99.
+
+So the slow mode is the position of the whole tiling in perpendicular space: the two sets of
+lowest states sit at mirrored places on the torus, and to pass from one to the other the
+tiling must cross states of higher energy. This is a statement about exact tables of two
+small cells. On the 76- and 199-tile cells the exit test followed the mean index only: zero
+within errors, with a correlation time that rises to 78 sweeps at beta = 4 on 76 tiles and one
+group of two chains 2 to 3.5 standard errors off (exit-test.md, 3.5).
+
+## 12. The rim of a fixed-outline patch
+
+The pilot found 0.1469(4) per tile at beta = 1 in the 4,406-tile patch with a pinned rim,
+against 0.160 in the bulk. `ring_profile.py` repeats the run with M4's sampler (eight chains,
+12,000 sweeps each after 3,000 discarded) and counts mismatches in rings three edge lengths
+wide by their distance from the outline: whole patch 0.14681(11), and
+
+| distance from the outline | energy per tile |
+|---|---|
+| 0 to 3 | 0.1045(2) |
+| 3 to 6 | 0.1576(3) |
+| 6 to 9 | 0.1467(3) |
+| 9 to 12 | 0.1603(3) |
+| 12 to 15 | 0.1668(3) |
+| 15 to 18 | 0.1567(4) |
+| 18 to 21 | 0.1594(4) |
+| 21 to the centre | 0.1597(6) |
+
+The deficit sits in the outermost ring, where edges on the outline cost nothing and 223 tiles
+are pinned. Beyond nine edge lengths the rings average 0.161, the bulk value. The rings do
+not fall smoothly: a mismatch is counted at the middle of its edge and a tile at its centre,
+so neighbouring rings trade counts, and the values of single rings carry a systematic error of
+about 0.005 that their statistical errors do not show. For M7 to M9: energies of open patches
+must be compared ring by ring or in the interior, never as a whole with the bulk.
+
+## 13. Limits of this milestone
+
+* Two lines of the exit test failed (Fig. 22 at low temperature; trust of the longest wave at
+  two points) and two lines of the error-tool calibration failed narrowly. They are listed in
+  exit-test.md and left as they are.
+* Published numbers taken from figures (17, 19, 22) carry our reading error; the comparison
+  has no power below it. The exact 29-tile targets are the precision test of the sampler.
+* Size extrapolation against temperature is a straight line in 1/N that the data reject from
+  beta = 1.75 on. Energies at infinite size there are good to about 0.0005, not to the printed
+  statistical errors.
+* The low-temperature stiffness comes from an analysis made after the results were seen.
+* The odd quantity was tested on exact tables of 11 and 29 tiles only.
+* Sources not read on the page in this milestone: Strandburg and Dressel (their claim is taken
+  from Tang and Jarić's account and the brain map); Wolff 2004 and Sokal's notes (as in M4).
