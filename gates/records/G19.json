@@ -1,0 +1,76 @@
+{
+ "gate": "G19",
+ "title": "Exact dynamics: schedules, first passage, rejection-free clock",
+ "commit": "445908be2ab067559f1233966fc7fa03bd062465",
+ "passed": true,
+ "lines_passed": 13,
+ "lines": [
+  {
+   "name": "A lin29: stage-end level laws and first-passage law under the schedule",
+   "passed": true,
+   "detail": "[['0.5', 20], ['1.125', 20], ['1.75', 20], ['2.375', 20], ['3', 20]]; p per stage end then first passage [0.1475, 0.2022, 0.2274, 0.7309, 0.0453, 0.2397]; exact P(not reached) 0.0000"
+  },
+  {
+   "name": "A step29: stage-end level laws and first-passage law under the schedule",
+   "passed": true,
+   "detail": "[['1', 20], ['2', 20], ['4', 20]]; p per stage end then first passage [0.7874, 0.4364, 0.3089, 0.0484]; exact P(not reached) 0.0000"
+  },
+  {
+   "name": "A lin11: stage-end level laws and first-passage law under the schedule",
+   "passed": true,
+   "detail": "[['0.5', 10], ['1.66667', 10], ['2.83333', 10], ['4', 10]]; p per stage end then first passage [0.5147, 0.2446, 0.9547, 1.0, 0.2748]; exact P(not reached) 0.0000"
+  },
+  {
+   "name": "B cell29 beta 1.0: first passage to E = 2 (deciles, mean)",
+   "passed": true,
+   "detail": "p bins 0.925, p mean 0.497; mean 123.5 vs exact 124.5 attempts; cap 1151 attempts, not reached 0 (exact share 9.95e-06)"
+  },
+  {
+   "name": "B cell29 beta 3.0: first passage to E = 2 (deciles, mean)",
+   "passed": true,
+   "detail": "p bins 0.749, p mean 0.589; mean 87.6 vs exact 87.1 attempts; cap 705 attempts, not reached 0 (exact share 9.85e-06)"
+  },
+  {
+   "name": "B cell29 beta inf: first passage to E = 2 (deciles, mean)",
+   "passed": true,
+   "detail": "p bins 0.172, p mean 0.894; mean 86.7 vs exact 86.6 attempts; cap 698 attempts, not reached 0 (exact share 9.97e-06)"
+  },
+  {
+   "name": "B cell11 beta 2.0: first passage to E = 2 (deciles, mean)",
+   "passed": true,
+   "detail": "p bins 0.0983, p mean 0.0155; mean 10.8 vs exact 11.0 attempts; cap 73 attempts, not reached 0 (exact share 9.15e-06)"
+  },
+  {
+   "name": "C py_rf beta 2.0: level law after 50 sweeps",
+   "passed": true,
+   "detail": "p 0.365"
+  },
+  {
+   "name": "C open_rf beta 2.0: level law after 50 sweeps",
+   "passed": true,
+   "detail": "p 0.661"
+  },
+  {
+   "name": "C fast beta 2.0: level law after 50 sweeps",
+   "passed": true,
+   "detail": "p 0.933"
+  },
+  {
+   "name": "C py_rf beta 4.0: level law after 20 sweeps",
+   "passed": true,
+   "detail": "p 0.482"
+  },
+  {
+   "name": "C open_rf beta 4.0: level law after 20 sweeps",
+   "passed": true,
+   "detail": "p 0.43"
+  },
+  {
+   "name": "C fast beta 4.0: level law after 20 sweeps",
+   "passed": true,
+   "detail": "p 0.689"
+  }
+ ],
+ "findings": [],
+ "seconds": 57.0
+}
