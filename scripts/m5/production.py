@@ -31,6 +31,7 @@ TIMES = ROOT / "docs" / "m5" / "logs" / "times.json"
 SUPERCELLS = (304, 684, 796)
 CHAINS = 8
 SAMPLES, SAMPLES_REDUCED = 10_000, 4_000
+PILOT_SAMPLES = 8_000
 PER_TAU = 4                      # readings per slowest correlation time
 # first guess of the slowest correlation time in sweeps per tile, from the exploration of
 # 11 December (docs/m5/research-note.md, Sec. 4); used for the pilot chains only
@@ -52,21 +53,31 @@ def reduced(tiles, beta):
 
 
 def pilot_job(point):
+    """Correlation times of one point. A series read every d sweeps cannot show a time below
+    d / 2 (tau_int is 1/2 in units of the spacing for independent readings), so the pilot is
+    repeated with a closer spacing until the slowest time is at least two spacings, or the
+    spacing is one sweep."""
     tiles, beta = point
     guess = max(4.0, GUESS[beta] * tiles)
     every = max(1, round(guess / 2))
-    data = run_chain(tiles, beta, seed=100, samples=4000, every=every,
-                     discard=max(2000, int(30 * guess)))
-    series = {"E": data["E"], "W2": data["W2"]}
-    series.update({f"P{k}": data["power"][:, k] for k in range(data["power"].shape[1])})
-    taus = {}
-    for name, x in series.items():
-        t = tau_int(x)
-        taus[name] = {"tau": t["tau_int"] * every, "error": t["tau_error"] * every, "ok": t["ok"]}
-    slow = max(v["tau"] for v in taus.values())
+    rounds = []
+    while True:
+        data = run_chain(tiles, beta, seed=100, samples=PILOT_SAMPLES, every=every,
+                         discard=max(2000, int(30 * guess)))
+        series = {"E": data["E"], "W2": data["W2"]}
+        series.update({f"P{k}": data["power"][:, k] for k in range(data["power"].shape[1])})
+        taus = {}
+        for name, x in series.items():
+            t = tau_int(x)
+            taus[name] = {"tau": t["tau_int"] * every, "error": t["tau_error"] * every, "ok": t["ok"]}
+        slow = max(v["tau"] for v in taus.values())
+        rounds.append([every, slow])
+        if every == 1 or slow >= 2 * every or len(rounds) == 6:
+            break
+        every = max(1, round(slow / 4))
     return {"tiles": tiles, "beta": beta, "every": every, "taus": taus, "slowest": slow,
-            "which": max(taus, key=lambda k: taus[k]["tau"]),
-            "length_in_slowest": 4000 * every / slow, "seconds": float(data["seconds"])}
+            "which": max(taus, key=lambda k: taus[k]["tau"]), "rounds": rounds,
+            "length_in_slowest": PILOT_SAMPLES * every / slow, "seconds": float(data["seconds"])}
 
 
 def stage_times(pool):
@@ -76,7 +87,7 @@ def stage_times(pool):
         out.append(row)
         print(f"  N {row['tiles']:>5} beta {row['beta']:<5}: slowest {row['slowest']:8.1f} sweeps "
               f"({row['which']}), energy {row['taus']['E']['tau']:7.1f}, W2 {row['taus']['W2']['tau']:7.1f}; "
-              f"pilot = {row['length_in_slowest']:.0f} slowest times; {row['seconds']:.0f} s", flush=True)
+              f"pilot = {row['length_in_slowest']:.0f} slowest times, read every {row['every']} sweeps", flush=True)
     out.sort(key=lambda r: (r["tiles"], r["beta"]))
     TIMES.parent.mkdir(parents=True, exist_ok=True)
     TIMES.write_text(json.dumps(out, indent=1))
@@ -118,14 +129,14 @@ def stage_scan(pool):
 
 
 def small_settings():
-    """29-tile cell: 8 chains per beta, energy and width every 2 sweeps (beta <= 2), else every
-    exp(2 (beta - 2)) * 2 sweeps; 400,000 readings each."""
+    """29-tile cell: 8 chains per beta, energy every 2 sweeps (the exact correlation time of
+    the energy stays near 1.3 sweeps at every temperature, M4); 400,000 readings each, two
+    million at beta = 5 and 6, where a reading above the lowest level is rare."""
     out = []
     for beta in SMALL_BETAS:
-        every = max(2, round(2 * math.exp(2 * (beta - 2))))
         for seed in range(CHAINS):
-            out.append(dict(tiles=29, beta=beta, seed=seed, samples=400_000, every=every,
-                            discard=max(2000, 100 * every), turned=seed in (2, 3),
+            out.append(dict(tiles=29, beta=beta, seed=seed, samples=2_000_000 if beta > 4 else 400_000,
+                            every=2, discard=2000, turned=seed in (2, 3),
                             hot_start=200 if seed >= 4 else 0, phason=False))
     return out
 

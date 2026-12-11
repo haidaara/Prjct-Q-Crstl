@@ -15,11 +15,15 @@ Run: python scripts/m5/error_tools.py [--quick]. Log: docs/m5/logs/error_tools.l
 """
 import argparse
 import math
+import os
 import sys
 from multiprocessing import Pool
 from pathlib import Path
 
-import numpy as np
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
+import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 

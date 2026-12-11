@@ -39,7 +39,8 @@ These were done first because the plan made them conditions for any production r
   their fourteen temperatures beta = 0 (0.25) 2.5, 3, 3.5, 4; the 3,571-tile cell is not run
   at beta = 4 (cost). The cells of 304, 684 and 796 tiles at beta = 1 only (their Fig. 17).
   The 29-tile cell at the same fourteen temperatures and at beta = 5 and 6, energy only.
-* **Pilot** (`production.py times`). One chain per cell and temperature, 4,000 readings. It
+* **Pilot** (`production.py times`). One chain per cell and temperature, 8,000 readings, read again more
+  closely if the slowest time comes out below two reading intervals. It
   measures the integrated correlation time of the energy, the width W2 and the six longest
   waves (power of the interpolated surface, M2's estimator) with the repaired window. The
   largest of these is the *slowest time* of the point. All of them are even under the half

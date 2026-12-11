@@ -171,7 +171,7 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
             break
         s1 = math.fsum(rho(w) for w in range(window - 2 * h + 1, window - h + 1))
         s2 = math.fsum(rho(w) for w in range(window - h + 1, window + 1))
-        if s2 <= 2.0 * math.sqrt(2 * tau_sum * h / n) or s1 <= 0:
+        if s2 <= 2.0 * math.sqrt(2 * max(tau_sum, 0.5) * h / n) or s1 <= 0:
             break
         seen = 10.0 * window if s2 >= s1 else h / math.log(s1 / s2)
         if seen <= time_used:
