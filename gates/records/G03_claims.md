@@ -1,0 +1,94 @@
+# G03 hand part: claims traced by hand, and core lines the unit tests do not run
+
+Automatic part: `gates/g03_claim_map.py` -> `gates/records/G03_auto.json`, log `logs/G03_auto.log`.
+Coverage: `pytest --cov=src` on the merged tree, 289 of 289 tests passed (`logs/G03_cov.log`,
+`G03_coverage.json`): 54% of 8,083 statements overall.
+
+## A. Numbers in the M4-M6 result summaries (219 tokens)
+
+215 were traced automatically. The other 4, traced by hand:
+
+| Milestone | Token | Where it comes from |
+| --- | --- | --- |
+| M6 | 98.4(3.8) | Independent review of M6, `independent-review/m6/odd_mode_equilibrium.log:29` ("98.4 +- 3.8"), quoted as the reviewer's value |
+| M6 | 1,089 and 2,916 | (F - 1)^2 for F = 34 and 55, recomputed (G40 did the same for 144) |
+| M6 | 4540 | a page number (Tang-Jaric pp. 4539-4540), not a claim |
+
+## B. Numbers in the M1-M3 exit-test records (407 tokens)
+
+319 were traced automatically. 85 more were traced by hand with a helper that drops thousands commas and rounds the log numbers, followed by recomputation where needed:
+- **Comma or rounding only:** 54 tokens, for example M2 table values (0.853 from 0.8527) and M3 counts (11,680, 21,277).
+- **Rounded half-up by the record:** -0.221 (log -0.2206), -0.059 (-0.0585), 3.63 (3.625), 1.094 (1.0935).
+- **Rounded in the text:** "about 6,500" is 6,468 in `docs/m1/logs/benchmark.log`; "22,000 to 31,000" is 22,444 to 30,645; "2.2 million" is 2,159,400 in `docs/m3/logs/exit_test.log:21`.
+- **Sums:** 9,880 = 9,700 + 180; 110,201 = the flip counts of the seven cells, `docs/m3/logs/exit_test.log:42-48`.
+- **Recomputed from the M2 width log:** slope 0.2105 (unweighted fit, three largest cells) and 0.2089 (199-1,364); K = 0.756 and 0.762 follow from them.
+- **Constants, recomputed:** 0.138 and 0.362 are the window shares 1/(2(1+tau^2)) and tau^2/(2(1+tau^2)); 0.6282 = (5 + 5/tau^2)/11; 0.7236 and 1.2311 are vertex densities; 780 = C(40, 2) corner placements in the test; 360 is degrees.
+- **Reviewer values quoted:** 0.2076 and 0.767 (`independent-review/m2/hot_runs_summary.log:20`); 0.744, 0.734, 0.748 (same file, lines 3-5).
+- **Paper value:** 0.3841 (Tang-Jaric Eq. 6.12 at beta 0). This belongs to the G28 constants ledger (Fable).
+- **Test-size parameters, found in the test code:** 60,000, 30,000, 20,000, 4,000, 80,000, 400, 180, 8,637, 0.05.
+
+**Not traced: 3 tokens (S3).**
+- M1 "about 2,100": a timing taken call by call under load, never logged.
+- M1 "1,063 random shift sets": a review check, not in the repository.
+- M2 "patch size: 0.093": the expected peak width of the reference patch, with no log line or formula given.
+
+## C. Claims without a number (11 sentences)
+
+All 11 sentences were mapped:
+- **M4:**
+  - "48 of 49" is in `docs/m4/logs/exit_test_part5_other_seeds.log`.
+  - "96 of 96" is in `docs/m4/logs/exit_test.log`.
+- **M5:**
+  - "38 of 40 lines pass" is in `docs/m5/logs/exit_test.log`.
+  - "6 of 8 lines pass" is in `docs/m5/logs/error_tools.log`.
+  - The cause of the failed line rests on `scripts/m5/zero_temperature.py` and record 3.8.
+  - "Reproduces their thermodynamics where the comparison has power" and "agree to 1%" are judgements resting on exit-test lines 1-38 and the addendum. Fable should judge them; they are not counts.
+- **M6:**
+  - "41 of 41 lines pass" is in the M6 logs.
+  - Protocol commit 55b1ba2 exists.
+  - `ribbon_sign_check.py` exists in project files.
+  - `quick_key` against `state_key` is covered by `tests/m6/test_annealing.py`.
+
+## D. Core lines the unit tests do not run
+
+**Legacy code: dead for the record.** These modules are the February engine. Only the pre-M1 scripts (`scripts/experiments`, `viz`, `validation`, `dev_tools`) import them, and no milestone record does:
+- `src/viz` (14 files)
+- `src/obstacle_healing` (7)
+- `src/utils` (5)
+- `src/tilings/penrose_lift.py` (99 of 113 lines; only the legacy import in `json_io` touches it)
+- `src/energy/{phason_strain, widom_inspired_energy, combinatorial_classifier}.py`
+
+`src/simulation`, `src/growth` and `src/obstacle` are not imported at all. Together these hold about 3,450 of the 3,685 lines that do not run.
+
+**Core (lattice, energy, sampler, measures, annealing): 240 lines.**
+
+92 of them are refusals (`raise`). Stage 1 (G04-G06, G09, G12) probes the doors. The refusals that gate found missing are recorded there; the rest are error paths that no test triggers.
+
+The other 148 lines, by function:
+
+| Function (file) | Run by |
+| --- | --- |
+| `legacy_adapter.flip_delta` | M3 exit test (rerun in G39) |
+| `obstacles`: ellipse shape, rim edges, wrap, joining pieces | M7 layouts (elliptical pore, open patch); G42 walks (ellipses, round patches) |
+| `local_order.bright_peaks` | M7 local-order map (M7 exit test, G39 `--dry`) |
+| `ribbons`: family summary, `state_ribbons` | G43 |
+| `fast/open`: snapshot/restore | G15 line C, G42 |
+| `fast/open`: `bad_edges`, mismatch positions, properties | `scripts/m7/figures.py`, M7 wall densities |
+| `fast/__init__`: compiler build lines | G02 and G41 (fresh clones) |
+| `fast/__init__`: sweeps and index counts | M5/M6 scripts (not checked) |
+| `metropolis`: sweep, acceptance rate | `scripts/m5/ring_profile.py` and M4 scripts |
+| `schedules.describe` | `scripts/m6/common.py`, G19 |
+| `errors`: window-limit branches, constant series, zero-expectation cells | G12 (zero-expectation cells: found S2 there) |
+| `errors`: numpy ImportError fallback | dead (numpy is required) |
+| `json_io`: save/load to a path, legacy branches | G09, G10 |
+| `exact`: FORBIDDEN in the listing, self-loops, `bad.append` | G18 pore/pin fixtures (not checked) |
+| `perp`: strain options "fit"/None | M2 exit test (G39) |
+| `state.py:117` (sign branch of the extended gcd) | G04 (cells with P < Q) |
+
+**No gate known, or not checked:**
+- `perp.py:253-257` (grid of centres) and `perp.py:104, 352`
+- `stars.py:61-62`, `summary.py:59-60`, `torus.py:87`, `fourier.py:178`
+- `classes.py:80, 135`, `rejection_free.py:198, 205`, `variants.py:61`
+- `matching_rules.py:269, 275, 335-336` (forbidden-plan returns)
+
+Proposal: one coverage run over the gate and exit-test scripts (`coverage run` on G13/G14, G18, G39, G42) would settle these lines. It was not run here.
