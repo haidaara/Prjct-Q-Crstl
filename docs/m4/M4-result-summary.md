@@ -20,8 +20,10 @@ on every attempt; histograms from samples spaced five exact relaxation times apa
 **Findings for the plan.**
 1. Half turn (index k to 5 - k) is an exact symmetry; exact mean index 2.5. At low temperature the slowest
    mode is odd under it, invisible to the energy, and slows as exp(2/T). It is the choice between two sets
-   of lowest states joined inside by free flips (16 + 16 on the 29-tile cell). M5 and M6 must watch an odd
-   quantity; the mean index follows the mode only in part (0.30 on the 29-tile cell).
+   of lowest states joined inside by free flips (16 + 16 on the 29-tile cell). Even quantities (energy, specific
+   heat, W2, peak heights) have zero overlap with it by symmetry, so their averages and error bars are not
+   spoiled. It matters for odd quantities, for which set a quench ends in, and as a sign of slow global
+   moves on larger cells. The mean index follows the mode only in part (0.30 on the 29-tile cell).
 2. Flips reach every four-level tiling on the two small cells and on 12 small fixed-outline regions with a
    pore or pinned tiles (flip-free census).
 3. Rejection-free gain: at most 2.4 on the periodic 199-tile cell (beta 4); 22 at beta 4 and about 3,000 at

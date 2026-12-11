@@ -38,7 +38,10 @@ parts 9 and 10 were taken while other jobs shared the processors and are good to
    turn exchanges the sets. The mode has one sign on each set, and its correlation with "which set" is 0.95,
    0.993, 0.999 at beta 2, 3, 4 on the 29-tile cell. Leaving a set costs one step of energy 2. The mean index
    follows the mode only in part (0.30 on the 29-tile cell, 0.90 on the 11-tile cell).
-   Consequence for M5 and M6: a settled energy does not show equilibrium; an odd quantity must be watched.
+   Consequence for M5 and M6: even quantities (energy, specific heat, W2, peak heights) have zero overlap
+   with the mode by symmetry, so their averages and error bars are not spoiled by it. The mode matters for
+   odd quantities, for which set a quench ends in, and as a sign of slow global moves on larger cells. A
+   settled energy alone does not show that the whole system has settled.
 3. **Rejection-free sampling pays little on periodic cells.** The two forced mismatches always have free
    moves, so about 2 picks in 100 still move at beta 4. The large gains are on fixed outlines without forced
    mismatches (M7 to M9).

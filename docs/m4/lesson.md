@@ -70,6 +70,12 @@ slows down as exp(2/T). The energy cannot see this at all, because both halves h
 "the energy has settled" does not mean "the system has settled". A quantity that can see it is the average
 of the corner numbers (the index, 1 to 4): its true mean is exactly 2.5.
 
+This does not spoil the energy itself. Quantities that look the same after the half turn (the energy, the
+specific heat, the width, the heights of diffraction peaks) contain none of the slow motion, by symmetry, so
+their averages and error bars are sound. The slow motion matters for quantities that change sign under the
+half turn, for the question of which half a cooled tiling ends in, and as a warning that large-scale
+rearrangements can be slow on bigger cells.
+
 We then looked at what the two halves are. The tilings of lowest energy fall into two sets (4 and 4 on the
 11-tile cell, 16 and 16 on the 29-tile cell). Inside a set the cell wanders freely, by flips that cost
 nothing. To go from one set to the other it must climb one step of energy 2 first, which is why the crossing
