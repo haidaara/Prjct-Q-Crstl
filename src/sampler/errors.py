@@ -120,7 +120,7 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
     h / n), the stretch gives a decay time h / ln(S1 / S2) of the tail (no decay seen
     if S2 >= S1: ten times the window). If that time is longer than the one in use, the window
     is moved to the first W at which g(W) is negative with the tail's time, and the step is
-    repeated (at most six times). Calibrated on exact autocorrelation functions and on real
+    repeated (at most six times). A move that would lower the sum is not made: a tail adds. Calibrated on exact autocorrelation functions and on real
     chains in scripts/m5/error_tools.py.
 
     Bias. The estimate of Gamma(t) is low by about C / n, C = Gamma(0) 2 tau_int, because the
@@ -176,7 +176,6 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
         seen = 10.0 * window if s2 >= s1 else h / math.log(s1 / s2)
         if seen <= time_used:
             break
-        time_used = tail_time = seen
         new = None
         for w in range(window + 1, limit + 1):
             if math.exp(-w / seen) - seen / math.sqrt(w * n) < 0:
@@ -184,7 +183,16 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
                 break
         if new is None:
             new, ok = limit, False
-        tau_sum += math.fsum(rho(w) for w in range(window + 1, new + 1))
+        added = math.fsum(rho(w) for w in range(window + 1, new + 1))
+        if added <= 0:
+            # A tail adds to the sum. An extension that lowers it was noise taken for a tail
+            # (it happens in short runs, where the wide window then sums noise only): keep
+            # the window as it was.
+            if new == limit:
+                ok = True
+            break
+        time_used = tail_time = seen
+        tau_sum += added
         window = new
 
     # bias of Gamma from the subtracted mean (Wolff Eq. 49)
