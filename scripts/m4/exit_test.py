@@ -45,6 +45,12 @@ Protocol, fixed before the record run (this file was committed first):
 * Repeat of part 5 on other seeds (--repeat-part-5, seeds 701000 to 702002, fixed in this
   file before the repeat was run): the amended rules applied to data they were not made on.
   Log: docs/m4/logs/exit_test_part5_other_seeds.log.
+* Part 11 (added 11 December at the request of the plan review, criteria fixed here before
+  it was run at full size): the law of the state at set attempt numbers across changes of
+  temperature, on the 29-tile cell and the patch, 50,000 independent runs per sampler. The
+  rejection-free sampler is moved with advance(), which is how M6 to M9 will change the
+  temperature. Pass: each chi-square against the exact law above 0.001, and the same counts
+  rejected (p below 1e-6) by the equilibrium law of the last temperature.
 * Published and earlier numbers at beta = 1: 0.1462 (76 tiles) and 0.1542 (199 tiles), read off
   Tang and Jaric's Fig. 17 to about 0.001; tolerance 0.003 as in the pilot protocol. The
   pilot's own values, 0.14645 +- 0.00013 and 0.15361 +- 0.00010, are compared statistically.
@@ -479,6 +485,51 @@ def task_kernel(args):
     return out
 
 
+LAW_SCHEDULE = ((3.0, 2), (0.5, 1), (3.0, 1))      # (beta, sweeps): cold, a hot burst, cold again
+
+
+def exact_law(listing, start, schedule):
+    """The exact probability of every state after each stretch of the schedule, starting from
+    state ``start``: the row vector times the table, once per attempt."""
+    import numpy as np
+
+    p = np.zeros(len(listing))
+    p[start] = 1.0
+    laws = []
+    for beta, sweeps in schedule:
+        rows = metropolis_table(listing, math.exp(-beta))
+        src = np.array([i for i, row in enumerate(rows) for _ in row])
+        dst = np.array([j for row in rows for j in row])
+        val = np.array([v for row in rows for v in row.values()])
+        for _ in range(sweeps * listing.n_vertices):
+            p = np.bincount(dst, weights=val * p[src], minlength=len(p))
+        laws.append(p.copy())
+    return laws
+
+
+def task_law(args):
+    """Many independent short runs through the temperature schedule; where each one is after
+    the first stretch and at the end. The rejection-free sampler is moved with advance()."""
+    kind, name, seed, replicas = args
+    listing = SYSTEMS[name]["listing"]
+    n = listing.n_vertices
+    first, last = Counter(), Counter()
+    for r in range(replicas):
+        sampler = make_sampler("geometric" if kind == "rejection_free" else kind, name, LAW_SCHEDULE[0][0],
+                               seed * 1_000_000 + r)
+        for k, (beta, sweeps) in enumerate(LAW_SCHEDULE):
+            sampler.set_beta(beta)
+            if kind == "metropolis":
+                for _ in range(sweeps * n):
+                    sampler.step()
+            else:
+                sampler.advance(sweeps * n)
+            if k == 0:
+                first[listing.index[state_key(sampler.state)]] += 1
+        last[listing.index[state_key(sampler.state)]] += 1
+    return {"kind": kind, "name": name, "first": dict(first), "last": dict(last), "replicas": replicas}
+
+
 def task_old_rule(args):
     name, beta, correction, seed, steps = args
     listing = SYSTEMS[name]["listing"]
@@ -757,6 +808,49 @@ def part_big(pool):
                 f"pilot {pilot}({pilot_error}) (z {z:+.1f})")
 
 
+def part_law(pool):
+    line("11. The law at a set attempt number, across changes of temperature (independent short runs)")
+    line("    schedule: " + ", then ".join(f"{sweeps} sweep(s) at beta {beta}" for beta, sweeps in LAW_SCHEDULE)
+         + "; each run starts from the same state; the temperature changes at attempt numbers fixed in advance")
+    names = ("cell29", "patch36")
+    per_job = max(200, int(12500 * SCALE))
+    pairs = [(kind, name) for name in names for kind in ("metropolis", "rejection_free") for _ in range(4)]
+    jobs = [(kind, name, 8000 + i, per_job) for i, (kind, name) in enumerate(pairs)]
+    results = run_jobs(pool, task_law, jobs)
+    records = []
+    for name in names:
+        listing = SYSTEMS[name]["listing"]
+        start = listing.index[state_key(SYSTEMS[name]["build"]())]
+        laws = exact_law(listing, start, LAW_SCHEDULE)
+        final_beta = LAW_SCHEDULE[-1][0]
+        equilibrium = listing.probabilities(final_beta)
+        levels = sorted(set(listing.energies))
+        for kind in ("metropolis", "rejection_free"):
+            first, last = Counter(), Counter()
+            for r in results:
+                if r["name"] == name and r["kind"] == kind:
+                    first.update(r["first"])
+                    last.update(r["last"])
+            total = sum(last.values())
+            tests = {}
+            for label, counts, law in (("after the first stretch", first, laws[0]), ("at the end", last, laws[-1])):
+                observed = [counts.get(i, 0) for i in range(len(listing))]
+                tests[label] = errors.pooled_chi2(observed, [total * float(q) for q in law])
+            observed = [last.get(i, 0) for i in range(len(listing))]
+            level_obs = [sum(o for o, e in zip(observed, listing.energies) if e == lv) for lv in levels]
+            level_exp = [total * float(sum(q for q, e in zip(laws[-1], listing.energies) if e == lv)) for lv in levels]
+            tests["levels at the end"] = errors.pooled_chi2(level_obs, level_exp)
+            wrong = errors.pooled_chi2(observed, [total * float(q) for q in equilibrium])
+            ok = all(t[2] > P_MIN for t in tests.values()) and wrong[2] < 1e-6
+            records.append({"system": name, "kind": kind, "runs": total, "tests": tests,
+                            "against_equilibrium": wrong})
+            verdict(f"{name} {kind}: the states of {total} runs follow the exact law at the set attempt numbers", ok,
+                    "; ".join(f"{label} chi2/dof {t[0]:.0f}/{t[1]} (p {t[2]:.3f})" for label, t in tests.items())
+                    + f"; the same counts against the equilibrium law of beta {final_beta}: chi2/dof "
+                    f"{wrong[0]:.0f}/{wrong[1]} (p {wrong[2]:.1e}), so the test can tell them apart")
+    NUMBERS["law"] = records
+
+
 def part_speed():
     line("10. Where the rejection-free sampler pays (199-tile cell, one core)")
     table = []
@@ -819,6 +913,7 @@ def main():
         part_kernel(pool)
         part_old_rule(pool)
         part_big(pool)
+        part_law(pool)
     part_speed()
     return finish(t_start)
 
