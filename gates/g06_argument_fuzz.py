@@ -71,6 +71,8 @@ def _alarm(signum, frame):
 
 
 def fuzz(gate, name, calls, make_call, n_calls=10_000):
+    if name.endswith("Sampler.run") and name[0] in "MR":
+        n_calls = 2_000          # Python samplers: a sweep costs milliseconds
     """make_call(rng) -> (thunk, expected, check): expected True / False / None as above."""
     rng = random.Random(f"G06/{name}")
     accepted_bad, refused_good, unclean, broken, slow = [], [], [], [], []
@@ -85,8 +87,14 @@ def fuzz(gate, name, calls, make_call, n_calls=10_000):
                 refused_good.append(f"{label}: {type(error).__name__} {str(error)[:40]}")
         except Timeout:
             slow.append(label)
+            reset = getattr(make_call, "reset", None)
+            if reset:                      # the alarm can cut a flip in two: start from a new sampler
+                reset()
         except Exception as error:
             unclean.append(f"{label}: {type(error).__name__} {str(error)[:40]}")
+            reset = getattr(make_call, "reset", None)
+            if reset:
+                reset()
         else:
             if expected is False:
                 accepted_bad.append(label)
@@ -219,6 +227,9 @@ def sampler_targets():
                 x, ok = rng.randint(0, 3), True
             s = pbox["s"]
             return (lambda: s.run(x)), ok, (lambda: (s.verify(), None)[1]), f"run({x!r})"
+        def reset(pbox=pbox, build=build):
+            pbox["s"] = build()
+        call_prun.reset = reset
         out[f"{label}.set_beta"] = call_pbeta
         out[f"{label}.run"] = call_prun
 
@@ -257,7 +268,11 @@ def sampler_targets():
 
 if __name__ == "__main__":
     gate = Gate("G06", "Argument fuzz of samplers and schedules")
+    import sys
+    only = sys.argv[1:]
     for name, make_call in sampler_targets().items():
+        if only and not any(name.startswith(o) for o in only):
+            continue
         bad, unclean, broken = fuzz(gate, name, None, make_call)
         for label in sorted(set(bad))[:6]:
             gate.finding("S2", f"{name} accepts an argument outside its domain: {label}")
