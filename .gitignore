@@ -78,3 +78,6 @@ Thumbs.db
 # M0 (10 Dec 2026): keep reference PDFs and review bundles out of this public repository
 papers/
 for-chatgpt/
+
+# Compiled sampler library (built on first use)
+src/sampler/fast/_build/

@@ -73,7 +73,10 @@ def blocking(series, min_blocks=32, window=3):
         found = (usable[start], top[1])
         break
     if found is None:
-        error = max(row[1] for row in table)
+        # No plateau: a lower bound only. It is taken over the levels with at least
+        # ``min_blocks`` blocks (changed in M5; before, levels of three blocks could set it,
+        # and those scatter by 50%). A series shorter than that has its plain error.
+        error = max((table[k][1] for k in usable), default=naive)
         level, plateau = None, False
     else:
         level, error = found
@@ -100,49 +103,98 @@ def autocovariance(series, max_lag):
         return [math.fsum(x[i] * x[i + t] for i in range(n - t)) / (n - t) for t in range(max_lag + 1)]
 
 
-def tau_int(series, s=1.5, max_lag=None):
-    """Integrated autocorrelation time with Wolff's automatic window (his Sec. 3.3).
+def tau_int(series, s=1.5, max_lag=None, tail=True):
+    """Integrated autocorrelation time with Wolff's automatic window (his Sec. 3.3), widened
+    where the series shows a slower tail.
 
-    With tau(W) from s / tau = ln((2 tau_int(W) + 1) / (2 tau_int(W) - 1)) (Eq. 51), the
-    window is the first W at which g(W) = exp(-W / tau) - tau / sqrt(W n) is negative
-    (Eq. 52); s = 1.5 is his default. Returns {"tau_int", "tau_error" (Eq. 42), "window",
-    "mean", "error" (of the mean, Eq. 23), "naive", "n_eff" = n / (2 tau_int), "ok" (False when
-    no window was found below max_lag: the run is too short for this quantity)}.
+    Wolff's window. With tau(W) from s / tau = ln((2 tau_int(W) + 1) / (2 tau_int(W) - 1))
+    (Eq. 51), the window is the first W at which g(W) = exp(-W / tau) - tau / sqrt(W n) is
+    negative (Eq. 52); s = 1.5 is his default. The rule supposes that the correlations die out
+    with a time of about s tau_int. A slow mode of small amplitude breaks that: the sum is cut
+    while rho is still well above its noise, and tau_int reads low (5% for the energy of the
+    36-tile patch, a factor 5 for the mean index of the 29-tile cell at beta = 3; M4 exit
+    test, Sec. 4).
+
+    Tail step (M5, ``tail=True``). The last two thirds of the window are split in two equal
+    stretches of h lags with sums S1 and S2. If S2 stands above its noise, S2 > 2 sqrt(2 tau_int
+    h / n), the stretch gives a decay time h / ln(S1 / S2) of the tail (no decay seen
+    if S2 >= S1: ten times the window). If that time is longer than the one in use, the window
+    is moved to the first W at which g(W) is negative with the tail's time, and the step is
+    repeated (at most six times). Calibrated on exact autocorrelation functions and on real
+    chains in scripts/m5/error_tools.py.
+
+    Bias. The estimate of Gamma(t) is low by about C / n, C = Gamma(0) 2 tau_int, because the
+    mean is taken from the same data (Wolff Eq. 49, as in his published program; to be
+    confirmed on the page). It is added back before tau_int is formed.
+
+    Returns {"tau_int", "tau_error" (Eq. 42), "window", "mean", "error" (of the mean, Eq. 23),
+    "naive", "n_eff" = n / (2 tau_int), "ok" (False when the window reached max_lag: the run
+    is too short for this quantity), "wolff_window" (before the tail step), "tail_time" (decay
+    time of the tail that set the window, or None)}.
     """
     n = len(series)
     if n < 8:
         raise ValueError("Too few values for an autocorrelation time.")
     mean = math.fsum(float(v) for v in series) / n
     limit = n // 4 if max_lag is None else min(max_lag, n // 2)
-    chunk = 64
-    gamma = autocovariance(series, min(chunk, limit))
+    gamma = autocovariance(series, min(64, limit))
     g0 = gamma[0]
     naive = math.sqrt(g0 / n) if g0 > 0 else 0.0
     if g0 <= 0:
         return {"tau_int": 0.5, "tau_error": 0.0, "window": 0, "mean": mean, "error": 0.0,
-                "naive": 0.0, "n_eff": float(n), "ok": True}
-    tau_sum, window, ok = 0.5, None, False
-    w = 0
-    while True:
-        w += 1
-        if w > limit:
-            break
-        if w >= len(gamma):
+                "naive": 0.0, "n_eff": float(n), "ok": True, "wolff_window": 0, "tail_time": None}
+
+    def rho(w):
+        nonlocal gamma
+        while w >= len(gamma):
             gamma = autocovariance(series, min(limit, 2 * len(gamma)))
-        tau_sum += gamma[w] / g0
-        if tau_sum <= 0.5:
-            tau_w = 1e-9
-        else:
-            tau_w = s / math.log((2 * tau_sum + 1) / (2 * tau_sum - 1))
+        return gamma[w] / g0
+
+    # Wolff's window
+    tau_sum, window, ok = 0.5, None, False
+    for w in range(1, limit + 1):
+        tau_sum += rho(w)
+        tau_w = 1e-9 if tau_sum <= 0.5 else s / math.log((2 * tau_sum + 1) / (2 * tau_sum - 1))
         if math.exp(-w / tau_w) - tau_w / math.sqrt(w * n) < 0:
             window, ok = w, True
             break
     if window is None:
         window = limit
-    tau = max(tau_sum, 0.5 * 1e-3)
+    wolff_window, time_used, tail_time = window, tau_w, None
+
+    # tail step
+    rounds = 0
+    while tail and ok and rounds < 6:
+        rounds += 1
+        h = window // 3
+        if h < 2:
+            break
+        s1 = math.fsum(rho(w) for w in range(window - 2 * h + 1, window - h + 1))
+        s2 = math.fsum(rho(w) for w in range(window - h + 1, window + 1))
+        if s2 <= 2.0 * math.sqrt(2 * tau_sum * h / n) or s1 <= 0:
+            break
+        seen = 10.0 * window if s2 >= s1 else h / math.log(s1 / s2)
+        if seen <= time_used:
+            break
+        time_used = tail_time = seen
+        new = None
+        for w in range(window + 1, limit + 1):
+            if math.exp(-w / seen) - seen / math.sqrt(w * n) < 0:
+                new = w
+                break
+        if new is None:
+            new, ok = limit, False
+        tau_sum += math.fsum(rho(w) for w in range(window + 1, new + 1))
+        window = new
+
+    # bias of Gamma from the subtracted mean (Wolff Eq. 49)
+    c = 2 * tau_sum * g0
+    tau = (c + (2 * window + 1) * c / n) / (2 * (g0 + c / n))
+    tau = max(tau, 0.5 * 1e-3)
     tau_error = math.sqrt(max(0.0, 4.0 / n * (window + 0.5 - tau))) * tau
     return {"tau_int": tau, "tau_error": tau_error, "window": window, "mean": mean,
-            "error": math.sqrt(2 * tau * g0 / n), "naive": naive, "n_eff": n / (2 * tau), "ok": ok}
+            "error": math.sqrt(2 * tau * g0 / n), "naive": naive, "n_eff": n / (2 * tau), "ok": ok,
+            "wolff_window": wolff_window, "tail_time": tail_time}
 
 
 def mean_with_error(series, min_blocks=32):
