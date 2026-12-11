@@ -17,6 +17,7 @@ Pass lines (fixed before the run):
 import math
 
 import numpy as np
+from scipy.signal import lfilter
 
 from common import Gate
 from src.annealing import survival
@@ -132,11 +133,9 @@ if __name__ == "__main__":
     exact = math.sqrt((1 + rho) / (1 - rho) / (1 - rho * rho) / m)
     got = []
     for _ in range(50):
-        x = np.empty(m)
         e = rng.normal(size=m)
-        x[0] = e[0] / math.sqrt(1 - rho * rho)
-        for k in range(1, m):
-            x[k] = rho * x[k - 1] + e[k]
+        e[0] /= math.sqrt(1 - rho * rho)
+        x = lfilter([1.0], [1.0, -rho], e)          # x[k] = rho x[k-1] + e[k], stationary start
         got.append(errors.mean_with_error(x)["error"])
     gate.line("8. AR(1), tau_int 9.5", abs(np.mean(got) / exact - 1) < 0.15, f"mean error / exact = {np.mean(got) / exact:.3f} (spread {np.std(got) / exact:.3f})")
 
