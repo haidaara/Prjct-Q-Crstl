@@ -1,0 +1,131 @@
+{
+ "gate": "G22",
+ "title": "Start independence on 76 and 521 tiles",
+ "commit": "0de31ed54f2ec2c78f61e1ddde024e5caa193ca4",
+ "passed": true,
+ "lines_passed": 24,
+ "lines": [
+  {
+   "name": "(3, 2) beta 1.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.14627, chi2 19.0/22, p 0.644, worst start grid ['-44/101', '47 0.14701(0.00028), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 1.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 0.92749, chi2 22.5/22, p 0.431, worst start grid ['-44/101', '47 0.92870(0.00042), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 1.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean 0.00057, chi2 20.1/22, p 0.483, worst start grid ['45/97', '-34/ 0.00788(0.00400), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 1.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean -0.00036, chi2 12.5/22, p 0.657, worst start grid ['-44/101', '47 -0.00675(0.00390), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 2.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.05152, chi2 18.1/22, p 0.697, worst start grid ['25/97', '90/1 0.05181(0.00015), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 2.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 0.84746, chi2 13.9/22, p 0.904, worst start grid ['-95/7', '-32/ 0.84774(0.00016), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 2.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean -0.00157, chi2 28.6/22, p 0.158, worst start grid ['25/97', '90/1 -0.01784(0.00724), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 2.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean 0.00088, chi2 28.8/22, p 0.152, worst start grid ['25/97', '90/1 0.01866(0.00705), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 3.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.03008, chi2 15.8/22, p 0.826, worst start grid ['45/97', '-34/ 0.02995(0.00006), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 3.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 0.83324, chi2 24.6/22, p 0.317, worst start ideal 0.83337(0.00006), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 3.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean -0.00022, chi2 23.2/22, p 0.389, worst start grid ['-92/11', '-56 0.04131(0.01887), untrusted 0"
+  },
+  {
+   "name": "(3, 2) beta 3.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean 0.00119, chi2 23.7/22, p 0.361, worst start grid ['-92/11', '-56 -0.03642(0.01926), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 1.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.15752, chi2 19.9/22, p 0.59, worst start grid ['-84/13', '85/ 0.15779(0.00014), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 1.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 1.05308, chi2 16.0/22, p 0.816, worst start grid ['-40/101', '28 1.05204(0.00070), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 1.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean 0.00018, chi2 27.8/22, p 0.182, worst start grid ['-23/7', '-65/ -0.00947(0.00379), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 1.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean -0.00085, chi2 21.3/22, p 0.29, worst start hot 0.00844(0.00419), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 2.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.04729, chi2 13.3/22, p 0.924, worst start grid ['40/11', '-74/ 0.04706(0.00010), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 2.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 0.87732, chi2 16.6/22, p 0.784, worst start grid ['40/11', '-74/ 0.87682(0.00021), untrusted 1"
+  },
+  {
+   "name": "(8, 5) beta 2.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean -0.00115, chi2 23.4/22, p 0.295, worst start grid ['-60/97', '-40 0.01293(0.00546), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 2.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean 0.00048, chi2 23.5/22, p 0.374, worst start grid ['-84/13', '85/ -0.00942(0.00523), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 3.0: E/N agrees across starts",
+   "passed": true,
+   "detail": "23 starts; E/N: mean 0.01169, chi2 30.8/22, p 0.101, worst start half-turn 0.01183(0.00006), untrusted 1"
+  },
+  {
+   "name": "(8, 5) beta 3.0: W2 agrees across starts",
+   "passed": true,
+   "detail": "23 starts; W2: mean 0.84124, chi2 24.7/22, p 0.313, worst start hot 0.84108(0.00008), untrusted 1"
+  },
+  {
+   "name": "(8, 5) beta 3.0: s_b(1,0) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(1,0): mean 0.00719, chi2 25.7/22, p 0.0137, worst start grid ['-28/13', '52/ 0.04587(0.01364), untrusted 0"
+  },
+  {
+   "name": "(8, 5) beta 3.0: s_b(0,1) agrees across starts",
+   "passed": true,
+   "detail": "23 starts; s_b(0,1): mean 0.00970, chi2 27.4/22, p 0.000975, worst start grid ['-96/11', '-18 0.04062(0.01377), untrusted 2; REPEAT (4x length) s_b(0,1): mean 0.00003, chi2 37.7/22, p 0.0197, worst start grid ['-92/13', '32/ 0.02111(0.00708), untrusted 0"
+  }
+ ],
+ "findings": [],
+ "seconds": 1808.7
+}
