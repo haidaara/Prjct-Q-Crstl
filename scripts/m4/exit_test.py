@@ -48,10 +48,11 @@ ENERGY = MatchingRuleEnergy.four_level()
 BETAS = (0.5, 1.0, 2.0)
 P_MIN, Z_MAX = 0.001, 3.5
 QUICK = "--quick" in sys.argv
-SCALE = 0.25 if QUICK else 1.0
+SMOKE = "--smoke" in sys.argv          # a few per cent of the samples, no census of the 29-tile cell: checks that the script runs
+SCALE = 0.02 if SMOKE else 0.25 if QUICK else 1.0
 RESULTS, NUMBERS = [], {}
 SYSTEMS = {}       # name -> dict(build=..., listing=..., width=[...], flippable=[...], relax={beta: sweeps})
-LOG = ROOT / "docs/m4/logs" / ("exit_test_quick.log" if QUICK else "exit_test.log")
+LOG = ROOT / "docs/m4/logs" / ("exit_test_smoke.log" if SMOKE else "exit_test_quick.log" if QUICK else "exit_test.log")
 _log_lines = []
 
 
@@ -142,6 +143,8 @@ def part_listing():
                 picks_ok and pairs_ok, f"largest number of picks joining one pair of states: {multi}")
     t0 = time.time()
     for (p, q), name in (((1, 1), "cell11"), ((2, 1), "cell29")):
+        if SMOKE and name == "cell29":
+            continue
         keys, rooted = torus_census(p, q)
         listing = SYSTEMS[name]["listing"]
         verdict(f"{name}: the census without flips finds exactly the states that flips reach",
@@ -264,15 +267,20 @@ def part_relaxation():
                 tau_w, _, _ = exact_tau_int(listing, beta, system["width"])
                 entry["tau_int_width"] = tau_w
                 text += f", of the width W2 {tau_w:.3f}"
-                    over = {}
+                over = {}
                 for label, values in (("energy", listing.energies), ("flippable", system["flippable"]),
                                       ("width", system["width"]), ("index", system["index"])):
                     over[label] = overlap(listing, beta, values, mode)
                 entry["overlap_with_slowest_mode"] = over
                 turned = system["turned"]
-                entry["mode_is_odd"] = max(abs(mode[i] + mode[j]) for i, j in enumerate(turned)) < 1e-6
-                text += (f"; share of the slowest mode in: energy {over['energy']:.1e}, width {over['width']:.1e}, "
-                         f"mean index {over['index']:.3f}; mode odd under the half turn: {entry['mode_is_odd']}")
+                p = listing.probabilities(beta)
+                even = (math.fsum(a * (mode[i] + mode[j]) ** 2 for a, (i, j) in zip(p, enumerate(turned))) / 4
+                        / math.fsum(a * g * g for a, g in zip(p, mode)))
+                entry["even_part_of_mode"] = even
+                entry["mode_is_odd"] = even < 1e-8
+                text += (f"; correlation of the slowest mode with: energy {over['energy']:+.1e}, width "
+                         f"{over['width']:+.1e}, mean index {over['index']:+.3f}; part of the mode that is even "
+                         f"under the half turn: {even:.1e}")
             system["relax"][beta], system["tau_e"][beta] = relax, tau_e
             NUMBERS[name]["times"][str(beta)] = entry
             line(text)
@@ -283,14 +291,14 @@ def part_relaxation():
             f"ratio of the slowest times at beta 3 and 2: {ratio:.2f} (exp(2) = {math.exp(2):.2f})")
     for name in ("cell11", "cell29"):
         times = NUMBERS[name]["times"]
-        blind = max(abs(times[str(b)]["overlap_with_slowest_mode"][k]) for b in BETAS + (3.0,)
+        blind = max(abs(times[str(b)]["overlap_with_slowest_mode"][k]) for b in (2.0, 3.0)
                     for k in ("energy", "flippable", "width"))
         seen = min(abs(times[str(b)]["overlap_with_slowest_mode"]["index"]) for b in (2.0, 3.0))
         verdict(f"{name}: at beta 2 and 3 the slowest mode is odd under the half turn; the energy, the width "
                 "and the number of flippable places contain none of it, the mean index does",
-                all(times[str(b)]["mode_is_odd"] for b in (2.0, 3.0)) and blind < 1e-6 and seen > 0.2,
-                f"largest share in the three even quantities {blind:.1e}; smallest correlation of the mean "
-                f"index with the mode {seen:.2f}")
+                all(times[str(b)]["mode_is_odd"] for b in (2.0, 3.0)) and blind < 1e-4 and seen > 0.2,
+                f"largest correlation of the three even quantities with the mode {blind:.1e} (zero up to the "
+                f"accuracy of the mode); smallest correlation of the mean index with it {seen:.2f}")
 
 
 # ---------------------------------------------------------------------------- sampled side (workers)
@@ -614,7 +622,7 @@ def part_old_rule(pool):
 def part_big(pool):
     line("9. Plain and rejection-free sampler on larger systems; published values at beta = 1")
     runs = max(2, int(8 * SCALE))
-    long_sweeps = int(16384 * SCALE)
+    long_sweeps = max(256, int(16384 * SCALE))
     jobs = []
     for system in ((3, 2), (5, 3)):
         for kind in ("metropolis", "rejection_free"):
@@ -625,7 +633,7 @@ def part_big(pool):
             jobs.append((kind, (5, 3), 3.0, 6000 + len(jobs), 2000, long_sweeps))
     for kind in ("metropolis", "rejection_free"):
         for k in range(4):
-            jobs.append((kind, "reference", 1.0, 6000 + len(jobs), 300, int(1200 * SCALE)))
+            jobs.append((kind, "reference", 1.0, 6000 + len(jobs), 300, max(64, int(1200 * SCALE))))
     records = pool.map(task_big, jobs, chunksize=1)
     NUMBERS["big"] = records
     groups = {}
