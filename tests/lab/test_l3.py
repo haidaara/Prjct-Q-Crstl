@@ -153,6 +153,23 @@ def test_movie_and_microscope_run_replays_and_tampering_is_caught():
     bad["events"][k]["T"] = 3.0
     with pytest.raises(AssertionError):
         replay_run(bad)
+    # a keyframe is compared whole (the page scrubs from it): a moved tile, a changed energy or
+    # an edited name list are caught even though its checksum field is left as recorded
+    for edit in ("tiles", "energy", "mismatch_names", "present"):
+        bad = json.loads(json.dumps(run))
+        snap = next(e for e in bad["events"] if e["kind"] == "keyframe")["snapshot"]
+        if edit == "tiles":
+            snap["tiles"][0], snap["tiles"][1] = snap["tiles"][1], snap["tiles"][0]
+        elif edit == "energy":
+            snap["energy"] += 2
+        elif edit == "mismatch_names":
+            snap["mismatch_names"][0][0] += 1000
+        else:
+            snap["present"][0] = not snap["present"][0]
+        with pytest.raises(AssertionError, match="Keyframe"):
+            replay_run(bad)
+        with pytest.raises(AssertionError, match="Keyframe"):
+            replay_run(bad, check_random=False)
 
 
 @pytest.mark.parametrize("kind", ["pore", "brush", "teleport"])

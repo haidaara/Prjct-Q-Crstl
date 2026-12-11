@@ -72,7 +72,9 @@ test, drawn twice.) A unit test shows the same machinery failing at a wrong temp
 - A run saved from the live lab after microscope trials, a temperature change and movie
   stretches holds trial, set-T, movie and keyframe events (format `qlab-run/3`).
 - `replay_run` (Python) makes it again with the M4 sampler from its seed and agrees on every
-  field; tampered runs are caught (unit tests).
+  field; tampered runs are caught (unit tests), including a keyframe whose tiles, energy, names
+  or present flags were edited (since the Independent review's F2: keyframes are compared whole,
+  not by checksum only).
 - Opened from disk without Python, it replays to the recorded final state; scrubbing onto a
   keyframe compares the replayed screen with the engine's copy ("Keyframe at move 6: screen =
   the engine's full copy"), and scrubbing starts from the last keyframe yet reaches the final

@@ -615,8 +615,15 @@ def replay_run(run, check_random=True):
                 raise AssertionError(f"Event {rec['n']}: temperature change does not replay.")
             continue
         if kind == "keyframe":
-            if checksum(st) != rec["snapshot"]["checksum"]:
-                raise AssertionError(f"Keyframe {rec['n']}: the state differs from the record.")
+            # the whole snapshot, not only its checksum: the page starts scrubbing from it
+            # (tiles, energy, mismatches and their names, counters must all be the state reached)
+            mine = json.loads(dumps(session.snapshot()))
+            theirs = rec["snapshot"]
+            skip = () if check_random else ("attempts", "counts", "sampler", "tally", "trials", "n_events", "flips")
+            bad = sorted(k for k in set(mine) | set(theirs) if k not in skip and mine.get(k) != theirs.get(k))
+            if bad:
+                raise AssertionError(f"Keyframe {rec['n']}: the snapshot differs from the state reached ("
+                                     + ", ".join(f"{k}: {theirs.get(k)!r:.60} recorded, {mine.get(k)!r:.60} replayed" for k in bad) + ").")
             session.events.append(rec)
             continue
         if kind == "movie":
@@ -625,21 +632,24 @@ def replay_run(run, check_random=True):
             if check_random and session.trials != rec["from"]:
                 raise AssertionError(f"Event {rec['n']}: starts at attempt {rec['from']}, session at {session.trials}.")
             if check_random:
+                before = len(session.events)
                 new = session.movie(rec["to"] - rec["from"])
                 ev = next(e for e in new if e["kind"] == "movie")
                 if json.loads(dumps(ev["rows"])) != rec["rows"] or ev["counts"] != rec["counts"]:
                     raise AssertionError(f"Event {rec['n']}: the movie rows differ from the record.")
                 # a keyframe the replay wrote is matched by the recorded one that follows
-                session.events = [e for e in session.events if e["kind"] != "keyframe"]
+                session.events = session.events[:before] + [e for e in session.events[before:] if e["kind"] != "keyframe"]
                 session._rows_since_key = 0
             else:
                 _apply_rows(session, rec)
             continue
         if kind == "trial":
+            before = len(session.events)
             ev = session.trial(rec["T"], detail="edges" in rec) if check_random else _forced_trial(session, rec)
             if ev["kind"] == "set-T":
                 raise AssertionError("Unexpected temperature change.")
-            session.events = [e for e in session.events if e["kind"] != "set-T"]
+            # drop only a temperature change this trial call wrote (the recorded one came before)
+            session.events = session.events[:before] + [e for e in session.events[before:] if e["kind"] != "set-T"]
             if check_random:
                 session.events = session.events[:-1] + [ev]
         else:

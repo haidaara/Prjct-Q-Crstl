@@ -63,6 +63,11 @@ levels.
    slow mode is odd under the half turn and touches some tilings more than others, M4 memory).
    A per-bar or a full covariance test would be sharper. Not needed for the lab's purpose
    (seeing the histogram approach the weights); noted in case the lab test is ever quoted.
+   **Power, measured by the Independent review** (11 Dec, `independent-review/lab-l3/review.md`):
+   no false alarm in 20 correct runs; at 20,000 sweeps on the 11-tile cell a 10 % error in T is
+   caught 10 times in 10, a 5 % error in none of 5. Dividing by the largest s costs about a factor
+   1.8 in chi-square. So the lab histogram shows equilibrium is reached and catches a clearly wrong
+   T, but it is not a test of the sampler at the few-percent level (M4's exit test is).
 2. **Mismatch names are a display convention.** By the two-edge rule at most two outline
    edges change, so a flip either moves one mismatch (1 healed + 1 created: the same name
    walks), removes a pair, creates a pair, or (next to an open edge) adds or removes one. No

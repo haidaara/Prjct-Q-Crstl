@@ -83,7 +83,8 @@ Settled before any long run was recorded (lab leftover A11):
   chosen event; landing on a keyframe compares the replayed screen with it.
 - **Replay** (`replay_run`, Python): a format-3 run is made again with the M4 sampler from its
   seed and compared field by field (trial keys including the strip, the names and the dots;
-  movie rows exactly; keyframe checksums). Runs of formats 1 and 2 are replayed with the old
+  movie rows exactly; every keyframe snapshot compared whole with the state reached: tiles,
+  energy, mismatches and their names, counters). Runs of formats 1 and 2 are replayed with the old
   teaching rule they were recorded with (`_replay_legacy`), so L1 and L2 runs still check.
 
 ## 4. Requests (local server, `lab-studio/tools/serve_lab.py`)
