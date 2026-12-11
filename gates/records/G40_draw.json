@@ -1,0 +1,362 @@
+[
+ {
+  "milestone": "m4",
+  "token": "0.15361",
+  "context": " 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value is 4 to 6 stan",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.001",
+  "context": "e reading, inside the accuracy of reading the figure (about 0.001), and is not agreement at statistical p",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "179",
+  "context": "es as committed before the full run, 92 of 92 as amended**; 179 unit tests pass. Two amendments are lis",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "4.053",
+  "context": "recision. Old rule on the 29-tile cell: 4.049(8), predicted 4.053, Boltzmann 4.249.  **Findings for the p",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.15354",
+  "context": "** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.1542",
+  "context": "4621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.30",
+  "context": "larger cells. The mean index follows the mode only in part (0.30 on the 29-tile cell). 2. Flips reach ev",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "100",
+  "context": "than about 1,000 correlation times, missed in about 2 of    100 long runs; the \"window found\" flag (our",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "199",
+  "context": "tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value is 4 to 6 standard errors be",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.1462",
+  "context": " apart.  **Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.154",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "4.049",
+  "context": "ent at statistical precision. Old rule on the 29-tile cell: 4.049(8), predicted 4.053, Boltzmann 4.249.  ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "3,000",
+  "context": "the periodic 199-tile cell (beta 4); 22 at beta 4 and about 3,000 at    beta 6 on the fixed outline. 4. E",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "199",
+  "context": "plete? - Conclusions: is the amendment acceptable? Does the 199-tile value (0.0007 below the figure) ne",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "199",
+  "context": "**Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pil",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m4",
+  "token": "0.14621",
+  "context": "exact relaxation times apart.  **Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.1535",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.0006",
+  "context": ") | 0.1600 | | e(beta), infinite size, beta 0 to 3 | within 0.0006 of Eqs. 6.11/6.12 | | | specific heat, ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.11989",
+  "context": " 0.740(32) | | 29-tile cell, beta = 1: e, c | 0.146526(48), 0.11989(14) | exact 0.146506, 0.11989 | | 29-ti",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.949",
+  "context": "3 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35)",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "3.5",
+  "context": "e width grows with the size on all six cells down to beta = 3.5. From    the three largest cells slope ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "3,571",
+  "context": " fewer than six of eight chains at two    points (1,364 and 3,571 tiles at beta = 3.5, the reduced runs).",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.001",
+  "context": "beta = 1, eight cells | each within 0.0006 of Fig. 17 | bar 0.001 | | e at beta = 1, infinite size, zero ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "2.5",
+  "context": "s exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "3,571",
+  "context": "rature | 0.3914 | 0.393(2) | | K at beta = 0 (longest wave, 3,571 tiles) | 0.739(5) | 0.740(32) | | 29-ti",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "13,888",
+  "context": " with the M3 energy:    identical moves from all 20 and all 13,888 states of the small cells (116,656 move",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.068",
+  "context": "rams of visited states    against exact weights (smallest p 0.068). 2. `src/sampler/errors.py` changed: `",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "500",
+  "context": "inst 0.85    to 1.2). 3. Figures 17, 19 and 22 were read at 500 dpi from the page; Figs. 20 to 22 subtr",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "1.25",
+  "context": "01% high against 2%; rms z where a plateau is found 0.81 to 1.25 against 0.85    to 1.2). 3. Figures 17,",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "3.0",
+  "context": "ng: 72 points, energy rms z 0.99, width rms z 1.06, largest 3.0. 3. **Failed line 2:** the longest wave",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "0.930",
+  "context": ", 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30), 1.10(40)).",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m5",
+  "token": "116,656",
+  "context": "moves from all 20 and all 13,888 states of the small cells (116,656 moves);    60,000 attempts on 76 tiles ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "1.83",
+  "context": "i-square, and the move count's local exponent falls    from 1.83 to 1.54. No claim about the conjecture ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "0.410",
+  "context": "he same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.650 | | | stuck runs on 76 ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "241",
+  "context": "ps) | 102(6) / 254(10) / 663(35) | References note 19: 95 / 241 / 744 | | best holding beta, 76 to 3,57",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "199",
+  "context": "400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "217",
+  "context": " production; no amendment after it. 24 new unit tests pass (217 in all with M1 to M5). * The plan's thr",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "144",
+  "context": " run ends in one of the two sets, sizes (F - 1)^2 = 16, 49, 144,    400, 1,089, 2,916. 8. **The traps b",
+  "auto": "JSON number 1.445 x100"
+ },
+ {
+  "milestone": "m6",
+  "token": "102",
+  "context": " | | | odd-mode time, 76 tiles, beta 3 / 3.5 / 4 (sweeps) | 102(6) / 254(10) / 663(35) | References not",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "1,364",
+  "context": "-excess/2) on every cell). Too hot never heals: 0 of 200 on 1,364 tiles at    beta 2.5. 5. **Slow cooling",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "1.38",
+  "context": "Tang and Jari\u0107's    Eq. 6.11 has the leading term (2 beta - 1.38) exp(-2 beta) per tile, so the factor i",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "0.978",
+  "context": ", 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990, 0.978, 0.963); (2) remaining mismatches again",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "716",
+  "context": "e runs from both start    images the sets are even overall (716 / 735), but runs end in the image *oppo",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "3.5",
+  "context": " | | best holding beta, 76 to 3,571 tiles | 3, 3, 3.5 to 4, 3.5, 4 | pilot choice within 1.17 of best |",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "1.08",
+  "context": "iles; whether it tends to one is open. 3. Exponents (time N^1.08, moves N^1.61, healing N^1.23) are desc",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "2.5",
+  "context": "l). Too hot never heals: 0 of 200 on 1,364 tiles at    beta 2.5. 5. **Slow cooling heals; the kind of s",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m6",
+  "token": "254",
+  "context": "e same growth,    exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8).",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "5.8",
+  "context": " (1 minute), `python scripts/m7/production.py` (9,072 runs, 5.8 core-hours, resumable), then `python sc",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "0.062",
+  "context": "er the fact, labelled so: two control lines passed with p = 0.062 and 0.044;   1,000 new runs per sampler",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "4.2",
+  "context": " before   production; no amendment after it. One criterion (4.2) was changed after the dry run on   pil",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "0.501",
+  "context": "d tiles, relative to the same zone without them | 0.530(6), 0.501(14) at beta 2, 3 | pilot: about half | ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "100",
+  "context": " pore often ends below the starting energy** (48, 52, 79 of 100 runs    for radius 3, 6, 10), always wi",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "0.044",
+  "context": "t, labelled so: two control lines passed with p = 0.062 and 0.044;   1,000 new runs per sampler gave p = ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "1,364",
+  "context": "(energy    autocorrelation time 4.1 against 1.3 sweeps). On 1,364 tiles no trace of it is seen in    the ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "3.5",
+  "context": "208 of 400 | z = -0.7 / -0.6 | | sweeps to energy 2 at beta 3.5, 1,364 tiles, 1,000 runs each | M7 376 ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "1.05",
+  "context": "ot: about half | | the same next to a pore wall | 0.892(7), 1.05(3) | | | ring K (decagonal hole): tilin",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "521",
+  "context": "y | This work | Reference | |---|---|---| | stuck quenches, 521 / 1,364 tiles, M6's code rerun | 164 / ",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "154",
+  "context": "0 | M6: 164 / 216 | | the same, M7's sampler, other seeds | 154 / 208 of 400 | z = -0.7 / -0.6 | | swee",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "395",
+  "context": " 2 at beta 3.5, 1,364 tiles, 1,000 runs each | M7 376 [361, 395] | M6's sampler 379 [361, 391] | | runs",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "100",
+  "context": "ooling: clean / pinned radius 3, 6, 10 | 98 / 58, 85, 91 of 100 | | | at lowest energy after fast cooli",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "100",
+  "context": "table of 13 obstacle layouts and 3 controls, two schedules, 100   seeds each, every number with its err",
+  "auto": "verbatim in a log"
+ },
+ {
+  "milestone": "m7",
+  "token": "400",
+  "context": "quenches, 521 / 1,364 tiles, M6's code rerun | 164 / 216 of 400 | M6: 164 / 216 | | the same, M7's samp",
+  "auto": "verbatim in a log"
+ }
+]

@@ -1,0 +1,9 @@
+    (1, 1) beta 0.0: max |label| 197 -> 1142 over 2e9, slope 0.75, at 1e14 about 7.59e+06
+    (1, 1) beta 1.0: max |label| 119 -> 975 over 2e9, slope 0.80, at 1e14 about 5.6e+06
+    (2, 1) beta 0.0: max |label| 377 -> 646 over 2e9, slope 0.50, at 1e14 about 4.29e+08
+    (2, 1) beta 1.0: max |label| 80 -> 752 over 2e9, slope 0.62, at 1e14 about 7.14e+05
+    (3, 2) beta 0.0: max |label| 137 -> 623 over 2e9, slope 0.50, at 1e14 about 9.69e+05
+    (3, 2) beta 1.0: max |label| 78 -> 422 over 2e9, slope 0.56, at 1e14 about 1.76e+05
+[pass] 1. labels stay far inside int32 at 100 times the longest run: largest extrapolated |label| 4.29e+08 (limit 1.07e+09); index sums exact: True
+[pass] 2. energy change of one flip never reaches the table limit of 12: periodic: largest |dE| 2, seen {-2: 10433, 0: 24710, 2: 71845}; open: largest 2, seen {-2: 8914, -1: 269, 0: 20311, 1: 839, 2: 62704}
+G11 PASSED: 2 of 2 lines, 0 findings, 1195.7 s
