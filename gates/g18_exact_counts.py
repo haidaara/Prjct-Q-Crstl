@@ -36,6 +36,10 @@ seeds and four times the data at p > 0.01):
      weighted mean energy against the exact mean (z test). Any sampled state not in the list
      fails at once.
 Sources: Newman-Barkema Sec. 1.3 and 3.7 (test against exact enumeration first).
+AMENDMENT 1 (after the first run, log first-runs/G18-run1.log; before the rerun of the lines it
+touches): the mean-clock L lines paired step()'s weight with the state arrived at, but the weight
+belongs to the state left (rejection_free.step docstring). Fixed in task_levels; the 25 L lines
+of py_rf_mean are rerun with gates/g18_amend1.py and replace their first-run lines in G18.json.
 """
 import math
 import os
@@ -355,11 +359,13 @@ def task_levels(args):
         for _ in range(2_000):
             r.move()
         for _ in range(int(40_000 * scale)):
-            _, w = r.move()
+            # amendment 1: the weight step() returns belongs to the state it LEAVES, so the state
+            # is named before the move (the first run named the state arrived at)
             i = lst.index.get(r.name())
             if i is None:
                 unknown += 1
                 break
+            _, w = r.move()
             values.append(lst.energies[i])
             weights.append(w)
         mean, error = errors.weighted_mean(values, weights, n_blocks=40)
