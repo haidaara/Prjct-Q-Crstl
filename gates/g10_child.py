@@ -28,5 +28,5 @@ else:
         import scripts.m5.common as c
         c.STORE = where
         for k in range(8):
-            c.run_chain(29, 1.0, f"G10/{k}", samples=400, every=2, discard=20)
+            c.run_chain(29, 1.0, f"G10-{k}", samples=400, every=2, discard=20)
     print("finished")

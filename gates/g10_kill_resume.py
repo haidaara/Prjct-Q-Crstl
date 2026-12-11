@@ -9,6 +9,13 @@ B. A small M6 condition (160 runs on 76 tiles, 4 workers) is run without interru
    equals the uninterrupted one (all fields but the run time).
 C. Eight small M5 chains are written while being killed at 30 random moments. Pass line:
    every chain file in the store loads, and equals the uninterrupted chain.
+
+Amendment 1 (11 Dec, after the first run, Opus gates thread): in the first run part C compared
+0 chains and still failed only on the exit code: the child's seeds "G10/k" hold a slash, which
+the M5 store puts into the file name, so np.savez raised FileNotFoundError and no chain was
+stored (recorded as finding S3: the M5 chain store cannot take a seed with "/"; loud, not
+silent; no M5 seed has one). Seeds are now "G10-k", and line C also requires all eight
+reference chains to exist. Parts A and B are unchanged and run again with C.
 """
 import json
 import os
@@ -123,8 +130,11 @@ if __name__ == "__main__":
         except Exception as e:
             problems.append(f"{f.name}: {type(e).__name__}")
     left = [x.name for x in test_dir.iterdir() if ".tmp" in x.name]
-    gate.line("C. M5 chain store killed 30 times, then finished", code == 0 and not problems,
+    n_ref = len(list(ref_dir.glob("*.npz")))
+    gate.line("C. M5 chain store killed 30 times, then finished", code == 0 and not problems and n_ref == 8,
               f"{len(list(ref_dir.glob('*.npz')))} chains compared, problems {problems[:3]}; temporary files left {left}")
+    gate.finding("S3", "First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError "
+                       "for a seed holding '/', because the seed goes into the file name; no M5 seed has one.")
     if left:
         gate.finding("S3", f"A killed M5 chain write leaves a temporary file behind ({len(left)}); harmless, it is overwritten.")
     gate.close()

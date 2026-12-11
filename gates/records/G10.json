@@ -1,0 +1,26 @@
+{
+ "gate": "G10",
+ "title": "Kill and resume; concurrent kernel builds",
+ "commit": "556dc9515c61b86424bf49dfb2d27a002c0dda96",
+ "passed": false,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "A. eight simultaneous builds, 20 rounds",
+   "passed": true,
+   "detail": "160 of 160 processes fine; energies seen {'12 12'}; problems 0: []"
+  },
+  {
+   "name": "B. M6 store killed 50 times, then finished",
+   "passed": true,
+   "detail": "160 of 160 seeds stored, 0 differ, 0 broken lines kept in the file"
+  },
+  {
+   "name": "C. M5 chain store killed 30 times, then finished",
+   "passed": false,
+   "detail": "0 chains compared, problems []; temporary files left []"
+  }
+ ],
+ "findings": [],
+ "seconds": 219.3
+}
