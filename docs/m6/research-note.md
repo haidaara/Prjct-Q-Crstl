@@ -240,13 +240,18 @@ traps and two are undecided; no plateau on any size showed a lowering flip.
 
 Every trap on 76 tiles has depth 2: a path to energy 2 that never stands more than 2 above
 the trap. In Hajek's terms the depth of the deepest local minimum seen is 2 (one accepted
-step of cost 2), so cooling with beta rising no faster than (1/2) ln t reaches the lowest
-energy with probability one [X]; any practical schedule is faster and is judged by
+step of cost 2), so, if no deeper trap exists (the theorem needs the largest depth over all local
+minima, and only the traps met on 76 tiles were measured), cooling with beta rising no
+faster than (1/2) ln t reaches the lowest energy with probability one [X]; any practical schedule is faster and is judged by
 measurement.
 
 The traps are not made by the rule that forbids flips leaving the four index levels: no
 forbidden hexagon touches a mismatch in any trap state on 76 tiles (`trap_anatomy.py`).
-What local arrangement holds the mismatches apart is still open.
+What holds the mismatches apart was found by the References cross-check of M6 (brain-map
+note 20, A1, its own listing code on 76 tiles; not rerun here): every mismatch is a rung of
+one ribbon and has a side; a trap holds a pair of opposite sides on one ribbon, each in its
+own worm, the worms not joined, so the pair moves freely and never meets. The way out
+creates a new pair on another ribbon at cost 2. This is the ribbon measure to build in M7.
 
 **7.2 Which lowest tiling comes back.** The lowest states of a cell fall into two sets,
 one holding the ideal cell and one its half-turn image, of 16, 49, 144, 400, 1,089, 2,916
@@ -254,7 +259,7 @@ states each on 29 to 3,571 tiles. These are (F - 1)^2 for the Fibonacci numbers 
 13, 21, 34, 55 (an observation; no derivation is offered here). Every healed run of M6, on
 every size and under every protocol where it was read, ends in one of the two sets, never
 in a third. The split is even within the committed bound on 76, 199 and 521 tiles; the
-521-tile split (98 / 138) was followed up and is left open (record 3.9, item 5).
+521-tile split (98 / 138) was followed up and closed as chance (record 3.9, item 5).
 
 Healed runs have the equal-weight average width of the lowest states: 0.83528(3) after a
 hold, 0.83530(4) after cooling, 0.83521(4) after a quench, against M5's W0 = 0.83531(8) on
@@ -349,9 +354,8 @@ outside) from a healed one (10) more clearly than the width does (0.0105 above W
 
 ## 9. Open after M6
 
-* What local arrangement makes a trap; whether the stuck share tends to one (it rises by
+* Whether the stuck share tends to one (it rises by
   about 0.1 per factor 2.6 in size up to 3,571 tiles).
-* The end-set count of record 3.9 item 5.
 * Whether the growth of the healing time is N with a logarithm or a power above 1; M6 has
   five sizes and a holding temperature that changes with size.
 * Fixed outlines, pores and pins: M7. The compiled sampler does not have them.

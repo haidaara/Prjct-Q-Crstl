@@ -38,12 +38,20 @@ then `python scripts/m6/exit_test.py`; `--dry` for a tenth on pilot seeds.
    sit on closed free-flip plateaus (8 states at energy 4, 32 at energy 6) with no lowering
    flip, and each has a way down that climbs by 2 at most. M5's "3 of 20" were traps.
 2. **The traps are not held by the index rule** (no forbidden hexagon touches a mismatch in
-   any trap state on 76 tiles). Their local cause is open.
+   any trap state on 76 tiles). Their local cause was found by the References
+   cross-check (brain-map note 20, A1): Each mismatch is a rung of one ribbon and has a side. In the lowest states one mismatch of each
+   side sits on the single ribbon of family 2 and of family 4. A trap at energy 4 has in addition a
+   pair of opposite sides on one ribbon of family 0 or 1, each in its own worm, the worms not
+   joined, so the two can move freely but never meet; at energy 6 there are two such pairs. The
+   shortest way out (7 flips) creates a new pair on another ribbon at cost 2.
+   Not derived or rerun in M6.
 3. **One activated step rules the low-temperature dynamics.** Changing between the two sets
-   of lowest states (odd mode) and leaving a trap take the same time within errors and grow
-   as exp(2 beta): slope of ln(time) 1.87(8).
-4. **Best holding temperature rises with size**, because a cell holds about 5 N exp(-2 beta)
-   thermal mismatches (as independent pairs: the share of runs at energy 2 equals
+   of lowest states (odd mode) and leaving a trap take times of the same order with the same growth,
+   exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8).
+4. **Best holding temperature rises with size**, because a cell holds thermal mismatches in a number that falls as
+   exp(-2 beta) (about 5 N exp(-2 beta) at beta = 4 on the large cells; Tang and Jarić's
+   Eq. 6.11 has the leading term (2 beta - 1.38) exp(-2 beta) per tile, so the factor is not a
+   constant) (as independent pairs: the share of runs at energy 2 equals
    exp(-excess/2) on every cell). Too hot never heals: 0 of 200 on 1,364 tiles at
    beta 2.5.
 5. **Slow cooling heals; the kind of schedule matters little.** Linear in beta, from N sweeps on,
@@ -89,12 +97,14 @@ then `python scripts/m6/exit_test.py`; `--dry` for a tenth on pilot seeds.
    that neither rule matters much here.
 5. 5.1 and 5.2 show that the published schedule *reaches* energy 2. At beta = 4 a
    3,571-tile cell stands at energy 2 only 4% of the time.
-6. **Open, handed to the reviewers:** healed quenches on 521 tiles end in the two sets
+6. **Was open, now closed:** healed quenches on 521 tiles end in the two sets
    98 / 138 (p = 0.011, passes the committed bound). With 2,400 more runs from both start
    images the sets are even overall (716 / 735), but runs end in the image *opposite* to
    the one scrambled 906 times against 781 (three standard errors, counted after the fact).
    A direct test finds no memory of the start in the odd quantities after N/4 sweeps at
-   beta = 0. Record 3.9 item 5.
+   beta = 0. Record 3.9 item 5. **Closed as chance** by the References cross-check (note
+   20, C1): 10,000 new quenches give 3,163 same against 3,032 opposite; all runs together
+   3,944 against 3,938.
 
 ## 4. Method
 

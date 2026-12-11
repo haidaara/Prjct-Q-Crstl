@@ -348,6 +348,10 @@ with 4.0(5) mismatches above 2, width 0.0105(14) above W0 and 48(3) vertices out
    flip is forbidden by the four index levels touch a mismatch (0 forbidden hexagons in
    the final states of all 48 stuck runs). The traps are not held by the index rule.
 
+6. **Local cause of the traps** (References cross-check, note 20, A1; not rerun here): a
+   trap holds a pair of mismatches of opposite sides on one ribbon, each in its own worm,
+   the worms not joined.
+
 ### 3.10 An incident during production
 
 While production was still running part 4, the exit-test script was started on parts 3, 6
@@ -367,7 +371,10 @@ depends on it; it is an unplanned test that a run is fixed by its seed.
    from the ideal cell average +0.006(11), +0.014(11), +0.014(11) and +0.007(11),
    -0.010(11), -0.022(11) after N/4, N, 4 N sweeps at beta = 0 (start: +0.97, +1.00). This
    count was put together after seeing the numbers, so three standard errors overstate it.
-   It is left open and handed to the reviewers; the hot start of M6 is max(200, N) sweeps.
+   It was left open and handed to the reviewers; the hot start of M6 is max(200, N) sweeps.
+   **Closed as chance** by the References cross-check (brain-map note 20, C1; M6's
+   protocol and `which_set`, new seeds): 10,000 quenches, 6,195 healed, same image as the
+   start 3,163, the other 3,032. All runs together: 3,944 same against 3,938 opposite.
 
 ## 4. Amendments
 
@@ -382,6 +389,12 @@ Known weak points, for the reviewers:
 * 5.1 and 5.2 test "reaches energy 2", which is the weaker reading of the paper's sentence.
 * 2.1 compares quantities measured on the same runs.
 * The 521-tile end-set split (98 / 138, p = 0.011) passes a bound of 0.001 chosen for three
-  tests. Followed up in 3.9 item 5: not explained, left open.
+  tests. Followed up in 3.9 item 5 and closed as chance after 10,000 more runs by the
+  References cross-check.
+* The errors of the zero-temperature widths (`W0_ERROR` in `parts.py`, 0.00004 to 0.00008)
+  are not M5's statistical errors (0.00001 to 0.00002). They are an allowance set here
+  before production for the scatter between the independent measurements of W0 (M5's
+  runs and the References thread's; 0.83531 to 0.83534 on 1,364 tiles). Line 8.1 passes
+  with either.
 * The trap listing is complete only on 76 tiles; on 199 two runs and on 521 twenty-one of
   forty are undecided.
