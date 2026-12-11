@@ -749,7 +749,9 @@
   // The tiles are painted on their own layer, kept between frames: when flips move a few
   // tiles, only the small boxes around their old and new places are painted again (movie mode
   // on the 4,406-tile patch). Any change of view, size or tiling paints the whole layer.
-  const layer = {canvas: document.createElement("canvas"), key: "", model: null, full: 0, why: ""};
+  const layer = {canvas: document.createElement("canvas"), key: "", model: null, full: 0, why: "", cam: null, paintedAt: 0};
+  let gestureUntil = 0;
+  const gesturing = () => !!(pinch || (drag && drag.moved) || performance.now() < gestureUntil);
   // Paints the tiles of every copy; with a filter, only the tiles it lets through.
   function paintTiles(g, copies, keep) {
     for (const [ox, oy, main] of copies) {
@@ -777,7 +779,7 @@
       c.width = map.width; c.height = map.height;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = COL.bg; g.fillRect(0, 0, cam.w, cam.h);
       paintTiles(g, copies, null);
-      layer.key = key; layer.model = model; model.dirty = [];
+      layer.key = key; layer.model = model; layer.cam = {x: cam.x, y: cam.y, z: cam.z, w: cam.w, h: cam.h}; layer.paintedAt = performance.now(); model.dirty = [];
       return;
     }
     if (!model.dirty.length) return;
@@ -789,7 +791,9 @@
       const box = [bb[0] + ox - pad, bb[1] + oy - pad, bb[2] + ox + pad, bb[3] + oy + pad];
       const [sx0, sy0] = G.project(cam, box[0], box[3]), [sx1, sy1] = G.project(cam, box[2], box[1]);
       if (sx1 < 0 || sy1 < 0 || sx0 > cam.w || sy0 > cam.h) continue;
-      clip.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); any = true;
+      // whole device pixels: a clip edge through a pixel would blend old and new paint there
+      const fx0 = Math.floor(sx0 * dpr) / dpr, fy0 = Math.floor(sy0 * dpr) / dpr, fx1 = Math.ceil(sx1 * dpr) / dpr, fy1 = Math.ceil(sy1 * dpr) / dpr;
+      clip.rect(fx0, fy0, fx1 - fx0, fy1 - fy0); any = true;
       const wide = box;   // a tile whose box misses this one cannot paint inside it (its outline's antialiasing reaches 1 px out, less than pad)
       for (let gx = Math.floor(wide[0] / cell); gx <= Math.floor(wide[2] / cell); gx++)
         for (let gy = Math.floor(wide[1] / cell); gy <= Math.floor(wide[3] / cell); gy++) {
@@ -843,9 +847,19 @@
     // only a move (not a movie stretch, a temperature change or a keyframe) is marked on the map
     const ev = current && ["trial", "click", "undo", "redo"].includes(current.ev.kind) ? current.ev : null, stage = current ? current.stage : -1;
     const trialTiles = ev && ev.moves && stage === 1 ? new Set(ev.moves.map(m => m[0])) : null;
-    paintTileLayer(copies);
-    ctx.globalAlpha = 1;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer.canvas, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const L = layer.cam;
+    if (gesturing() && L && layer.model === model && L.w === cam.w && L.h === cam.h && performance.now() - layer.paintedAt < 200) {
+      // during a pan or zoom: the layer painted for the camera L, scaled and moved to the camera
+      // now; the tiles are painted again every 200 ms (to fill the edges) and once it stops
+      const k = cam.z / L.z, tx = cam.w / 2 * (1 - k) + (L.x - cam.x) * cam.z, ty = cam.h / 2 * (1 - k) + (cam.y - L.y) * cam.z;
+      ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true;
+      ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty); ctx.drawImage(layer.canvas, 0, 0, layer.canvas.width / dpr, layer.canvas.height / dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    } else {
+      paintTileLayer(copies);
+      ctx.globalAlpha = 1;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer.canvas, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     for (const [ox, oy, main] of copies) {
       ctx.globalAlpha = main ? 1 : REPEAT_ALPHA;
       // the trial flip: the three tiles drawn at their new places, over the old ones
@@ -1361,16 +1375,46 @@
     return false;
   }
   const vertexRadius = () => Math.max(0.2, 11 / cam.z);
-  let drag = null;
-  map.addEventListener("pointerdown", e => { drag = {id: e.pointerId, x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false}; map.setPointerCapture(e.pointerId); });
+  // Map gestures. Mouse: drag pans, wheel zooms, click picks. Touch screen: one finger pans,
+  // two fingers pinch (zoom about the fingers' midpoint and pan with it), a tap picks; a finger
+  // lifted after a pan or a pinch never flips a hexagon. Touchpad pinch arrives as a wheel event
+  // with ctrlKey. While a gesture runs the kept tile layer is drawn scaled (cheap) and the tiles
+  // are painted again once it stops.
+  let drag = null, pinch = null, tapBlocked = false;
+  const fingers = new Map();
+  const TAP_SLOP = {mouse: 3, pen: 6, touch: 10};
+  function endGestureSoon(ms = 160) { gestureUntil = performance.now() + ms; setTimeout(schedule, ms + 20); }
+  function startPinch() {
+    const [a, b] = [...fingers.values()], r = map.getBoundingClientRect();
+    const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+    const [wx, wy] = G.world(cam, mx, my);
+    pinch = {d0: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), z0: cam.z, wx, wy};
+    drag = null; tapBlocked = true; $("tip").hidden = true;
+  }
+  map.addEventListener("pointerdown", e => {
+    fingers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    map.setPointerCapture(e.pointerId);
+    if (fingers.size === 2) { startPinch(); return; }
+    if (fingers.size > 2) return;
+    tapBlocked = false;
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, slop: TAP_SLOP[e.pointerType] || 3};
+  });
   map.addEventListener("pointermove", e => {
     const r = map.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pinch && fingers.size >= 2) {
+      const [a, b] = [...fingers.values()];
+      const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, d = Math.max(10, Math.hypot(a.x - b.x, a.y - b.y));
+      cam.z = G.clamp(pinch.z0 * d / pinch.d0, 2, 400);
+      cam.x = pinch.wx - (mx - cam.w / 2) / cam.z; cam.y = pinch.wy + (my - cam.h / 2) / cam.z;
+      userMoved = true; schedule(); return;
+    }
     if (drag && drag.id === e.pointerId) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.hypot(dx, dy) > 3) drag.moved = true;
+      if (Math.hypot(dx, dy) > drag.slop) drag.moved = true;
       if (drag.moved) { userMoved = true; cam.x = drag.cx - dx / cam.z; cam.y = drag.cy + dy / cam.z; schedule(); return; }
     }
-    if (!model) return;
+    if (!model || e.pointerType === "touch") return;      // no hover on a touch screen
     const [x, y] = G.world(cam, px, py), v = pickVertex(x, y, vertexRadius());
     const tip = $("tip");
     if (v) { hover = v; tip.innerHTML = describeVertex(v); }
@@ -1378,13 +1422,30 @@
     tip.hidden = !tip.innerHTML; tip.style.left = Math.min(px + 14, cam.w - 240) + "px"; tip.style.top = (py + 14) + "px";
     schedule();
   });
-  map.addEventListener("pointerleave", () => { $("tip").hidden = true; hover = null; schedule(); });
-  map.addEventListener("pointerup", e => {
-    if (!drag || drag.id !== e.pointerId) return;
+  map.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") { $("tip").hidden = true; hover = null; schedule(); } });
+  function liftFinger(e, cancelled) {
+    fingers.delete(e.pointerId);
+    if (pinch) {
+      if (fingers.size < 2) {
+        pinch = null; endGestureSoon();
+        // the finger still down pans on from where it is, without a jump
+        const [id, f] = [...fingers.entries()][0] || [];
+        drag = id === undefined ? null : {id, x: f.x, y: f.y, cx: cam.x, cy: cam.y, moved: true, slop: 10};
+      }
+      return null;
+    }
+    if (!drag || drag.id !== e.pointerId) return null;
     const moved = drag.moved; drag = null;
-    if (moved || !model) return;
+    if (moved) endGestureSoon(0);
+    return cancelled || moved || tapBlocked ? null : e;
+  }
+  map.addEventListener("pointercancel", e => liftFinger(e, true));
+  map.addEventListener("pointerup", ev => {
+    const e = liftFinger(ev, false);
+    if (!e || !model) return;
+    const touch = e.pointerType === "touch";
     const r = map.getBoundingClientRect(), [x, y] = G.world(cam, e.clientX - r.left, e.clientY - r.top);
-    const v = pickVertex(x, y, vertexRadius());
+    const v = pickVertex(x, y, touch ? Math.max(0.2, 20 / cam.z) : vertexRadius());   // a fingertip is wider than a cursor
     if (v) {
       $("inspect").innerHTML = describeVertex(v);
       if (mode === "live" && v.n === 3) return flipByHand(v.v);
@@ -1398,10 +1459,13 @@
   map.addEventListener("wheel", e => {
     e.preventDefault();
     const r = map.getBoundingClientRect();
-    G.zoomAt(cam, e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015), 2, 400); userMoved = true; schedule();
+    // a touchpad pinch comes as small ctrlKey steps: zoom faster per step than for a mouse wheel
+    const k = e.ctrlKey ? 0.01 : 0.0015, dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    G.zoomAt(cam, e.clientX - r.left, e.clientY - r.top, Math.exp(-dy * k), 2, 400); userMoved = true;
+    endGestureSoon(); schedule();
   }, {passive: false});
-  $("zoom-in").onclick = () => { G.zoomAt(cam, cam.w / 2, cam.h / 2, 1.4, 2, 400); schedule(); };
-  $("zoom-out").onclick = () => { G.zoomAt(cam, cam.w / 2, cam.h / 2, 1 / 1.4, 2, 400); schedule(); };
+  $("zoom-in").onclick = () => { G.zoomAt(cam, cam.w / 2, cam.h / 2, 1.4, 2, 400); userMoved = true; schedule(); };
+  $("zoom-out").onclick = () => { G.zoomAt(cam, cam.w / 2, cam.h / 2, 1 / 1.4, 2, 400); userMoved = true; schedule(); };
   $("fit").onclick = fitView;
 
   // ------------------------------------------------------------------ controls
@@ -1610,6 +1674,7 @@
     },
     histogram: () => hist, fetchHistogram: (body) => fetchHistogram(true, body),
     get frameText() { return $("frame-time").textContent; },
+    get gesture() { return {pinch: !!pinch, fingers: fingers.size, quick: gesturing(), z: cam.z, x: cam.x, y: cam.y}; },
     get layerInfo() { return {full: layer.full, why: layer.why, whys: layer.whys, t: layer.t}; },
     setSpeed(v) { $("speed").value = v; },
     play: () => play(true), pause: () => pause(),

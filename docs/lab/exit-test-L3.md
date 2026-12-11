@@ -5,7 +5,8 @@ moves. Movie mode stays smooth on the 4,406-tile sample, measured on your comput
 read the drawn picture, not only the page's data, at two screen sizes."
 
 Run: `node lab-studio/tools/check-l3.cjs` (Node 22, Playwright with Chromium, Python 3.13 with
-numpy), log `docs/lab/logs/check_l3.log`: **32 of 32 checks pass**. The earlier stages' checks
+numpy), log `docs/lab/logs/check_l3.log`: **37 of 37 checks pass** (32 for the acceptance
+lines, 5 for the touch screen added on haidar's request, section 7). The earlier stages' checks
 pass on the L3 page: `check-lab.cjs` **105 of 105** (`logs/check_lab.log`), `check-l2.cjs`
 **79 of 79** (`logs/check_l2.log`). Engine tests: `python -m pytest tests/lab -q`: **50
 passed** (`logs/unit_tests.log`), 17 of them new in `tests/lab/test_l3.py`.
@@ -90,3 +91,15 @@ test, drawn twice.) A unit test shows the same machinery failing at a wrong temp
 trials, 2 movie stretches of 12,000 attempts at T = 2.5 and 0.4, 30 panel keyframes),
 recorded by `tools/record_demo.py`. The one-file preview built from it replays to the recorded
 final state (checksum f92e9295) with no page errors.
+
+## 7. Touch screen (added 11 December, haidar: zooming by touch did not work well)
+
+The map had no two-finger pinch (a second finger was ignored, and lifting a finger could flip a
+hexagon), and every zoom step painted all tiles again. Now: two fingers zoom about their midpoint
+and pan with it; one finger pans; a finger lifted after a pan or pinch never flips; a tap picks
+within 20 px; while a gesture runs the kept tile layer is drawn scaled and the tiles are painted
+again every 200 ms and when it stops; a touchpad pinch zooms faster per step. Checked with
+Chromium's touch events at 1366x768 on the reference patch: pinch 80 -> 240 px gives 3.000x with
+the point between the fingers staying under them; a drag of (96, 48) px pans (96, 48) px; neither
+flips anything; a tap 5 px beside a dot flips its hexagon (screen = engine); afterwards the kept
+layer equals a full repaint (0 pixels differ). Not yet tried on haidar's touch screen.

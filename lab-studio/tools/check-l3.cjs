@@ -29,7 +29,7 @@ const ROOT = path.resolve(LAB, "..");
 const arg = (name, dflt) => { const k = process.argv.indexOf(name); return k > 0 ? process.argv[k + 1] : dflt; };
 const port = Number(arg("--port", 8797));
 const shots = arg("--shots", null);
-const only = arg("--only", "123456");     // which parts to run (for working on one part)
+const only = arg("--only", "1234567");     // which parts to run (for working on one part)
 const base = `http://127.0.0.1:${port}/`;
 let failures = 0;
 const ok = (cond, text) => { console.log((cond ? "PASS " : "FAIL ") + text); if (!cond) failures++; };
@@ -240,6 +240,63 @@ print(checksum(replay_run(run)) == run["final_checksum"])`], {encoding: "utf8"})
       }
       await offline.close();
       fs.unlinkSync(file);
+    }
+    // 7. touch screen: a two-finger pinch zooms about the fingers' midpoint, a one-finger drag
+    // pans, neither flips anything; a tap on a dot flips it; once the gesture stops the tiles are
+    // painted again exactly
+    if (only.includes("7")) {
+      const ctxT = await browser.newContext({viewport: {width: 1366, height: 768}, hasTouch: true});
+      const tp = await ctxT.newPage();
+      tp.on("pageerror", e => errors.push(String(e)));
+      await openLive(tp, "reference-4406", 3, 1.0);
+      const cdp = await ctxT.newCDPSession(tp);
+      const box = await (await tp.$("#map")).boundingBox();
+      const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+      const touch = (type, pts) => cdp.send("Input.dispatchTouchEvent", {type, touchPoints: pts.map(([x, y], id) => ({x, y, id}))});
+      const g0 = await tp.evaluate(() => window.qlab.gesture), n0 = await tp.evaluate(() => window.qlab.model.nEvents);
+      const mid = [cx + 30, cy - 20];
+      const w0 = [g0.x + (mid[0] - box.x - box.width / 2) / g0.z, g0.y - (mid[1] - box.y - box.height / 2) / g0.z];
+      await touch("touchStart", [[mid[0] - 40, mid[1]], [mid[0] + 40, mid[1]]]);
+      let quick = false;
+      for (let k = 1; k <= 12; k++) {
+        const h = 40 + 80 * k / 12;
+        await touch("touchMove", [[mid[0] - h, mid[1]], [mid[0] + h, mid[1]]]);
+        if (k === 6) quick = (await tp.evaluate(() => window.qlab.gesture)).quick;
+      }
+      await touch("touchEnd", []);
+      const g1 = await tp.evaluate(() => window.qlab.gesture);
+      const w1 = [g1.x + (mid[0] - box.x - box.width / 2) / g1.z, g1.y - (mid[1] - box.y - box.height / 2) / g1.z];
+      ok(Math.abs(g1.z / g0.z - 3) < 0.05 && Math.hypot(w1[0] - w0[0], w1[1] - w0[1]) < 0.5 / g1.z && quick,
+         `touch pinch: fingers 80 px -> 240 px apart zoom ${(g1.z / g0.z).toFixed(3)}x (3x), the point between the fingers stays under them, layer drawn scaled meanwhile`);
+      await touch("touchStart", [[cx, cy]]);
+      for (let k = 1; k <= 8; k++) await touch("touchMove", [[cx + 12 * k, cy + 6 * k]]);
+      await touch("touchEnd", []);
+      const g2 = await tp.evaluate(() => window.qlab.gesture);
+      ok(Math.abs((g1.x - g2.x) * g2.z - 96) < 1 && Math.abs((g2.y - g1.y) * g2.z - 48) < 1, `touch drag pans with the finger (${((g1.x - g2.x) * g2.z).toFixed(1)}, ${((g2.y - g1.y) * g2.z).toFixed(1)} px)`);
+      const n1 = await tp.evaluate(() => window.qlab.model.nEvents);
+      ok(n1 === n0 && g1.fingers === 0 && !g1.pinch, `pinch and pan flipped nothing (${n1 - n0} moves)`);
+      // a tap on a dot (a vertex that can flip), near the middle of the view
+      const dot = await tp.evaluate(() => {
+        const q = window.qlab, g = q.gesture, m = document.getElementById("map").getBoundingClientRect();
+        let best = null;
+        for (const v of q.model.vertices.values()) {
+          if (v.st !== 0) continue;
+          const sx = (v.p[0] - g.x) * g.z + m.width / 2, sy = (g.y - v.p[1]) * g.z + m.height / 2;
+          const d = Math.hypot(sx - m.width / 2, sy - m.height / 2);
+          if (!best || d < best.d) best = {d, x: m.left + sx, y: m.top + sy};
+        }
+        return best;
+      });
+      await tp.waitForTimeout(300);
+      await touch("touchStart", [[dot.x + 4, dot.y - 3]]);
+      await touch("touchEnd", []);
+      await tp.waitForTimeout(400);
+      await tp.evaluate(() => window.qlab.settle && window.qlab.settle());
+      const eng = await getJSON(base + "api/state"), m3 = await tp.evaluate(() => ({c: window.qlab.checksum(), n: window.qlab.model.nEvents}));
+      ok(m3.n === n0 + 1 && m3.c === eng.checksum, `a tap 5 px beside a dot flips its hexagon (screen = engine, move ${m3.n})`);
+      const lc = await tp.evaluate(() => window.qlab.layerCheck());
+      ok(lc.differ === 0 && !(await tp.evaluate(() => window.qlab.gesture)).quick, `after the gestures the tiles are painted again exactly (${lc.differ} pixels differ from a full repaint)`);
+      await ctxT.close();
     }
     ok(errors.length === 0, `no page errors (${errors.length})`);
     if (errors.length) console.log(errors.slice(0, 5));

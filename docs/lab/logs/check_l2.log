@@ -74,7 +74,7 @@ PASS reference-4406: replay shows the last panel keyframe at the last move ("Eng
 PASS reference-4406: replay arrows point opposite ways on exactly the 376 red edges
 PASS reference-4406: scrubbing to move 1356 shows that keyframe (W² 0.863761)
 PASS reference-4406: an L1 run still replays, saying it has no arrows and no panels
-PASS after Pause the screen is at the engine's move (13500 = 13500) and the panels say "Engine values as of move 13500 (the state on screen)."
+PASS after Pause the screen is at the engine's move (14850 = 14850) and the panels say "Engine values as of move 14850 (the state on screen)."
 PASS at 1366x768 the tiling is 930 px wide with the controls beside it
 PASS no page errors (0)
 All L2 acceptance checks passed.

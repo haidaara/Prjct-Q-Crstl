@@ -32,6 +32,7 @@ stretch of 12,000 attempts.
 
 ## What you can do
 
+- Touch screen: pinch with two fingers to zoom, drag with one to pan, tap a yellow dot to flip.
 - Pick a tiling: periodic cells of 11 to 1,364 tiles, or the 4,406-tile reference patch.
 - Click a yellow dot to flip that hexagon by hand. Orange rings are flips the four-level rule
   forbids. Red edges are mismatches; each costs 1.
