@@ -83,7 +83,9 @@ Where things are: protocol and record `docs/m5/exit-test.md`; thesis-style note
 2. Heating against cooling: 72 points, energy rms z 0.99, width rms z 1.06, largest 3.0.
 3. **Failed line 2:** the longest wave has a plateau in fewer than six of eight chains at two
    points (1,364 and 3,571 tiles at beta = 3.5, the reduced runs). Second outcome with chains
-   four times longer: `docs/m5/logs/rerun_untrusted.log` and Section 3.6 of the record.
+   four times longer (`docs/m5/logs/rerun_untrusted.log`, Section 3.6 of the record): plateau
+   in 8 and 7 of 8 chains, values unchanged within 1.2 combined errors. The first chains were
+   short, not wrong; the line stays failed as committed.
 4. One thing to look at: on 76 tiles at beta = 4 the two chains started from the half-turn
    image have a mean index 0.0059(13) above 2.5. The chains are only about 130 correlation
    times long for this odd quantity and its error bar is known to be too small there (2 to 3.5

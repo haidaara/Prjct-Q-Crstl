@@ -238,7 +238,23 @@ and was not estimated.
 
 ### 3.6 Second outcome for the two points without a plateau
 
-@@RERUN@@
+`scripts/m5/rerun_untrusted.py`, `docs/m5/logs/rerun_untrusted.log`: eight new chains per
+point (seeds 8 to 15, the same kinds of start), 16,000 readings each at the same spacing.
+
+| point | run | energy per tile | W2 | power of the longest wave | plateau (wave) |
+|---|---|---|---|---|---|
+| 1,364 tiles, beta 3.5 | first, 4,000 readings | 0.005268(20) | 0.83843(3) | 842.6(9.1) | 4 of 8 |
+| | second, 16,000 readings | 0.005261(10) | 0.83843(1) | 855.6(5.5) | 8 of 8 |
+| 3,571 tiles, beta 3.5 | first, 4,000 readings | 0.005016(17) | 0.83944(2) | 3,582(49) | 3 of 8 |
+| | second, 16,000 readings | 0.005027(7) | 0.83943(1) | 3,558(22) | 7 of 8 |
+
+With the longer chains both points are trusted, and the first and second outcomes agree
+(largest difference 1.2 combined errors). So the first chains were short, not wrong. One
+thing the longer chains correct: on 1,364 tiles the correlation time of the longest wave is 88
+sweeps, where the short chains gave 46 and the pilot 76; the first chains were about 900
+correlation times long there, not 1,700. The line of the exit test stays failed as committed.
+The numbers of the exit test are those of the first chains; using the second would change
+nothing in any line.
 
 ### 3.7 After the exit test: why the width falls short of Fig. 22 at low temperature
 
