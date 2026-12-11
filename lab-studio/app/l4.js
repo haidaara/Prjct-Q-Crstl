@@ -180,10 +180,33 @@ window.L4 = (() => {
   }
   function play() {
     if (S.playing) { stop(); return; }
-    if (!RUNS.some((r) => S.runs[r] && !S.runs[r].replay)) { note("Start run A (and B if you like) first."); return; }
+    if (!RUNS.some((r) => S.runs[r] && !S.runs[r].replay)) {
+      if (RUNS.some((r) => S.runs[r] && S.runs[r].replay)) { playSaved(); return; }
+      note("Start run A (and B if you like) first."); return;
+    }
     S.playing = true; S.lastTick = 0; $("play").textContent = "Pause"; tick();
   }
-  function stop() { S.playing = false; $("play").textContent = "Play"; }
+  function stop() { S.playing = false; clearTimeout(S.savedTimer); $("play").textContent = "Play"; }
+  // A saved run has no engine behind it: Play steps through its stage ends, and the curves
+  // grow with it (they hold the readings up to the stage end shown). Nothing is computed.
+  function playSaved() {
+    const saved = RUNS.filter((r) => S.runs[r] && S.runs[r].replay);
+    const atEnd = saved.every((r) => Number($("kf-" + r).value) >= Number($("kf-" + r).max));
+    for (const r of saved) if (atEnd) { $("kf-" + r).value = "0"; showKeyframe(r); }
+    S.playing = true; $("play").textContent = "Pause"; render();
+    note("Saved runs: Play steps through the end of every stage; the curves grow with it. Drag the stage sliders under the maps to go back.");
+    const step = () => {
+      if (!S.playing) return;
+      let more = false;
+      for (const r of saved) {
+        const k = $("kf-" + r), v = Number(k.value);
+        if (v < Number(k.max)) { k.value = String(v + 1); showKeyframe(r); more = true; }
+      }
+      render();
+      if (more) S.savedTimer = setTimeout(step, 900); else stop();
+    };
+    S.savedTimer = setTimeout(step, 900);
+  }
   async function stepOnce() {
     stop();
     try { for (const r of RUNS) await advance(r, 1); S.diff = null; render(); } catch (e) { note("Engine: " + e.message, true); }
@@ -644,6 +667,17 @@ window.L4 = (() => {
     const k = Number($("kf-" + label).value), kf = run.record.keyframes[k], st = run.record.stage_log[k];
     if (!kf) return;
     run.frame = {...kf, vertices: [], perp: null};
+    const rec = run.record, upto = kf.attempt, last = k >= rec.keyframes.length - 1;
+    if (last) {          // the last stage end shown: the whole record (it may go on past it)
+      run.readings = rec.readings;
+      run.status = {...run.status, attempt: rec.final.attempt, sweeps: rec.final.attempt / rec.n_vertices, energy: rec.final.energy,
+        finished: !(rec.final.remaining || []).length, passages: rec.passages, stage_log: rec.stage_log, remaining: rec.final.remaining};
+    } else {
+      run.readings = rec.readings.filter((r) => r[0] <= upto);
+      run.status = {...run.status, attempt: upto, sweeps: upto / rec.n_vertices, energy: kf.energy, finished: false,
+        passages: rec.passages.filter((p) => p.at <= upto), stage_log: rec.stage_log.slice(0, k + 1),
+        remaining: rec.stage_log.slice(k + 1).map((s) => s.stage)};
+    }
     $("kf-label-" + label).textContent = `${k + 1} of ${run.record.keyframes.length}: sweep ${int(kf.attempt / run.record.n_vertices)}, E = ${kf.energy}${st && st.stage.zone ? " (after damage)" : ""}`;
   }
   async function loadRun(file) {
@@ -682,7 +716,7 @@ window.L4 = (() => {
     $("copy-run").addEventListener("click", copyRun);
     for (const r of RUNS) {
       $("tab-" + r).addEventListener("click", () => select(r)); bindMap(r);
-      $("kf-" + r).addEventListener("input", () => { showKeyframe(r); drawMap(r); });
+      $("kf-" + r).addEventListener("input", () => { stop(); showKeyframe(r); render(); });
     }
     $("play").addEventListener("click", play);
     $("step").addEventListener("click", stepOnce);
