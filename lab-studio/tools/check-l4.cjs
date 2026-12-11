@@ -348,11 +348,13 @@ print(json.dumps({"readings": out["readings"] == rec["readings"], "passages": ou
       await tp.waitForFunction(() => window.L4.S.zone.A && window.L4.S.zone.A.slots.length > 0, null, {timeout: 10000});
       ok(true, `a tap with the brush on makes a zone (${await tp.evaluate(() => window.L4.S.zone.A.slots.length)} vertices)`);
       await tp.click("#brush-on");
+      // the click on the button may scroll the page: find the vertex on the screen again
+      const [x2, y2] = await tp.evaluate(([a, b]) => { window.scrollTo(0, 0); return window.L4.screenOf("A", a, b); }, v);
       const z0 = await tp.evaluate(() => window.L4.S.runs.A.cam.z);
       const cdp = await tctx.newCDPSession(tp);
       const touch = (type, pts) => cdp.send("Input.dispatchTouchEvent", {type, touchPoints: pts.map(([px, py], id) => ({x: px, y: py, id}))});
-      await touch("touchStart", [[x - 30, y], [x + 30, y]]);
-      for (let k = 1; k <= 6; k++) await touch("touchMove", [[x - 30 - 10 * k, y], [x + 30 + 10 * k, y]]);
+      await touch("touchStart", [[x2 - 30, y2], [x2 + 30, y2]]);
+      for (let k = 1; k <= 6; k++) await touch("touchMove", [[x2 - 30 - 10 * k, y2], [x2 + 30 + 10 * k, y2]]);
       await touch("touchEnd", []);
       await tp.waitForTimeout(200);
       const z1 = await tp.evaluate(() => window.L4.S.runs.A.cam.z);

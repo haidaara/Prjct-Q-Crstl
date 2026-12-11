@@ -1,0 +1,45 @@
+— 1. Scripted run = the same run driven from the lab (same seed)
+PASS plan built from two M6 presets on the page: 8 stages
+PASS a click on vertex slot 187 makes M6's disc round it: "Run A: 60 vertices in the zone (computed by the engine, M6's disc round vertex slot 187)."
+PASS the M6-only script ran
+PASS every reading identical: 821 lab readings, 821 scripted (attempt, energy, W², outside, mean index, accepted moves)
+PASS the same zone: 60 vertices
+PASS the same healing time: from attempt 3980 to 61502, 7978 accepted moves (script {"from":3980,"at":61502,"moves":7978})
+PASS the same energy at the end of each of the 9 stages
+PASS the same final state: hash dd3aefffc2ebe964 = dd3aefffc2ebe964, attempt 163180
+PASS the record holds the plan and the brush, both at attempt 0 (plan@0, brush@0); playing, pausing and stepping changed nothing
+PASS the screen shows the scripted final energy 2 and healing time 289.1 sweeps: "199 tiles · sweep 820 · E = 2 (0.0101 per tile) · plan finished · outside 2 · healed in 289.1 sweeps"
+— 2. Steering while the run goes on, then replay
+PASS three changes recorded with their sweep: plan@0, brush@600, plan@615
+PASS engine replay from the record: "Replay of A: the engine made the run again from its record; all 1,266 readings, 2 passages, 14 stages, 14 stage-end tilings and the final state agree …"
+PASS M6-only script of the steered run: readings true, passages true, final state true
+— 3. Two runs side by side
+PASS same settings and seed: 0 of 76 tiles differ after the shift is removed
+PASS another seed: 30 tiles of A and 30 of B differ (shift 0,2,3,-2,-3), as the engine says
+PASS the legend shows the engine's count
+PASS both runs drawn on the curve against sweeps (3668 blue and 3644 orange pixels)
+PASS stage means from the engine for the energy-temperature plot: 6 and 6
+— 4. Paint checks at two screen sizes
+PASS 1440x900: every red edge of A drawn red at its midpoint (2 of 2)
+PASS 1440x900: tile centres in their type colour (12 of 12)
+PASS 1440x900: phason field colours on one scale for A and B (max 1.265 = max of both runs), 12 of 12 tiles
+PASS 1440x900: the outside count shown is the engine's (4)
+PASS 1366x768: every red edge of A drawn red at its midpoint (2 of 2)
+PASS 1366x768: tile centres in their type colour (12 of 12)
+PASS 1366x768: phason field colours on one scale for A and B (max 1.265 = max of both runs), 12 of 12 tiles
+PASS 1366x768: the outside count shown is the engine's (4)
+PASS zone rings drawn round the engine's zone vertices (10 of 10 read yellow)
+— 5. Saved runs without Python
+PASS without Python the saved run is shown: "saved run · 76 tiles · sweep 350 · E = 2 (0.0263 per tile) · plan finished…"
+PASS its energy-temperature curve is drawn from the saved readings (495 pixels)
+PASS a run holding the kind "pore" is refused: "Load: Event of kind pore is not known here: the run is refused."
+— 6. Touch
+PASS a tap with the brush on makes a zone (60 vertices)
+PASS two fingers spread zoom in (26.4 → 79.3 px per edge)
+— 7. Peaks against |Q⊥|² and the phase of a chosen spot
+PASS 20 peaks: the page holds the engine's heights
+PASS every peak drawn at its |Q⊥|² and I/I₀ (20 of 20)
+PASS a click on peak (-1,-2,-1,0,0) maps its phase: the page holds the engine's 521 tile phases
+PASS tile colours carry the engine's phase as hue (12 of 12 within 4°)
+PASS no page errors (0)
+All L4 acceptance checks passed.

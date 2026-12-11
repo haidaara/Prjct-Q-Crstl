@@ -111,6 +111,7 @@ window.L4 = (() => {
       const ans = await api("/api/anneal/new", body);
       S.runs[S.sel] = {info: ans.info, status: ans.status, frame: ans.frame, readings: ans.readings, cam: null, settings: body};
       S.zone[S.sel] = null; S.strokes[S.sel] = []; S.diff = null; S.started = (S.started || 0) + 1;
+      $("kf-wrap-" + S.sel).hidden = true;
       S.peaks[S.sel] = null; S.phase[S.sel] = null;      // measured on the old run
       if ($("layer").value === "diff") $("layer").value = "type";
       note(`Run ${S.sel} started: ${int(ans.info.n_tiles)} tiles, ${int(ans.info.n_vertices)} vertices, seed ${body.seed}. ${ans.info.engine}.`);
@@ -323,7 +324,8 @@ window.L4 = (() => {
         ctx.beginPath(); z.how.points.forEach((pt, k) => { const p = P(pt[0], pt[1]); k ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.stroke(); ctx.lineCap = "butt";
       }
     }
-    if ($("show-perp").checked) drawPerp(label); else sized($("perp-" + label));
+    $("perp-" + label).hidden = !$("show-perp").checked || !f.perp;
+    if ($("show-perp").checked && f.perp) drawPerp(label);
   }
   function drawPerp(label) {
     const c = $("perp-" + label), g = sized(c), run = S.runs[label], ctx = g.ctx;
@@ -501,6 +503,7 @@ window.L4 = (() => {
       }
     });
     const parts = RUNS.filter((r) => S.peaks[r]).map((r) => `${r} at sweep ${int(Math.round(S.peaks[r].attempt / S.runs[r].info.n_vertices))}`);
+    if (!S.live) { $("peaks-note").textContent = "The peaks are measured by the engine: open the live lab (Start Lab.cmd)."; drawWheel(); return; }
     $("peaks-note").textContent = parts.length ? `Measured by the engine (M2's structure factor): ${parts.join(", ")}. ${S.peaks.A ? S.peaks.A.peaks.length : S.peaks.B.peaks.length} peaks; dashed line: I = I₀.` : "Measured by the engine when you press the button or a run pauses.";
     drawWheel();
   }
@@ -624,6 +627,17 @@ window.L4 = (() => {
     S.runs[label] = {replay: true, record: rec, info: cellInfo || {n_tiles: last ? last.tiles.length : rec.n_vertices, n_vertices: rec.n_vertices, cell: rec.cell, basis: rec.basis, windows: {}},
       status: {attempt: rec.final.attempt, sweeps: rec.final.attempt / rec.n_vertices, energy: rec.final.energy, finished: true, remaining: rec.final.remaining, passages: rec.passages, stage_log: rec.stage_log},
       frame: last ? {...last, vertices: [], perp: null} : null, readings: rec.readings, cam: null};
+    const k = $("kf-" + label);
+    k.max = String(Math.max(0, rec.keyframes.length - 1)); k.value = k.max;
+    $("kf-wrap-" + label).hidden = !rec.keyframes.length;
+    showKeyframe(label);
+  }
+  function showKeyframe(label) {
+    const run = S.runs[label]; if (!run || !run.replay) return;
+    const k = Number($("kf-" + label).value), kf = run.record.keyframes[k], st = run.record.stage_log[k];
+    if (!kf) return;
+    run.frame = {...kf, vertices: [], perp: null};
+    $("kf-label-" + label).textContent = `${k + 1} of ${run.record.keyframes.length}: sweep ${int(kf.attempt / run.record.n_vertices)}, E = ${kf.energy}${st && st.stage.zone ? " (after damage)" : ""}`;
   }
   async function loadRun(file) {
     try {
@@ -659,7 +673,10 @@ window.L4 = (() => {
     $("start").addEventListener("change", () => { $("hot-wrap").hidden = $("start").value !== "hot"; });
     $("new-run").addEventListener("click", newRun);
     $("copy-run").addEventListener("click", copyRun);
-    for (const r of RUNS) { $("tab-" + r).addEventListener("click", () => select(r)); bindMap(r); }
+    for (const r of RUNS) {
+      $("tab-" + r).addEventListener("click", () => select(r)); bindMap(r);
+      $("kf-" + r).addEventListener("input", () => { showKeyframe(r); drawMap(r); });
+    }
     $("play").addEventListener("click", play);
     $("step").addEventListener("click", stepOnce);
     $("to-end").addEventListener("click", toEnd);
@@ -678,8 +695,12 @@ window.L4 = (() => {
     $("load-run").addEventListener("change", (ev) => ev.target.files[0] && loadRun(ev.target.files[0]));
     window.addEventListener("resize", () => render());
     document.addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return; if (ev.key === " " || ev.key === "p") { ev.preventDefault(); play(); } else if (ev.key === "n") stepOnce(); else if (ev.key === "b") brushToggle(); });
-    try { await api("/api/sources"); S.live = true; } catch (e) { S.live = false; }
-    if (window.L4_EMBEDDED_RUNS) { for (const [label, rec] of Object.entries(window.L4_EMBEDDED_RUNS)) showRecord(rec, label); }
+    if (!window.L4_EMBEDDED_RUNS) { try { await api("/api/sources"); S.live = true; } catch (e) { S.live = false; } }
+    if (window.L4_EMBEDDED_RUNS) {
+      for (const [label, rec] of Object.entries(window.L4_EMBEDDED_RUNS)) showRecord(rec, label);
+      $("save-run").hidden = true; $("check-replay").hidden = true;      // the viewer allows no downloads, and there is no engine
+      note("Preview: saved runs, shown without Python. Move the slider under a tiling to see it at the end of each stage. The live console (start a run, brush, peaks, spot phase) needs the engine: Start Lab.cmd.");
+    }
     else if (S.live) { await newRun(); }
     drawPlan();
     render();
