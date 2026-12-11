@@ -47,7 +47,7 @@ stepping and the speed changed nothing.
 
 ## 3. Unit tests and earlier stages
 
-- `pytest tests/lab`: 62 passed, of them 12 new in `tests/lab/test_l4.py` (the console in random
+- `pytest tests/lab`: 64 passed, of them 14 new in `tests/lab/test_l4.py` (the console in random
   pieces with brushes and a plan change equals the M6-only script on the 29-, 76- and 199-tile
   cells, all three starts, both rules; damage at the start equals one uncut `anneal`; healing
   time = M6's first passage after the damage; replay catches a changed reading and a changed
@@ -72,3 +72,25 @@ curves and the tiling at the end of every stage; the live parts need the engine.
 - Smoothness on haidar's computer (Edge, touch screen). Here, headless: 7 to 30 ms per frame on
   199 tiles; the engine's share is in `research-note-L4.md`, section 2.
 - The phase colours are checked for hue only (the faded saturation of weak tiles is not).
+- The e(T) plot's paint check counts drawn marks only, not where they sit (Independent review).
+
+## 6. Independent review (11 December 2026, 21:17Z): PASS, two fixes made
+
+Review: `/mnt/project-files/independent-review/lab-l4/review.md`. It re-ran the console against
+`scripted()` and `replay()` under mid-stage brushes, stacked brushes, mid-stage plan changes,
+1-sweep pieces, heat bath and the half-turn start (all equal), and recomputed energy, disc zone
+and Q⊥ independently.
+
+- **F1 (Medium), fixed:** a stage cut by a brush was logged as beginning `sweeps × N` before its
+  end, and its late mean took in the brush's hot readings (76 tiles, hold at β = 3 for 1,000
+  sweeps, brush at 700 for 200: logged from sweep 200, late mean 9.01 against the hold's own
+  2.38). Now each stage keeps its first attempt and its own readings; the late half is counted
+  in its own attempts (`own_attempts` in the log). Test
+  `test_stage_cut_by_a_brush_keeps_its_own_start_and_late_mean` is the reviewer's case.
+- **F2 (Low), fixed:** a brush after a finished plan that ended at β = 0 rested at β = ∞; now
+  it rests at the plan's last β (∞ only before any stage ran). Test
+  `test_brush_after_a_plan_that_ended_hot_rests_at_that_beta`.
+- Wording: each passage now carries the energy just before the damage and the page says whether
+  the time is a repair; the research note and lesson no longer suggest that heating erases the
+  phase of strong spots. Demo runs and the preview were recorded again (same passages).
+- After the fixes: `pytest tests/lab` 64 passed; `check-l4.cjs` 37 of 37.

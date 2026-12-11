@@ -452,7 +452,7 @@ window.L4 = (() => {
       for (const p of run.status.passages) { if (p.at === p.from) continue; const x = X(p.at / nv); ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, g.h - pad.b); ctx.stroke(); }
       ctx.setLineDash([]);
       const last = run.status.passages[run.status.passages.length - 1];
-      if (last && last.at > last.from) notes.push(`${r}: healed after ${fmt((last.at - last.from) / nv, 1)} sweeps (${int(last.moves)} accepted moves)`);
+      if (last && last.at > last.from) notes.push(`${r}: E = 2 after ${fmt((last.at - last.from) / nv, 1)} sweeps (${int(last.moves)} accepted moves)${beforeDamage(last)}`);
     }
     $("passage-note").textContent = notes.join(" · ");
     $("passage-note").style.color = "#d9e3e0";
@@ -534,8 +534,15 @@ window.L4 = (() => {
     const parts = [`${run.replay ? "saved run · " : ""}${n} tiles · sweep ${int(Math.round(st.sweeps))}`, `E = ${st.energy} (${fmt(st.energy / n, 4)} per tile)`,
       st.finished ? "plan finished" : `T = ${T}${cur && cur.zone ? ` (zone ${cur.zone} hot)` : ""}, ${int(cur.sweeps)} sweeps left in this stage, ${rem.length - 1} after`];
     if (f && f.outside !== undefined) parts.push(`outside ${f.outside}`);
-    if (watch && watch.at > watch.from) parts.push(`healed in ${fmt((watch.at - watch.from) / run.info.n_vertices, 1)} sweeps`);
+    if (watch && watch.at > watch.from) parts.push(`E = 2 reached ${fmt((watch.at - watch.from) / run.info.n_vertices, 1)} sweeps after ${watch.energy_before_damage == null ? "the start" : "the damage"}${beforeDamage(watch)}`);
     return parts.join(" · ");
+  }
+  // A time after damage is a repair only if the run stood at E = 2 when the damage began
+  // (Independent review L4): say which energy it stood at, as the engine recorded it.
+  function beforeDamage(p) {
+    if (p.energy_before_damage == null) return "";
+    return p.energy_before_damage === 2 ? " (E was 2 before the damage: a repair)"
+      : ` (E was ${p.energy_before_damage} before the damage, not 2: not a repair of a healed tiling)`;
   }
   function legend() {
     const layer = $("layer").value, items = [`<span><i class="sw thick"></i>Thick</span><span><i class="sw thin"></i>Thin</span><span><i class="sw red"></i>Mismatch</span><span>× in the inset: vertex outside its window (mean placement, M6)</span>`];

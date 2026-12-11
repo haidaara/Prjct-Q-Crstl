@@ -8,7 +8,7 @@ PASS the same healing time: from attempt 3980 to 61502, 7978 accepted moves (scr
 PASS the same energy at the end of each of the 9 stages
 PASS the same final state: hash dd3aefffc2ebe964 = dd3aefffc2ebe964, attempt 163180
 PASS the record holds the plan and the brush, both at attempt 0 (plan@0, brush@0); playing, pausing and stepping changed nothing
-PASS the screen shows the scripted final energy 2 and healing time 289.1 sweeps: "199 tiles · sweep 820 · E = 2 (0.0101 per tile) · plan finished · outside 2 · healed in 289.1 sweeps"
+PASS the screen shows the scripted final energy 2 and healing time 289.1 sweeps after damage that began at E = 2: "199 tiles · sweep 820 · E = 2 (0.0101 per tile) · plan finished · outside 2 · E = 2 reached 289.1 sweeps after the damage (E was 2 before the damage: a repair)"
 — 2. Steering while the run goes on, then replay
 PASS three changes recorded with their sweep: plan@0, brush@600, plan@615
 PASS engine replay from the record: "Replay of A: the engine made the run again from its record; all 1,266 readings, 2 passages, 14 stages, 14 stage-end tilings and the final state agree …"

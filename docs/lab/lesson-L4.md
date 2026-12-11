@@ -27,8 +27,10 @@ shape forces (M5). "Healed" means energy 2 again.
 2. **Damage and heal.** On a healed run turn the brush on, click the middle of the tiling (a disc
    of 30 % of the vertices), keep "Hot T" 1000 (infinite temperature) and press "Heat this
    zone". The ringed region fills with red edges while the rest stays cold. Then the plan goes
-   on and the red edges walk, meet in pairs and vanish. The page writes "healed in … sweeps":
-   M6's healing time, from the end of the damage to the first flip that brings the energy to 2.
+   on and the red edges walk, meet in pairs and vanish. The page writes "E = 2 reached … sweeps
+   after the damage": M6's healing time, from the end of the damage to the first flip that brings
+   the energy to 2. It also says the energy just before the damage: only if that was 2 is the
+   time a repair of a healed tiling.
 3. **Paint.** Choose "paint strokes" and draw a line across the tiling: only the vertices near
    the stroke are heated.
 4. **Look at the hidden dimensions.** The small inset beside each tiling is perpendicular space:
@@ -39,7 +41,8 @@ shape forces (M5). "Healed" means energy 2 again.
    a perfect tiling, against |Q⊥|², how strongly that spot "feels" the hidden dimensions. Hot
    tilings lose the spots on the right first. Click a spot: the tiling is coloured by that
    spot's local phase. One colour everywhere means the waves of that spot stay in step; a change
-   of colour is a slip of the hidden coordinate (a phason defect) as that spot sees it.
+   of colour is a slip of the hidden coordinate (a phason defect) as that spot sees it. Strong
+   spots stay mostly in step even after long heating; weak spots (far right) lose step first.
 6. **Compare.** Start A and B with the same settings: the colour "A vs B" shows no difference,
    even when the two tilings have moved as a whole. Change B's seed: the tiles that differ
    appear in yellow.

@@ -141,14 +141,14 @@ const watch = (page, noEngine = false) => { page.on("pageerror", (e) => errors.p
       ok(lab.length === script.readings.length && same(lab, script.readings), `every reading identical: ${lab.length} lab readings, ${script.readings.length} scripted (attempt, energy, W², outside, mean index, accepted moves)`);
       ok(script.zone_size === zone.slots.length, `the same zone: ${script.zone_size} vertices`);
       const pass = rec.passages[rec.passages.length - 1];
-      ok(same(pass, script.passage), `the same healing time: from attempt ${pass.from} to ${pass.at}, ${pass.moves} accepted moves (script ${JSON.stringify(script.passage)})`);
+      ok(same({from: pass.from, at: pass.at, moves: pass.moves}, script.passage), `the same healing time: from attempt ${pass.from} to ${pass.at}, ${pass.moves} accepted moves (script ${JSON.stringify(script.passage)})`);
       ok(same(rec.stage_log.map((s) => s.energy), script.stage_energies), `the same energy at the end of each of the ${rec.stage_log.length} stages`);
       ok(rec.final.hash === script.final.hash && rec.final.attempt === script.final.attempt, `the same final state: hash ${rec.final.hash} = ${script.final.hash}, attempt ${rec.final.attempt}`);
       const steering = rec.events.map((e) => `${e.kind}@${e.attempt}`).join(", ");
       ok(rec.events.length === 2, `the record holds the plan and the brush, both at attempt 0 (${steering}); playing, pausing and stepping changed nothing`);
       const shown = await page.textContent("#stat-A");
       const healed = ((pass.at - pass.from) / 199).toFixed(1);
-      ok(shown.includes(`E = ${script.final.energy} `) && shown.includes(`healed in ${healed} sweeps`), `the screen shows the scripted final energy ${script.final.energy} and healing time ${healed} sweeps: "${shown}"`);
+      ok(shown.includes(`E = ${script.final.energy} `) && shown.includes(`E = 2 reached ${healed} sweeps after the damage (E was 2 before the damage: a repair)`), `the screen shows the scripted final energy ${script.final.energy} and healing time ${healed} sweeps after damage that began at E = 2: "${shown}"`);
       if (shots) await page.screenshot({path: path.join(shots, "l4-01-acceptance-run.png")});
     }
 

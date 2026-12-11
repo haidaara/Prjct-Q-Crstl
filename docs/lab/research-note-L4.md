@@ -87,7 +87,10 @@ A_t = Σ_v w(d) exp(i Q·r_v) with a Gaussian weight of the distance from the ti
 the whole sample's amplitude. This is the idea of geometric phase analysis in electron
 microscopy (Hÿtch, Snoeck and Kilaas, Ultramicroscopy 74 (1998) 131, cited from the
 bibliographic record; the paper was not read here). On the ideal cell the phase is nearly one
-value (circular mean length above 0.95 for the strongest spot, unit test); disorder spreads it.
+value (circular mean length above 0.95 for the strongest spot, unit test); disorder spreads it,
+but not fully for strong spots: the Independent review found the strongest spot still at
+|⟨e^{iφ}⟩| = 0.965 after 200 sweeps at infinite temperature. The map shows slips, it does not
+promise that a hot tiling loses the phase.
 The radius sets how local the phase is and is a choice of display.
 
 **Two runs compared.** A shift of the whole tiling by a zero-sum integer vector keeps every
@@ -109,8 +112,11 @@ the same settings and seed differ in 0 tiles; the same run shifted by (1, −1, 
    c and whether W² or W² − W₀ of M5) is not drawn. It belongs to M5's cross-check.
 3. **Healing time after a brush** is counted from the end of the damage stage to the first flip
    that brings the energy to 2, as M6 times healing after damage. With a zone, the rest of the
-   cell may hold mismatches of its own; the time is then the time for the whole cell.
-4. **Stage means on the e(T) plot** are second-half means of one run, not equilibrium averages
+   cell may hold mismatches of its own; the time is then the time for the whole cell. It is a
+   repair time only if the run stood at E = 2 when the damage began, so the engine records that
+   energy with each passage (`energy_before_damage`) and the page says it (Independent review).
+4. **Stage means on the e(T) plot** are second-half means of one run (of the stage's own
+   attempts and own readings, also when a brush cuts it; fixed after the Independent review, F1), not equilibrium averages
    with errors. If the lab is ever quoted for hysteresis, a protocol like M5's is needed.
 5. **Colour for the phase** is the HSL hue circle, which is cyclic but not perceptually even.
    Crameri et al. (2020), named in the plan, recommend perceptually even cyclic maps; one could
