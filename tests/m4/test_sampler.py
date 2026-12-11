@@ -23,7 +23,7 @@ from scripts.m4.census import region_census, torus_census  # noqa: E402
 from scripts.m4.common import reference_patch, with_pins, with_pore  # noqa: E402
 from src.energy.matching_rules import INF, MatchingRuleEnergy, four_level_delta  # noqa: E402
 from src.lattice.approximant import make_approximant  # noqa: E402
-from src.lattice.shift import shift_class_key, state_from_key, state_key  # noqa: E402
+from src.lattice.shift import half_turn, mean_index, shift_class_key, state_from_key, state_key  # noqa: E402
 from src.lattice.state import FlipStatus, TilingState  # noqa: E402
 from src.measures.perp import perp_width  # noqa: E402
 from src.sampler import errors  # noqa: E402
@@ -98,6 +98,25 @@ def test_state_key_of_a_fixed_outline_is_its_faces():
     assert state_key(patch) == tuple(sorted(patch.faces))
     with pytest.raises(ValueError):
         shift_class_key(patch)
+
+
+def test_half_turn_keeps_the_energy_and_reverses_the_index(cell11):
+    rng = random.Random(3)
+    for p, q in ((1, 1), (2, 1), (3, 2)):
+        state = make_approximant(p, q)
+        for _ in range(6):
+            random_flips(state, 300, rng)
+            turned = half_turn(state)
+            assert ENERGY.total(turned) == ENERGY.total(state)
+            assert mean_index(turned) + mean_index(state) == pytest.approx(5.0)
+            assert shift_class_key(half_turn(turned)) == shift_class_key(state)
+            assert turned.four_level and turned.n_tiles == state.n_tiles
+    index = [mean_index(cell11.state(i)) for i in range(len(cell11))]
+    image = [cell11.index[state_key(half_turn(cell11.state(i)))] for i in range(len(cell11))]
+    assert sorted(image) == list(range(len(cell11)))
+    assert all(cell11.energies[i] == cell11.energies[j] for i, j in enumerate(image))
+    for beta in (0.0, 0.7, 3.0):
+        assert cell11.mean(index, beta) == pytest.approx(2.5, abs=1e-12)
 
 
 # ---------------------------------------------------------------------------- streams
@@ -372,20 +391,18 @@ def kernel_chi2(listing, start, beta, attempts, seed, sampler_class=MetropolisSa
     visits = Counter()
     for (i, _), n in seen.items():
         visits[i] += n
-    observed, expected = [], []
+    groups = []
     for i, n in visits.items():
-        for j, p in rows[i].items():
-            observed.append(seen.get((i, j), 0))
-            expected.append(n * p)
+        groups.append(([seen.get((i, j), 0) for j in rows[i]], [n * p for p in rows[i].values()]))
         assert all(j in rows[i] for (a, j) in seen if a == i)
-    return errors.pooled_chi2(observed, expected)
+    return errors.grouped_chi2(groups)
 
 
 def test_metropolis_follows_the_exact_table(cell11, patch27):
     chi2, dof, prob = kernel_chi2(cell11, make_approximant(1, 1), 1.0, 60000, seed=1)
-    assert dof > 60 and prob > 1e-4
+    assert dof > 60 and prob > 1e-4 and 0.6 < chi2 / dof < 1.5
     chi2, dof, prob = kernel_chi2(patch27, reference_patch(2.6), 0.7, 60000, seed=2)
-    assert dof > 300 and prob > 1e-4
+    assert dof > 150 and prob > 1e-4 and 0.7 < chi2 / dof < 1.3
 
 
 def test_a_wrong_acceptance_is_caught_by_the_kernel_test(cell11, monkeypatch):
@@ -681,6 +698,19 @@ def test_chi_square_probability_and_agreement_of_runs():
     assert bad["Q"] < 1e-6
     chi2, dof, prob = errors.pooled_chi2([50, 30, 18, 2, 0], [48.0, 32.0, 15.0, 3.0, 2.0])
     assert dof == 3 and 0.2 < prob < 1.0
+    # a small remainder is merged into the smallest cell, never left with a tiny expectation
+    chi2, dof, prob = errors.pooled_chi2([60, 36, 4], [60.0, 39.6, 0.4])
+    assert dof == 1 and chi2 == pytest.approx(0.0, abs=1e-12)
+    # many multinomials: pooled inside each group, cells - 1 degrees of freedom per group
+    rng = random.Random(8)
+    groups = []
+    for _ in range(400):
+        p = [0.8, 0.1, 0.06, 0.04]
+        counts = Counter(rng.choices(range(4), p, k=300))
+        groups.append(([counts.get(k, 0) for k in range(4)], [300 * v for v in p]))
+    chi2, dof, prob = errors.grouped_chi2(groups)
+    assert dof == 1200 and 0.9 < chi2 / dof < 1.1 and prob > 1e-3
+    assert errors.grouped_chi2([([5, 0], [5.0, 0.0])])[1] == 0
 
 
 def test_error_tools_recover_the_exact_correlation_time(cell11):

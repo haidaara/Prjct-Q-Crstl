@@ -278,20 +278,54 @@ def combine_runs(means, errors=None):
     return out
 
 
-def pooled_chi2(observed, expected, min_expected=5.0):
-    """Pearson chi-square of counts against expected counts, cells with a small expectation
-    pooled into one. For INDEPENDENT trials only. Returns (chi2, dof, probability).
-    The degrees of freedom are (cells - 1): the total is fixed."""
-    big = [(o, e) for o, e in zip(observed, expected) if e >= min_expected]
+def _pool(observed, expected, min_expected):
+    """Cells with a small expectation are merged into one; if that one is still small it is
+    merged with the smallest of the others. Returns [(observed, expected)]."""
+    cells = sorted(((o, e) for o, e in zip(observed, expected) if e >= min_expected), key=lambda c: c[1])
     rest_o = sum(o for o, e in zip(observed, expected) if e < min_expected)
     rest_e = math.fsum(e for o, e in zip(observed, expected) if e < min_expected)
-    if rest_e > 0:
-        big.append((rest_o, rest_e))
-    chi2 = math.fsum((o - e) ** 2 / e for o, e in big)
-    dof = len(big) - 1
+    if rest_e > 0 or rest_o > 0:
+        if rest_e >= min_expected or not cells:
+            cells.append((rest_o, rest_e))
+        else:
+            cells[0] = (cells[0][0] + rest_o, cells[0][1] + rest_e)
+    return cells
+
+
+def pooled_chi2(observed, expected, min_expected=5.0):
+    """Pearson chi-square of counts against expected counts for ONE set of independent trials
+    with a fixed total (one multinomial). Cells with a small expectation are pooled, so that
+    no cell of the sum has an expectation below ``min_expected``. Returns (chi2, dof,
+    probability) with dof = cells - 1."""
+    cells = _pool(observed, expected, min_expected)
+    if any(e <= 0 for _, e in cells):
+        return math.inf, max(0, len(cells) - 1), 0.0
+    chi2 = math.fsum((o - e) ** 2 / e for o, e in cells)
+    dof = len(cells) - 1
+    return chi2, dof, chi2_probability(chi2, dof)
+
+
+def grouped_chi2(groups, min_expected=5.0):
+    """Chi-square for many multinomials at once: ``groups`` is a list of (observed counts,
+    expected counts), one pair per set of trials (for the kernel test: one per state visited,
+    the trials being the steps taken from that state). Cells are pooled inside each group and
+    each group gives cells - 1 degrees of freedom; a group left with one cell gives none.
+    Pooling across groups would be wrong: a cell that holds most of its group's probability
+    contributes far less than 1 to the sum. Returns (chi2, dof, probability)."""
+    chi2, dof = 0.0, 0
+    for observed, expected in groups:
+        cells = _pool(observed, expected, min_expected)
+        if len(cells) < 2:
+            if cells and cells[0][1] <= 0 < cells[0][0]:
+                return math.inf, dof, 0.0
+            continue
+        if any(e <= 0 for _, e in cells):
+            return math.inf, dof, 0.0
+        chi2 += math.fsum((o - e) ** 2 / e for o, e in cells)
+        dof += len(cells) - 1
     return chi2, dof, chi2_probability(chi2, dof)
 
 
 __all__ = ["autocovariance", "block_sums", "blocking", "blocking_table", "chi2_probability",
-           "combine_runs", "gamma_q", "jackknife", "mean_with_error", "pooled_chi2",
+           "combine_runs", "gamma_q", "grouped_chi2", "jackknife", "mean_with_error", "pooled_chi2",
            "specific_heat", "tau_int", "weighted_mean"]

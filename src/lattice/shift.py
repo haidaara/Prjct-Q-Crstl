@@ -62,4 +62,37 @@ def state_from_key(key, like):
     return new
 
 
-__all__ = ["shift_class_key", "state_key", "state_from_key"]
+def half_turn(state):
+    """The same tiling turned by 180 degrees in the plane.
+
+    Every lattice point n goes to c - n, with c chosen so that the vertex index k becomes
+    5 - k: the four levels 1, 2, 3, 4 are exchanged as 4, 3, 2, 1. Tile shapes, the periods and
+    the four-level rule are kept, and the matching-rule energy is unchanged (single arrows sit
+    on the edges between index 2 and 3, which go into each other). On a periodic cell the turned
+    tiling is another state of the same cell, in general a different one, so the states come in
+    pairs of equal energy. A quantity that changes sign under the turn, such as the mean vertex
+    index minus 2.5, has the exact average zero at every temperature.
+
+    Serial numbers, pins and pores are carried over tile by tile; stored arrows are dropped.
+    """
+    total = 5 - 2 * state.index_offset
+    faces = []
+    for serial in range(len(state.tile_base)):
+        base, i, j = state.face(serial)
+        top = [-x for x in base]
+        top[0] += total
+        top[i] -= 1
+        top[j] -= 1
+        faces.append((tuple(top), i, j))
+    new = TilingState(faces, periods=state.periods, index_offset=state.index_offset,
+                      present=state.tile_present, pinned=state.tile_pinned)
+    new.index_range = state.index_range
+    return new
+
+
+def mean_index(state):
+    """Mean vertex index. 2.5 on average for a periodic four-level cell, by the half turn."""
+    return (sum(sum(v) for v in state.slot_vert) / len(state.slot_vert)) + state.index_offset
+
+
+__all__ = ["half_turn", "mean_index", "shift_class_key", "state_from_key", "state_key"]
