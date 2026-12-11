@@ -1,0 +1,80 @@
+PASS reference-4406: the engine opened reference-4406
+PASS reference-4406, lowest state: the panels show the state on screen
+PASS reference-4406, lowest state: 8637 shared edges, each with two arrows of one kind
+PASS reference-4406, lowest state: arrows point opposite ways on exactly the 0 red edges
+PASS reference-4406, lowest state: red edges 0 = energy 0 = M2 reversed single pairs 0
+PASS reference-4406, lowest state: 0 red edge(s) expected, 0 shown
+PASS reference-4406, lowest state: 4582 points in the window panel = M2's 4582 vertices
+PASS reference-4406, lowest state: outside on screen 0 = M2 0
+PASS reference-4406, lowest state: window excess on screen -0.00909 = M2 -0.009090308118260282
+PASS reference-4406, lowest state: width W² on screen 0.832203 = M2 0.8322025250563126
+PASS reference-4406, lowest state: 4 tracked peak heights on screen = M2 (0.148037, 0.216332, 0.578357, 0.814928)
+PASS reference-4406, lowest state: inspector window excess = M2 for 30 sampled vertices
+PASS reference-4406, lowest state: every point strictly inside its window (excess -0.00909)
+PASS reference-4406, lowest state: four index values
+PASS cell-199: the engine opened cell-199
+PASS cell-199, lowest state: the panels show the state on screen
+PASS cell-199, lowest state: 398 shared edges, each with two arrows of one kind
+PASS cell-199, lowest state: arrows point opposite ways on exactly the 2 red edges
+PASS cell-199, lowest state: red edges 2 = energy 2 = M2 reversed single pairs 2
+PASS cell-199, lowest state: 2 red edge(s) expected, 2 shown
+PASS cell-199, lowest state: 199 points in the window panel = M2's 199 vertices
+PASS cell-199, lowest state: outside on screen 0 = M2 0
+PASS cell-199, lowest state: window excess on screen -0.010831 = M2 -0.010830788783092293
+PASS cell-199, lowest state: width W² on screen 0.833426 = M2 0.8334262298632226
+PASS cell-199, lowest state: 4 tracked peak heights on screen = M2 (0.146787, 0.213543, 0.575604, 0.813469)
+PASS cell-199, lowest state: inspector window excess = M2 for 30 sampled vertices
+PASS cell-199, lowest state: every point strictly inside its window (excess -0.010831)
+PASS cell-199, lowest state: four index values
+PASS cell-1364: the engine opened cell-1364
+PASS cell-1364, lowest state: the panels show the state on screen
+PASS cell-1364, lowest state: 2728 shared edges, each with two arrows of one kind
+PASS cell-1364, lowest state: arrows point opposite ways on exactly the 2 red edges
+PASS cell-1364, lowest state: red edges 2 = energy 2 = M2 reversed single pairs 2
+PASS cell-1364, lowest state: 2 red edge(s) expected, 2 shown
+PASS cell-1364, lowest state: 1364 points in the window panel = M2's 1364 vertices
+PASS cell-1364, lowest state: outside on screen 0 = M2 0
+PASS cell-1364, lowest state: window excess on screen -0.003319 = M2 -0.0033188262060646068
+PASS cell-1364, lowest state: width W² on screen 0.834792 = M2 0.8347922814573118
+PASS cell-1364, lowest state: 4 tracked peak heights on screen = M2 (0.145951, 0.214273, 0.576423, 0.813914)
+PASS cell-1364, lowest state: inspector window excess = M2 for 30 sampled vertices
+PASS cell-1364, lowest state: every point strictly inside its window (excess -0.003319)
+PASS cell-1364, lowest state: four index values
+PASS cell-199, 400 flips at T = 3: the panels show the state on screen
+PASS cell-199, 400 flips at T = 3: 398 shared edges, each with two arrows of one kind
+PASS cell-199, 400 flips at T = 3: arrows point opposite ways on exactly the 64 red edges
+PASS cell-199, 400 flips at T = 3: red edges 64 = energy 64 = M2 reversed single pairs 64
+PASS cell-199, 400 flips at T = 3: 199 points in the window panel = M2's 199 vertices
+PASS cell-199, 400 flips at T = 3: outside on screen 69 = M2 69
+PASS cell-199, 400 flips at T = 3: window excess on screen 0.901699 = M2 0.9016994374945868
+PASS cell-199, 400 flips at T = 3: width W² on screen 1.288648 = M2 1.2886483633539088
+PASS cell-199, 400 flips at T = 3: 4 tracked peak heights on screen = M2 (0.12271, 0.1455, 0.488472, 0.762368)
+PASS cell-199, 400 flips at T = 3: inspector window excess = M2 for 30 sampled vertices
+PASS cell-199 after disorder: 69 points outside their windows
+PASS cell-199: saved run has 24 panel keyframes
+PASS cell-199: replay without Python reaches the recorded final state
+PASS cell-199: replay shows the last panel keyframe at the last move ("Engine values as of move 1386 (the state on screen).")
+PASS cell-199: replay arrows point opposite ways on exactly the 64 red edges
+PASS cell-199: scrubbing to move 720 shows that keyframe (W² 1.070616)
+PASS cell-199: an L1 run still replays, saying it has no arrows and no panels
+PASS reference-4406, 400 flips at T = 2: the panels show the state on screen
+PASS reference-4406, 400 flips at T = 2: 8637 shared edges, each with two arrows of one kind
+PASS reference-4406, 400 flips at T = 2: arrows point opposite ways on exactly the 376 red edges
+PASS reference-4406, 400 flips at T = 2: red edges 376 = energy 376 = M2 reversed single pairs 376
+PASS reference-4406, 400 flips at T = 2: 4582 points in the window panel = M2's 4582 vertices
+PASS reference-4406, 400 flips at T = 2: outside on screen 269 = M2 269
+PASS reference-4406, 400 flips at T = 2: window excess on screen 0.59017 = M2 0.5901699437493493
+PASS reference-4406, 400 flips at T = 2: width W² on screen 0.879935 = M2 0.8799347631718122
+PASS reference-4406, 400 flips at T = 2: 4 tracked peak heights on screen = M2 (0.144831, 0.20047, 0.560616, 0.805113)
+PASS reference-4406, 400 flips at T = 2: inspector window excess = M2 for 30 sampled vertices
+PASS reference-4406 after disorder: 269 points outside their windows
+PASS reference-4406: saved run has 8 panel keyframes
+PASS reference-4406: replay without Python reaches the recorded final state
+PASS reference-4406: replay shows the last panel keyframe at the last move ("Engine values as of move 2276 (the state on screen).")
+PASS reference-4406: replay arrows point opposite ways on exactly the 376 red edges
+PASS reference-4406: scrubbing to move 1356 shows that keyframe (W² 0.863761)
+PASS reference-4406: an L1 run still replays, saying it has no arrows and no panels
+PASS after Pause the screen is at the engine's move (14850 = 14850) and the panels say "Engine values as of move 14850 (the state on screen)."
+PASS at 1366x768 the tiling is 930 px wide with the controls beside it
+PASS no page errors (0)
+All L2 acceptance checks passed.

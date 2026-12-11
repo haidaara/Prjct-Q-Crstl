@@ -22,6 +22,7 @@ ROOT = LAB.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.lab import console as anneal_console  # noqa: E402
 from src.lab.histogram import StateHistogram  # noqa: E402
 from src.lab.session import LabSession, dumps, open_source, sources  # noqa: E402
 from src.lattice.json_io import provenance  # noqa: E402
@@ -88,6 +89,80 @@ class Lab:
 LAB_STATE = Lab()
 
 
+class Console:
+    """The annealing console of stage L4: up to two runs, A and B (src/lab/console.py)."""
+
+    def __init__(self):
+        self.runs = {}
+
+    def run(self, label):
+        if label not in ("A", "B"):
+            raise ValueError("A run is called A or B.")
+        if label not in self.runs:
+            raise ValueError(f"Run {label} has not been started.")
+        return self.runs[label]
+
+    def new(self, data):
+        label = data.get("label", "A")
+        if label not in ("A", "B"):
+            raise ValueError("A run is called A or B.")
+        run = anneal_console.AnnealRun(
+            cell=int(data.get("cell", 199)), seed=int(data.get("seed", 1)), start=data.get("start", "ideal"),
+            hot_sweeps=int(data.get("hot_sweeps", 0)), rule=data.get("rule", "metropolis"),
+            read_every=int(data.get("read_every", 1)), stages=data.get("stages", []), label=label)
+        self.runs[label] = run
+        return {"info": run.info(), "status": run.status(), "frame": run.frame(), "readings": list(run.readings)}
+
+    def answer(self, run, new_readings, frame=True):
+        out = {"status": run.status(), "readings": new_readings}
+        if frame:
+            out["frame"] = run.frame()
+        return out
+
+    def handle(self, path, data):
+        if path == "/api/anneal/new":
+            return self.new(data)
+        if path == "/api/anneal/preset":
+            return anneal_console.preset(data.pop("kind"), **data)
+        if path == "/api/anneal/compare":
+            return anneal_console.compare(self.run("A"), self.run("B"))
+        if path == "/api/anneal/replay":
+            result = anneal_console.replay(data["record"])
+            return {"ok": result["ok"], "differences": result["differences"],
+                    "final": result["run"].record()["final"]}
+        run = self.run(data.get("label", "A"))
+        if path == "/api/anneal/advance":
+            sweeps = max(0, min(1_000_000, int(data.get("sweeps", 1))))
+            if sweeps * run.n > 50_000_000:
+                raise ValueError("At most 50 million attempts per request.")
+            return self.answer(run, run.advance(sweeps), bool(data.get("frame", True)))
+        if path == "/api/anneal/plan":
+            run.set_plan(data["stages"])
+            return self.answer(run, [], False)
+        if path == "/api/anneal/zone":
+            slots, how = run.zone_slots(data["how"])
+            return {"slots": slots, "how": how}
+        if path == "/api/anneal/brush":
+            zone, slots = run.brush(data["how"], data["hot_beta"], int(data["sweeps"]), data.get("rest_beta"))
+            out = self.answer(run, [], True)
+            out["zone"], out["slots"] = zone, slots
+            return out
+        if path == "/api/anneal/peaks":
+            return anneal_console.peaks(run)
+        if path == "/api/anneal/phase":
+            return anneal_console.spot_phase(run, [int(x) for x in data["m"]], float(data.get("radius", 2.5)))
+        if path == "/api/anneal/frame":
+            return self.answer(run, [], True)
+        if path == "/api/anneal/record":
+            return run.record(provenance(seeds=[run.config["seed"]],
+                                         model="four-level, M6 runner on the compiled M5 sampler (lab L4)",
+                                         note="saved from the lab's annealing console"))
+        raise KeyError(path)
+
+
+CONSOLE = Console()
+
+
 def measures(session):
     try:
         from src.measures.summary import measure_all
@@ -147,6 +222,16 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         lab = LAB_STATE
+        if self.path.startswith("/api/anneal/"):
+            with lab.lock:
+                try:
+                    return self._json(CONSOLE.handle(self.path, self._body()))
+                except KeyError as error:
+                    return self._json({"error": f"unknown request or missing field {error}"}, 400)
+                except (ValueError, TypeError) as error:
+                    return self._json({"error": f"{type(error).__name__}: {error}"}, 400)
+                except Exception as error:
+                    return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
         with lab.lock:
             try:
                 data = self._body()

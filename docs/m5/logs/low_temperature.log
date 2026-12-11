@@ -1,0 +1,65 @@
+M5: stiffness from the longest waves with the ideal cell's power taken out (analysis made after the exit test was seen; no criterion)
+
+  power of the ideal cell at its six longest waves (q^2 P / 2A = 1 / K of a static surface):
+       76 tiles: P_ideal = 23.687 22.403 28.011 52.345 25.868 27.969; width 0.8226; area 61.7
+      199 tiles: P_ideal = 103.935 115.044 52.463 120.936 89.459 79.960; width 0.8334; area 161.7
+      521 tiles: P_ideal = 102.978 161.036 249.381 406.487 258.616 235.519; width 0.8333; area 423.2
+     1364 tiles: P_ideal = 612.972 400.601 617.608 816.860 603.625 644.999; width 0.8348; area 1108.0
+     3571 tiles: P_ideal = 1549.658 1988.508 976.709 3399.556 1953.973 1736.580; width 0.8354; area 2900.7
+
+  beta 0.0: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 0.220) = 0.723
+       76 tiles: raw 0.731 0.727 0.695 | thermal 0.807(0.005) 0.798(0.005) 0.814(0.006), mean 0.807; ideal share of the power 9% to 15%; N e - 2 = 26.2
+      199 tiles: raw 0.727 0.741 0.755 | thermal 0.774(0.005) 0.795(0.005) 0.789(0.004), mean 0.786; ideal share of the power 4% to 7%; N e - 2 = 73.4
+      521 tiles: raw 0.745 0.738 0.735 | thermal 0.752(0.005) 0.749(0.005) 0.758(0.005), mean 0.753; ideal share of the power 1% to 3%; N e - 2 = 197.1
+     1364 tiles: raw 0.748 0.749 0.749 | thermal 0.754(0.005) 0.753(0.006) 0.757(0.005), mean 0.754; ideal share of the power 1% to 1%; N e - 2 = 520.7
+     3571 tiles: raw 0.739 0.754 0.749 | thermal 0.741(0.005) 0.756(0.005) 0.750(0.006), mean 0.749; ideal share of the power 0% to 0%; N e - 2 = 1368.0
+
+  beta 1.0: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 0.476) = 0.334
+       76 tiles: raw 0.305 0.307 0.292 | thermal 0.430(0.004) 0.424(0.003) 0.537(0.004), mean 0.464; ideal share of the power 28% to 46%; N e - 2 = 9.1
+      199 tiles: raw 0.332 0.334 0.330 | thermal 0.417(0.004) 0.432(0.004) 0.384(0.003), mean 0.411; ideal share of the power 14% to 23%; N e - 2 = 28.6
+      521 tiles: raw 0.346 0.349 0.340 | thermal 0.357(0.002) 0.366(0.002) 0.378(0.003), mean 0.367; ideal share of the power 3% to 10%; N e - 2 = 80.1
+     1364 tiles: raw 0.348 0.345 0.346 | thermal 0.357(0.002) 0.351(0.002) 0.359(0.002), mean 0.356; ideal share of the power 2% to 4%; N e - 2 = 215.2
+     3571 tiles: raw 0.346 0.347 0.347 | thermal 0.349(0.002) 0.351(0.002) 0.350(0.002), mean 0.350; ideal share of the power 1% to 1%; N e - 2 = 568.4
+
+  beta 1.5: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 0.647) = 0.246
+       76 tiles: raw 0.177 0.177 0.160 | thermal 0.328(0.004) 0.311(0.008) 0.496(0.006), mean 0.378; ideal share of the power 43% to 68%; N e - 2 = 4.4
+      199 tiles: raw 0.230 0.230 0.225 | thermal 0.373(0.004) 0.397(0.004) 0.305(0.002), mean 0.358; ideal share of the power 26% to 42%; N e - 2 = 15.3
+      521 tiles: raw 0.252 0.251 0.244 | thermal 0.269(0.002) 0.277(0.003) 0.303(0.002), mean 0.283; ideal share of the power 6% to 20%; N e - 2 = 45.0
+     1364 tiles: raw 0.261 0.259 0.255 | thermal 0.275(0.002) 0.268(0.002) 0.275(0.002), mean 0.273; ideal share of the power 4% to 7%; N e - 2 = 123.3
+     3571 tiles: raw 0.261 0.262 0.261 | thermal 0.267(0.002) 0.269(0.002) 0.265(0.002), mean 0.267; ideal share of the power 2% to 3%; N e - 2 = 328.4
+
+  beta 2.0: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 0.802) = 0.198
+       76 tiles: raw 0.085 0.085 0.074 | thermal 0.215(0.002) 0.196(0.002) 0.480(0.007), mean 0.297; ideal share of the power 57% to 85%; N e - 2 = 1.9
+      199 tiles: raw 0.143 0.144 0.134 | thermal 0.403(0.007) 0.507(0.011) 0.232(0.002), mean 0.381; ideal share of the power 42% to 72%; N e - 2 = 7.1
+      521 tiles: raw 0.183 0.185 0.177 | thermal 0.208(0.002) 0.228(0.003) 0.290(0.003), mean 0.242; ideal share of the power 12% to 39%; N e - 2 = 22.6
+     1364 tiles: raw 0.201 0.200 0.194 | thermal 0.226(0.002) 0.216(0.002) 0.230(0.002), mean 0.224; ideal share of the power 7% to 15%; N e - 2 = 64.6
+     3571 tiles: raw 0.208 0.209 0.202 | thermal 0.218(0.002) 0.221(0.002) 0.210(0.001), mean 0.216; ideal share of the power 4% to 6%; N e - 2 = 174.9
+
+  beta 2.5: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 1.002) = 0.159
+       76 tiles: raw 0.036 0.036 0.030 | thermal 0.117(0.001) 0.104(0.002) 0.451(0.019), mean 0.224; ideal share of the power 65% to 93%; N e - 2 = 0.8
+      199 tiles: raw 0.075 0.075 0.066 | thermal 0.954(0.065)    -    0.150(0.001), mean   -  ; ideal share of the power 56% to 102%; N e - 2 = 3.0
+      521 tiles: raw 0.124 0.124 0.115 | thermal 0.159(0.001) 0.188(0.002) 0.360(0.005), mean 0.236; ideal share of the power 22% to 68%; N e - 2 = 10.1
+     1364 tiles: raw 0.156 0.156 0.151 | thermal 0.205(0.002) 0.185(0.002) 0.222(0.002), mean 0.204; ideal share of the power 16% to 32%; N e - 2 = 30.6
+     3571 tiles: raw 0.170 0.169 0.164 | thermal 0.188(0.001) 0.193(0.002) 0.178(0.001), mean 0.186; ideal share of the power 8% to 12%; N e - 2 = 85.7
+
+  beta 3.0: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 1.100) = 0.145
+       76 tiles: raw 0.014 0.014 0.012 | thermal 0.051(0.001) 0.044(0.000) 0.521(0.046), mean 0.205; ideal share of the power 68% to 98%; N e - 2 = 0.3
+      199 tiles: raw 0.033 0.033 0.027 | thermal    -       -    0.076(0.000), mean   -  ; ideal share of the power 64% to 122%; N e - 2 = 1.2
+      521 tiles: raw 0.068 0.068 0.059 | thermal 0.101(0.001) 0.140(0.003) 1.416(0.119), mean 0.552; ideal share of the power 33% to 96%; N e - 2 = 4.1
+     1364 tiles: raw 0.111 0.112 0.104 | thermal 0.209(0.004) 0.162(0.002) 0.266(0.003), mean 0.212; ideal share of the power 31% to 61%; N e - 2 = 13.0
+     3571 tiles: raw 0.140 0.140 0.135 | thermal 0.179(0.001) 0.193(0.002) 0.165(0.001), mean 0.179; ideal share of the power 18% to 28%; N e - 2 = 38.5
+
+  beta 3.5: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2; Fig. 22 gives 1/(2 pi x 1.100) = 0.145
+       76 tiles: raw 0.005 0.005 0.004 | thermal 0.020(0.000) 0.018(0.000) 0.697(0.205), mean 0.245; ideal share of the power 70% to 99%; N e - 2 = 0.1
+      199 tiles: raw 0.013 0.013 0.011 | thermal    -       -    0.032(0.000), mean   -  ; ideal share of the power 67% to 130%; N e - 2 = 0.4
+      521 tiles: raw 0.031 0.031 0.025 | thermal 0.051(0.001) 0.082(0.001)    -   , mean   -  ; ideal share of the power 40% to 112%; N e - 2 = 1.6
+     1364 tiles: raw 0.064 0.063 0.056 | thermal 0.235(0.009) 0.120(0.002) 0.458(0.017), mean 0.271; ideal share of the power 47% to 88%; N e - 2 = 5.2
+     3571 tiles: raw 0.103 0.104 0.097 | thermal 0.182(0.004) 0.235(0.006) 0.150(0.002), mean 0.189; ideal share of the power 35% to 56%; N e - 2 = 15.9
+
+  beta 4.0: exp(-2 beta) x K, raw | thermal part only, three longest waves and their mean; thermal mismatches N e - 2
+       76 tiles: raw 0.002 0.002 0.002 | thermal 0.008(0.000) 0.007(0.000)    -   , mean   -  ; ideal share of the power 71% to 100%; N e - 2 = 0.0
+      199 tiles: raw 0.005 0.005 0.004 | thermal    -       -    0.012(0.000), mean   -  ; ideal share of the power 68% to 135%; N e - 2 = 0.2
+      521 tiles: raw 0.012 0.012 0.010 | thermal 0.022(0.000) 0.038(0.001)    -   , mean   -  ; ideal share of the power 44% to 119%; N e - 2 = 0.6
+     1364 tiles: raw 0.029 0.029 0.024 | thermal 0.289(0.016) 0.070(0.001)    -   , mean   -  ; ideal share of the power 59% to 104%; N e - 2 = 2.0
+
+  '-': the measured power is not above the ideal cell's by three standard errors.

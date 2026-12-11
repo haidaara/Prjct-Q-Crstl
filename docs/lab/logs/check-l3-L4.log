@@ -1,0 +1,42 @@
+PASS cell-199 at T = 1.2: 20 Monte Carlo moves on a hexagon recorded from the screen
+PASS cell-199 at T = 1.2: all 20 of 20 moves reproduced by hand from what is drawn (strip red edges, p, r, outcome, energy, bar fill and marker)
+PASS 1440x900 reference-4406: after a 60,000-attempt movie the screen = engine (E = 998, 13293 flips)
+PASS 1440x900: red edges on screen 998 = E, one name per mismatch (998)
+PASS 1440x900 reference-4406 painted: 998/998 red midpoints red, 2718/2718 tile centres right (1688 not judged)
+PASS 1440x900 arrows, one per edge: 204 of 204 chevrons painted in their colour, 30 of them on red edges (head to head)
+PASS 1440x900 zoomed in: 15/15 red, 68/68 tiles
+PASS 1366x768 reference-4406: after a 60,000-attempt movie the screen = engine (E = 998, 13293 flips)
+PASS 1366x768: red edges on screen 998 = E, one name per mismatch (998)
+PASS 1366x768 reference-4406 painted: 998/998 red midpoints red, 1569/1569 tile centres right (2837 not judged)
+PASS 1366x768 arrows, one per edge: 235 of 235 chevrons painted in their colour, 36 of them on red edges (head to head)
+PASS 1366x768 zoomed in: 18/18 red, 73/73 tiles
+INFO full repaints of the tile layer so far: {"full":1,"why":"view changed ( -> 29.84345884812358|29.921657774881815|7.971997057943725|650|540.234375|1|650|540|1)","whys":["view changed ( -> 29.84345884812358|29.921657774881815|7.971997057943725|650|540.234375|1|650|540|1)"],"t":[0.10000000009313226,0,3.199999999953434,394]}
+INFO full repaints of the tile layer so far: {"full":12,"why":"11052 moved tiles","whys":["11778 moved tiles","15498 moved tiles","6624 moved tiles","10266 moved tiles","12054 moved tiles","10008 moved tiles","11910 moved tiles","17166 moved tiles","10290 moved tiles","11052 moved tiles"],"t":[0,0,2.5999999998603016,22]}
+INFO movie frame rate, headless Chromium in the cloud container: 10,000/s: "Movie: 41 frames/s (24.2 ms each; map drawn in 10.1 ms typical, 28.7 ms slowest, 0 full repaints) · 10,002 attempts/s on screen"; 100,000/s: "Movie: 24 frames/s (42.1 ms each; map drawn in 0.9 ms typical, 162.4 ms slowest, 3 full repaints) · 28,155 attempts/s on screen (the engine is slower than the chosen speed: the movie runs at the engine's pace)"
+INFO tile layer: 13 full repaints in the whole session, last because: 25722 moved tiles
+PASS movie on reference-4406 at 10,000 attempts/s: 41 frames/s here, map drawn in 10.1 ms typical (smoothness on haidar's computer still to measure)
+PASS the tile layer kept between frames equals a full repaint (0 of 351000 pixels differ)
+PASS after Pause in movie mode the screen = engine (move 48)
+PASS 1440x900 cell-11: 20,000 sweeps counted over the 20 tilings of the exact list
+PASS 1440x900 cell-11 at T = 1: corrected chi-square 9.8 / 19 (s = 2.66), p = 0.957: consistent with Boltzmann
+PASS 1440x900 cell-11: every bar painted to its count and every exact tick white at its height (20 bars read from the pixels)
+PASS 1440x900 cell-11: the table shows the engine's chi-square and count
+PASS 1366x768 cell-11: 20,000 sweeps counted over the 20 tilings of the exact list
+PASS 1366x768 cell-11 at T = 1: corrected chi-square 9.8 / 19 (s = 2.66), p = 0.957: consistent with Boltzmann
+PASS 1366x768 cell-11: every bar painted to its count and every exact tick white at its height (20 bars read from the pixels)
+PASS 1366x768 cell-11: the table shows the engine's chi-square and count
+PASS saved run: format 3 with trial, set-T, movie and keyframe events (16 events, 11.5 MB)
+PASS Python replay_run re-makes the saved run with the M4 sampler and agrees on every field
+PASS the saved run replays without Python to the recorded final state
+PASS scrubbing onto a keyframe checks the screen against it ("Keyframe at move 6: screen = the engine's full copy (checksum 3e3fa666)…")
+PASS scrubbing starts from the last keyframe and still reaches the final state
+PASS a run holding a "pore" event is refused: "Event 3 is of kind "pore", a name kept for stages L4 to L6 whose conte…"
+PASS a run holding a "front" event is refused: "Event 3 is of kind "front", a name kept for stages L4 to L6 whose cont…"
+PASS a run holding a "teleport" event is refused: "Event 3 is of an unknown kind "teleport": refused, not skipped.…"
+PASS touch pinch: fingers 80 px -> 240 px apart zoom 3.000x (3x), the point between the fingers stays under them, layer drawn scaled meanwhile
+PASS touch drag pans with the finger (96.0, 48.0 px)
+PASS pinch and pan flipped nothing (0 moves)
+PASS a tap 5 px beside a dot flips its hexagon (screen = engine, move 1)
+PASS after the gestures the tiles are painted again exactly (0 pixels differ from a full repaint)
+PASS no page errors (0)
+All L3 acceptance checks passed.
