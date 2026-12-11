@@ -72,4 +72,62 @@ both outcomes are recorded.
 
 ## 2. Record
 
-(to be written after the runs)
+Log: `docs/m5/logs/addendum_9349.log`; pilot `times_9349.json`. 28 chains, about two hours on
+four cores. **12 of 16 lines pass; four failed and stay failed.**
+
+**Answer by the rule of the protocol: still rising, as in Fig. 22.** The levelling near 0.94
+seen over five cells was made by the small cells.
+
+| beta | five cells | six cells | 1,364 to 9,349 | local 3,571 to 9,349 | Fig. 22 |
+|---:|---:|---:|---:|---:|---:|
+| 2.5 | 0.928(4) | 0.939(3) | 0.994(11) | 0.966(19) | 1.002(90) |
+| 3 | 0.951(7) | 1.012(5) | 1.130(9) | 1.149(17) | 1.10(30) |
+| 3.5 | 0.950(15) | 1.042(9) | 1.150(17) | 1.206(33) | 1.10(40) |
+
+(slope of W2 - W0 against ln N, times exp(2 beta)). Three largest cells: beta = 3 minus
+beta = 2.5 is +0.136 against a band of 0.089, beta = 3.5 minus 2.5 is +0.156 against 0.100.
+The line through the three largest cells is acceptable at each temperature (chi-square 3.2,
+1.7, 4.0 on 1), where the line through all six is rejected (199, 287, 78 on 4).
+
+Lines:
+
+* Zero-temperature width of the new cell 0.83540(0), four chains, all at energy 2. Passed.
+* Plateau in at least six of eight chains for energy, width and longest wave at all three
+  temperatures (8/8/8, 8/8/7, 8/7/7). Passed.
+* Chains from the lowest energy against chains from a random tiling: largest z 2.1 (width at
+  beta = 2.5). Passed.
+* **Failed (2 of 3): chain length of 2,000 integrated times of the longest wave.** Shortest
+  chain 1,300 at beta = 2.5 and 1,474 at beta = 3.5 (2,192 at beta = 3). The pilot understated
+  the time: 140 against 150 to 215 sweeps in production at 2.5, 251 against 181 to 342 at 3.5.
+  The plateau lines pass and the calibration finds error bars right from 1,000 correlation
+  times, so the points were not rerun; the Master plan thread's condition of 2,000 is not met
+  at two temperatures and that is stated.
+* **Failed (2 of 3): six-cell slope within 0.03 of the five-cell value.** +0.010 at beta =
+  2.5, +0.061 at 3, +0.092 at 3.5. This is the finding, not a fault of the runs: adding one
+  large cell moves the fit by more than the systematic error quoted for the five-cell value,
+  so that value and its "0.03" do not stand. The systematic error of a fit over all cells is
+  at least 0.1 at beta of 3 and more.
+* Local slope between 3,571 and 9,349 tiles against Fig. 22: -0.036, +0.049, +0.106, inside
+  the allowed 0.19, 0.60, 0.80. Passed.
+
+Without criterion:
+
+* Thermal stiffness of the three longest waves of the new cell, K exp(-2 beta): 0.181(2) at
+  beta = 2.5, 0.167(1) at 3, 0.165(2) at 3.5 (the three waves agree within 0.006). On 3,571
+  tiles: 0.187, 0.180, 0.187. So the value still falls with size, and now also with
+  temperature; Fig. 22's plateau corresponds to 0.145. The cell holds 230, 107 and 46 thermal
+  mismatches.
+* **Energy.** The new cell has e = 0.024842(11), 0.011618(9), 0.005159(6) at beta = 2.5, 3,
+  3.5. The line in 1/N of the exit test predicted 0.02433, 0.01096, 0.00454 for it: wrong by
+  45 standard errors and more. The energy is not monotonic in the size at low temperature (at
+  beta = 3: 0.01594, 0.01167, 0.01103, 0.01135, 0.01162 from 199 to 9,349 tiles), and the
+  infinite-size values of the exit test at beta of 2.5 and more were too low. The new cell
+  lies 0.00015, 0.00012 and 0.00003 above Eq. 6.11 of Tang and Jarić, inside their error of
+  0.0005. The statement "5% and 15% below the published fit" in the M5 record was an artefact
+  of our extrapolation and is withdrawn; their fit is right within its error.
+
+**What may be claimed.** In the four-level model the width grows with the size down to
+beta = 3.5 on cells up to 9,349 tiles, at a rate that agrees with Fig. 22 of Tang and Jarić,
+including its rise between beta = 2.5 and 3. There is no new result beyond their figure: the
+apparent levelling is withdrawn. Whether the product levels off between 3 and 3.5 (1.130(9)
+against 1.150(17) from the three largest cells) is not decided.
