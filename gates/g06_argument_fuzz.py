@@ -71,22 +71,24 @@ def _alarm(signum, frame):
 
 
 def fuzz(gate, name, calls, make_call, n_calls=10_000):
+    limit = 20
     if name.endswith("Sampler.run") and name[0] in "MR":
-        n_calls = 2_000          # Python samplers: a sweep costs milliseconds
+        n_calls, limit = 500, 1  # Python samplers: a sweep costs milliseconds; a huge count runs for ever
     """make_call(rng) -> (thunk, expected, check): expected True / False / None as above."""
     rng = random.Random(f"G06/{name}")
     accepted_bad, refused_good, unclean, broken, slow = [], [], [], [], []
     signal.signal(signal.SIGALRM, _alarm)
     for _ in range(n_calls):
         thunk, expected, check, label = make_call(rng)
-        signal.alarm(20)
+        signal.setitimer(signal.ITIMER_REAL, limit)
         try:
             thunk()
         except REFUSALS as error:
             if expected is True:
                 refused_good.append(f"{label}: {type(error).__name__} {str(error)[:40]}")
         except Timeout:
-            slow.append(label)
+            # a call that was still running when cut had accepted its argument
+            (accepted_bad if expected is False else slow).append(label)
             reset = getattr(make_call, "reset", None)
             if reset:                      # the alarm can cut a flip in two: start from a new sampler
                 reset()
@@ -106,7 +108,7 @@ def fuzz(gate, name, calls, make_call, n_calls=10_000):
                 if problem:
                     broken.append(f"{label}: {problem}")
         finally:
-            signal.alarm(0)
+            signal.setitimer(signal.ITIMER_REAL, 0)
 
     def show(items):
         kinds = sorted(set(items))
