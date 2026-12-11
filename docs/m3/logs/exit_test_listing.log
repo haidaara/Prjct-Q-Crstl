@@ -1,0 +1,12 @@
+M3 exit test: matching-rule energy (src/energy/matching_rules.py)
+model: four-level (Tang and Jaric 1990, Sec. III A); weights {'single': 1, 'double': inf, 'mixed': inf}; counted: shared edges only; open edges (rim, pore) cost nothing
+
+7 (long). Full listing of the 29-tile cell by flips, energies carried by the local change
+  [PASS] 29-tile cell: 13,888 states, lowest energy 2, levels as listed by three other threads: 13888 states {2: 32, 4: 356, 6: 1478, 8: 3038, 10: 3706, 12: 2916, 14: 1626, 16: 618, 18: 110, 20: 8}
+  [PASS] every flip between listed states steps by -2, 0 or +2 and the carried energy never disagrees with the listed one: 116656 flips, steps {2: 35612, 0: 45432, -2: 35612}
+  [PASS] exact mean energy at beta = 0.5: 6.561196 (fixture 6.561196)
+  [PASS] exact mean energy at beta = 1.0: 4.248673 (fixture 4.248673)
+  [PASS] exact mean energy at beta = 2.0: 2.387839 (fixture 2.387839)
+  (520 s)
+
+5 of 5 lines pass (520 s)
