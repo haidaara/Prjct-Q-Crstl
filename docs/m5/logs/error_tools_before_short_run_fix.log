@@ -1,0 +1,67 @@
+M5 error tools on real chains with exact answers
+
+Exact values (mean, variance, tau_int in sweeps):
+  cell11 beta 1.0 E: mean 2.303859, variance 0.546596, tau_int 0.6763
+  cell29 beta 1.0 E: mean 4.248673, variance 3.476821, tau_int 1.2736
+  cell29 beta 2.0 E: mean 2.387839, variance 0.738874, tau_int 1.3422
+  cell29 beta 1.0 W2: mean 0.861445, variance 0.002474, tau_int 1.6091
+  cell29 beta 2.0 index: mean 2.500000, variance 0.004120, tau_int 2.4975
+  cell29 beta 3.0 index: mean 2.500000, variance 0.003388, tau_int 12.3101
+  patch36 beta 1.0 E: mean 3.184174, variance 2.663391, tau_int 2.0766
+  patch36 beta 0.5 E: mean 4.746033, variance 3.603848, tau_int 2.4282
+
+A. Windowed correlation time, 24 runs of 100000 sweeps per fixture
+  cell11 beta 1.0 E: exact 0.676; Wolff's window alone 0.677 (+0.2%, rms z 0.99); with the tail step 0.677 (+0.2%, rms z 0.99, largest 2.49); window widened in 0 of 24, window not closed in 0
+  [PASS] cell11 beta 1.0 energy: mean windowed time within 2% of the exact one :: +0.16%
+  cell29 beta 1.0 E: exact 1.274; Wolff's window alone 1.254 (-1.5%, rms z 1.11); with the tail step 1.256 (-1.4%, rms z 1.11, largest 2.64); window widened in 4 of 24, window not closed in 0
+  [PASS] cell29 beta 1.0 energy: mean windowed time within 2% of the exact one :: -1.39%
+  cell29 beta 2.0 E: exact 1.342; Wolff's window alone 1.346 (+0.3%, rms z 1.12); with the tail step 1.368 (+1.9%, rms z 1.11, largest 2.29); window widened in 8 of 24, window not closed in 0
+  [PASS] cell29 beta 2.0 energy: mean windowed time within 2% of the exact one :: +1.90%
+  cell29 beta 1.0 W2: exact 1.609; Wolff's window alone 1.602 (-0.4%, rms z 1.02); with the tail step 1.603 (-0.4%, rms z 0.99, largest 2.67); window widened in 2 of 24, window not closed in 0
+  cell29 beta 2.0 index: exact 2.497; Wolff's window alone 1.923 (-23.0%, rms z 11.95); with the tail step 2.491 (-0.3%, rms z 0.74, largest 1.60); window widened in 24 of 24, window not closed in 0
+  cell29 beta 3.0 index: exact 12.310; Wolff's window alone 3.346 (-72.8%, rms z 83.35); with the tail step 13.468 (+9.4%, rms z 0.76, largest 1.50); window widened in 24 of 24, window not closed in 0
+  patch36 beta 1.0 E: exact 2.077; Wolff's window alone 1.978 (-4.8%, rms z 3.02); with the tail step 2.061 (-0.8%, rms z 1.50, largest 3.67); window widened in 24 of 24, window not closed in 0
+  [PASS] patch36 beta 1.0 energy: mean windowed time within 2% of the exact one :: -0.77%
+  patch36 beta 0.5 E: exact 2.428; Wolff's window alone 2.257 (-7.0%, rms z 3.43); with the tail step 2.408 (-0.8%, rms z 1.44, largest 3.19); window widened in 24 of 24, window not closed in 0
+  [PASS] patch36 beta 0.5 energy: mean windowed time within 2% of the exact one :: -0.82%
+  [PASS] windowed correlation time agrees with the exact one on every fixture: rms z below 2, largest below 5 (the line that failed in M4) :: 192 runs, rms z 1.11, largest 3.67; without the tail step rms z 29.82, largest 96.14
+
+B. Blocking: 200 runs per fixture and length; length in exact correlation times
+   columns: plateau found; error/true error and rms z where found; the same for the fallback (largest level of 32 blocks or more) where not found; rms z of the windowed error
+  cell11 beta 1.0 E,    300 tau (202 sweeps): plateau in  69.5%; found: error/true 0.91, rms z 1.10; not found: 1.08, rms z 0.83; windowed rms z 1.02; scatter of the means / true error 0.92
+  cell11 beta 1.0 E,   1000 tau (676 sweeps): plateau in  95.0%; found: error/true 0.97, rms z 1.08; not found: 1.10, rms z 0.78; windowed rms z 1.06; scatter of the means / true error 0.98
+  cell11 beta 1.0 E,   3000 tau (2029 sweeps): plateau in  97.5%; found: error/true 1.00, rms z 1.10; not found: 1.16, rms z 0.64; windowed rms z 1.08; scatter of the means / true error 1.08
+  cell11 beta 1.0 E,  10000 tau (6763 sweeps): plateau in  99.0%; found: error/true 1.01, rms z 0.96; not found: 1.26, rms z 0.40; windowed rms z 0.96; scatter of the means / true error 0.96
+  cell11 beta 1.0 E,  30000 tau (20290 sweeps): plateau in 100.0%; found: error/true 1.01, rms z 0.96; not found: nan, rms z nan; windowed rms z 0.97; scatter of the means / true error 0.97
+  cell29 beta 1.0 E,    300 tau (382 sweeps): plateau in  21.0%; found: error/true 0.79, rms z 1.14; not found: 0.94, rms z 1.01; windowed rms z 0.99; scatter of the means / true error 0.94
+  cell29 beta 1.0 E,   1000 tau (1273 sweeps): plateau in  89.5%; found: error/true 0.97, rms z 1.01; not found: 1.14, rms z 0.88; windowed rms z 0.99; scatter of the means / true error 0.97
+  cell29 beta 1.0 E,   3000 tau (3820 sweeps): plateau in  93.0%; found: error/true 0.99, rms z 0.98; not found: 1.12, rms z 0.96; windowed rms z 1.00; scatter of the means / true error 0.97
+  cell29 beta 1.0 E,  10000 tau (12736 sweeps): plateau in  99.0%; found: error/true 1.01, rms z 0.97; not found: 1.20, rms z 0.61; windowed rms z 0.97; scatter of the means / true error 0.96
+  cell29 beta 1.0 E,  30000 tau (38208 sweeps): plateau in  99.5%; found: error/true 1.01, rms z 1.01; not found: 1.16, rms z 1.14; windowed rms z 1.03; scatter of the means / true error 1.01
+  cell29 beta 2.0 E,    300 tau (402 sweeps): plateau in  17.5%; found: error/true 0.74, rms z 1.56; not found: 0.94, rms z 1.11; windowed rms z 1.13; scatter of the means / true error 0.98
+  cell29 beta 2.0 E,   1000 tau (1342 sweeps): plateau in  88.0%; found: error/true 0.96, rms z 1.08; not found: 1.17, rms z 0.87; windowed rms z 1.05; scatter of the means / true error 1.00
+  cell29 beta 2.0 E,   3000 tau (4026 sweeps): plateau in  90.0%; found: error/true 1.00, rms z 1.06; not found: 1.17, rms z 0.93; windowed rms z 1.06; scatter of the means / true error 1.06
+  cell29 beta 2.0 E,  10000 tau (13421 sweeps): plateau in  98.5%; found: error/true 1.00, rms z 1.01; not found: 1.15, rms z 0.49; windowed rms z 1.01; scatter of the means / true error 1.01
+  cell29 beta 2.0 E,  30000 tau (40265 sweeps): plateau in  99.5%; found: error/true 1.01, rms z 1.04; not found: 1.20, rms z 0.07; windowed rms z 1.04; scatter of the means / true error 1.05
+  cell29 beta 1.0 W2,    300 tau (482 sweeps): plateau in   1.0%; found: error/true 0.76, rms z 0.99; not found: 0.87, rms z 1.18; windowed rms z 1.10; scatter of the means / true error 0.99
+  cell29 beta 1.0 W2,   1000 tau (1609 sweeps): plateau in  70.5%; found: error/true 0.95, rms z 0.97; not found: 1.07, rms z 0.91; windowed rms z 0.97; scatter of the means / true error 0.93
+  cell29 beta 1.0 W2,   3000 tau (4827 sweeps): plateau in  96.0%; found: error/true 0.99, rms z 1.08; not found: 1.17, rms z 0.77; windowed rms z 1.07; scatter of the means / true error 1.04
+  cell29 beta 1.0 W2,  10000 tau (16090 sweeps): plateau in  98.0%; found: error/true 1.00, rms z 0.97; not found: 1.19, rms z 0.49; windowed rms z 0.96; scatter of the means / true error 0.95
+  cell29 beta 1.0 W2,  30000 tau (48271 sweeps): plateau in  98.0%; found: error/true 1.00, rms z 1.00; not found: 1.17, rms z 0.35; windowed rms z 1.00; scatter of the means / true error 0.98
+  cell29 beta 2.0 index,    300 tau (749 sweeps): plateau in  12.5%; found: error/true 0.64, rms z 1.72; not found: 0.76, rms z 1.31; windowed rms z 1.32; scatter of the means / true error 0.99
+  cell29 beta 2.0 index,   1000 tau (2497 sweeps): plateau in  40.5%; found: error/true 0.82, rms z 1.25; not found: 0.94, rms z 1.15; windowed rms z 1.85; scatter of the means / true error 1.04
+  cell29 beta 2.0 index,   3000 tau (7492 sweeps): plateau in  47.0%; found: error/true 0.91, rms z 1.11; not found: 1.01, rms z 1.01; windowed rms z 1.03; scatter of the means / true error 1.01
+  cell29 beta 2.0 index,  10000 tau (24974 sweeps): plateau in  94.5%; found: error/true 0.98, rms z 1.03; not found: 1.13, rms z 0.80; windowed rms z 1.02; scatter of the means / true error 1.00
+  cell29 beta 2.0 index,  30000 tau (74924 sweeps): plateau in  99.0%; found: error/true 1.00, rms z 1.01; not found: 1.16, rms z 0.77; windowed rms z 1.00; scatter of the means / true error 1.00
+  cell29 beta 3.0 index,    300 tau (3693 sweeps): plateau in   0.0%; found: error/true nan, rms z nan; not found: 0.52, rms z 1.94; windowed rms z 1.34; scatter of the means / true error 0.94
+  cell29 beta 3.0 index,   1000 tau (12310 sweeps): plateau in   0.0%; found: error/true nan, rms z nan; not found: 0.78, rms z 1.28; windowed rms z 1.11; scatter of the means / true error 0.95
+  cell29 beta 3.0 index,   3000 tau (36930 sweeps): plateau in  41.5%; found: error/true 0.88, rms z 1.24; not found: 0.99, rms z 0.95; windowed rms z 1.11; scatter of the means / true error 0.99
+  cell29 beta 3.0 index,  10000 tau (123101 sweeps): plateau in  68.0%; found: error/true 0.95, rms z 1.07; not found: 1.05, rms z 0.92; windowed rms z 1.03; scatter of the means / true error 1.00
+  cell29 beta 3.0 index,  30000 tau (369303 sweeps): plateau in  92.0%; found: error/true 0.99, rms z 0.97; not found: 1.15, rms z 0.52; windowed rms z 3.98; scatter of the means / true error 0.93
+  patch36 beta 1.0 E,    300 tau (622 sweeps): plateau in  20.0%; found: error/true 0.68, rms z 1.24; not found: 0.91, rms z 1.01; windowed rms z 0.99; scatter of the means / true error 0.97
+  patch36 beta 1.0 E,   1000 tau (2076 sweeps): plateau in  80.0%; found: error/true 0.93, rms z 0.83; not found: 1.13, rms z 0.90; windowed rms z 0.83; scatter of the means / true error 0.82
+  patch36 beta 1.0 E,   3000 tau (6229 sweeps): plateau in  80.0%; found: error/true 0.98, rms z 0.81; not found: 1.10, rms z 0.68; windowed rms z 2.24; scatter of the means / true error 0.78
+  [PASS] at 30000 correlation times the plateau is found in at least 90% of the runs on every cell fixture :: 100%, 100%, 100%, 98%, 99%, 92%
+  [FAIL] where the plateau is found the error bar is right: rms z between 0.85 and 1.2 on every line with 50 or more such runs :: 0.81 to 1.25
+
+7 of 8 lines pass.
