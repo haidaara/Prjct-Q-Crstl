@@ -1,0 +1,86 @@
+M4 exit test; chi-square passes above p = 0.001, means within 3.5 errors
+1. Every state of the small systems, with flips and without
+  cell11: 11 tiles, 11 vertices, 20 states reached by flips, levels {2: 8, 4: 10, 6: 2}  (0 s)
+  [PASS] cell11: number of states and energy levels as listed on 10 December
+  [PASS] cell11: exact mean energy at beta 0.5, 1, 2: 2.706330, 2.303859, 2.045088
+  [PASS] cell11: every pick accounted for; as many picks lead from mu to nu as back: largest number of picks joining one pair of states: 1
+  cell29: 29 tiles, 29 vertices, 13888 states reached by flips, levels {2: 32, 4: 356, 6: 1478, 8: 3038, 10: 3706, 12: 2916, 14: 1626, 16: 618, 18: 110, 20: 8}  (25 s)
+  [PASS] cell29: number of states and energy levels as listed on 10 December
+  [PASS] cell29: exact mean energy at beta 0.5, 1, 2: 6.561196, 4.248673, 2.387839
+  [PASS] cell29: every pick accounted for; as many picks lead from mu to nu as back: largest number of picks joining one pair of states: 1
+  patch36: 36 tiles, 52 vertices, 3930 states reached by flips, levels {0: 1, 1: 10, 2: 49, 3: 153, 4: 336, 5: 551, 6: 703, 7: 712, 8: 585, 9: 404, 10: 242, 11: 122, 12: 47, 13: 12, 14: 3}  (3 s)
+  [PASS] patch36: every pick accounted for; as many picks lead from mu to nu as back: largest number of picks joining one pair of states: 1
+  [PASS] cell11: the census without flips finds exactly the states that flips reach: 20 states, each found once from each of its 11 vertices (220 rooted tilings)
+  (census of the two cells: 0 s)
+    patch36: 36 free tiles, flips reach 3930, census without flips 3930, same set True; 1 states at the lowest energy 0
+    patch19: 19 free tiles, flips reach 69, census without flips 69, same set True; 2 states at the lowest energy 0
+    patch27: 27 free tiles, flips reach 398, census without flips 398, same set True; 2 states at the lowest energy 0
+    patch35, off centre: 35 free tiles, flips reach 9766, census without flips 9766, same set True; 2 states at the lowest energy 0
+    patch36 with pore of radius 0.6: 35 free tiles, flips reach 1144, census without flips 1144, same set True; 2 states at the lowest energy 0
+    patch36 with pore of radius 0.9: 32 free tiles, flips reach 186, census without flips 186, same set True; 4 states at the lowest energy 0
+    patch36 with pore of radius 1.2: 30 free tiles, flips reach 144, census without flips 144, same set True; 16 states at the lowest energy 0
+    patch36 with pinned tiles of radius 0.6: 35 free tiles, flips reach 1144, census without flips 1144, same set True; 1 states at the lowest energy 0
+    patch36 with pinned tiles of radius 0.9: 32 free tiles, flips reach 186, census without flips 186, same set True; 1 states at the lowest energy 0
+    patch36 with pinned tiles of radius 1.2: 30 free tiles, flips reach 144, census without flips 144, same set True; 1 states at the lowest energy 0
+    patch42 with pore of radius 0.9: 38 free tiles, flips reach 1548, census without flips 1548, same set True; 2 states at the lowest energy 0
+    patch42 with pore of radius 1.3: 36 free tiles, flips reach 1228, census without flips 1228, same set True; 8 states at the lowest energy 0
+  [PASS] fixed outline, with a hole and with pinned tiles: flips reach every four-level tiling (12 small regions)
+2. Exact values of two quantities that are not the energy
+  [PASS] cell11: the half turn maps the list of states onto itself, keeps the energy and turns the mean index k into 5 - k: 0 states are their own image; exact mean index 2.5 at every temperature
+  [PASS] cell29: the half turn maps the list of states onto itself, keeps the energy and turns the mean index k into 5 - k: 0 states are their own image; exact mean index 2.5 at every temperature
+  [PASS] cell11: exact mean width W2 at infinite temperature and at beta = 1: 0.794306, 0.767195
+  [PASS] cell29: exact mean width W2 at infinite temperature and at beta = 1: 1.036562, 0.861445
+3. The move rule by arithmetic (rational numbers, no sampling)
+  [PASS] cell11: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly: 34 pairs of states, exp(-beta) = 1/2, 1/3, 2/7 and 1
+  [PASS] cell11: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E): F runs from 1 to 6; 30 pairs out of balance
+  [PASS] cell11: with the factor F_old/F_new the old rule obeys detailed balance exactly
+  [PASS] cell29: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly: 58328 pairs of states, exp(-beta) = 1/2, 1/3, 2/7 and 1
+  [PASS] cell29: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E): F runs from 3 to 15; 44364 pairs out of balance
+  [PASS] cell29: with the factor F_old/F_new the old rule obeys detailed balance exactly
+  [PASS] patch36: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly: 16319 pairs of states, exp(-beta) = 1/2, 1/3, 2/7 and 1
+  [PASS] patch36: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E): F runs from 4 to 13; 11332 pairs out of balance
+  [PASS] patch36: with the factor F_old/F_new the old rule obeys detailed balance exactly
+4. Exact relaxation and correlation times (plain sampler, in sweeps)
+    cell11 beta 0.5: slowest mode    2.18 sweeps; tau_int of the energy 0.648, of the number of flippable places 0.817, of the mean index 1.764, of the width W2 0.816; correlation of the slowest mode with: energy -1.2e-07, width -3.1e-06, mean index -0.828; part of the mode that is even under the half turn: 3.5e-11
+    cell11 beta 1.0: slowest mode    4.16 sweeps; tau_int of the energy 0.676, of the number of flippable places 0.734, of the mean index 3.190, of the width W2 0.828; correlation of the slowest mode with: energy -6.9e-07, width -2.0e-06, mean index +0.842; part of the mode that is even under the half turn: 9.3e-12
+    cell11 beta 2.0: slowest mode   27.64 sweeps; tau_int of the energy 0.702, of the number of flippable places 0.640, of the mean index 21.997, of the width W2 0.680; correlation of the slowest mode with: energy -7.1e-07, width -9.2e-07, mean index +0.889; part of the mode that is even under the half turn: 2.9e-12
+    cell11 beta 3.0: slowest mode  202.05 sweeps; tau_int of the energy 0.706, of the number of flippable places 0.621, of the mean index 164.602, of the width W2 0.564; correlation of the slowest mode with: energy -7.8e-07, width -4.3e-07, mean index +0.902; part of the mode that is even under the half turn: 3.1e-12
+    cell29 beta 0.5: slowest mode    2.78 sweeps; tau_int of the energy 1.444, of the number of flippable places 0.934, of the mean index 1.162, of the width W2 1.891; correlation of the slowest mode with: energy +4.9e-01, width +6.5e-01, mean index +0.000; part of the mode that is even under the half turn: 1.0e+00
+    cell29 beta 1.0: slowest mode    3.17 sweeps; tau_int of the energy 1.274, of the number of flippable places 0.875, of the mean index 1.113, of the width W2 1.609; correlation of the slowest mode with: energy +3.2e-05, width +4.7e-05, mean index +0.322; part of the mode that is even under the half turn: 6.0e-09
+    cell29 beta 2.0: slowest mode   17.37 sweeps; tau_int of the energy 1.342, of the number of flippable places 0.881, of the mean index 2.497, of the width W2 1.325; correlation of the slowest mode with: energy -4.3e-06, width -5.2e-06, mean index +0.308; part of the mode that is even under the half turn: 1.9e-10
+    cell29 beta 3.0: slowest mode  124.60 sweeps; tau_int of the energy 1.372, of the number of flippable places 0.855, of the mean index 12.310, of the width W2 0.899; correlation of the slowest mode with: energy -2.6e-06, width -1.7e-06, mean index +0.302; part of the mode that is even under the half turn: 1.1e-10
+    patch36 beta 0.5: slowest mode    8.64 sweeps; tau_int of the energy 2.428, of the number of flippable places 1.347, of the mean index 1.329
+    patch36 beta 1.0: slowest mode    7.62 sweeps; tau_int of the energy 2.077, of the number of flippable places 1.512, of the mean index 1.157
+    patch36 beta 2.0: slowest mode    6.36 sweeps; tau_int of the energy 2.189, of the number of flippable places 1.738, of the mean index 1.266
+    patch36 beta 3.0: slowest mode    5.63 sweeps; tau_int of the energy 2.671, of the number of flippable places 1.920, of the mean index 1.683
+  [PASS] cell29: the slowest mode slows down as exp(2 beta) while the energy keeps a correlation time near 1.3 sweeps: ratio of the slowest times at beta 3 and 2: 7.17 (exp(2) = 7.39)
+  [PASS] cell11: at beta 2 and 3 the slowest mode is odd under the half turn; the energy, the width and the number of flippable places contain none of it, the mean index does: largest correlation of the three even quantities with the mode 9.2e-07 (zero up to the accuracy of the mode); smallest correlation of the mean index with it 0.89
+  [PASS] cell29: at beta 2 and 3 the slowest mode is odd under the half turn; the energy, the width and the number of flippable places contain none of it, the mean index does: largest correlation of the three even quantities with the mode 5.2e-06 (zero up to the accuracy of the mode); smallest correlation of the mean index with it 0.30
+5. Sampled frequencies against the exact Boltzmann weights (independent samples)
+  [PASS] cell11 beta 0.5 metropolis: 40000 samples every 11 sweeps; states chi2/dof 33/19 (p 0.027), levels 3.2/2 (p 0.204); <E> 2.7046(0.0018) exact 2.7063 z -0.9; c z -1.3; flippable z +2.0; width z -2.3; index z -0.7; tau_int 0.65(0.00) exact 0.65
+  [PASS] cell11 beta 0.5 rejection_free: 40000 samples every 11 sweeps; states chi2/dof 14/19 (p 0.763), levels 1.6/2 (p 0.439); <E> 2.7076(0.0018) exact 2.7063 z +0.7; c z +0.4; flippable z -1.4; width z +1.3; index z -1.1; tau_int 0.65(0.00) exact 0.65
+  [PASS] cell11 beta 1.0 metropolis: 40000 samples every 21 sweeps; states chi2/dof 23/19 (p 0.223), levels 2.4/2 (p 0.305); <E> 2.3042(0.0010) exact 2.3039 z +0.3; c z -0.1; flippable z -0.7; width z +1.3; index z -0.1; tau_int 0.68(0.00) exact 0.68
+  [PASS] cell11 beta 1.0 rejection_free: 40000 samples every 21 sweeps; states chi2/dof 16/19 (p 0.646), levels 0.3/2 (p 0.855); <E> 2.3041(0.0009) exact 2.3039 z +0.3; c z +0.4; flippable z -1.1; width z -0.5; index z -1.2; tau_int 0.68(0.00) exact 0.68
+  [PASS] cell11 beta 2.0 metropolis: 40000 samples every 139 sweeps; states chi2/dof 21/17 (p 0.235), levels 0.7/1 (p 0.408); <E> 2.0451(0.0002) exact 2.0451 z +0.1; c z +0.3; flippable z +1.1; width z +1.2; index z -1.0; tau_int 0.71(0.00) exact 0.70
+  [PASS] cell11 beta 2.0 rejection_free: 40000 samples every 139 sweeps; states chi2/dof 25/17 (p 0.098), levels 0.7/1 (p 0.409); <E> 2.0451(0.0002) exact 2.0451 z -0.1; c z -0.1; flippable z +0.8; width z +0.1; index z +0.8; tau_int 0.70(0.00) exact 0.70
+  [PASS] cell29 beta 0.5 metropolis: 20000 samples every 14 sweeps; states chi2/dof 366/388 (p 0.778), levels 12.5/7 (p 0.085); <E> 6.5786(0.0079) exact 6.5612 z +2.2; c z +1.8; flippable z -0.9; width z +1.4; index z +1.6; tau_int 1.48(0.02) exact 1.44
+  [PASS] cell29 beta 0.5 rejection_free: 20000 samples every 14 sweeps; states chi2/dof 395/388 (p 0.399), levels 15.4/7 (p 0.031); <E> 6.5545(0.0078) exact 6.5612 z -0.9; c z -1.2; flippable z +1.4; width z -1.7; index z -0.0; tau_int 1.43(0.02) exact 1.44
+  [PASS] cell29 beta 1.0 metropolis: 20000 samples every 16 sweeps; states chi2/dof 350/388 (p 0.918), levels 9.3/5 (p 0.099); <E> 4.2522(0.0055) exact 4.2487 z +0.6; c z +0.8; flippable z -0.6; width z -0.6; index z +1.9; tau_int 1.28(0.02) exact 1.27
+  [PASS] cell29 beta 1.0 rejection_free: 20000 samples every 16 sweeps; states chi2/dof 368/388 (p 0.764), levels 1.4/5 (p 0.922); <E> 4.2526(0.0055) exact 4.2487 z +0.7; c z -1.3; flippable z -0.3; width z +1.2; index z -0.6; tau_int 1.27(0.02) exact 1.27
+  [PASS] cell29 beta 2.0 metropolis: 10000 samples every 87 sweeps; states chi2/dof 34/32 (p 0.393), levels 1.2/2 (p 0.549); <E> 2.3878(0.0015) exact 2.3878 z -0.0; c z -0.4; flippable z +0.0; width z +1.3; index z +0.3; tau_int 1.34(0.01) exact 1.34
+  [PASS] cell29 beta 2.0 rejection_free: 20000 samples every 87 sweeps; states chi2/dof 440/388 (p 0.035), levels 0.5/3 (p 0.908); <E> 2.3881(0.0011) exact 2.3878 z +0.2; c z -0.4; flippable z -0.6; width z +0.1; index z +1.0; tau_int 1.34(0.01) exact 1.34
+  [PASS] patch36 beta 0.5 metropolis: 20000 samples every 44 sweeps; states chi2/dof 1107/1100 (p 0.439), levels 17.1/12 (p 0.146); <E> 4.7468(0.0045) exact 4.7460 z +0.2; c z -0.3; flippable z +0.2; index z +1.6; tau_int 2.31(0.02) exact 2.43
+  [PASS] patch36 beta 0.5 rejection_free: 20000 samples every 44 sweeps; states chi2/dof 1093/1100 (p 0.554), levels 15.0/12 (p 0.241); <E> 4.7516(0.0046) exact 4.7460 z +1.2; c z +1.5; flippable z +0.9; index z -2.2; tau_int 2.43(0.03) exact 2.43
+  [PASS] patch36 beta 1.0 metropolis: 20000 samples every 39 sweeps; states chi2/dof 541/549 (p 0.590), levels 13.4/10 (p 0.202); <E> 3.1856(0.0038) exact 3.1842 z +0.4; c z +0.3; flippable z -0.1; index z +1.2; tau_int 2.01(0.02) exact 2.08
+  [PASS] patch36 beta 1.0 rejection_free: 20000 samples every 39 sweeps; states chi2/dof 525/549 (p 0.762), levels 10.9/10 (p 0.364); <E> 3.1843(0.0037) exact 3.1842 z +0.0; c z -1.2; flippable z +0.3; index z -0.5; tau_int 1.97(0.02) exact 2.08
+  [PASS] patch36 beta 2.0 metropolis: 20000 samples every 32 sweeps; states chi2/dof 200/213 (p 0.733), levels 12.9/6 (p 0.045); <E> 1.2967(0.0029) exact 1.2968 z -0.0; c z +0.9; flippable z -0.9; index z -0.6; tau_int 2.18(0.03) exact 2.19
+  [PASS] patch36 beta 2.0 rejection_free: 20000 samples every 32 sweeps; states chi2/dof 203/213 (p 0.671), levels 2.8/6 (p 0.834); <E> 1.3016(0.0030) exact 1.2968 z +1.6; c z +0.6; flippable z -0.9; index z +1.4; tau_int 2.20(0.03) exact 2.19
+  [PASS] cell29 beta 1.0 metropolis [pcg64]: 20000 samples every 16 sweeps; states chi2/dof 368/388 (p 0.760), levels 2.3/5 (p 0.805); <E> 4.2430(0.0053) exact 4.2487 z -1.1; c z -0.9; flippable z -0.1; width z +0.3; index z +0.2; tau_int 1.27(0.02) exact 1.27
+  [PASS] cell29 beta 1.0 rejection_free [pcg64]: 20000 samples every 16 sweeps; states chi2/dof 359/388 (p 0.855), levels 6.7/5 (p 0.246); <E> 4.2498(0.0052) exact 4.2487 z +0.2; c z -0.3; flippable z +0.1; width z +0.1; index z -0.9; tau_int 1.27(0.02) exact 1.27
+  [PASS] the chi-square probabilities are spread as they should be (not all high, not many low): 40 tests, 4 below 0.05 (expected 2.0), smallest 0.0271; 114 z-values, rms 1.21, largest 5.24
+  [FAIL] the windowed correlation time of the energy agrees with the exact one: 20 runs, rms z 1.97, largest 5.24
+  [PASS] blocking finds its plateau in all but at most two of the runs (calibrated miss rate 2 in 100): 20 runs of more than 100,000 correlation times, no plateau in 0
+  [PASS] blocking and the windowed sum give the same error bar (runs with a plateau): 20 runs, ratio between 0.99 and 1.04
+
+48 of 49 lines pass  (47 minutes)
+  FAILED: the windowed correlation time of the energy agrees with the exact one

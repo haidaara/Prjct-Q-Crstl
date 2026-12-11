@@ -103,22 +103,44 @@ def _r(x, nd=6):
     return round(float(x), nd)
 
 
+def run_placement(state):
+    """The window placement for the count of points outside DURING A RUN (stage L3, rule of
+    M6): the stored grid shifts on a fixed outline (the tiling cannot shift as a whole there),
+    the mean of all points otherwise. The minimax count can jump by hundreds after one flip,
+    because the best placement itself jumps; the minimax EXCESS stays the yes-or-no test of an
+    ideal cut (stage L2)."""
+    if state.periods is None:
+        from ..measures.perp import perp_map, resolve_strain, stored_phase
+
+        if stored_phase(state, perp_map(resolve_strain(state, "auto"))) is not None:
+            return "stored"
+    return "mean"
+
+
 def perp_panel(state, placement="minimax"):
-    """Window coordinates of every vertex and the four windows, from M2's measures."""
+    """Window coordinates of every vertex and the four windows, from M2's measures.
+
+    Points are given relative to the minimax placement, as in stage L2 (``origin``), with
+    each point's minimax excess. Stage L3 adds the run placement (``run_placement``): its
+    origin, its count of points outside and each point's excess there (sixth entry of a
+    point), so the page can draw either and the run count does not jump."""
     from ..measures.perp import (ideal_width, perp_map, perp_width, resolve_strain,
                                  strain_norm, window_polygons, window_report)
 
     strain = resolve_strain(state, "auto")
     columns = perp_map(strain)
     report = window_report(state, placement)
+    run_name = run_placement(state)
+    run = window_report(state, run_name)
     ox, oy = report["origin"]
     width = perp_width(state)
-    excess = report["excess_by_vertex"]
+    excess, run_excess = report["excess_by_vertex"], run["excess_by_vertex"]
     points = []
     for v in state.slot_vert:
         x, y = project(v, columns)
-        e = excess[v]
-        points.append([list(v), state.index(v), _r(x - ox), _r(y - oy), None if e is None else _r(e, 9)])
+        e, r = excess[v], run_excess[v]
+        points.append([list(v), state.index(v), _r(x - ox), _r(y - oy), None if e is None else _r(e, 9),
+                       None if r is None else _r(r, 9)])
     return {
         "placement": report["placement"],
         "origin": [_r(ox), _r(oy)],
@@ -134,6 +156,11 @@ def perp_panel(state, placement="minimax"):
         "no_window": report["no_window"],
         "fraction": report["fraction"],
         "excess": report["excess"],
+        "run_placement": run_name,
+        "run_origin": [_r(run["origin"][0]), _r(run["origin"][1])],
+        "run_outside": run["outside"],
+        "run_fraction": run["fraction"],
+        "run_excess": run["excess"],
     }
 
 

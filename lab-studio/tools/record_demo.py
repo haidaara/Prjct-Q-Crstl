@@ -7,9 +7,12 @@ diffraction spots). Two moves by hand first:
    Janot pp. 312-313). This second flip is CHOSEN to be free: not every neighbouring flip is.
    On the reference tiling, of the long-short neighbours across a single-arrow edge, 1,172 keep
    the energy and 730 cost 2 more (counted on 9 Dec; References, brain map 15);
-then Monte Carlo trials: a stretch at T = 2.5 (the tiling disorders, points leave their windows,
-the spots fade), then T = 0.4 (it partly heals). Every decision is the engine's
-(src/lab/session.py), and the L2 panels are recorded at 30 moments (src/lab/panels.py).
+then Monte Carlo moves by the M4 sampler (stage L3), at both speeds: 300 attempts at T = 2.5
+watched one by one in the microscope (the decision bar, the Boltzmann curve, the twelve edges),
+a movie stretch of 12,000 attempts at T = 2.5 (the tiling disorders, points leave their windows,
+the spots fade), 300 microscope attempts at T = 0.4 and a movie stretch of 12,000 attempts at
+T = 0.4 (it partly heals). Every decision is the engine's (src/lab/session.py), and the L2
+panels are recorded at 30 moments (src/lab/panels.py).
 
     python lab-studio/tools/record_demo.py [--out lab-studio/runs/demo-cell-199.json]
 """
@@ -60,9 +63,10 @@ def main():
             break
     else:
         raise SystemExit("No +2 flip with a free neighbour found.")
-    lab.trials_batch(2400, temperature=2.5)
-    lab.trials_batch(2400, temperature=0.4)
-    run = lab.run_record(provenance(seeds=[args.seed], model="four-level, lab teaching sampler",
+    for T in (2.5, 0.4):
+        lab.trials_batch(300, temperature=T)
+        lab.movie(12000, temperature=T)
+    run = lab.run_record(provenance(seeds=[args.seed], model="four-level, M4 Metropolis sampler (lab L3)",
                                     note="demonstration run for the lab preview (record_demo.py)"),
                          keyframes=args.keyframes)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

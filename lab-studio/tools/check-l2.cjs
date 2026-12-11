@@ -125,7 +125,7 @@ async function compareWithM2(page, label, expectRed) {
       }
 
       const runData = await getJSON(base + "api/run");
-      ok(runData.format === "qlab-run/2" && runData.panels.length >= 3, `${source}: saved run has ${runData.panels.length} panel keyframes`);
+      ok(runData.format === "qlab-run/3" && runData.panels.length >= 3, `${source}: saved run has ${runData.panels.length} panel keyframes`);
       const offline = await browser.newPage({viewport: {width: 1700, height: 1000}});
       offline.on("pageerror", e => errors.push(String(e)));
       await offline.goto("file://" + path.join(LAB, "index.html"));
@@ -156,7 +156,7 @@ async function compareWithM2(page, label, expectRed) {
       await page.goto(base);
       await page.evaluate(() => window.qlab.ready);
       await page.fill("#temp", "3");
-      await page.selectOption("#speed", {index: (await page.$$eval("#speed option", o => o.length)) - 1});
+      await page.selectOption("#speed", "3000");   // the fastest microscope speed (one event per attempt)
       await page.click("#play"); await page.waitForTimeout(3000); await page.click("#play");
       // wait for the pause to finish: the panel of the move on screen can already be shown
       // while the batch the engine made ahead is still on its way

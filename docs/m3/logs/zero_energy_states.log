@@ -1,0 +1,8 @@
+pore of 0 tiles: 524 states with energy <= 1
+  energy 0, 0 tiles moved, 0 flips: window excess -0.009090, outside 0: piece of a grid tiling
+  energy 0, 24 tiles moved, 8 flips: window excess -0.004065, outside 0: piece of a grid tiling
+pore of 245 tiles: 1258 states with energy <= 1
+  energy 0, 0 tiles moved, 0 flips: window excess -0.009090, outside 0: piece of a grid tiling
+  energy 0, 3 tiles moved, 1 flips: window excess +0.275831, outside 680: NOT inside one window
+  energy 0, 24 tiles moved, 8 flips: window excess -0.004065, outside 0: piece of a grid tiling
+  energy 0, 27 tiles moved, 9 flips: window excess +0.275831, outside 672: NOT inside one window
