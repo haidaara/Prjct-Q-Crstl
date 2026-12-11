@@ -134,6 +134,7 @@ except as an amendment in Section 4.
 
 Logs: `docs/m5/logs/exit_test.log` (and `.json`), `error_tools.log`, `times.json`,
 `odd_quantity.log`, `ring_profile.log`, `rerun_untrusted.log`, `low_temperature.log`,
+`zero_temperature.log`,
 `unit_tests.log`. The chains themselves (576 of the scan, 128 of the 29-tile cell, 16 of the
 rerun; about 3 GB) are in `data/m5/chains`, which is not in git; every script rebuilds a
 missing chain from its seed.
@@ -182,7 +183,8 @@ statistical error and is the error to quote: **e(beta = 1) = 0.1601(1)**.
 ### 3.3 Part 5: against temperature (4 of 4)
 
 Energy at infinite size against the published fits: largest difference -0.0006 (at beta = 3)
-against the allowed 0.0015. To be said plainly: from beta = 1.75 on the straight line in 1/N
+against the allowed 0.0015. (The published error of the energy is 0.0005, so the differences
+at beta = 3 and 3.5 are 1.2 and 1.4 published errors: not a disagreement.) To be said plainly: from beta = 1.75 on the straight line in 1/N
 does not describe the four cells (chi-square 63 to 1,540 on 2), so the statistical error of
 the extrapolated value there means nothing; the differences from the published fit are of one
 sign from beta = 1.5 on (-0.0002 to -0.0006, and -0.0007 at 3.5 and 4, where no criterion was
@@ -192,7 +194,7 @@ combined errors (closest to the limit: beta = 4, -0.0115 of 0.0117, measured on 
 Largest value on the grid 0.2649(13) at beta = 2 (their fit: 0.268 at 1.91). Entropy at
 infinite temperature 0.3914 against 0.393(2); the error of our number is the error of the
 integration and of the size extrapolation at low temperature, not the printed statistical one,
-and was not estimated.
+and was not estimated. Until it is, the two numbers are consistent, not a confirmation.
 
 ### 3.4 Part 6: phason fluctuations (2 of 3)
 
@@ -210,8 +212,10 @@ and was not estimated.
   outside it. Section 3.7 gives what was found about the cause.
 * Passed: every width comes from chains with a plateau.
 * Reported: at beta = 2.5 and 3 the width grows with the size (W2 from 0.8371 to 0.8647 and
-  from 0.8333 to 0.8465 between 76 and 3,571 tiles); at 3.5 and 4 the growth is that of the
-  ideal cell's own width and no more (slope after subtraction -0.0002 and -0.0009).
+  from 0.8333 to 0.8465 between 76 and 3,571 tiles). ~~At 3.5 and 4 the growth is that of the
+  ideal cell's own width and no more (slope after subtraction -0.0002 and -0.0009).~~
+  Withdrawn after the cross-checks: with the right zero-temperature value the width grows
+  with the size at 3.5 and 4 as well (Section 3.8).
 
 ### 3.5 Part 7: equilibrium (8 of 9)
 
@@ -231,10 +235,14 @@ and was not estimated.
   at beta = 2 to 78 at beta = 4 and its plateau is found in 0 of 8 chains from beta = 3 on:
   the chains are too short for this odd quantity there, as the plan expected. One group stands
   out, the two chains from the half-turn image on 76 tiles at beta = 4: +0.0059(13). Taken at
-  face value that is 4.5 standard errors, but these chains are 10,000 sweeps, about 130
-  correlation times of this quantity, and at 300 correlation times the calibration shows its
-  error bar to be 25 to 50% too small: 2 to 3.5 standard errors. It is not a condition; it is
-  flagged for the reviewers, and M6 should run the odd quantity far longer at low temperature.
+  face value that is 4.5 standard errors. The References cross-check (brain-map note 19, C3)
+  explained it, with long chains of the compiled sampler: the two sets of lowest tilings have
+  a mean index of 2.5 +- 1/76, and the odd mode that carries the tiling from one set to the
+  other decays in 95, 241 and 744 sweeps at beta = 3, 3.5 and 4. Our "78 sweeps" was a window
+  that stopped early. A chain of 10,000 sweeps at beta = 4 is 13 relaxation times of this
+  mode; the true error of the mean of two such chains is about 0.0036, and the value is 1.4
+  standard errors from what is expected. The flag is closed. For M6: run lengths at low
+  temperature are to be compared with these times, not with an integrated time.
 
 ### 3.6 Second outcome for the two points without a plateau
 
@@ -256,7 +264,10 @@ correlation times long there, not 1,700. The line of the exit test stays failed 
 The numbers of the exit test are those of the first chains; using the second would change
 nothing in any line.
 
-### 3.7 After the exit test: why the width falls short of Fig. 22 at low temperature
+### 3.7 After the exit test: why the width falls short of Fig. 22 at low temperature (SUPERSEDED by 3.8)
+
+*This explanation was plausible and wrong. It is kept as it was written. Its last sentence
+names the real cause without drawing the consequence. See 3.8.*
 
 `scripts/m5/low_temperature.py` was written after the failed line was seen. It has no
 criterion. The ideal tiling of a cell is itself a rough surface in perpendicular space (width
@@ -275,6 +286,60 @@ times exp(2 beta) = 0.74, 0.86, 0.89, 0.84, against Fig. 22: 0.80(5), 1.00(9), 1
 beta = 3.5: 0.150 to 0.235), because one ideal tiling is not the static part of every low
 state, so these numbers carry a systematic error of about 20%. Within it they agree with the
 figure and with its claim that the stiffness grows as exp(2 beta) and stays finite.
+
+### 3.8 After the Independent review: the zero-temperature width is an average
+
+Both cross-checks of M5, made independently on 11 December (Independent review,
+`/mnt/project-files/independent-review/m5/`; References, brain-map note 19, which also lists
+all lowest tilings of the 76- and 199-tile cells and compares our widths with Fig. 21 point
+by point), found what 3.7 had only circled. Tang and Jarić subtract "the corresponding zero-temperature
+value" of the width. The exit test subtracted the width of one ideal tiling. But the lowest
+level of a periodic cell is a set of states joined by flips of cost 0, and the
+zero-temperature limit of the equilibrium width is the average over that set. Both
+measured it and refitted our widths.
+`scripts/m5/zero_temperature.py` is our own run of the same (compiled sampler at beta = 60,
+four chains per cell, two from each half-turn start; `docs/m5/logs/zero_temperature.log`):
+
+| tiles | width of the ideal tiling | zero-temperature average W0 | Independent review's W0 |
+|---:|---:|---:|---:|
+| 76 | 0.82259 | 0.83088(2) | 0.83087 |
+| 199 | 0.83343 | 0.83422(1) | 0.83423 |
+| 521 | 0.83335 | 0.83509(1) | 0.83508 |
+| 1,364 | 0.83479 | 0.83531(1) | 0.83532 |
+| 3,571 | 0.83537 | 0.83538(0) | 0.83538 |
+
+With W0 subtracted, the same widths of the same scan under the same criterion agree with
+Fig. 22 at **13 of 13** temperatures (committed estimator: 7 of 13):
+
+| beta | committed (ideal tiling) | with W0 | Fig. 22 |
+|---:|---:|---:|---:|
+| 1.75 | 0.642(2) | 0.707(2) | 0.737(35) |
+| 2 | 0.688(2) | 0.784(2) | 0.802(50) |
+| 2.25 | 0.692(3) | 0.848(3) | 0.930(70) |
+| 2.5 | 0.774(4) | 0.928(4) | 1.002(90) |
+| 3 | 0.450(7) | 0.950(7) | 1.10(30) |
+| 3.5 | -0.245(14) | 0.949(15) | 1.10(40) |
+
+(and 0.848(41) at beta = 4, where the figure has no point). The chi-square of the line in
+ln N falls from 1,605 to 126 at beta = 2 and from 7,221 to 18 at beta = 3.5; it is still not a
+good line at middle temperatures (254 on 3 at beta = 2.25): the points curve upward, the
+logarithm is an asymptotic law and the small cells are not in it. The product levels off at
+0.93 to 0.95 from beta = 2.5 to 3.5; an unweighted fit gives about 0.03 less (References), and
+that 0.03 is the systematic error to quote, not the statistical 0.007. The figure of Tang and
+Jarić still rises there (1.00, 1.10, 1.10), inside its much larger errors. At beta = 0 the slope becomes
+0.2082(5), K = 0.764.
+
+The same correction wave by wave (zero-temperature power of each wave in place of one ideal
+tiling's) removes the scatter of 3.7: the three longest waves now agree with each other. On
+3,571 tiles K exp(-2 beta) = 0.216, 0.187, 0.180, 0.187 at beta = 2, 2.5, 3, 3.5 (3.7 had
+0.216, 0.186, 0.179, 0.189 with waves that differed by 20% and more). The value falls with
+the size at every low temperature (at beta = 3: 0.42, 0.31, 0.25, 0.21, 0.18 from 76 to 3,571
+tiles) and has not converged; Fig. 22 corresponds to 0.145.
+
+**The line of the exit test stays failed as committed.** What failed was our reading of
+"zero-temperature value", fixed in the protocol before the runs, not the sampler and not the
+paper. This is the second outcome of that line, obtained after the result and after a
+reviewer's finding, and it is reported as such.
 
 ## 4. Amendments and things done after results were seen
 
@@ -305,5 +370,15 @@ done after a result had been seen:
    through. The settings are those of the commit.
 4. **`rerun_untrusted.py` and `low_temperature.py`** were written after the exit test of the
    scan. The first carries out Section 2.4; the second is an analysis without a criterion.
-5. The first exit-test run of parts 1 to 3 was made before the scan had finished; the log in
+5. **`zero_temperature.py`** was written after the two cross-checks of M5 and follows their
+   finding (Section 3.8): the constant subtracted in part 6 was a misreading of the paper,
+   fixed in the protocol before any data. It changes no line of the exit test. Two cheap tests
+   would have caught it and belong in later protocols: check each constant taken from a paper
+   against the model before committing the criterion (does the width at the lowest
+   temperature run into it?), and compare with the published points (Fig. 21), not only with
+   a fitted slope (Fig. 22).
+6. **The tail step of `tau_int` is this milestone's own device**, not Wolff's and not
+   Sokal's. Measured by References on series with one decay time: it moves the window in 3 to
+   15% of them and reads 1 to 3% high on average; error bars of the mean stay right.
+7. The first exit-test run of parts 1 to 3 was made before the scan had finished; the log in
    the record is from one run of all seven parts on the finished scan.

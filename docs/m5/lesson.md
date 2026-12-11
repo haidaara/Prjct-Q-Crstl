@@ -79,13 +79,15 @@ The specific heat, the entropy and the stiffness of the phason waves at high tem
 match as well. On the 29-tile cell the program reproduces the exact answers to five digits.
 
 **What failed, and what it taught.** One comparison failed: how fast the surface gets rougher
-as the cell gets larger, at low temperature. The reason turned out to be simple. A perfect
-tiling is not a flat surface, it has a roughness of its own. When it is cold, a small cell
-holds no thermal defects at all, only that built-in roughness, so there is nothing thermal to
-measure in it. Only the largest cell still holds a few dozen defects, and its long waves do
-behave as the 1990 paper says. The lesson: a measurement needs enough of the thing it
-measures. Below a certain temperature our cells are too small to answer the question whether
-the tiling orders, and the honest statement is that it is open there.
+as the cell gets larger, at low temperature. The 1990 paper subtracts the roughness that the
+tiling has at zero temperature, and we had subtracted the roughness of the perfect tiling.
+These are not the same. At zero temperature a periodic cell is not frozen: its two forced
+mismatches wander at no cost, and the tiling visits a whole family of lowest tilings. The
+right number is the average over that family. An independent reviewer found this. With the
+right number the same runs agree with the 1990 figure at every temperature. The line stays
+marked as failed, because the rule was written down before the runs and the rule was wrong.
+The lesson: "the value at zero temperature" is itself a measurement, and a second pair of
+eyes found in an hour what we had explained away.
 
 **What this lesson would look like in the lab (L4).** Two tilings side by side, one started
 perfect and one started random, with their energies drawn on one axis as they approach each

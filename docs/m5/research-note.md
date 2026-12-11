@@ -124,7 +124,7 @@ for runs of 100,000 sweeps, against the exact 2.077: the 5% that M4 measured. Th
 slow tail of small weight (rho = 0.012 still at 20 sweeps). For the mean index of the 29-tile
 cell at beta = 3 the same cut gives 3.3 against 12.3.
 
-**Repair.** After Wolff's window closes, the last two thirds of it are split into two equal
+**Repair** (this milestone's own device, not Wolff's or Sokal's). After Wolff's window closes, the last two thirds of it are split into two equal
 stretches. If the second still stands above its noise, the ratio of the two sums gives the
 decay time of the tail, and the window is moved out to where *that* time falls below the
 noise. Repeated until nothing changes. Result on eight fixtures with exact answers, 24 runs
@@ -176,7 +176,12 @@ to 3,571 tiles: within 0.0002 of Eq. 6.12 for beta below 1 and of Eq. 6.11 at be
 1.25; below Eq. 6.11 by 0.0002 to 0.0006 from beta = 1.5 to 3 and by 0.0007 at 3.5 and 4.
 From beta = 1.75 on the four cells do not lie on a line in 1/N (chi-square 63 and more on 2),
 so the last digits of the extrapolated values are not established. In relative terms the
-published fit is 5% above our value at beta = 3 and 15% above at 3.5. Their fit is an
+published fit is 5% above our value at beta = 3 and 15% above at 3.5; in units of the
+published error of the energy (0.0005) that is 1.2 and 1.4, so not a disagreement. Tang and
+Jarić give the reason for the trouble themselves (p. 4542): the strain energy is linear when
+the forced mismatches outnumber the thermal ones and quadratic otherwise, and from beta of
+about 1.75 the small cells cross from one regime to the other, so one line in 1/N through all
+cells must fail. Their fit is an
 expansion fitted to their points, which are not printed, so this is a statement about the fit
 formula at its low-temperature end and not about their data.
 
@@ -185,7 +190,8 @@ our grid is 0.2649(13) at beta = 2; the derivative of their fit has its maximum,
 beta = 1.91.
 
 **Entropy.** The integral of the infinite-size energy gives 0.3914 per tile at infinite
-temperature (above the lowest states), against their 0.393(2). The 29-tile cell, where the
+temperature (above the lowest states), against their 0.393(2): consistent, but our number has no error estimate yet (the size
+extrapolation is not clean at low temperature). The 29-tile cell, where the
 answer is known exactly, tests the integration: 0.20946(4) against 0.20942.
 
 **Stiffness at infinite temperature.** K = 0.739(5) from the longest wave of 3,571 tiles, and
@@ -250,7 +256,9 @@ intervals.
 
 ## 10. The width at low temperature, and the question of an ordered phase
 
-Strandburg and Dressel reported an ordered phase of this model below T = 0.5 (beta = 2); Tang
+Strandburg and Dressel reported an ordered phase below T = 0.5 (beta = 2) in a related model
+(by the brain map's notes their energy counts single- and double-arrow violations alike, so
+it is not the four-level model; their paper was not read on the page for this milestone); Tang
 and Jarić found none down to their lowest temperature, with a stiffness that grows as
 exp(2 beta) and stays finite. Their Fig. 22 shows the slope of the width against ln N times
 exp(2 beta) rising to a plateau near 1.1. The plan asked M5 to look.
@@ -259,30 +267,56 @@ exp(2 beta) rising to a plateau near 1.1. The plan asked M5 to look.
 beta = 1.5 and falls below it from 1.75 on; at beta = 3.5 it is zero. The line of the exit
 test failed.
 
-**Why.** The ideal tiling of a cell is itself rough in perpendicular space, and at low
-temperature on a small cell that static roughness is most of what is measured: the 76-tile
-cell holds less than one thermal mismatch from beta = 2.5 on, the 3,571-tile cell 16 at
-beta = 3.5. Subtracting the ideal width, as Tang and Jarić do, removes the static part only
-on average; the fit over five cells then asks cells with no thermal fluctuation to lie on a
-line with cells that have some. The paper does not say which cells entered the fit at each
-temperature.
+**Why.** Tang and Jarić subtract "the corresponding zero-temperature value" of the width
+(p. 4541). We had read this as the width of the ideal tiling of the cell. That is not the
+zero-temperature value. The lowest level of a periodic cell is a set of states joined by
+flips of cost 0, because the two mismatches that the cell forces move freely, and the
+equilibrium width at zero temperature is the average over this set. Both cross-checks of M5 (Independent review; References, note 19) found this and measured
+the average; `zero_temperature.py` repeats it with walks at
+beta = 60, where only cost-0 moves happen. The average W0 exceeds the ideal tiling's width by
+0.0083 on 76 tiles, 0.0008 on 199, 0.0017 on 521, 0.0005 on 1,364 and nothing on 3,571. These
+are small numbers, but at beta = 3 the whole thermal width of a cell is of the same size.
 
-**What the largest cell shows** (analysis made after the test, `low_temperature.log`). With
-the ideal cell's power removed wave by wave, the three longest waves of 3,571 tiles give
-K exp(-2 beta) = 0.216, 0.186, 0.179, 0.189 at beta = 2, 2.5, 3, 3.5. In the units of
-Fig. 22 this is 0.74, 0.86, 0.89, 0.84 against 0.80(5), 1.00(9), 1.10(30), 1.10(40). The
-systematic error is about 20% (the three waves disagree by that much at beta = 3.5).
+**With the right subtraction.** The same widths of the same chains, with W0 subtracted and
+the criterion unchanged, agree with Fig. 22 at all thirteen temperatures: 0.707(2), 0.784(2),
+0.848(3), 0.928(4), 0.950(7), 0.949(15) at beta = 1.75, 2, 2.25, 2.5, 3, 3.5 against
+0.737(35), 0.802(50), 0.930(70), 1.002(90), 1.10(30), 1.10(40). The product rises and levels
+off at 0.93 to 0.95 from beta = 2.5 on, with a systematic error of about 0.03 from the choice
+of cells and weights (the line in ln N is still rejected by chi-square: the small cells are
+not in the asymptotic law). Their figure still rises there, to 1.1, inside errors of 0.3 to
+0.4; they remark on that upward trend against their own prediction (Eq. 5.18). With errors
+25 to 40 times smaller the trend stops at beta = 2.5. That would be a small new result; it
+needs the 9,349-tile cell at beta = 3 and 3.5 before it is claimed. References also compared
+our corrected widths with the points of their Fig. 21 one by one: they agree on all five
+cells, so their fit did use all five. The line of the exit test remains failed as
+committed; this is its second outcome, obtained after a reviewer's finding.
 
-**Conclusion, with its limits.** Down to beta = 2.5 the thermal fluctuations of the longest
-waves are unlocked on cells that hold many mismatches: the stiffness is finite, the same for
-the three longest waves within 8%, and converges with size (at beta = 2: 0.224 on 1,364 tiles,
-0.216 on 3,571). This contradicts an ordered phase setting in at beta = 2. At beta = 3 and 3.5
-the largest cell continues the same exp(2 beta) law, but it holds only 39 and 16 thermal
-mismatches, the smaller cells cannot confirm it, and the estimate rests on a subtraction of
-our own design. For beta of 3 and more the question is therefore open at these sizes, with the
-evidence on the side of Tang and Jarić. Settling it needs cells with N e well above 100 at
-beta = 3.5, that is of the order of 25,000 tiles and more (the next cells of the family have
-9,349 and 24,476), which the compiled sampler can reach.
+**Wave by wave.** The same correction for the power of each wave gives the thermal part of
+the stiffness. On every cell and at every temperature from beta = 2 to 4 the three longest
+waves agree with each other, and K exp(-2 beta) is nearly independent of the temperature at
+fixed size:
+
+| tiles | beta 2 | beta 2.5 | beta 3 | beta 3.5 |
+|---:|---:|---:|---:|---:|
+| 76 | 0.44 | 0.44 | 0.42 | 0.43 |
+| 199 | 0.32 | 0.32 | 0.31 | 0.31 |
+| 521 | 0.25 | 0.24 | 0.25 | 0.25 |
+| 1,364 | 0.224 | 0.205 | 0.209 | 0.215 |
+| 3,571 | 0.216 | 0.187 | 0.180 | 0.187 |
+
+(mean of the three longest waves; errors from 0.002 on the largest cell to 0.1 on the
+smallest at beta = 3.5, `zero_temperature.log`). Fig. 22 corresponds to 0.145 at its plateau.
+
+**Conclusion, with its limits.** In the four-level model the width grows with the size on
+all five cells down to beta = 3.5, at the rate of Tang and Jarić's Fig. 22, and the thermal
+stiffness follows K proportional to exp(2 beta) and falls as the cell grows, where a locked
+phase would show a stiffness growing without bound. No sign of locking up to 3,571 tiles.
+This supports Tang and Jarić for their model. It does not test Strandburg and Dressel, whose
+model is a different one. What remains open: whether the growth is truly logarithmic at
+beta of 3 and more (the wave values have not converged with size: 0.209 to 0.180 between
+1,364 and 3,571 tiles at beta = 3; on cells with one thermal mismatch or fewer the law
+exp(-2 beta) is only the chance of having that mismatch). One run each on 9,349 and 24,476
+tiles would settle it.
 
 ## 11. The odd slow mode, found
 
@@ -303,8 +337,11 @@ So the slow mode is the position of the whole tiling in perpendicular space: the
 lowest states sit at mirrored places on the torus, and to pass from one to the other the
 tiling must cross states of higher energy. This is a statement about exact tables of two
 small cells. On the 76- and 199-tile cells the exit test followed the mean index only: zero
-within errors, with a correlation time that rises to 78 sweeps at beta = 4 on 76 tiles and one
-group of two chains 2 to 3.5 standard errors off (exit-test.md, 3.5).
+within errors except one group of two chains at beta = 4 on 76 tiles (+0.0059). References
+explained it (note 19, C3): the two sets have a mean index of 2.5 +- 1/76, the odd mode
+decays in 95, 241, 744 sweeps at beta = 3, 3.5, 4 on 76 tiles, growing as exp(2 beta), and
+our chains of 10,000 sweeps were 13 such times long. The value is 1.4 true standard errors
+from expectation.
 
 ## 12. The rim of a fixed-outline patch
 
@@ -341,7 +378,8 @@ must be compared ring by ring or in the interior, never as a whole with the bulk
 * Size extrapolation against temperature is a straight line in 1/N that the data reject from
   beta = 1.75 on. Energies at infinite size there are good to about 0.0005, not to the printed
   statistical errors.
-* The low-temperature stiffness comes from an analysis made after the results were seen.
+* The low-temperature stiffness and the agreement with Fig. 22 come from an analysis made
+  after the results were seen and after the Independent review; the committed line failed.
 * The odd quantity was tested on exact tables of 11 and 29 tiles only.
 * Sources not read on the page in this milestone: Strandburg and Dressel (their claim is taken
   from Tang and Jarić's account and the brain map); Wolff 2004 and Sokal's notes (as in M4).

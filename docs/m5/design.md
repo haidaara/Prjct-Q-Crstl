@@ -13,7 +13,7 @@
 | Exit test | `scripts/m5/exit_test.py` | Seven parts, criteria fixed beforehand |
 | Calibration | `scripts/m5/error_tools.py` | The error tools on chains with exact answers |
 | Diagnostics | `scripts/m5/odd_quantity.py`, `scripts/m5/ring_profile.py` | Not pass/fail |
-| After the exit test | `scripts/m5/rerun_untrusted.py`, `scripts/m5/low_temperature.py` | Longer chains for points without a plateau (protocol 2.4); the longest waves with the ideal cell's power taken out (no criterion) |
+| After the exit test | `scripts/m5/rerun_untrusted.py`, `scripts/m5/low_temperature.py`, `scripts/m5/zero_temperature.py` | Longer chains for points without a plateau (protocol 2.4); the longest waves with the ideal cell's power taken out (first attempt); zero-temperature averages over all lowest states and the fits redone with them (after the Independent review) |
 | Tests | `tests/m5/test_fast.py` | 14 unit tests |
 
 ## Choices
