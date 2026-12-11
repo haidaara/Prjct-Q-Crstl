@@ -1,0 +1,30 @@
+{
+ "gate": "G41",
+ "title": "Unit tests on other Python versions in fresh environments (cloud part)",
+ "commit": "3c336473d9fc5bf6052972003deefe1e853855b8",
+ "passed": true,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "Python 3.11.18 (numpy 2.4.6, scipy 1.17.1), fresh clone + venv from requirements.txt",
+   "passed": true,
+   "detail": "289 passed in 2465 s (machine shared with other gates)"
+  },
+  {
+   "name": "Python 3.12.3 (numpy 2.5.5, scipy 1.18.1), fresh clone + venv from requirements.txt",
+   "passed": true,
+   "detail": "289 passed in 246 s"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "the Windows part of G41 was not run: it needs haidar's machine and go-ahead"
+  },
+  {
+   "severity": "S3",
+   "text": "requirements.txt is unpinned: the two venvs got different numpy/scipy versions (2.4.6/1.17.1 vs 2.5.5/1.18.1); the records do not name the versions they ran on"
+  }
+ ],
+ "seconds": 0.0
+}
