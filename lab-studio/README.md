@@ -1,10 +1,15 @@
 # Qcrystal Lab Studio (live lab)
 
-The live lab of the master plan, stages L1 and L2. L1: the tiling drawn live from the M1 core,
+The live lab of the master plan, stages L1 to L3. L1: the tiling drawn live from the M1 core,
 flips by click, and a Monte Carlo microscope that shows every pick, the energy change, the
 acceptance probability, the random number and the outcome, with one sentence saying why.
 L2: the arrows on every edge, vertex index colours, the perpendicular-space (window) panel and
 the diffraction panel, every number from the M2 measures. Lesson: `docs/lab/lesson-L2.md`.
+L3: every Monte Carlo move is made by the project's M4 sampler. Microscope: a decision bar
+filled to p with the random number dropped on it, a Boltzmann curve, the twelve edges of the
+flip, named mismatches. Movie mode (10,000 to 100,000 attempts/s), live curves in sweeps, and
+on the 11- and 29-tile cells a histogram of visited tilings against the exact Boltzmann
+weights. Lesson: `docs/lab/lesson-L3.md`.
 
 ## Start
 
@@ -22,7 +27,8 @@ The demonstration run starts with two flips by hand on the 199-tile cell: the fi
 (two mismatches appear), the second is a neighbouring flip picked because it costs nothing, so
 one mismatch is seen to move on for free. Not every neighbouring flip is free: on the reference
 tiling about 6 in 10 long-short neighbours across a single-arrow edge keep the energy, the rest
-cost 2 more. Then come 3,300 Monte Carlo trials at T = 1.0 and T = 0.4.
+cost 2 more. Then, at T = 2.5 and again at T = 0.4: 300 attempts in the microscope and a movie
+stretch of 12,000 attempts.
 
 ## What you can do
 
@@ -40,13 +46,21 @@ cost 2 more. Then come 3,300 Monte Carlo trials at T = 1.0 and T = 0.4.
   vertex. **Diffraction**: spot area = intensity; M2's four tracked peaks are ringed and listed.
   Both panels say which move their numbers belong to, and update about twice a second while
   the run goes on (needs numpy).
-- Keys: space or n = next step, p = play / pause, u or Ctrl+Z = undo, r or Ctrl+Y = redo.
+- **Movie** speeds show only the kept flips, each at its own attempt number; the frame rate and
+  draw time are shown under the controls. **Arrows**: one per edge (default), each tile's four,
+  or off. **Mismatch names and trails**: where each mismatch has walked.
+- **Histogram** (11- and 29-tile cells): bars = share of sweeps in each tiling (or energy
+  level), white ticks = exact Boltzmann probability; a chi-square test corrected for
+  correlated sweeps. A change of T or a hand flip starts a new count.
+- Keys: space or n = next step, p = play / pause, u or Ctrl+Z = undo, r or Ctrl+Y = redo,
+  a = arrows, ← / → = one move in a replay, ? = the list.
 
 ## For developers
 
-- Engine: `src/lab/session.py`, `src/lab/panels.py`. Formats and requests: `docs/lab/design.md`.
-- Acceptance checks: `node lab-studio/tools/check-lab.cjs` (L1) and `check-l2.cjs` (L2), both
-  need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`.
+- Engine: `src/lab/session.py`, `src/lab/panels.py`, `src/lab/microscope.py`, `src/lab/histogram.py`.
+  Formats and requests: `docs/lab/design.md` (L1), `docs/lab/design-L3.md` (format 3, movie, histogram).
+- Acceptance checks: `node lab-studio/tools/check-lab.cjs` (L1), `check-l2.cjs` (L2) and
+  `check-l3.cjs` (L3; `--only 3` runs one part, `--shots DIR` saves screenshots), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`.
 - `tools/record_demo.py` records the demonstration run; `tools/build_preview.py RUN OUT.html`
   makes a one-file page that replays a run anywhere.
 - `app/geometry.js` is a copy of the learning studio's camera; the learning studio is untouched.
