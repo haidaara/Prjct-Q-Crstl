@@ -1,0 +1,15 @@
+[pass] M2: scripts/m2/exit_test.py runs and every line passes: exit 0; 0 FAIL marks; 90 s
+[pass] M2: reproduces the committed log digit for digit (times masked): 110 lines vs 110 committed; differing 0; first []
+[pass] M3: scripts/m3/exit_test.py runs and every line passes: exit 0; 20 of 20; 131 s
+[pass] M3: reproduces the committed log digit for digit (times masked): 75 lines vs 75 committed; differing 0; first []
+[pass] pilot: scripts/model_choice/small_cells.py runs and every line passes: exit 0; 0 FAIL marks; 346 s
+[pass] M4: scripts/m4/exit_test.py --quick runs and every line passes: exit 0; 96 of 96; 2126 s
+[pass] M5: scripts/m5/exit_test.py 1 2 runs and every line passes: exit 0; 7 of 7; 1536 s
+[pass] M5: reproduces the committed log digit for digit (times masked): 25 of 25 lines found verbatim in the committed full log; e.g. missing []
+[FAIL] M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 3221 s
+[FAIL] M6: reproduces the committed log digit for digit (times masked): 240 lines vs 240 committed; differing 7; first [('        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 8 / 6 / 0'), ('        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 4 / 3 / 0')]
+[pass] M7: scripts/m7/exit_test.py --dry runs and every line passes: exit 0; 39 of 39; 641 s
+[pass] M7: reproduces the committed log digit for digit (times masked): 250 lines vs 250 committed; differing 0; first []
+  finding S2: M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 3221 s (for the Fable thread to weigh)
+  finding S1: M6: reproduces the committed log digit for digit (times masked): 240 lines vs 240 committed; differing 7; first [('        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 0 (for the Fable thread to weigh)
+G39 FAILED: 10 of 12 lines, 2 findings, 8090.1 s

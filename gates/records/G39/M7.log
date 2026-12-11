@@ -1,0 +1,257 @@
+M7 exit test (DRY: a tenth of the runs, pilot seeds)
+
+PART 1. The clean control against M6
+  zero-temperature quench, 521 tiles: stuck above energy 2: M6's sampler 13/40 = 0.325 [0.201, 0.480]; M6's record 164/400; M7's sampler 14/40 = 0.350 [0.221, 0.505]
+  [criterion 1.2] stuck share of the two samplers on 521 tiles agrees (z = +0.24): PASS
+  holding at beta 3.5, 521 tiles, sweeps to energy 2 (median): M6's sampler 125 [105, 188], healed 20/20; M7's sampler 110 [78, 171], healed 20/20; M6's record 125
+  [criterion 1.3] times to heal of the two samplers on 521 tiles have the same distribution (rank test p = 0.818): PASS
+  zero-temperature quench, 1364 tiles: stuck above energy 2: M6's sampler 20/40 = 0.500 [0.352, 0.648]; M6's record 216/400; M7's sampler 20/40 = 0.500 [0.352, 0.648]
+  [criterion 1.2] stuck share of the two samplers on 1364 tiles agrees (z = +0.00): PASS
+  holding at beta 3.5, 1364 tiles, sweeps to energy 2 (median): M6's sampler 325 [280, 454], healed 20/20; M7's sampler 403 [234, 488], healed 20/20; M6's record 346
+  [criterion 1.3] times to heal of the two samplers on 1364 tiles have the same distribution (rank test p = 0.882): PASS
+  cooling (beta 0 to 4 over N sweeps, then zero temperature), 1,364 tiles, healed: M6's sampler 39/40 = 0.975 [0.871, 0.996]; M6's record 389/400; M7's sampler 40/40 = 1.000 [0.912, 1.000]
+  [criterion 1.4] healed share after cooling agrees between the samplers (z = +1.01): PASS
+
+PART 2. What flips cannot change
+  848 runs of the M7 sampler in 99 conditions; the ribbon balance 2 net + exit - entry = D is asserted for every ribbon of every final state
+  [criterion 2.1] energy recounted from nothing equals the running energy: 848 of 848 runs: PASS
+  [criterion 2.1] mismatches counted ribbon by ribbon (own code) equal the energy: 848 of 848 runs: PASS
+  [criterion 2.1] end rungs, crossings and lean sums of every ribbon as at the start: 848 of 848 runs: PASS
+  [criterion 2.1] every closed ribbon has net side = half its lean sum: 848 of 848 runs: PASS
+  [criterion 2.1] every wall vertex still there: 848 of 848 runs: PASS
+  [criterion 2.1] number of tiles as at the start: 848 of 848 runs: PASS
+  [criterion 2.2] pinned regions on a periodic cell leave every ribbon closed and no net side changed: 194 of 194 runs: PASS
+  [criterion 2.3] no final energy below the ribbon bound of its layout, bound unchanged: 848 of 848 runs: PASS
+  small rings listed without flips (docs/m7/logs/rings.log): 5 rings cut from cells, and ring K
+  [criterion 2.4] five rings cut from cells: one height, one flip group, ribbon data the same in every tiling of a group; four-level tilings joined by flips: PASS
+  [criterion 2.4] ring K (decagonal hole in a decagon) has two heights that flips do not join: PASS
+  [criterion 2.5] 29-tile cell, clean and with three obstacles, every state listed: ribbon data the same in all states (4 of 4 systems), lowest energy not below the bound (2 / 2, 2 / 2, 2 / 2, 0 / 0): PASS
+
+PART 3. The table: cooling with every layout
+  layout: tiles, obstacle tiles, vertices; ribbon bound; lowest energy seen (E_ref)
+    clean: 1364 tiles, 0 in the obstacle, 1364 vertices, 0 open and 36 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pore_s: 1329 tiles, 35 in the obstacle, 1342 vertices, 14 open and 26 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 2
+    pore_m: 1222 tiles, 142 in the obstacle, 1248 vertices, 27 open and 18 closed ribbons; bound 0; E_ref 1; start (ideal tiling) energy 2
+    pore_l: 975 tiles, 389 in the obstacle, 1015 vertices, 41 open and 10 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 2
+    pin_s: 1364 tiles, 35 in the obstacle, 1364 vertices, 0 open and 36 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pin_m: 1364 tiles, 142 in the obstacle, 1364 vertices, 0 open and 36 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pin_l: 1364 tiles, 389 in the obstacle, 1364 vertices, 0 open and 36 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pore_4s: 1228 tiles, 136 in the obstacle, 1273 vertices, 49 open and 19 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 1
+    pin_4s: 1364 tiles, 136 in the obstacle, 1364 vertices, 0 open and 36 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pore_ell: 1226 tiles, 138 in the obstacle, 1257 vertices, 32 open and 17 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 2
+    clean_521: 521 tiles, 0 in the obstacle, 521 vertices, 0 open and 23 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    pore_521: 463 tiles, 58 in the obstacle, 478 vertices, 16 open and 12 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 2
+    pin_521: 521 tiles, 58 in the obstacle, 521 vertices, 0 open and 23 closed ribbons; bound 2; E_ref 2; start (ideal tiling) energy 2
+    patch: 1545 tiles, 0 in the obstacle, 1628 vertices, 82 open and 0 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 0
+    patch_pore: 1408 tiles, 137 in the obstacle, 1517 vertices, 109 open and 0 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 0
+    patch_pin: 1545 tiles, 137 in the obstacle, 1628 vertices, 82 open and 0 closed ribbons; bound 0; E_ref 0; start (ideal tiling) energy 0
+  clean, fast: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.10(0.10), bulk 1.90(0.10); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0030(0.0015); W2 0.8353(0.0002); local order 0.6127(0.0000)
+  clean, slow: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.20(0.13), bulk 1.80(0.13); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0064(0.0024); W2 0.8355(0.0001); local order 0.6126(0.0000)
+  pore_s, fast: 10 runs; final energy 3.70(0.75), lowest 1, highest 8; at E_ref 0/10 = 0.000 [0.000, 0.278]
+      mismatches left: wall 0.90(0.41), bulk 2.80(0.49); pairs on one ribbon 1.00(0.39); unpaired 1.70(0.26); open ribbons whose net side changed 1.90(0.35)
+      window excess 0.0897(0.0243); W2 0.8377(0.0015); local order 0.6127(0.0003)
+  pore_s, slow: 10 runs; final energy 2.20(0.63), lowest 0, highest 7; at E_ref 1/10 = 0.100 [0.018, 0.404]
+      mismatches left: wall 0.90(0.48), bulk 1.30(0.30); pairs on one ribbon 0.70(0.30); unpaired 0.80(0.25); open ribbons whose net side changed 1.60(0.27)
+      window excess 0.0611(0.0277); W2 0.8347(0.0008); local order 0.6131(0.0002)
+  pore_m, fast: 10 runs; final energy 2.40(0.45), lowest 1, highest 5; at E_ref 3/10 = 0.300 [0.108, 0.603]
+      mismatches left: wall 0.20(0.13), bulk 2.20(0.47); pairs on one ribbon 0.20(0.13); unpaired 2.00(0.37); open ribbons whose net side changed 0.60(0.31)
+      window excess 0.0249(0.0106); W2 0.8324(0.0006); local order 0.6137(0.0001)
+  pore_m, slow: 10 runs; final energy 1.90(0.38), lowest 1, highest 5; at E_ref 4/10 = 0.400 [0.168, 0.687]
+      mismatches left: wall 0.30(0.21), bulk 1.60(0.27); pairs on one ribbon 0.00(0.00); unpaired 1.90(0.38); open ribbons whose net side changed 0.70(0.30)
+      window excess 0.0063(0.0048); W2 0.8313(0.0004); local order 0.6139(0.0001)
+  pore_l, fast: 10 runs; final energy 0.80(0.25), lowest 0, highest 2; at E_ref 4/10 = 0.400 [0.168, 0.687]
+      mismatches left: wall 0.40(0.16), bulk 0.40(0.16); pairs on one ribbon 0.10(0.10); unpaired 0.60(0.22); open ribbons whose net side changed 1.60(0.16)
+      window excess 0.0140(0.0072); W2 0.8279(0.0006); local order 0.6151(0.0001)
+  pore_l, slow: 10 runs; final energy 0.30(0.21), lowest 0, highest 2; at E_ref 8/10 = 0.800 [0.490, 0.943]
+      mismatches left: wall 0.00(0.00), bulk 0.30(0.21); pairs on one ribbon 0.00(0.00); unpaired 0.30(0.21); open ribbons whose net side changed 1.90(0.10)
+      window excess 0.0073(0.0065); W2 0.8279(0.0008); local order 0.6152(0.0000)
+  pin_s, fast: 10 runs; final energy 4.20(1.17), lowest 2, highest 14; at E_ref 5/10 = 0.500 [0.237, 0.763]
+      mismatches left: wall 0.60(0.27), bulk 3.60(0.99); pairs on one ribbon 1.10(0.59); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0458(0.0212); W2 0.8397(0.0026); local order 0.6120(0.0004)
+  pin_s, slow: 10 runs; final energy 2.80(0.61), lowest 2, highest 8; at E_ref 8/10 = 0.800 [0.490, 0.943]
+      mismatches left: wall 0.40(0.31), bulk 2.40(0.37); pairs on one ribbon 0.40(0.31); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0258(0.0168); W2 0.8369(0.0011); local order 0.6124(0.0002)
+  pin_m, fast: 10 runs; final energy 2.40(0.40), lowest 2, highest 6; at E_ref 9/10 = 0.900 [0.596, 0.982]
+      mismatches left: wall 0.40(0.22), bulk 2.00(0.26); pairs on one ribbon 0.20(0.20); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0126(0.0069); W2 0.8361(0.0007); local order 0.6125(0.0001)
+  pin_m, slow: 10 runs; final energy 2.20(0.20), lowest 2, highest 4; at E_ref 9/10 = 0.900 [0.596, 0.982]
+      mismatches left: wall 0.30(0.15), bulk 1.90(0.18); pairs on one ribbon 0.10(0.10); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0141(0.0048); W2 0.8359(0.0003); local order 0.6125(0.0001)
+  pin_l, fast: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.60(0.22), bulk 1.40(0.22); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0075(0.0027); W2 0.8352(0.0002); local order 0.6126(0.0000)
+  pin_l, slow: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.50(0.22), bulk 1.50(0.22); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0049(0.0025); W2 0.8351(0.0002); local order 0.6127(0.0000)
+  pore_4s, fast: 10 runs; final energy 0.30(0.15), lowest 0, highest 1; at E_ref 7/10 = 0.700 [0.397, 0.892]
+      mismatches left: wall 0.20(0.13), bulk 0.10(0.10); pairs on one ribbon 0.00(0.00); unpaired 0.30(0.15); open ribbons whose net side changed 1.30(0.15)
+      window excess 0.0181(0.0083); W2 0.8339(0.0007); local order 0.6137(0.0001)
+  pore_4s, slow: 10 runs; final energy 0.30(0.15), lowest 0, highest 1; at E_ref 7/10 = 0.700 [0.397, 0.892]
+      mismatches left: wall 0.20(0.13), bulk 0.10(0.10); pairs on one ribbon 0.00(0.00); unpaired 0.30(0.15); open ribbons whose net side changed 1.30(0.15)
+      window excess 0.0442(0.0071); W2 0.8341(0.0006); local order 0.6137(0.0001)
+  pin_4s, fast: 10 runs; final energy 2.80(0.44), lowest 2, highest 6; at E_ref 7/10 = 0.700 [0.397, 0.892]
+      mismatches left: wall 1.40(0.22), bulk 1.40(0.43); pairs on one ribbon 0.40(0.22); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0150(0.0080); W2 0.8362(0.0008); local order 0.6125(0.0001)
+  pin_4s, slow: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 1.10(0.10), bulk 0.90(0.10); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess -0.0007(0.0008); W2 0.8351(0.0001); local order 0.6127(0.0000)
+  pore_ell, fast: 10 runs; final energy 1.40(0.50), lowest 0, highest 4; at E_ref 5/10 = 0.500 [0.237, 0.763]
+      mismatches left: wall 0.20(0.13), bulk 1.20(0.44); pairs on one ribbon 0.00(0.00); unpaired 1.40(0.50); open ribbons whose net side changed 2.80(0.47)
+      window excess 0.0287(0.0123); W2 0.8333(0.0008); local order 0.6135(0.0002)
+  pore_ell, slow: 10 runs; final energy 0.20(0.20), lowest 0, highest 2; at E_ref 9/10 = 0.900 [0.596, 0.982]
+      mismatches left: wall 0.00(0.00), bulk 0.20(0.20); pairs on one ribbon 0.00(0.00); unpaired 0.20(0.20); open ribbons whose net side changed 2.00(0.00)
+      window excess 0.0006(0.0047); W2 0.8313(0.0004); local order 0.6138(0.0000)
+  clean_521, fast: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.50(0.17), bulk 1.50(0.17); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0055(0.0044); W2 0.8348(0.0004); local order 0.6125(0.0001)
+  clean_521, slow: 10 runs; final energy 2.40(0.40), lowest 2, highest 6; at E_ref 9/10 = 0.900 [0.596, 0.982]
+      mismatches left: wall 0.60(0.22), bulk 1.80(0.29); pairs on one ribbon 0.20(0.20); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0113(0.0075); W2 0.8377(0.0021); local order 0.6119(0.0004)
+  pore_521, fast: 10 runs; final energy 1.30(0.37), lowest 0, highest 3; at E_ref 3/10 = 0.300 [0.108, 0.603]
+      mismatches left: wall 0.40(0.22), bulk 0.90(0.23); pairs on one ribbon 0.20(0.13); unpaired 0.90(0.23); open ribbons whose net side changed 2.10(0.23)
+      window excess 0.0547(0.0189); W2 0.8335(0.0019); local order 0.6131(0.0005)
+  pore_521, slow: 10 runs; final energy 1.30(0.21), lowest 1, highest 3; at E_ref 0/10 = 0.000 [0.000, 0.278]
+      mismatches left: wall 0.10(0.10), bulk 1.20(0.20); pairs on one ribbon 0.00(0.00); unpaired 1.30(0.21); open ribbons whose net side changed 1.70(0.37)
+      window excess 0.0458(0.0152); W2 0.8322(0.0019); local order 0.6133(0.0004)
+  pin_521, fast: 10 runs; final energy 2.00(0.00), lowest 2, highest 2; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.30(0.15), bulk 1.70(0.15); pairs on one ribbon 0.00(0.00); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0090(0.0046); W2 0.8350(0.0004); local order 0.6124(0.0001)
+  pin_521, slow: 10 runs; final energy 2.20(0.20), lowest 2, highest 4; at E_ref 9/10 = 0.900 [0.596, 0.982]
+      mismatches left: wall 0.30(0.30), bulk 1.90(0.10); pairs on one ribbon 0.10(0.10); unpaired 2.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess 0.0132(0.0112); W2 0.8349(0.0007); local order 0.6124(0.0002)
+  patch, fast: 10 runs; final energy 0.20(0.13), lowest 0, highest 1; at E_ref 8/10 = 0.800 [0.490, 0.943]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.20(0.13); pairs on one ribbon 0.00(0.00); unpaired 0.20(0.13); open ribbons whose net side changed 0.20(0.13)
+      window excess -0.0077(0.0067); W2 0.8308(0.0001); local order 0.6146(0.0000)
+  patch, slow: 10 runs; final energy 0.50(0.17), lowest 0, highest 1; at E_ref 5/10 = 0.500 [0.237, 0.763]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.50(0.17); pairs on one ribbon 0.00(0.00); unpaired 0.50(0.17); open ribbons whose net side changed 0.50(0.17)
+      window excess 0.0034(0.0086); W2 0.8311(0.0001); local order 0.6146(0.0000)
+  patch_pore, fast: 10 runs; final energy 0.50(0.31), lowest 0, highest 3; at E_ref 7/10 = 0.700 [0.397, 0.892]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.50(0.31); pairs on one ribbon 0.10(0.10); unpaired 0.30(0.15); open ribbons whose net side changed 0.30(0.15)
+      window excess -0.0001(0.0062); W2 0.8323(0.0005); local order 0.6145(0.0000)
+  patch_pore, slow: 10 runs; final energy 0.00(0.00), lowest 0, highest 0; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.00(0.00); pairs on one ribbon 0.00(0.00); unpaired 0.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess -0.0116(0.0025); W2 0.8314(0.0001); local order 0.6145(0.0000)
+  patch_pin, fast: 10 runs; final energy 0.00(0.00), lowest 0, highest 0; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.00(0.00); pairs on one ribbon 0.00(0.00); unpaired 0.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess -0.0167(0.0003); W2 0.8307(0.0000); local order 0.6146(0.0000)
+  patch_pin, slow: 10 runs; final energy 0.00(0.00), lowest 0, highest 0; at E_ref 10/10 = 1.000 [0.722, 1.000]
+      mismatches left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.00(0.00); pairs on one ribbon 0.00(0.00); unpaired 0.00(0.00); open ribbons whose net side changed 0.00(0.00)
+      window excess -0.0165(0.0004); W2 0.8307(0.0000); local order 0.6146(0.0000)
+  [criterion 3.1] table complete: 13 obstacle layouts (3 or more asked), 3 controls, two schedules, 10 or more seeds each, every number with its error: PASS
+  [criterion 3.2] the clean row of the table agrees with part 1's cooling runs (other seeds; z = +0.00): PASS
+  [criterion 3.3] pinned regions on cells: lowest energy stays 2 ({'pin_s': 2, 'pin_m': 2, 'pin_l': 2, 'pin_4s': 2, 'pin_521': 2}): PASS
+  [criterion 3.4] pores on cells: lowest energy seen is below 2 ({'pore_s': 0, 'pore_m': 1, 'pore_l': 0, 'pore_4s': 0, 'pore_ell': 0, 'pore_521': 0}): PASS
+  [criterion 3.5] the slower schedule never ends higher than the faster one by more than three standard errors (layouts where it does: none): PASS
+
+PART 4. Equilibrium near walls (mismatches per shared edge)
+  clean, beta 2.0: mean energy hot start 66.90(0.45), ideal start 66.01(0.48) (z = +1.37); second half minus first half 0.42(0.62)
+      per shared edge: wall 0.02366(0.00021), bulk 0.02448(0.00013); wall over bulk 0.967(0.008)
+  [criterion 4.1] clean, beta 2.0: hot and ideal starts give the same mean energy (z = +1.37): PASS
+  clean, beta 3.0: mean energy hot start 15.08(0.27), ideal start 14.98(0.41) (z = +0.19); second half minus first half -0.30(0.44)
+      per shared edge: wall 0.00560(0.00017), bulk 0.00549(0.00009); wall over bulk 1.020(0.030)
+  [criterion 4.1] clean, beta 3.0: hot and ideal starts give the same mean energy (z = +0.19): PASS
+  clean, beta 4.0: mean energy hot start 4.15(0.13), ideal start 4.08(0.05) (z = +0.54); second half minus first half 0.28(0.13)
+      per shared edge: wall 0.00154(0.00010), bulk 0.00150(0.00003); wall over bulk 1.026(0.074)
+  pore_s, beta 2.0: mean energy hot start 65.60(0.81), ideal start 64.10(0.37) (z = +1.67); second half minus first half -1.12(0.53)
+      per shared edge: wall 0.02504(0.00061), bulk 0.02450(0.00018); wall over bulk 1.022(0.022)
+  [criterion 4.1] pore_s, beta 2.0: hot and ideal starts give the same mean energy (z = +1.67): PASS
+  pore_s, beta 3.0: mean energy hot start 15.10(0.60), ideal start 15.18(0.18) (z = -0.12); second half minus first half -0.21(0.38)
+      per shared edge: wall 0.00671(0.00037), bulk 0.00568(0.00011); wall over bulk 1.183(0.067)
+  [criterion 4.1] pore_s, beta 3.0: hot and ideal starts give the same mean energy (z = -0.12): PASS
+  pore_s, beta 4.0: mean energy hot start 5.15(0.77), ideal start 3.98(0.20) (z = +1.46); second half minus first half 0.03(0.21)
+      per shared edge: wall 0.00460(0.00195), bulk 0.00159(0.00009); wall over bulk 2.616(0.876)
+  pore_m, beta 2.0: mean energy hot start 58.64(0.64), ideal start 59.11(0.34) (z = -0.65); second half minus first half 0.06(0.68)
+      per shared edge: wall 0.02160(0.00041), bulk 0.02462(0.00016); wall over bulk 0.878(0.018)
+  [criterion 4.1] pore_m, beta 2.0: hot and ideal starts give the same mean energy (z = -0.65): PASS
+  pore_m, beta 3.0: mean energy hot start 14.41(0.16), ideal start 13.93(0.05) (z = +2.81); second half minus first half 0.36(0.41)
+      per shared edge: wall 0.00587(0.00017), bulk 0.00586(0.00005); wall over bulk 1.001(0.028)
+  [criterion 4.1] pore_m, beta 3.0: hot and ideal starts give the same mean energy (z = +2.81): PASS
+  pore_m, beta 4.0: mean energy hot start 3.63(0.19), ideal start 4.05(0.56) (z = -0.72); second half minus first half 0.35(0.15)
+      per shared edge: wall 0.00184(0.00018), bulk 0.00157(0.00012); wall over bulk 1.180(0.081)
+  pore_l, beta 2.0: mean energy hot start 46.68(0.25), ideal start 45.66(0.53) (z = +1.75); second half minus first half 0.33(0.53)
+      per shared edge: wall 0.02439(0.00038), bulk 0.02415(0.00016); wall over bulk 1.010(0.014)
+  [criterion 4.1] pore_l, beta 2.0: hot and ideal starts give the same mean energy (z = +1.75): PASS
+  pore_l, beta 3.0: mean energy hot start 11.12(0.16), ideal start 11.26(0.17) (z = -0.62); second half minus first half -0.09(0.24)
+      per shared edge: wall 0.00682(0.00011), bulk 0.00567(0.00007); wall over bulk 1.205(0.026)
+  [criterion 4.1] pore_l, beta 3.0: hot and ideal starts give the same mean energy (z = -0.62): PASS
+  pore_l, beta 4.0: mean energy hot start 2.82(0.10), ideal start 2.87(0.19) (z = -0.24); second half minus first half 0.00(0.13)
+      per shared edge: wall 0.00187(0.00006), bulk 0.00142(0.00006); wall over bulk 1.330(0.053)
+  pin_m, beta 2.0: mean energy hot start 57.88(0.29), ideal start 57.07(0.30) (z = +1.92); second half minus first half -0.02(0.65)
+      per shared edge: wall 0.01177(0.00018), bulk 0.02266(0.00010); wall over bulk 0.519(0.008)
+  [criterion 4.1] pin_m, beta 2.0: hot and ideal starts give the same mean energy (z = +1.92): PASS
+  pin_m, beta 3.0: mean energy hot start 12.51(0.18), ideal start 12.98(0.22) (z = -1.64); second half minus first half 0.30(0.24)
+      per shared edge: wall 0.00228(0.00008), bulk 0.00508(0.00006); wall over bulk 0.449(0.015)
+  [criterion 4.1] pin_m, beta 3.0: hot and ideal starts give the same mean energy (z = -1.64): PASS
+  pin_m, beta 4.0: mean energy hot start 3.67(0.10), ideal start 3.46(0.06) (z = +1.88); second half minus first half 0.04(0.14)
+      per shared edge: wall 0.00061(0.00005), bulk 0.00143(0.00002); wall over bulk 0.427(0.035)
+  patch, beta 2.0: mean energy hot start 73.28(0.54), ideal start 72.49(0.76) (z = +0.85); second half minus first half -0.41(0.62)
+      per shared edge: wall 0.02488(0.00029), rim 0.02273(0.00021), bulk 0.02449(0.00015); wall over bulk 1.016(0.008); rim over bulk 0.928(0.009)
+  [criterion 4.1] patch, beta 2.0: hot and ideal starts give the same mean energy (z = +0.85): PASS
+  patch, beta 3.0: mean energy hot start 18.65(0.05), ideal start 18.24(0.13) (z = +2.91); second half minus first half 0.43(0.55)
+      per shared edge: wall 0.00531(0.00012), rim 0.00666(0.00006), bulk 0.00615(0.00007); wall over bulk 0.866(0.026); rim over bulk 1.084(0.019)
+  [criterion 4.1] patch, beta 3.0: hot and ideal starts give the same mean energy (z = +2.91): PASS
+  patch, beta 4.0: mean energy hot start 5.31(0.11), ideal start 4.94(0.25) (z = +1.34); second half minus first half -0.10(0.22)
+      per shared edge: wall 0.00114(0.00006), rim 0.00219(0.00004), bulk 0.00169(0.00006); wall over bulk 0.679(0.034); rim over bulk 1.313(0.056)
+  patch_pore, beta 2.0: mean energy hot start 64.09(0.34), ideal start 63.57(0.27) (z = +1.18); second half minus first half -0.05(0.39)
+      per shared edge: wall 0.02186(0.00032), rim 0.02221(0.00020), bulk 0.02412(0.00008); wall over bulk 0.907(0.015); rim over bulk 0.921(0.007)
+  [criterion 4.1] patch_pore, beta 2.0: hot and ideal starts give the same mean energy (z = +1.18): PASS
+  patch_pore, beta 3.0: mean energy hot start 17.10(0.33), ideal start 17.49(0.18) (z = -1.03); second half minus first half 0.09(0.34)
+      per shared edge: wall 0.00574(0.00004), rim 0.00696(0.00015), bulk 0.00630(0.00008); wall over bulk 0.911(0.015); rim over bulk 1.104(0.023)
+  [criterion 4.1] patch_pore, beta 3.0: hot and ideal starts give the same mean energy (z = -1.03): PASS
+  patch_pore, beta 4.0: mean energy hot start 4.97(0.20), ideal start 5.37(0.14) (z = -1.62); second half minus first half 0.22(0.26)
+      per shared edge: wall 0.00164(0.00006), rim 0.00219(0.00006), bulk 0.00186(0.00005); wall over bulk 0.882(0.037); rim over bulk 1.175(0.024)
+  like for like: (wall zone over bulk) with the obstacle, divided by the same ratio for the same zone of the clean cell (disc of radius 6 on 1,364 tiles)
+    pin_m, beta 2.0: 0.537(0.009)
+  [criterion 4.2] pinned region, beta 2.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.537(0.009)): PASS
+    pin_m, beta 3.0: 0.440(0.020)
+  [criterion 4.2] pinned region, beta 3.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.440(0.020)): PASS
+    pin_m, beta 4.0: 0.416(0.045)
+    pore_m, beta 2.0: 0.908(0.020)
+    pore_m, beta 3.0: 0.981(0.040)
+    pore_m, beta 4.0: 1.150(0.114)
+  (beta 4 is reported without a criterion: the slow modes of M4 to M6 are longer than these runs)
+
+PART 5. Damage round the obstacle, then annealing
+  clean: start energy 2; damaged vertices 385; energy after damage 177.4(4.7); final 2.00(0.00); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (2) 10/10 = 1.000 [0.722, 1.000]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.20(0.13), bulk 1.80(0.13); window excess 0.0101(0.0037)
+  pore_s: start energy 2; damaged vertices 178; energy after damage 84.0(2.6); final 1.50(0.17); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (0) 0/10 = 0.000 [0.000, 0.278]
+      below the start energy: 5 runs, of which 5 with a net side changed on an open ribbon; left: wall 0.00(0.00), bulk 1.50(0.17); window excess 0.0152(0.0037)
+  pore_m: start energy 2; damaged vertices 283; energy after damage 120.9(4.6); final 2.10(0.35); back at or below the start 9/10 = 0.900 [0.596, 0.982]; at E_ref (1) 2/10 = 0.200 [0.057, 0.510]
+      below the start energy: 2 runs, of which 2 with a net side changed on an open ribbon; left: wall 0.30(0.30), bulk 1.80(0.13); window excess 0.0147(0.0081)
+  pore_l: start energy 2; damaged vertices 424; energy after damage 169.5(2.5); final 0.90(0.31); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (0) 5/10 = 0.500 [0.237, 0.763]
+      below the start energy: 6 runs, of which 6 with a net side changed on an open ribbon; left: wall 0.20(0.13), bulk 0.70(0.26); window excess 0.0242(0.0078)
+  pin_s: start energy 2; damaged vertices 200; energy after damage 81.6(2.3); final 2.00(0.00); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (2) 10/10 = 1.000 [0.722, 1.000]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.30(0.21), bulk 1.70(0.21); window excess 0.0050(0.0020)
+  pin_m: start energy 2; damaged vertices 385; energy after damage 126.0(3.5); final 2.60(0.60); back at or below the start 9/10 = 0.900 [0.596, 0.982]; at E_ref (2) 9/10 = 0.900 [0.596, 0.982]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.30(0.21), bulk 2.30(0.42); window excess 0.0114(0.0081)
+  pin_l: start energy 2; damaged vertices 644; energy after damage 177.6(3.8); final 3.00(0.45); back at or below the start 6/10 = 0.600 [0.313, 0.832]; at E_ref (2) 6/10 = 0.600 [0.313, 0.832]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.60(0.22), bulk 2.40(0.40); window excess 0.0238(0.0056)
+  pore_4s: start energy 1; damaged vertices 673; energy after damage 278.0(5.8); final 0.60(0.22); back at or below the start 9/10 = 0.900 [0.596, 0.982]; at E_ref (0) 5/10 = 0.500 [0.237, 0.763]
+      below the start energy: 5 runs, of which 5 with a net side changed on an open ribbon; left: wall 0.30(0.15), bulk 0.30(0.15); window excess 0.0263(0.0106)
+  pin_4s: start energy 2; damaged vertices 764; energy after damage 292.4(6.0); final 3.40(1.03); back at or below the start 8/10 = 0.800 [0.490, 0.943]; at E_ref (2) 8/10 = 0.800 [0.490, 0.943]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 1.80(0.49), bulk 1.60(0.60); window excess 0.0152(0.0104)
+  pore_ell: start energy 2; damaged vertices 326; energy after damage 134.5(3.1); final 0.20(0.20); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (0) 9/10 = 0.900 [0.596, 0.982]
+      below the start energy: 9 runs, of which 9 with a net side changed on an open ribbon; left: wall 0.10(0.10), bulk 0.10(0.10); window excess -0.0025(0.0016)
+  patch: start energy 0; damaged vertices 379; energy after damage 174.6(4.9); final 0.30(0.15); back at or below the start 7/10 = 0.700 [0.397, 0.892]; at E_ref (0) 7/10 = 0.700 [0.397, 0.892]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.30(0.15); window excess -0.0096(0.0037)
+  patch_pore: start energy 0; damaged vertices 281; energy after damage 112.7(2.0); final 0.20(0.13); back at or below the start 8/10 = 0.800 [0.490, 0.943]; at E_ref (0) 8/10 = 0.800 [0.490, 0.943]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.20(0.13); window excess -0.0017(0.0017)
+  patch_pin: start energy 0; damaged vertices 379; energy after damage 124.0(3.0); final 0.00(0.00); back at or below the start 10/10 = 1.000 [0.722, 1.000]; at E_ref (0) 10/10 = 1.000 [0.722, 1.000]
+      below the start energy: 0 runs, of which 0 with a net side changed on an open ribbon; left: wall 0.00(0.00), rim 0.00(0.00), bulk 0.00(0.00); window excess -0.0160(0.0004)
+  [criterion 5.1] clean control: damage in a disc heals back to energy 2 (10 of 10 runs; 95% asked): PASS
+
+PART 6. Holding at beta 3.5 from a hot start: sweeps until an energy is first reached
+  clean (E_ref 2): energy 4: 228 [204, 443], reached 10/10; energy 2: 367 [209, 525], reached 10/10
+  pore_s (E_ref 0): energy 4: 340 [187, 916], reached 10/10; energy 2: 920 [310, 2542], reached 10/10; energy 0: not reached [10680, not reached], reached 2/10
+  pore_m (E_ref 1): energy 4: 654 [376, 1388], reached 10/10; energy 2: 1344 [953, 2080], reached 10/10; energy 1: 1363 [956, 5028], reached 10/10
+  pore_l (E_ref 0): energy 4: 201 [145, 519], reached 10/10; energy 2: 299 [229, 1291], reached 10/10; energy 0: 843 [287, 2436], reached 10/10
+  pin_s (E_ref 2): energy 4: 923 [252, 2764], reached 9/10; energy 2: 1498 [349, 6579], reached 9/10
+  pin_m (E_ref 2): energy 4: 752 [153, 1179], reached 10/10; energy 2: 803 [246, 1314], reached 10/10
+  pin_l (E_ref 2): energy 4: 194 [132, 273], reached 10/10; energy 2: 291 [141, 451], reached 10/10
+  [criterion 6.1] clean control: time to energy 2 has the same distribution as in part 1 (other seeds; rank test p = 0.947): PASS
+
+CRITERIA: 39 of 39 passed
