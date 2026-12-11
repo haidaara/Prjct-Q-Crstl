@@ -166,3 +166,168 @@ to energy 4, to 2 and to E_ref.
 `python scripts/m7/exit_test.py`. The exit test must not be started while production runs.
 The exit test passes when every line marked [criterion] passes. A failed line stays failed;
 a criterion is not changed after its result is seen, except by an amendment in Section 4.
+
+## 3. Record (11 December 2026)
+
+Production: 9,072 runs (1,600 with M6's sampler, 7,472 with M7's) in 104 conditions, 5.8
+core-hours, from protocol commit 3921a46. Log: `docs/m7/logs/exit_test.log`; numbers:
+`docs/m7/logs/results.json`; figures: `docs/m7/figures/`.
+
+**Exit test: 42 of 42 criterion lines pass as committed. No amendment.**
+
+### 3.1 The clean control reproduces M6 (part 1)
+
+* M6's code gives M6's counts again, run for run: 164 and 216 stuck quenches of 400 on 521
+  and 1,364 tiles, 389 of 400 healed after cooling.
+* M7's sampler on the clean layouts, other seeds: stuck 154/400 and 208/400 (z = -0.7 and
+  -0.6); healed after cooling 388/400 (z = -0.2).
+* Holding at beta 3.5, median sweeps to energy 2: 521 tiles 117 [102, 126] against M6's 125
+  [110, 139], rank test p = 0.062; 1,364 tiles 409 [358, 450] against 346 [316, 390],
+  p = 0.044. Both lines pass at the committed level, both are close to it, and the medians
+  differ in opposite directions. See 3.8 for the check made afterwards.
+
+### 3.2 What flips cannot change (part 2)
+
+* All six checks hold in all 7,472 runs of the M7 sampler; the ribbon balance held for
+  every ribbon of every final state.
+* 1,796 runs with pinned regions on a cell: every ribbon closed, no net side changed.
+* No run ended below the ribbon bound.
+* Listings: rings A to E one height and one flip group each; ring K two heights, two flip
+  groups; the 29-tile cell with obstacles as in the research note.
+
+### 3.3 The table (part 3): cooling from a hot start, 100 runs per cell
+
+E_ref is the lowest energy seen; "at E_ref" counts runs of 100. Energies are means with
+standard errors. Fast: beta 0 to 4 over N sweeps. Slow: beta 0 to 8 over 4 N sweeps.
+
+| Layout | Tiles in obstacle | Bound | E_ref | Fast: energy | Fast: at E_ref | Slow: energy | Slow: at E_ref |
+|---|---|---|---|---|---|---|---|
+| clean cell, 1,364 tiles | 0 | 2 | 2 | 2.04(3) | 98 | 2.06(4) | 98 |
+| pore, radius 3 | 35 | 0 | 0 | 2.99(21) | 5 | 1.60(14) | 23 |
+| pore, radius 6 | 142 | 0 | 1 | 2.21(16) | 40 | 1.72(10) | 52 |
+| pore, radius 10 | 389 | 0 | 0 | 0.63(11) | 64 | 0.21(6) | 88 |
+| pinned, radius 3 | 35 | 2 | 2 | 3.48(25) | 58 | 2.38(8) | 82 |
+| pinned, radius 6 | 142 | 2 | 2 | 2.64(18) | 85 | 2.06(3) | 97 |
+| pinned, radius 10 | 389 | 2 | 2 | 2.24(8) | 91 | 2.02(2) | 99 |
+| four pores, radius 3 | 136 | 0 | 0 | 0.46(11) | 73 | 0.15(4) | 86 |
+| four pinned, radius 3 | 136 | 2 | 2 | 2.16(5) | 92 | 2.22(6) | 89 |
+| elliptical pore | 138 | 0 | 0 | 2.09(23) | 40 | 0.83(13) | 68 |
+| clean cell, 521 tiles | 0 | 2 | 2 | 2.12(6) | 96 | 2.04(3) | 98 |
+| pore, 521 tiles | 58 | 0 | 0 | 1.31(9) | 11 | 1.03(7) | 20 |
+| pinned, 521 tiles | 58 | 2 | 2 | 2.50(10) | 77 | 2.12(6) | 95 |
+| open patch, 1,545 tiles | 0 | 0 | 0 | 0.76(12) | 52 | 0.19(4) | 81 |
+| open patch with pore | 137 | 0 | 0 | 0.55(9) | 67 | 0.06(2) | 94 |
+| open patch with pinned region | 137 | 0 | 0 | 0.10(3) | 91 | 0.06(2) | 94 |
+
+What the table shows:
+
+1. **A pinned region never lowers the energy below 2 and slows healing; the smaller the
+   region, the more.** After the fast schedule 58, 85, 91 of 100 runs are healed with
+   radius 3, 6, 10, against 98 without obstacle. The slow schedule repairs most of it (82,
+   97, 99).
+2. **A pore lowers the lowest energy** (to 0, or to 1 for radius 6) because the forced
+   mismatches of the cell can leave through the wall, as the balance law says. In every run
+   that ended below its starting energy an open ribbon had changed its net side.
+3. **But a pore does not make the lowest energy easy to reach.** With the small pore only 5
+   (fast) and 23 (slow) of 100 runs reach it; most stop at 1 or 2. A large pore (88 of 100)
+   or four small ones (86) do much better: more wall means more ribbons cut open.
+4. **Radius 6 never reached energy 0** in 300 zero-temperature endings and 100 holding runs, although
+   the ribbon bound is 0. Whether 1 is its true lowest energy is open (Section 3.9).
+5. The slower schedule ended lower than or level with the faster in every layout (largest
+   difference the other way: +0.7 standard errors, four pinned regions).
+6. An open patch behaves like a cell with a very large pore: lowest energy 0, reached by
+   81 to 94 of 100 runs on the slow schedule.
+
+Other columns (log): the window excess and W2 of the final states change little (W2 0.827 to
+0.836). The local order map does not tell the layouts apart (0.6123 to 0.6151): at one or
+two mismatches per thousand tiles the Bragg peaks do not see the difference. It is kept for
+M8 and M9, where disorder is larger.
+
+### 3.4 Equilibrium near walls (part 4)
+
+* Hot and ideal starts agree at beta 2 and 3 in all seven layouts (largest z: +2.97, patch
+  with pore at beta 2; 14 lines, one this large is not surprising but is noted).
+* **Next to pinned tiles there are half as many mismatches** as in the same zone without
+  them: 0.530(6) at beta 2, 0.501(14) at beta 3, 0.40(3) at beta 4. The effect fades over
+  about five edge lengths (figure `mismatches_by_distance.png`).
+* **Next to a pore wall the density is close to that of the bulk**: 0.892(7) at beta 2,
+  1.05(3) at beta 3, 1.10(6) at beta 4, like for like. No depletion like that of the pinned
+  region, and at most a weak gathering at low temperature.
+* At the open rim of the patch the raw ratio to the bulk rises on cooling: 0.927(3),
+  1.09(1), 1.31(2) at beta 2, 3, 4. This ratio is not like for like (no clean partner for a
+  rim), so its size is uncertain; its trend with temperature is not.
+* Beta 4 (no criterion): hot and ideal starts agree within errors in every layout (largest
+  z: -1.4); the small pore has one hot-start run far from the rest (4.56(67) against
+  3.76(17)). No sign in the energy of a slow mode on the scale of these runs.
+
+### 3.5 Damage round the obstacle, then annealing (part 5)
+
+* Clean control: 97 of 100 runs back at energy 2.
+* Pinned regions: 90, 98, 84 of 100 back at 2 (radius 3, 6, 10); four pinned regions 82.
+* Pores: 90 to 95 of 100 back at or below the starting energy 2, and 48, 52, 79 runs
+  (radius 3, 6, 10) end **below** it. All of those have a net side changed on an open
+  ribbon. This must be so: the start has two unpaired mismatches and no pairs, so fewer
+  mismatches needs a smaller net side, which only a wall arrow turning over can give.
+* Damage next to a pore therefore often leaves the tiling with fewer mismatches than the
+  ideal start had. "Healed" has to be defined against E_ref, not against the start.
+
+### 3.6 Holding at beta 3.5 (part 6), 1,364 tiles, median sweeps
+
+| Layout | to energy 4 | to energy 2 | to E_ref below 2 |
+|---|---|---|---|
+| clean | 273 [242, 304] | 393 [324, 492] | |
+| pore, radius 3 | 652 [425, 1067] | 1,269 [852, 2152] | energy 0: 48 of 100 reached in 8 N sweeps |
+| pore, radius 6 | 1,089 [636, 1357] | 1,744 [1294, 2252] | energy 1: 2,373 [2034, 2773] |
+| pore, radius 10 | 260 [230, 311] | 457 [340, 645] | energy 0: 1,560 [1182, 1892] |
+| pinned, radius 3 | 1,180 [840, 2327] | 3,383 [2886, 3888], 94 of 100 | |
+| pinned, radius 6 | 908 [761, 1102] | 1,163 [915, 1368] | |
+| pinned, radius 10 | 210 [171, 267] | 350 [291, 485] | |
+
+Small and medium obstacles slow the descent to two mismatches by a factor of 3 to 9; the
+largest ones do not. A sweep is N attempts with N the number of vertices of the layout, so
+the large layouts also have fewer free tiles.
+
+### 3.7 What was not found
+
+* No run, no listing and no small ring showed a four-level tiling that flips cannot reach.
+* No effect of the obstacle on the half-turn slow mode could be seen in the energy on 1,364
+  tiles; the exact 29-tile cell shows that it exists in principle (energy autocorrelation
+  time 4.1 against 1.3 sweeps with a three-tile pore at beta 4).
+
+### 3.8 One check made after the fact (not part of the protocol)
+
+Because criterion 1.3 passed close to its level on both sizes, the comparison of holding
+times was repeated with 1,000 new runs per sampler and size (`scripts/m7/after_the_fact.py`,
+seeds `m7/after/...`, log `docs/m7/logs/after_the_fact.log`):
+
+| Tiles | M6's sampler, median | M7's sampler, median | Means | Rank test |
+|---|---|---|---|---|
+| 521 | 114 [109, 119] | 114 [109, 119] | 180.4(5.5), 177.3(5.4) | p = 0.52 |
+| 1,364 | 379 [361, 391] | 376 [361, 395] | 438.2(7.6), 438.5(7.4) | p = 0.79 |
+
+The two samplers agree. The two low p values were chance. A by-product: M6's published
+median of 346 [316, 390] sweeps on 1,364 tiles (200 runs) sits in the low part of its own
+interval; 1,000 runs give 379 [361, 391].
+
+### 3.9 Open points for the reviewers
+
+1. **Lowest energy with the radius-6 pore.** Bound 0, lowest seen 1 in 400 runs, while the
+   radius-3 and radius-10 pores reach 0. Either 1 is the true minimum (then the ribbon bound
+   is not sharp and something beyond it is conserved or blocked) or 0 is merely hard to
+   reach. A listing is out of reach at 1,222 tiles; a pore of the same kind in a small cell
+   could decide it.
+2. **Wall labels, criterion 2.1 line 5.** A wall vertex can never flip, so this check can
+   only fail through a fault of the code. It is a guard, not evidence about physics.
+3. **Normaliser of densities.** Mismatches per *shared edge of the start state*; only the
+   like-for-like ratios (pinned or pore zone against the same zone of the clean cell) are
+   used for claims. The rim of the patch has no such partner.
+4. **Sources not read on the page**: Socolar, Lubensky and Steinhardt 1986, Jeong and
+   Steinhardt 1993 and the supplement of Wang et al. as text extracts; two background items
+   only through a web reader (research note Section 1).
+5. **Scope.** One model (four levels), one damage protocol, obstacles cut from the ideal
+   tiling, sizes 521 and 1,364 tiles and one patch. Nothing here is a statement about growth.
+
+## 4. Amendments
+
+None. The one change to a criterion (4.2, like for like) was made after the dry run on pilot
+seeds and before the protocol commit; it is described in Section 1, item 6.
