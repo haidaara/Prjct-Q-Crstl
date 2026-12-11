@@ -33,6 +33,18 @@ Protocol, fixed before the record run (this file was committed first):
   correct tool fails that less than 1 time in 100), a line without a plateau says so, and the
   comparison of the two error bars is made on the runs with a plateau. All other criteria,
   all seeds and all sample sizes are as committed before the run.
+* Amendment 0 (commit ccd104c, 11 December, after trial runs at reduced size and before any
+  full run; that commit's message said "thresholds unchanged", which was wrong for these two
+  lines of part 4). "The slowest mode is odd under the half turn" was first required at beta
+  0.5, 1, 2 and 3 with the mode's values matching to 1e-6, and the even quantities had to be
+  uncorrelated with it to 1e-6. Changed to: at beta 2 and 3, even part of the mode below
+  1e-8 of its norm, correlations below 1e-4. Reasons: on the 29-tile cell at beta 0.5 the
+  slowest mode is even (the claim is false there; it is odd from beta 1 down on that cell and
+  at all four temperatures on the 11-tile cell), and the mode comes from a power iteration
+  good to about 1e-6.
+* Repeat of part 5 on other seeds (--repeat-part-5, seeds 701000 to 702002, fixed in this
+  file before the repeat was run): the amended rules applied to data they were not made on.
+  Log: docs/m4/logs/exit_test_part5_other_seeds.log.
 * Published and earlier numbers at beta = 1: 0.1462 (76 tiles) and 0.1542 (199 tiles), read off
   Tang and Jaric's Fig. 17 to about 0.001; tolerance 0.003 as in the pilot protocol. The
   pilot's own values, 0.14645 +- 0.00013 and 0.15361 +- 0.00010, are compared statistically.
@@ -68,10 +80,12 @@ BETAS = (0.5, 1.0, 2.0)
 P_MIN, Z_MAX = 0.001, 3.5
 QUICK = "--quick" in sys.argv
 SMOKE = "--smoke" in sys.argv          # a few per cent of the samples, no census of the 29-tile cell: checks that the script runs
+REPEAT5 = "--repeat-part-5" in sys.argv   # part 5 alone on other seeds (condition of the References cross-check)
 SCALE = 0.02 if SMOKE else 0.25 if QUICK else 1.0
 RESULTS, NUMBERS = [], {}
+SEED5 = 700000 if REPEAT5 else 0     # the repeat uses seeds 701000 to 702002, fixed before it was run
 SYSTEMS = {}       # name -> dict(build=..., listing=..., width=[...], flippable=[...], relax={beta: sweeps})
-LOG = ROOT / "docs/m4/logs" / ("exit_test_smoke.log" if SMOKE else "exit_test_quick.log" if QUICK else "exit_test.log")
+LOG = ROOT / "docs/m4/logs" / ("exit_test_part5_other_seeds.log" if REPEAT5 else "exit_test_smoke.log" if SMOKE else "exit_test_quick.log" if QUICK else "exit_test.log")
 _log_lines = []
 
 
@@ -162,7 +176,7 @@ def part_listing():
                 picks_ok and pairs_ok, f"largest number of picks joining one pair of states: {multi}")
     t0 = time.time()
     for (p, q), name in (((1, 1), "cell11"), ((2, 1), "cell29")):
-        if SMOKE and name == "cell29":
+        if (SMOKE or REPEAT5) and name == "cell29":
             continue
         keys, rooted = torus_census(p, q)
         listing = SYSTEMS[name]["listing"]
@@ -321,7 +335,7 @@ def part_relaxation():
 
 
 # ---------------------------------------------------------------------------- restart safety
-CACHE = Path(os.environ.get("M4_CACHE", "/tmp/m4/exit_cache")) / ("smoke" if SMOKE else "quick" if QUICK else "full")
+CACHE = Path(os.environ.get("M4_CACHE", "/tmp/m4/exit_cache")) / ("repeat5" if REPEAT5 else "smoke" if SMOKE else "quick" if QUICK else "full")
 
 
 def _numbered(args):
@@ -524,9 +538,9 @@ def part_histograms(pool):
                 samples = int(base[name] * SCALE)
                 if name == "cell29" and beta == 2.0 and kind == "metropolis":
                     samples //= 2
-                jobs.append((kind, name, beta, 1000 + len(jobs), samples, "mt19937"))
-    jobs.append(("metropolis", "cell29", 1.0, 2001, int(20000 * SCALE), "pcg64"))
-    jobs.append(("rejection_free", "cell29", 1.0, 2002, int(20000 * SCALE), "pcg64"))
+                jobs.append((kind, name, beta, SEED5 + 1000 + len(jobs), samples, "mt19937"))
+    jobs.append(("metropolis", "cell29", 1.0, SEED5 + 2001, int(20000 * SCALE), "pcg64"))
+    jobs.append(("rejection_free", "cell29", 1.0, SEED5 + 2002, int(20000 * SCALE), "pcg64"))
     results = run_jobs(pool, task_histogram, jobs)
     probabilities, records = [], []
     for r in results:
@@ -799,11 +813,17 @@ def main():
     context = multiprocessing.get_context("fork")
     with context.Pool(min(4, multiprocessing.cpu_count())) as pool:
         part_histograms(pool)
+        if REPEAT5:
+            return finish(t_start)
         part_mean_clock(pool)
         part_kernel(pool)
         part_old_rule(pool)
         part_big(pool)
     part_speed()
+    return finish(t_start)
+
+
+def finish(t_start):
     passed = sum(1 for _, ok in RESULTS if ok)
     line()
     line(f"{passed} of {len(RESULTS)} lines pass  ({(time.time() - t_start) / 60:.0f} minutes)")
