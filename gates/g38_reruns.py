@@ -40,7 +40,14 @@ def same(a, b):
 
 
 def m4(gate):
-    import scripts.m4.exit_test as X
+    # Amendment 1 (the first run crashed here before any rerun): the M4 exit test imports its own
+    # "common" module by bare name, which this gate's common module shadowed.
+    mine = sys.modules.pop("common")
+    try:
+        import scripts.m4.exit_test as X
+    finally:
+        sys.modules["m4_common"] = sys.modules.get("common")
+        sys.modules["common"] = mine
     log = json.loads((ROOT / "docs/m4/logs/exit_test.json").read_text())
     # the job lists of parts 9 and 7, as built there with SCALE = 1
     jobs = []
