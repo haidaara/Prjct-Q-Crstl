@@ -5,6 +5,8 @@
 // full state from the engine (faces, checksum, every vertex status, red edges, energy). At the end the
 // saved run (every event) replays on a page with no engine to the recorded final checksum.
 // Pass lines (fixed before the run): every comparison equal; replay equal; no page errors.
+// Amendment 1 (after the first run, before the second): the saved run is loaded through the page's
+// own Load run file input; first run log: gates/records/first-runs/G45-run1.log.
 // Run from the repository folder: node gates/g45_lab.cjs [--port 8797]
 const {chromium} = require("playwright");
 const {spawn} = require("child_process");
@@ -58,12 +60,21 @@ async function compare(page) {
         if (bad.length) wrong.push(`after ${flips} flips: ${bad.join(", ")}`);
       }
       ok(wrong.length === 0, `${source}: ${flips} Monte Carlo flips at T = ${T}; screen = engine at ${checks - wrong.length} of ${checks} checks ${wrong.slice(0, 3).join("; ")}`);
-      const runData = await getJSON(base + "api/run");
+      // Amendment 1: the saved run goes in through the page's own "Load run" file input (a 50,000-flip
+      // run is about 130 MB of JSON, more than a page.evaluate argument carries: first run crashed).
+      const runText = await (await fetch(base + "api/run")).text();
+      const runFile = path.join(require("os").tmpdir(), `g45-${source}.json`);
+      fs.writeFileSync(runFile, runText);
+      const runData = JSON.parse(runText);
       const offline = await browser.newPage();
       offline.on("pageerror", e => errors.push(String(e)));
+      offline.on("crash", () => errors.push("offline page crashed"));
       await offline.goto("file://" + path.join(LAB, "index.html"));
       await offline.evaluate(() => window.qlab.ready);
-      const end = await offline.evaluate(d => { window.qlab.loadRun(d); return window.qlab.playToEnd(); }, runData);
+      await offline.setInputFiles("#load-run", runFile);
+      await offline.waitForFunction(n => Number(document.getElementById("scrub").max) === n, runData.events.length, {timeout: 600000});
+      const end = await offline.evaluate(() => window.qlab.playToEnd());
+      fs.unlinkSync(runFile);
       ok(end.checksum === runData.final_checksum, `${source}: saved run of ${runData.events.length} events replays without the engine to the recorded final state`);
       await offline.close();
       await page.close();

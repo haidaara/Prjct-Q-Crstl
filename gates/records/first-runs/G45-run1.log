@@ -1,0 +1,11 @@
+PASS cell-199: 50000 Monte Carlo flips at T = 2; screen = engine at 50 of 50 checks 
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/user/Prjct-Q-Crstl/gates/g45_lab.cjs:66:33 {
+  log: []
+}
+
+Node.js v22.23.5
