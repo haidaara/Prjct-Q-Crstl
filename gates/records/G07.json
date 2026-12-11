@@ -8,14 +8,14 @@
   {
    "name": "periodic kernel: random work verifies",
    "passed": true,
-   "detail": "2.12e+07 attempts on cells of 4 to 9,349 tiles"
+   "detail": "1.04e+08 attempts on cells of 4 to 9,349 tiles"
   },
   {
    "name": "open kernel: random work verifies",
    "passed": true,
-   "detail": "2.12e+07 attempts on cells of 4 to 9,349 tiles"
+   "detail": "1.05e+08 attempts on cells of 4 to 9,349 tiles"
   }
  ],
  "findings": [],
- "seconds": 41.8
+ "seconds": 110.5
 }
