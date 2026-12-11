@@ -241,7 +241,8 @@ traps and two are undecided; no plateau on any size showed a lowering flip.
 Every trap on 76 tiles has depth 2: a path to energy 2 that never stands more than 2 above
 the trap. In Hajek's terms the depth of the deepest local minimum seen is 2 (one accepted
 step of cost 2), so, if no deeper trap exists (the theorem needs the largest depth over all local
-minima, and only the traps met on 76 tiles were measured), cooling with beta rising no
+minima, and only the traps met on 76 tiles were measured, so 2 is a lower bound and the
+condition is shown necessary, not sufficient), cooling with beta rising no
 faster than (1/2) ln t reaches the lowest energy with probability one [X]; any practical schedule is faster and is judged by
 measurement.
 

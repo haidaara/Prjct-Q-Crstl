@@ -352,6 +352,15 @@ with 4.0(5) mismatches above 2, width 0.0105(14) above W0 and 48(3) vertices out
    trap holds a pair of mismatches of opposite sides on one ribbon, each in its own worm,
    the worms not joined.
 
+7. **Independent review of M6** (`/mnt/project-files/independent-review/m6/review.md`; own
+   tiling, flips, energy and state names): PASS. End sets: 12,000 further quenches on 521
+   tiles, 1,881 same image against 1,875 opposite with N sweeps of scrambling (share 0.487
+   opposite with 8 N): item 5 is chance. Traps: 65 stuck runs, every one a closed plateau
+   of 8 or 32 states of depth exactly 2. Odd-mode times by another route (autocorrelation
+   in equilibrium): 98(4), 253(3), 688(7) sweeps at beta 3, 3.5, 4, slope 1.95, against
+   102(6), 254(10), 663(35) here. The decay-time fit of part 2 returns the exact times on
+   the exact 29-tile curves.
+
 ### 3.10 An incident during production
 
 While production was still running part 4, the exit-test script was started on parts 3, 6
@@ -387,6 +396,8 @@ Known weak points, for the reviewers:
 * 4.1's thresholds were set after seeing the dry run (pilot seeds). The production numbers
   would also pass the first thresholds (0.95 on three sizes, 0.90 on the largest).
 * 5.1 and 5.2 test "reaches energy 2", which is the weaker reading of the paper's sentence.
+* 4.2, 6.3, 7.1 and 2.2 have little power: they are checks of consistency, not sharp tests
+  (Independent review).
 * 2.1 compares quantities measured on the same runs.
 * The 521-tile end-set split (98 / 138, p = 0.011) passes a bound of 0.001 chosen for three
   tests. Followed up in 3.9 item 5 and closed as chance after 10,000 more runs by the
