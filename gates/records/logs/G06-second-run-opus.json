@@ -1,0 +1,665 @@
+{
+ "gate": "G06",
+ "title": "Argument fuzz of samplers and schedules",
+ "commit": "a8ef0953c326cc5258c342bacafca908a430b724",
+ "passed": false,
+ "lines_passed": 38,
+ "lines": [
+  {
+   "name": "FastSampler.set_beta: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1250 calls, 6 kinds; e.g. [\"set_beta('1')\", 'set_beta(False)', 'set_beta(True)', 'set_beta(array(2.))']"
+  },
+  {
+   "name": "FastSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "4658 calls, 22 kinds; e.g. [\"run_attempts('1')\", 'run_attempts(-1)', 'run_attempts(-1.0)', 'run_attempts(-1180591620717411303424)']"
+  },
+  {
+   "name": "FastSampler.run_attempts: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "802 calls, 11 kinds; e.g. ['flip(0.0)', 'flip(1.0)', 'flip(1.5)', 'flip(10.7)']"
+  },
+  {
+   "name": "FastSampler.flip: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1003 calls, 5 kinds; e.g. [\"set_beta('1')\", 'set_beta(False)', 'set_beta(True)', 'set_beta([1])']"
+  },
+  {
+   "name": "OpenSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "4536 calls, 22 kinds; e.g. [\"run_plain('1')\", 'run_plain(-1)', 'run_plain(-1.0)', 'run_plain(-1180591620717411303424)']"
+  },
+  {
+   "name": "OpenSampler.run_plain: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (c) sampler sound after accepted calls",
+   "passed": false,
+   "detail": "2037 calls, 1912 kinds; e.g. ['run_plain(-1): clock 0 -> 0 after -1 attempts', 'run_plain(-1): clock 100649 -> 100649 after -1 attempts', 'run_plain(-1): clock 114743 -> 114743 after -1 attempts', 'run_plain(-1): clock 114992 -> 114992 after -1 attempts']"
+  },
+  {
+   "name": "OpenSampler.run_plain: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "879 calls, 11 kinds; e.g. ['flip(0.0)', 'flip(1.0)', 'flip(1.5)', 'flip(10.7)']"
+  },
+  {
+   "name": "OpenSampler.flip: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "4579 calls, 22 kinds; e.g. [\"advance('1')\", 'advance(-1)', 'advance(-1.0)', 'advance(-1180591620717411303424)']"
+  },
+  {
+   "name": "OpenSampler.advance: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (c) sampler sound after accepted calls",
+   "passed": false,
+   "detail": "1131 calls, 1099 kinds; e.g. ['advance(-1180591620717411303424): clock -110803112971068161 -> -110803112971068161 after -1180591620717411303424 attempts', 'advance(-1180591620717411303424): clock -110803112971076049 -> -110803112971076049 after -1180591620717411303424 attempts', 'advance(-1180591620717411303424): clock -110803112971076070 -> -110803112971076070 after -1180591620717411303424 attempts', 'advance(-1180591620717411303424): clock -110803112971089694 -> -110803112971089694 after -1180591620717411303424 attempts']"
+  },
+  {
+   "name": "OpenSampler.advance: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1275 calls, 2 kinds; e.g. ['run_general(kind 0)', 'run_general(kind 1)']"
+  },
+  {
+   "name": "FastSampler.run_general: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1318 calls, 6 kinds; e.g. [\"set_beta('1')\", 'set_beta(False)', 'set_beta(True)', 'set_beta(array(2.))']"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "105 calls, 10 kinds; e.g. ['run(-1)', 'run(-1180591620717411303424)', 'run(1180591620717411303424)', 'run(18446744073709551616)']"
+  },
+  {
+   "name": "MetropolisSampler.run: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1233 calls, 6 kinds; e.g. [\"set_beta('1')\", 'set_beta(False)', 'set_beta(True)', 'set_beta(array(2.))']"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "100 calls, 10 kinds; e.g. ['run(-1)', 'run(-1180591620717411303424)', 'run(1180591620717411303424)', 'run(18446744073709551616)']"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "1096 calls, 876 kinds; e.g. ['Stage(0, 1.0, True)', 'Stage(0, 18446744073709551616, 0)', 'Stage(0, 18446744073709551616, 1e+19)', 'Stage(0, 1e+19, 1180591620717411303424)']"
+  },
+  {
+   "name": "schedules.Stage: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (a) outside the domain is refused",
+   "passed": false,
+   "detail": "141 calls, 141 kinds; e.g. ['linear_beta((1+1j), 1000, np.int64(3), 7)', 'linear_beta((1, 2), array(2.), 1180591620717411303424, 2.5)', 'linear_beta(-1, 1.0, np.uint64(9223372036854775808), -1180591620717411303424)', 'linear_beta(-1, 100, 1180591620717411303424, 1e+19)']"
+  },
+  {
+   "name": "schedules.linear_beta: (b) inside the domain is accepted",
+   "passed": false,
+   "detail": "1 calls, 1 kinds; e.g. ['linear_beta(0, 18446744073709551616, 1, 1): ValueError A ramp needs two steps or more.']"
+  },
+  {
+   "name": "schedules.linear_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (d) no other exception, no hang",
+   "passed": false,
+   "detail": "4 calls, 4 kinds; e.g. ['linear_beta(0, True, 1000, 10.7): AssertionError schedule lasts 10, asked 10.7', 'linear_beta(0.0, 0, 100, 10.7): AssertionError schedule lasts 10, asked 10.7', 'linear_beta(0.0, 1180591620717411303424, 7, 1.5): AssertionError schedule lasts 1, asked 1.5', 'linear_beta(np.True_, 10.7, 1000, 1.5): AssertionError schedule lasts 1, asked 1.5']"
+  },
+  {
+   "name": "seeds: equal numbers of different type give equal streams or are refused",
+   "passed": false,
+   "detail": "True: other stream; np.int64(1): other stream; np.int32(1): other stream; 1.0: other stream; np.float64(1.0): other stream"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta(True)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta(array(2.))"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta(b'1')"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.set_beta accepts an argument outside its domain: set_beta(np.True_)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts(-1)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts(-1.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts(-1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts(-1e-300)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_attempts accepts an argument outside its domain: run_attempts(1.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(0.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(1.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(1.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(10.7)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(1e-320)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.flip accepts an argument outside its domain: flip(2.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.set_beta accepts an argument outside its domain: set_beta('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.set_beta accepts an argument outside its domain: set_beta(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.set_beta accepts an argument outside its domain: set_beta(True)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.set_beta accepts an argument outside its domain: set_beta([1])"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.set_beta accepts an argument outside its domain: set_beta(b'1')"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain(-1)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain(-1.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain(-1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain(-1e-300)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain accepts an argument outside its domain: run_plain(1.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain left the sampler unsound: run_plain(-1): clock 0 -> 0 after -1 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain left the sampler unsound: run_plain(-1): clock 100649 -> 100649 after -1 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain left the sampler unsound: run_plain(-1): clock 114743 -> 114743 after -1 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.run_plain left the sampler unsound: run_plain(-1): clock 114992 -> 114992 after -1 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(0.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(1.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(1.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(10.7)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(1e-320)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.flip accepts an argument outside its domain: flip(2.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance(-1)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance(-1.0)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance(-1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance(-1e-300)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance accepts an argument outside its domain: advance(1.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance left the sampler unsound: advance(-1180591620717411303424): clock -110803112971068161 -> -110803112971068161 after -1180591620717411303424 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance left the sampler unsound: advance(-1180591620717411303424): clock -110803112971076049 -> -110803112971076049 after -1180591620717411303424 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance left the sampler unsound: advance(-1180591620717411303424): clock -110803112971076070 -> -110803112971076070 after -1180591620717411303424 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "OpenSampler.advance left the sampler unsound: advance(-1180591620717411303424): clock -110803112971089694 -> -110803112971089694 after -1180591620717411303424 attempts"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_general accepts an argument outside its domain: run_general(kind 0)"
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler.run_general accepts an argument outside its domain: run_general(kind 1)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta(True)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta(array(2.))"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta(b'1')"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.set_beta accepts an argument outside its domain: set_beta(np.True_)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(-1)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(-1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(18446744073709551616)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(9223372036854775808)"
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler.run accepts an argument outside its domain: run(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta('1')"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta(True)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta(array(2.))"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta(b'1')"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.set_beta accepts an argument outside its domain: set_beta(np.True_)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(-1)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(-1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(18446744073709551616)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(9223372036854775808)"
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler.run accepts an argument outside its domain: run(False)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 1.0, True)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 18446744073709551616, 0)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 18446744073709551616, 1e+19)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 1e+19, 1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 1e+19, False)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.Stage accepts an argument outside its domain: Stage(0, 1e+308, 1000)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta((1+1j), 1000, np.int64(3), 7)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta((1, 2), array(2.), 1180591620717411303424, 2.5)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta(-1, 1.0, np.uint64(9223372036854775808), -1180591620717411303424)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta(-1, 100, 1180591620717411303424, 1e+19)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta(-1, 1e-320, 9223372036854775808, 1e-320)"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta(-1, 4611686018427387904, 9223372036854775808, (1+1j))"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta fails without a named refusal: linear_beta(0, True, 1000, 10.7): AssertionError schedule lasts 10, asked 10.7"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta fails without a named refusal: linear_beta(0.0, 0, 100, 10.7): AssertionError schedule lasts 10, asked 10.7"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta fails without a named refusal: linear_beta(0.0, 1180591620717411303424, 7, 1.5): AssertionError schedule lasts 1, asked 1.5"
+  },
+  {
+   "severity": "S2",
+   "text": "schedules.linear_beta fails without a named refusal: linear_beta(np.True_, 10.7, 1000, 1.5): AssertionError schedule lasts 1, asked 1.5"
+  },
+  {
+   "severity": "S2",
+   "text": "stream_seed hashes repr(seed): 1, True, numpy 1 and 1.0 start different streams. Text seeds (M6, M7) are not affected."
+  }
+ ],
+ "seconds": 229.0
+}
