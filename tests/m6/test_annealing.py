@@ -298,3 +298,28 @@ def test_torus_position_is_a_function_of_the_state():
         value = tuple(round(float(torus.odd(s.perp().mean(axis=0), m)), 8) for m in ((1, 0), (0, 1)))
         assert seen.setdefault(key, value) == value
     assert len(seen) == 20
+
+
+# ---------------------------------------------------------------- helpers of the scripts
+def test_quick_key_names_the_same_classes_as_the_core():
+    from scripts.m6.common import quick_key
+    for tiles, steps in ((11, 1500), (29, 1500)):
+        s = FastSampler(cell(tiles), 0.5, seed=3)
+        forward, back = {}, {}
+        for _ in range(steps):
+            s.run_attempts(2)
+            a, b = state_key(s.to_state()), quick_key(s)
+            assert forward.setdefault(a, b) == b and back.setdefault(b, a) == a
+        assert len(forward) == len(back) and (tiles != 11 or len(forward) == 20)
+
+
+def test_free_plateau_and_way_down_on_the_29_tile_cell():
+    from scripts.m6.common import free_plateau, way_down
+    listing = list_states(cell(29), ENERGY)
+    s = FastSampler(cell(29), 1.0, seed=0)
+    states, lowering, complete = free_plateau(s)
+    assert len(states) == 16 and lowering == 0 and complete      # one of the two sets of 16 (M4)
+    assert s.energy == 2
+    found, seen, complete = way_down(s, 2)
+    assert not found and complete and seen > 16                  # nothing lies below the lowest level
+    assert min(listing.energies) == 2

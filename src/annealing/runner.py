@@ -92,8 +92,10 @@ def anneal(sampler, schedule, target=LOWEST_PERIODIC, rule="metropolis", zone=No
 
     Returns a dict: ``first_passage`` (attempts from the start of the schedule to the flip
     that first brought the energy to the target or below; 0 if it starts there; None if it
-    never happened), ``stage_energy`` (energy at the end of each stage), ``final_energy``,
-    ``attempts`` (length of the schedule), ``observed``.
+    never happened), ``first_passage_moves`` (accepted moves up to and including that flip:
+    the clock of Bodini, Fernique and Regnault, who count flips made), ``stage_energy``
+    (energy at the end of each stage), ``final_energy``, ``attempts`` (length of the
+    schedule), ``moves`` (accepted moves in the whole schedule), ``observed``.
     """
     n = sampler.n
     start = sampler.attempts
@@ -103,6 +105,8 @@ def anneal(sampler, schedule, target=LOWEST_PERIODIC, rule="metropolis", zone=No
     if readings and (readings[0] < 0 or readings[-1] > total):
         raise ValueError("A reading lies outside the schedule.")
     first = 0 if (target is not None and sampler.energy <= target) else None
+    first_moves = 0 if first == 0 else None
+    moves_at_start = sampler.counts["ACCEPTED"]
     observed, stage_energy = [], []
     r = 0
     while r < len(readings) and readings[r] == 0:
@@ -126,13 +130,15 @@ def anneal(sampler, schedule, target=LOWEST_PERIODIC, rule="metropolis", zone=No
                 now += sampler.attempts - before
                 if watching and hit:
                     first = sampler.attempts - start
+                    first_moves = sampler.counts["ACCEPTED"] - moves_at_start
             while r < len(readings) and readings[r] == now:
                 observed.append(observe(sampler))
                 r += 1
         stage_energy.append(sampler.energy)
         stage_start = stage_end
-    return {"first_passage": first, "stage_energy": stage_energy, "final_energy": sampler.energy,
-            "attempts": total, "observed": observed}
+    return {"first_passage": first, "first_passage_moves": first_moves, "stage_energy": stage_energy,
+            "final_energy": sampler.energy, "attempts": total,
+            "moves": sampler.counts["ACCEPTED"] - moves_at_start, "observed": observed}
 
 
 __all__ = ["LOWEST_PERIODIC", "WindowCounter", "anneal", "disc_zone", "make_sampler"]
