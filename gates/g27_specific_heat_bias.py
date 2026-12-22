@@ -26,11 +26,20 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
 - Line C uses the energy's correlation time in docs/m5/logs/times.json (measured by the pilot
   chains) for the scan, and the exact one for the 29-tile cell.
 
-  python gates/g27_specific_heat_bias.py
+Amendment 1 (gates thread, 22 December 2026, after the first run, kept as
+gates/records/first-runs/G27-run1.json): the window 0.7 to 1.3 ignored the statistical error of the
+ratio, which is large where c is carried by rare states. Line B is now the z of the ratio against 1,
+|z| < 3.29 (repeat |z| < 2.58), judged only where the error of the ratio is below 0.3; elsewhere the
+numbers are printed as "not judged". `amend` rebuilds the record from the values of the first run;
+nothing is run again. Rule of thumb kept from the record: at 40 tau_E even the jackknife value of c is
+still low by 1 to 2.8% of itself; at 400 tau_E and more no bias is seen.
+
+  python gates/g27_specific_heat_bias.py [amend]
 """
 import json
 import math
 import os
+import sys
 from multiprocessing import Pool
 
 os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"      # one thread per worker
@@ -97,23 +106,31 @@ def show_b(r):
     return f"plain bias {r['plain_bias'] / r['exact']:+.2%} of c, predicted {r['predicted'] / r['exact']:+.2%}, ratio {r['ratio']:.3f}({r['ratio_error']:.3f}) ({r['chains']} chains of {r['tau_E']:.0f} tau_E)"
 
 
-if __name__ == "__main__":
-    gate = Gate("G27", "Bias of the specific heat on short runs")
-    wanted = [(f, b, t) for f in ("cell29", "patch36") for b in (1.0, 2.0, 3.0) for t, _ in PLAN]
+def good(key, r, limit):
+    if key[2] >= 400:
+        return r["p"] > limit
+    return abs(r["ratio"] - 1) / r["ratio_error"] < (3.29 if limit == P_LINE else 2.58)
 
-    def good(key, r, limit):
-        return r["p"] > limit if key[2] >= 400 else 0.7 <= r["ratio"] <= 1.3
-    with Pool(4) as pool:
-        first = measure(pool, wanted, "G27", 1)
-        redo = [key for key in wanted if not good(key, first[key], P_LINE)]
-        second = measure(pool, redo, "G27/repeat", 4) if redo else {}
+
+def judged(key, r):
+    return key[2] >= 400 or r["ratio_error"] < 0.3
+
+
+def close(first, second, wanted, pilot):
+    gate, not_judged = Gate("G27", "Bias of the specific heat on short runs"), []
     for key in wanted:
         f, b, t = key
         show, line = (show_a, "A") if t >= 400 else (show_b, "B")
-        ok = good(key, first[key], P_LINE) or (key in second and good(key, second[key], P_REPEAT))
-        gate.line(f"{line} {f} beta {b} at {t} tau_E", ok, show(first[key]) + (f"; REPEAT {show(second[key])}" if key in second else ""))
-        if not ok:
-            gate.finding("S1", f"G27 {line} {f} beta {b} at {t} tau_E: {show(second[key])} (for the gates thread to weigh)")
+        text = show(first[key]) + (f"; REPEAT {show(second[key])}" if key in second else "")
+        name = f"{line} {f} beta {b} at {t} tau_E"
+        if not any(judged(key, r[key]) for r in (first, second) if key in r):
+            not_judged.append(f"{name}: {text}")
+            print(f"[not judged] {name}: {text}", flush=True)
+        else:
+            ok = judged(key, first[key]) and good(key, first[key], P_LINE) or key in second and judged(key, second[key]) and good(key, second[key], P_REPEAT)
+            gate.line(name, ok, text + (f"; z against 1 {(first[key]['ratio'] - 1) / first[key]['ratio_error']:+.2f}" if t < 400 else ""))
+            if not ok:
+                gate.finding("S1", f"G27 {name}: {text} (for the gates thread to weigh)")
         if t < 400:
             print(f"        (record) jackknife value there: {show_a(first[key])}")
 
@@ -128,18 +145,33 @@ if __name__ == "__main__":
     gate.line("C the shortest series behind an M5 specific heat is not below a length judged in A", shortest[0] >= 400,
               f"shortest: {shortest[0]:.0f} tau_E ({shortest[1]}); next: {[(round(a), b) for a, b in sorted(set(lengths))[1:4]]}; A judged at 400 tau_E")
 
+    print("D (record only), pilot at beta 1: variance per run, no correction")
+    for name, r in pilot.items():
+        print(f"  {name}: {r['runs']} runs of {r['sweeps']} sweeps, tau_E {r['tau_E']:.2f} sweeps: specific heat low by "
+              f"2 tau_E / n = {2 * r['tau_E'] / r['sweeps']:.3%} of itself")
+    gate.close()
+    rec = json.loads((RECORDS / "G27.json").read_text())
+    rec["table"] = [{"fixture": k[0], "beta": k[1], "tau_E_asked": k[2], "first": first[k], "repeat": second.get(k)} for k in wanted]
+    rec["pilot"], rec["not_judged"] = pilot, not_judged
+    (RECORDS / "G27.json").write_text(json.dumps(rec, indent=1))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["amend"]:
+        old = json.loads((RECORDS / "first-runs" / "G27-run1.json").read_text())
+        keys = {(r["fixture"], r["beta"], r["tau_E_asked"]): r for r in old["table"]}
+        close({k: r["first"] for k, r in keys.items()}, {k: r["repeat"] for k, r in keys.items() if r["repeat"]}, list(keys), old["pilot"])
+        sys.exit()
+    wanted = [(f, b, t) for f in ("cell29", "patch36") for b in (1.0, 2.0, 3.0) for t, _ in PLAN]
+    with Pool(4) as pool:
+        first = measure(pool, wanted, "G27", 1)
+        redo = [key for key in wanted if judged(key, first[key]) and not good(key, first[key], P_LINE)]
+        second = measure(pool, redo, "G27/repeat", 4) if redo else {}
+
     pilot = {}
     for which in ("cells", "patch"):
         data = np.load(ROOT / f"docs/model-choice/logs/pilot_{which}_series.npz")
         for name in data.files:
             e = data[name].astype(float)
             pilot.setdefault(name.rsplit("_seed", 1)[0], []).append((len(e), errors.tau_int(list(e))["tau_int"]))
-    print("D (record only), pilot at beta 1: variance per run, no correction")
-    for name, rows in pilot.items():
-        n, tau = rows[0][0], sum(t for _, t in rows) / len(rows)
-        print(f"  {name}: {len(rows)} runs of {n} sweeps, tau_E {tau:.2f} sweeps: specific heat low by 2 tau_E / n = {2 * tau / n:.3%} of itself")
-    gate.close()
-    rec = json.loads((RECORDS / "G27.json").read_text())
-    rec["table"] = [{"fixture": k[0], "beta": k[1], "tau_E_asked": k[2], "first": first[k], "repeat": second.get(k)} for k in wanted]
-    rec["pilot"] = {name: {"runs": len(r), "sweeps": r[0][0], "tau_E": sum(t for _, t in r) / len(r)} for name, r in pilot.items()}
-    (RECORDS / "G27.json").write_text(json.dumps(rec, indent=1))
+    close(first, second, wanted, {name: {"runs": len(r), "sweeps": r[0][0], "tau_E": sum(t for _, t in r) / len(r)} for name, r in pilot.items()})

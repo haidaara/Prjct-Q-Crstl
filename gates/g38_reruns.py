@@ -18,6 +18,15 @@ The draw (random.Random("G38"), fixed before the run):
   digit; per-run stores of M5-M7 are not in git. M6 parts with whole-part statistics are
   covered by G39's dry rerun.)
 Pass line: every compared number equal (floats bit for bit as stored in JSON; text equal).
+
+Amendment 2 (gates thread, 22 December 2026, after the run on the fixed code, which is kept in
+gates/records/first-runs/): floating-point results are equal within 1e-12 of themselves; integers,
+counts, energies, states and texts exactly. Why: the error of e of M5 part 3 came out as
+1.6622776631469124e-05 against the recorded 1.6622776631468806e-05 (2 parts in 10^14). The code before
+the door fixes gives the same new digits on this machine, so it is the machine's arithmetic in the
+error sums and not the fixes. For the thesis (class S3): states and counts reproduce bit for bit
+across machines, error bars to 1e-12. The three M4 lines belong to finding 3 (old error tool) and
+stay failed until M4 is requoted.
 """
 import json
 import random
@@ -33,7 +42,7 @@ rng = random.Random("G38")
 
 def same(a, b):
     if isinstance(a, float) or isinstance(b, float):
-        return a == b or (a != a and b != b)
+        return a == b or (a != a and b != b) or abs(a - b) <= 1e-12 * max(abs(a), abs(b))
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
         return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
     return a == b
