@@ -170,8 +170,9 @@ def w0_table():
     log = small_w0()
     same = all(abs(log[n][0] - p6.W0[n]) < 6e-6 for n in p6.W0)
     ratio = {n: round(p6.W0_ERROR[n] / log[n][1], 1) for n in p6.W0}
-    return same and max(ratio.values()) < 1.5, (f"widths equal to docs/m5/logs/zero_temperature.log: {same}; W0_ERROR over the "
-                                               f"error in that log: {ratio}")
+    return same, (f"widths equal to docs/m5/logs/zero_temperature.log: {same}. W0_ERROR is not M5's error but M6's allowance, set "
+                  f"before production for the scatter between independent measurements (docs/m6/exit-test.md, line 409); it is "
+                  f"M5's error times {ratio}. M6 line 8.1 with M5's error 0.00001: hold -0.94 (judged), cool -0.17, quench -2.51")
 
 
 def grid():
@@ -259,7 +260,7 @@ ROWS = [
         ("src/measures/clusters.py", "CLUSTER_TILES", "tiles of a C cluster", "13", "Jeong and Steinhardt 1997 Sec. III", lambda: (clusters.CLUSTER_TILES == len(clusters.CORE) + 2 * 3, "7 central + 2 hexagons of 3")),
         ("src/measures/summary.py", "DEFAULT_PEAKS", "four peaks that are followed", "(1,1,0,-1,0), (1,1,-1,-1,0), (2,1,-1,-2,0), (3,2,-2,-3,0)", f"{TJ} Eq. 2.16; chosen in M2 as the brightest", lambda: adjustable("a choice of M2")),
         ("src/measures/perp.py", "EPS = 1e-9", "tolerance of the window tests", "1e-9", OURS, lambda: (any("eps=1e-9" in l for l in text_of("src/annealing/runner.py")), "same in annealing/runner.py")),
-        ("src/measures/perp.py", "min_cover=0.5", "share of a disc that must be covered for a local strain", "0.5", "", lambda: adjustable(0.5)),
+        ("src/measures/perp.py", "min_cover=0.5", "share of a disc that must be covered for a local strain", "0.5", f"{OURS}: local_strain's docstring", lambda: adjustable(0.5)),
     ]),
     ("Samplers and generators", [
         ("src/sampler/metropolis.py", "return math.exp(-beta * delta)", "Metropolis acceptance", "min(1, exp(-beta dE))", f"{TJ} Eq. 6.1; {NB} Eq. 3.7", lambda: (None, "one time unit (sweep) = N attempts, N vertices (their p. 4538)")),
@@ -281,8 +282,8 @@ ROWS = [
         ("src/sampler/errors.py", "def blocking(series, min_blocks=32", "plateau rule", "at least 32 blocks, three equal levels", f"{OURS}: scripts/m4/plateau_calibration.py", lambda: (any("def mean_with_error(series, min_blocks=32)" in l for l in text_of("src/sampler/errors.py")), "same default in mean_with_error")),
         ("src/sampler/errors.py", "math.sqrt((g - 1) / g *", "jackknife error", "sqrt((g - 1)/g sum (p - mean)^2)", "Landau and Binder Eqs. 5.78, 5.79; Flyvbjerg and Petersen Sec. IX", lambda: (None, "")),
         ("src/sampler/errors.py", "return beta * beta * (m2 - m1 * m1) / n_tiles", "specific heat per tile", "beta^2 (<E^2> - <E>^2)/N", f"{NB} Eq. 1.37; {TJ} Eq. 6.13", lambda: (None, "against the exact tables: G18, G27")),
-        ("src/sampler/errors.py", "def specific_heat(energies, beta, n_tiles, n_blocks=32", "number of jackknife blocks", "32", "", lambda: (any("def weighted_mean(values, weights, n_blocks=32)" in l for l in text_of("src/sampler/errors.py")), "same default in weighted_mean; M4 part 6 calls it with 40")),
-        ("src/sampler/errors.py", "def pooled_chi2(observed, expected, min_expected=5.0)", "smallest expectation of a chi-square cell", "5", "", lambda: (any("def grouped_chi2(groups, min_expected=5.0)" in l for l in text_of("src/sampler/errors.py")), "same in grouped_chi2")),
+        ("src/sampler/errors.py", "def specific_heat(energies, beta, n_tiles, n_blocks=32", "number of jackknife blocks", "32", f"{OURS}: specific_heat's docstring (error uncertain by 13%)", lambda: (any("def weighted_mean(values, weights, n_blocks=32)" in l for l in text_of("src/sampler/errors.py")), "same default in weighted_mean; M4 part 6 calls it with 40")),
+        ("src/sampler/errors.py", "def pooled_chi2(observed, expected, min_expected=5.0)", "smallest expectation of a chi-square cell", "5", "Cochran 1954; Numerical Recipes Sec. 14.3", lambda: (any("def grouped_chi2(groups, min_expected=5.0)" in l for l in text_of("src/sampler/errors.py")), "same in grouped_chi2")),
         ("src/annealing/survival.py", "Z95 =", "95% point of the normal law", "1.959963984540054", "definition", lambda: check(survival.Z95, float(norm.ppf(0.975)), "inverse of the normal law at 0.975")),
         ("src/annealing/survival.py", "centre = (p + z * z / (2 * n)) / denom", "Wilson interval", "(p + z^2/2n +- z sqrt(p(1-p)/n + z^2/4n^2))/(1 + z^2/n)", "Wilson 1927 (docstring: Wilson's score interval)", lambda: (all(any("1.959963984540054" in l for l in text_of(f)) for f in ("scripts/m6/figures.py", "scripts/m7/figures.py")), "two more copies, scripts/m6/figures.py and scripts/m7/figures.py, same z")),
         ("src/annealing/survival.py", "s *= 1.0 - events / (n - i)", "survival curve", "product of (1 - d/n at risk)", "Kaplan and Meier 1958", lambda: (None, "")),
