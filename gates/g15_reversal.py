@@ -14,16 +14,31 @@ Pass lines (fixed before the run):
      (FastSampler.run_attempts, FastSampler.run_general with the default Metropolis rule,
      OpenSampler.run_plain) from the same seed and beta agree move for move: same state and
      energy after every block of attempts, and equal counts of accepted moves.
+
+Amendment 1 (22 December 2026, agreed with the gates thread after the rerun on the fixed tree;
+first run and that rerun are kept in gates/records/first-runs/): the compiled rejection-free
+sampler drops a wait that reaches beyond the end of a call and draws the rest anew at the next
+call. That is exact in law (a geometric wait has no memory) but not in path, so in C its
+restored run is compared with an uncut run that was also stopped at T. New line:
+  E. Law of cut runs of that sampler: on the exact fixture pore29 at beta 2 and 3, 20,000 runs of
+     40 sweeps made in 1 call and 20,000 made in 10 calls of random lengths: the final states of
+     each against the exact law after that time (`pooled_chi2`), and the two against each other;
+     p > 0.001, else one repeat with four times the runs at p > 0.01.
 """
 import math
 import random
+from collections import Counter
+from multiprocessing import Pool
 
 import numpy as np
+import scipy.sparse as sp
 
+import g18_exact_counts as g18
 from common import Gate
 from src.energy.matching_rules import MatchingRuleEnergy
 from src.lattice.approximant import make_approximant
 from src.lattice.state import FlipStatus
+from src.sampler import errors
 from src.sampler.fast import FastSampler
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
@@ -146,8 +161,9 @@ def part_b_c(gate):
             t = 20_000 if not kind.startswith("py") else 3_000
             seed = ("G15B", pq, kind)
             a, b = make(kind, builder(), seed), make(kind, builder(), seed)
-            advance(kind, a, 2 * t)
-            advance(kind, b, 2 * t)
+            for s in (a, b):
+                for _ in range(2 if kind == "open_rf" else 1):       # amendment 1: stopped at T too
+                    advance(kind, s, t if kind == "open_rf" else 2 * t)
             if signature(kind, a) != signature(kind, b):
                 bad_b.append(f"{kind} {pq}")
             c = make(kind, builder(), seed)
@@ -194,11 +210,62 @@ def part_d(gate):
               not bad, f"differ: {bad[:4]}; accepted moves per cell (beta 0 .. inf): {notes[:6]} ...")
 
 
+def finals(job):
+    """Counts of the final states (numbers of the exact table) of ``count`` runs of 40 sweeps."""
+    beta, calls, tag, first, count = job
+    lst, out = g18.listing("pore29"), Counter()
+    for k in range(first, first + count):
+        run = g18.Run("pore29", "open_rf", beta, seed=f"{tag}/{beta}/{calls}/{k}")
+        total = 40 * run.s.n
+        cuts = random.Random(f"{tag}/cuts/{beta}/{k}").sample(range(1, total), calls - 1)
+        for a, b in zip([0, *sorted(cuts)], [*sorted(cuts), total]):
+            run.s.advance(b - a)
+        out[lst.index[run.name()]] += 1
+    return beta, calls, out
+
+
+def part_e(gate):
+    lst = g18.listing("pore29")
+    here = lst.index[g18.keyer("pore29")(g18.build("pore29"))]
+
+    def test(pool, tag, runs):
+        got = {}
+        for beta, calls, out in pool.imap_unordered(finals, [(b, c, tag, k, 500) for b in (2.0, 3.0) for c in (1, 10) for k in range(0, runs, 500)]):
+            got.setdefault((beta, calls), Counter()).update(out)
+        p = {}
+        for beta in (2.0, 3.0):
+            rows = g18.rows(lst, beta, "metropolis")
+            i, j, v = zip(*[(b, a, q) for a, row in enumerate(rows) for b, q in row.items()])
+            m = sp.csr_matrix((v, (i, j)), shape=(len(lst), len(lst)))
+            law = np.zeros(len(lst))
+            law[here] = 1.0
+            for _ in range(40 * lst.n_vertices):
+                law = m @ law
+            n = [[got[(beta, c)].get(s, 0) for s in range(len(lst))] for c in (1, 10)]
+            for c, row in zip((1, 10), n):
+                reach = law > 0
+                p[f"beta {beta}, {c} calls against the law"] = errors.pooled_chi2(
+                    [x for x, r in zip(row, reach) if r] + ([sum(x for x, r in zip(row, reach) if not r)] if not reach.all() else []),
+                    list(runs * law[reach]) + ([0.0] if not reach.all() else []))[2]
+            big = runs * law >= 5
+            cells = [(a, b) for a, b, k in zip(*n, big) if k] + [(sum(a for a, k in zip(n[0], big) if not k), sum(b for b, k in zip(n[1], big) if not k))]
+            cells = [c for c in cells if sum(c)]
+            p[f"beta {beta}, 1 call against 10"] = errors.chi2_probability(sum((a - b) ** 2 / (a + b) for a, b in cells), len(cells) - 1)
+        return p
+    with Pool(4) as pool:
+        p = test(pool, "G15E", 20_000)
+        again = test(pool, "G15E/repeat", 80_000) if min(p.values()) <= 0.001 else {}
+    ok = all(v > 0.001 or again[k] > 0.01 for k, v in p.items())
+    gate.line("E. runs of the compiled rejection-free sampler in 1 call and in 10 calls follow the exact law (pore29)", ok,
+              "; ".join(f"{k}: p {v:.3g}" for k, v in p.items()) + (f"; REPEAT {again}" if again else ""))
+
+
 if __name__ == "__main__":
     gate = Gate("G15", "Reversal, repeatability, cut and restore, shared streams")
     part_a(gate)
     part_b_c(gate)
     part_d(gate)
+    part_e(gate)
     for l in gate.lines:
         if not l["passed"]:
             gate.finding("S2", f"{l['name']}: {l['detail'][:200]}")

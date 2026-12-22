@@ -15,7 +15,13 @@ density in M7's wall zone, x1, x2.
 - C. Windows of 4,000 sweeps: regress the window means of the wall density and of E on the window
   means of x1, x2 and x1 x2 (errors by the scatter over chains): the slopes are zero, z lines.
 - D. Hot and ideal starts give the same distribution of x in the last half of the runs (two-sample
-  test on chain means, p > 0.001). If not, B and C are not judged at that beta.
+  test on chain means, p > 0.001). If not, x has not settled there and B is not judged.
+- E (record). Hot minus ideal start, last half of the runs: z of the energy and of the wall density.
+Amendment 1 (gates thread, 22 December, after reading this script and before production): C is judged
+at every beta, also where D fails. Where x has not settled the chains differ most in x, so the
+regression is strongest there; C asks whether the numbers depend on x, not whether x is in
+equilibrium. Where D fails: C passes and E is within 3.29: M7's numbers stand (S3); C fails: they are
+averages over starts, not equilibrium values (S1).
 A failed B or C makes M7's number at that beta class S1; the gates thread decides.
 
 Choices of the runner where the text leaves one open (22 December 2026, fixed before the run):
@@ -30,7 +36,7 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
 - A: `errors.mean_with_error` on each chain after the first 20%; the median tau, the largest tau and
   the number of trusted chains are printed.
 - "clean" and "patch" have no obstacle. There M7's wall zone is the ring round the place where an
-  obstacle would stand, and in "clean" nothing holds x: D may fail there for that reason alone.
+  obstacle would stand. In "clean" nothing holds x: D, and C on x there, are record only.
 - A failed line is not repeated by itself. `repeat LAYOUT BETA` runs 128 fresh chains for one
   condition (limit p > 0.01, |z| < 2.58), if the gates thread asks for it.
 
@@ -129,17 +135,29 @@ def study(gate, layout, beta, data, limit, recorded):
     # D first: it decides whether B and C are judged
     p = [float(ks_2samp(half[hot][..., 2 + a].mean(axis=1), half[~hot][..., 2 + a].mean(axis=1), method="exact").pvalue) for a in (0, 1)]
     rec["p_D"] = p
-    settled = gate.line(f"D {name}: hot and ideal starts give the same x", min(p) > limit, f"p {p[0]:.3g} (x1), {p[1]:.3g} (x2)")
-    judged = min(p) > limit
+    settled = min(p) > limit
+    text = f"p {p[0]:.3g} (x1), {p[1]:.3g} (x2)"
+    if layout == "clean":
+        print(f"[ -- ] D {name} (record only, nothing holds x): {text}")
+    else:
+        gate.line(f"D {name}: hot and ideal starts give the same x", settled, text)
+
+    # E
+    rec["E"] = {}
+    for q, col in (("energy", 0), ("wall density", 1)):
+        a, b = half[hot][..., col].mean(axis=1), half[~hot][..., col].mean(axis=1)
+        rec["E"][q] = float((a.mean() - b.mean()) / math.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b)))
+    print(f"        E {name}: hot minus ideal start, last half: z {rec['E']['energy']:+.2f} (energy), {rec['E']['wall density']:+.2f} (wall density)")
 
     def line(text, z, detail):
         ok = abs(z) < z_max
-        if judged:
+        judged = settled if text[0] == "B" else layout != "clean"
+        if judged or layout == "clean" and text[0] == "B":
             gate.line(text, ok, detail)
             if not ok:
                 gate.finding("S1", f"F2 {text}: {detail} (for the gates thread to weigh)")
         else:
-            print(f"[ -- ] {text} (not judged, D failed): {detail}")
+            print(f"[ -- ] {text} (not judged): {detail}")
 
     # B
     rec["B"], rec["C"] = {}, {}
