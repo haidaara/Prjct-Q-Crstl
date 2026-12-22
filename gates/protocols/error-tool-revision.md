@@ -1,0 +1,198 @@
+# Revision of the error tool, gate G24b, and the one requote
+
+Written by the gates thread (Fable 5.2), 22 December 2026, after the first round of G24 and
+before any of the work below has run. The Opus 5.6 runner does the code, the runs and the
+requote; verdicts are the gates thread's. Sources: Wolff 2004 Secs. 2 to 4; Flyvbjerg and
+Petersen 1989 Secs. IV and IX; Newman and Barkema Sec. 3.4; Landau and Binder Sec. 5.9.6;
+Student's law for an error taken from few blocks or few runs.
+
+## 1. Verdict on G24
+
+G24 FAILS as written: in the first round (400 chains per condition) 25 of 34 conditions miss a
+line (`/mnt/project-files/gates/G24_first_round.txt`). The repeats are waived by the gates
+thread: the failures are systematic, and for the specific heat the repeat's limit on the pull
+width lies at the width a perfect 32-block jackknife has (Student, 31 degrees of freedom: 1.034).
+The first round stays in the record as G24's result. Line G (L*) and line H (audit) are kept and
+finished: this text needs both.
+
+Class. S2 for two properties of the tool (items a and b below: silent misuse is possible).
+S3 for the rest. S1 only through line H: a published number whose series is shorter than L*
+slow times, or that sits in the rare-event regime, is "not certified" until the requote.
+
+## 2. What the failures are
+
+Own runs of the gates thread, 1,000 chains per condition, same fixtures, samplers and lengths as
+G24 (`gates/diagnostics/g24_study.py`, tables by `g24_study_tables.py`; text seeds "study/...").
+"Pull" is (estimate - exact) / error. Coverage of the jackknife is read against Student's law
+with 31 degrees of freedom. "All" means every chain, trusted or not.
+
+| Condition (readings) | Quantity | Chains used | Mean pull | Within 1 / 2 errors | Remark |
+| --- | --- | --- | --- | --- | --- |
+| 29 tiles, beta 1 (5,095) | energy | all | -0.01 | 0.676 / 0.948 | the tool is right |
+| 29 tiles, beta 2 (5,369) | energy | all | -0.05 | 0.682 / 0.948 | right |
+| 29 tiles, beta 3 (5,487) | energy | all | -0.03 | 0.706 / 0.957 | right, although only 44 times of the odd mode long |
+| 36-tile patch, beta 1 (8,307) | energy | all | -0.05 | 0.698 / 0.945 | right |
+| 36-tile patch, beta 3 (10,684) | energy | all | +0.03 | 0.707 / 0.960 | right |
+| the same five | specific heat | all | -0.03 to -0.09 | 0.668 to 0.686 / 0.938 to 0.954 | right as a 31-degree error |
+| 36-tile patch, beta 1 (2,000) | energy | all | -0.06 | 0.655 / 0.934 | 1,100 tau: errors 3% small |
+| 36-tile patch, beta 1 (2,000) | energy | trusted only (214) | -0.51 | 0.575 / 0.888 | the choice biases the mean itself, z = -6.4 |
+| 11 tiles, beta 3 (2,825) | energy | all | -0.22 (blocks) | 0.635 / 0.922 | about 9 excited readings per chain; some chains constant |
+| 29 tiles, beta 4 (5,506) | energy | all | -0.37 | 0.664 / 0.888 | about 20 excited readings per chain |
+
+Readings:
+
+a. Constant series. A chain that never left the lowest energy has variance zero (or 1e-33 from
+   rounding), gets the error 0 and `trusted` True. Its pull is infinite. This is the "z +inf"
+   of the first round. S2.
+b. `trusted` used as a filter. Where few chains have a plateau (21% at 1,100 tau), the chains
+   that have one are not a fair sample: their mean energy is low by 0.44 of a chain's scatter.
+   The error itself is fine there when every chain is used. G24 judged lines A to C on the
+   trusted chains only, so it measured this selection. No production script filters chains this
+   way (M5 averages all eight chains and uses `trusted` as a label; M4 lists untrusted runs;
+   M6 and M7 average independent runs), so no published mean carries this bias. S2.
+c. Rare events. At low temperature the average is carried by a few excursions. The chain's
+   own error then rises and falls with the estimate (few excursions seen: low mean and small
+   error), the pulls lean to the negative side and the 2-error coverage drops to 0.89. The
+   estimate itself has no bias (8,000 fresh chains on the 11- and 29-tile cells at beta 3:
+   z = -0.7 and +0.9, `gates/diagnostics/g24_bias_check.py`). The sign of it is the skewness
+   of block means: skewness of 64 block means divided by 8 ("skew of the mean") has median 0.39
+   and 0.41 in the two failing conditions, 0.18 at 29 tiles beta 3, and 0.02 to 0.07 where the
+   tool is right. S3; published low-temperature points are listed by line H.
+d. Slow modes. On the obstacle fixtures the series of G24 are 1 to 71 slow times long. No tool
+   can see from one series a mode the series did not cross. The cure is a rule of use (length
+   against the slowest time known from elsewhere), not a formula. Even quantities on the clean
+   cells do not feel the odd mode (row 3 of the table).
+e. Specific heat. The jackknife formula is right (independent draws from the exact law: pull
+   width 1.007). Its error has 31 degrees of freedom, so intervals follow Student's law, and
+   G24's lines B and C, which used the normal law, could not pass. Blocks shorter than about
+   100 correlation times of (E - mean)^2 give errors 5% small (64 times: rms error over
+   scatter 0.95).
+f. Two points from ChatGPT's reading, both confirmed in the code: the error of `tau_int` is
+   formed with the uncorrected variance (low by tau_int / n of itself); the noise scale of the
+   tail test ignores the correlation between lags, so the tail step sometimes fires on noise
+   (in 5% of synthetic series with one decay time of 3 and 2,000 times its length, where it
+   raises the error by 0.6%; `gates/diagnostics/g24_tail_step.py`). On the real chains of the
+   table the ratio of rms error to scatter is 1.00 to 1.08: at most a few percent cautious.
+   The first point is corrected (E1). The tail step is left as it is: it errs to the safe
+   side, and changing it would need M5's calibration again. S3, recorded.
+
+## 3. Changes to `src/sampler/errors.py`
+
+Committed under haidar's name with unit tests in `tests/`; the diff goes to the gates thread
+before the requote, as for the door fixes. No change to any function's existing return keys
+or positional results: old callers run unchanged.
+
+- E1. `tau_int`: the error is sqrt(2 tau (Gamma(0) + C/n) / n) with the same corrected
+  Gamma(0) that forms tau (Wolff Eq. 49 applied to both).
+- E2. Frozen series. When max = min: `blocking`, `tau_int` and `mean_with_error` return error
+  0.0, `plateau`, `ok` and `trusted` False, and the new key `frozen` True (False otherwise).
+  An error of 0.0 then means "no change seen in this run", not "exact". `specific_heat` and
+  `weighted_mean` are unchanged in value; their docstrings say the same.
+- E3. `mean_with_error` gains the key `skew_of_mean`: the skewness of the means of 64 equal
+  consecutive blocks, divided by 8 (None with fewer than 640 values).
+- E4. `mean_with_error(series, min_blocks=32, slow_time=None)`: `slow_time` is the slowest time
+  that the quantity can feel, in units of the spacing of the series, known from elsewhere. New
+  keys `length_in_slow_times` (None without `slow_time`) and `long_enough` (None without
+  `slow_time`; else n >= L_STAR x slow_time). `trusted` is unchanged. L_STAR is a module
+  constant set to the result of G24 line G, with that source in a comment.
+- E5. `student_factor(dof, coverage)`: the factor that turns an error with `dof` degrees of
+  freedom into the half-width of an interval of the given coverage (0.6827: 1.016 at 31, 1.077
+  at 7; 0.9545: 2.084 at 31, 2.43 at 7). `specific_heat`'s docstring states its degrees of
+  freedom (n_blocks - 1) and the block length rule of U5.
+- E6. New `combine_series(series_list, slow_time=None)`, the one door for a point made of
+  several chains (rules U1 to U4): value = plain mean of the chain means; `error_scatter`
+  (scatter / sqrt(R), R - 1 degrees of freedom); `error_internal` = sqrt(sum of the chains'
+  squared errors) / R, the error of the plain mean (not the weighted form, whose weights rise
+  and fall with the estimate under rare events); `error` = the larger; `dof`; `Q` (chi-square
+  of the chain means about the plain mean with the chains' own errors, R - 1 degrees; None if
+  a chain is frozen); `flags`, a list out of "frozen" (any chain), "rare" (median over the
+  chains of |skew_of_mean| above 0.25), "short" (`slow_time` given and a chain not long
+  enough), "slow time not given", "no plateau" (fewer than three quarters of the chains
+  trusted), "disagree" (Q < 0.001); `certified` = no flag. No chain is ever left out.
+- E7. `combine_runs`: docstring only: `mean_weighted` is not to be quoted when the runs' own
+  errors can rise and fall with their means; new key `dof`.
+- E8. `Listing.probabilities` on supercells: the factor 1/k, with a unit test against the
+  22-tile supercell (left over from the door fixes; unused in production).
+
+## 4. Rules of use (for the requote, and for M8 onward through the Master plan)
+
+- U1. `trusted` is a label of one series. It never decides which chains enter an average.
+- U2. A published equilibrium number is the plain mean over at least 8 independent chains, half
+  from a hot and half from an ideal start, through `combine_series`, quoted with its error and
+  its degrees of freedom.
+- U3. Length. Every chain is at least L* times the slowest time the quantity can feel: on clean
+  periodic cells the slowest even time for even quantities and the odd-mode time for odd ones
+  (the mean index); with an obstacle or a rim the slowest time of all, which includes the
+  position x of the tiling (F2). The time comes from the exact table where one exists, else
+  from the longest measured integrated time among the monitors of that class, measured on
+  chains at least ten times longer than it.
+- U4. A point with a flag is published with the flag in words ("few excursions", "not long
+  enough", "chains disagree"), or rerun longer. It is not silently quoted.
+- U5. Specific heat: 32 blocks, each at least 100 integrated times of the energy, so a chain of
+  at least 3,200 tau_E. G24b line C2 may raise this.
+
+## 5. Gate G24b: the revised tool, judged on every chain
+
+Fixtures, samplers, betas and exact values as G24. R = 1,000 chains per condition (Python
+samplers: 200), fresh text seeds "g24b/...". Two lengths: 4,000 and 16,000 tau_E (not fewer
+than 2,000 readings). Added conditions, so that the obstacle cells are also judged where they
+are long enough: 29-tile cell with pin and with pore at beta 2, one length each of 2 L* slow
+times. `slow_time` is passed from the exact table by rule U3 (clean cells, even quantities:
+the slowest even relaxation time, which the runner adds to `exact_values`; if that is not at
+hand before the run, the largest exact integrated time among energy and flippable count,
+and the choice is written in the docstring).
+
+Per condition, length and quantity, on ALL chains:
+- A2 (bias of the estimate). |mean of the estimates - exact| < 3.29 x scatter / sqrt(R).
+- B2 (coverage). The share of chains within 1 and within 2 errors of the exact value, with the
+  errors widened by `student_factor` for the jackknife tools (31 degrees), is not below 0.683
+  and 0.954 by more than a one-sided binomial test at p > 0.001 allows.
+- C2 (lean). |mean pull| < 0.2, the frozen chains left out and counted.
+- Group statistics of `combine_series` on the 1,000 chains taken in 125 groups of 8: the flags
+  of each group; the pull of each group's value with its `error`.
+
+Pass lines:
+- S (nothing fails silently). For every condition, length and quantity at least one holds:
+  (i) A2, B2 and C2 pass; (ii) at least 90% of the groups carry a flag. The dangerous case is
+  a condition that is wrong and unflagged.
+- U (usable). On the list fixed here, no more than 10% of the groups carry a flag other than
+  "no plateau", and A2, B2, C2 pass: energy, flippable count and specific heat on the 11-tile
+  cell at beta 1 and 2, the 29-tile cell at beta 1, 2, 3, the patch at beta 1, 2, 3, all at
+  both lengths except where the length is below L* slow times by U3; and the two added
+  obstacle conditions.
+- G (groups). Over all groups of the conditions of line U pooled: the share of group values
+  within 1 and within 2 of their error (Student, by the group's `dof` when the scatter error
+  is the larger) is not below 0.683 and 0.954, binomial at p > 0.001; and |mean of the group
+  pulls| x sqrt(number of groups) < 3.29.
+- F (frozen). 200 chains of the 11-tile cell at beta 6, 2,000 readings: every constant chain
+  has `frozen` True and `trusted` False, and every group has the flag "frozen".
+- C2 for the specific heat sets rule U5: the shortest of the two lengths at which B2 passes on
+  every condition of line U becomes the stated minimum, in tau_E.
+- Record only: pull widths, rms error over scatter (cautious above 1.25 is an S3 note), the
+  share of trusted chains, and the same lines on the trusted chains alone (to keep the size of
+  the selection effect in the record).
+A failed statistical line is repeated once with fresh seeds and four times the chains at
+p > 0.01, as everywhere.
+
+## 6. The requote (once, after G24b passes)
+
+1. Every mean with an error bar in the records of M4 to M7 is computed again from the same
+   chains (the stored ones, or rerun from the logged seeds, which G39 shows reproduce digit for
+   digit) with the revised tool: M4 lines through `mean_with_error`, M5 points through
+   `combine_series` with `slow_time` by U3, M6 and M7 unchanged in method (independent runs)
+   but with `dof` stated.
+2. Table `gates/records/REQUOTE.md`: old value and error, new value and error, ratio, flags,
+   length in slow times, and for each exit-test line whether its verdict changes. Line H of
+   G24 is this table's last columns.
+3. To the gates thread: every row whose error changes by more than 10%, every flagged row,
+   every changed verdict. The gates thread decides per row: requote in the record (S1), rerun
+   longer, or note (S3).
+4. The records of M4, M5 and M7 are amended in one commit each, with an amendment entry in
+   their exit-test documents; no original log is rewritten.
+
+## 7. Order
+
+Line G of G24 (L*) and the diagnostics asked from the stored first-round chains; E1 to E8 with
+tests; diff to the gates thread; G24b; requote; amendments. G25 (closure) runs on the revised
+tool. Nothing here waits for ChatGPT; this text goes to it as review R4 when its allowance is
+back, and a point it raises is weighed before the requote is closed.
