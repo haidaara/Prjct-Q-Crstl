@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m3/test_matching_energy.py::test_reference_has_energy_zero_and_says_what_it_counts",
+  "message": "assert {'single': 99...0, 'mixed': 0} == {'single': 0,...0, 'mixed': 0}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'single': 998} != {'single': 0}\n  Use -v to get more diff",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 11
+ }
+}
