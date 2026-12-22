@@ -24,10 +24,13 @@ Send the diff to the gates thread before the reruns.
    Slots in `flip` must be integers. Zone numbers in `run_general` and `OpenSampler` must be
    integers. `schedules.Stage` and `linear_beta` refuse fractional sweep counts (10.7 is not cut
    to 10) and sizes above 2^62.
-5. Seeds: `stream_seed` and `streams._seed_integer` accept `str`, `int` and tuples of those.
-   `bool`, `float` and NumPy scalars are refused (`np.integer` may be converted with `int()`
-   first by the caller). The hash of the accepted kinds is unchanged, so every stored run keeps
-   its stream. This closes "1, 1.0, True and np.int64(1) give four different streams".
+5. Seeds: `stream_seed` and `streams._seed_integer` accept `str`, `int`, and tuples built from
+   `str`, `int` and `float` (M5 seeds are tuples that hold beta as a float; their hash must not
+   change, so every stored run keeps its stream). Refused: `bool`, a bare `float`, and NumPy
+   scalars anywhere, also inside a tuple, because their `repr` differs between NumPy 1 and 2
+   (`1` against `np.int64(1)`), which would change the stream with the NumPy version. Before
+   the fix, list every seed expression in `scripts/` that can carry a NumPy scalar; if a
+   production run has one, stop and send it to the gates thread (class S1 for reproduction).
 6. Error tools: every public function of `src/sampler/errors.py` and `src/annealing/survival.py`
    refuses NaN and infinite input (today `kaplan_meier` and `quantile_time` hang on a NaN).
    `combine_runs` refuses an error <= 0. `wilson` refuses a non-integer or negative count and
