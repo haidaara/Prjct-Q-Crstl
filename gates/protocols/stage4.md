@@ -212,3 +212,33 @@ whether x is in equilibrium. Reading of the outcomes where D fails: C passes and
 at that beta are averages over starts, not equilibrium values (S1).
 A failed B or C at some beta makes M7's number at that beta class S1 (to be requoted from the
 long runs); the gates thread decides.
+
+## Amendments of 22 December, 18:30 UTC (gates thread, after reading the nine scripts, before any production)
+
+The runner's choices written in the docstrings of g29 to g37 and f1b are accepted. Four pass
+lines of the first text were wrong or too crude and are replaced:
+
+- G30 B and G33 "all together": accepted as the runner wrote them (binomial odds test given
+  the level totals; Hotelling's T^2 over the chains). `pooled_chi2` would treat a reweighted
+  sample as exact, and the summed z^2 of correlated differences is no chi-square. For G33 add
+  one T^2 per beta and lag (ten differences, 64 chains), which has more power than the single
+  one of dimension 40; the single one stays as a record.
+- G36 B. The slope of ln(tau) against beta reaches 2 only where (Omega_1 / Omega_0)
+  exp(-2 beta) is small: it is 0.15 at beta 3 and 0.02 at beta 4 on 76 tiles, 0.6 and 0.08 on
+  199 tiles (counts of G32). M6's 1.85(7) over beta 3 to 4 on 76 tiles is in line with that.
+  Judged line: the slope between the two highest temperatures (beta 4 and 4.5) is 2, z line,
+  on each cell; if the runs allow it add beta 5 on 76 tiles and judge 4.5 to 5. The fit over
+  all four betas is record only. Prediction on record: the local slope rises towards 2 from
+  below as beta grows.
+- G37 C. M5's own record gives chi-square 126 on 2 for the straight line in 1/N through the
+  five cells at beta 2, so the first form of the line would fail by a known property of the
+  data, not of the code: the 76- and 199-tile cells are not yet in the range where the size
+  correction is a/N (the low-temperature coefficient of G32 still grows like ln N there:
+  0.77, 1.55, 2.44 on 29, 76, 199 tiles). Judged line: fit e_inf + a/N through 521, 1,364 and
+  3,571 tiles (chi-square at p > 0.001, one degree of freedom), and the 9,349-tile value
+  against the fit's prediction, z line, at beta 1 and 2. The five-cell fit is record only.
+  A failure is S3 (a statement about the form of the size dependence for the thesis).
+- G37 D. As the runner wrote: the ratio of the errors at reading intervals 1, 5, 20, 100 is
+  compared with the ratio the autocorrelation of the one-sweep series demands, within 15%.
+  The first text ("errors within 15%") cannot hold when the interval passes the correlation
+  time.
