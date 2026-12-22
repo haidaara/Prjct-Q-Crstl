@@ -1,9 +1,9 @@
 {
  "gate": "G38",
  "title": "A random 5% of M4-M6 exit-test conditions rerun from their seeds",
- "commit": "f6110caa42c36f14fe9db1bd2161ba9999169e29",
+ "commit": "4fa8366e3e1a4818ce227202d8b8ec6ab0f82692",
  "passed": false,
- "lines_passed": 4,
+ "lines_passed": 5,
  "lines": [
   {
    "name": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0)",
@@ -32,8 +32,8 @@
   },
   {
    "name": "M5 part 3, 29 tiles, beta 2.25: 8 chains",
-   "passed": false,
-   "detail": "differ: [('e_error', 1.6622776631468806e-05, 1.6622776631469124e-05)]; e 0.07724185344827586"
+   "passed": true,
+   "detail": "differ: []; e 0.07724185344827586"
   },
   {
    "name": "M6 part 3 condition p3_hold_76_3.5 (200 runs)",
@@ -58,11 +58,7 @@
   {
    "severity": "S1",
    "text": "M4 big run seed 6042 (metropolis, reference, beta 1.0): differ: [('error', 0.0010485967288924175, 0.000576574793226633), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703 (for the Fable thread to weigh)"
-  },
-  {
-   "severity": "S1",
-   "text": "M5 part 3, 29 tiles, beta 2.25: 8 chains: differ: [('e_error', 1.6622776631468806e-05, 1.6622776631469124e-05)]; e 0.07724185344827586 (for the Fable thread to weigh)"
   }
  ],
- "seconds": 954.9
+ "seconds": 1450.3
 }
