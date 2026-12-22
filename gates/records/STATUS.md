@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:50 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:55 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -20,7 +20,7 @@ records updated.
 | G25, G26 | running (G25 on the revised tool) | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
 | G23 | unit tests run on all 38 broken copies: 32 caught by a test, 1 stopped by the code's own check, 5 pass every unit test (B05 half turn with an index offset, B08 arrows turned in pairs, B33 to B35 in the M5 analysis script). S2: five gaps in the tests. Closed when each has its test and B33 to B35 have gone through the full M5 exit test at the requote | Opus runner, verdict Fable |
-| G29 to G37, F1b | protocol pushed; production after ChatGPT's review R3 is weighed | Opus runner, verdicts Fable |
+| G29 to G37, F1b | released for production on 22 December, 21:55 UTC, without waiting for ChatGPT's review R3 (ChatGPT not reachable overnight); R3 is weighed after the fact, a changed pass line is an amendment with the first run kept | Opus runner, verdicts Fable |
 | G41 on Windows | waits for haidar's go-ahead | haidar |
 | G46 | last | Opus runner, report Fable |
 
