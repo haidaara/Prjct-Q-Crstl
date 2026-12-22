@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 
 from ...lattice.arguments import temperature, whole
+from ...lattice.checks import check_start
 from ...lattice.state import E_PAR, TilingState
 from ...measures.perp import cell_matrix, perp_map, strain_from_periods
 from ..streams import check_seed
@@ -156,6 +157,7 @@ class FastSampler:
             raise ValueError("The compiled sampler knows no pins and no pores.")
         if state.index_range != (1, 4):
             raise ValueError("The compiled sampler is the four-level model: index range (1, 4).")
+        check_start(state)
         self.periods = state.periods
         self.index_offset = state.index_offset
         vertices = list(state.slot_vert)

@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from ...lattice.arguments import temperature, whole
+from ...lattice.checks import check_start
 from ...lattice.state import E_PAR, TilingState
 from . import MAX_DELTA, acceptance_table, build_library, direction, stream_seed, zone_array
 
@@ -72,6 +73,7 @@ class OpenSampler:
     def __init__(self, state, beta=0.0, seed=0, zone=None, rule="metropolis"):
         if state.index_range != (1, 4):
             raise ValueError("The compiled sampler is the four-level model: index range (1, 4).")
+        check_start(state)
         self.periods = state.periods
         self.index_offset = state.index_offset
         vertices = list(state.slot_vert)

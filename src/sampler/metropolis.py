@@ -29,6 +29,7 @@ from __future__ import annotations
 import math
 
 from ..lattice.arguments import need, temperature, whole
+from ..lattice.checks import check_start
 from ..lattice.json_io import from_native, to_native
 from ..lattice.state import FlipStatus
 from .classes import delta_function
@@ -73,6 +74,7 @@ class MetropolisSampler:
     name = "metropolis, uniform pick over all vertices (Tang and Jaric 1990, Eq. 6.1)"
 
     def __init__(self, state, energy, beta, seed=0, generator="mt19937"):
+        check_start(state)
         self.state = state
         self.model = energy
         self.energy = energy.total(state)       # raises OutsideModel for a state outside the model

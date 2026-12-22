@@ -37,6 +37,7 @@ from __future__ import annotations
 import math
 
 from ..lattice.arguments import whole
+from ..lattice.checks import check_start
 from ..lattice.json_io import from_native, to_native
 from .classes import FlipClasses
 from .metropolis import (CHECKPOINT_FORMAT, CHECKPOINT_VERSION, acceptance, check_checkpoint,
@@ -55,6 +56,7 @@ class RejectionFreeSampler:
     def __init__(self, state, energy, beta, seed=0, generator="mt19937", clock="geometric"):
         if clock not in CLOCKS:
             raise ValueError(f"Unknown clock {clock!r}; choose one of {CLOCKS}.")
+        check_start(state)
         self.state = state
         self.model = energy
         self.energy = energy.total(state)

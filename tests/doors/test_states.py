@@ -6,12 +6,17 @@ import json
 import numpy as np
 import pytest
 
+from src.energy.matching_rules import MatchingRuleEnergy
+from src.lattice import approximant
 from src.lattice.approximant import approximant_faces, make_approximant, period_vectors
 from src.lattice.checks import full_check
 from src.lattice.json_io import from_native, to_native
-from src.energy.matching_rules import MatchingRuleEnergy
+from src.lattice.state import TilingState
+from src.sampler import fast
+from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
 from src.sampler.rejection_free import RejectionFreeSampler
+from src.sampler.variants import FlippablePickSampler
 
 ENERGY = MatchingRuleEnergy.four_level()
 
@@ -79,3 +84,45 @@ def test_a_missing_field_of_a_checkpoint_is_named(cls):
             del target[key]
             with pytest.raises(ValueError):
                 cls.restore(damaged, ENERGY)
+
+
+# ---- 2. the samplers' doors
+def _python(cls):
+    return lambda state: cls(state, ENERGY, 1.0)
+
+
+SAMPLERS = {"metropolis": _python(MetropolisSampler), "rejection_free": _python(RejectionFreeSampler),
+            "flippable_pick": _python(FlippablePickSampler), "fast": lambda s: fast.FastSampler(s, 1.0),
+            "open": lambda s: OpenSampler(s, 1.0)}
+CORNER = [((0, 0, 0, 0, 0), 0, 1), ((-1, 0, 0, -1, 0), 0, 3)]        # overlap at one corner, no common edge
+
+
+def _generator_before_the_fix(p, q, monkeypatch):
+    """What the generator returned for P < Q: tiles on top of each other, every edge shared."""
+    with monkeypatch.context() as m:
+        m.setattr(approximant, "check_edge_to_edge", lambda state: None, raising=False)
+        return make_approximant(p, q)
+
+
+def _displaced_tile():
+    good = make_approximant(2, 1)
+    faces = [good.face(t) for t in range(len(good.tile_base))]
+    faces[3] = (tuple(x + d for x, d in zip(faces[3][0], (1, 0, 0, 0, -1))), *faces[3][1:])
+    return TilingState(faces, periods=good.periods, index_offset=0, four_level=True)
+
+
+@pytest.mark.parametrize("name", list(SAMPLERS))
+def test_no_sampler_takes_a_bad_state(name, monkeypatch):
+    if name in ("fast", "open") and not fast.available():
+        pytest.skip("needs a C compiler")
+    periods = make_approximant(2, 1).periods
+    bad = {"P < Q": _generator_before_the_fix(1, 2, monkeypatch), "a tile out of place": _displaced_tile(),
+           "empty cell": TilingState([], periods=periods, four_level=True)}
+    if name != "fast":
+        bad["empty patch"] = TilingState([], four_level=True)
+        bad["overlap at a corner"] = TilingState(CORNER, index_offset=3, four_level=True)
+    for what, state in bad.items():
+        with pytest.raises(ValueError):
+            SAMPLERS[name](state)
+            pytest.fail(f"{name} took: {what}")
+    SAMPLERS[name](make_approximant(2, 1))
