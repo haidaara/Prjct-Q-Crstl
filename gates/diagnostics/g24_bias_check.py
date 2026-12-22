@@ -24,4 +24,4 @@ if __name__ == "__main__":
     z = (m.mean() - truth) / (m.std(ddof=1) / math.sqrt(R))
     h1, h2 = out[:, 2] / x["tiles"], out[:, 3] / x["tiles"]
     print(f"{fixture} beta {beta} {R} chains of {samples} (discard {discard}), seeds {tag}: mean {m.mean():.7f} exact {truth:.7f} z {z:+.2f}; "
-          f"first half z {(h1.mean()-truth)/(h1.std(ddof=1)/math.sqrt(R)):+.2f}, second half z {(h2.mean()-truth)/(h2.std(ddof=1)/math.sqrt(R)):+.2f}; relative bias {(m.mean()-truth)/(truth-2/x['tiles']) if truth>2/x['tiles'] else float('nan'):+.4f} of the excess over E0")
+          f"first half z {(h1.mean()-truth)/(h1.std(ddof=1)/math.sqrt(R)):+.2f}, second half z {(h2.mean()-truth)/(h2.std(ddof=1)/math.sqrt(R)):+.2f}; relative difference {(m.mean()-truth)/truth:+.5f}")
