@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import math
 
-from ..lattice.arguments import temperature, whole
+from ..lattice.arguments import need, temperature, whole
 from ..lattice.json_io import from_native, to_native
 from ..lattice.state import FlipStatus
 from .classes import delta_function
@@ -190,7 +190,8 @@ class MetropolisSampler:
     @classmethod
     def restore(cls, data, energy):
         """Continue a run from ``checkpoint()``. ``energy`` must be the rule that was in force."""
-        check_checkpoint(data, "metropolis", energy)
+        check_checkpoint(data, "metropolis", energy, ("attempts", "counts", "accepted_by_delta"), ("pick", "accept"))
+        need(data["counts"], OUTCOMES, "The counters of the checkpoint")
         state, _ = from_native(data["state"])
         sampler = cls.__new__(cls)
         sampler.state, sampler.model = state, energy
@@ -209,11 +210,15 @@ class MetropolisSampler:
         return sampler
 
 
-def check_checkpoint(data, kind, energy):
+def check_checkpoint(data, kind, energy, keys=(), streams=()):
+    """Refuse what is not a complete checkpoint of this sampler and rule. ``keys`` and
+    ``streams``: what this kind stores besides the fields all kinds have."""
     if data.get("format") != CHECKPOINT_FORMAT or data.get("version") != CHECKPOINT_VERSION:
         raise ValueError("Not a sampler checkpoint of a version this code reads.")
     if data.get("sampler") != kind:
         raise ValueError(f"This checkpoint belongs to a {data.get('sampler')!r} sampler, not {kind!r}.")
+    need(data, ("beta", "energy_model", "energy", "seed", "generator", "streams", "state", *keys), "The checkpoint")
+    need(data["streams"], streams, "The random streams of the checkpoint")
     if describe_energy(energy) != data["energy_model"]:
         raise ValueError("The energy given is not the rule that was in force at the checkpoint: "
                          f"{describe_energy(energy)} against {data['energy_model']}.")

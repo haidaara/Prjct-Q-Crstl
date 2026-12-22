@@ -230,7 +230,8 @@ class RejectionFreeSampler:
 
     @classmethod
     def restore(cls, data, energy):
-        check_checkpoint(data, "rejection_free", energy)
+        check_checkpoint(data, "rejection_free", energy, ("clock", "time", "arrived", "next", "moves", "moves_by_delta", "classes"),
+                         ("choice", "clock"))
         state, _ = from_native(data["state"])
         sampler = cls.__new__(cls)
         sampler.state, sampler.model = state, energy

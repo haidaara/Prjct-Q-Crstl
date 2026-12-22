@@ -42,6 +42,15 @@ def temperature(value, name="beta"):
     return out
 
 
+def need(data, keys, what):
+    """Refuse a stored dictionary that lacks one of ``keys``, by name."""
+    if not isinstance(data, dict):
+        raise ValueError(f"{what} should be a dictionary, not {type(data).__name__}.")
+    missing = [str(k) for k in keys if k not in data]
+    if missing:
+        raise ValueError(f"{what} lacks {', '.join(repr(k) for k in missing)}: it is damaged or incomplete.")
+
+
 def finite(values, name):
     """The numbers of a sequence as a list of floats; refuses NaN and infinity."""
     out = [float(v) for v in values]
@@ -51,4 +60,4 @@ def finite(values, name):
     return out
 
 
-__all__ = ["LARGEST", "finite", "temperature", "whole"]
+__all__ = ["LARGEST", "finite", "need", "temperature", "whole"]

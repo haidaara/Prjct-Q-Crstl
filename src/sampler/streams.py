@@ -23,6 +23,8 @@ from __future__ import annotations
 import hashlib
 import random
 
+from ..lattice.arguments import need
+
 BLOCK = 2048
 GENERATORS = ("mt19937", "pcg64")
 
@@ -113,6 +115,9 @@ class Stream:
 
     @classmethod
     def load(cls, data):
+        need(data, ("seed", "label", "generator", "state", "unused", "drawn"), "A stored random stream")
+        if data["generator"] not in GENERATORS:
+            raise ValueError(f"Unknown generator {data['generator']!r}; choose one of {GENERATORS}.")
         stream = cls.__new__(cls)
         stream.seed, stream.label, stream.generator = data["seed"], data["label"], data["generator"]
         stream._make(0)
