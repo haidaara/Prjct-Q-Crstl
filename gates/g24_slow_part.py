@@ -16,6 +16,9 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
 - Fewer than 50 trusted series: "not judged", which does not count as a pass.
 - For the reader each row also gives median(reported error) / true error, with the true error of
   the mean from the closed sum over rho, and the share of trusted series.
+- L* is also given in integrated times (gates thread, 22 December 2026, before the run), in the
+  convention of errors.tau_int (1/2 + sum of rho): of the slow part alone, which is what line H
+  can compare with, and of the whole mixture, which is what a chain reports.
 
   python gates/g24_slow_part.py
 """
@@ -52,6 +55,18 @@ def true_error(parts, n):
     """Standard error of the mean of n values: (1/n)(1 + 2 sum over t of (1 - t/n) rho(t))."""
     t = np.arange(1, n)
     return math.sqrt(sum(v * (1 + 2 * ((1 - t / n) * np.exp(-t / tau)).sum()) for v, tau in parts) / n)
+
+
+def integrated(tau):
+    """1/2 + sum over t >= 1 of exp(-t / tau)."""
+    return 0.5 / math.tanh(0.5 / tau)
+
+
+def in_integrated_times(name, length):
+    """A length in slow decay times, in integrated times of the slow part and of the whole series."""
+    n = length * slow_time(name)
+    return {"slow part": n / integrated(slow_time(name)),
+            "whole": n / sum(v * integrated(tau) for v, tau in MIXTURES[name])}
 
 
 def slow_time(name):
@@ -129,9 +144,11 @@ if __name__ == "__main__":
     star = None if None in shortest.values() else max(shortest.values())
     gate.line("G a length L* (at most 800 slow times) from which trusted error bars cover the truth", star is not None,
               f"L* = {star}; per mixture {shortest}")
+    units = {m: in_integrated_times(m, star) for m in MIXTURES} if star else None
+    print("L* in integrated times:", units, flush=True)
     if star is None:
         gate.finding("S1", "G24 G: no length up to 800 slow times is safe (for the gates thread to weigh)")
     gate.close()
     rec = json.loads((RECORDS / "G24G.json").read_text())
-    rec.update(L_star=star, per_mixture=shortest, table=table)
+    rec.update(L_star=star, L_star_integrated=units, per_mixture=shortest, table=table)
     (RECORDS / "G24G.json").write_text(json.dumps(rec, indent=1))
