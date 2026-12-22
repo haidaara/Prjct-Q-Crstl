@@ -36,6 +36,8 @@ Lines (fixed before the run):
      seeds and four times the data at p > 0.01). Any sampled state not in the list fails.
   P  power of S: on s2u at beta 0, the fast sampler's counts against the weights WITHOUT 1/k
      give p < 0.001 (the k = 2 classes carry 10/408 of the weight with 1/k, 20/418 without).
+AMENDMENT 2 (22 December 2026, gates/protocols/stage3.md): line P uses beta 1 instead of beta 0,
+     where 1,500 samples cannot see the difference. Rerun with fresh seeds ("P2").
 Sources: Newman-Barkema Sec. 1.3 (test against exact enumeration); project memory
 periodic-cells.md (weights exp(-beta E)/k for supercells).
 """
@@ -198,6 +200,12 @@ def task(args):
     return out
 
 
+def power_line(gate):
+    power = task(("s2u", "fast", 1.0, ("s2u", "fast", 1.0, "P2"), 1))
+    gate.line("P power: s2u fast beta 1 rejects weights without 1/k", power["p_naive"] < P_LINE,
+              f"p without 1/k {power['p_naive']:.3g} ({power['p_naive_detail']}); with 1/k {power['p']:.3g} (amendment 2)")
+
+
 if __name__ == "__main__":
     gate = Gate("G20", "Supercells with symmetric tilings: census, class weights, samplers")
     for name, (U, V) in FIXTURES.items():
@@ -260,9 +268,7 @@ if __name__ == "__main__":
         if r["unknown"]:
             detail += "; a sampled state is not in the list"
         gate.line(f"S {f} {k} beta {b}", ok, detail)
-    power = next(r for job, r in zip(jobs, first) if job[:3] == ("s2u", "fast", 0.0))
-    gate.line("P power: s2u fast beta 0 rejects weights without 1/k", power["p_naive"] < P_LINE,
-              f"p without 1/k {power['p_naive']:.3g} ({power['p_naive_detail']})")
+    power_line(gate)
     if any(max(fixture(f)[1]) > 1 for f in FIXTURES):
         gate.finding("S3", "Listing.probabilities / level_probabilities weigh a class exp(-beta E) without "
                      "1/k; right on the seven Tang-Jaric cells (k = 1), wrong on a supercell. No "

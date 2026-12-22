@@ -16,6 +16,13 @@ the M5 store puts into the file name, so np.savez raised FileNotFoundError and n
 stored (recorded as finding S3: the M5 chain store cannot take a seed with "/"; loud, not
 silent; no M5 seed has one). Seeds are now "G10-k", and line C also requires all eight
 reference chains to exist. Parts A and B are unchanged and run again with C.
+
+Amendment 2 (22 December 2026, gates/protocols/stage3.md):
+D. Four workers forked from one parent (multiprocessing, start method fork) build the kernel
+   into an empty build folder, 20 rounds, for both kernels. Pass line: every worker returns a
+   library that loads, and nothing but the library is left. Expected to fail before door fix 8
+   (temporary name from id(code), equal in every fork) and to pass after it.
+   Run alone with: python gates/g10_kill_resume.py D (merges the line into G10.json).
 """
 import json
 import os
@@ -69,7 +76,68 @@ def m6_results(folder):
     return out, bad
 
 
+def _forked_build(module):
+    import importlib
+    m = importlib.import_module(module)
+    m._LIB = None
+    try:
+        m.library()
+        return "ok"
+    except Exception as error:
+        return f"{type(error).__name__}: {str(error)[:60]}"
+
+
+def line_d(gate):
+    import sys
+    from collections import Counter
+    from multiprocessing import get_context
+    tree = Path(tempfile.mkdtemp(prefix="g10_fork_"))
+    shutil.copytree(ROOT / "src", tree / "src", ignore=shutil.ignore_patterns("_build", "__pycache__"))
+    sys.path.insert(0, str(tree))
+    for name in [n for n in sys.modules if n == "src" or n.startswith("src.")]:
+        del sys.modules[name]
+    import src.sampler.fast
+    assert Path(src.__path__[0]).resolve() == (tree / "src").resolve()
+    build, detail, fine = tree / "src/sampler/fast/_build", [], True
+    for module in ("src.sampler.fast", "src.sampler.fast.open"):
+        results, bad_rounds, left = Counter(), 0, set()
+        for _ in range(20):
+            shutil.rmtree(build, ignore_errors=True)
+            with get_context("fork").Pool(4) as pool:
+                got = pool.map(_forked_build, [module] * 4, chunksize=1)
+            results.update(g.split(":")[0] for g in got)
+            extra = {f.suffix for f in build.iterdir() if f.suffix != ".so"}
+            left |= extra
+            bad_rounds += any(g != "ok" for g in got) or bool(extra)
+        fine = fine and bad_rounds == 0
+        detail.append(f"{module}: {bad_rounds} of 20 rounds bad, workers {dict(results)}, left over {sorted(left) or 'nothing'}")
+    shutil.rmtree(tree, ignore_errors=True)
+    gate.line("D. four forked workers build at once, 20 rounds, both kernels", fine, "; ".join(detail))
+    if not fine:
+        gate.finding("S3", "The kernel build is not safe in forked workers: the temporary file name uses id(code), "
+                           "equal in every fork (door fix 8). The failure is loud. " + "; ".join(detail))
+
+
+def merge_d():
+    gate = Gate("G10", "")
+    line_d(gate)
+    path = ROOT / "gates" / "records" / "G10.json"
+    kept = path.parent / "first-runs" / "G10-before-line-D.json"
+    if not kept.exists():
+        kept.write_text(path.read_text())
+    rec = json.loads(path.read_text())
+    rec["lines"] = [l for l in rec["lines"] if not l["name"].startswith("D.")] + gate.lines
+    rec["findings"] = [f for f in rec["findings"] if "forked workers" not in f["text"]] + gate.findings
+    rec["lines_passed"] = sum(l["passed"] for l in rec["lines"])
+    rec["passed"] = all(l["passed"] for l in rec["lines"])
+    path.write_text(json.dumps(rec, indent=1))
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["D"]:
+        merge_d()
+        sys.exit()
     gate = Gate("G10", "Kill and resume; concurrent kernel builds")
 
     # A
@@ -137,4 +205,5 @@ if __name__ == "__main__":
                        "for a seed holding '/', because the seed goes into the file name; no M5 seed has one.")
     if left:
         gate.finding("S3", f"A killed M5 chain write leaves a temporary file behind ({len(left)}); harmless, it is overwritten.")
+    line_d(gate)
     gate.close()
