@@ -1,9 +1,9 @@
 {
  "gate": "G10",
  "title": "Kill and resume; concurrent kernel builds",
- "commit": "47f2c6e3bcb047b5cf45874473537c8d1ba632b5",
- "passed": false,
- "lines_passed": 3,
+ "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "passed": true,
+ "lines_passed": 4,
  "lines": [
   {
    "name": "A. eight simultaneous builds, 20 rounds",
@@ -22,19 +22,15 @@
   },
   {
    "name": "D. four forked workers build at once, 20 rounds, both kernels",
-   "passed": false,
-   "detail": "src.sampler.fast: 20 of 20 rounds bad, workers {'OSError': 8, 'ok': 43, 'FileNotFoundError': 29}, left over nothing; src.sampler.fast.open: 20 of 20 rounds bad, workers {'ok': 36, 'FileNotFoundError': 36, 'OSError': 8}, left over nothing"
+   "passed": true,
+   "detail": "src.sampler.fast: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing; src.sampler.fast.open: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing"
   }
  ],
  "findings": [
   {
    "severity": "S3",
    "text": "First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError for a seed holding '/', because the seed goes into the file name; no M5 seed has one."
-  },
-  {
-   "severity": "S3",
-   "text": "The kernel build is not safe in forked workers: the temporary file name uses id(code), equal in every fork (door fix 8). The failure is loud. src.sampler.fast: 20 of 20 rounds bad, workers {'OSError': 8, 'ok': 43, 'FileNotFoundError': 29}, left over nothing; src.sampler.fast.open: 20 of 20 rounds bad, workers {'ok': 36, 'FileNotFoundError': 36, 'OSError': 8}, left over nothing"
   }
  ],
- "seconds": 229.3
+ "seconds": 452.2
 }

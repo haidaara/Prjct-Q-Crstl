@@ -1,0 +1,36 @@
+{
+ "gate": "G15",
+ "title": "Reversal, repeatability, cut and restore, shared streams",
+ "commit": "47f2c6e3bcb047b5cf45874473537c8d1ba632b5",
+ "passed": false,
+ "lines_passed": 3,
+ "lines": [
+  {
+   "name": "A. 2,000 flips undone in reverse restore the state exactly",
+   "passed": true,
+   "detail": "240 sequences on cells of 11 to 1,364 tiles; wrong: []"
+  },
+  {
+   "name": "B. same seed twice gives bit-equal runs (8 samplers x 4 cells)",
+   "passed": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "C. a run cut by snapshot/checkpoint and restored equals the uncut run",
+   "passed": false,
+   "detail": "differ: ['open_rf (1, 1)', 'open_rf (2, 1)', 'open_rf (3, 2)', 'open_rf (5, 3)', 'py_rf_mean (5, 3)']"
+  },
+  {
+   "name": "D. the three plain kernels agree move for move on every Fibonacci cell, 11 to 9,349 tiles",
+   "passed": true,
+   "detail": "differ: []; accepted moves per cell (beta 0 .. inf): ['11:732', '11:448', '11:384', '11:399', '29:1683', '29:1103'] ..."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "C. a run cut by snapshot/checkpoint and restored equals the uncut run: differ: ['open_rf (1, 1)', 'open_rf (2, 1)', 'open_rf (3, 2)', 'open_rf (5, 3)', 'py_rf_mean (5, 3)']"
+  }
+ ],
+ "seconds": 14.5
+}

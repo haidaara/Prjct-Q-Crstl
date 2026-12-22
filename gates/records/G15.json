@@ -1,9 +1,9 @@
 {
  "gate": "G15",
  "title": "Reversal, repeatability, cut and restore, shared streams",
- "commit": "47f2c6e3bcb047b5cf45874473537c8d1ba632b5",
- "passed": false,
- "lines_passed": 3,
+ "commit": "7e7493e024eea2d9f2d346fb8a509d429f99dfb2",
+ "passed": true,
+ "lines_passed": 5,
  "lines": [
   {
    "name": "A. 2,000 flips undone in reverse restore the state exactly",
@@ -17,20 +17,20 @@
   },
   {
    "name": "C. a run cut by snapshot/checkpoint and restored equals the uncut run",
-   "passed": false,
-   "detail": "differ: ['open_rf (1, 1)', 'open_rf (2, 1)', 'open_rf (3, 2)', 'open_rf (5, 3)', 'py_rf_mean (5, 3)']"
+   "passed": true,
+   "detail": "differ: []"
   },
   {
    "name": "D. the three plain kernels agree move for move on every Fibonacci cell, 11 to 9,349 tiles",
    "passed": true,
    "detail": "differ: []; accepted moves per cell (beta 0 .. inf): ['11:732', '11:448', '11:384', '11:399', '29:1683', '29:1103'] ..."
-  }
- ],
- "findings": [
+  },
   {
-   "severity": "S2",
-   "text": "C. a run cut by snapshot/checkpoint and restored equals the uncut run: differ: ['open_rf (1, 1)', 'open_rf (2, 1)', 'open_rf (3, 2)', 'open_rf (5, 3)', 'py_rf_mean (5, 3)']"
+   "name": "E. runs of the compiled rejection-free sampler in 1 call and in 10 calls follow the exact law (pore29)",
+   "passed": true,
+   "detail": "beta 2.0, 1 calls against the law: p 0.904; beta 2.0, 10 calls against the law: p 0.976; beta 2.0, 1 call against 10: p 0.953; beta 3.0, 1 calls against the law: p 0.653; beta 3.0, 10 calls against the law: p 0.858; beta 3.0, 1 call against 10: p 0.337"
   }
  ],
- "seconds": 14.5
+ "findings": [],
+ "seconds": 548.8
 }
