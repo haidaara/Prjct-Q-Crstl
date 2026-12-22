@@ -14,15 +14,13 @@ one beta per zone. A vertex keeps its slot, and so its zone, when it flips.
 from __future__ import annotations
 
 import ctypes
-import hashlib
 import math
-import subprocess
 from pathlib import Path
 
 import numpy as np
 
 from ...lattice.state import E_PAR, TilingState
-from . import MAX_DELTA, acceptance_table, direction, stream_seed
+from . import MAX_DELTA, acceptance_table, build_library, direction, stream_seed
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel_open.c"
@@ -34,15 +32,7 @@ STATUS = {1002: "NOT_THREEFOLD", 1003: "FORBIDDEN", 1004: "OPEN", 1005: "PINNED"
 def library():
     global _LIB
     if _LIB is None:
-        code = SOURCE.read_bytes()
-        target = HERE / "_build" / f"kernel_open-{hashlib.sha256(code).hexdigest()[:16]}.so"
-        if not target.exists():
-            target.parent.mkdir(exist_ok=True)
-            temp = target.with_suffix(f".{id(code)}.tmp")
-            subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", str(temp), str(SOURCE), "-lm"],
-                           check=True)
-            temp.replace(target)
-        lib = ctypes.CDLL(str(target))
+        lib = ctypes.CDLL(str(build_library(SOURCE, "kernel_open", "-lm")))
         i32 = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
         u64 = np.ctypeslib.ndpointer(np.uint64, flags="C_CONTIGUOUS")
         i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")

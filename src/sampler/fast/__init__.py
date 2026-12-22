@@ -22,7 +22,9 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import math
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -36,21 +38,31 @@ _LIB = None
 MAX_DELTA = 12
 
 
-def _build():
-    code = SOURCE.read_bytes()
-    target = HERE / "_build" / f"kernel-{hashlib.sha256(code).hexdigest()[:16]}.so"
+def build_library(source, stem, *libraries):
+    """Compile ``source`` into ``_build`` beside it, once per version of the source; returns the
+    path. The temporary file has a name of its own in every process and call, and the finished
+    file is moved into place in one step, so workers that build at once do not disturb each
+    other (until 22 December 2026 forked workers shared one temporary name)."""
+    code = source.read_bytes()
+    target = source.parent / "_build" / f"{stem}-{hashlib.sha256(code).hexdigest()[:16]}.so"
     if not target.exists():
         target.parent.mkdir(exist_ok=True)
-        temp = target.with_suffix(f".{id(code)}.tmp")
-        subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", str(temp), str(SOURCE)], check=True)
-        temp.replace(target)
+        handle, temp = tempfile.mkstemp(prefix=f"{stem}-", suffix=".tmp", dir=target.parent)
+        os.close(handle)
+        try:
+            subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", temp, str(source), *libraries], check=True)
+            os.chmod(temp, 0o755)
+            os.replace(temp, target)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
     return target
 
 
 def library():
     global _LIB
     if _LIB is None:
-        lib = ctypes.CDLL(str(_build()))
+        lib = ctypes.CDLL(str(build_library(SOURCE, "kernel")))
         i32 = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
         u64 = np.ctypeslib.ndpointer(np.uint64, flags="C_CONTIGUOUS")
         i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
@@ -344,4 +356,4 @@ class FastSampler:
         return [surface_power(arrays, q) for q in qs]
 
 
-__all__ = ["FastSampler", "acceptance_table", "available", "direction", "library", "stream_seed"]
+__all__ = ["FastSampler", "acceptance_table", "available", "build_library", "direction", "library", "stream_seed"]
