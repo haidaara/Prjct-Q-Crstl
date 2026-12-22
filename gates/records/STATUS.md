@@ -1,0 +1,51 @@
+# Acceptance gates: state and road to the end
+
+Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 17:40 UTC.
+Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
+records updated.
+
+## Where each gate stands
+
+| Gates | State | Who |
+| --- | --- | --- |
+| G01, G02, G07, G08, G10, G11, G13, G14, G17, G18, G19, G22, G40, G41 (Linux), G42, G43, G45 | passed | done |
+| G04, G05, G06, G09, G12 | failed on misuse (S2); wait for door fixes 1 to 7, then rerun | Opus runner |
+| G15, G16, G44 | failed (S2); door fixes 10, 11, 12, then rerun | Opus runner |
+| G03, G39 | failed on records (S3); clean-ups done in part, rerun at the end | Opus runner |
+| G20 | finding 1 answered (S3); line P amended; fixture sd3 of F1 running | Opus runner |
+| G21 | finding 2 identified; F2 on M7 layouts decides S1 or S3 | Opus runner, verdict Fable |
+| G38 | finding 3 answered; requote after G24 | Fable after G24 |
+| G24 to G27 | protocol pushed, running | Opus runner |
+| G23, G28 step 1 | protocol pushed | Opus runner; G28 checking Fable and ChatGPT |
+| G29 to G37, F1b | protocol pushed; production after ChatGPT's review R3 is weighed | Opus runner, verdicts Fable |
+| G41 on Windows | waits for haidar's go-ahead | haidar |
+| G46 | last | Opus runner, report Fable |
+
+## Open findings and how each ends
+
+| Finding | Class | Ends when |
+| --- | --- | --- |
+| Generator and samplers accept invalid cells, states, arguments, seeds, files (G04 to G06, G09) | S2 | door fixes 1 to 5 merged, gates rerun and pass |
+| Error and survival tools accept NaN, hang, divide by zero (G12) | S2 | door fix 6 |
+| Chi-square tools hide counts in impossible cells (G12) | S2 | door fix 7, exit tests rerun |
+| Kernel build not safe in forked workers (runner, 22 Dec) | S2 | door fix 8, G10 line D |
+| Restored rejection-free run takes another path (G15) | S2 | door fix 10 |
+| `window_outside_minimax` not a function of the state (G16) | S2, S1 if a recorded number moves | door fix 11 |
+| Three broken copies survive M7's tests (G44) | S2 | door fix 12 |
+| Flips miss tilings on a supercell of the 11-tile cell (G20) | S3 | answered; sd3 listed; G32 line 0 and F1b for the large cells |
+| Position of the tiling relative to an obstacle is slow and unwatched (G21) | S1 candidate for M7 part 3 at beta 3, 4 | F2 run; requote or confirm; M7 record amended |
+| M4 error bars from the older tool (G38) | S3 | requote M4 after G24 |
+| "trusted" can pass a false plateau (ChatGPT C4) | S1 candidate | G24 lines G, H; listed numbers requoted from longer runs |
+| `tau_int` returns the error with the uncorrected variance (ChatGPT C4, confirmed by reading lines 199 to 204: low by tau_int / n of itself) | S3 | one revision of the error tool after G24, then one requote of all error bars |
+| Noise scale of the tail test (ChatGPT C4) | open | checked in G24; same revision |
+| `Listing.probabilities` without 1/k on supercells | S3 | fix with a unit test in the tool revision batch |
+| Lowest energy of a k x k supercell is 2 k^2 | S3 | sentence in the M5 record |
+| Records: unpinned requirements, stale M6 dry log, untraced numbers, dead February engine | S3 | runner clean-ups; the engine's removal is haidar's decision |
+| M7 review findings F1 (pinned table by absolute names) and F2 (pin ratio 0.8) | S1 for two M7 statements | M7 record amended (Independent review, 11 Dec) |
+
+## Order of the remaining work
+
+1. Stage 3 (running). 2. G28 ledger, then its checking. 3. Door fixes, diff read by the gates
+thread, reruns. 4. G23 on the fixed tree. 5. Stage 4 (F2 and G32 first). 6. Revision of the
+error tool and one requote of all error bars. 7. Amendments to the M4, M5 and M7 records.
+8. G46 on the final tree, report, plan document updated. 9. Pull request of the gates branch.
