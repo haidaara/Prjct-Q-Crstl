@@ -38,3 +38,21 @@ Records are in `gates/records/<gate>.json` and logs in `gates/records/logs/`.
 2. **G21: the slowest modes of the pore cell have no monitor.** On the 29-tile cell with a 3-tile pore, the slowest modes take 1,428 and 364 sweeps at beta 3, and 212 and 54 sweeps at beta 2. None of the 12 monitors correlates above 0.5 with them; the best are s_b at 0.34-0.48 and W2 at 0.50. M7 reads energy only.
 3. **G38: M4's error bars come from the pre-M5 error tool.** The current tool gives up to 1.8x larger errors on the same series: on the patch run (Metropolis, beta 1) it gives 0.00105, against 0.00058 recorded. With M4's errors.py the runs reproduce. A larger error makes the M4 comparisons with exact values easier to pass, so no pass turns into a fail. Any M4 number quoted with an error should be requoted with the current tool.
 4. **Earlier design-thread items are still open:** G04, G05, G09, G12 (see their records).
+
+## Addendum, 22 December 2026: record clean-ups
+
+| Item | Result |
+| --- | --- |
+| Tracked `.pyc` files | Already gone: commit 9227268 (final M7 head) removed them. Nothing to do. |
+| `requirements.txt` | Pinned to the versions of the runs, pytest listed. Resolves for Python 3.11, 3.12 and 3.13. |
+| G03 | 3 of 4 lines (was 2). The three numbers are traced (`gates/g03_trace_three.py`). Line D (about 20 core lines with no known gate) still fails. |
+| G05 | 35 of 52 lines (was 32), after amendment 1. |
+| G06 | 39 of 57 lines (was 38), after the `linear_beta` amendment. |
+| G12 | Still 6 of 14. In line 9 the bounds now pass; the line fails only because `wilson(2.5, 2)` is not refused. |
+
+**New, S3: building the kernel in forked processes can fail.** The first start of `scripts/m6/exit_test.py --dry`
+in a fresh clone stopped with FileNotFoundError in `src/sampler/fast/__init__.py:46`. The temporary file is named
+with `id(code)`, which is the same number in every forked worker, so two workers write and rename the same file.
+In 20 rounds of four forked workers with an empty `_build`, 10 rounds failed. The failure is loud. G10 did not see
+it because its eight builders are separate programs, not forks. `open.py:41` uses the same name. Building once
+before the workers start avoids it.

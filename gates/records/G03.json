@@ -1,9 +1,9 @@
 {
  "gate": "G03",
  "title": "Claims of M1-M6 mapped to evidence; core lines the unit tests do not run",
- "commit": "f9fa563c0062dcf6c2011a635cde4a3fc8076408",
+ "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
  "passed": false,
- "lines_passed": 2,
+ "lines_passed": 3,
  "lines": [
   {
    "name": "A M4-M6 summary numbers traced",
@@ -12,8 +12,8 @@
   },
   {
    "name": "B M1-M3 exit-test numbers traced",
-   "passed": false,
-   "detail": "407 tokens: 319 automatically, 85 by hand; 3 untraced: M1 'about 2,100' (unlogged timing), M1 '1,063 random shift sets' (review check not in the repository), M2 'patch size 0.093'"
+   "passed": true,
+   "detail": "407 tokens: 319 automatically, 85 by hand, 3 by gates/g03_trace_three.py (logs/G03_trace_three.log, 22 December)"
   },
   {
    "name": "C claims without a number mapped",
@@ -27,10 +27,6 @@
   }
  ],
  "findings": [
-  {
-   "severity": "S3",
-   "text": "three numbers of the M1/M2 records have no log line (B)"
-  },
   {
    "severity": "S3",
    "text": "about 20 core lines are run by no unit test and by no gate known (D); one coverage run over the gate scripts would settle them"

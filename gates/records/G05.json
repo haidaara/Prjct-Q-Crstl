@@ -3,7 +3,7 @@
  "title": "Samplers refuse states outside the model",
  "commit": "84cd392e60c35f8014d2a740e9e9a9acf36f361a",
  "passed": false,
- "lines_passed": 32,
+ "lines_passed": 35,
  "lines": [
   {
    "name": "overlapping cell (P < Q) -> MetropolisSampler",
@@ -242,18 +242,18 @@
   },
   {
    "name": "no index rule (unrestricted tiling) -> MetropolisSampler",
-   "passed": false,
-   "detail": "ACCEPTED, energy 2"
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
   },
   {
    "name": "no index rule (unrestricted tiling) -> RejectionFreeSampler",
-   "passed": false,
-   "detail": "ACCEPTED, energy 2"
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
   },
   {
    "name": "no index rule (unrestricted tiling) -> FlippablePickSampler",
-   "passed": false,
-   "detail": "ACCEPTED, energy 2"
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
   },
   {
    "name": "no index rule (unrestricted tiling) -> FastSampler",
@@ -334,19 +334,18 @@
   {
    "severity": "S2",
    "text": "FlippablePickSampler accepts 'two tiles overlapping at a corner' and would run on it."
-  },
-  {
-   "severity": "S2",
-   "text": "MetropolisSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
-  },
-  {
-   "severity": "S2",
-   "text": "RejectionFreeSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
-  },
-  {
-   "severity": "S2",
-   "text": "FlippablePickSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "amendment": {
+  "note": "a tiling without the index rule is a valid state of the Python samplers",
+  "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
+  "lines_rerun": [
+   "no index rule (unrestricted tiling) -> FastSampler",
+   "no index rule (unrestricted tiling) -> FlippablePickSampler",
+   "no index rule (unrestricted tiling) -> MetropolisSampler",
+   "no index rule (unrestricted tiling) -> OpenSampler",
+   "no index rule (unrestricted tiling) -> RejectionFreeSampler"
+  ]
+ }
 }

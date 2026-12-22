@@ -27,10 +27,10 @@ Coverage: `pytest --cov=src` on the merged tree, 289 of 289 tests passed (`logs/
 - **Paper value:** 0.3841 (Tang-Jaric Eq. 6.12 at beta 0). This belongs to the G28 constants ledger (Fable).
 - **Test-size parameters, found in the test code:** 60,000, 30,000, 20,000, 4,000, 80,000, 400, 180, 8,637, 0.05.
 
-**Not traced: 3 tokens (S3).**
-- M1 "about 2,100": a timing taken call by call under load, never logged.
-- M1 "1,063 random shift sets": a review check, not in the repository.
-- M2 "patch size: 0.093": the expected peak width of the reference patch, with no log line or formula given.
+**3 tokens traced on 22 December** by `gates/g03_trace_three.py`, log `logs/G03_trace_three.log` (the first record, with these as untraced, is `first-runs/G03-run1.json`):
+- M1 "about 2,100": it was logged after all, last line of `docs/m1/logs/compare_with_old_engine.log` (ratio 2144).
+- M1 "1,063 random shift sets": the sum of the parts in the References note (300 + 300 + 300 + 120 + 40 + 3). Recounted with the core on 1,063 fresh shift sets: energy 2 in every one.
+- M2 "patch size: 0.093": 2 pi x 0.89 / 60 = 0.0932 (formula in `docs/m2/research-note.md`, section 8). The 60 is a rounded patch side: the measured sides are 61.3 and 61.8, which give 0.091, the measured peak width.
 
 ## C. Claims without a number (11 sentences)
 

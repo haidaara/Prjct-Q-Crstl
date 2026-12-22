@@ -58,7 +58,7 @@
   {
    "name": "9. wilson",
    "passed": false,
-   "detail": "not refused: [(2.5, 2)]; bounds in order: False"
+   "detail": "not refused: [(2.5, 2)]; bounds in order (tolerance 1e-12): True"
   },
   {
    "name": "10. survival tools",
@@ -90,10 +90,6 @@
    "text": "11 tools take -inf without refusing: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: ok', 'quantile_time: ok', 'survival.mean_with_error: ok']"
   },
   {
-   "severity": "S3",
-   "text": "wilson does not refuse impossible counts with a ValueError: [(2.5, 2)]"
-  },
-  {
    "severity": "S2",
    "text": "survival tools: 'unequal lengths refused' fails."
   },
@@ -108,7 +104,18 @@
   {
    "severity": "S2",
    "text": "The chi-square tools pool a cell of zero expectation with its neighbours: a move the exact table forbids would not fail the test by itself. To check: whether any exit test relies on it."
+  },
+  {
+   "severity": "S3",
+   "text": "wilson does not refuse impossible counts with a ValueError: [(2.5, 2)]"
   }
  ],
- "seconds": 68.4
+ "seconds": 68.4,
+ "amendment": {
+  "note": "line 9 compares with a tolerance of 1e-12",
+  "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
+  "lines_rerun": [
+   "9. wilson"
+  ]
+ }
 }

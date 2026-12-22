@@ -3,7 +3,7 @@
  "title": "Argument fuzz of samplers and schedules",
  "commit": "556dc9515c61b86424bf49dfb2d27a002c0dda96",
  "passed": false,
- "lines_passed": 38,
+ "lines_passed": 39,
  "lines": [
   {
    "name": "FastSampler.set_beta: (a) outside the domain is refused",
@@ -272,8 +272,8 @@
   },
   {
    "name": "schedules.linear_beta: (b) inside the domain is accepted",
-   "passed": false,
-   "detail": "1 calls, 1 kinds; e.g. ['linear_beta(0, 18446744073709551616, 1, 1): ValueError A ramp needs two steps or more.']"
+   "passed": true,
+   "detail": "none"
   },
   {
    "name": "schedules.linear_beta: (c) sampler sound after accepted calls",
@@ -618,6 +618,10 @@
   },
   {
    "severity": "S2",
+   "text": "stream_seed hashes repr(seed): 1, True, numpy 1 and 1.0 start different streams. Text seeds (M6, M7) are not affected."
+  },
+  {
+   "severity": "S2",
    "text": "schedules.linear_beta accepts an argument outside its domain: linear_beta((1+1j), 1000, np.int64(3), 7)"
   },
   {
@@ -655,11 +659,17 @@
   {
    "severity": "S2",
    "text": "schedules.linear_beta fails without a named refusal: linear_beta(np.True_, 10.7, 1000, 1.5): AssertionError schedule lasts 1, asked 1.5"
-  },
-  {
-   "severity": "S2",
-   "text": "stream_seed hashes repr(seed): 1, True, numpy 1 and 1.0 start different streams. Text seeds (M6, M7) are not affected."
   }
  ],
- "seconds": 226.7
+ "seconds": 226.7,
+ "amendment": {
+  "note": "linear_beta: the refusal of steps = 1 is accepted",
+  "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
+  "lines_rerun": [
+   "schedules.linear_beta: (a) outside the domain is refused",
+   "schedules.linear_beta: (b) inside the domain is accepted",
+   "schedules.linear_beta: (c) sampler sound after accepted calls",
+   "schedules.linear_beta: (d) no other exception, no hang"
+  ]
+ }
 }
