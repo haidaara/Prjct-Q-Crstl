@@ -1,7 +1,7 @@
 {
  "gate": "G24H",
  "title": "Published error bars whose series is shorter than L* slow times",
- "commit": "daa8ed736938dce9cce0c2d0fd23884d840b01fe",
+ "commit": "e9d4efe4a6823044c8c7f1b1630c72bdcb8377d4",
  "passed": false,
  "lines_passed": 0,
  "lines": [
@@ -18,27 +18,27 @@
  ],
  "findings": [
   {
-   "severity": "S1",
-   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, metropolis: series of 8 slow times (for the gates thread: requote or leave)"
+   "severity": "S3",
+   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, metropolis: series of 8 slow times (already named as not trusted in its own record)"
   },
   {
-   "severity": "S1",
-   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, rejection_free: series of 8 slow times (for the gates thread: requote or leave)"
+   "severity": "S3",
+   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, rejection_free: series of 8 slow times (already named as not trusted in its own record)"
   },
   {
-   "severity": "S1",
-   "text": "G24 H: M5 scan, 76 tiles, beta 3.0: mean index (odd): series of 97 slow times (for the gates thread: requote or leave)"
+   "severity": "S3",
+   "text": "G24 H: M5 scan, 76 tiles, beta 3.0: mean index (odd): series of 97 slow times (already named as not trusted in its own record)"
   },
   {
-   "severity": "S1",
-   "text": "G24 H: M5 scan, 76 tiles, beta 3.5: mean index (odd): series of 39 slow times (for the gates thread: requote or leave)"
+   "severity": "S3",
+   "text": "G24 H: M5 scan, 76 tiles, beta 3.5: mean index (odd): series of 39 slow times (already named as not trusted in its own record)"
   },
   {
-   "severity": "S1",
-   "text": "G24 H: M5 scan, 76 tiles, beta 4.0: mean index (odd): series of 15 slow times (for the gates thread: requote or leave)"
+   "severity": "S3",
+   "text": "G24 H: M5 scan, 76 tiles, beta 4.0: mean index (odd): series of 15 slow times (already named as not trusted in its own record)"
   }
  ],
- "seconds": 1.0,
+ "seconds": 0.8,
  "L_star": 800,
  "table": [
   {

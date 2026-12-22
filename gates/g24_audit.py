@@ -24,6 +24,11 @@ Choices of the runner (22 December 2026, fixed before L* was known):
   safe, but a run shorter than the time of x keeps the memory of its start: the ratio to the time of x is
   printed for the gates thread beside F2's lines, not judged here.
 
+Decision of the gates thread (22 December 2026, on the first table with L* = 800): the five short rows are
+class S3, not S1. Each is already named as not trusted in its own record (M4's exit-test.md on part 9: runs
+of 1,200 sweeps are too short for a plateau; M5's exit-test.md on the mean index of 76 tiles from beta 3
+on, with the odd-mode times), and no published physics number rests on them.
+
   python gates/g24_audit.py
 """
 import json
@@ -108,7 +113,7 @@ if __name__ == "__main__":
             print(f"  M7 {r['layout']}, beta {r['beta']}: 4,000 sweeps after 2,000 = {4000 / slow:.1f} after {2000 / slow:.1f} times of x ({slow:.0f} sweeps)")
     for r in table:
         if not r["certified"]:
-            gate.finding("S1", f"G24 H: {r['milestone']} {r['numbers']}: series of {r['slow_times']:.0f} slow times (for the gates thread: requote or leave)")
+            gate.finding("S3", f"G24 H: {r['milestone']} {r['numbers']}: series of {r['slow_times']:.0f} slow times (already named as not trusted in its own record)")
     gate.close()
     rec = json.loads((RECORDS / "G24H.json").read_text())
     rec.update(L_star=star, table=table, m7=m7)
