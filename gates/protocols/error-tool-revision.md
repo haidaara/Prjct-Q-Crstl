@@ -210,3 +210,21 @@ the most serious finding there is, so one run with a line fixed beforehand settl
 one. Line: |z| < 3.29 on each. A failure is repeated once with seeds "final2/..." and twice the
 chains at |z| < 2.58; if that fails too it is an S1 finding on the kernel named, and everything
 else stops for it. The result goes into G24b's record as line A3.
+
+## 9. Notes added on reading the runner's diff (22 December, before G24b runs)
+
+- The diff of E1 to E8 is approved as written by the runner, with three additions of the
+  runner accepted: the flag "skew unknown" (no chain has 640 values), 1/k in `weights()` as
+  well as in `probabilities()` (k = 1 on every cell whose listing is used in M4 to M7), and
+  `ok` False when the variance underflows to zero.
+- G24b: a group's specific heat is formed by the rules of `combine_series` from the eight
+  jackknife values, with the flags of the energy of the same chains and "disagree" from its
+  own Q; the rejection-free rows have no group tool and pass line S only by (i).
+- If L* is above 200, the two added obstacle conditions run 400 chains instead of 1,000.
+- The threshold 0.25 of the flag "rare" stays as written. On the diagnostic chains the median
+  over a group of eight separates sharply: 100% of the groups flagged at a typical value of
+  0.39 and 0.41, 1% at 0.18, none below 0.10.
+- Rows flagged "short" in the requote are not requoted by rule: where a point is the mean of
+  independent chains and its scatter error is the larger one, that error does not rest on the
+  chains' own windows. The gates thread decides per row with the table of line G (ratio of
+  reported to true error per length) in hand.
