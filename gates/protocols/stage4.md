@@ -59,11 +59,21 @@ statistical error, else halve the step. The tail beyond beta 6 is 0.5 x (<E> - E
 Law: for large beta, <E> - E0 = 2 (Omega_1 / Omega_0) x + (4 Omega_2 / Omega_0
 - 2 (Omega_1 / Omega_0)^2) x^2 + ..., x = exp(-2 beta), where Omega_k is the number of states
 of energy E0 + 2k. (Expansion of the partition sum; compare Tang and Jaric Eq. 6.11.)
-Counting, separate from all sampling: Omega_0 by the closure of the generator's tiling and its
-half-turn image under flips of cost 0; Omega_1 as the closure, under flips of cost 0, of every
-state one flip of cost +2 away from a lowest state. On the 29-tile cell both must equal the
-exact table. Report also how many lowest states and how many first-level states there are per
-cell (76, 199, 521 tiles), and stop a count that passes 20 million states (report it).
+Counting, separate from all sampling (amended 22 Dec before any run, after ChatGPT's blind
+check C2 showed that many first-level states touch no lowest state): breadth-first search by
+flips from the generator's tiling and its half-turn image through all states of energy
+<= E0 + 4, with hashed state names to save memory; Omega_0, Omega_1 and Omega_2 are the numbers
+found at E0, E0 + 2, E0 + 4 (Omega_2 is then a lower bound: states of that level reached only
+through higher ones are missed; say so). On the 29-tile cell they must equal the exact table
+(32, 356, 1,478). Cells: 76 and 199 tiles; stop a count that passes 20 million states and
+report it.
+Outside target, not recounted by us: ChatGPT enumerated WITHOUT flips 98, 5,754, 149,136
+(76 tiles) and 288, 69,812, 7,936,896 (199 tiles),
+`/mnt/project-files/chatgpt-review/gates-dec22/C2_low_temperature_law.md`.
+- 0. The counts by flips equal ChatGPT's counts without flips (Omega_0 and Omega_1 exactly;
+  Omega_2 not above). Equality says that flips reach every state of the two lowest levels on
+  these cells: the question finding 1 left open for cells too large to list. A flip count
+  BELOW the flip-free one is a finding for the gates thread, not a slip to repair.
 Sampling: rejection-free sampler at beta = 4, 4.5, 5, 5.5, 6; 32 chains each.
 - A. 29 tiles: (<E> - E0) / x at each beta against the exact value from the table, z lines.
 - B. 76, 199 (and 521 if counted): the measured (<E> - E0) / x at beta 5, 5.5 and 6 against
