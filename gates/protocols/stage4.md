@@ -151,9 +151,10 @@ of all cells in use is true only for the 11-tile cell. The supercells of 304, 68
 tiles have all ten orientations, so that cause cannot act there. What remains untested is
 whether four-level flips connect their tilings; a listing is impossible, so starts are compared.
 Cells (6,4), (9,6), (10,6); beta 1, 2, 3. Starts: (i) the generator's default (a repeat of the
-small cell); (ii) eight tilings from `make_approximant` with random shifts (not repeats: check
-that each is NOT periodic with the small cell's periods, and that the number of ribbons per
-family is 6,6,2,4,2 / 9,9,3,6,3 / 10,10,2,6,2); (iii) each of these after 200 sweeps at beta 0.
+small cell); (ii) eight tilings from `make_approximant` with random shifts (the grid of a
+supercell has the small cell's periods, so these are repeats of other small-cell tilings; the
+number of ribbons per family must be 6,6,2,4,2 / 9,9,3,6,3 / 10,10,2,6,2); (iii) each of these
+after 200 sweeps at beta 0 (check that these are no longer repeats of the small cell).
 16 chains per start of the M5 length.
 - A. E / N, the specific heat, W2 per start agree: chi-square about the weighted mean, per cell
   and beta.
