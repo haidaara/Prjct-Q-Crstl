@@ -345,6 +345,7 @@ def _pool(observed, expected, min_expected):
     rest_o = sum(o for o, e in zip(observed, expected) if e < min_expected)
     rest_e = math.fsum(e for o, e in zip(observed, expected) if e < min_expected)
     if rest_e > 0 or rest_o > 0:
+        # (counts in cells of zero expectation never come here: see ``_impossible``)
         if rest_e >= min_expected or not cells:
             cells.append((rest_o, rest_e))
         else:
@@ -352,13 +353,21 @@ def _pool(observed, expected, min_expected):
     return cells
 
 
+def _impossible(observed, expected):
+    """True if anything was seen in a cell whose expectation is zero. Such a count refutes the
+    expected law whatever the rest looks like. It is never pooled: merged into another cell
+    it would be hidden (until 22 December 2026 it was, and gave a probability up to 1)."""
+    return any(o > 0 and e <= 0 for o, e in zip(observed, expected))
+
+
 def pooled_chi2(observed, expected, min_expected=5.0):
     """Pearson chi-square of counts against expected counts for ONE set of independent trials
     with a fixed total (one multinomial). Cells with a small expectation are pooled, so that
     no cell of the sum has an expectation below ``min_expected``. Returns (chi2, dof,
-    probability) with dof = cells - 1."""
+    probability) with dof = cells - 1. A count in a cell of zero expectation gives
+    (inf, dof, 0.0)."""
     cells = _pool(observed, expected, min_expected)
-    if any(e <= 0 for _, e in cells):
+    if _impossible(observed, expected) or any(e <= 0 for _, e in cells):
         return math.inf, max(0, len(cells) - 1), 0.0
     chi2 = math.fsum((o - e) ** 2 / e for o, e in cells)
     dof = len(cells) - 1
@@ -371,18 +380,19 @@ def grouped_chi2(groups, min_expected=5.0):
     the trials being the steps taken from that state). Cells are pooled inside each group and
     each group gives cells - 1 degrees of freedom; a group left with one cell gives none.
     Pooling across groups would be wrong: a cell that holds most of its group's probability
-    contributes far less than 1 to the sum. Returns (chi2, dof, probability)."""
-    chi2, dof = 0.0, 0
+    contributes far less than 1 to the sum. Returns (chi2, dof, probability); a count in a
+    cell of zero expectation in any group gives (inf, dof, 0.0)."""
+    chi2, dof, refuted = 0.0, 0, False
     for observed, expected in groups:
+        refuted = refuted or _impossible(observed, expected)
         cells = _pool(observed, expected, min_expected)
         if len(cells) < 2:
-            if cells and cells[0][1] <= 0 < cells[0][0]:
-                return math.inf, dof, 0.0
             continue
-        if any(e <= 0 for _, e in cells):
-            return math.inf, dof, 0.0
-        chi2 += math.fsum((o - e) ** 2 / e for o, e in cells)
         dof += len(cells) - 1
+        if not refuted:
+            chi2 += math.fsum((o - e) ** 2 / e for o, e in cells)
+    if refuted:
+        return math.inf, dof, 0.0
     return chi2, dof, chi2_probability(chi2, dof)
 
 
