@@ -12,9 +12,9 @@ from src.lattice import approximant, obstacles
 from src.lattice.approximant import approximant_faces, make_approximant, period_vectors
 from src.lattice.checks import full_check
 from src.lattice.json_io import from_native, to_native
+from src.lattice.shift import state_key
 from src.lattice.state import TilingState
 from src.sampler import fast
-from src.sampler.exact import state_key
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
 from src.sampler.rejection_free import RejectionFreeSampler
@@ -78,7 +78,7 @@ def test_a_missing_field_of_a_checkpoint_is_named(cls):
         node = data
         for k in place:
             node = node[k]
-        for key in node:
+        for key in set(node) - {"table_order"}:      # without that one it is an old checkpoint (test_restore.py)
             damaged = copy.deepcopy(data)
             target = damaged
             for k in place:

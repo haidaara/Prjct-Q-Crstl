@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import ctypes
 import math
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -299,7 +300,11 @@ class OpenSampler:
         return {"nb": self.nb.copy(), "sect": self.sect.copy(), "idx": self.idx.copy(),
                 "coord": self.coord.copy(), "streams": {k: v.copy() for k, v in self.streams.items()},
                 "counts": self._counts.copy(), "time": self.time, "energy": self.energy,
-                "betas": list(self.betas)}
+                "betas": list(self.betas), "zone": self.zone.copy(),
+                # the class lists: their order decides which member the next numbers draw
+                "classes": {"cls": self._cls.copy(), "pos": self._pos.copy(), "count": self._count.copy(),
+                            "members": [self._members[c * self.n:c * self.n + self._count[c]].copy()
+                                        for c in range(25 * self.zones)]}}
 
     def restore(self, snap):
         self.nb[:], self.sect[:], self.idx[:], self.coord[:] = (snap["nb"], snap["sect"], snap["idx"],
@@ -310,6 +315,17 @@ class OpenSampler:
         self.time, self.energy = int(snap["time"]), int(snap["energy"])
         self._lib.qc7_build(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, self.zone,
                             self.zones, self._cls, self._pos, self._members, self._count)
+        lists = snap.get("classes")
+        if lists is None or not np.array_equal(snap["zone"], self.zone):
+            warnings.warn("The snapshot has no class lists for the zones of this sampler: the run continues "
+                          "correctly, but not on the path of the uncut run.", stacklevel=2)
+        else:
+            self._cls[:], self._pos[:], self._count[:] = lists["cls"], lists["pos"], lists["count"]
+            for c, members in enumerate(lists["members"]):
+                self._members[c * self.n:c * self.n + len(members)] = members
+            if self._lib.qc7_check(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, self.zone,
+                                   self.zones, self._cls, self._pos, self._members, self._count):
+                raise ValueError("The class lists of the snapshot do not belong to its state.")
         self.set_beta(snap["betas"])
 
 

@@ -35,6 +35,7 @@ move in the geometric clock, none in the mean clock), so both clocks visit the s
 from __future__ import annotations
 
 import math
+import warnings
 
 from ..lattice.arguments import whole
 from ..lattice.checks import check_start
@@ -226,7 +227,7 @@ class RejectionFreeSampler:
             "moves_by_delta": [[d, n] for d, n in sorted(self.moves_by_delta.items())],
             "seed": repr(self.seed), "generator": self.generator,
             "streams": {"choice": self.choice_stream.save(), "clock": self.clock_stream.save()},
-            "classes": self.classes.save(),
+            "classes": self.classes.save(), "table_order": self.classes.save_order(),
             "state": to_native(self.state),
         }
 
@@ -243,6 +244,12 @@ class RejectionFreeSampler:
         sampler.clock = data["clock"]
         sampler.classes = FlipClasses(state, energy)
         fresh = {v: d for v, (d, _) in sampler.classes.where.items()}
+        if "table_order" in data:
+            sampler.classes.load_order(data["table_order"])
+        else:
+            warnings.warn("This checkpoint was written before 22 December 2026 and lacks the order of the "
+                          "tables: the run continues correctly, but not on the path of the uncut run.",
+                          stacklevel=2)
         sampler.classes.load(data["classes"])     # the stored order decides which member is drawn
         if {v: d for v, (d, _) in sampler.classes.where.items()} != fresh:
             raise ValueError("The stored class lists do not belong to the stored state.")
