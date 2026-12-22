@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m6/test_annealing.py::test_wilson_interval",
+  "message": "assert (0.9 == 0.9 and 0.7661472245930582 == 0.596 \u00b1 0.002\n  \n  comparison failed\n  Obtained: 0.7661472245930582\n  Expected: 0.596 \u00b1 0.002)",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 29
+ }
+}
