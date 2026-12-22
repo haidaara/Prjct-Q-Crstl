@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import math
 
+from ..lattice.arguments import whole
 from ..lattice.json_io import from_native, to_native
 from .classes import FlipClasses
 from .metropolis import (CHECKPOINT_FORMAT, CHECKPOINT_VERSION, acceptance, check_checkpoint,
@@ -159,7 +160,7 @@ class RejectionFreeSampler:
         """
         if self.clock != "geometric":
             raise ValueError("Only the geometric clock has a state at a given attempt number.")
-        target = self.time + int(attempts)
+        target = whole(self.time + whole(attempts, "attempts"), "the clock after this run")
         made = 0
         while True:
             if self._next is None:
@@ -179,6 +180,8 @@ class RejectionFreeSampler:
         """Geometric clock: the series of ``measure(self)`` (default: the energy) after every
         ``every``-th sweep, on the same time grid as ``MetropolisSampler.run``."""
         n = len(self.state.slot_vert)
+        sweeps, every = whole(sweeps, "sweeps"), whole(every, "every", low=1)
+        whole(sweeps * n, "the number of attempts")
         out = []
         for k in range(1, sweeps + 1):
             self.advance(n)
@@ -191,7 +194,7 @@ class RejectionFreeSampler:
         (default: the energy) of every state left, and the weight of that state. The time
         average of the quantity is sum(v * w) / sum(w). Stops early in a frozen state."""
         values, weights = [], []
-        for _ in range(moves):
+        for _ in range(whole(moves, "moves")):
             value = self.energy if measure is None else measure(self)
             result = self.step()
             if result is None:

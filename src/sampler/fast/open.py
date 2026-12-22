@@ -19,8 +19,9 @@ from pathlib import Path
 
 import numpy as np
 
+from ...lattice.arguments import temperature, whole
 from ...lattice.state import E_PAR, TilingState
-from . import MAX_DELTA, acceptance_table, build_library, direction, stream_seed
+from . import MAX_DELTA, acceptance_table, build_library, direction, stream_seed, zone_array
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel_open.c"
@@ -122,10 +123,7 @@ class OpenSampler:
 
     # -- zones, temperature
     def set_zones(self, zone, betas):
-        zone = np.ascontiguousarray(zone, dtype=np.int32)
-        if zone.shape != (self.n,) or zone.min() < 0:
-            raise ValueError("zone needs one small non-negative integer per vertex.")
-        self.zone = zone
+        self.zone = zone = zone_array(zone, self.n)
         self.zones = int(zone.max()) + 1
         nc = self.zones * 25
         self._cls = np.full(self.n, -1, dtype=np.int32)
@@ -138,9 +136,9 @@ class OpenSampler:
 
     def set_beta(self, betas):
         """One beta for all zones, or one per zone."""
-        if isinstance(betas, (int, float)):
+        if not isinstance(betas, (list, tuple, np.ndarray)) or np.ndim(betas) == 0:
             betas = [betas] * self.zones
-        betas = [float(b) for b in betas]
+        betas = [temperature(b) for b in betas]
         if len(betas) != self.zones:
             raise ValueError(f"{self.zones} zones need {self.zones} betas.")
         self.betas = betas
@@ -154,7 +152,7 @@ class OpenSampler:
     def _run(self, t_end, target):
         t = ctypes.c_longlong(self.time)
         e = ctypes.c_longlong(self.energy)
-        floor = -(1 << 62) if target is None else int(target)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
         result = self._lib.qc7_run(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen,
                                    self.zone, self.zones, self._table, self._cls, self._pos,
                                    self._members, self._count, ctypes.byref(t), int(t_end),
@@ -163,24 +161,28 @@ class OpenSampler:
         self.time, self.energy = int(t.value), int(e.value)
         return result
 
+    def _clock_after(self, attempts):
+        return whole(self.time + whole(attempts, "attempts"), "the clock after this run")
+
     def advance(self, attempts):
         """Let ``attempts`` Metropolis attempts pass (rejection-free)."""
-        self._run(self.time + int(attempts), None)
+        self._run(self._clock_after(attempts), None)
 
     def run(self, sweeps):
-        self.advance(int(round(sweeps * self.n)))
+        self.advance(whole(sweeps, "sweeps") * self.n)
 
     def run_until(self, target, max_attempts):
         """Run until the energy is ``target`` or below, at most ``max_attempts`` attempts.
         True if reached; ``time`` is then the attempt at which it happened."""
-        return self._run(self.time + int(max_attempts), target) == 1
+        return self._run(self._clock_after(max_attempts), target) == 1
 
     def run_plain(self, attempts, target=None):
         """The same dynamics attempt by attempt (for tests and for the control against M6)."""
+        attempts = self._clock_after(attempts) - self.time
         e = ctypes.c_longlong(self.energy)
-        floor = -(1 << 62) if target is None else int(target)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
         done = int(self._lib.qc7_run_plain(self.n, self.nb, self.sect, self.idx, self.coord,
-                                           self.frozen, self.zone, self._table, int(attempts),
+                                           self.frozen, self.zone, self._table, attempts,
                                            self.streams["pick"], self.streams["accept"],
                                            self._counts, ctypes.byref(e), floor))
         self.energy = int(e.value)
@@ -201,10 +203,11 @@ class OpenSampler:
         return out
 
     def _flip(self, slot, apply):
+        slot = whole(slot, "slot", low=None)
         if not 0 <= slot < self.n:
             raise IndexError(slot)
         out = int(self._lib.qc7_flip(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen,
-                                     int(slot), apply))
+                                     slot, apply))
         if out >= 1000:
             return STATUS[out]
         if apply:

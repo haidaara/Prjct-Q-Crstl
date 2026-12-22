@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import math
 
+from ..lattice.arguments import temperature, whole
 from ..lattice.json_io import from_native, to_native
 from ..lattice.state import FlipStatus
 from .classes import delta_function
@@ -42,14 +43,8 @@ CHECKPOINT_VERSION = 1
 
 def validate_beta(beta):
     """beta = 1/T as a float; zero (infinite temperature) and math.inf (zero temperature) are
-    allowed, negative values and NaN are not."""
-    try:
-        beta = float(beta)
-    except (TypeError, ValueError):
-        raise ValueError(f"beta must be a number, not {beta!r}.") from None
-    if beta != beta or beta < 0:
-        raise ValueError(f"beta = {beta} is not a temperature: it must be zero or positive.")
-    return beta
+    allowed; negative values, NaN and anything that is not a real number are refused."""
+    return temperature(beta)
 
 
 def acceptance(beta, delta):
@@ -153,6 +148,8 @@ class MetropolisSampler:
         ``every``-th sweep (default: the energy)."""
         out = []
         n = len(self.state.slot_vert)
+        sweeps, every = whole(sweeps, "sweeps"), whole(every, "every", low=1)
+        whole(self.attempts + sweeps * n, "the clock after this run")
         step = self.step
         for k in range(1, sweeps + 1):
             for _ in range(n):
