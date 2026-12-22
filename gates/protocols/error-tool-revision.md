@@ -196,3 +196,17 @@ Line G of G24 (L*) and the diagnostics asked from the stored first-round chains;
 tests; diff to the gates thread; G24b; requote; amendments. G25 (closure) runs on the revised
 tool. Nothing here waits for ChatGPT; this text goes to it as review R4 when its allowance is
 back, and a point it raises is weighed before the requote is closed.
+
+## 8. One sharper check of the mean energy (added the same evening, before its run)
+
+In the diagnostic runs of Sec. 2 three of eight conditions, all at beta 3, had the mean energy
+above the exact value by 2.0 to 2.4 standard errors (1,000 chains each). Fresh seeds gave
+z = +0.9 (29-tile cell, 4,000 chains), -0.7 (11-tile cell, 4,000 chains) and +1.3 (36-tile
+patch, 1,200 chains, relative difference +0.11%): no bias shown, and the first three were the
+ones that raised the question, so they do not count as evidence. A bias of the sampler would be
+the most serious finding there is, so one run with a line fixed beforehand settles it:
+`python gates/diagnostics/g24_bias_check.py <fixture> 3.0 <chains> final` with the 29-tile cell
+(16,000 chains) and the 36-tile patch (6,000 chains), seeds "final/...", length as G24's long
+one. Line: |z| < 3.29 on each. A failure is repeated once with seeds "final2/..." and twice the
+chains at |z| < 2.58; if that fails too it is an S1 finding on the kernel named, and everything
+else stops for it. The result goes into G24b's record as line A3.
