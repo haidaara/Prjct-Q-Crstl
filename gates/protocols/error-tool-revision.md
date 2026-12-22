@@ -228,3 +228,19 @@ else stops for it. The result goes into G24b's record as line A3.
   independent chains and its scatter error is the larger one, that error does not rest on the
   chains' own windows. The gates thread decides per row with the table of line G (ratio of
   reported to true error per length) in hand.
+
+## 10. Lines G and H of G24, weighed (22 December, 21:50 UTC)
+
+- Line G: L* = 800 slow times (400 for 5% of the variance at a decay time of 100, 800 for 2%
+  at 300). Reported over true error on the trusted series: 0.82 and 0.86 at 160 slow times,
+  0.98 and 0.94 at 400, 1.01 and 0.99 at 800. L_STAR = 800.
+- Line H: 132 of 137 groups of published numbers hold at least 800 slow times per chain. The
+  five others are class S3: M4 part 9 on the 4,406-tile reference tiling with both samplers
+  (1,200 sweeps, 8 slow times), which M4's own record names as too short for a plateau, and
+  M5's mean index on 76 tiles at beta 3, 3.5 and 4 (97, 39, 15 odd-mode times), which M5's own
+  record names as too short and explains by the odd mode. No published physics number rests on
+  them.
+- Added to the requote, record only: the mean index on 76 tiles at beta 3, 3.5 and 4 from 8
+  chains of 1,000 odd-mode times each, through `combine_series`; expected 2.5 by the half turn.
+- The M5 production chains are made again as soon as G24b's own runs are through; they do not
+  depend on the tool. The requote itself waits for the verdict on G24b.
