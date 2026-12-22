@@ -27,6 +27,10 @@ Choices of the runner (22 December 2026, fixed before the run):
 - P: 64 values, each from 50 coolings (beta raised every sweep), each cooling from an equilibrium
   state at beta 1 (150 sweeps between them); fixed centres (the means over that chain's coolings).
 
+Amendment (gates thread, 22 December 2026, 18:30 UTC, before any production; stage4.md): the joint
+line is one T^2 per beta and lag (its ten differences, 64 chains, F with 10 and 54 degrees of freedom),
+p > 0.001 each, repeat p > 0.01; the single T^2 of dimension 40 is a record.
+
   python gates/g33_time_reversal.py
 """
 from itertools import combinations
@@ -114,6 +118,11 @@ def judge(d):
     return z, p, float(t2), float(f_law.sf(t2 * (n - k) / (k * (n - 1)), k, n - k))
 
 
+def by_lag(d):
+    """{lag: joint p of its ten differences}."""
+    return {L: judge(d[:, [j for j, name in enumerate(LABELS) if name.endswith(f"lag {L}")]])[3] for L in LAGS}
+
+
 if __name__ == "__main__":
     gate = Gate("G33", "Time reversal in equilibrium on 521 tiles")
     sets = [("A", "plain", 2.0), ("A", "plain", 3.0), ("B", "rejection-free", 3.0)]
@@ -122,21 +131,27 @@ if __name__ == "__main__":
         jobs = [dict(kind=k, beta=b, seed=s) for _, k, b in sets for s in range(CHAINS)]
         got = run_jobs(pool, "g33", chain, jobs)
         for i, (line, kind, beta) in enumerate(sets):
-            z, p, t2, joint = judge(np.array([r["d"] for r in got[i * CHAINS:(i + 1) * CHAINS]]))
+            d = np.array([r["d"] for r in got[i * CHAINS:(i + 1) * CHAINS]])
+            z, p, t2, joint = judge(d)
+            lags = by_lag(d)
             worst = int(p.argmin())
             detail = f"smallest p {p[worst]:.3g} at {LABELS[worst]} (z {z[worst]:.2f})"
             bad = [j for j in range(len(p)) if p[j] * len(p) <= P_LINE]
-            row = {"line": line, "kind": kind, "beta": beta, "z": dict(zip(LABELS, z.tolist())), "T2": t2, "p_joint": joint}
-            if bad or joint <= P_LINE:
+            row = {"line": line, "kind": kind, "beta": beta, "z": dict(zip(LABELS, z.tolist())), "T2": t2, "p_joint": joint, "p_lag": lags}
+            if bad or min(lags.values()) <= P_LINE:
                 more = run_jobs(pool, "g33", chain, [dict(kind=kind, beta=beta, seed=s) for s in range(1000, 1000 + 4 * CHAINS)])
-                z2, p2, t2b, joint2 = judge(np.array([r["d"] for r in more]))
-                row["repeat"] = {"z": dict(zip(LABELS, z2.tolist())), "p_joint": joint2}
+                d = np.array([r["d"] for r in more])
+                z2, p2, _, joint2 = judge(d)
+                lags2 = by_lag(d)
+                row["repeat"] = {"z": dict(zip(LABELS, z2.tolist())), "p_joint": joint2, "p_lag": lags2}
                 detail += "; repeat: " + ", ".join(f"{LABELS[j]} z {z2[j]:.2f} p {p2[j]:.3g}" for j in bad)
             gate.line(f"{line} {kind}, beta {beta}: 40 differences are zero",
                       not bad or all(p2[j] > P_REPEAT for j in bad), detail)
-            gate.line(f"{line} {kind}, beta {beta}: all together", joint > P_LINE or joint2 > P_REPEAT,
-                      f"T^2 {t2:.1f}, p {joint:.3g}" + (f"; repeat p {joint2:.3g}" if joint <= P_LINE else "")
-                      + f"; plain sum of z^2 {float((z ** 2).sum()):.1f} for 40")
+            for L in LAGS:
+                gate.line(f"{line} {kind}, beta {beta}: the ten differences at lag {L} together",
+                          lags[L] > P_LINE or lags2[L] > P_REPEAT,
+                          f"Hotelling p {lags[L]:.3g}" + (f"; repeat p {lags2[L]:.3g}" if lags[L] <= P_LINE else ""))
+            print(f"  record: all 40 together T^2 {t2:.1f}, p {joint:.3g}; plain sum of z^2 {float((z ** 2).sum()):.1f}", flush=True)
             rows.append(row)
         z, p, _, _ = judge(np.array([r["d"] for r in run_jobs(pool, "g33", cooling, [dict(seed=s) for s in range(CHAINS)])]))
     j = LABELS.index("<E W2> lag 20")

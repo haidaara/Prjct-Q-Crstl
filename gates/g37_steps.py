@@ -27,6 +27,11 @@ Choices of the runner (22 December 2026, fixed before the run):
   within 15%; the plain ratio is printed. The means: four runs of one seed, read every 1, 5, 20 and 100
   sweeps, give the same value at every sweep where they are all read.
 
+Amendment (gates thread, 22 December 2026, 18:30 UTC, before any production; stage4.md): C is judged
+on the fit through 521, 1,364 and 3,571 tiles (chi-square p > 0.001) and its prediction of the 9,349-tile
+value, at beta 1 and 2; the fit through all five cells is a record (M5's own chi-square for it at beta 2
+is 126 on 2 without the 76-tile cell). A failure is S3. D as written above.
+
   python gates/g37_steps.py
 """
 import json
@@ -38,7 +43,7 @@ from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, run_jobs, start_state
 
 import numpy as np
 
-from common import Gate, ROOT
+from common import P_LINE, Gate, ROOT
 from scripts.m5.analysis import combine as m5_combine, wls
 from scripts.m5.common import BASIC, run_chain
 from scripts.m5.production import CHAINS, chain_settings, load_times
@@ -153,17 +158,23 @@ if __name__ == "__main__":
         print("  M5's rows for comparison:", json.dumps([r for r in recorded if r.get("beta") in betas])[:1500], flush=True)
         for b in betas:
             par, err, chi2, dof, p = wls([1 / n for n in BASIC], [size[(n, b)][0] for n in BASIC], [size[(n, b)][1] for n in BASIC])
+            record = f"record, all five cells: e_inf {par[0]:.6f}({err[0]:.6f}), chi2 {chi2:.1f} on {dof}"
+            fit = BASIC[2:]
+            par, err, chi2, dof, p = wls([1 / n for n in fit], [size[(n, b)][0] for n in fit], [size[(n, b)][1] for n in fit])
             detail = (f"e_inf {par[0]:.6f}({err[0]:.6f}), a {par[1]:.4f}({err[1]:.4f}), fit chi2 {chi2:.1f} on {dof}, p {p:.3g}; "
-                      + ", ".join(f"{n}: {size[(n, b)][0]:.6f}({size[(n, b)][1]:.6f})" for n in (*BASIC, big) if (n, b) in size))
+                      + ", ".join(f"{n}: {size[(n, b)][0]:.6f}({size[(n, b)][1]:.6f})" for n in (*BASIC, big) if (n, b) in size) + "; " + record)
             if b == 3.0:
                 print("  C beta 3 (reported only):", detail, flush=True)
                 continue
-            a = np.array([[1, 1 / n] for n in BASIC]) / np.array([[size[(n, b)][1]] for n in BASIC])
+            a = np.array([[1, 1 / n] for n in fit]) / np.array([[size[(n, b)][1]] for n in fit])
             at = np.array([1, 1 / big])
             predicted, spread = float(at @ par), math.sqrt(at @ np.linalg.inv(a.T @ a) @ at)
             z = (size[(big, b)][0] - predicted) / math.hypot(spread, size[(big, b)][1])
-            gate.line(f"C beta {b}: 9,349 tiles predicted from the smaller cells", abs(z) < Z_LINE,
+            gate.line(f"C beta {b}: 9,349 tiles predicted from the three next smaller cells", abs(z) < Z_LINE and p > P_LINE,
                       f"predicted {predicted:.6f}({spread:.6f}), found {size[(big, b)][0]:.6f}({size[(big, b)][1]:.6f}), z {z:.2f}; " + detail)
+
+        if not all(l["passed"] for l in gate.lines if l["name"].startswith("C ")):
+            gate.finding("S3", "G37 C: the size correction of E / N is not a / N on 521 tiles and more (for the thesis)")
 
         runs = run_jobs(pool, "g37_interval", interval_runs, [dict(seed=s) for s in range(16)])
     same = all(np.array_equal(r[f"x{d}"], r["x1"][d - 1::d]) for r in runs for d in EVERY[1:])

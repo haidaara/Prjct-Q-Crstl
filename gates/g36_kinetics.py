@@ -37,6 +37,11 @@ Choices of the runner (22 December 2026, fixed before the run):
   the next), because the pooled list is itself a sample. Stuck shares: Fisher's exact test of the 8,000
   runs together against M6's 48 of 400 (Metropolis).
 
+Amendment (gates thread, 22 December 2026, 18:30 UTC, before any production; stage4.md): the slope
+reaches 2 only where (Omega_1 / Omega_0) exp(-2 beta) is small. Judged line of B: the slope between beta
+4 and 4.5 is 2, on each cell; on 76 tiles beta 5 is added and the slope between 4.5 and 5 is judged. The
+line through all betas is a record. Prediction on record: the local slope rises towards 2 from below.
+
   python gates/g36_kinetics.py
 """
 import math
@@ -59,7 +64,8 @@ from src.sampler.fast import FastSampler
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
 
-EXACT_BETAS, BETAS, CELLS, CHAINS, LAGS = (4.0, 5.0, 6.0, 7.0, 8.0), (3.0, 3.5, 4.0, 4.5), (76, 199), 16, 80
+EXACT_BETAS, CHAINS, LAGS = (4.0, 5.0, 6.0, 7.0, 8.0), 16, 80
+BETAS = {76: (3.0, 3.5, 4.0, 4.5, 5.0), 199: (3.0, 3.5, 4.0, 4.5)}
 QUENCHES = ("compiled plain", "compiled rejection-free", "Python Metropolis", "compiled plain at beta 40")
 RUNS, BLOCK = 2000, 50
 
@@ -170,16 +176,24 @@ def measure_tau(pool, points, pilot, first, chains):
 
 
 def slope_of(logs, tiles):
-    par, err, chi2, dof, p = wls(BETAS, [logs[(tiles, b)][0] for b in BETAS], [logs[(tiles, b)][1] for b in BETAS])
+    """Local slopes, the judged one (the last), and the line through all betas (record)."""
+    betas = [b for n, b in sorted(logs) if n == tiles]
     local = [((logs[(tiles, b)][0] - logs[(tiles, a)][0]) / (b - a), math.hypot(logs[(tiles, a)][1], logs[(tiles, b)][1]) / (b - a))
-             for a, b in zip(BETAS, BETAS[1:])]
-    return {"slope": float(par[1]), "error": float(err[1]), "p_line": p, "local": local, "z": (float(par[1]) - 2) / float(err[1])}
+             for a, b in zip(betas, betas[1:])]
+    out = {"slope": local[-1][0], "error": local[-1][1], "between": betas[-2:], "local": local, "z": (local[-1][0] - 2) / local[-1][1]}
+    if len(betas) > 2:
+        par, err, _, _, p = wls(betas, [logs[(tiles, b)][0] for b in betas], [logs[(tiles, b)][1] for b in betas])
+        out["all_betas"] = [float(par[1]), float(err[1]), p]
+    return out
 
 
 def text(r):
-    return (f"slope {r['slope']:.4f} +- {r['error']:.4f}, z against 2 {r['z']:.2f}, against 1.997 "
-            f"{(r['slope'] - 1.997) / r['error']:.2f}; local slopes " + ", ".join(f"{a:.3f}({e:.3f})" for a, e in r["local"])
-            + f"; straight line p {r['p_line']:.3g}")
+    text = f"slope between beta {r['between'][0]} and {r['between'][1]}: {r['slope']:.4f} +- {r['error']:.4f}, z {r['z']:.2f}"
+    if "all_betas" in r:
+        a, e, p = r["all_betas"]
+        text += ("; local slopes " + ", ".join(f"{x:.3f}({y:.3f})" for x, y in r["local"])
+                 + f"; line through all betas (record) {a:.4f}({e:.4f}), p {p:.3g}, 1.997 on 29 tiles")
+    return text
 
 
 if __name__ == "__main__":
@@ -193,7 +207,7 @@ if __name__ == "__main__":
         gate.line("A 29 tiles, exact: local slopes go monotonically to 2", up and abs(local[-1] - 2) < 0.01,
                   "tau_slow " + ", ".join(f"{t:.6g}" for t in tau) + " sweeps; slopes " + ", ".join(f"{x:.6f}" for x in local)
                   + f"; largest residual {max(float(r['residual']) for r in exact):.1g}")
-        points, pilot = [(n, b) for n in CELLS for b in BETAS], {}
+        points, pilot = [(n, b) for n in BETAS for b in BETAS[n]], {}
         todo, sweeps = list(points), 4000
         while todo:
             jobs = [dict(tiles=n, beta=b, seed=500 + s, every=sweeps // 1000, sweeps=sweeps, discard=sweeps // 10)
@@ -210,13 +224,13 @@ if __name__ == "__main__":
             sweeps *= 4
         print("  pilot decay times, sweeps:", pilot, flush=True)
         logs = measure_tau(pool, points, pilot, 0, CHAINS)
-        fits = {n: slope_of(logs, n) for n in CELLS}
+        fits = {n: slope_of(logs, n) for n in BETAS}
         more = {}
-        for n in CELLS:
+        for n in BETAS:
             r, ok = fits[n], abs(fits[n]["z"]) < Z_LINE
-            detail = text(r) + "; tau " + ", ".join(f"{math.exp(logs[(n, b)][0]):.1f}({math.exp(logs[(n, b)][0]) * logs[(n, b)][1]:.1f})" for b in BETAS)
+            detail = text(r) + "; tau " + ", ".join(f"{math.exp(logs[(n, b)][0]):.1f}({math.exp(logs[(n, b)][0]) * logs[(n, b)][1]:.1f})" for b in BETAS[n])
             if not ok:
-                more[n] = slope_of(measure_tau(pool, [(n, b) for b in BETAS], pilot, 1000, 4 * CHAINS), n)
+                more[n] = slope_of(measure_tau(pool, [(n, b) for b in BETAS[n][-2:]], pilot, 1000, 4 * CHAINS), n)
                 ok, detail = abs(more[n]["z"]) < Z_REPEAT, detail + "; repeat: " + text(more[n])
             gate.line(f"B {n} tiles: ln tau of the odd quantity rises with slope 2", ok, detail)
 
