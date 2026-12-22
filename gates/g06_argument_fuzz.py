@@ -16,6 +16,11 @@ The domains: beta is a real number that is zero, positive or +inf (bool is not a
 attempts and sweeps are whole numbers 0 .. 2**62 of an integer type (a float with a fraction
 is outside; a float with a whole value may be accepted or refused); a slot is an integer
 0 .. n-1; a zone is one integer below the number of betas per vertex.
+
+Amendment (22 December 2026, decided by the gates thread; the record before it is kept in
+gates/records/first-runs/G06-before-22dec.json): linear_beta documents that a ramp needs two
+steps or more, so for steps = 1 its refusal is accepted as well as its answer (line (b)).
+Only the four linear_beta lines are rerun (gates/amend_22dec.py).
 """
 import faulthandler
 import math
@@ -257,6 +262,8 @@ def sampler_targets():
         ok = (True if (ok_s and ok_t) else None) if inside else False
         if inside is None:
             ok = None
+        if inside and steps == 1:      # amendment of 22 December: a ramp needs two steps
+            ok = None
 
         def thunk():
             sch = schedules.linear_beta(a, b, steps, total)
@@ -270,6 +277,15 @@ def sampler_targets():
     return out
 
 
+def report(gate, name, bad, unclean, broken):
+    for label in sorted(set(bad))[:6]:
+        gate.finding("S2", f"{name} accepts an argument outside its domain: {label}")
+    for label in sorted(set(x.split(':')[0] + ':' + x.split(':')[1] for x in unclean))[:6]:
+        gate.finding("S2", f"{name} fails without a named refusal: {label}")
+    for label in sorted(set(broken))[:4]:
+        gate.finding("S2", f"{name} left the sampler unsound: {label}")
+
+
 if __name__ == "__main__":
     gate = Gate("G06", "Argument fuzz of samplers and schedules")
     import sys
@@ -278,12 +294,7 @@ if __name__ == "__main__":
         if only and not any(name.startswith(o) for o in only):
             continue
         bad, unclean, broken = fuzz(gate, name, None, make_call)
-        for label in sorted(set(bad))[:6]:
-            gate.finding("S2", f"{name} accepts an argument outside its domain: {label}")
-        for label in sorted(set(x.split(':')[0] + ':' + x.split(':')[1] for x in unclean))[:6]:
-            gate.finding("S2", f"{name} fails without a named refusal: {label}")
-        for label in sorted(set(broken))[:4]:
-            gate.finding("S2", f"{name} left the sampler unsound: {label}")
+        report(gate, name, bad, unclean, broken)
     # seeds
     cell = make_approximant(3, 2)
     reference = None

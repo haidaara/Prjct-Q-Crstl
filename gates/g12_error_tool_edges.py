@@ -13,6 +13,12 @@ Pass lines (fixed before the run):
 10. survival: no finished run gives an infinite median; ties, one run and unequal lengths give a right answer or ValueError;
 11. combine_runs with a zero error is refused with ValueError;
 12. the chi-square tools give probability 0 (or refuse) when a count stands in a cell of zero expectation.
+
+Amendment (22 December 2026, decided by the gates thread; the first record is kept in
+gates/records/first-runs/G12-run1.json): the bounds of line 9 are compared with a tolerance
+of 1e-12, because the lower bound of 0 successes came out 5.6e-17 above the rate 0
+(rounding). The refusals asked for by line 9 are unchanged. Only line 9 is rerun
+(gates/amend_22dec.py).
 """
 import math
 import signal
@@ -63,6 +69,16 @@ def outcome(f, limit=30):
         return "other", f"{type(e).__name__}: {str(e)[:60]}"
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+def wilson_line(gate):
+    tol = 1e-12                                         # amendment of 22 December
+    w_bad = [(k, n) for k, n in ((-1, 5), (6, 5), (0, 0), (1, -3), (2.5, 2)) if outcome(lambda: survival.wilson(k, n))[0] != "refused"]
+    w_ok = all((lambda r: -tol <= r[1] <= r[0] + tol and r[0] <= r[2] + tol and r[2] <= 1 + tol)(survival.wilson(k, n))
+               for k, n in ((0, 7), (7, 7), (3, 7), (1, 1), (0, 10 ** 6)))
+    gate.line("9. wilson", not w_bad and w_ok, f"not refused: {w_bad}; bounds in order (tolerance 1e-12): {w_ok}")
+    if w_bad:
+        gate.finding("S3", f"wilson does not refuse impossible counts with a ValueError: {w_bad}")
 
 
 if __name__ == "__main__":
@@ -158,11 +174,7 @@ if __name__ == "__main__":
         got.append(errors.mean_with_error(x)["error"])
     gate.line("8. AR(1), tau_int 9.5", abs(np.mean(got) / exact - 1) < 0.15, f"mean error / exact = {np.mean(got) / exact:.3f} (spread {np.std(got) / exact:.3f})")
 
-    w_bad = [(k, n) for k, n in ((-1, 5), (6, 5), (0, 0), (1, -3), (2.5, 2)) if outcome(lambda: survival.wilson(k, n))[0] != "refused"]
-    w_ok = all((lambda r: 0 <= r[1] <= r[0] <= r[2] <= 1)(survival.wilson(k, n)) for k, n in ((0, 7), (7, 7), (3, 7), (1, 1), (0, 10 ** 6)))
-    gate.line("9. wilson", not w_bad and w_ok, f"not refused: {w_bad}; bounds in order: {w_ok}")
-    if w_bad:
-        gate.finding("S3", f"wilson does not refuse impossible counts with a ValueError: {w_bad}")
+    wilson_line(gate)
 
     notes = []
     v = survival.quantile_time([5.0, 6.0, 7.0], [False] * 3, resamples=50)

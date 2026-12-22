@@ -5,7 +5,16 @@ raises ValueError (OutsideModel is one), or the state could not be built at all 
 refused it first). A sampler that is built on a bad state fails the line, whatever it does
 afterwards. States that are valid for a sampler (a pore for the samplers that know pores)
 are not in this gate.
+
+Amendment 1 (22 December 2026, decided by the gates thread; the first record is kept in
+gates/records/first-runs/G05-run1.json): a tiling without the index rule is a valid state of
+the three Python samplers, whose energy forbids the moves out of the four levels. For the
+lines "no index rule (unrestricted tiling)" -> MetropolisSampler, RejectionFreeSampler and
+FlippablePickSampler the pass line becomes: refused with ValueError, or accepted with a finite
+energy that equals its recount. The compiled samplers must still refuse. Only the five
+lines of this state are rerun (gates/amend_22dec.py).
 """
+import math
 from fractions import Fraction
 
 from common import Gate
@@ -32,6 +41,10 @@ def rebuilt(faces, like, **changes):
     args = dict(periods=like.periods, index_offset=like.index_offset, four_level=True)
     args.update(changes)
     return TilingState(faces, **args)
+
+
+UNRESTRICTED = "no index rule (unrestricted tiling)"
+VALID_FOR = {(UNRESTRICTED, n) for n in ("MetropolisSampler", "RejectionFreeSampler", "FlippablePickSampler")}
 
 
 def bad_states():
@@ -75,33 +88,47 @@ def bad_states():
     def not_four_level():
         s = make_approximant(3, 2, four_level=False)
         return s
-    out["no index rule (unrestricted tiling)"] = not_four_level
+    out[UNRESTRICTED] = not_four_level
     return out
+
+
+def judge(gate, kind, make):
+    try:
+        state = make()
+    except ValueError as error:
+        gate.line(f"{kind}", True, f"refused by the core: {str(error)[:70]}")
+        return
+    except Exception as error:
+        gate.line(f"{kind}", False, f"core raised {type(error).__name__}: {str(error)[:70]}")
+        gate.finding("S2", f"Building '{kind}' raises {type(error).__name__} instead of a named refusal.")
+        return
+    for name, build in SAMPLERS.items():
+        try:
+            sampler = build(state)
+        except ValueError as error:
+            gate.line(f"{kind} -> {name}", True, f"refused: {str(error)[:60]}")
+        except Exception as error:
+            gate.line(f"{kind} -> {name}", False, f"{type(error).__name__}: {str(error)[:60]}")
+            gate.finding("S2", f"{name} on '{kind}' raises {type(error).__name__}, not a named refusal.")
+        else:
+            if (kind, name) in VALID_FOR:          # amendment 1
+                energy = sampler.energy
+                try:
+                    sampler.verify()
+                    sound = "equals its recount"
+                except Exception as error:
+                    sound = f"verify() raised {type(error).__name__}: {str(error)[:60]}"
+                good = math.isfinite(energy) and sound == "equals its recount"
+                gate.line(f"{kind} -> {name}", good, f"accepted (valid state), energy {energy}, {sound} (amendment 1)")
+                if not good:
+                    gate.finding("S2", f"{name} accepts '{kind}' with an unsound energy: {energy}, {sound}")
+                continue
+            gate.line(f"{kind} -> {name}", False, f"ACCEPTED, energy {getattr(sampler, 'energy', '?')}")
+            gate.finding("S2", f"{name} accepts '{kind}' and would run on it.")
 
 
 if __name__ == "__main__":
     gate = Gate("G05", "Samplers refuse states outside the model")
     for kind, make in bad_states().items():
-        try:
-            state = make()
-        except ValueError as error:
-            gate.line(f"{kind}", True, f"refused by the core: {str(error)[:70]}")
-            continue
-        except Exception as error:
-            gate.line(f"{kind}", False, f"core raised {type(error).__name__}: {str(error)[:70]}")
-            gate.finding("S2", f"Building '{kind}' raises {type(error).__name__} instead of a named refusal.")
-            continue
-        for name, build in SAMPLERS.items():
-            # the unrestricted tiling is a valid input of the Python samplers with another energy;
-            # with the four-level energy it must still be refused or have a finite energy.
-            try:
-                sampler = build(state)
-            except ValueError as error:
-                gate.line(f"{kind} -> {name}", True, f"refused: {str(error)[:60]}")
-            except Exception as error:
-                gate.line(f"{kind} -> {name}", False, f"{type(error).__name__}: {str(error)[:60]}")
-                gate.finding("S2", f"{name} on '{kind}' raises {type(error).__name__}, not a named refusal.")
-            else:
-                gate.line(f"{kind} -> {name}", False, f"ACCEPTED, energy {getattr(sampler, 'energy', '?')}")
-                gate.finding("S2", f"{name} accepts '{kind}' and would run on it.")
+        judge(gate, kind, make)
     gate.close()
