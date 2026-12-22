@@ -141,8 +141,14 @@ at low temperature: the slope of ln(tau) against beta tends to 2 (Arrhenius; M6 
 
 ## G37. Steps in time and in size
 - A. Splitting a run changes nothing: 1,000 random splittings of 10^6 attempts into 1 to 50
-  calls (plain, general, open plain, open rejection-free): the final state hash is that of one
-  call.
+  calls (plain, general, open plain): the final state hash is that of one call.
+  The compiled rejection-free sampler is different by construction (runner, 22 Dec, G15): a
+  call that ends inside a wait draws the rest of the wait anew at the next call. The law is
+  unchanged (a geometric wait has no memory) but the path is not. For it the line is: on the
+  exact fixture pore29 at beta 2 and 3, 20,000 runs of 40 sweeps made in 1 call and 20,000
+  made in 10 calls of random lengths: the final states of each against the exact law after
+  that time (`pooled_chi2`), and the two against each other. The property is to be stated in
+  the docstring of `OpenSampler.advance` (text only).
 - B. Schedule steps. Linear cooling beta 0 to 4 over N sweeps on 521 tiles (M6's standard has
   17 steps): 9, 17, 33, 65 and 129 steps, 1,000 runs each: the share of runs ending at the
   lowest energy. Line: 17 steps against 129 steps, binomial z. If it fails it is S3 (the
@@ -194,7 +200,15 @@ M7's wall zone, x1, x2.
   of 4,000 sweeps; regress the window means of the wall density (and of E) on the window means
   of x1, x2 and x1 x2 (errors by the scatter over chains): the three slopes are zero, z lines.
 - D. Hot and ideal starts give the same distribution of x in the last half of the long runs
-  (two-sample test on chain means, p > 0.001). If not, the chains are still not long enough at
-  that beta: say so and do not judge B and C there.
+  (two-sample test on chain means, p > 0.001). If not, x has not settled at that beta in
+  120,000 sweeps, and line B is not judged there.
+- E (record). Hot minus ideal start, last half of the runs: z of the energy and of the wall
+  density.
+Amendment 1 (gates thread, 22 Dec, after reading the runner's script and before production):
+line C is judged at every beta, also where D fails. Where x has not settled the chains differ
+most in x, so the regression is strongest there; C asks whether the numbers depend on x, not
+whether x is in equilibrium. Reading of the outcomes where D fails: C passes and E is within
+3.29: M7's numbers do not depend on x within the errors and stand (S3). C fails: M7's numbers
+at that beta are averages over starts, not equilibrium values (S1).
 A failed B or C at some beta makes M7's number at that beta class S1 (to be requoted from the
 long runs); the gates thread decides.
