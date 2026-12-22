@@ -12,6 +12,11 @@ import math
 import numbers
 from operator import index
 
+try:
+    from numpy import bool_ as numpy_bool, ndarray
+except ImportError:          # the core runs without NumPy
+    numpy_bool = ndarray = ()
+
 
 class WrongType(TypeError, ValueError):
     """An argument of the wrong kind. Also a ValueError, because callers written before
@@ -25,7 +30,7 @@ def whole(value, name, low=0, high=LARGEST):
     """``value`` as an int with low <= value < high. Refuses bool and every kind of float,
     also one that holds a whole number."""
     try:
-        if isinstance(value, bool) or type(value).__name__ in ("bool_", "ndarray"):
+        if isinstance(value, (bool, numpy_bool, ndarray)):
             raise TypeError
         out = index(value)
     except TypeError:
@@ -40,7 +45,7 @@ def whole(value, name, low=0, high=LARGEST):
 def temperature(value, name="beta"):
     """An inverse temperature as a float: a real number, zero or positive; math.inf (zero
     temperature) is allowed."""
-    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+    if isinstance(value, (bool, numpy_bool)) or not isinstance(value, numbers.Real):
         raise WrongType(f"{name} must be a number, not {value!r}.")
     out = float(value)
     if out != out or out < 0:

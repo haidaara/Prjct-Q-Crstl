@@ -265,8 +265,11 @@ def from_native(data):
     """(state, rng_state) from a dictionary written by ``to_native``."""
     if data.get("format") != NATIVE_FORMAT or data.get("version") != NATIVE_VERSION:
         raise ValueError("Not a lattice state of a version this code reads.")
+    if "rule" not in data and "index_range" in data:       # as the first commit of M1 wrote it
+        span = data["index_range"]
+        data = dict(data, rule={"name": "none"} if span is None else {"name": "index_range", "range": span})
     need(data, ("tiles", "periods", "index_offset", "rule", "present", "pinned", "arrows",
-                "vertex_order", "flip_count"), "The state file")
+                "vertex_order"), "The state file")
     if any(len(row) != 7 for row in data["tiles"]):
         raise ValueError("A tile of the state file does not have seven numbers.")
     faces = [(tuple(row[:5]), row[5], row[6]) for row in data["tiles"]]
@@ -284,7 +287,7 @@ def from_native(data):
             state.index_range = (int(low), int(high))
     elif rule.get("name") != "none":
         raise ValueError(f"The file names a rule this program does not know: {rule!r}.")
-    state.flip_count = data["flip_count"]
+    state.flip_count = data.get("flip_count", 0)
     validate_import(state)
     if state.index_range is not None:
         low, high = state.index_range

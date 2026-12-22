@@ -202,7 +202,7 @@ def local_strain(state, centres, radius, min_cover=0.5):
     Next to a pore or the rim fewer tiles are found. The mean runs over the tiles that are
     there and no value is invented for the hole; where less than ``min_cover`` of the disc is
     tiled the strain is reported as None. (This answers the plan's question for M2; it is a
-    definition of this project, not one taken from a paper.)
+    definition of this project, not one taken from a paper; so is the limit of one half.)
     On a periodic cell the exact uniform strain is subtracted, so the field is the deviation
     from the cell's own strain and its average over the cell is zero. One image per tile is
     used there, so a radius above half the shortest cell side is refused (ValueError).
@@ -427,6 +427,7 @@ def _minimax_origin(coords, index_of, planes):
         if t < best[1] + EPS and all(abs(ox - x) + abs(oy - y) > 1e-7 for x, y in distinct):
             distinct.append((ox, oy))
     if len(distinct) > 1:
+        distinct.sort()          # so the rounding of the sums does not depend on the order found
         return (sum(x for x, _ in distinct) / len(distinct), sum(y for _, y in distinct) / len(distinct)), best[1]
     return best
 

@@ -2,6 +2,7 @@
 
 import copy
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -60,11 +61,24 @@ def test_a_state_outside_its_index_rule_is_refused():
 
 def test_a_missing_field_of_a_state_is_named():
     data = _saved()
-    for key in ("tiles", "periods", "index_offset", "rule", "present", "pinned", "arrows", "vertex_order", "flip_count"):
+    for key in ("tiles", "periods", "index_offset", "rule", "present", "pinned", "arrows", "vertex_order"):
         with pytest.raises(ValueError, match=key):
             from_native({k: v for k, v in data.items() if k != key})
     with pytest.raises(ValueError, match="range"):
         from_native(dict(data, rule={"name": "index_range"}))
+
+
+@pytest.mark.parametrize("commit", ["ef0800f", "0a3d63d"])
+def test_a_state_file_written_in_m1_still_loads(commit):
+    """29-tile cell after six flips, saved by to_native of M1's head and of its
+    first commit (which stored ``index_range`` where later files have ``rule``)."""
+    data = json.loads((Path(__file__).parent / f"state_file_{commit}.json").read_text())
+    state, _ = from_native(data)
+    full_check(state)
+    assert state.index_range == (1, 4) and state.flip_count == data["flip_count"] == 6
+    assert [list(b) + [i, j] for b, i, j in state.signature()["faces"]] == data["tiles"]
+    del data["flip_count"]                       # never asked for: older readers took 0
+    assert from_native(data)[0].flip_count == 0
 
 
 @pytest.mark.parametrize("cls", [MetropolisSampler, RejectionFreeSampler])

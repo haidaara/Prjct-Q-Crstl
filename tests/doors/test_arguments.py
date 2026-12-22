@@ -8,6 +8,7 @@ import pytest
 from src.annealing import schedules as S
 from src.energy.matching_rules import MatchingRuleEnergy
 from src.lattice.approximant import make_approximant
+from src.lattice.arguments import temperature, whole
 from src.sampler import fast
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
@@ -128,3 +129,13 @@ def test_schedules():
     with pytest.raises(ValueError):
         S.Stage(1.0, 3, hot_beta=-1.0)
     assert S.linear_beta(0, 1, 2, 11).sweeps == 11
+
+
+def test_numpy_booleans_are_no_numbers():
+    """By type, not by name: the name of NumPy's boolean changed between NumPy 1 and 2."""
+    assert whole(np.int64(3), "count") == 3 and type(whole(np.int64(3), "count")) is int
+    for bad in (np.True_, np.False_, True, np.array(3)):
+        with pytest.raises(TypeError):
+            whole(bad, "count")
+    with pytest.raises(TypeError):
+        temperature(np.True_)

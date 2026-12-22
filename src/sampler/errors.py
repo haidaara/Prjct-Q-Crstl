@@ -276,7 +276,10 @@ def specific_heat(energies, beta, n_tiles, n_blocks=32, weights=None):
     """c = beta**2 (<E**2> - <E>**2) / N per tile with a jackknife error (Newman and Barkema
     Eq. 1.37; Tang and Jaric Eq. 6.13 with the factor N restored). ``energies`` are total
     energies. Blocks must be much longer than the correlation time. With ``weights`` the
-    averages are weighted (rejection-free runs). Returns (value, error)."""
+    averages are weighted (rejection-free runs). Returns (value, error).
+
+    32 blocks is a choice of this project, the same as ``blocking``'s smallest number of
+    blocks: the error is then itself uncertain by 1 / sqrt(2 x 31), about 13%."""
     finite((beta, n_tiles), "(beta, n_tiles)")
     energies = finite(energies, "energies")
     w = [1.0] * len(energies) if weights is None else _weights(weights, len(energies))
@@ -378,7 +381,8 @@ def combine_runs(means, errors=None):
 
 def _pool(observed, expected, min_expected):
     """Cells with a small expectation are merged into one; if that one is still small it is
-    merged with the smallest of the others. Returns [(observed, expected)]."""
+    merged with the smallest of the others. Returns [(observed, expected)]. The usual limit
+    of 5 is Cochran's rule for the chi-square test (Cochran 1954; Numerical Recipes Sec. 14.3)."""
     cells = sorted(((o, e) for o, e in zip(observed, expected) if e >= min_expected), key=lambda c: c[1])
     rest_o = sum(o for o, e in zip(observed, expected) if e < min_expected)
     rest_e = math.fsum(e for o, e in zip(observed, expected) if e < min_expected)
