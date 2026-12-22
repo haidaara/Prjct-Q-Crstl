@@ -1,0 +1,240 @@
+"""The one requote of the M4 to M7 error bars with the revised error tool.
+
+Protocol: gates/protocols/error-tool-revision.md, Sec. 6 (gates thread, 22 December 2026). It runs only
+after gate G24b has passed. Every mean is formed again from the same chains; the table gives the old and
+the new value and error, their ratio, the flags, the length in slow times and the degrees of freedom.
+
+Parts:
+- m5: every point of M5's scan and of the 29-tile fine grid. Old numbers: `scripts/m5/analysis.combine`
+  with the tool as it stood before the revision (commit OLD). New ones: `errors.combine_series`, with
+  `slow_time` by rule U3: the slowest pilot time for the even quantities, and for the mean index the
+  odd-mode time where M6 measured it (76 tiles from beta 3 on), else "slow time not given". Specific
+  heat: the group rule of gate G24b; exact by its factor at beta 0 (no error bar).
+- index: the mean index of the 76-tile cell at beta 3, 3.5 and 4 from 8 chains of 1,000 odd-mode times,
+  half from each start (addition of the gates thread; record only). Exact value 2.5 by the half turn.
+- m4 <folder>: the committed numbers of docs/m4/logs/exit_test.json against those of a full rerun of M4's
+  exit test with the revised tool in <folder>, a copy of the tree. The means must agree in every digit.
+- m67: M6 and M7 average independent runs, so nothing is computed again; the runs behind each kind of
+  mean are listed with their degrees of freedom and Student's factors.
+- table: writes gates/records/REQUOTE.md from the parts, rows for the gates thread first: error changed
+  by more than 10%, a flag, or a changed verdict.
+
+  python gates/requote.py m5 | index | m4 <folder> | m67 | table
+"""
+import json
+import math
+import subprocess
+import sys
+import types
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+import g24b_revised_error_tool as g24b
+from common import RECORDS, ROOT
+from g24_audit import ODD_76
+from scripts.m5.common import run_chain, start_state
+from scripts.m5.production import CHAINS, SMALL_BETAS, chain_settings, load_times, points, small_settings
+from src.sampler import errors
+from src.sampler.fast import FastSampler
+
+OLD = "f40e4e6"                                      # the last commit before the revision
+OUT = RECORDS / "requote"
+
+
+def old_tool():
+    code = subprocess.run(["git", "show", f"{OLD}:src/sampler/errors.py"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    module = types.ModuleType("src.sampler.errors_old")
+    module.__package__ = "src.sampler"
+    exec(compile(code, "errors_old.py", "exec"), module.__dict__)
+    return module
+
+
+OLD_TOOL = old_tool()
+
+
+def old_point(series_list):
+    """(mean, error) as `scripts/m5/analysis.combine` gave them with the old tool."""
+    parts = [OLD_TOOL.mean_with_error(x) for x in series_list]
+    means, own = [p["mean"] for p in parts], [p["error"] for p in parts]
+    if min(own) <= 0:
+        return float(np.mean(means)), max(means) - min(means)
+    c = OLD_TOOL.combine_runs(means, own)
+    return c["mean"], max(c["error"], c["error_internal"])
+
+
+def row(name, old, new, slow, scale=1.0):
+    return {"name": name, "old": old[0] * scale, "old_error": old[1] * scale, "new": new["value"] * scale,
+            "new_error": new["error"] * scale, "ratio": new["error"] / old[1] if old[1] > 0 else None, "dof": new["dof"],
+            "flags": new["flags"], "slow_times": slow}
+
+
+def m5_point(job):
+    kind, tiles, beta, settings, slow = job
+    chains = [run_chain(**s) for s in settings]
+    every, rows = settings[0]["every"], []
+    length = settings[0]["samples"] * every
+
+    def add(label, series, time, scale=1.0):
+        new = errors.combine_series(series, slow_time=None if time is None else time / every)
+        rows.append(row(f"M5 {kind}, {tiles} tiles, beta {beta}: {label}", old_point(series), new,
+                        None if time is None else length / time, scale))
+        return new
+
+    energy = add("energy per tile", [c["E"] for c in chains], slow, 1 / tiles)
+    pairs = [errors.specific_heat(list(c["E"]), beta, tiles) for c in chains]
+    c = OLD_TOOL.combine_runs([v for v, _ in pairs], [max(e, 1e-12) for _, e in pairs])
+    entry = row(f"M5 {kind}, {tiles} tiles, beta {beta}: specific heat", (c["mean"], max(c["error"], c["error_internal"])),
+                g24b.group_of_c(pairs, energy), length / slow)
+    if beta == 0:
+        entry.update(new_error=None, ratio=None, flags=["exact by its factor, no error bar"])
+    rows.append(entry)
+    if settings[0].get("phason", True):
+        add("width W2", [c["W2"] for c in chains], slow)
+        add("flippable places per tile", [c["flippable"] for c in chains], slow, 1 / tiles)
+        add("mean index", [c["index"] for c in chains], ODD_76.get(beta) if tiles == 76 else None)
+        for k in range(chains[0]["power"].shape[1]):
+            add(f"power of wave {k + 1}", [c["power"][:, k] for c in chains], slow)
+    return rows
+
+
+def m5():
+    times = load_times()
+    jobs = [("scan", n, b, [chain_settings(n, b, s, times) for s in range(CHAINS)], times[(n, b)]["slowest"]) for n, b in points()]
+    small = small_settings()
+    jobs += [("grid", 29, b, [s for s in small if s["beta"] == b], g24b.slowest_even("cell29", b)) for b in SMALL_BETAS]
+    with Pool(4) as pool:
+        rows = [r for part in pool.imap(m5_point, jobs, chunksize=1) for r in part]
+    save("m5", rows)
+
+
+def index_chain(job):
+    beta, seed = job
+    every = max(1, round(ODD_76[beta] / 20))
+    s = FastSampler(start_state(76, turned=bool(seed % 2)), beta, seed=f"requote/index/{beta}/{seed}")
+    s.run(math.ceil(20 * ODD_76[beta]))
+    out = np.empty(math.ceil(1000 * ODD_76[beta] / every))
+    for k in range(len(out)):
+        s.run(every)
+        out[k] = s.mean_index()
+    s.verify()
+    return out
+
+
+def index():
+    rows = []
+    with Pool(4) as pool:
+        for beta in ODD_76:
+            series = pool.map(index_chain, [(beta, k) for k in range(8)])
+            every = max(1, round(ODD_76[beta] / 20))
+            new = errors.combine_series([list(x) for x in series], slow_time=ODD_76[beta] / every)
+            rows.append({"name": f"mean index, 76 tiles, beta {beta}", "new": new["value"], "new_error": new["error"], "dof": new["dof"],
+                         "flags": new["flags"], "Q": new["Q"], "slow_times": len(series[0]) * every / ODD_76[beta],
+                         "errors_from_2.5": (new["value"] - 2.5) / new["error"]})
+            print(rows[-1], flush=True)
+    save("index", rows)
+
+
+def m4(folder):
+    a = json.loads((ROOT / "docs/m4/logs/exit_test.json").read_text())
+    b = json.loads((Path(folder) / "docs/m4/logs/exit_test.json").read_text())
+    rows = []
+
+    def add(name, old, new, flags=()):
+        if old[0] != new[0]:
+            raise SystemExit(f"{name}: the mean changed from {old[0]!r} to {new[0]!r}")
+        rows.append({"name": f"M4 {name}", "old": old[0], "old_error": old[1], "new": new[0], "new_error": new[1],
+                     "ratio": new[1] / old[1] if old[1] else None, "flags": list(flags)})
+
+    for x, y in zip(a["histograms"], b["histograms"], strict=True):
+        name = f"part 5, {x['system']}, beta {x['beta']}, {x['kind']}, {x['generator']}"
+        for q in ("energy", "specific_heat", "flippable", "width", "index"):
+            if q in x:
+                add(f"{name}: {q}", x[q], y[q], () if q != "energy" or y["trusted"] else ("no plateau",))
+    for x, y in zip(a["mean_clock"], b["mean_clock"], strict=True):
+        for q, v in x.items():
+            if isinstance(v, list) and len(v) == 3:
+                add(f"part 6, {x['name']}, beta {x['beta']}: {q}", v, y[q])
+    for x, y in zip(a["old_rule"], b["old_rule"], strict=True):
+        add(f"part 8, {x['name']}, {x['correction']}: energy", (x["mean"], x["error"]), (y["mean"], y["error"]))
+    for key, x in a["big_summary"].items():
+        y = b["big_summary"][key]
+        add(f"part 9, {key}: energy per tile", (x["mean"], x["error"]), (y["mean"], y["error"]), () if y["trusted"] else ("no plateau",))
+        add(f"part 9, {key}: specific heat", (x["c"], x["c_error"]), (y["c"], y["c_error"]))
+    if [v[0] for v in a["verdicts"]] != [v[0] for v in b["verdicts"]]:
+        raise SystemExit("The two runs have different lines.")
+    changed = [f"{x[0]}: {'pass' if x[1] else 'fail'} before, {'pass' if y[1] else 'fail'} now" for x, y in zip(a["verdicts"], b["verdicts"]) if x[1] != y[1]]
+    save("m4", rows, verdicts=len(a["verdicts"]), changed=changed)
+
+
+def independent_runs(node, path=()):
+    """(place in results.json, runs) of every group of runs that gives a mean."""
+    if isinstance(node, dict):
+        if isinstance(node.get("runs"), int):
+            yield "/".join(path), node["runs"]
+        for k, v in node.items():
+            yield from independent_runs(v, (*path, str(k)))
+    elif isinstance(node, list):
+        for k, v in enumerate(node):
+            yield from independent_runs(v, (*path, str(k)))
+
+
+def m67():
+    rows = []
+    for m in ("m6", "m7"):
+        data = json.loads((ROOT / f"docs/{m}/logs/results.json").read_text())
+        for place, runs in independent_runs(data):
+            if runs > 1 and "checks" not in place:
+                rows.append({"name": f"{m.upper()} {place}", "runs": runs, "dof": runs - 1, "flags": [],
+                             "factor_1": errors.student_factor(runs - 1, 0.6827), "factor_2": errors.student_factor(runs - 1, 0.9545)})
+    save("m67", rows)
+
+
+def number(v):
+    return "none" if v is None else f"{v:.6g}"
+
+
+def table():
+    parts = {p.stem: json.loads(p.read_text()) for p in sorted(OUT.glob("*.json"))}
+    rows = [r for name in ("m4", "m5") for r in parts.get(name, {"rows": []})["rows"]]
+    first = [r for r in rows if r["flags"] or (r["ratio"] and abs(r["ratio"] - 1) > 0.1)]
+    head = ["| Quantity | Old value (error) | New value (error) | New/old error | dof | Length in slow times | Flags |", "| --- | --- | --- | --- | --- | --- | --- |"]
+
+    def line(r):
+        return (f"| {r['name']} | {number(r['old'])} ({number(r['old_error'])}) | {number(r['new'])} ({number(r['new_error'])}) | "
+                f"{'' if r['ratio'] is None else format(r['ratio'], '.3f')} | {r.get('dof', '')} | "
+                f"{'' if r.get('slow_times') is None else format(r['slow_times'], '.0f')} | {', '.join(r['flags'])} |")
+
+    text = ["# Requote of the error bars with the revised error tool", "",
+            "Made by `gates/requote.py` (protocol: gates/protocols/error-tool-revision.md, Sec. 6).", "",
+            f"{len(rows)} means of M4 and M5; {len(first)} for the gates thread (error changed by more than 10%, or a flag).", ""]
+    changed = parts.get("m4", {}).get("changed", [])
+    text += ["## Lines of M4's exit test whose verdict changes", "", *([f"- {c}" for c in changed] or ["None."]), ""]
+    text += ["## Rows for the gates thread", "", *head, *map(line, first), ""]
+    if "index" in parts:
+        text += ["## Mean index of the 76-tile cell on longer chains (exact value 2.5)", "",
+                 "| Condition | Value (error) | dof | Length in slow times | Q | Distance from 2.5 in errors | Flags |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        text += [f"| {r['name']} | {r['new']:.5f} ({r['new_error']:.5f}) | {r['dof']} | {r['slow_times']:.0f} | {number(r['Q'])} | "
+                 f"{r['errors_from_2.5']:+.2f} | {', '.join(r['flags'])} |" for r in parts["index"]["rows"]] + [""]
+    if "m67" in parts:
+        sizes = {}
+        for r in parts["m67"]["rows"]:
+            sizes.setdefault((r["name"][:2], r["runs"]), []).append(r)
+        text += ["## M6 and M7: means over independent runs, unchanged", "",
+                 "| Record | Runs | dof | Groups of runs | Half-width of a 68.27% / 95.45% interval in errors |", "| --- | --- | --- | --- | --- |"]
+        text += [f"| {m} | {n} | {n - 1} | {len(v)} | {v[0]['factor_1']:.3f} / {v[0]['factor_2']:.3f} |" for (m, n), v in sorted(sizes.items())] + [""]
+    text += ["## All rows", "", *head, *map(line, rows), ""]
+    (RECORDS / "REQUOTE.md").write_text("\n".join(text))
+    print(f"{len(rows)} rows, {len(first)} for the gates thread")
+
+
+def save(part, rows, **extra):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{part}.json").write_text(json.dumps({"rows": rows, **extra}, indent=1))
+    far = [r for r in rows if r.get("ratio") and abs(r["ratio"] - 1) > 0.1]
+    print(f"{part}: {len(rows)} rows; error changed by more than 10% in {len(far)}; flagged {sum(bool(r['flags']) for r in rows)}; {extra}")
+
+
+if __name__ == "__main__":
+    {"m5": m5, "index": index, "m4": m4, "m67": m67, "table": table}[sys.argv[1]](*sys.argv[2:])
