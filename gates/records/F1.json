@@ -1,9 +1,9 @@
 {
  "gate": "F1",
  "title": "Ribbon order: the label of the flip groups on supercells of the 11-tile cell",
- "commit": "ee8e42f3589c58c323b186182fcc635e192ba54d",
- "passed": false,
- "lines_passed": 12,
+ "commit": "c906f627e194a9caabcee4abec0de53912f08431",
+ "passed": true,
+ "lines_passed": 14,
  "lines": [
   {
    "name": "O s2u: one order word per flip group, different between groups",
@@ -57,13 +57,13 @@
   },
   {
    "name": "O sd3: one order word per flip group, different between groups",
-   "passed": false,
-   "detail": "not run or too large"
+   "passed": true,
+   "detail": "21432 tilings, ribbons of families 3, 5: [3, 3]; group of 8728 (lowest energy 6, levels {'6': 48, '8': 672, '10': 2408, '12': 3074, '14': 1842, '16': 580, '18': 98, '20': 6}, word ABABAB, read on 8728 states); group of 6160 (lowest energy 10, levels {'10': 64, '12': 528, '14': 2056, '16': 2207, '18': 1084, '20': 184, '22': 34, '24': 3}, word AABABB, read on 6160 states); group of 6160 (lowest energy 10, levels {'10': 64, '12': 528, '14': 2056, '16': 2207, '18': 1084, '20': 184, '22': 34, '24': 3}, word AABBAB, read on 6160 states); group of 384 (lowest energy 16, levels {'16': 48, '18': 146, '20': 128, '22': 58, '24': 4}, word AAABBB, read on 384 states)"
   },
   {
-   "name": "N sd3: number of flip groups as predicted",
-   "passed": false,
-   "detail": "not run or too large"
+   "name": "N sd3: number of flip groups as predicted (<= 4)",
+   "passed": true,
+   "detail": "4 groups"
   },
   {
    "name": "O sm3: one order word per flip group, different between groups",
