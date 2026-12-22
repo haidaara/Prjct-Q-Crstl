@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 18:50 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:10 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -16,7 +16,8 @@ records updated.
 | G21 | finding 2 identified; F2 on M7 layouts decides S1 or S3 | Opus runner, verdict Fable |
 | G38 | M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); three M4 lines wait for the requote | Fable after G24 |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
-| G24, G25, G26 | running | Opus runner |
+| G24 | FAILS as written (first round, 25 of 34 conditions); repeats waived; cause found with own runs of 1,000 chains: the gate judged trusted chains only, constant series get error 0, few excursions at low temperature, short series on obstacle cells. Protocol `gates/protocols/error-tool-revision.md`: changes E1 to E8, gate G24b, one requote | Opus runner builds, verdicts Fable |
+| G25, G26 | running (G25 on the revised tool) | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
 | G23 | protocol pushed, runs after the stage 3 runs | Opus runner |
 | G29 to G37, F1b | protocol pushed; production after ChatGPT's review R3 is weighed | Opus runner, verdicts Fable |
@@ -37,9 +38,11 @@ records updated.
 | Flips miss tilings on a supercell of the 11-tile cell (G20) | S3 | answered; sd3 listed; G32 line 0 and F1b for the large cells |
 | Position of the tiling relative to an obstacle is slow and unwatched (G21) | S1 candidate for M7 part 3 at beta 3, 4 | F2 run; requote or confirm; M7 record amended |
 | M4 error bars from the older tool (G38) | S3 | requote M4 after G24 |
-| "trusted" can pass a false plateau (ChatGPT C4) | S1 candidate | G24 lines G, H; listed numbers requoted from longer runs |
+| "trusted" can pass a false plateau (ChatGPT C4); constant series returned with error 0 and trusted; `trusted` biases a mean if used to choose chains (no production script does) | S2 for the tool, S1 candidate per number | revision E2 to E6, rule of length against the slowest known time (L* from G24 line G), G24b, requote table with flags |
+| Low-temperature points carried by a few excursions: pulls lean, 2-error coverage 0.89 (the estimate itself is unbiased) | S3, S1 candidate per number | flag "rare" in `combine_series`; flagged points named in the records |
+| Specific heat error has 31 degrees of freedom; blocks under 100 correlation times give errors 5% small | S3 | degrees of freedom stated, rule U5, G24b line C2 |
 | `tau_int` returns the error with the uncorrected variance (ChatGPT C4, confirmed by reading lines 199 to 204: low by tau_int / n of itself) | S3 | one revision of the error tool after G24, then one requote of all error bars |
-| Noise scale of the tail test (ChatGPT C4) | open | checked in G24; same revision |
+| Noise scale of the tail test (ChatGPT C4) | S3 | confirmed; fires on noise in about 5% of series and adds under 1% to the error; left as it is (safe side), recorded |
 | `Listing.probabilities` without 1/k on supercells | S3 | fix with a unit test in the tool revision batch |
 | Lowest energy of a k x k supercell is 2 k^2 | S3 | sentence in the M5 record |
 | Records: unpinned requirements, stale M6 dry log, untraced numbers, dead February engine | S3 | runner clean-ups; the engine's removal is haidar's decision |
