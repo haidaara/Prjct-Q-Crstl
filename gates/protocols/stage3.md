@@ -48,6 +48,26 @@ Lines, one per condition, length and quantity:
   computed and reported, with the ratio of the two tools' errors per quantity. No pass line;
   the gates thread uses the table to say which M4 numbers must be requoted.
 
+- G (synthetic series with a small slow part; added 22 Dec after ChatGPT's blind check C4,
+  `/mnt/project-files/chatgpt-review/gates-dec22/C4_error_bars.md`, before any G24 result was
+  seen by the gates thread). Sum of two independent AR(1) series: (i) 95% of the variance with
+  tau 3 and 5% with tau 100; (ii) 98% with tau 3 and 2% with tau 300. Lengths 8, 16, 40, 80,
+  160, 400 and 800 times the slow tau; 4,000 series each. Lines B and C on the trusted series
+  only. ChatGPT's own runs say the trusted series at 16 slow times report 61% of the true
+  error, so the short lengths are EXPECTED to fail; the result of the line is L*, the smallest
+  length in slow times from which B and C pass for both mixtures. G24 passes line G if L*
+  exists (at most 800) and line H is clean.
+- H (audit with L*). For every mean with an error bar published in the M4 to M7 records: the
+  length of its series divided by the slowest time known for that quantity and condition (the
+  exact table on small cells; on large cells the largest measured tau_int among the monitors
+  of the same symmetry, and for layouts with an obstacle also the position x of F2). List
+  every number whose series is shorter than L* slow times. Each is "error bar not certified"
+  and goes to the gates thread, which decides between requoting (S1) and leaving it (S3).
+- Record for the gates thread (no line): two points of ChatGPT's reading of `tau_int` to confirm
+  or refute on the page and in the code: the error is returned with the uncorrected variance
+  while tau is formed with the corrected one (Wolff Eq. 49); and the noise scale of the tail
+  test ignores the correlation between neighbouring lags. Do not change the tool.
+
 ## G25. Does each analysis return the answer that was put in?
 
 Source: the closure test of data analysis (feed the analysis data made from a known truth).

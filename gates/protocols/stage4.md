@@ -10,7 +10,10 @@ fresh seeds and four times the data at p > 0.01. "z" is a difference over its co
 a z line passes at |z| < 3.29. Errors from `errors.mean_with_error` on each chain and the
 scatter of independent chains (`combine_runs`); a line whose chains are not "trusted" is not
 judged and is run longer. Sampler: the compiled one unless said. E is the total energy, N the
-number of tiles, E0 the lowest energy of the cell (2 on the periodic cells).
+number of tiles, E0 the lowest energy of the cell: 2 on the seven cells with coprime (P, Q),
+and 2 k^2 on a k x k supercell (8, 18, 8 on (6,4), (9,6), (10,6)), because every closed ribbon
+keeps its own net mismatch (the bound `ribbons.lower_bound`; corrected 22 Dec, before any run,
+after the ChatGPT thread computed the bound with the core: the first text said 2 everywhere).
 
 ## G29. Fluctuation equals response
 Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eq. 1.19; Landau and
@@ -154,8 +157,12 @@ family is 6,6,2,4,2 / 9,9,3,6,3 / 10,10,2,6,2); (iii) each of these after 200 sw
 16 chains per start of the M5 length.
 - A. E / N, the specific heat, W2 per start agree: chi-square about the weighted mean, per cell
   and beta.
-- B. From every start the chain reaches the lowest energy 2 at beta 4 (rejection-free, 8 N
-  sweeps cap), or the shares of runs that do agree between starts (binomial).
+- B. From every start the chain reaches the lowest energy of the cell (8, 18, 8; first check
+  that `ribbons.lower_bound` gives the same number for every start) at beta 4 (rejection-free,
+  cap 8 N sweeps), or the shares of runs that do agree between starts (binomial).
+- C. `ribbons.invariants` of every start: the starts of one cell must have the same list of
+  ribbons (family, crossings, lean sum). If two starts differ, flips cannot join them and the
+  two belong to different ensembles: report it and judge A and B per list.
 
 ## F2. The tiling's position relative to an obstacle (follow-up of G21, finding 2)
 Background: `gates/f2_position_monitor.py` and its record. On the 29-tile cell with a pore or
