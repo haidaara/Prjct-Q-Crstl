@@ -1,19 +1,19 @@
 {
  "gate": "G38",
  "title": "A random 5% of M4-M6 exit-test conditions rerun from their seeds",
- "commit": "9b7b81af5448395612f3614bbf22ce172f82a114",
+ "commit": "f6110caa42c36f14fe9db1bd2161ba9999169e29",
  "passed": false,
- "lines_passed": 5,
+ "lines_passed": 4,
  "lines": [
   {
    "name": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0)",
    "passed": false,
-   "detail": "differ: [('error', 0.0007315185201428699, 0.0007321614551209783), ('tau_int', 2.090023773926305, 2.0936992513504986)]; mean 0.14652613589638158"
+   "detail": "differ: [('error', 0.0007315185201428699, 0.0007321614551209786), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158"
   },
   {
    "name": "M4 big run seed 6029 (rejection_free, (5, 3), beta 1.0)",
    "passed": false,
-   "detail": "differ: [('error', 0.0005836703421696846, 0.0005844573438946954), ('tau_int', 3.3843313584165577, 3.3934641516901665)]; mean 0.15417664494346733"
+   "detail": "differ: [('error', 0.0005836703421696846, 0.0005844573438946954), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733"
   },
   {
    "name": "M4 big run seed 6042 (metropolis, reference, beta 1.0)",
@@ -32,8 +32,8 @@
   },
   {
    "name": "M5 part 3, 29 tiles, beta 2.25: 8 chains",
-   "passed": true,
-   "detail": "differ: []; e 0.07724185344827586"
+   "passed": false,
+   "detail": "differ: [('e_error', 1.6622776631468806e-05, 1.6622776631469124e-05)]; e 0.07724185344827586"
   },
   {
    "name": "M6 part 3 condition p3_hold_76_3.5 (200 runs)",
@@ -48,13 +48,21 @@
  ],
  "findings": [
   {
-   "severity": "S3",
-   "text": "The 3 failing M4 lines differ only in error and tau_int; means, attempts, moves and half means are equal. Cause shown (gates/g38_check_m4_errors.py, log logs/G38_check.log): src/sampler/errors.py was changed in M5 (tail step, blocking fallback; commits 8e573e2, 8c27a9e, 422adcf). With the M4 version loaded, seed 6042 reproduces exactly and seeds 6010, 6029 to 1-2 units in the last place (summation order / library version). So M4's runs reproduce; M4's recorded error bars are those of the pre-M5 tool."
+   "severity": "S1",
+   "text": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0): differ: [('error', 0.0007315185201428699, 0.0007321614551209786), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158 (for the Fable thread to weigh)"
   },
   {
-   "severity": "S1?",
-   "text": "For Fable: the current error tool gives a different error on the same M4 series, up to 1.8x larger on the patch (seed 6042, Metropolis, beta 1: 0.00105 now vs 0.00058 recorded; tau_int 4.65 vs 5.55). M4's exit-test lines compare with exact values using the old errors; larger errors make them easier to pass, so no pass becomes a fail, but any M4 number quoted with an error bar should be requoted with the current tool."
+   "severity": "S1",
+   "text": "M4 big run seed 6029 (rejection_free, (5, 3), beta 1.0): differ: [('error', 0.0005836703421696846, 0.0005844573438946954), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "M4 big run seed 6042 (metropolis, reference, beta 1.0): differ: [('error', 0.0010485967288924175, 0.000576574793226633), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "M5 part 3, 29 tiles, beta 2.25: 8 chains: differ: [('e_error', 1.6622776631468806e-05, 1.6622776631469124e-05)]; e 0.07724185344827586 (for the Fable thread to weigh)"
   }
  ],
- "seconds": 843.1
+ "seconds": 954.9
 }
