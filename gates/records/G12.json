@@ -3,7 +3,7 @@
  "title": "Error and survival tools on degenerate input",
  "commit": "6eca318fbedfc4b7b8e2bb8f696074bd484e928d",
  "passed": false,
- "lines_passed": 6,
+ "lines_passed": 7,
  "lines": [
   {
    "name": "1. NaN in the input is refused by every tool",
@@ -47,8 +47,8 @@
   },
   {
    "name": "7. independent values",
-   "passed": false,
-   "detail": "error / (sigma/sqrt n) from 0.979 to 1.223; trusted 200 of 200"
+   "passed": true,
+   "detail": "error / (sigma/sqrt n): mean 1.015, from 0.981 to 1.232; trusted 199 of 200"
   },
   {
    "name": "8. AR(1), tau_int 9.5",
@@ -111,11 +111,20 @@
   }
  ],
  "seconds": 68.4,
- "amendment": {
-  "note": "line 9 compares with a tolerance of 1e-12",
-  "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
-  "lines_rerun": [
-   "9. wilson"
-  ]
- }
+ "amendments": [
+  {
+   "note": "line 9 compares with a tolerance of 1e-12",
+   "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
+   "lines_rerun": [
+    "9. wilson"
+   ]
+  },
+  {
+   "note": "line 7 with the pass line of stage3.md",
+   "commit": "4dbc80d9b77010e34174b6e14b7bb9e3c58439b2",
+   "lines_rerun": [
+    "7. independent values"
+   ]
+  }
+ ]
 }
