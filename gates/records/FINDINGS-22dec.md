@@ -16,12 +16,13 @@ the ribbons of two never-crossing families lie round the cell is the same in eve
 can reach. With two ribbons of each family there are two orders (ABAB, AABB), hence two groups.
 
 Checked (`gates/f1_ribbon_order.py`, protocol and predictions committed before the run, record
-`F1.json`): on six sublattices of the 11-tile cell the flip groups of the full census are
-exactly the order words. Periods u+v, u-v: 514 = 342 (ABAB, lowest energy 4) + 172 (AABB,
-lowest energy 8). Periods 2u,v; u,2v; 3u,v; u,3v; u-v,3v (one ribbon in one of the two
-families, one order only): one group each (418, 418, 12,536, 12,536, 7,240 tilings). The
-seventh, u+v,3v (three ribbons each, up to four orders predicted), was too slow to list here
-and is handed to the Opus runner.
+`F1.json`, 14 of 14 lines): on seven sublattices of the 11-tile cell the flip groups of the
+full census are exactly the order words. Periods u+v, u-v: 514 = 342 (ABAB, lowest energy 4)
++ 172 (AABB, lowest energy 8). Periods 2u,v; u,2v; 3u,v; u,3v; u-v,3v (one ribbon in one of
+the two families, one order only): one group each (418, 418, 12,536, 12,536, 7,240 tilings).
+Periods u+v, 3v (three ribbons each; predicted blind: at most four groups, one word each):
+21,432 tilings in exactly four groups, ABABAB 8,728 (lowest energy 6), AABABB 6,160 (10),
+AABBAB 6,160 (10), AAABBB 384 (16).
 Independent: ChatGPT (blind check C1) counted 514 = 342 + 172 without flips, level by level
 equal to ours, and proved a conserved quantity from the same missing tile orientation.
 
