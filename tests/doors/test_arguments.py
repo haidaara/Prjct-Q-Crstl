@@ -119,7 +119,7 @@ def test_schedules():
                      lambda n: S.geometric_temperature(2.0, 1.0, n, 10)):
             with pytest.raises(TypeError):
                 make(bad)
-    for bad in (-1, *TOO_LARGE):
+    for bad in (-1, *TOO_LARGE[1:]):
         with pytest.raises(ValueError):
             S.Stage(1.0, bad)
         with pytest.raises(ValueError):
@@ -139,3 +139,11 @@ def test_numpy_booleans_are_no_numbers():
             whole(bad, "count")
     with pytest.raises(TypeError):
         temperature(np.True_)
+
+
+def test_a_ramp_checks_its_length_before_it_is_built():
+    for steps, total in ((1 << 31, 1.0), (1 << 31, None), (1 << 31, 10), (3, -math.inf)):
+        for ramp in (S.linear_beta, S.linear_temperature, S.geometric_temperature):
+            with pytest.raises((TypeError, ValueError)):
+                ramp(2.0, 1.0, steps, total)
+    assert S.Stage(0.0, 1 << 62).sweeps == 1 << 62          # longest stage

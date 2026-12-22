@@ -22,7 +22,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from ..lattice.arguments import temperature, whole
+from ..lattice.arguments import LARGEST, temperature, whole
+
+MAX_STEPS = 1_000_000      # longest ramp
+
+
+def _sweeps(value, name="total_sweeps"):
+    return whole(value, name, high=LARGEST + 1)
 
 
 @dataclass(frozen=True)
@@ -32,7 +38,7 @@ class Stage:
     hot_beta: float | None = None      # temperature of the vertices in zone 1, if any
 
     def __post_init__(self):
-        whole(self.sweeps, "sweeps")
+        _sweeps(self.sweeps, "sweeps")
         temperature(self.beta)
         if self.hot_beta is not None:
             temperature(self.hot_beta, "hot_beta")
@@ -65,10 +71,16 @@ class Schedule:
                 for s in self.stages]
 
 
+def _ramp(steps, total):
+    """Checked before the list of temperatures is built: two billion steps would fill the memory."""
+    whole(steps, "steps", low=2, high=MAX_STEPS + 1)          # a ramp needs two steps or more
+    _sweeps(total)
+
+
 def _split(total, steps):
     """``total`` sweeps over ``steps`` stages, as evenly as whole numbers allow (the first
     stages get the extra sweeps)."""
-    base, extra = divmod(whole(total, "total_sweeps"), whole(steps, "steps", low=1))
+    base, extra = divmod(_sweeps(total), whole(steps, "steps", low=1))
     return [base + (1 if k < extra else 0) for k in range(steps)]
 
 
@@ -79,8 +91,8 @@ def _finite(value, name):
     return value
 
 
-def _above_zero(t_start, t_end, steps):
-    whole(steps, "steps", low=2)          # a ramp needs two steps or more
+def _above_zero(t_start, t_end, steps, total):
+    _ramp(steps, total)
     out = _finite(t_start, "t_start"), _finite(t_end, "t_end")
     if min(out) <= 0:
         raise ValueError("A ramp in T needs temperatures above zero.")
@@ -105,7 +117,7 @@ def stepwise(betas, total_sweeps, name="stepwise"):
 
 def linear_beta(beta_start, beta_end, steps, total_sweeps, name=None):
     """beta rises in equal steps from ``beta_start`` to ``beta_end`` (both included)."""
-    whole(steps, "steps", low=2)          # a ramp needs two steps or more
+    _ramp(steps, total_sweeps)
     beta_start, beta_end = _finite(beta_start, "beta_start"), _finite(beta_end, "beta_end")
     betas = [beta_start + (beta_end - beta_start) * k / (steps - 1) for k in range(steps)]
     return stepwise(betas, total_sweeps, name or f"linear in beta {beta_start:g} to {beta_end:g}")
@@ -113,7 +125,7 @@ def linear_beta(beta_start, beta_end, steps, total_sweeps, name=None):
 
 def linear_temperature(t_start, t_end, steps, total_sweeps, name=None):
     """T falls in equal steps from ``t_start`` to ``t_end`` (both included, both above zero)."""
-    t_start, t_end = _above_zero(t_start, t_end, steps)
+    t_start, t_end = _above_zero(t_start, t_end, steps, total_sweeps)
     temps = [t_start + (t_end - t_start) * k / (steps - 1) for k in range(steps)]
     return stepwise([1.0 / t for t in temps], total_sweeps, name or f"linear in T {t_start:g} to {t_end:g}")
 
@@ -121,7 +133,7 @@ def linear_temperature(t_start, t_end, steps, total_sweeps, name=None):
 def geometric_temperature(t_start, t_end, steps, total_sweeps, name=None):
     """T falls by a constant factor per step from ``t_start`` to ``t_end`` (both included):
     the schedule of Kirkpatrick, Gelatt and Vecchi (their example uses the factor 0.9)."""
-    t_start, t_end = _above_zero(t_start, t_end, steps)
+    t_start, t_end = _above_zero(t_start, t_end, steps, total_sweeps)
     ratio = (t_end / t_start) ** (1.0 / (steps - 1))
     temps = [t_start * ratio ** k for k in range(steps)]
     return stepwise([1.0 / t for t in temps], total_sweeps, name or f"geometric in T {t_start:g} to {t_end:g}")

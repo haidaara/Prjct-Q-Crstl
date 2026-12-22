@@ -21,6 +21,10 @@ Amendment (22 December 2026, decided by the gates thread; the record before it i
 gates/records/first-runs/G06-before-22dec.json): linear_beta documents that a ramp needs two
 steps or more, so for steps = 1 its refusal is accepted as well as its answer (line (b)).
 Only the four linear_beta lines are rerun (gates/amend_22dec.py).
+
+Amendment 2 (22 December 2026, runner, on the fixed tree): OpenSampler.set_beta documents a list with
+one beta per zone, so set_beta([1]) on a sampler of one zone is inside its domain. The gate had called
+it a misuse. The whole gate is rerun.
 """
 import faulthandler
 import math
@@ -151,7 +155,9 @@ def sampler_targets():
         def call_beta(rng):
             x = rng.choice(ODD)
             setter = box["s"].set_beta
-            return (lambda: setter(x)), beta_ok(x), sound, f"set_beta({x!r})"
+            # amendment 2: a list with one valid beta per zone is in the open sampler's domain
+            per_zone = isinstance(box["s"], OpenSampler) and isinstance(x, list) and len(x) == 1 and beta_ok(x[0])
+            return (lambda: setter(x)), beta_ok(x) or per_zone, sound, f"set_beta({x!r})"
 
         def call_run(rng):
             x = rng.choice(ODD)
