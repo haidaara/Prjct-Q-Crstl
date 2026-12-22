@@ -19,6 +19,8 @@ The earlier helpers (``scripts/model_choice/small_cells.key_of`` and
 this one does a quarter of the work. Pins and stored arrows are not part of the name.
 """
 
+import math
+
 from .state import TilingState
 
 
@@ -49,6 +51,33 @@ def state_key(state):
     if state.periods is not None:
         return shift_class_key(state)
     return tuple(sorted(state.faces))
+
+
+def has_finer_lattice(periods):
+    """True if the period lattice is a proper part of the integer vectors in its own plane: the
+    greatest common divisor of the 2 x 2 minors of the two periods is above 1 (a supercell).
+    Only then can a shift that is not a period carry a tiling onto itself."""
+    a, b = periods
+    return math.gcd(*(a[i] * b[j] - a[j] * b[i] for i in range(5) for j in range(i + 1, 5))) > 1
+
+
+def self_shifts(state):
+    """Number k of whole-tiling shifts, counted modulo the periods, that carry the state onto
+    itself (pins and missing tiles included); 1 for a fixed outline. The k = 1 shift is the
+    zero shift. More than one is possible only on a supercell (``has_finer_lattice``). A class
+    of shift-equivalent states then has 1/k as many stored forms."""
+    if state.periods is None or not has_finer_lattice(state.periods):
+        return 1
+    reduce = state._reduce
+    tiles = [(*state.face(t), state.tile_present[t], state.tile_pinned[t]) for t in range(len(state.tile_base))]
+    own = {(reduce(tuple(base)), *rest) for base, *rest in tiles}
+    lowest = min(sum(v) for v in state.slot_vert)
+    anchors = [v for v in state.slot_vert if sum(v) == lowest]
+    count = 0
+    for anchor in anchors:                 # a shift is fixed by where it sends the first anchor
+        d = [x - y for x, y in zip(anchor, anchors[0])]
+        count += {(reduce(tuple(x + y for x, y in zip(base, d))), *rest) for base, *rest in tiles} == own
+    return count
 
 
 def state_from_key(key, like):
@@ -95,4 +124,4 @@ def mean_index(state):
     return (sum(sum(v) for v in state.slot_vert) / len(state.slot_vert)) + state.index_offset
 
 
-__all__ = ["half_turn", "mean_index", "shift_class_key", "state_from_key", "state_key"]
+__all__ = ["half_turn", "has_finer_lattice", "mean_index", "self_shifts", "shift_class_key", "state_from_key", "state_key"]
