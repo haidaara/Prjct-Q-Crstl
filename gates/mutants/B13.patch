@@ -1,0 +1,16 @@
+B13: a move of cost 0 is accepted half the time (compiled plain run)
+
+--- a/src/sampler/fast/kernel.c
++++ b/src/sampler/fast/kernel.c
+@@ -172,9 +172,9 @@
+         if (status) { counts[status]++; continue; }
+         int delta = flip_and_cost(nb, idx, coord, c, &h);
+         int go = 1;
+-        if (delta > 0) {
++        if (delta >= 0) {
+             double u = (double)(next(acc) >> 11) * (1.0 / 9007199254740992.0);
+-            go = u < pacc[delta > 12 ? 12 : delta];
++            go = u < (delta == 0 ? 0.5 : pacc[delta > 12 ? 12 : delta]);
+         }
+         if (go) {
+             energy += delta;

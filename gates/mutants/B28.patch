@@ -1,0 +1,13 @@
+B28: pooled_chi2 with one degree of freedom too many
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -421,7 +421,7 @@
+     if _impossible(observed, expected) or any(e <= 0 for _, e in cells):
+         return math.inf, max(0, len(cells) - 1), 0.0
+     chi2 = math.fsum((o - e) ** 2 / e for o, e in cells)
+-    dof = len(cells) - 1
++    dof = len(cells)
+     return chi2, dof, chi2_probability(chi2, dof)
+ 
+ 
