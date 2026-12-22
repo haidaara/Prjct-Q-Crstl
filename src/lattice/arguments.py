@@ -1,0 +1,54 @@
+"""Checks of plain arguments at the doors of the core (acceptance gates, December 2026).
+
+A wrong call must be refused, not reinterpreted: ``int(10.7)`` is 10 and ``float("1")`` is 1.0,
+and either would run something the caller did not ask for. TypeError: the wrong kind of
+thing. ValueError: the right kind with a value that has no meaning here. NumPy scalars of the
+right kind are accepted.
+"""
+
+from __future__ import annotations
+
+import math
+import numbers
+from operator import index
+
+LARGEST = 1 << 62          # clocks and counts stay below this (they live in 64-bit integers)
+
+
+def whole(value, name, low=0, high=LARGEST):
+    """``value`` as an int with low <= value < high. Refuses bool and every kind of float,
+    also one that holds a whole number."""
+    try:
+        if isinstance(value, bool) or type(value).__name__ in ("bool_", "ndarray"):
+            raise TypeError
+        out = index(value)
+    except TypeError:
+        raise TypeError(f"{name} must be an integer, not {value!r}.") from None
+    if low is not None and out < low:
+        raise ValueError(f"{name} = {out} is too small: it must be {low} or more.")
+    if high is not None and out >= high:
+        raise ValueError(f"{name} = {out} is too large: it must be below {high}.")
+    return out
+
+
+def temperature(value, name="beta"):
+    """An inverse temperature as a float: a real number, zero or positive; math.inf (zero
+    temperature) is allowed."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise TypeError(f"{name} must be a number, not {value!r}.")
+    out = float(value)
+    if out != out or out < 0:
+        raise ValueError(f"{name} = {out} is not a temperature: it must be zero or positive.")
+    return out
+
+
+def finite(values, name):
+    """The numbers of a sequence as a list of floats; refuses NaN and infinity."""
+    out = [float(v) for v in values]
+    for k, v in enumerate(out):
+        if not math.isfinite(v):
+            raise ValueError(f"{name}[{k}] = {v}: only finite numbers have an average.")
+    return out
+
+
+__all__ = ["LARGEST", "finite", "temperature", "whole"]
