@@ -3,7 +3,8 @@ puts them in place of the old ones in gates/records/<gate>.json. The record befo
 amendment is kept in gates/records/first-runs/. The amendments are described in the
 docstring of each gate.
 
-  python gates/amend_22dec.py
+  python gates/amend_22dec.py [G05] [G06] [G12]      (all three without a name; they are
+                                                      independent and can run side by side)
 """
 import json
 import sys
@@ -35,13 +36,15 @@ def merge(gate_id, new, touches, touches_finding, note):
     print(f"{gate_id} after the amendment: {rec['lines_passed']} of {len(rec['lines'])} lines\n")
 
 
-if __name__ == "__main__":
+def g05_lines():
     kind = g05.UNRESTRICTED
     gate = Gate("G05", "")
     g05.judge(gate, kind, g05.bad_states()[kind])
     merge("G05", gate, lambda n: n.startswith(kind), lambda t: kind in t,
           "a tiling without the index rule is a valid state of the Python samplers")
 
+
+def g06_lines():
     name = "schedules.linear_beta"
     gate = Gate("G06", "")
     bad, unclean, broken = g06.fuzz(gate, name, None, g06.sampler_targets()[name])
@@ -49,7 +52,14 @@ if __name__ == "__main__":
     merge("G06", gate, lambda n: n.startswith(name), lambda t: t.startswith(name),
           "linear_beta: the refusal of steps = 1 is accepted")
 
+
+def g12_lines():
     gate = Gate("G12", "")
     g12.wilson_line(gate)
     merge("G12", gate, lambda n: n.startswith("9. wilson"), lambda t: t.startswith("wilson"),
           "line 9 compares with a tolerance of 1e-12")
+
+
+if __name__ == "__main__":
+    for chosen in sys.argv[1:] or ["G05", "G06", "G12"]:
+        {"G05": g05_lines, "G06": g06_lines, "G12": g12_lines}[chosen]()

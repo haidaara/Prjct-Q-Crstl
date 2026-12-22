@@ -113,15 +113,11 @@ def judge(gate, kind, make):
         else:
             if (kind, name) in VALID_FOR:          # amendment 1
                 energy = sampler.energy
-                try:
-                    sampler.verify()
-                    sound = "equals its recount"
-                except Exception as error:
-                    sound = f"verify() raised {type(error).__name__}: {str(error)[:60]}"
-                good = math.isfinite(energy) and sound == "equals its recount"
-                gate.line(f"{kind} -> {name}", good, f"accepted (valid state), energy {energy}, {sound} (amendment 1)")
+                recount = FOUR.total(state)            # FlippablePickSampler has no verify()
+                good = math.isfinite(energy) and energy == recount
+                gate.line(f"{kind} -> {name}", good, f"accepted (valid state), energy {energy}, recount {recount} (amendment 1)")
                 if not good:
-                    gate.finding("S2", f"{name} accepts '{kind}' with an unsound energy: {energy}, {sound}")
+                    gate.finding("S2", f"{name} accepts '{kind}' with an unsound energy: {energy}, recount {recount}")
                 continue
             gate.line(f"{kind} -> {name}", False, f"ACCEPTED, energy {getattr(sampler, 'energy', '?')}")
             gate.finding("S2", f"{name} accepts '{kind}' and would run on it.")
