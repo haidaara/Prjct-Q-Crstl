@@ -6,13 +6,15 @@ import json
 import numpy as np
 import pytest
 
+import scripts.m5.common as m5
 from src.energy.matching_rules import MatchingRuleEnergy
-from src.lattice import approximant
+from src.lattice import approximant, obstacles
 from src.lattice.approximant import approximant_faces, make_approximant, period_vectors
 from src.lattice.checks import full_check
 from src.lattice.json_io import from_native, to_native
 from src.lattice.state import TilingState
 from src.sampler import fast
+from src.sampler.exact import state_key
 from src.sampler.fast.open import OpenSampler
 from src.sampler.metropolis import MetropolisSampler
 from src.sampler.rejection_free import RejectionFreeSampler
@@ -126,3 +128,43 @@ def test_no_sampler_takes_a_bad_state(name, monkeypatch):
             SAMPLERS[name](state)
             pytest.fail(f"{name} took: {what}")
     SAMPLERS[name](make_approximant(2, 1))
+
+
+# ---- 9. pores and zones of the open sampler, names of stored chains
+@pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
+def test_the_open_sampler_hands_out_a_whole_state_with_its_pore():
+    state = make_approximant(5, 3)
+    for tiles in obstacles.obstacle_tiles(state, [("disc", 0.4, 0.5, 2.5)]):
+        for t in tiles:
+            state.remove_tile(t)
+    absent = {state.face(t) for t in range(len(state.tile_base)) if not state.tile_present[t]}
+    assert len(absent) > 5
+    sampler = OpenSampler(state, 1.0, seed=3)
+    assert state_key(sampler.to_state()) == state_key(state)
+    sampler.run(20)
+    out = sampler.to_state()
+    full_check(out)
+    assert {out.face(t) for t in range(len(out.tile_base)) if not out.tile_present[t]} == absent
+    assert out.n_tiles == sampler.n_tiles and ENERGY.total(out) == sampler.energy
+    assert OpenSampler(out, 1.0).energy == sampler.energy
+
+
+@pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
+def test_the_open_sampler_starts_with_two_zones():
+    state = make_approximant(3, 2)
+    zone = [k % 2 for k in range(state.n_vertices)]
+    assert OpenSampler(state, 1.5, zone=zone).betas == [1.5, 1.5]
+    assert OpenSampler(state, [3.0, 0.0], zone=zone).betas == [3.0, 0.0]
+    with pytest.raises(ValueError):
+        OpenSampler(state, [3.0], zone=zone)
+
+
+@pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
+def test_the_chain_store_takes_a_text_seed_with_a_slash(tmp_path, monkeypatch):
+    monkeypatch.setattr(m5, "STORE", tmp_path)
+    job = dict(tiles=11, beta=1.0, samples=20, every=1, discard=5, phason=False)
+    a, b = m5.run_chain(seed="a/b", **job), m5.run_chain(seed="a-b", **job)
+    assert len(list(tmp_path.iterdir())) == 2 and list(a["E"]) != list(b["E"])
+    assert list(m5.run_chain(seed="a/b", **job)["E"]) == list(a["E"])
+    old = {"tiles": 29, "beta": 0.5, "seed": 3}
+    assert m5.chain_name(old).startswith("N29_b0.5_s3_")

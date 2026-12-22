@@ -92,6 +92,7 @@ class OpenSampler:
                     raise ValueError("Two edges leave one vertex in the same direction.")
                 self.nb[vertex, d] = other
         self.n_tiles = 0
+        self._pores = [state.face(k) for k in range(len(state.tile_base)) if not state.tile_present[k]]
         for serial in range(len(state.tile_base)):
             if not state.tile_present[serial]:
                 continue
@@ -121,7 +122,8 @@ class OpenSampler:
         self.time = 0
         self.rule = rule
         self._epar = np.array(E_PAR)
-        self.set_zones(np.zeros(n, dtype=np.int32) if zone is None else zone, [beta])
+        # ``beta``: one number for every zone, or a list with one per zone
+        self.set_zones(np.zeros(n, dtype=np.int32) if zone is None else zone, beta)
 
     # -- zones, temperature
     def set_zones(self, zone, betas):
@@ -265,9 +267,12 @@ class OpenSampler:
         return [(tuple(int(x) for x in self.coord[u]), int(i), int(j)) for u, i, j in self.tiles()]
 
     def to_state(self):
-        """The present tiling as a TilingState (pins are not carried over)."""
-        return TilingState(self.faces(), periods=self.periods, index_offset=self.index_offset,
-                           four_level=True)
+        """The present tiling as a TilingState. The tiles of the pores come last, marked absent
+        (their outline never moves), so the state passes ``checks.full_check``. Pins are not
+        carried over."""
+        faces = self.faces()
+        return TilingState(faces + self._pores, periods=self.periods, index_offset=self.index_offset,
+                           present=[True] * len(faces) + [False] * len(self._pores), four_level=True)
 
     def bad_edges(self):
         """Mismatched edges as an array of (vertex slot, family): the edge runs from the vertex
