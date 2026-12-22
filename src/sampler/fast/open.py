@@ -14,15 +14,16 @@ one beta per zone. A vertex keeps its slot, and so its zone, when it flips.
 from __future__ import annotations
 
 import ctypes
-import hashlib
 import math
-import subprocess
+import warnings
 from pathlib import Path
 
 import numpy as np
 
+from ...lattice.arguments import temperature, whole
+from ...lattice.checks import check_start
 from ...lattice.state import E_PAR, TilingState
-from . import MAX_DELTA, acceptance_table, direction, stream_seed
+from . import MAX_DELTA, acceptance_table, build_library, direction, stream_seed, zone_array
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel_open.c"
@@ -34,15 +35,7 @@ STATUS = {1002: "NOT_THREEFOLD", 1003: "FORBIDDEN", 1004: "OPEN", 1005: "PINNED"
 def library():
     global _LIB
     if _LIB is None:
-        code = SOURCE.read_bytes()
-        target = HERE / "_build" / f"kernel_open-{hashlib.sha256(code).hexdigest()[:16]}.so"
-        if not target.exists():
-            target.parent.mkdir(exist_ok=True)
-            temp = target.with_suffix(f".{id(code)}.tmp")
-            subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", str(temp), str(SOURCE), "-lm"],
-                           check=True)
-            temp.replace(target)
-        lib = ctypes.CDLL(str(target))
+        lib = ctypes.CDLL(str(build_library(SOURCE, "kernel_open", "-lm")))
         i32 = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
         u64 = np.ctypeslib.ndpointer(np.uint64, flags="C_CONTIGUOUS")
         i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
@@ -81,6 +74,7 @@ class OpenSampler:
     def __init__(self, state, beta=0.0, seed=0, zone=None, rule="metropolis"):
         if state.index_range != (1, 4):
             raise ValueError("The compiled sampler is the four-level model: index range (1, 4).")
+        check_start(state)
         self.periods = state.periods
         self.index_offset = state.index_offset
         vertices = list(state.slot_vert)
@@ -99,6 +93,7 @@ class OpenSampler:
                     raise ValueError("Two edges leave one vertex in the same direction.")
                 self.nb[vertex, d] = other
         self.n_tiles = 0
+        self._pores = [state.face(k) for k in range(len(state.tile_base)) if not state.tile_present[k]]
         for serial in range(len(state.tile_base)):
             if not state.tile_present[serial]:
                 continue
@@ -128,14 +123,12 @@ class OpenSampler:
         self.time = 0
         self.rule = rule
         self._epar = np.array(E_PAR)
-        self.set_zones(np.zeros(n, dtype=np.int32) if zone is None else zone, [beta])
+        # ``beta``: one number for every zone, or a list with one per zone
+        self.set_zones(np.zeros(n, dtype=np.int32) if zone is None else zone, beta)
 
     # -- zones, temperature
     def set_zones(self, zone, betas):
-        zone = np.ascontiguousarray(zone, dtype=np.int32)
-        if zone.shape != (self.n,) or zone.min() < 0:
-            raise ValueError("zone needs one small non-negative integer per vertex.")
-        self.zone = zone
+        self.zone = zone = zone_array(zone, self.n)
         self.zones = int(zone.max()) + 1
         nc = self.zones * 25
         self._cls = np.full(self.n, -1, dtype=np.int32)
@@ -148,9 +141,9 @@ class OpenSampler:
 
     def set_beta(self, betas):
         """One beta for all zones, or one per zone."""
-        if isinstance(betas, (int, float)):
+        if not isinstance(betas, (list, tuple, np.ndarray)) or np.ndim(betas) == 0:
             betas = [betas] * self.zones
-        betas = [float(b) for b in betas]
+        betas = [temperature(b) for b in betas]
         if len(betas) != self.zones:
             raise ValueError(f"{self.zones} zones need {self.zones} betas.")
         self.betas = betas
@@ -164,7 +157,7 @@ class OpenSampler:
     def _run(self, t_end, target):
         t = ctypes.c_longlong(self.time)
         e = ctypes.c_longlong(self.energy)
-        floor = -(1 << 62) if target is None else int(target)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
         result = self._lib.qc7_run(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen,
                                    self.zone, self.zones, self._table, self._cls, self._pos,
                                    self._members, self._count, ctypes.byref(t), int(t_end),
@@ -173,24 +166,28 @@ class OpenSampler:
         self.time, self.energy = int(t.value), int(e.value)
         return result
 
+    def _clock_after(self, attempts):
+        return whole(self.time + whole(attempts, "attempts"), "the clock after this run")
+
     def advance(self, attempts):
         """Let ``attempts`` Metropolis attempts pass (rejection-free)."""
-        self._run(self.time + int(attempts), None)
+        self._run(self._clock_after(attempts), None)
 
     def run(self, sweeps):
-        self.advance(int(round(sweeps * self.n)))
+        self.advance(whole(sweeps, "sweeps") * self.n)
 
     def run_until(self, target, max_attempts):
         """Run until the energy is ``target`` or below, at most ``max_attempts`` attempts.
         True if reached; ``time`` is then the attempt at which it happened."""
-        return self._run(self.time + int(max_attempts), target) == 1
+        return self._run(self._clock_after(max_attempts), target) == 1
 
     def run_plain(self, attempts, target=None):
         """The same dynamics attempt by attempt (for tests and for the control against M6)."""
+        attempts = self._clock_after(attempts) - self.time
         e = ctypes.c_longlong(self.energy)
-        floor = -(1 << 62) if target is None else int(target)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
         done = int(self._lib.qc7_run_plain(self.n, self.nb, self.sect, self.idx, self.coord,
-                                           self.frozen, self.zone, self._table, int(attempts),
+                                           self.frozen, self.zone, self._table, attempts,
                                            self.streams["pick"], self.streams["accept"],
                                            self._counts, ctypes.byref(e), floor))
         self.energy = int(e.value)
@@ -211,10 +208,11 @@ class OpenSampler:
         return out
 
     def _flip(self, slot, apply):
+        slot = whole(slot, "slot", low=None)
         if not 0 <= slot < self.n:
             raise IndexError(slot)
         out = int(self._lib.qc7_flip(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen,
-                                     int(slot), apply))
+                                     slot, apply))
         if out >= 1000:
             return STATUS[out]
         if apply:
@@ -270,9 +268,12 @@ class OpenSampler:
         return [(tuple(int(x) for x in self.coord[u]), int(i), int(j)) for u, i, j in self.tiles()]
 
     def to_state(self):
-        """The present tiling as a TilingState (pins are not carried over)."""
-        return TilingState(self.faces(), periods=self.periods, index_offset=self.index_offset,
-                           four_level=True)
+        """The present tiling as a TilingState. The tiles of the pores come last, marked absent
+        (their outline never moves), so the state passes ``checks.full_check``. Pins are not
+        carried over."""
+        faces = self.faces()
+        return TilingState(faces + self._pores, periods=self.periods, index_offset=self.index_offset,
+                           present=[True] * len(faces) + [False] * len(self._pores), four_level=True)
 
     def bad_edges(self):
         """Mismatched edges as an array of (vertex slot, family): the edge runs from the vertex
@@ -299,7 +300,11 @@ class OpenSampler:
         return {"nb": self.nb.copy(), "sect": self.sect.copy(), "idx": self.idx.copy(),
                 "coord": self.coord.copy(), "streams": {k: v.copy() for k, v in self.streams.items()},
                 "counts": self._counts.copy(), "time": self.time, "energy": self.energy,
-                "betas": list(self.betas)}
+                "betas": list(self.betas), "zone": self.zone.copy(),
+                # the class lists: their order decides which member the next numbers draw
+                "classes": {"cls": self._cls.copy(), "pos": self._pos.copy(), "count": self._count.copy(),
+                            "members": [self._members[c * self.n:c * self.n + self._count[c]].copy()
+                                        for c in range(25 * self.zones)]}}
 
     def restore(self, snap):
         self.nb[:], self.sect[:], self.idx[:], self.coord[:] = (snap["nb"], snap["sect"], snap["idx"],
@@ -310,6 +315,17 @@ class OpenSampler:
         self.time, self.energy = int(snap["time"]), int(snap["energy"])
         self._lib.qc7_build(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, self.zone,
                             self.zones, self._cls, self._pos, self._members, self._count)
+        lists = snap.get("classes")
+        if lists is None or not np.array_equal(snap["zone"], self.zone):
+            warnings.warn("The snapshot has no class lists for the zones of this sampler: the run continues "
+                          "correctly, but not on the path of the uncut run.", stacklevel=2)
+        else:
+            self._cls[:], self._pos[:], self._count[:] = lists["cls"], lists["pos"], lists["count"]
+            for c, members in enumerate(lists["members"]):
+                self._members[c * self.n:c * self.n + len(members)] = members
+            if self._lib.qc7_check(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, self.zone,
+                                   self.zones, self._cls, self._pos, self._members, self._count):
+                raise ValueError("The class lists of the snapshot do not belong to its state.")
         self.set_beta(snap["betas"])
 
 

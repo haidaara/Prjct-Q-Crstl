@@ -329,5 +329,10 @@ interval; 1,000 runs give 379 [361, 391].
 
 ## 4. Amendments
 
-None. The one change to a criterion (4.2, like for like) was made after the dry run on pilot
+None to a protocol or criterion after the commit. The one change to a criterion (4.2, like for like) was made after the dry run on pilot
 seeds and before the protocol commit; it is described in Section 1, item 6.
+
+22 December 2026 (acceptance gates, door fix 11): the position of the minimax window is now
+unique (the mean of the best positions). The window excess of the final states, stored with
+all its digits in `logs/results.json`, may differ in the last digits (up to about 1e-12) when
+the runs are made again. No printed number changes.

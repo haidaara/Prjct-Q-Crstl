@@ -20,6 +20,9 @@ returned as a lower bound and ``plateau`` is False. Successive levels are comput
 same data, so their true scatter is smaller than the uncertainties used: the rule is lenient
 on agreement and strict on a rising trend, which is the failure that matters.
 
+NaN and infinite input is refused with a ValueError by every function (acceptance gates,
+December 2026), as are columns or weights of unequal length.
+
 Everything works on plain Python sequences; NumPy is used for the autocorrelation sums when it
 is installed.
 """
@@ -28,11 +31,13 @@ from __future__ import annotations
 
 import math
 
+from ..lattice.arguments import finite, whole
+
 
 # ---------------------------------------------------------------------------- blocking
 def blocking_table(series):
     """[(blocks n', estimate sqrt(c0/(n'-1)), its uncertainty)] for every halving level."""
-    x = [float(v) for v in series]
+    x = finite(series, "series")
     table = []
     while len(x) >= 2:
         n = len(x)
@@ -53,7 +58,7 @@ def blocking(series, min_blocks=32, window=3):
     plateau, or None), "naive" (error if the values were independent), "tau_int" (implied by
     error/naive, in units of the spacing), "table"}.
     """
-    values = [float(v) for v in series]
+    values = finite(series, "series")
     n = len(values)
     if n < 2:
         raise ValueError("Blocking needs at least two values.")
@@ -89,6 +94,11 @@ def blocking(series, min_blocks=32, window=3):
 # ---------------------------------------------------------------------------- autocorrelation
 def autocovariance(series, max_lag):
     """Gamma(t) = (1/(n-t)) sum (x_i - m)(x_(i+t) - m) for t = 0 .. max_lag (Wolff Eq. 31)."""
+    finite(series, "series")
+    return _autocovariance(series, max_lag)
+
+
+def _autocovariance(series, max_lag):
     n = len(series)
     max_lag = min(max_lag, n - 1)
     try:
@@ -135,9 +145,9 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
     n = len(series)
     if n < 8:
         raise ValueError("Too few values for an autocorrelation time.")
-    mean = math.fsum(float(v) for v in series) / n
+    mean = math.fsum(finite(series, "series")) / n
     limit = n // 4 if max_lag is None else min(max_lag, n // 2)
-    gamma = autocovariance(series, min(64, limit))
+    gamma = _autocovariance(series, min(64, limit))
     g0 = gamma[0]
     naive = math.sqrt(g0 / n) if g0 > 0 else 0.0
     if g0 <= 0:
@@ -147,7 +157,7 @@ def tau_int(series, s=1.5, max_lag=None, tail=True):
     def rho(w):
         nonlocal gamma
         while w >= len(gamma):
-            gamma = autocovariance(series, min(limit, 2 * len(gamma)))
+            gamma = _autocovariance(series, min(limit, 2 * len(gamma)))
         return gamma[w] / g0
 
     # Wolff's window
@@ -223,7 +233,10 @@ def block_sums(columns, n_blocks):
     """Sums of each column over n_blocks consecutive blocks of equal length (a remainder at
     the end is dropped). ``columns`` is a list of equally long sequences."""
     n = len(columns[0])
-    size = n // n_blocks
+    if any(len(col) != n for col in columns):
+        raise ValueError("The columns differ in length.")
+    columns = [finite(col, f"column {k}") for k, col in enumerate(columns)]
+    size = n // whole(n_blocks, "n_blocks", low=1)
     if size < 1:
         raise ValueError("More blocks than values.")
     return [[math.fsum(col[b * size:(b + 1) * size]) for col in columns] for b in range(n_blocks)]
@@ -238,6 +251,10 @@ def jackknife(blocks, estimator):
     if g < 2:
         raise ValueError("The jackknife needs at least two blocks.")
     width = len(blocks[0])
+    for k, block in enumerate(blocks):
+        if len(block) != width:
+            raise ValueError("The blocks differ in their number of columns.")
+        finite(block, f"blocks[{k}]")
     totals = [math.fsum(b[k] for b in blocks) for k in range(width)]
     full = estimator(totals)
     partial = [estimator([totals[k] - b[k] for k in range(width)]) for b in blocks]
@@ -246,12 +263,26 @@ def jackknife(blocks, estimator):
     return g * full - (g - 1) * mean_partial, error, full
 
 
+def _weights(weights, n):
+    w = finite(weights, "weights")
+    if len(w) != n:
+        raise ValueError(f"{len(w)} weights for {n} values.")
+    if any(v < 0 for v in w):
+        raise ValueError("A weight is negative.")
+    return w
+
+
 def specific_heat(energies, beta, n_tiles, n_blocks=32, weights=None):
     """c = beta**2 (<E**2> - <E>**2) / N per tile with a jackknife error (Newman and Barkema
     Eq. 1.37; Tang and Jaric Eq. 6.13 with the factor N restored). ``energies`` are total
     energies. Blocks must be much longer than the correlation time. With ``weights`` the
-    averages are weighted (rejection-free runs). Returns (value, error)."""
-    w = [1.0] * len(energies) if weights is None else [float(v) for v in weights]
+    averages are weighted (rejection-free runs). Returns (value, error).
+
+    32 blocks is a choice of this project, the same as ``blocking``'s smallest number of
+    blocks: the error is then itself uncertain by 1 / sqrt(2 x 31), about 13%."""
+    finite((beta, n_tiles), "(beta, n_tiles)")
+    energies = finite(energies, "energies")
+    w = [1.0] * len(energies) if weights is None else _weights(weights, len(energies))
     cols = [w, [a * e for a, e in zip(w, energies)], [a * e * e for a, e in zip(w, energies)]]
 
     def estimator(t):
@@ -265,7 +296,9 @@ def specific_heat(energies, beta, n_tiles, n_blocks=32, weights=None):
 def weighted_mean(values, weights, n_blocks=32):
     """sum(w v) / sum(w) with a jackknife error over consecutive blocks of moves. For the
     time averages of a rejection-free run (weights = residence times). Returns (mean, error)."""
-    cols = [[float(w) for w in weights], [w * v for w, v in zip(weights, values)]]
+    values = finite(values, "values")
+    w = _weights(weights, len(values))
+    cols = [w, [a * v for a, v in zip(w, values)]]
     value, error, _ = jackknife(block_sums(cols, n_blocks), lambda t: t[1] / t[0])
     return value, error
 
@@ -273,6 +306,7 @@ def weighted_mean(values, weights, n_blocks=32):
 # ---------------------------------------------------------------------------- agreement tests
 def gamma_q(a, x):
     """Regularised upper incomplete gamma function Q(a, x) (series and continued fraction)."""
+    finite((a, x), "(a, x)")
     if x < 0 or a <= 0:
         raise ValueError("gamma_q needs a > 0 and x >= 0.")
     if x == 0:
@@ -310,6 +344,7 @@ def gamma_q(a, x):
 
 def chi2_probability(chi2, dof):
     """Probability that a chi-square variable with ``dof`` degrees of freedom exceeds chi2."""
+    finite((chi2, dof), "(chi2, dof)")
     if dof <= 0:
         return 1.0
     return gamma_q(dof / 2.0, chi2 / 2.0)
@@ -326,10 +361,16 @@ def combine_runs(means, errors=None):
     r = len(means)
     if r < 2:
         raise ValueError("At least two runs are needed.")
+    means = finite(means, "means")
     mean = math.fsum(means) / r
     scatter = math.sqrt(math.fsum((m - mean) ** 2 for m in means) / (r - 1))
     out = {"mean": mean, "error": scatter / math.sqrt(r), "scatter": scatter, "runs": r}
     if errors is not None:
+        errors = finite(errors, "errors")
+        if len(errors) != r:
+            raise ValueError(f"{len(errors)} errors for {r} means.")
+        if min(errors) <= 0:
+            raise ValueError("An error is zero or negative: such a run has no weight.")
         w = [1.0 / (e * e) for e in errors]
         wmean = math.fsum(a * m for a, m in zip(w, means)) / math.fsum(w)
         chi2 = math.fsum(a * (m - wmean) ** 2 for a, m in zip(w, means))
@@ -340,11 +381,13 @@ def combine_runs(means, errors=None):
 
 def _pool(observed, expected, min_expected):
     """Cells with a small expectation are merged into one; if that one is still small it is
-    merged with the smallest of the others. Returns [(observed, expected)]."""
+    merged with the smallest of the others. Returns [(observed, expected)]. The usual limit
+    of 5 is Cochran's rule for the chi-square test (Cochran 1954; Numerical Recipes Sec. 14.3)."""
     cells = sorted(((o, e) for o, e in zip(observed, expected) if e >= min_expected), key=lambda c: c[1])
     rest_o = sum(o for o, e in zip(observed, expected) if e < min_expected)
     rest_e = math.fsum(e for o, e in zip(observed, expected) if e < min_expected)
     if rest_e > 0 or rest_o > 0:
+        # (counts in cells of zero expectation never come here: see ``_impossible``)
         if rest_e >= min_expected or not cells:
             cells.append((rest_o, rest_e))
         else:
@@ -352,13 +395,30 @@ def _pool(observed, expected, min_expected):
     return cells
 
 
+def _counts(observed, expected):
+    """Counts and expectations, checked: finite, not negative, equally many."""
+    if len(observed) != len(expected) or not len(observed):
+        raise ValueError(f"{len(observed)} counts for {len(expected)} expectations.")
+    if min(finite(observed, "observed")) < 0 or min(finite(expected, "expected")) < 0:
+        raise ValueError("A count or an expectation is negative.")
+
+
+def _impossible(observed, expected):
+    """True if anything was seen in a cell whose expectation is zero. Such a count refutes the
+    expected law whatever the rest looks like. It is never pooled: merged into another cell
+    it would be hidden (until 22 December 2026 it was, and gave a probability up to 1)."""
+    return any(o > 0 and e <= 0 for o, e in zip(observed, expected))
+
+
 def pooled_chi2(observed, expected, min_expected=5.0):
     """Pearson chi-square of counts against expected counts for ONE set of independent trials
     with a fixed total (one multinomial). Cells with a small expectation are pooled, so that
     no cell of the sum has an expectation below ``min_expected``. Returns (chi2, dof,
-    probability) with dof = cells - 1."""
+    probability) with dof = cells - 1. A count in a cell of zero expectation gives
+    (inf, dof, 0.0)."""
+    _counts(observed, expected)
     cells = _pool(observed, expected, min_expected)
-    if any(e <= 0 for _, e in cells):
+    if _impossible(observed, expected) or any(e <= 0 for _, e in cells):
         return math.inf, max(0, len(cells) - 1), 0.0
     chi2 = math.fsum((o - e) ** 2 / e for o, e in cells)
     dof = len(cells) - 1
@@ -371,18 +431,20 @@ def grouped_chi2(groups, min_expected=5.0):
     the trials being the steps taken from that state). Cells are pooled inside each group and
     each group gives cells - 1 degrees of freedom; a group left with one cell gives none.
     Pooling across groups would be wrong: a cell that holds most of its group's probability
-    contributes far less than 1 to the sum. Returns (chi2, dof, probability)."""
-    chi2, dof = 0.0, 0
+    contributes far less than 1 to the sum. Returns (chi2, dof, probability); a count in a
+    cell of zero expectation in any group gives (inf, dof, 0.0)."""
+    chi2, dof, refuted = 0.0, 0, False
     for observed, expected in groups:
+        _counts(observed, expected)
+        refuted = refuted or _impossible(observed, expected)
         cells = _pool(observed, expected, min_expected)
         if len(cells) < 2:
-            if cells and cells[0][1] <= 0 < cells[0][0]:
-                return math.inf, dof, 0.0
             continue
-        if any(e <= 0 for _, e in cells):
-            return math.inf, dof, 0.0
-        chi2 += math.fsum((o - e) ** 2 / e for o, e in cells)
         dof += len(cells) - 1
+        if not refuted:
+            chi2 += math.fsum((o - e) ** 2 / e for o, e in cells)
+    if refuted:
+        return math.inf, dof, 0.0
     return chi2, dof, chi2_probability(chi2, dof)
 
 

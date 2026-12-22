@@ -49,7 +49,8 @@ def start_state(tiles, turned=False):
 
 def chain_name(settings):
     text = json.dumps(settings, sort_keys=True)
-    return (f"N{settings['tiles']}_b{settings['beta']}_s{settings['seed']}_"
+    seed = str(settings["seed"]).replace("/", "-").replace("\\", "-")      # a text seed is no path; the hash keeps it
+    return (f"N{settings['tiles']}_b{settings['beta']}_s{seed}_"
             f"{hashlib.sha256(text.encode()).hexdigest()[:10]}")
 
 

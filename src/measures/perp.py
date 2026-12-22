@@ -202,7 +202,7 @@ def local_strain(state, centres, radius, min_cover=0.5):
     Next to a pore or the rim fewer tiles are found. The mean runs over the tiles that are
     there and no value is invented for the hole; where less than ``min_cover`` of the disc is
     tiled the strain is reported as None. (This answers the plan's question for M2; it is a
-    definition of this project, not one taken from a paper.)
+    definition of this project, not one taken from a paper; so is the limit of one half.)
     On a periodic cell the exact uniform strain is subtracted, so the field is the deviation
     from the cell's own strain and its average over the cell is zero. One image per tile is
     used there, so a radius above half the shortest cell side is refused (ValueError).
@@ -374,6 +374,14 @@ def _minimax_origin(coords, index_of, planes):
     Only the extreme vertex of each window edge matters, so there are at most 20 constraints
     in the three unknowns (o_x, o_y, t); the optimum lies where three of them are tight.
     Returns (origin, t). t < 0 exactly when some window position holds every vertex strictly.
+
+    The best t is unique, the position need not be: when the tight constraints leave a segment
+    or a polygon of equally good positions, the mean of its corners is taken. That choice
+    depends on the set of positions alone, so it moves with the tiling under a shift, a
+    rotation or a mirror, and the counts made with it are functions of the state (until 22
+    December 2026 the corner met first was taken, and ``outside`` depended on the order in
+    which the vertices are stored; acceptance gate G16). A unique position is returned
+    exactly as before.
     """
     support = {}
     for v, (x, y) in coords.items():
@@ -386,7 +394,7 @@ def _minimax_origin(coords, index_of, planes):
             if key not in support or value > support[key][2]:
                 support[key] = (nx, ny, value)
     cons = list(support.values())           # n.o + t >= m
-    best = None
+    best, corners = None, []
     for a, b, c in combinations(range(len(cons)), 3):
         rows = (cons[a], cons[b], cons[c])
         # solve n_k.o + t = m_k for k = 1, 2, 3 (Cramer)
@@ -406,12 +414,21 @@ def _minimax_origin(coords, index_of, planes):
                     + mm[0][2] * (mm[1][0] * mm[2][1] - mm[1][1] * mm[2][0])) / det
 
         ox, oy, t = solve(0), solve(1), solve(2)
-        if best is not None and t >= best[1]:
+        if best is not None and t >= best[1] + EPS:
             continue
-        if all(nx * ox + ny * oy + t >= value - 1e-9 for nx, ny, value in cons):
-            best = ((ox, oy), t)
+        if all(nx * ox + ny * oy + t >= value - EPS for nx, ny, value in cons):
+            corners.append((ox, oy, t))
+            if best is None or t < best[1]:
+                best = ((ox, oy), t)
     if best is None:
         raise ValueError("No vertex has an index with a window (1..4).")
+    distinct = []
+    for ox, oy, t in corners:
+        if t < best[1] + EPS and all(abs(ox - x) + abs(oy - y) > 1e-7 for x, y in distinct):
+            distinct.append((ox, oy))
+    if len(distinct) > 1:
+        distinct.sort()          # so the rounding of the sums does not depend on the order found
+        return (sum(x for x, _ in distinct) / len(distinct), sum(y for _, y in distinct) / len(distinct)), best[1]
     return best
 
 
