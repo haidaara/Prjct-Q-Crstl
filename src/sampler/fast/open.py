@@ -170,10 +170,9 @@ class OpenSampler:
         return whole(self.time + whole(attempts, "attempts"), "the clock after this run")
 
     def advance(self, attempts):
-        """Let ``attempts`` attempts pass. A wait that reaches beyond the end of the call is
-        dropped, and the next call draws a new one: exact in law (a geometric wait has no memory),
-        but the path of a run depends on where it is cut into calls."""
-        """Let ``attempts`` Metropolis attempts pass (rejection-free)."""
+        """Let ``attempts`` Metropolis attempts pass (rejection-free). A wait that reaches beyond
+        the end of the call is dropped, and the next call draws a new one: exact in law (a geometric
+        wait has no memory), but the path of a run depends on where it is cut into calls."""
         self._run(self._clock_after(attempts), None)
 
     def run(self, sweeps):
