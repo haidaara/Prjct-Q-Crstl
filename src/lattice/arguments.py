@@ -12,6 +12,12 @@ import math
 import numbers
 from operator import index
 
+
+class WrongType(TypeError, ValueError):
+    """An argument of the wrong kind. Also a ValueError, because callers written before
+    December 2026 catch that for a temperature that is not a number."""
+
+
 LARGEST = 1 << 62          # clocks and counts stay below this (they live in 64-bit integers)
 
 
@@ -23,7 +29,7 @@ def whole(value, name, low=0, high=LARGEST):
             raise TypeError
         out = index(value)
     except TypeError:
-        raise TypeError(f"{name} must be an integer, not {value!r}.") from None
+        raise WrongType(f"{name} must be an integer, not {value!r}.") from None
     if low is not None and out < low:
         raise ValueError(f"{name} = {out} is too small: it must be {low} or more.")
     if high is not None and out >= high:
@@ -35,7 +41,7 @@ def temperature(value, name="beta"):
     """An inverse temperature as a float: a real number, zero or positive; math.inf (zero
     temperature) is allowed."""
     if isinstance(value, bool) or not isinstance(value, numbers.Real):
-        raise TypeError(f"{name} must be a number, not {value!r}.")
+        raise WrongType(f"{name} must be a number, not {value!r}.")
     out = float(value)
     if out != out or out < 0:
         raise ValueError(f"{name} = {out} is not a temperature: it must be zero or positive.")
@@ -60,4 +66,4 @@ def finite(values, name):
     return out
 
 
-__all__ = ["LARGEST", "finite", "need", "temperature", "whole"]
+__all__ = ["LARGEST", "WrongType", "finite", "need", "temperature", "whole"]

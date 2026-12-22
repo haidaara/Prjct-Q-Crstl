@@ -21,7 +21,7 @@ import math
 
 import numpy as np
 
-from ..lattice.arguments import finite, whole
+from ..lattice.arguments import WrongType, finite, whole
 
 Z95 = 1.959963984540054
 
@@ -43,12 +43,12 @@ def _runs(times, finished):
     """The two lists as arrays, checked."""
     times = np.array(finite(times, "times"))
     finished = np.asarray(finished)
-    if finished.dtype != bool and not (finished.dtype.kind in "iu" and np.isin(finished, (0, 1)).all()):
-        raise TypeError("finished must hold True or False for every run.")
     if times.shape != finished.shape:
         raise ValueError(f"{len(times)} times for {finished.size} entries of finished.")
     if not len(times):
         raise ValueError("No runs.")
+    if finished.dtype != bool and not (finished.dtype.kind in "iu" and np.isin(finished, (0, 1)).all()):
+        raise WrongType("finished must hold True or False for every run.")
     if times.min() < 0:
         raise ValueError(f"times holds a negative time, {times.min()}.")
     return times, finished.astype(bool)
