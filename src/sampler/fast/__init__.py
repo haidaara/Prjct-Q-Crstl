@@ -31,6 +31,7 @@ import numpy as np
 
 from ...lattice.state import E_PAR, TilingState
 from ...measures.perp import cell_matrix, perp_map, strain_from_periods
+from ..streams import check_seed
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel.c"
@@ -103,7 +104,9 @@ def direction(family, sign):
 
 
 def stream_seed(seed, name):
-    """A 64-bit seed for one named stream of one run, from a hash (as M4's streams do)."""
+    """A 64-bit seed for one named stream of one run, from a hash (as M4's streams do).
+    Which seeds are allowed: ``streams.check_seed``."""
+    check_seed(seed)
     return int.from_bytes(hashlib.sha256(f"{seed!r}/{name}".encode()).digest()[:8], "little")
 
 
