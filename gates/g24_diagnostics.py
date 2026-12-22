@@ -31,7 +31,7 @@ def c_by_blocks(job):
     fixture, beta, times, k = job
     x, samples, discard = g24.settings(fixture, beta, "fast", times)
     energy = S.chain(fixture, beta, f"G24/{fixture}/fast/{beta}/{times}/{k}", samples, 1, discard, energy_only=True)["energy"]
-    return job, [errors.specific_heat(list(energy), beta, x["tiles"], blocks=b) for b in BLOCKS]
+    return job, [errors.specific_heat(list(energy), beta, x["tiles"], n_blocks=b) for b in BLOCKS]
 
 
 def summary(pairs, truth):
