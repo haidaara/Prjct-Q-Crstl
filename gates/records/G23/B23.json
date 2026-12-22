@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m4/test_sampler.py::test_independent_values_give_the_naive_error",
+  "message": "assert 0.0005 == 0.5 \u00b1 0.1\n  \n  comparison failed\n  Obtained: 0.0005\n  Expected: 0.5 \u00b1 0.1",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 488
+ }
+}

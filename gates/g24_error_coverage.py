@@ -48,13 +48,22 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
 - A line that fails is repeated on four times the chains (seeds "repeat/..."), p > 0.01.
 - D is not a pass line: if it fails it is recorded as an S3 finding.
 
-  python gates/g24_error_coverage.py
+Decision of the gates thread (22 December 2026, after the first round and before the repeats ended):
+the repeats are waived and the first round is the verdict. The failures are systematic, not chance
+(13 of 18 conditions for the specific heat), and for c the repeat's limit on the pull width (1.040
+at 1,600 chains) lies at the width a perfect 32-block jackknife gives (t law, 1.034) plus the skew
+of a variance estimate, so the repeat could not pass. `close` writes the record from the stored
+first round alone. The error tool is revised separately, with a new gate G24b. Extra tables from
+the same chains: `gates/g24_diagnostics.py`.
+
+  python gates/g24_error_coverage.py [close]
 """
 import json
 import math
 import os
 import pickle
 import subprocess
+import sys
 import types
 from multiprocessing import Pool
 
@@ -184,6 +193,7 @@ def describe(r):
 
 if __name__ == "__main__":
     gate = Gate("G24", "Do the error bars cover the truth as often as they say?")
+    waived = sys.argv[1:] == ["close"]                    # the first round is the verdict (see the docstring)
     todo = [(f, b, kind, r, t) for f, b, kind, r in CONDITIONS for t in TIMES]
     table, not_judged = [], []
     with Pool(4) as pool:
@@ -191,8 +201,9 @@ if __name__ == "__main__":
         judged = {(key, q): lines(rows, S.exact_values(*key[:2]), q, 0, P_LINE)
                   for key, rows in first.items() for q in quantities(key[2])}
         redo = {key for (key, _), r in judged.items() if "ok" in r and not all(r["ok"].values())}
-        print(f"{len(redo)} conditions repeated with four times the chains", flush=True)
-        second = collect(pool, [c for c in todo if (c[0], c[1], c[2], c[4]) in redo], "G24/repeat", 4) if redo else {}
+        print(f"{len(redo)} conditions miss a line; " + ("repeats waived by the gates thread" if waived else
+              "repeated with four times the chains"), flush=True)
+        second = collect(pool, [c for c in todo if (c[0], c[1], c[2], c[4]) in redo], "G24/repeat", 4) if redo and not waived else {}
     for f, b, kind, _, t in todo:
         key = (f, b, kind, t)
         x, samples, discard = settings(*key)
@@ -200,7 +211,7 @@ if __name__ == "__main__":
             r = judged[(key, q)]
             name = f"{f} {kind} beta {b} {t} tau_E {q}"
             again = None
-            if "ok" in r and not all(r["ok"].values()):
+            if "ok" in r and not all(r["ok"].values()) and not waived:
                 again = lines(second[key], x, q, 0, P_REPEAT)
             if "p" not in r:
                 not_judged.append(f"{name}: {r['trusted']}/{r['chains']} trusted")
@@ -211,7 +222,7 @@ if __name__ == "__main__":
                     detail = f"p {r['p'][line]:.3g}" + (f"; REPEAT p {again['p'][line]:.3g}" if not r["ok"][line] and again and "p" in again else "")
                     gate.lines.append({"name": f"{line} {name}", "passed": ok, "detail": detail})
                     if not ok:
-                        gate.finding("S1", f"G24 {line} {name}: {describe(r)}; REPEAT {describe(again)} (for the gates thread to weigh)")
+                        gate.finding("S1", f"G24 {line} {name}: {describe(r)}; {'repeat waived' if waived else 'REPEAT ' + describe(again)} (for the gates thread to weigh)")
                 print(f"[{'pass' if all(r['ok'].values()) else 'redo'}] {name} ({samples} values): {describe(r)}", flush=True)
                 if r["error_over_scatter"] >= 1.35:
                     gate.finding("S3", f"G24 D {name}: median error / scatter = {r['error_over_scatter']:.2f}")

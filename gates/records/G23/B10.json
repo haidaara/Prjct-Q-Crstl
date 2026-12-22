@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m3/test_matching_energy.py::test_reference_has_energy_zero_and_says_what_it_counts",
+  "message": "assert 350 == 0\n +  where 350 = total(<src.lattice.state.TilingState object at 0x7f69cf187e00>)\n +    where total = <src.energy.matching_rules.MatchingRuleEnergy object at 0x7f69ccb201a0>.total",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 12
+ }
+}

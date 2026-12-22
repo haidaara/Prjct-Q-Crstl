@@ -2,9 +2,9 @@ B36: the linear schedule in beta leaves out its last temperature
 
 --- a/src/annealing/schedules.py
 +++ b/src/annealing/schedules.py
-@@ -107,7 +107,7 @@
+@@ -119,7 +119,7 @@
      """beta rises in equal steps from ``beta_start`` to ``beta_end`` (both included)."""
-     whole(steps, "steps", low=2)          # a ramp needs two steps or more
+     _ramp(steps, total_sweeps)
      beta_start, beta_end = _finite(beta_start, "beta_start"), _finite(beta_end, "beta_end")
 -    betas = [beta_start + (beta_end - beta_start) * k / (steps - 1) for k in range(steps)]
 +    betas = [beta_start + (beta_end - beta_start) * k / (steps - 1) for k in range(steps - 1)]

@@ -1,0 +1,1416 @@
+{
+ "gate": "G24H",
+ "title": "Published error bars whose series is shorter than L* slow times",
+ "commit": "daa8ed736938dce9cce0c2d0fd23884d840b01fe",
+ "passed": false,
+ "lines_passed": 0,
+ "lines": [
+  {
+   "name": "H M4: every chain behind an error bar holds at least L* = 800 slow times",
+   "passed": false,
+   "detail": "41 of 43 groups certified; shortest part 9, 4406 tiles (patch), beta 1.0, metropolis: 8, part 9, 4406 tiles (patch), beta 1.0, rejection_free: 8, part 9, 199 tiles, beta 3.0, metropolis: 1684, part 9, 199 tiles, beta 3.0, rejection_free: 1684"
+  },
+  {
+   "name": "H M5: every chain behind an error bar holds at least L* = 800 slow times",
+   "passed": false,
+   "detail": "91 of 94 groups certified; shortest scan, 76 tiles, beta 4.0: mean index (odd): 15, scan, 76 tiles, beta 3.5: mean index (odd): 39, 29 tiles, beta 6.0: E, c: 80, scan, 76 tiles, beta 3.0: mean index (odd): 97"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S1",
+   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, metropolis: series of 8 slow times (for the gates thread: requote or leave)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, rejection_free: series of 8 slow times (for the gates thread: requote or leave)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 H: M5 scan, 76 tiles, beta 3.0: mean index (odd): series of 97 slow times (for the gates thread: requote or leave)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 H: M5 scan, 76 tiles, beta 3.5: mean index (odd): series of 39 slow times (for the gates thread: requote or leave)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 H: M5 scan, 76 tiles, beta 4.0: mean index (odd): series of 15 slow times (for the gates thread: requote or leave)"
+  }
+ ],
+ "seconds": 1.0,
+ "L_star": 800,
+ "table": [
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 0.5, metropolis, mt19937",
+   "sweeps": 440000,
+   "slow_time": 2.1830859020338655,
+   "even_time": null,
+   "slow_times": 201549.5586271137,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 0.5, rejection_free, mt19937",
+   "sweeps": 440000,
+   "slow_time": 2.1830859020338655,
+   "even_time": null,
+   "slow_times": 201549.5586271137,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 1.0, metropolis, mt19937",
+   "sweeps": 840000,
+   "slow_time": 4.15558858875024,
+   "even_time": null,
+   "slow_times": 202137.43060946828,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 1.0, rejection_free, mt19937",
+   "sweeps": 840000,
+   "slow_time": 4.15558858875024,
+   "even_time": null,
+   "slow_times": 202137.43060946828,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 2.0, metropolis, mt19937",
+   "sweeps": 5560000,
+   "slow_time": 27.642815637084922,
+   "even_time": null,
+   "slow_times": 201137.2529121397,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell11, beta 2.0, rejection_free, mt19937",
+   "sweeps": 5560000,
+   "slow_time": 27.642815637084922,
+   "even_time": null,
+   "slow_times": 201137.2529121397,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 0.5, metropolis, mt19937",
+   "sweeps": 280000,
+   "slow_time": 2.7820496506536823,
+   "even_time": null,
+   "slow_times": 100645.22030877846,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 0.5, rejection_free, mt19937",
+   "sweeps": 280000,
+   "slow_time": 2.7820496506536823,
+   "even_time": null,
+   "slow_times": 100645.22030877846,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 1.0, metropolis, mt19937",
+   "sweeps": 320000,
+   "slow_time": 3.1741286207994572,
+   "even_time": null,
+   "slow_times": 100815.07028514889,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 1.0, rejection_free, mt19937",
+   "sweeps": 320000,
+   "slow_time": 3.1741286207994572,
+   "even_time": null,
+   "slow_times": 100815.07028514889,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 2.0, metropolis, mt19937",
+   "sweeps": 870000,
+   "slow_time": 17.372238496927594,
+   "even_time": null,
+   "slow_times": 50079.90191671993,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 2.0, rejection_free, mt19937",
+   "sweeps": 1740000,
+   "slow_time": 17.372238496927594,
+   "even_time": null,
+   "slow_times": 100159.80383343986,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 0.5, metropolis, mt19937",
+   "sweeps": 880000,
+   "slow_time": 8.635661464535733,
+   "even_time": null,
+   "slow_times": 101903.02197624536,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 0.5, rejection_free, mt19937",
+   "sweeps": 880000,
+   "slow_time": 8.635661464535733,
+   "even_time": null,
+   "slow_times": 101903.02197624536,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 1.0, metropolis, mt19937",
+   "sweeps": 780000,
+   "slow_time": 7.617334069749672,
+   "even_time": null,
+   "slow_times": 102398.02965942821,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 1.0, rejection_free, mt19937",
+   "sweeps": 780000,
+   "slow_time": 7.617334069749672,
+   "even_time": null,
+   "slow_times": 102398.02965942821,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 2.0, metropolis, mt19937",
+   "sweeps": 640000,
+   "slow_time": 6.361542610834305,
+   "even_time": null,
+   "slow_times": 100604.52930237705,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, patch36, beta 2.0, rejection_free, mt19937",
+   "sweeps": 640000,
+   "slow_time": 6.361542610834305,
+   "even_time": null,
+   "slow_times": 100604.52930237705,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 1.0, metropolis, pcg64",
+   "sweeps": 320000,
+   "slow_time": 3.1741286207994572,
+   "even_time": null,
+   "slow_times": 100815.07028514889,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 5, cell29, beta 1.0, rejection_free, pcg64",
+   "sweeps": 320000,
+   "slow_time": 3.1741286207994572,
+   "even_time": null,
+   "slow_times": 100815.07028514889,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell11, beta 0.5",
+   "sweeps": 71834.616770075,
+   "slow_time": 2.1830859020338655,
+   "even_time": null,
+   "slow_times": 32905.08023671927,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell11, beta 1.0",
+   "sweeps": 84972.31962186273,
+   "slow_time": 4.15558858875024,
+   "even_time": null,
+   "slow_times": 20447.72185867838,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell11, beta 2.0",
+   "sweeps": 97376.83136455945,
+   "slow_time": 27.642815637084922,
+   "even_time": null,
+   "slow_times": 3522.681359344635,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell29, beta 0.5",
+   "sweeps": 27584.55811122943,
+   "slow_time": 2.7820496506536823,
+   "even_time": 2.4,
+   "slow_times": 9915.192600803528,
+   "even_times": 11493.56587967893,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell29, beta 1.0",
+   "sweeps": 36229.38548692888,
+   "slow_time": 3.1741286207994572,
+   "even_time": 2.4,
+   "slow_times": 11413.962638289026,
+   "even_times": 15095.577286220367,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, cell29, beta 2.0",
+   "sweeps": 57302.45644181669,
+   "slow_time": 17.372238496927594,
+   "even_time": 2.4,
+   "slow_times": 3298.5073542451682,
+   "even_times": 23876.023517423622,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, patch36, beta 0.5",
+   "sweeps": 29347.052587775423,
+   "slow_time": 8.635661464535733,
+   "even_time": null,
+   "slow_times": 3398.3560736251216,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, patch36, beta 1.0",
+   "sweeps": 38998.9250895601,
+   "slow_time": 7.617334069749672,
+   "even_time": null,
+   "slow_times": 5119.760369239224,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 6, mean clock, patch36, beta 2.0",
+   "sweeps": 84194.94992671856,
+   "slow_time": 6.361542610834305,
+   "even_time": null,
+   "slow_times": 13234.98954221051,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, patch36, none",
+   "sweeps": 140982.28181380566,
+   "slow_time": 7.617334680719325,
+   "even_time": null,
+   "slow_times": 18508.085534255708,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, patch36, hastings",
+   "sweeps": 140982.28181380566,
+   "slow_time": 7.617334680719325,
+   "even_time": null,
+   "slow_times": 18508.085534255708,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, patch36, weight",
+   "sweeps": 140982.28181380566,
+   "slow_time": 7.617334680719325,
+   "even_time": null,
+   "slow_times": 18508.085534255708,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, cell29, none",
+   "sweeps": 126701.09814733152,
+   "slow_time": 3.174128625895421,
+   "even_time": null,
+   "slow_times": 39916.812795067235,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, cell29, hastings",
+   "sweeps": 126701.09814733152,
+   "slow_time": 3.174128625895421,
+   "even_time": null,
+   "slow_times": 39916.812795067235,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 8, old rule, cell29, weight",
+   "sweeps": 126701.09814733152,
+   "slow_time": 3.174128625895421,
+   "even_time": null,
+   "slow_times": 39916.812795067235,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 76 tiles, beta 1.0, metropolis",
+   "sweeps": 16384,
+   "slow_time": 4.140410639233603,
+   "even_time": null,
+   "slow_times": 3957.0954254510143,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 76 tiles, beta 1.0, rejection_free",
+   "sweeps": 16384,
+   "slow_time": 4.140410639233603,
+   "even_time": null,
+   "slow_times": 3957.0954254510143,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 199 tiles, beta 1.0, metropolis",
+   "sweeps": 16384,
+   "slow_time": 7.581395573707665,
+   "even_time": null,
+   "slow_times": 2161.079690501816,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 199 tiles, beta 1.0, rejection_free",
+   "sweeps": 16384,
+   "slow_time": 7.581395573707665,
+   "even_time": null,
+   "slow_times": 2161.079690501816,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 199 tiles, beta 3.0, metropolis",
+   "sweeps": 16384,
+   "slow_time": 9.731130261624921,
+   "even_time": null,
+   "slow_times": 1683.6687578431583,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 199 tiles, beta 3.0, rejection_free",
+   "sweeps": 16384,
+   "slow_time": 9.731130261624921,
+   "even_time": null,
+   "slow_times": 1683.6687578431583,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 4406 tiles (patch), beta 1.0, metropolis",
+   "sweeps": 1200,
+   "slow_time": 149.804,
+   "even_time": null,
+   "slow_times": 8.010467010226696,
+   "even_times": null,
+   "certified": false
+  },
+  {
+   "milestone": "M4",
+   "numbers": "part 9, 4406 tiles (patch), beta 1.0, rejection_free",
+   "sweeps": 1200,
+   "slow_time": 149.804,
+   "even_time": null,
+   "slow_times": 8.010467010226696,
+   "even_times": null,
+   "certified": false
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 0.0: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 5.426208318979804,
+   "even_time": null,
+   "slow_times": 3685.814997194994,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 0.25: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.563877486008349,
+   "even_time": null,
+   "slow_times": 4382.238581406875,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 0.5: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.025756301219557,
+   "even_time": null,
+   "slow_times": 4968.010605595085,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 0.75: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 3.627700805172985,
+   "even_time": null,
+   "slow_times": 2756.566910297652,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.140410639233603,
+   "even_time": null,
+   "slow_times": 4830.438751771258,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 1.25: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.074955557938775,
+   "even_time": null,
+   "slow_times": 4908.028987220796,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 1.5: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 3.6893765561646163,
+   "even_time": null,
+   "slow_times": 2710.485050188466,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 1.75: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.828858096165986,
+   "even_time": null,
+   "slow_times": 4141.765941699465,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 2.0: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 7.823367789224945,
+   "even_time": null,
+   "slow_times": 2556.4437897890757,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 2.25: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 4.393019122302742,
+   "even_time": null,
+   "slow_times": 4552.677655888818,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 2.5: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 2.7421470439937945,
+   "even_time": null,
+   "slow_times": 3646.7774483149233,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 3.0: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 2.716005847624407,
+   "even_time": null,
+   "slow_times": 3681.8771979989074,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 3.0: mean index (odd)",
+   "sweeps": 10000,
+   "slow_time": 103.0,
+   "even_time": null,
+   "slow_times": 97.0873786407767,
+   "even_times": null,
+   "certified": false
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 3.5: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 3.1068674942978416,
+   "even_time": null,
+   "slow_times": 3218.6760517960297,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 3.5: mean index (odd)",
+   "sweeps": 10000,
+   "slow_time": 259.0,
+   "even_time": null,
+   "slow_times": 38.61003861003861,
+   "even_times": null,
+   "certified": false
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 4.0: E, c, W2, waves",
+   "sweeps": 10000,
+   "slow_time": 3.1497071332699114,
+   "even_time": null,
+   "slow_times": 3174.8983562222065,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 76 tiles, beta 4.0: mean index (odd)",
+   "sweeps": 10000,
+   "slow_time": 662.0,
+   "even_time": null,
+   "slow_times": 15.105740181268882,
+   "even_times": null,
+   "certified": false
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 0.0: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 16.64151677188529,
+   "even_time": null,
+   "slow_times": 3004.533822570284,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 0.25: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 11.25471344845333,
+   "even_time": null,
+   "slow_times": 2665.5498727177924,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 0.5: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 9.082175966982113,
+   "even_time": null,
+   "slow_times": 3303.17317227323,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 0.75: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 8.538867322380074,
+   "even_time": null,
+   "slow_times": 3513.346544379609,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 7.581395573707665,
+   "even_time": null,
+   "slow_times": 2638.0367315696,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 1.25: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 6.7564400403928015,
+   "even_time": null,
+   "slow_times": 2960.1387536086613,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 1.5: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 10.745844607406093,
+   "even_time": null,
+   "slow_times": 2791.776830582851,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 1.75: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 5.865046600067694,
+   "even_time": null,
+   "slow_times": 3410.0325817989515,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 2.0: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 11.494089478390782,
+   "even_time": null,
+   "slow_times": 2610.0371026692337,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 2.25: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 10.112334905577159,
+   "even_time": null,
+   "slow_times": 2966.6738967925585,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 2.5: E, c, W2, waves",
+   "sweeps": 90000,
+   "slow_time": 34.51348154397497,
+   "even_time": null,
+   "slow_times": 2607.676651957801,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 3.0: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 9.731130261624921,
+   "even_time": null,
+   "slow_times": 3082.8895712460176,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 3.5: E, c, W2, waves",
+   "sweeps": 20000,
+   "slow_time": 7.319990169057473,
+   "even_time": null,
+   "slow_times": 2732.244106630435,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 199 tiles, beta 4.0: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 10.457084213450502,
+   "even_time": null,
+   "slow_times": 2868.868547640869,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 0.0: E, c, W2, waves",
+   "sweeps": 100000,
+   "slow_time": 38.37729401183274,
+   "even_time": null,
+   "slow_times": 2605.707426093339,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 0.25: E, c, W2, waves",
+   "sweeps": 80000,
+   "slow_time": 31.36770432046504,
+   "even_time": null,
+   "slow_times": 2550.3938440214793,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 0.5: E, c, W2, waves",
+   "sweeps": 80000,
+   "slow_time": 29.425300965648216,
+   "even_time": null,
+   "slow_times": 2718.7487425666054,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 0.75: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 18.569211385465906,
+   "even_time": null,
+   "slow_times": 2692.6291570537524,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 19.797293658388917,
+   "even_time": null,
+   "slow_times": 2525.597733850504,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 1.25: E, c, W2, waves",
+   "sweeps": 40000,
+   "slow_time": 15.162069205602112,
+   "even_time": null,
+   "slow_times": 2638.1623416690854,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 1.5: E, c, W2, waves",
+   "sweeps": 40000,
+   "slow_time": 14.320976217825768,
+   "even_time": null,
+   "slow_times": 2793.105678802172,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 1.75: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 16.17269183921564,
+   "even_time": null,
+   "slow_times": 3091.631281736272,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 2.0: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 17.938557283763636,
+   "even_time": null,
+   "slow_times": 2787.2921556102783,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 2.25: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 19.889326841938754,
+   "even_time": null,
+   "slow_times": 2513.911124159803,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 2.5: E, c, W2, waves",
+   "sweeps": 90000,
+   "slow_time": 35.49167736235524,
+   "even_time": null,
+   "slow_times": 2535.8057631691368,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 3.0: E, c, W2, waves",
+   "sweeps": 60000,
+   "slow_time": 20.03063624708609,
+   "even_time": null,
+   "slow_times": 2995.411591517886,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 3.5: E, c, W2, waves",
+   "sweeps": 40000,
+   "slow_time": 14.361548367556312,
+   "even_time": null,
+   "slow_times": 2785.21500441851,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 521 tiles, beta 4.0: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 19.128303494098287,
+   "even_time": null,
+   "slow_times": 2613.9275767674144,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 0.0: E, c, W2, waves",
+   "sweeps": 230000,
+   "slow_time": 90.56383980249811,
+   "even_time": null,
+   "slow_times": 2539.644967589544,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 0.25: E, c, W2, waves",
+   "sweeps": 160000,
+   "slow_time": 62.98803017554668,
+   "even_time": null,
+   "slow_times": 2540.1651639856404,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 0.5: E, c, W2, waves",
+   "sweeps": 120000,
+   "slow_time": 46.2844623171902,
+   "even_time": null,
+   "slow_times": 2592.662720755678,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 0.75: E, c, W2, waves",
+   "sweeps": 110000,
+   "slow_time": 40.57279328522519,
+   "even_time": null,
+   "slow_times": 2711.1764089473504,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 120000,
+   "slow_time": 46.8316346719623,
+   "even_time": null,
+   "slow_times": 2562.3705181455684,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 1.25: E, c, W2, waves",
+   "sweeps": 100000,
+   "slow_time": 37.96764610496413,
+   "even_time": null,
+   "slow_times": 2633.821431108561,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 1.5: E, c, W2, waves",
+   "sweeps": 90000,
+   "slow_time": 33.27957029218451,
+   "even_time": null,
+   "slow_times": 2704.361841508991,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 1.75: E, c, W2, waves",
+   "sweeps": 90000,
+   "slow_time": 32.39479973400408,
+   "even_time": null,
+   "slow_times": 2778.223688338751,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 2.0: E, c, W2, waves",
+   "sweeps": 80000,
+   "slow_time": 31.36989369772423,
+   "even_time": null,
+   "slow_times": 2550.215846150722,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 2.25: E, c, W2, waves",
+   "sweeps": 100000,
+   "slow_time": 36.748413259756816,
+   "even_time": null,
+   "slow_times": 2721.205927808317,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 2.5: E, c, W2, waves",
+   "sweeps": 130000,
+   "slow_time": 50.44399526322136,
+   "even_time": null,
+   "slow_times": 2577.115458869746,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 3.0: E, c, W2, waves",
+   "sweeps": 170000,
+   "slow_time": 64.70805355199192,
+   "even_time": null,
+   "slow_times": 2627.184572371778,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 3.5: E, c, W2, waves",
+   "sweeps": 80000,
+   "slow_time": 76.39229028117533,
+   "even_time": null,
+   "slow_times": 1047.226097104117,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 1364 tiles, beta 4.0: E, c, W2, waves",
+   "sweeps": 192000,
+   "slow_time": 190.2422509578054,
+   "even_time": null,
+   "slow_times": 1009.2395303006821,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 0.0: E, c, W2, waves",
+   "sweeps": 730000,
+   "slow_time": 290.0202893812348,
+   "even_time": null,
+   "slow_times": 2517.06527690691,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 0.25: E, c, W2, waves",
+   "sweeps": 410000,
+   "slow_time": 161.3545483853012,
+   "even_time": null,
+   "slow_times": 2540.9881785355947,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 0.5: E, c, W2, waves",
+   "sweeps": 340000,
+   "slow_time": 133.54790745599,
+   "even_time": null,
+   "slow_times": 2545.902863450295,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 0.75: E, c, W2, waves",
+   "sweeps": 300000,
+   "slow_time": 119.2747435906171,
+   "even_time": null,
+   "slow_times": 2515.2013826974166,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 310000,
+   "slow_time": 120.87035129522911,
+   "even_time": null,
+   "slow_times": 2564.731521651795,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 1.25: E, c, W2, waves",
+   "sweeps": 230000,
+   "slow_time": 91.44237370260215,
+   "even_time": null,
+   "slow_times": 2515.245292603936,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 1.5: E, c, W2, waves",
+   "sweeps": 200000,
+   "slow_time": 76.60368753062707,
+   "even_time": null,
+   "slow_times": 2610.840371359898,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 1.75: E, c, W2, waves",
+   "sweeps": 210000,
+   "slow_time": 81.05948169099189,
+   "even_time": null,
+   "slow_times": 2590.690140365618,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 2.0: E, c, W2, waves",
+   "sweeps": 190000,
+   "slow_time": 74.13405940399659,
+   "even_time": null,
+   "slow_times": 2562.9245387007236,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 2.25: E, c, W2, waves",
+   "sweeps": 190000,
+   "slow_time": 72.05258150785006,
+   "even_time": null,
+   "slow_times": 2636.9631180986858,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 2.5: E, c, W2, waves",
+   "sweeps": 200000,
+   "slow_time": 77.90875918980765,
+   "even_time": null,
+   "slow_times": 2567.1054459068428,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 3.0: E, c, W2, waves",
+   "sweeps": 340000,
+   "slow_time": 132.05229863905373,
+   "even_time": null,
+   "slow_times": 2574.737460112996,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 3571 tiles, beta 3.5: E, c, W2, waves",
+   "sweeps": 128000,
+   "slow_time": 125.32051024706604,
+   "even_time": null,
+   "slow_times": 1021.3810951427777,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 304 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 30000,
+   "slow_time": 10.755461550618723,
+   "even_time": null,
+   "slow_times": 2789.280577017563,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 684 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 50000,
+   "slow_time": 18.89180841027024,
+   "even_time": null,
+   "slow_times": 2646.649749677658,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "scan, 796 tiles, beta 1.0: E, c, W2, waves",
+   "sweeps": 60000,
+   "slow_time": 23.90184580453156,
+   "even_time": null,
+   "slow_times": 2510.266382382258,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 0.0: E, c",
+   "sweeps": 800000,
+   "slow_time": 5.447988585673405,
+   "even_time": 2.4,
+   "slow_times": 146843.18577754786,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 0.25: E, c",
+   "sweeps": 800000,
+   "slow_time": 3.776229271608341,
+   "even_time": 2.4,
+   "slow_times": 211851.54355293434,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 0.5: E, c",
+   "sweeps": 800000,
+   "slow_time": 2.782049665053146,
+   "even_time": 2.4,
+   "slow_times": 287557.7708224405,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 0.75: E, c",
+   "sweeps": 800000,
+   "slow_time": 2.614999183048663,
+   "even_time": 2.4,
+   "slow_times": 305927.4378309099,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 1.0: E, c",
+   "sweeps": 800000,
+   "slow_time": 3.174128625895421,
+   "even_time": 2.4,
+   "slow_times": 252037.67530823368,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 1.25: E, c",
+   "sweeps": 800000,
+   "slow_time": 4.472400364441262,
+   "even_time": 2.4,
+   "slow_times": 178874.86244759397,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 1.5: E, c",
+   "sweeps": 800000,
+   "slow_time": 6.822287805094458,
+   "even_time": 2.4,
+   "slow_times": 117262.71638710551,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 1.75: E, c",
+   "sweeps": 800000,
+   "slow_time": 10.788558405506917,
+   "even_time": 2.4,
+   "slow_times": 74152.63188376008,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 2.0: E, c",
+   "sweeps": 800000,
+   "slow_time": 17.372238531286037,
+   "even_time": 2.4,
+   "slow_times": 46050.48443004411,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 2.25: E, c",
+   "sweeps": 800000,
+   "slow_time": 28.25038271599528,
+   "even_time": 2.4,
+   "slow_times": 28318.200430857967,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 2.5: E, c",
+   "sweeps": 800000,
+   "slow_time": 46.19854894367035,
+   "even_time": 2.4,
+   "slow_times": 17316.561197093783,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 3.0: E, c",
+   "sweeps": 800000,
+   "slow_time": 124.60283140995924,
+   "even_time": 2.4,
+   "slow_times": 6420.39984924498,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 3.5: E, c",
+   "sweeps": 800000,
+   "slow_time": 338.7522814625662,
+   "even_time": 2.4,
+   "slow_times": 2361.607710938484,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 4.0: E, c",
+   "sweeps": 800000,
+   "slow_time": 920.8241710487376,
+   "even_time": 2.4,
+   "slow_times": 868.7869249662185,
+   "even_times": 333333.3333333334,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 5.0: E, c",
+   "sweeps": 4000000,
+   "slow_time": 6804.021457130435,
+   "even_time": 2.4,
+   "slow_times": 587.8876228128448,
+   "even_times": 1666666.6666666667,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "29 tiles, beta 6.0: E, c",
+   "sweeps": 4000000,
+   "slow_time": 50275.29624506465,
+   "even_time": 2.4,
+   "slow_times": 79.56193794467528,
+   "even_times": 1666666.6666666667,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "addendum, 9,349 tiles, beta 2.5",
+   "sweeps": 280000,
+   "slow_time": 139.74502780047757,
+   "even_time": null,
+   "slow_times": 2003.64910585422,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "addendum, 9,349 tiles, beta 3.0",
+   "sweeps": 520000,
+   "slow_time": 258.8216809674642,
+   "even_time": null,
+   "slow_times": 2009.1052575513095,
+   "even_times": null,
+   "certified": true
+  },
+  {
+   "milestone": "M5",
+   "numbers": "addendum, 9,349 tiles, beta 3.5",
+   "sweeps": 504000,
+   "slow_time": 251.29519964589235,
+   "even_time": null,
+   "slow_times": 2005.60934196197,
+   "even_times": null,
+   "certified": true
+  }
+ ],
+ "m7": []
+}

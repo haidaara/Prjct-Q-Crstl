@@ -1,0 +1,14 @@
+{
+ "unit": {
+  "caught": null,
+  "message": "",
+  "other": [],
+  "tests_run": 426,
+  "exit": 0,
+  "seconds": 1148
+ },
+ "since": {
+  "caught_by": null,
+  "note": "scripts/m5/zero_temperature.py, not part of the quick exit tests. Open until the full M5 exit test has run on the chains of the requote."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m4/test_sampler.py::test_jackknife_and_specific_heat",
+  "message": "assert (0.37767377212792397 < (4 * 0.006958783637329431))\n +  where 0.37767377212792397 = abs((0.747326227872076 - (((1.5 ** 2) * 4.0) / 8)))",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 459
+ }
+}

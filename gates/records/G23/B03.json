@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m1/test_lattice_core.py::test_flip_inverse_and_invariants",
+  "message": "assert 216 == 0\n +  where 216 = <function outside_four_levels at 0x7f780d2739c0>(<src.lattice.state.TilingState object at 0x7f78087b68b0>)\n +    where <function outside_four_levels at 0x7f780d2739c0> ",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 101
+ }
+}
