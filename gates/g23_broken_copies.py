@@ -19,6 +19,11 @@ Choices of the runner (22 December 2026, fixed before the run):
   chains and is not in its quick form.
 - A copy whose tests end in other exceptions only is reported as "not caught (crash)".
 
+Amendment (gates thread, 22 December 2026, after B01 had run): three outcomes. Found by a test's
+assertion; found by a named check of the code itself, written for that purpose (its file and line go into
+the record under "own_check"; an incidental exception such as an index or attribute error does not
+count); survived. The first two count as found.
+
   python gates/g23_broken_copies.py unit [B01 ...]    the unit tests, four copies at a time
   python gates/g23_broken_copies.py exit B08 ...      the exit tests for the survivors
   python gates/g23_broken_copies.py close
@@ -129,6 +134,8 @@ def close():
         u, e = rec.get("unit", {}), rec.get("exit", {})
         what = (PATCHES / f"{name}.patch").read_text().splitlines()[0][5:]
         note = f"equivalent: {rec['equivalent']}" if "equivalent" in rec else ""
+        if "own_check" in rec:
+            note = f"stopped by the code's own check: {rec['own_check']}"
         by = f"unit test {u['caught']}" if u.get("caught") else f"{e['caught']}: {e.get('message', '')}" if e.get("caught") else \
             note or f"SURVIVED; other failures {u.get('other', 'not run')[:3]}; exit tests {e.get('ran', 'not run')}"
         ok = bool(u.get("caught") or e.get("caught") or note)
