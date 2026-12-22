@@ -1,0 +1,222 @@
+{
+ "gate": "G23",
+ "title": "Do the tests notice when the code is wrong?",
+ "commit": "78b641d0035812537484ee7dff853e2eb8d5ab0b",
+ "passed": false,
+ "lines_passed": 33,
+ "lines": [
+  {
+   "name": "B01 expected_tile_count leaves out the orientation pair (3, 4)",
+   "passed": true,
+   "detail": "stopped by the code's own check: src/lattice/approximant.py:128-129, make_approximant compares the number of generated tiles with expected_tile_count and raises RuntimeError"
+  },
+  {
+   "name": "B02 flip_plan does not check that the tiles agree on the direction of the second family",
+   "passed": true,
+   "detail": "unit test tests/m1/test_lattice_core.py::test_edge_kinds_and_flips_beside_a_pore"
+  },
+  {
+   "name": "B03 the index rule of the flip accepts 0..4",
+   "passed": true,
+   "detail": "unit test tests/m1/test_lattice_core.py::test_flip_inverse_and_invariants"
+  },
+  {
+   "name": "B04 the reduction uses the first period only",
+   "passed": true,
+   "detail": "unit test tests/m1/test_lattice_core.py::test_period_reducer"
+  },
+  {
+   "name": "B05 half_turn uses 5 - index_offset",
+   "passed": false,
+   "detail": "survived the unit tests of 22 December; caught since by tests/doors/test_surviving_copies.py::test_half_turn_of_a_tiling_with_an_index_offset. Every production cell has index offset 0 (make_approximant and the listings set it); half_turn is called in production only on such cells (scripts/m5/common.py start states, M4 and M5 slow-mode scripts, src/measures/torus.py reference). With offset 0 the copy equals the original, so it could not have moved a published number."
+  },
+  {
+   "name": "B06 validate_import accepts a vertex with two lifts",
+   "passed": true,
+   "detail": "unit test tests/m1/test_lattice_core.py::test_corrupted_lift_is_refused"
+  },
+  {
+   "name": "B07 an edge whose low end has index 3 counts as a single-arrow edge too",
+   "passed": true,
+   "detail": "unit test tests/m3/test_matching_energy.py::test_reference_has_energy_zero_and_says_what_it_counts"
+  },
+  {
+   "name": "B08 the single arrow of edge family 0 points the other way",
+   "passed": false,
+   "detail": "survived the unit tests of 22 December; caught since by tests/doors/test_surviving_copies.py::test_arrows_of_every_tile_against_its_angles. Invisible to every energy by construction: both tiles of an edge turn their arrow together. Nothing a person sees changes either: the lab view draws its arrows from src/measures/violations.arrow_on_edge, a second statement of the rule, which tests/lab/test_panels.py checks against the angles."
+  },
+  {
+   "name": "B09 the two-edge rule takes a family of the unlike tile",
+   "passed": true,
+   "detail": "unit test tests/m3/test_matching_energy.py::test_a_flip_turns_over_exactly_the_two_predicted_edges[1-1]"
+  },
+  {
+   "name": "B10 an open edge costs 1",
+   "passed": true,
+   "detail": "unit test tests/m3/test_matching_energy.py::test_reference_has_energy_zero_and_says_what_it_counts"
+  },
+  {
+   "name": "B11 compiled kernel: the cost of a flip at an index-2 centre has the wrong sign",
+   "passed": true,
+   "detail": "unit test tests/m5/test_fast.py::test_every_move_of_every_state_of_the_11_tile_cell"
+  },
+  {
+   "name": "B12 an uphill move is accepted with exp(-beta d / 2) (Python samplers)",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_temperature_validation"
+  },
+  {
+   "name": "B13 a move of cost 0 is accepted half the time (compiled plain run)",
+   "passed": true,
+   "detail": "unit test tests/m5/test_fast.py::test_zero_temperature_never_raises_the_energy_and_beta_zero_accepts_all"
+  },
+  {
+   "name": "B14 the last vertex slot is never picked (Python Metropolis)",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_metropolis_follows_the_exact_table"
+  },
+  {
+   "name": "B15 the vertex is picked among the flippable ones (compiled runs)",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_heat_bath_samples_the_boltzmann_weights_of_the_11_tile_cell"
+  },
+  {
+   "name": "B16 set_beta keeps the old acceptance table (FastSampler)",
+   "passed": true,
+   "detail": "unit test tests/m5/test_fast.py::test_same_seed_same_run_and_snapshot_continues"
+  },
+  {
+   "name": "B17 a run of s sweeps makes s (N - 1) attempts (FastSampler)",
+   "passed": true,
+   "detail": "unit test tests/m5/test_fast.py::test_run_agrees_with_core_energy_and_measures[pq0]"
+  },
+  {
+   "name": "B18 compiled rejection-free: the wait is drawn with the rate of the state arrived at",
+   "passed": true,
+   "detail": "unit test tests/m7/test_surviving_mutants.py::test_a_wait_is_one_attempt_or_more"
+  },
+  {
+   "name": "B19 compiled rejection-free: one neighbour of the flipped vertex keeps its old class",
+   "passed": true,
+   "detail": "unit test tests/m7/test_obstacles.py::test_rejection_free_run_keeps_its_class_lists[pore]"
+  },
+  {
+   "name": "B20 run_general: zone z has the temperature of zone z + 1",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_zone_decides_the_temperature_of_each_move"
+  },
+  {
+   "name": "B21 compiled runs: one extra number of the accept stream per attempt",
+   "passed": true,
+   "detail": "unit test tests/m7/test_obstacles.py::test_plain_run_without_obstacle_repeats_the_m6_sampler[1.0]"
+  },
+  {
+   "name": "B22 OpenSampler: a pinned tile does not hold a hexagon in which it is the middle (unlike) tile",
+   "passed": true,
+   "detail": "unit test tests/m7/test_obstacles.py::test_energy_and_every_flip_cost_agree_with_m3_with_pore_and_pins"
+  },
+  {
+   "name": "B23 tau_int without the 1/2",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_independent_values_give_the_naive_error"
+  },
+  {
+   "name": "B24 the error of a mean lacks the factor 2",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_blocking_and_window_on_a_series_with_known_correlation_time"
+  },
+  {
+   "name": "B25 blocking returns the naive error",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_blocking_and_window_on_a_series_with_known_correlation_time"
+  },
+  {
+   "name": "B26 jackknife with 1 / g",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_rejection_free_time_averages_match_the_exact_values"
+  },
+  {
+   "name": "B27 specific heat with beta",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_jackknife_and_specific_heat"
+  },
+  {
+   "name": "B28 pooled_chi2 with one degree of freedom too many",
+   "passed": true,
+   "detail": "unit test tests/m4/test_sampler.py::test_chi_square_probability_and_agreement_of_runs"
+  },
+  {
+   "name": "B29 wilson at one standard deviation",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_wilson_interval"
+  },
+  {
+   "name": "B30 a run cut off by the cap counts as finished at the cap",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_kaplan_meier_keeps_unfinished_runs"
+  },
+  {
+   "name": "B31 the third perpendicular vector has the angle of the physical one",
+   "passed": true,
+   "detail": "unit test tests/m1/test_lattice_core.py::test_projection_conventions"
+  },
+  {
+   "name": "B32 the width is taken about the origin (FastSampler)",
+   "passed": true,
+   "detail": "unit test tests/m5/test_fast.py::test_run_agrees_with_core_energy_and_measures[pq0]"
+  },
+  {
+   "name": "B33 K = 1 / (pi slope) in M5's exit test",
+   "passed": false,
+   "detail": "survived the unit tests of 22 December; caught since by nothing yet. scripts/m5/exit_test.py part 6, not reached by the quick exit tests (parts 1 and 2). Open until the full M5 exit test has run on the chains of the requote."
+  },
+  {
+   "name": "B34 the ideal tiling's width stands in for the zero-temperature average",
+   "passed": false,
+   "detail": "survived the unit tests of 22 December; caught since by nothing yet. scripts/m5/zero_temperature.py, not part of the quick exit tests. Open until the full M5 exit test has run on the chains of the requote."
+  },
+  {
+   "name": "B35 size extrapolation of the energy in 1 / sqrt(N)",
+   "passed": false,
+   "detail": "survived the unit tests of 22 December; caught since by tests/doors/test_surviving_copies.py::test_the_size_extrapolation_is_a_line_in_one_over_n. scripts/m5/exit_test.py parts 4 and 5, not reached by the quick exit tests. The full exit test on it follows with the requote."
+  },
+  {
+   "name": "B36 the linear schedule in beta leaves out its last temperature",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_schedules"
+  },
+  {
+   "name": "B37 the first passage waits for an energy below the target",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_run_until_stops_at_the_flip_that_reaches_the_target"
+  },
+  {
+   "name": "B38 at zero temperature a move of cost 0 is refused",
+   "passed": true,
+   "detail": "unit test tests/m6/test_annealing.py::test_general_run_with_defaults_repeats_the_plain_run[inf]"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "G23 B05 (half_turn uses 5 - index_offset) passes every test (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S2",
+   "text": "G23 B08 (the single arrow of edge family 0 points the other way) passes every test (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S2",
+   "text": "G23 B33 (K = 1 / (pi slope) in M5's exit test) passes every test (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S2",
+   "text": "G23 B34 (the ideal tiling's width stands in for the zero-temperature average) passes every test (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S2",
+   "text": "G23 B35 (size extrapolation of the energy in 1 / sqrt(N)) passes every test (for the gates thread to weigh)"
+  }
+ ],
+ "seconds": 0.0
+}

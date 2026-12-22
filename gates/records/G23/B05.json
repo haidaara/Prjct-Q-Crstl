@@ -6,5 +6,9 @@
   "tests_run": 426,
   "exit": 0,
   "seconds": 1678
+ },
+ "since": {
+  "caught_by": "tests/doors/test_surviving_copies.py::test_half_turn_of_a_tiling_with_an_index_offset",
+  "note": "Every production cell has index offset 0 (make_approximant and the listings set it); half_turn is called in production only on such cells (scripts/m5/common.py start states, M4 and M5 slow-mode scripts, src/measures/torus.py reference). With offset 0 the copy equals the original, so it could not have moved a published number."
  }
 }

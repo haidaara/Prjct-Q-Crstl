@@ -6,5 +6,9 @@
   "tests_run": 426,
   "exit": 0,
   "seconds": 1143
+ },
+ "since": {
+  "caught_by": null,
+  "note": "scripts/m5/exit_test.py part 6, not reached by the quick exit tests (parts 1 and 2). Open until the full M5 exit test has run on the chains of the requote."
  }
 }

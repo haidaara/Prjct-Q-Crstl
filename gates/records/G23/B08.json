@@ -6,5 +6,9 @@
   "tests_run": 426,
   "exit": 0,
   "seconds": 1691
+ },
+ "since": {
+  "caught_by": "tests/doors/test_surviving_copies.py::test_arrows_of_every_tile_against_its_angles",
+  "note": "Invisible to every energy by construction: both tiles of an edge turn their arrow together. Nothing a person sees changes either: the lab view draws its arrows from src/measures/violations.arrow_on_edge, a second statement of the rule, which tests/lab/test_panels.py checks against the angles."
  }
 }

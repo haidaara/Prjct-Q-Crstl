@@ -22,7 +22,9 @@ Choices of the runner (22 December 2026, fixed before the run):
 Amendment (gates thread, 22 December 2026, after B01 had run): three outcomes. Found by a test's
 assertion; found by a named check of the code itself, written for that purpose (its file and line go into
 the record under "own_check"; an incidental exception such as an index or attribute error does not
-count); survived. The first two count as found.
+count); survived. The first two count as found. The five copies that passed the unit tests of 22 December
+(B05, B08, B33, B34, B35) skip the quick exit tests, which cannot reach what they change; the record
+says under "since" which new test catches each and what it could have moved. They stay failed lines.
 
   python gates/g23_broken_copies.py unit [B01 ...]    the unit tests, four copies at a time
   python gates/g23_broken_copies.py exit B08 ...      the exit tests for the survivors
@@ -138,6 +140,8 @@ def close():
             note = f"stopped by the code's own check: {rec['own_check']}"
         by = f"unit test {u['caught']}" if u.get("caught") else f"{e['caught']}: {e.get('message', '')}" if e.get("caught") else \
             note or f"SURVIVED; other failures {u.get('other', 'not run')[:3]}; exit tests {e.get('ran', 'not run')}"
+        if "since" in rec:
+            by = f"survived the unit tests of 22 December; caught since by {rec['since']['caught_by'] or 'nothing yet'}. {rec['since']['note']}"
         ok = bool(u.get("caught") or e.get("caught") or note)
         gate.line(f"{name} {what}", ok, by)
         if not ok:

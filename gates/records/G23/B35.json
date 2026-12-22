@@ -6,5 +6,9 @@
   "tests_run": 426,
   "exit": 0,
   "seconds": 1146
+ },
+ "since": {
+  "caught_by": "tests/doors/test_surviving_copies.py::test_the_size_extrapolation_is_a_line_in_one_over_n",
+  "note": "scripts/m5/exit_test.py parts 4 and 5, not reached by the quick exit tests. The full exit test on it follows with the requote."
  }
 }
