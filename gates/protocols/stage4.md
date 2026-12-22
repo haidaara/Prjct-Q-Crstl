@@ -1,0 +1,200 @@
+# Stage 4 protocol: physics laws on large cells (G29 to G37), and the follow-ups F1b and F2
+
+Written by the gates thread (Fable 5.2), 22 December 2026, before any of these has run.
+The exact tables stop at 29 tiles (36 with the patch). Stage 4 tests laws that must hold on a
+cell of ANY size if the sampler draws from exp(-beta E) and the measures are right, so that the
+large cells are tested too. The runner builds one script per gate from this text (the text goes
+in the docstring), commits it, sends the script to the gates thread, and runs production after
+the gates thread has read it. Rule 4 for every statistical line: p > 0.001, else one repeat with
+fresh seeds and four times the data at p > 0.01. "z" is a difference over its combined error;
+a z line passes at |z| < 3.29. Errors from `errors.mean_with_error` on each chain and the
+scatter of independent chains (`combine_runs`); a line whose chains are not "trusted" is not
+judged and is run longer. Sampler: the compiled one unless said. E is the total energy, N the
+number of tiles, E0 the lowest energy of the cell: 2 on the seven cells with coprime (P, Q),
+and 2 k^2 on a k x k supercell (8, 18, 8 on (6,4), (9,6), (10,6)), because every closed ribbon
+keeps its own net mismatch (the bound `ribbons.lower_bound`; corrected 22 Dec, before any run,
+after the ChatGPT thread computed the bound with the core: the first text said 2 everywhere).
+
+## G29. Fluctuation equals response
+Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eq. 1.19; Landau and
+Binder Eq. 2.14).
+Cells of 521 and 1,364 tiles; beta = 1, 1.5, 2, 2.5, 3. At each beta and at beta +- 0.05 and
+beta +- 0.10: 16 chains of the M5 length. Derivative from the five-point formula
+(-E(b+2h) + 8 E(b+h) - 8 E(b-h) + E(b-2h)) / 12h; the three-point value is reported beside it.
+- A. z of (fluctuation value at beta) minus (response value), per cell and beta: ten lines.
+- B. All ten z^2 summed, as a chi-square with 10 degrees of freedom.
+
+## G30. Two temperatures, one density of states
+Law: the energy histograms at two temperatures obey P_b1(E) / P_b0(E) = const x exp(-(b1 - b0) E)
+(Ferrenberg and Swendsen 1988; Newman and Barkema Sec. 8.1). No exact table is needed.
+Cells of 199, 521 and 1,364 tiles. Pairs (b0, b1): (1.0, 1.1), (2.0, 2.1), (3.0, 3.1) and, with
+the rejection-free sampler, (4.0, 4.2). States spaced by at least 5 tau_E (tau_E measured in a
+pilot of the same script, reported), 40,000 spaced states per temperature.
+- A. Weighted straight-line fit of ln(P_b1(E) / P_b0(E)) against E over the levels with at
+  least 100 counts in both histograms: slope = -(b1 - b0), z line; fit chi-square at p > 0.001.
+- B. The histogram at b0, reweighted to b1, against the counts at b1: `pooled_chi2`.
+- P (power). The same test on chains made at b1' = b1 + 0.02 while b1 is assumed must fail line
+  A on the 1,364-tile cell. If it does not, state the smallest temperature error the test sees.
+
+## G31. Entropy sum rule
+Law: d ln Z / d beta = -<E>, ln Z(0) = ln(number of states), and for large beta
+ln Z = -beta E0 + ln(number of lowest states). Hence
+    integral from 0 to infinity of (<E> - E0) d beta = ln(Omega_all / Omega_0),
+and for any beta, with p0(beta) the measured share of time in the lowest level,
+    ln Omega_all = ln Omega_0 - beta E0 - ln p0(beta) + integral from 0 to beta of <E>.
+(Newman and Barkema Sec. 1.2.1 and Eq. 3.60; thermodynamic integration.)
+Grid: beta = 0 to 6 in steps of 0.1 (rejection-free sampler from beta 3.5 up); integral by
+Simpson's rule, repeated on the grid of step 0.2: the two must differ by less than the
+statistical error, else halve the step. The tail beyond beta 6 is 0.5 x (<E> - E0) at beta 6.
+- A (exact). 11- and 29-tile cells, and the 22-tile supercell s2u of G20 (weights 1/k):
+  the integral against the exact ln(Omega_all / Omega_0), z line each.
+- B (large cells, no table). 76 and 199 tiles: ln Omega_all from the second formula at
+  beta = 2.5, 3, 3.5 and 4 are four values of one constant: chi-square with 3 degrees of freedom
+  (the four share the integral below 2.5; use only the independent pieces in the errors).
+  Omega_0 is counted (G32); the line needs only that it is one number.
+- C (record). Entropy per tile ln(Omega_all) / N of the 76- and 199-tile cells with its error:
+  a number for the thesis. The gates thread compares it with the literature.
+
+## G32. Low-temperature law with a counted coefficient
+Law: for large beta, <E> - E0 = 2 (Omega_1 / Omega_0) x + (4 Omega_2 / Omega_0
+- 2 (Omega_1 / Omega_0)^2) x^2 + ..., x = exp(-2 beta), where Omega_k is the number of states
+of energy E0 + 2k. (Expansion of the partition sum; compare Tang and Jaric Eq. 6.11.)
+Counting, separate from all sampling (amended 22 Dec before any run, after ChatGPT's blind
+check C2 showed that many first-level states touch no lowest state): breadth-first search by
+flips from the generator's tiling and its half-turn image through all states of energy
+<= E0 + 4, with hashed state names to save memory; Omega_0, Omega_1 and Omega_2 are the numbers
+found at E0, E0 + 2, E0 + 4 (Omega_2 is then a lower bound: states of that level reached only
+through higher ones are missed; say so). On the 29-tile cell they must equal the exact table
+(32, 356, 1,478). Cells: 76 and 199 tiles; stop a count that passes 20 million states and
+report it.
+Outside target, not recounted by us: ChatGPT enumerated WITHOUT flips 98, 5,754, 149,136
+(76 tiles) and 288, 69,812, 7,936,896 (199 tiles),
+`/mnt/project-files/chatgpt-review/gates-dec22/C2_low_temperature_law.md`.
+- 0. The counts by flips equal ChatGPT's counts without flips (Omega_0 and Omega_1 exactly;
+  Omega_2 not above). Equality says that flips reach every state of the two lowest levels on
+  these cells: the question finding 1 left open for cells too large to list. A flip count
+  BELOW the flip-free one is a finding for the gates thread, not a slip to repair.
+Sampling: rejection-free sampler at beta = 4, 4.5, 5, 5.5, 6; 32 chains each.
+- A. 29 tiles: (<E> - E0) / x at each beta against the exact value from the table, z lines.
+- B. 76, 199 (and 521 if counted): the measured (<E> - E0) / x at beta 5, 5.5 and 6 against
+  2 Omega_1 / Omega_0 plus the x^2 term where Omega_2 was counted; where it was not, the three
+  values extrapolated linearly in x to x = 0, z line against 2 Omega_1 / Omega_0.
+  A measured coefficient ABOVE the counted one means first-level states that the closure
+  missed: that would be a finding about connectivity, sent to the gates thread.
+- C. The share of time in the lowest level, p0, against 1 / (1 + (Omega_1 / Omega_0) x + ...).
+
+## G33. Time reversal in equilibrium
+Law: with detailed balance, <A(0) B(t)> = <B(0) A(t)> for all A, B, and
+<A(0)^2 A(t)> = <A(0) A(t)^2> (Newman and Barkema Sec. 2.2.3; reversibility of the chain).
+521 tiles, beta 2 and 3; A, B among E, W2, the number of flippable vertices F and the odd
+quantity s_b; lags 1, 5, 20 and 100 sweeps; 64 chains of the M5 length; error from the scatter
+of the 64 chain values.
+- A. Each difference is zero: z lines (2 betas x 6 pairs x 4 lags, and the 4 cubic ones per
+  beta and lag); all z^2 together as one chi-square.
+- B. The same for the rejection-free sampler with time-weighted averages, beta 3.
+- P (power). During a linear cooling from beta 1 to 3 over 400 sweeps (not equilibrium) the
+  E, W2 line at lag 20 must fail. If it does not, the test has no teeth here: say so.
+
+## G34. Symmetry and isotropy of the perpendicular-space fluctuations
+(a) Exact symmetry. The periods u = (P,0,-P,-Q,Q), v = (0,P,Q,-Q,-P) go into each other under
+the mirror that exchanges families 1 with 2 and 3 with 5 and keeps 4. If G16 lists it as a
+symmetry of energy and measures, every quantity that is odd under it has mean zero at every
+size and temperature. (b) In the infinite tiling the 2 x 2 matrix M = <h h^T> - <h><h>^T of the
+perpendicular coordinate is a multiple of the unit matrix (a rank-two tensor that is unchanged
+by the five-fold rotation; Tang and Jaric Sec. II; Henley 1991, random tiling elasticity). On a
+periodic cell the strain of the cell breaks this, less and less as the cell grows.
+Cells 76, 199, 521, 1,364, 3,571; beta 1 and 2; 16 chains each of the M5 length. Axes: along
+and across the mirror line in perpendicular space.
+- A. The off-diagonal element of M in these axes is zero: z line per cell and beta (ten lines).
+- B. a(N) = (M_11 - M_22) / (M_11 + M_22): fitted as a_inf + A / N per beta; a_inf = 0, z line;
+  fit chi-square at p > 0.001. If the fit fails, report a(N) and stop: the form of the
+  approach is then a physics question for the gates thread.
+- C. Stiffness by two routes on the same chains: K from the slope of W2 against ln N, and K
+  from the smallest wave vectors of the height field (the M2 estimators): report both with
+  errors (M2 found 0.73 to 0.766); no pass line, the gates thread judges.
+
+## G35. Seven samplers, one answer
+199 tiles at beta 1, 2, 3: compiled plain, compiled general with one zone, `OpenSampler` plain
+and rejection-free (periodic cell, no obstacle), Python Metropolis, Python rejection-free, and
+the heat-bath variant of `variants.py`. 521 tiles: the four compiled ones. 16 chains each
+(Python: 8, shorter, same total error target stated in the script).
+- A. For E / N, the specific heat, W2, F and the mean of s_b: chi-square of the samplers' values
+  about their weighted mean, one line per quantity, cell and beta.
+- B. Dynamics where they must agree: tau_E in attempts of compiled plain, compiled general and
+  Python Metropolis agree (z lines); rejection-free time in the same clock agrees.
+
+## G36. Kinetics: activation and zero temperature
+Law: every flip costs -2, 0 or +2 (G11), so the slowest relaxation time grows as exp(2 beta)
+at low temperature: the slope of ln(tau) against beta tends to 2 (Arrhenius; M6 record).
+- A (exact). 29-tile cell: tau_slow from the exact table at beta = 4, 5, 6, 7, 8: the local
+  slopes rise or fall monotonically to 2 and the last one is within 0.01 of 2.
+- B. 76 and 199 tiles: tau of the odd quantity s_b from its autocorrelation, beta = 3, 3.5, 4,
+  4.5 (rejection-free; runs of at least 200 tau, 16 chains): slope of ln tau against beta = 2,
+  z line, with the prediction that the slope lies BELOW 2 by the amount seen on 29 tiles at
+  the same betas (state that amount before the run).
+- C. Zero temperature. Quench from beta 0 on 76 tiles, 2,000 runs each with compiled plain,
+  rejection-free (compiled) and Python Metropolis at beta = infinity, and compiled plain at
+  beta = 40: the distribution of final energies agrees among the four (`pooled_chi2` of each
+  against the pooled one), and the time to the last move, in attempts, agrees between compiled
+  plain at infinity and at 40 (two-sample Kolmogorov-Smirnov). The share of stuck runs is
+  compared with M6's recorded shares (binomial).
+
+## G37. Steps in time and in size
+- A. Splitting a run changes nothing: 1,000 random splittings of 10^6 attempts into 1 to 50
+  calls (plain, general, open plain, open rejection-free): the final state hash is that of one
+  call.
+- B. Schedule steps. Linear cooling beta 0 to 4 over N sweeps on 521 tiles (M6's standard has
+  17 steps): 9, 17, 33, 65 and 129 steps, 1,000 runs each: the share of runs ending at the
+  lowest energy. Line: 17 steps against 129 steps, binomial z. If it fails it is S3 (the
+  published shares belong to the 17-step schedule and must say so), not a code fault.
+- C. Size. E / N at beta 1 and 2 on 76, 199, 521, 1,364 and 3,571 tiles from M5's stored chains:
+  fit e_inf + a / N; the 9,349-tile value predicted from the fit, z line. Beta 3: reported only
+  (M5 found the energy not monotonic in N there).
+- D. Reading interval. On 521 tiles at beta 2 the mean and error of E, W2 from readings every
+  1, 5, 20 and 100 sweeps of the same chains agree (the means exactly where the readings
+  coincide; the errors within 15%).
+
+## F1b. Supercells of M5: do different starts agree? (follow-up of G20, finding 1)
+Background: `gates/f1_ribbon_order.py` and its record. Flips keep the cyclic order of ribbon
+families that never cross; this needs a tile orientation that is absent from the cell, which
+of all cells in use is true only for the 11-tile cell. The supercells of 304, 684 and 796
+tiles have all ten orientations, so that cause cannot act there. What remains untested is
+whether four-level flips connect their tilings; a listing is impossible, so starts are compared.
+Cells (6,4), (9,6), (10,6); beta 1, 2, 3. Starts: (i) the generator's default (a repeat of the
+small cell); (ii) eight tilings from `make_approximant` with random shifts (the grid of a
+supercell has the small cell's periods, so these are repeats of other small-cell tilings; the
+number of ribbons per family must be 6,6,2,4,2 / 9,9,3,6,3 / 10,10,2,6,2); (iii) each of these
+after 200 sweeps at beta 0 (check that these are no longer repeats of the small cell).
+16 chains per start of the M5 length.
+- A. E / N, the specific heat, W2 per start agree: chi-square about the weighted mean, per cell
+  and beta.
+- B. From every start the chain reaches the lowest energy of the cell (8, 18, 8; first check
+  that `ribbons.lower_bound` gives the same number for every start) at beta 4 (rejection-free,
+  cap 8 N sweeps), or the shares of runs that do agree between starts (binomial).
+- C. `ribbons.invariants` of every start: the starts of one cell must have the same list of
+  ribbons (family, crossings, lean sum). If two starts differ, flips cannot join them and the
+  two belong to different ensembles: report it and judge A and B per list.
+
+## F2. The tiling's position relative to an obstacle (follow-up of G21, finding 2)
+Background: `gates/f2_position_monitor.py` and its record. On the 29-tile cell with a pore or
+a pin the slowest modes are moves of the whole tiling relative to the obstacle in perpendicular
+space; x = the mean perpendicular coordinate of the vertices (`perp_width(state)["mean"]`, no
+reduction by shifts: the obstacle fixes the frame) follows the slowest mode at 0.92 to 0.97.
+M7 read its equilibrium numbers (energy, mismatch density near the wall) after 2,000 sweeps,
+over 4,000 sweeps, without watching x.
+Layouts of M7 part 3 (`EQ_LAYOUTS`: clean, pore_s, pore_m, pore_l, pin_m, patch, patch_pore);
+beta 2, 3, 4; 16 chains from the hot start and 16 from the ideal start exactly as M7 made them,
+each 120,000 sweeps (twenty times M7's), reading every 20 sweeps: E, the mismatch density in
+M7's wall zone, x1, x2.
+- A. tau_int of x1, x2 and x1 x2 in sweeps, per layout and beta, with the trusted flag; and the
+  mean of x per start. Record only.
+- B. Do M7's numbers stand? For each layout and beta: the long-run mean of the energy and of
+  the wall density (all 32 chains, first 20% dropped) against M7's recorded value, z line.
+- C. Does the wall density depend on where the tiling sits? Split each long chain into windows
+  of 4,000 sweeps; regress the window means of the wall density (and of E) on the window means
+  of x1, x2 and x1 x2 (errors by the scatter over chains): the three slopes are zero, z lines.
+- D. Hot and ideal starts give the same distribution of x in the last half of the long runs
+  (two-sample test on chain means, p > 0.001). If not, the chains are still not long enough at
+  that beta: say so and do not judge B and C there.
+A failed B or C at some beta makes M7's number at that beta class S1 (to be requoted from the
+long runs); the gates thread decides.

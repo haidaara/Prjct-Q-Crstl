@@ -42,6 +42,14 @@ families: the sequence of the families of the ribbons it crosses, kept only for 
 parallel families, as a cyclic word made least under rotation. It is read on EVERY family
 that crosses both, and the words must tell the same grouping.
 
+AMENDMENT 1 (22 Dec, before any result was seen: the first run was stopped after 22 minutes
+without output, somewhere in the 33-tile fixtures). Changes of the run, none of the lines:
+each fixture runs as its own process and writes gates/records/F1_parts/<name>.json, so a
+stop loses one fixture only; `python gates/f1_ribbon_order.py close` builds the record from
+the parts. In a flip group of more than 50,000 states the order word is read on 20,000 states
+drawn at random (seed "F1") instead of on all. A fixture whose listing passes 3 million
+states in one group is reported as "too large" and its lines are not judged.
+
 A failed line means the theory is wrong or incomplete, and the question whether the M5
 supercells hide unreachable tilings stays open.
 Sources for the theory: de Bruijn 1981 (ribbons as grid lines); Kenyon 1993 (flips connect all
@@ -109,38 +117,68 @@ def census_key(faces):
     return census.canonical(fs)[0]
 
 
-if __name__ == "__main__":
+
+import json
+import random
+
+PARTS = ROOT / "gates" / "records" / "F1_parts"
+
+
+def run_fixture(name):
+    U, V, most = FIXTURES[name]
+    n_par = [gcd(abs(U[a]), abs(V[a])) for a in PAR]
+    cen = census.run(U, V)
+    print(name, "census", len(cen), flush=True)
+    left = set(cen)
+    groups = []
+    rng = random.Random("F1")
+    while left:
+        key0 = min(left)
+        st = TilingState([tuple(f) for f in key0], periods=(U, V), index_offset=0, four_level=True)
+        lst = exact.list_states(st, FOUR, limit=3_000_000)
+        print(name, "group", len(lst), flush=True)
+        names = {census_key(lst.faces[i]) for i in range(len(lst))}
+        assert names <= left, "a flip group shares states with another one"
+        left -= names
+        ids = range(len(lst)) if len(lst) <= 50_000 else rng.sample(range(len(lst)), 20_000)
+        words = Counter(order_words(lst.faces[i], (U, V)) for i in ids)
+        groups.append({"size": len(lst), "lowest": min(lst.energies),
+                       "levels": {str(k): v for k, v in sorted(lst.levels().items())},
+                       "words": [[list(map(list, w)), c] for w, c in words.items()],
+                       "words_read_on": len(ids)})
+    PARTS.mkdir(parents=True, exist_ok=True)
+    (PARTS / f"{name}.json").write_text(json.dumps({"tilings": len(cen), "ribbons": n_par, "groups": groups}, indent=1))
+
+
+def close():
     gate = Gate("F1", "Ribbon order: the label of the flip groups on supercells of the 11-tile cell")
     for name, (U, V, most) in FIXTURES.items():
-        n_par = [gcd(abs(U[a]), abs(V[a])) for a in PAR]
-        cen = census.run(U, V)
-        left = set(cen)
-        groups = []                       # (size, lowest energy, levels, set of order words)
-        while left:
-            key0 = min(left)
-            st = TilingState([tuple(f) for f in key0], periods=(U, V), index_offset=0, four_level=True)
-            lst = exact.list_states(st, FOUR, limit=2_000_000)
-            names = set()
-            words = Counter()
-            for i in range(len(lst)):
-                names.add(census_key(lst.faces[i]))
-                words[order_words(lst.faces[i], (U, V))] += 1
-            assert names <= left, "a flip group shares states with another one"
-            left -= names
-            groups.append((len(lst), min(lst.energies), dict(sorted(lst.levels().items())), words))
-        one_word = all(len(g[3]) == 1 for g in groups)
-        labels = [next(iter(g[3])) for g in groups]
+        path = PARTS / f"{name}.json"
+        if not path.exists():
+            gate.line(f"O {name}: one order word per flip group, different between groups", False, "not run or too large")
+            gate.line(f"N {name}: number of flip groups as predicted", False, "not run or too large")
+            continue
+        part = json.loads(path.read_text())
+        groups = part["groups"]
+        one_word = all(len(g["words"]) == 1 for g in groups)
+        labels = [json.dumps(g["words"][0][0]) for g in groups]
         distinct = len(set(labels)) == len(labels)
-        # every reading family must give the same grouping
-        same_grouping = all(len({lab[k] for lab in labels}) == len(labels) for k in range(3)) \
-            if len(labels) > 1 else True
-        detail = (f"{len(cen)} tilings, ribbons of families 3, 5: {n_par}; " +
-                  "; ".join(f"group of {g[0]} (lowest energy {g[1]}, levels {g[2]}, "
-                            f"words {[next(iter(g[3]))[0][0]] if len(g[3]) == 1 else len(g[3])})"
-                            for g in groups))
+        per_family = [[json.dumps(g["words"][0][0][k]) for g in groups] for k in range(3)]
+        same_grouping = len(groups) == 1 or all(len(set(col)) == len(groups) for col in per_family)
+        detail = (f"{part['tilings']} tilings, ribbons of families 3, 5: {part['ribbons']}; " +
+                  "; ".join(f"group of {g['size']} (lowest energy {g['lowest']}, levels {g['levels']}, "
+                            f"word {g['words'][0][0][0][0] if len(g['words']) == 1 else str(len(g['words'])) + ' words'}, "
+                            f"read on {g['words_read_on']} states)" for g in groups))
         gate.line(f"O {name}: one order word per flip group, different between groups",
                   one_word and distinct and same_grouping, detail)
         ok = len(groups) == 1 if most == 1 else len(groups) <= most
         gate.line(f"N {name}: number of flip groups as predicted ({'1' if most == 1 else '<= ' + str(most)})",
                   ok, f"{len(groups)} groups")
     gate.close()
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "close":
+        close()
+    else:
+        run_fixture(sys.argv[1])
