@@ -1,6 +1,6 @@
 # Qcrystal Lab Studio (live lab)
 
-The live lab of the master plan, stages L1 to L3. L1: the tiling drawn live from the M1 core,
+The live lab of the master plan, stages L1 to L4. L1: the tiling drawn live from the M1 core,
 flips by click, and a Monte Carlo microscope that shows every pick, the energy change, the
 acceptance probability, the random number and the outcome, with one sentence saying why.
 L2: the arrows on every edge, vertex index colours, the perpendicular-space (window) panel and
@@ -10,6 +10,13 @@ filled to p with the random number dropped on it, a Boltzmann curve, the twelve 
 flip, named mismatches. Movie mode (10,000 to 100,000 attempts/s), live curves in sweeps, and
 on the 11- and 29-tile cells a histogram of visited tilings against the exact Boltzmann
 weights. Lesson: `docs/lab/lesson-L3.md`.
+L4: the **annealing console** (button "Annealing console (L4)" at the top, or `anneal.html`):
+a plan of temperatures built from M6's schedules, a damage brush (a disc or painted strokes
+heated while the rest stays cold), runs A and B side by side, energy against temperature and
+against sweeps building up, healing times, the phason field, perpendicular space, diffraction
+peaks against |Q⊥|² and the phase map of a chosen spot. Every move is made by M6's annealing
+runner on M5's compiled sampler (periodic cells of 11 to 1,364 tiles); a saved run is a script
+that the engine makes again exactly. Lesson: `docs/lab/lesson-L4.md`.
 
 ## Start
 
@@ -60,8 +67,11 @@ stretch of 12,000 attempts.
 
 - Engine: `src/lab/session.py`, `src/lab/panels.py`, `src/lab/microscope.py`, `src/lab/histogram.py`.
   Formats and requests: `docs/lab/design.md` (L1), `docs/lab/design-L3.md` (format 3, movie, histogram).
+  Annealing console: `src/lab/console.py`, run format `qlab-anneal/1`, `docs/lab/design-L4.md`.
 - Acceptance checks: `node lab-studio/tools/check-lab.cjs` (L1), `check-l2.cjs` (L2) and
-  `check-l3.cjs` (L3; `--only 3` runs one part, `--shots DIR` saves screenshots), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`.
+  `check-l3.cjs` (L3; `--only 3` runs one part, `--shots DIR` saves screenshots) and `check-l4.cjs`
+  (L4, the acceptance test against `tools/l4_scripted.py`, an M6-only script), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`.
 - `tools/record_demo.py` records the demonstration run; `tools/build_preview.py RUN OUT.html`
-  makes a one-file page that replays a run anywhere.
+  makes a one-file page that replays a run anywhere. For L4: `tools/record_anneal_demo.py DIR`
+  and `tools/build_preview_l4.py A.json [B.json] OUT.html`.
 - `app/geometry.js` is a copy of the learning studio's camera; the learning studio is untouched.
