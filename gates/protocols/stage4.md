@@ -364,5 +364,8 @@ Per gate:
   discrepancy (42 of 42; in the requote 8 of 102 numbers move by more than 2 errors (corrected 15:10 UTC from 5), none by
   3). Class of finding 2: S3 for M7's values (they stand), with the amendment that the error bars
   of M7's part 4 (equilibrium near walls, production part p3) were not certified by their runs and that the long-run values are quoted beside
-  them as the better estimates. D and E are records. KS on 16 against 16 chains has little
+  them as the better estimates. Added 15:50 UTC, after the exact burn-in table
+  G24c: at beta 4 M7's burn-in was 0.3 to 4.3 times of x where 5 are needed, so the beta-4
+  numbers of part 4 are superseded by the long runs (S1 for those; beta 2 and 3 stand, S3).
+  This rests on G24c, not on line C. D and E are records. KS on 16 against 16 chains has little
   power (12.6% at a shift of one chain SD): on record.
