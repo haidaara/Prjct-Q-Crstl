@@ -56,11 +56,11 @@ def _windows_commands():
     on the PATH and builds for the processor type of this Python, then the compiler of the
     Python package ``ziglang`` (Clang; ``pip install ziglang`` needs no administrator).
 
-    ``-static`` puts the compiler's own support code into the library, so it loads without the
-    compiler's folder on the PATH. The processor type is named and contraction of a*b+c is
+    ``-static`` puts GCC's own support code into the library, so it loads without the compiler's
+    folder on the PATH; ziglang does so by itself (with ``-static`` it makes no DLL). The processor type is named and contraction of a*b+c is
     off, so the arithmetic does not depend on the computer the library was built on."""
     cpu = {"win-amd64": "x86_64", "win-arm64": "aarch64", "win32": "i686"}.get(sysconfig.get_platform())
-    flags = ["-O2", "-ffp-contract=off", "-shared", "-static"]
+    flags = ["-O2", "-ffp-contract=off", "-shared"]
     commands = []
     for name in ("gcc", "cc"):
         path = shutil.which(name)
@@ -68,7 +68,7 @@ def _windows_commands():
             continue
         machine = subprocess.run([path, "-dumpmachine"], capture_output=True, text=True).stdout.strip()
         if cpu and machine.startswith(cpu) and "mingw" in machine:
-            commands.append([path, *flags])
+            commands.append([path, *flags, "-static"])
     if cpu and importlib.util.find_spec("ziglang") is not None:
         target = {"i686": "x86"}.get(cpu, cpu) + "-windows-gnu"
         commands.append([sys.executable, "-m", "ziglang", "cc", "-target", target, *flags])
