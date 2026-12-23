@@ -1,0 +1,1873 @@
+{
+ "rows": [
+  {
+   "name": "energy at beta 1, common slope of the 76 and 199 families",
+   "parameters": [
+    0.16487321276318928,
+    0.16080665819818693,
+    -1.3999066461730554
+   ],
+   "error": [
+    9.365995074023996e-05,
+    9.100309117525273e-05,
+    0.021363144928114416
+   ],
+   "chi2": 0.9051820891898552,
+   "dof": 2,
+   "p": 0.6359781671606988,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "error": [
+    9.696434607854561e-05,
+    0.02317769877450732
+   ],
+   "parameters": [
+    0.16486829687724877,
+    -1.3981457618792297
+   ],
+   "chi2": 0.8668172537233987,
+   "dof": 1,
+   "p": 0.35183793687495124,
+   "factor": 1.0,
+   "name": "energy at beta 1, 76-tile family in 1/N",
+   "flags": []
+  },
+  {
+   "error": [
+    2.3452375824702564e-05,
+    0.11313873628541801
+   ],
+   "parameters": [
+    0.16015772042079818,
+    1.425155864813185
+   ],
+   "chi2": 5.676902399221325,
+   "dof": 3,
+   "p": 0.12843253366883145,
+   "factor": 1.0,
+   "name": "energy at beta 1 to zero strain, quadratic",
+   "flags": []
+  },
+  {
+   "error": [
+    2.673477961497697e-05,
+    0.005448148577318314
+   ],
+   "parameters": [
+    0.16003718224556232,
+    0.06430052718336603
+   ],
+   "chi2": 25.055948773264795,
+   "dof": 3,
+   "p": 1.5030132729206222e-05,
+   "factor": 2.8899797446386364,
+   "name": "energy at beta 1 to zero strain, linear",
+   "flags": []
+  },
+  {
+   "error": [
+    3.614385815446911e-05,
+    0.06081095016692573
+   ],
+   "parameters": [
+    0.16010273897662108,
+    -1.2556870014191017
+   ],
+   "chi2": 2.9502415296135496,
+   "dof": 1,
+   "p": 0.0858647244159716,
+   "factor": 1.0,
+   "name": "energy at beta 1 in 1/N, three largest cells",
+   "flags": []
+  },
+  {
+   "error": [
+    4.0102669710680104e-05,
+    0.04108506856736623
+   ],
+   "parameters": [
+    0.383934228135525,
+    -0.9950755262781144
+   ],
+   "chi2": 1.2042743410204135,
+   "dof": 2,
+   "p": 0.5476399845052795,
+   "factor": 1.0,
+   "name": "energy at beta 0.0 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    3.608330586760757e-05,
+    0.026442647820732912
+   ],
+   "parameters": [
+    0.3839246280229542,
+    -0.9778247905933649
+   ],
+   "chi2": 1.5052423232432692,
+   "dof": 3,
+   "p": 0.6810609344786568,
+   "factor": 1.0,
+   "name": "energy at beta 0.0 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    4.2585744325199863e-05,
+    0.03761769421318532
+   ],
+   "parameters": [
+    0.31748058679934754,
+    -1.1600475456322172
+   ],
+   "chi2": 0.3248981175756929,
+   "dof": 2,
+   "p": 0.8500593921783018,
+   "factor": 1.0,
+   "name": "energy at beta 0.25 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    3.805978523092819e-05,
+    0.024570977009848803
+   ],
+   "parameters": [
+    0.31747361467890606,
+    -1.1496525171724727
+   ],
+   "chi2": 0.4580780650052328,
+   "dof": 3,
+   "p": 0.9280000806560187,
+   "factor": 1.0,
+   "name": "energy at beta 0.25 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    3.189047609856788e-05,
+    0.03416959829409156
+   ],
+   "parameters": [
+    0.25743749039014724,
+    -1.2259761145138128
+   ],
+   "chi2": 1.0553567761737013,
+   "dof": 2,
+   "p": 0.5899730694719978,
+   "factor": 1.0,
+   "name": "energy at beta 0.5 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.90936686623643e-05,
+    0.022957180470498804
+   ],
+   "parameters": [
+    0.25742371840002815,
+    -1.1992874737922807
+   ],
+   "chi2": 2.1673801133532304,
+   "dof": 3,
+   "p": 0.5384020171605964,
+   "factor": 1.0,
+   "name": "energy at beta 0.5 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    3.0689774371626396e-05,
+    0.03515937158444518
+   ],
+   "parameters": [
+    0.20474238197645084,
+    -1.261282827240798
+   ],
+   "chi2": 0.8659062077870724,
+   "dof": 2,
+   "p": 0.6485909074800308,
+   "factor": 1.0,
+   "name": "energy at beta 0.75 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.7657301127500447e-05,
+    0.02345603035778384
+   ],
+   "parameters": [
+    0.2047081714425129,
+    -1.1939211914937877
+   ],
+   "chi2": 7.480506933350339,
+   "dof": 3,
+   "p": 0.05806143328038245,
+   "factor": 1.0,
+   "name": "energy at beta 0.75 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.8894462771421496e-05,
+    0.03418751347983197
+   ],
+   "parameters": [
+    0.1601060588541684,
+    -1.26337612533829
+   ],
+   "chi2": 2.9736176816289297,
+   "dof": 2,
+   "p": 0.2260930043218432,
+   "factor": 1.0,
+   "name": "energy at beta 1.0 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.5001249127585857e-05,
+    0.01758326528949025
+   ],
+   "parameters": [
+    0.16002166852002844,
+    -1.0925660678517934
+   ],
+   "chi2": 36.91448714141004,
+   "dof": 3,
+   "p": 4.79711052796548e-08,
+   "factor": 3.5078239760764336,
+   "name": "energy at beta 1.0 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.7481331251313336e-05,
+    0.03223045864148676
+   ],
+   "parameters": [
+    0.12307879988332185,
+    -1.2887034007245823
+   ],
+   "chi2": 1.8165129598740404,
+   "dof": 2,
+   "p": 0.40322664525888496,
+   "factor": 1.0,
+   "name": "energy at beta 1.25 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.3846794739116003e-05,
+    0.01646692298296119
+   ],
+   "parameters": [
+    0.12291488325836432,
+    -0.956196698842157
+   ],
+   "chi2": 145.84273284628284,
+   "dof": 3,
+   "p": 2.077223353996436e-31,
+   "factor": 6.972391575499349,
+   "name": "energy at beta 1.25 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.6219042935683055e-05,
+    0.03398154498391049
+   ],
+   "parameters": [
+    0.09286356042420132,
+    -1.2538084025562029
+   ],
+   "chi2": 9.18771448927816,
+   "dof": 2,
+   "p": 0.010113771746640432,
+   "factor": 2.1433285433267297,
+   "name": "energy at beta 1.5 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.286807711061136e-05,
+    0.017864802094218753
+   ],
+   "parameters": [
+    0.09265290347870145,
+    -0.7790149435631204
+   ],
+   "chi2": 278.9703630440191,
+   "dof": 3,
+   "p": 3.536901327778622e-60,
+   "factor": 9.643138545861147,
+   "name": "energy at beta 1.5 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.370293337534993e-05,
+    0.02727186908552082
+   ],
+   "parameters": [
+    0.06867051962871903,
+    -1.1183372784816665
+   ],
+   "chi2": 62.694884012269654,
+   "dof": 2,
+   "p": 2.4320859281586182e-14,
+   "factor": 5.598878638275242,
+   "name": "energy at beta 1.75 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    2.0865393817152487e-05,
+    0.013292323399551144
+   ],
+   "parameters": [
+    0.06834640167989922,
+    -0.4320010895576595
+   ],
+   "chi2": 893.3828234511693,
+   "dof": 3,
+   "p": 2.411731438113088e-193,
+   "factor": 17.256716793287275,
+   "name": "energy at beta 1.75 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.209156084144719e-05,
+    0.021591623410076463
+   ],
+   "parameters": [
+    0.049696590123560355,
+    -0.8496963614226143
+   ],
+   "chi2": 125.96763703363541,
+   "dof": 2,
+   "p": 4.430728808050172e-28,
+   "factor": 7.936234530104167,
+   "name": "energy at beta 2.0 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.991191846902329e-05,
+    0.009901325449249829
+   ],
+   "parameters": [
+    0.04928685946866158,
+    -0.02805431044233032
+   ],
+   "chi2": 1959.6597099042237,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 25.55816705676305,
+   "name": "energy at beta 2.0 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    2.0234619670065826e-05,
+    0.01840173186542076
+   ],
+   "parameters": [
+    0.03522781864109741,
+    -0.5578962385564816
+   ],
+   "chi2": 480.9804056214134,
+   "dof": 2,
+   "p": 3.601073349520948e-105,
+   "factor": 15.50774654199335,
+   "name": "energy at beta 2.25 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.8071251828233217e-05,
+    0.008128487074385708
+   ],
+   "parameters": [
+    0.034715556099519235,
+    0.371110740629383
+   ],
+   "chi2": 3647.553247316494,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 34.86905623097407,
+   "name": "energy at beta 2.25 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    1.751731229846933e-05,
+    0.01066531417526536
+   ],
+   "parameters": [
+    0.024331225683037885,
+    0.00957298684247565
+   ],
+   "chi2": 1116.630086905049,
+   "dof": 2,
+   "p": 3.3640114474353196e-243,
+   "factor": 23.628691107476193,
+   "name": "energy at beta 2.5 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.6400232312368407e-05,
+    0.007281205245034473
+   ],
+   "parameters": [
+    0.023925571195337718,
+    0.5231602331874531
+   ],
+   "chi2": 5459.770736599391,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 42.66056233650072,
+   "name": "energy at beta 2.5 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    1.254943390217778e-05,
+    0.010541040035858382
+   ],
+   "parameters": [
+    0.010871541467488003,
+    0.8554731667159294
+   ],
+   "chi2": 1539.932756213484,
+   "dof": 2,
+   "p": 0.0,
+   "factor": 27.748268019945712,
+   "name": "energy at beta 3.0 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.127498969942372e-05,
+    0.005565757335688275
+   ],
+   "parameters": [
+    0.01058976797167295,
+    1.3132375561420986
+   ],
+   "chi2": 4154.8445977607425,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 37.214892170387664,
+   "name": "energy at beta 3.0 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    1.4656236893475942e-05,
+    0.008969689887035554
+   ],
+   "parameters": [
+    0.004379764183222536,
+    1.5108908445890343
+   ],
+   "chi2": 473.1071372812372,
+   "dof": 2,
+   "p": 1.8453997815153072e-103,
+   "factor": 15.380298067352875,
+   "name": "energy at beta 3.5 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.2869122634705766e-05,
+    0.0037278279274727813
+   ],
+   "parameters": [
+    0.00417614848725558,
+    1.7477394317010586
+   ],
+   "chi2": 1315.9317039287967,
+   "dof": 3,
+   "p": 5.1398163369254065e-285,
+   "factor": 20.943827284180866,
+   "name": "energy at beta 3.5 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    1.1612265942232398e-05,
+    0.004922787348586831
+   ],
+   "parameters": [
+    0.0015274672117041026,
+    1.8483377621898818
+   ],
+   "chi2": 32.89063122883281,
+   "dof": 1,
+   "p": 9.749197192537792e-09,
+   "factor": 5.735035416528202,
+   "name": "energy at beta 4.0 in 1/N, from 199 tiles on (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.727276367521486e-06,
+    0.002491091077178334
+   ],
+   "parameters": [
+    0.0014277473370613622,
+    1.9150971110081418
+   ],
+   "chi2": 280.102543885512,
+   "dof": 2,
+   "p": 1.5014311149216603e-61,
+   "factor": 11.834326002893278,
+   "name": "energy at beta 4.0 in 1/N, with 76 tiles",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0027980984878394595,
+    0.0004634271449640858
+   ],
+   "parameters": [
+    -0.47739846090419585,
+    0.20618898796735197
+   ],
+   "chi2": 49.09688580401996,
+   "dof": 3,
+   "p": 1.2439523551023868e-10,
+   "factor": 4.045445414455618,
+   "name": "width at beta 0.0 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0027980984878394595,
+    0.0004634271449640858
+   ],
+   "parameters": [
+    0.3345801282466449,
+    0.20939529933348625
+   ],
+   "chi2": 4.951821198228321,
+   "dof": 3,
+   "p": 0.17535921834377166,
+   "factor": 1.0,
+   "name": "width at beta 0.0 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.007964349764123337,
+    0.0011209839503298702
+   ],
+   "parameters": [
+    -0.4994606372095032,
+    0.2093597309584701
+   ],
+   "chi2": 1.6274480068358528,
+   "dof": 1,
+   "p": 0.20205638871076292,
+   "factor": 1.0,
+   "name": "width at beta 0.0 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002092591873311337,
+    0.00035072665488363033
+   ],
+   "parameters": [
+    -0.38457309692278585,
+    0.15875026291104719
+   ],
+   "chi2": 47.06890004267114,
+   "dof": 3,
+   "p": 3.360272928386855e-10,
+   "factor": 3.961014181690978,
+   "name": "width at beta 0.25 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002092591873311337,
+    0.00035072665488363033
+   ],
+   "parameters": [
+    0.4263529442901907,
+    0.16209694917626302
+   ],
+   "chi2": 2.312967065898493,
+   "dof": 3,
+   "p": 0.5100413140692114,
+   "factor": 1.0,
+   "name": "width at beta 0.25 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.006826036030029417,
+    0.0009501113955947153
+   ],
+   "parameters": [
+    -0.39220013602466297,
+    0.15992183509399413
+   ],
+   "chi2": 0.03982750098274866,
+   "dof": 1,
+   "p": 0.8418182324959388,
+   "factor": 1.0,
+   "name": "width at beta 0.25 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0018033540246363694,
+    0.00028513669452462896
+   ],
+   "parameters": [
+    -0.2974092754225864,
+    0.11846950241375324
+   ],
+   "chi2": 28.742285287369683,
+   "dof": 3,
+   "p": 2.5367814711078157e-06,
+   "factor": 3.095280562801466,
+   "name": "width at beta 0.5 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0018033540246363694,
+    0.00028513669452462896
+   ],
+   "parameters": [
+    0.517450701992566,
+    0.12121992623897435
+   ],
+   "chi2": 5.832237880696543,
+   "dof": 3,
+   "p": 0.12006367819984391,
+   "factor": 1.0,
+   "name": "width at beta 0.5 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.004050306262600265,
+    0.0005681374427394263
+   ],
+   "parameters": [
+    -0.30255488090057087,
+    0.1192231734334261
+   ],
+   "chi2": 0.1040137512152447,
+   "dof": 1,
+   "p": 0.7470651289157363,
+   "factor": 1.0,
+   "name": "width at beta 0.5 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0015581366629235914,
+    0.00025038694746724156
+   ],
+   "parameters": [
+    -0.2228110037188423,
+    0.08592695908579125
+   ],
+   "chi2": 44.78280107688613,
+   "dof": 3,
+   "p": 1.0290252797922046e-09,
+   "factor": 3.863625287079745,
+   "name": "width at beta 0.75 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0015581366629235914,
+    0.00025038694746724156
+   ],
+   "parameters": [
+    0.5925591434508898,
+    0.08866926465485472
+   ],
+   "chi2": 8.034662672504147,
+   "dof": 3,
+   "p": 0.045300738364677816,
+   "factor": 1.6365270822185363,
+   "name": "width at beta 0.75 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0038982426020578937,
+    0.000553743084080424
+   ],
+   "parameters": [
+    -0.22775630892866597,
+    0.08667841079401167
+   ],
+   "chi2": 0.04226003099750884,
+   "dof": 1,
+   "p": 0.8371249018657672,
+   "factor": 1.0,
+   "name": "width at beta 0.75 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0010065072152166115,
+    0.00015142261254187068
+   ],
+   "parameters": [
+    -0.1651101181052268,
+    0.06164721771250056
+   ],
+   "chi2": 96.365847071165,
+   "dof": 3,
+   "p": 9.392093452757902e-21,
+   "factor": 5.667622872397357,
+   "name": "width at beta 1.0 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0010065072152166115,
+    0.00015142261254187068
+   ],
+   "parameters": [
+    0.6499315574177017,
+    0.06432514001396122
+   ],
+   "chi2": 15.3635592484259,
+   "dof": 3,
+   "p": 0.001530902087640819,
+   "factor": 2.26300384801749,
+   "name": "width at beta 1.0 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002340617849950015,
+    0.0003194084516132522
+   ],
+   "parameters": [
+    -0.17132047664657132,
+    0.06251209254112772
+   ],
+   "chi2": 1.7461332640425105,
+   "dof": 1,
+   "p": 0.18636357427486405,
+   "factor": 1.0,
+   "name": "width at beta 1.0 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00068343517395795,
+    0.00010578814652899443
+   ],
+   "parameters": [
+    -0.11462472043747138,
+    0.04270271695700029
+   ],
+   "chi2": 186.28386037994926,
+   "dof": 3,
+   "p": 3.8753794413236234e-40,
+   "factor": 7.880013967414636,
+   "name": "width at beta 1.25 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00068343517395795,
+    0.00010578814652899443
+   ],
+   "parameters": [
+    0.6967654261519034,
+    0.04585654699278306
+   ],
+   "chi2": 24.548385569598288,
+   "dof": 3,
+   "p": 1.9189161028727416e-05,
+   "factor": 2.860558545086273,
+   "name": "width at beta 1.25 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0019409033307700504,
+    0.00026283386075564766
+   ],
+   "parameters": [
+    -0.12171296380634895,
+    0.043685025351226814
+   ],
+   "chi2": 0.0020041795234916077,
+   "dof": 1,
+   "p": 0.9642921810701066,
+   "factor": 1.0,
+   "name": "width at beta 1.25 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.000641184403648433,
+    9.446572295297854e-05
+   ],
+   "parameters": [
+    -0.08542006553368174,
+    0.03007563711495138
+   ],
+   "chi2": 344.35432699238027,
+   "dof": 3,
+   "p": 2.4894680351394888e-74,
+   "factor": 10.713765708849841,
+   "name": "width at beta 1.5 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.000641184403648433,
+    9.446572295297854e-05
+   ],
+   "parameters": [
+    0.7319578792575508,
+    0.03241340481073466
+   ],
+   "chi2": 8.583585571400322,
+   "dof": 3,
+   "p": 0.03537162944054195,
+   "factor": 1.6915067810880255,
+   "name": "width at beta 1.5 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0018482912864206356,
+    0.0002436840102973591
+   ],
+   "parameters": [
+    -0.09126456603096737,
+    0.030881598542808093
+   ],
+   "chi2": 0.021466416880413137,
+   "dof": 1,
+   "p": 0.8835154645274815,
+   "factor": 1.0,
+   "name": "width at beta 1.5 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00041746824107228165,
+    6.223058643979423e-05
+   ],
+   "parameters": [
+    -0.05131150426053851,
+    0.0193723068882443
+   ],
+   "chi2": 568.2862456098751,
+   "dof": 3,
+   "p": 7.554322822332863e-123,
+   "factor": 13.763311684933427,
+   "name": "width at beta 1.75 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00041746824107228165,
+    6.223058643979423e-05
+   ],
+   "parameters": [
+    0.760385729345025,
+    0.022440092248840863
+   ],
+   "chi2": 3.4728417915711187,
+   "dof": 3,
+   "p": 0.324301569003531,
+   "factor": 1.0,
+   "name": "width at beta 1.75 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.001119573266501446,
+    0.0001493830895866232
+   ],
+   "parameters": [
+    -0.0651898867529956,
+    0.021215087839562465
+   ],
+   "chi2": 1.240096252164657,
+   "dof": 1,
+   "p": 0.26545250449167634,
+   "factor": 1.0,
+   "name": "width at beta 1.75 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00029485248953379394,
+    4.5182263585946955e-05
+   ],
+   "parameters": [
+    -0.033110671001703826,
+    0.012605135456832802
+   ],
+   "chi2": 1604.2297837160613,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 23.124516454159362,
+   "name": "width at beta 2.0 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00029485248953379394,
+    4.5182263585946955e-05
+   ],
+   "parameters": [
+    0.7810238340402642,
+    0.015382103028974482
+   ],
+   "chi2": 9.900866890992987,
+   "dof": 3,
+   "p": 0.01942787435832167,
+   "factor": 1.8166697453484297,
+   "name": "width at beta 2.0 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0009526994523273606,
+    0.00012598558658737165
+   ],
+   "parameters": [
+    -0.0452248904461918,
+    0.014242203345771809
+   ],
+   "chi2": 0.005423092144036714,
+   "dof": 1,
+   "p": 0.9412955317286096,
+   "factor": 1.0,
+   "name": "width at beta 2.0 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00023888151619918545,
+    3.5634503486733355e-05
+   ],
+   "parameters": [
+    -0.018106200891852865,
+    0.0076884067447897065
+   ],
+   "chi2": 2399.689035820654,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 28.282438814104264,
+   "name": "width at beta 2.25 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00023888151619918545,
+    3.5634503486733355e-05
+   ],
+   "parameters": [
+    0.7963793397879265,
+    0.010417877212936213
+   ],
+   "chi2": 5.948793702362792,
+   "dof": 3,
+   "p": 0.11412827447066151,
+   "factor": 1.0,
+   "name": "width at beta 2.25 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0005764088592972755,
+    7.77471527287627e-05
+   ],
+   "parameters": [
+    -0.03067915318286557,
+    0.009384897188219323
+   ],
+   "chi2": 3.37452085342926,
+   "dof": 1,
+   "p": 0.06621183000271375,
+   "factor": 1.0,
+   "name": "width at beta 2.25 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001872864944538687,
+    2.7975786163688056e-05
+   ],
+   "parameters": [
+    -0.014052765146153353,
+    0.0052133594926175005
+   ],
+   "chi2": 2850.5679666249457,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 30.82514107361579,
+   "name": "width at beta 2.5 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001872864944538687,
+    2.7975786163688056e-05
+   ],
+   "parameters": [
+    0.8080498777934229,
+    0.00693278142010648
+   ],
+   "chi2": 80.61568301331994,
+   "dof": 3,
+   "p": 2.264472611428345e-17,
+   "factor": 5.18381079301447,
+   "name": "width at beta 2.5 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0003473859682031883,
+    4.778301799617376e-05
+   ],
+   "parameters": [
+    -0.017999964978238997,
+    0.005769484518800487
+   ],
+   "chi2": 27.046160205437797,
+   "dof": 1,
+   "p": 1.986544418370254e-07,
+   "factor": 5.200592293714034,
+   "name": "width at beta 2.5 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00012021718389753421,
+    1.6512226886136337e-05
+   ],
+   "parameters": [
+    0.0014670847049936164,
+    0.0011153648574703608
+   ],
+   "chi2": 5493.257361385656,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 42.79118819486732,
+   "name": "width at beta 3.0 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00012021718389753421,
+    1.6512226886136337e-05
+   ],
+   "parameters": [
+    0.8212108195784047,
+    0.003107006706030015
+   ],
+   "chi2": 551.2872541805964,
+   "dof": 3,
+   "p": 3.655177489277502e-119,
+   "factor": 13.555899751038247,
+   "name": "width at beta 3.0 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00026126268250118193,
+    3.408630987263413e-05
+   ],
+   "parameters": [
+    -0.0044478529293674,
+    0.0018900065907395502
+   ],
+   "chi2": 104.66407196751256,
+   "dof": 1,
+   "p": 1.4470119413384598e-24,
+   "factor": 10.230546024895864,
+   "name": "width at beta 3.0 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    9.468329687077174e-05,
+    1.3175773947058558e-05
+   ],
+   "parameters": [
+    0.0055271444984957945,
+    -0.0002239644613973138
+   ],
+   "chi2": 7220.22858911598,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 49.05856564391849,
+   "name": "width at beta 3.5 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.468329687077174e-05,
+    1.3175773947058558e-05
+   ],
+   "parameters": [
+    0.8270293136552509,
+    0.0015502959203803545
+   ],
+   "chi2": 1369.715534575566,
+   "dof": 3,
+   "p": 1.0980516100834042e-296,
+   "factor": 21.367541853440276,
+   "name": "width at beta 3.5 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001913626030370071,
+    2.5275777992116023e-05
+   ],
+   "parameters": [
+    0.002731067440885724,
+    0.00015268683164629848
+   ],
+   "chi2": 117.38983769359386,
+   "dof": 1,
+   "p": 2.3584219730726965e-27,
+   "factor": 10.8346590944798,
+   "name": "width at beta 3.5 against ln N, three largest of 5 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    8.29998341032175e-05,
+    1.2719747339184762e-05
+   ],
+   "parameters": [
+    0.008002040737373848,
+    -0.0009039995204955351
+   ],
+   "chi2": 14116.812622963069,
+   "dof": 2,
+   "p": 0.0,
+   "factor": 84.01432206166717,
+   "name": "width at beta 4.0 against ln N, ideal width subtracted (exit test)",
+   "flags": []
+  },
+  {
+   "error": [
+    8.29998341032175e-05,
+    1.2719747339184762e-05
+   ],
+   "parameters": [
+    0.8278803475346588,
+    0.001213168055320929
+   ],
+   "chi2": 2092.0857524502353,
+   "dof": 2,
+   "p": 0.0,
+   "factor": 32.3425861091088,
+   "name": "width at beta 4.0 against ln N, nothing subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00010095799164040738,
+    1.5235614863697052e-05
+   ],
+   "parameters": [
+    0.0015156526582237296,
+    4.243234191917023e-05
+   ],
+   "chi2": 1381.024869612673,
+   "dof": 1,
+   "p": 2.7911635463950084e-302,
+   "factor": 37.16214296313754,
+   "name": "width at beta 4.0 against ln N, three largest of 4 cells, ideal width subtracted",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0027980984878394595,
+    0.0004634271449640858
+   ],
+   "parameters": [
+    -0.47739846090419585,
+    0.20618898796735197
+   ],
+   "chi2": 49.09688580401996,
+   "dof": 3,
+   "p": 1.2439523551023868e-10,
+   "factor": 4.045445414455618,
+   "name": "width at beta 0.0 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002798293624041739,
+    0.000463451489724016
+   ],
+   "parameters": [
+    -0.4921248587504198,
+    0.20819233742612836
+   ],
+   "chi2": 13.70614256258736,
+   "dof": 3,
+   "p": 0.003333697089311431,
+   "factor": 2.1374550726340704,
+   "name": "width at beta 0.0 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002092591873311337,
+    0.00035072665488363033
+   ],
+   "parameters": [
+    -0.38457309692278585,
+    0.15875026291104719
+   ],
+   "chi2": 47.06890004267114,
+   "dof": 3,
+   "p": 3.360272928386855e-10,
+   "factor": 3.961014181690978,
+   "name": "width at beta 0.25 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002092876624851557,
+    0.0003507615765507553
+   ],
+   "parameters": [
+    -0.4000174070729415,
+    0.16085263902351513
+   ],
+   "chi2": 6.083833444241998,
+   "dof": 3,
+   "p": 0.1076020231488319,
+   "factor": 1.0,
+   "name": "width at beta 0.25 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0018033540246363694,
+    0.00028513669452462896
+   ],
+   "parameters": [
+    -0.2974092754225864,
+    0.11846950241375324
+   ],
+   "chi2": 28.742285287369683,
+   "dof": 3,
+   "p": 2.5367814711078157e-06,
+   "factor": 3.095280562801466,
+   "name": "width at beta 0.5 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0018035823540963275,
+    0.00028516541889054225
+   ],
+   "parameters": [
+    -0.3103472054705061,
+    0.12018676135829981
+   ],
+   "chi2": 0.09492740542848226,
+   "dof": 3,
+   "p": 0.992439128106582,
+   "factor": 1.0,
+   "name": "width at beta 0.5 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0015581366629235914,
+    0.00025038694746724156
+   ],
+   "parameters": [
+    -0.2228110037188423,
+    0.08592695908579125
+   ],
+   "chi2": 44.78280107688613,
+   "dof": 3,
+   "p": 1.0290252797922046e-09,
+   "factor": 3.863625287079745,
+   "name": "width at beta 0.75 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0015584213353044421,
+    0.0002504240134296353
+   ],
+   "parameters": [
+    -0.23515282389020883,
+    0.08760022414783067
+   ],
+   "chi2": 0.4390028156578464,
+   "dof": 3,
+   "p": 0.9320726444522922,
+   "factor": 1.0,
+   "name": "width at beta 0.75 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0010065072152166115,
+    0.00015142261254187068
+   ],
+   "parameters": [
+    -0.1651101181052268,
+    0.06164721771250056
+   ],
+   "chi2": 96.365847071165,
+   "dof": 3,
+   "p": 9.392093452757902e-21,
+   "factor": 5.667622872397357,
+   "name": "width at beta 1.0 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0010069003302248794,
+    0.00015147286661726486
+   ],
+   "parameters": [
+    -0.17801087231505258,
+    0.0633322746591403
+   ],
+   "chi2": 5.7541305280368915,
+   "dof": 3,
+   "p": 0.12420466584799693,
+   "factor": 1.0,
+   "name": "width at beta 1.0 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00068343517395795,
+    0.00010578814652899443
+   ],
+   "parameters": [
+    -0.11462472043747138,
+    0.04270271695700029
+   ],
+   "chi2": 186.28386037994926,
+   "dof": 3,
+   "p": 3.8753794413236234e-40,
+   "factor": 7.880013967414636,
+   "name": "width at beta 1.25 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0006842344094787548,
+    0.00010588540010558298
+   ],
+   "parameters": [
+    -0.12998085045277574,
+    0.044709180045084965
+   ],
+   "chi2": 10.910966730776217,
+   "dof": 3,
+   "p": 0.012217183975649012,
+   "factor": 1.9070891196424824,
+   "name": "width at beta 1.25 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.000641184403648433,
+    9.446572295297854e-05
+   ],
+   "parameters": [
+    -0.08542006553368174,
+    0.03007563711495138
+   ],
+   "chi2": 344.35432699238027,
+   "dof": 3,
+   "p": 2.4894680351394888e-74,
+   "factor": 10.713765708849841,
+   "name": "width at beta 1.5 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0006417425319301827,
+    9.453542043198571e-05
+   ],
+   "parameters": [
+    -0.09657638106629592,
+    0.0315176162144033
+   ],
+   "chi2": 24.46807657061394,
+   "dof": 3,
+   "p": 1.994505738401079e-05,
+   "factor": 2.8558756141572377,
+   "name": "width at beta 1.5 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00041746824107228165,
+    6.223058643979423e-05
+   ],
+   "parameters": [
+    -0.05131150426053851,
+    0.0193723068882443
+   ],
+   "chi2": 568.2862456098751,
+   "dof": 3,
+   "p": 7.554322822332863e-123,
+   "factor": 13.763311684933427,
+   "name": "width at beta 1.75 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00041872062196352943,
+    6.238370531693958e-05
+   ],
+   "parameters": [
+    -0.06656809252721872,
+    0.021337658577143922
+   ],
+   "chi2": 55.46020844291397,
+   "dof": 3,
+   "p": 5.476823292771729e-12,
+   "factor": 4.299620465533904,
+   "name": "width at beta 1.75 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00029485248953379394,
+    4.5182263585946955e-05
+   ],
+   "parameters": [
+    -0.033110671001703826,
+    0.012605135456832802
+   ],
+   "chi2": 1604.2297837160613,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 23.124516454159362,
+   "name": "width at beta 2.0 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.000296342587784732,
+    4.536237665313464e-05
+   ],
+   "parameters": [
+    -0.04651692243562022,
+    0.014351488505211233
+   ],
+   "chi2": 125.80419638918849,
+   "dof": 3,
+   "p": 4.336759887070635e-27,
+   "factor": 6.475703215074753,
+   "name": "width at beta 2.0 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00023888151619918545,
+    3.5634503486733355e-05
+   ],
+   "parameters": [
+    -0.018106200891852865,
+    0.0076884067447897065
+   ],
+   "chi2": 2399.689035820654,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 28.282438814104264,
+   "name": "width at beta 2.25 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00024058772333458763,
+    3.5849804812356375e-05
+   ],
+   "parameters": [
+    -0.0314438362246824,
+    0.00941916802579193
+   ],
+   "chi2": 254.06642857982516,
+   "dof": 3,
+   "p": 8.63553229563171e-55,
+   "factor": 9.20265230934041,
+   "name": "width at beta 2.25 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001872864944538687,
+    2.7975786163688056e-05
+   ],
+   "parameters": [
+    -0.014052765146153353,
+    0.0052133594926175005
+   ],
+   "chi2": 2850.5679666249457,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 30.82514107361579,
+   "name": "width at beta 2.5 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00018882687445508306,
+    2.817023700875103e-05
+   ],
+   "parameters": [
+    -0.022201896271329388,
+    0.006253555585514409
+   ],
+   "chi2": 179.26223738960684,
+   "dof": 3,
+   "p": 1.272878454221753e-38,
+   "factor": 7.730076269343592,
+   "name": "width at beta 2.5 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00012021718389753421,
+    1.6512226886136337e-05
+   ],
+   "parameters": [
+    0.0014670847049936164,
+    0.0011153648574703608
+   ],
+   "chi2": 5493.257361385656,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 42.79118819486732,
+   "name": "width at beta 3.0 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00012263082796906664,
+    1.683119020374708e-05
+   ],
+   "parameters": [
+    -0.00833203895013047,
+    0.002355797669348323
+   ],
+   "chi2": 122.27749774579758,
+   "dof": 3,
+   "p": 2.4940272973633955e-26,
+   "factor": 6.38429055692689,
+   "name": "width at beta 3.0 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.468329687077174e-05,
+    1.3175773947058558e-05
+   ],
+   "parameters": [
+    0.0055271444984957945,
+    -0.0002239644613973138
+   ],
+   "chi2": 7220.22858911598,
+   "dof": 3,
+   "p": 0.0,
+   "factor": 49.05856564391849,
+   "name": "width at beta 3.5 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.760253011923768e-05,
+    1.3562929620740643e-05
+   ],
+   "parameters": [
+    -0.0030663484620055367,
+    0.0008649308004767673
+   ],
+   "chi2": 17.663453197489396,
+   "dof": 3,
+   "p": 0.0005160391686363148,
+   "factor": 2.426482584420598,
+   "name": "width at beta 3.5 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    8.29998341032175e-05,
+    1.2719747339184762e-05
+   ],
+   "parameters": [
+    0.008002040737373848,
+    -0.0009039995204955351
+   ],
+   "chi2": 14116.812622963069,
+   "dof": 2,
+   "p": 0.0,
+   "factor": 84.01432206166717,
+   "name": "width at beta 4.0 against ln N, ideal width subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.03532165322192e-05,
+    1.3873241645102698e-05
+   ],
+   "parameters": [
+    -0.0009236853570519492,
+    0.0002846234469308183
+   ],
+   "chi2": 8.81679194930824,
+   "dof": 2,
+   "p": 0.012174691189416704,
+   "factor": 2.09961805446946,
+   "name": "width at beta 4.0 against ln N, W0 subtracted (zero_temperature.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.002798293624041739,
+    0.000463451489724016
+   ],
+   "parameters": [
+    -0.4921248587504198,
+    0.20819233742612836
+   ],
+   "chi2": 13.70614256258736,
+   "dof": 3,
+   "p": 0.003333697089311431,
+   "factor": 2.1374550726340704,
+   "name": "width at beta 0 against ln N, W0 subtracted, for K (zero_temperature.py)",
+   "flags": []
+  }
+ ],
+ "judged": [
+  {
+   "script": "exit_test",
+   "name": "76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00229; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2",
+    "0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00229; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "199 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10",
+    "0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "304 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.16039(0.00015) against 0.1600: +0.00039, allowed 0.00226; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22",
+    "0.16039(0.00015) against 0.1600: +0.00039, allowed 0.00226; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "521 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.15760(0.00011) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46",
+    "0.15760(0.00011) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "684 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.16279(0.00009) against 0.1630: -0.00021, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.30, lowest energy seen 72",
+    "0.16279(0.00009) against 0.1630: -0.00021, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.30, lowest energy seen 72"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "796 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.15905(0.00009) against 0.1596: -0.00055, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84",
+    "0.15905(0.00009) against 0.1596: -0.00055, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "1364 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152",
+    "0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "3571 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474",
+    "0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "the two lines of equal strain are parallel within 3 standard errors (their p. 4540)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "difference +0.012(0.060)",
+    "difference +0.012(0.060)"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "the intercept is larger at larger strain (76 family above 199 family)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "+0.00407",
+    "+0.00407"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.16016(0.00002); spread between the three estimates 0.00012",
+    "0.16016(0.00002); spread between the three estimates 0.00012"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "largest difference -0.00062 at beta 3.0",
+    "largest difference -0.00062 at beta 3.0"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0248; 3.0: +0.0085 of 0.0267; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117",
+    "0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0248; 3.0: +0.0085 of 0.0267; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.3914(0.0000)",
+    "0.3914(0.0003)"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "every energy used here comes from chains with a plateau",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "72 of 72 points",
+    "72 of 72 points"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "0.2062(0.0005) against 0.2151(0.0093); K = 0.772",
+    "0.2062(0.0019) against 0.2151(0.0093); K = 0.772"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours)",
+   "formal": false,
+   "widened": false,
+   "details": [
+    "0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.036; 1.0: -0.020 of 0.036; 1.25: -0.042 of 0.045; 1.5: -0.043 of 0.054; 1.75: -0.095 of 0.073; 2.0: -0.114 of 0.102; 2.25: -0.238 of 0.142; 2.5: -0.228 of 0.181; 3.0: -0.650 of 0.600; 3.5: -1.346 of 0.801",
+    "0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.037; 1.0: -0.020 of 0.038; 1.25: -0.042 of 0.049; 1.5: -0.043 of 0.067; 1.75: -0.095 of 0.092; 2.0: -0.114 of 0.153; 2.25: -0.238 of 0.230; 2.5: -0.228 of 0.314; 3.0: -0.650 of 0.828; 3.5: -1.346 of 1.628"
+   ]
+  },
+  {
+   "script": "exit_test",
+   "name": "every width used here comes from chains with a plateau",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "14 of 14 temperatures",
+    "14 of 14 temperatures"
+   ]
+  },
+  {
+   "script": "zero_temperature",
+   "name": "every cold chain stayed in the lowest level",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "",
+    ""
+   ]
+  },
+  {
+   "script": "zero_temperature",
+   "name": "added 23 December 2026 by the acceptance gates: with the zero-temperature average subtracted, every point of Fig. 22 agrees within two combined errors",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "13 of 13",
+    "13 of 13"
+   ]
+  }
+ ],
+ "changed": []
+}

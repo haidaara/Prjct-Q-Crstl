@@ -1,0 +1,4705 @@
+{
+ "gate": "G25",
+ "title": "Does each analysis return the answer that was put in?",
+ "commit": "f9106b4b4a174f1bbc210c17256c298aba82f6e1",
+ "passed": false,
+ "lines_passed": 178,
+ "lines": [
+  {
+   "name": "A m2 K",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.020 (z -0.64), pull width 2.079; covers 0.472 of 0.683 (p 2.45e-43)"
+  },
+  {
+   "name": "B m2 K",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.020 (z -0.64), pull width 2.079; covers 0.472 of 0.683 (p 2.45e-43); REPEAT 4000 sets: mean pull -0.013 (z -0.82), pull width 1.967; covers 0.468 of 0.683 (p 2.51e-174)"
+  },
+  {
+   "name": "A m2 K of one wave",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.054 (z -1.72), pull width 1.725; covers 0.637 of 0.683 (p 0.00111)"
+  },
+  {
+   "name": "B m2 K of one wave",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.054 (z -1.72), pull width 1.725; covers 0.637 of 0.683 (p 0.00111)"
+  },
+  {
+   "name": "A m2 slope",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.009 (z +0.29), pull width 2.081; covers 0.472 of 0.683 (p 2.45e-43)"
+  },
+  {
+   "name": "B m2 slope",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.009 (z +0.29), pull width 2.081; covers 0.472 of 0.683 (p 2.45e-43); REPEAT 4000 sets: mean pull +0.002 (z +0.15), pull width 1.967; covers 0.467 of 0.683 (p 1.69e-175)"
+  },
+  {
+   "name": "A m5 K thermal beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.006 (z +0.18), pull width 1.019; covers 0.663 of 0.683 (p 0.093)"
+  },
+  {
+   "name": "B m5 K thermal beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.006 (z +0.18), pull width 1.019; covers 0.663 of 0.683 (p 0.093)"
+  },
+  {
+   "name": "A m5 K thermal beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.011 (z -0.35), pull width 0.961; covers 0.699 of 0.683 (p 0.869)"
+  },
+  {
+   "name": "B m5 K thermal beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.011 (z -0.35), pull width 0.961; covers 0.699 of 0.683 (p 0.869)"
+  },
+  {
+   "name": "A m5 K thermal beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.002 (z +0.06), pull width 0.989; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "B m5 K thermal beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.002 (z +0.06), pull width 0.989; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "A m5 entropy 29",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.026 (z -0.83), pull width 0.987; covers 0.682 of 0.683 (p 0.485)"
+  },
+  {
+   "name": "B m5 entropy 29",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.026 (z -0.83), pull width 0.987; covers 0.682 of 0.683 (p 0.485)"
+  },
+  {
+   "name": "A m5 inner rings",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.040 (z +1.27), pull width 1.006; covers 0.679 of 0.683 (p 0.404)"
+  },
+  {
+   "name": "B m5 inner rings",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.040 (z +1.27), pull width 1.006; covers 0.679 of 0.683 (p 0.404)"
+  },
+  {
+   "name": "A m5 slope W0 beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.042 (z +1.31), pull width 0.997; covers 0.695 of 0.683 (p 0.802)"
+  },
+  {
+   "name": "B m5 slope W0 beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.042 (z +1.31), pull width 0.997; covers 0.695 of 0.683 (p 0.802)"
+  },
+  {
+   "name": "A m5 slope W0 beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.009 (z +0.29), pull width 1.001; covers 0.680 of 0.683 (p 0.431)"
+  },
+  {
+   "name": "B m5 slope W0 beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.009 (z +0.29), pull width 1.001; covers 0.680 of 0.683 (p 0.431)"
+  },
+  {
+   "name": "A m5 slope W0 beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.025 (z -0.80), pull width 0.987; covers 0.686 of 0.683 (p 0.592)"
+  },
+  {
+   "name": "B m5 slope W0 beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.025 (z -0.80), pull width 0.987; covers 0.686 of 0.683 (p 0.592)"
+  },
+  {
+   "name": "A m5 slope W0 beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.040 (z +1.27), pull width 1.010; covers 0.692 of 0.683 (p 0.74)"
+  },
+  {
+   "name": "B m5 slope W0 beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.040 (z +1.27), pull width 1.010; covers 0.692 of 0.683 (p 0.74)"
+  },
+  {
+   "name": "A m5 slope W0 beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.17), pull width 1.015; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "B m5 slope W0 beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.17), pull width 1.015; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "A m5 slope W0 beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.84), pull width 0.992; covers 0.688 of 0.683 (p 0.644)"
+  },
+  {
+   "name": "B m5 slope W0 beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.84), pull width 0.992; covers 0.688 of 0.683 (p 0.644)"
+  },
+  {
+   "name": "A m5 slope W0 beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.058 (z -1.84), pull width 0.976; covers 0.708 of 0.683 (p 0.959)"
+  },
+  {
+   "name": "B m5 slope W0 beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.058 (z -1.84), pull width 0.976; covers 0.708 of 0.683 (p 0.959)"
+  },
+  {
+   "name": "A m5 slope W0 beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.015 (z -0.49), pull width 1.036; covers 0.665 of 0.683 (p 0.117)"
+  },
+  {
+   "name": "B m5 slope W0 beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.015 (z -0.49), pull width 1.036; covers 0.665 of 0.683 (p 0.117)"
+  },
+  {
+   "name": "A m5 slope W0 beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.037 (z -1.16), pull width 0.967; covers 0.710 of 0.683 (p 0.97)"
+  },
+  {
+   "name": "B m5 slope W0 beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.037 (z -1.16), pull width 0.967; covers 0.710 of 0.683 (p 0.97)"
+  },
+  {
+   "name": "A m5 slope W0 beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.37), pull width 0.978; covers 0.698 of 0.683 (p 0.854)"
+  },
+  {
+   "name": "B m5 slope W0 beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.37), pull width 0.978; covers 0.698 of 0.683 (p 0.854)"
+  },
+  {
+   "name": "A m5 slope W0 beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.019 (z +0.59), pull width 1.022; covers 0.676 of 0.683 (p 0.328)"
+  },
+  {
+   "name": "B m5 slope W0 beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.019 (z +0.59), pull width 1.022; covers 0.676 of 0.683 (p 0.328)"
+  },
+  {
+   "name": "A m5 slope W0 beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.17), pull width 0.961; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "B m5 slope W0 beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.17), pull width 0.961; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "A m5 slope W0 beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.65), pull width 0.980; covers 0.702 of 0.683 (p 0.908)"
+  },
+  {
+   "name": "B m5 slope W0 beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.65), pull width 0.980; covers 0.702 of 0.683 (p 0.908)"
+  },
+  {
+   "name": "A m5 slope W0 three largest beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.08), pull width 0.967; covers 0.713 of 0.683 (p 0.982)"
+  },
+  {
+   "name": "B m5 slope W0 three largest beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.08), pull width 0.967; covers 0.713 of 0.683 (p 0.982)"
+  },
+  {
+   "name": "A m5 slope W0 three largest beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.064 (z -2.02), pull width 1.007; covers 0.676 of 0.683 (p 0.328)"
+  },
+  {
+   "name": "B m5 slope W0 three largest beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.064 (z -2.02), pull width 1.007; covers 0.676 of 0.683 (p 0.328)"
+  },
+  {
+   "name": "A m5 slope W0 three largest beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.018 (z +0.56), pull width 1.019; covers 0.664 of 0.683 (p 0.105)"
+  },
+  {
+   "name": "B m5 slope W0 three largest beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.018 (z +0.56), pull width 1.019; covers 0.664 of 0.683 (p 0.105)"
+  },
+  {
+   "name": "A m5 point K of a wave",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.06), pull width 0.924; covers 0.725 of 0.683 (p 0.998)"
+  },
+  {
+   "name": "B m5 point K of a wave",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.06), pull width 0.924; covers 0.725 of 0.683 (p 0.998)"
+  },
+  {
+   "name": "A m5 point W2",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.038 (z -1.20), pull width 0.942; covers 0.723 of 0.683 (p 0.997)"
+  },
+  {
+   "name": "B m5 point W2",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.038 (z -1.20), pull width 0.942; covers 0.723 of 0.683 (p 0.997)"
+  },
+  {
+   "name": "A m5 point c",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.055 (z -1.75), pull width 0.979; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "B m5 point c",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.055 (z -1.75), pull width 0.979; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "A m5 point e",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.021 (z +0.67), pull width 0.925; covers 0.729 of 0.683 (p 0.999)"
+  },
+  {
+   "name": "B m5 point e",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.021 (z +0.67), pull width 0.925; covers 0.729 of 0.683 (p 0.999)"
+  },
+  {
+   "name": "A m5 point index",
+   "passed": true,
+   "detail": "948 sets: mean pull -0.059 (z -1.81), pull width 0.946; covers 0.694 of 0.683 (p 0.779)"
+  },
+  {
+   "name": "B m5 point index",
+   "passed": true,
+   "detail": "948 sets: mean pull -0.059 (z -1.81), pull width 0.946; covers 0.694 of 0.683 (p 0.779)"
+  },
+  {
+   "name": "A m5 K at beta 0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.35), pull width 0.972; covers 0.690 of 0.683 (p 0.694)"
+  },
+  {
+   "name": "B m5 K at beta 0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.35), pull width 0.972; covers 0.690 of 0.683 (p 0.694)"
+  },
+  {
+   "name": "A m5 common slope",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.039 (z +1.24), pull width 1.029; covers 0.663 of 0.683 (p 0.093)"
+  },
+  {
+   "name": "B m5 common slope",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.039 (z +1.24), pull width 1.029; covers 0.663 of 0.683 (p 0.093)"
+  },
+  {
+   "name": "A m5 e(inf) beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.048 (z +1.53), pull width 1.067; covers 0.645 of 0.683 (p 0.00574)"
+  },
+  {
+   "name": "B m5 e(inf) beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.048 (z +1.53), pull width 1.067; covers 0.645 of 0.683 (p 0.00574)"
+  },
+  {
+   "name": "A m5 e(inf) beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.39), pull width 1.031; covers 0.648 of 0.683 (p 0.00997)"
+  },
+  {
+   "name": "B m5 e(inf) beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.39), pull width 1.031; covers 0.648 of 0.683 (p 0.00997)"
+  },
+  {
+   "name": "A m5 e(inf) beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 0.962; covers 0.696 of 0.683 (p 0.82)"
+  },
+  {
+   "name": "B m5 e(inf) beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 0.962; covers 0.696 of 0.683 (p 0.82)"
+  },
+  {
+   "name": "A m5 e(inf) beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.85), pull width 0.977; covers 0.710 of 0.683 (p 0.97)"
+  },
+  {
+   "name": "B m5 e(inf) beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.85), pull width 0.977; covers 0.710 of 0.683 (p 0.97)"
+  },
+  {
+   "name": "A m5 e(inf) beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.86), pull width 1.027; covers 0.672 of 0.683 (p 0.237)"
+  },
+  {
+   "name": "B m5 e(inf) beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.027 (z +0.86), pull width 1.027; covers 0.672 of 0.683 (p 0.237)"
+  },
+  {
+   "name": "A m5 e(inf) beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.026 (z -0.81), pull width 0.965; covers 0.705 of 0.683 (p 0.938)"
+  },
+  {
+   "name": "B m5 e(inf) beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.026 (z -0.81), pull width 0.965; covers 0.705 of 0.683 (p 0.938)"
+  },
+  {
+   "name": "A m5 e(inf) beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.036 (z +1.13), pull width 0.999; covers 0.682 of 0.683 (p 0.485)"
+  },
+  {
+   "name": "B m5 e(inf) beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.036 (z +1.13), pull width 0.999; covers 0.682 of 0.683 (p 0.485)"
+  },
+  {
+   "name": "A m5 e(inf) beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.15), pull width 0.988; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "B m5 e(inf) beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.15), pull width 0.988; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "A m5 e(inf) beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.058 (z +1.83), pull width 1.002; covers 0.701 of 0.683 (p 0.896)"
+  },
+  {
+   "name": "B m5 e(inf) beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.058 (z +1.83), pull width 1.002; covers 0.701 of 0.683 (p 0.896)"
+  },
+  {
+   "name": "A m5 e(inf) beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.032 (z -1.02), pull width 0.995; covers 0.683 of 0.683 (p 0.512)"
+  },
+  {
+   "name": "B m5 e(inf) beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.032 (z -1.02), pull width 0.995; covers 0.683 of 0.683 (p 0.512)"
+  },
+  {
+   "name": "A m5 e(inf) beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.34), pull width 1.017; covers 0.673 of 0.683 (p 0.258)"
+  },
+  {
+   "name": "B m5 e(inf) beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.34), pull width 1.017; covers 0.673 of 0.683 (p 0.258)"
+  },
+  {
+   "name": "A m5 e(inf) beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.027 (z -0.84), pull width 1.033; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "B m5 e(inf) beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.027 (z -0.84), pull width 1.033; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "A m5 e(inf) beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.044 (z -1.38), pull width 0.967; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "B m5 e(inf) beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.044 (z -1.38), pull width 0.967; covers 0.706 of 0.683 (p 0.946)"
+  },
+  {
+   "name": "A m5 e(inf) beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.016 (z -0.51), pull width 1.021; covers 0.667 of 0.683 (p 0.146)"
+  },
+  {
+   "name": "B m5 e(inf) beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.016 (z -0.51), pull width 1.021; covers 0.667 of 0.683 (p 0.146)"
+  },
+  {
+   "name": "A m5 entropy",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.14), pull width 0.988; covers 0.693 of 0.683 (p 0.762)"
+  },
+  {
+   "name": "B m5 entropy",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.005 (z -0.14), pull width 0.988; covers 0.693 of 0.683 (p 0.762)"
+  },
+  {
+   "name": "A m5 slope ideal beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.013 (z -0.41), pull width 0.972; covers 0.690 of 0.683 (p 0.694)"
+  },
+  {
+   "name": "B m5 slope ideal beta 0.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.013 (z -0.41), pull width 0.972; covers 0.690 of 0.683 (p 0.694)"
+  },
+  {
+   "name": "A m5 slope ideal beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.053 (z -1.67), pull width 0.998; covers 0.699 of 0.683 (p 0.869)"
+  },
+  {
+   "name": "B m5 slope ideal beta 0.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.053 (z -1.67), pull width 0.998; covers 0.699 of 0.683 (p 0.869)"
+  },
+  {
+   "name": "A m5 slope ideal beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.034 (z -1.09), pull width 1.030; covers 0.668 of 0.683 (p 0.162)"
+  },
+  {
+   "name": "B m5 slope ideal beta 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.034 (z -1.09), pull width 1.030; covers 0.668 of 0.683 (p 0.162)"
+  },
+  {
+   "name": "A m5 slope ideal beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.006 (z -0.20), pull width 0.997; covers 0.668 of 0.683 (p 0.162)"
+  },
+  {
+   "name": "B m5 slope ideal beta 0.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.006 (z -0.20), pull width 0.997; covers 0.668 of 0.683 (p 0.162)"
+  },
+  {
+   "name": "A m5 slope ideal beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.024 (z -0.77), pull width 0.995; covers 0.689 of 0.683 (p 0.669)"
+  },
+  {
+   "name": "B m5 slope ideal beta 1.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.024 (z -0.77), pull width 0.995; covers 0.689 of 0.683 (p 0.669)"
+  },
+  {
+   "name": "A m5 slope ideal beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.015 (z -0.47), pull width 1.003; covers 0.675 of 0.683 (p 0.304)"
+  },
+  {
+   "name": "B m5 slope ideal beta 1.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.015 (z -0.47), pull width 1.003; covers 0.675 of 0.683 (p 0.304)"
+  },
+  {
+   "name": "A m5 slope ideal beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.062 (z +1.95), pull width 0.988; covers 0.704 of 0.683 (p 0.929)"
+  },
+  {
+   "name": "B m5 slope ideal beta 1.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.062 (z +1.95), pull width 0.988; covers 0.704 of 0.683 (p 0.929)"
+  },
+  {
+   "name": "A m5 slope ideal beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.056 (z -1.76), pull width 1.001; covers 0.657 of 0.683 (p 0.0422)"
+  },
+  {
+   "name": "B m5 slope ideal beta 1.75",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.056 (z -1.76), pull width 1.001; covers 0.657 of 0.683 (p 0.0422)"
+  },
+  {
+   "name": "A m5 slope ideal beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.007 (z +0.22), pull width 0.979; covers 0.694 of 0.683 (p 0.782)"
+  },
+  {
+   "name": "B m5 slope ideal beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.007 (z +0.22), pull width 0.979; covers 0.694 of 0.683 (p 0.782)"
+  },
+  {
+   "name": "A m5 slope ideal beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.39), pull width 1.005; covers 0.667 of 0.683 (p 0.146)"
+  },
+  {
+   "name": "B m5 slope ideal beta 2.25",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.012 (z +0.39), pull width 1.005; covers 0.667 of 0.683 (p 0.146)"
+  },
+  {
+   "name": "A m5 slope ideal beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.024 (z +0.76), pull width 1.019; covers 0.684 of 0.683 (p 0.539)"
+  },
+  {
+   "name": "B m5 slope ideal beta 2.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.024 (z +0.76), pull width 1.019; covers 0.684 of 0.683 (p 0.539)"
+  },
+  {
+   "name": "A m5 slope ideal beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.071 (z -2.26), pull width 1.006; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "B m5 slope ideal beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.071 (z -2.26), pull width 1.006; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "A m5 slope ideal beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.074 (z -2.33), pull width 0.998; covers 0.688 of 0.683 (p 0.644)"
+  },
+  {
+   "name": "B m5 slope ideal beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.074 (z -2.33), pull width 0.998; covers 0.688 of 0.683 (p 0.644)"
+  },
+  {
+   "name": "A m5 slope ideal beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.026 (z +0.83), pull width 0.980; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "B m5 slope ideal beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.026 (z +0.83), pull width 0.980; covers 0.685 of 0.683 (p 0.566)"
+  },
+  {
+   "name": "A m5 three cells",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.34), pull width 1.022; covers 0.678 of 0.683 (p 0.378)"
+  },
+  {
+   "name": "B m5 three cells",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.011 (z +0.34), pull width 1.022; covers 0.678 of 0.683 (p 0.378)"
+  },
+  {
+   "name": "A m5 zero strain",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 1.092; covers 0.656 of 0.683 (p 0.0366)"
+  },
+  {
+   "name": "B m5 zero strain",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 1.092; covers 0.656 of 0.683 (p 0.0366)"
+  },
+  {
+   "name": "A m6 exponent of moves",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.088 (z -2.79), pull width 0.948; covers 0.722 of 0.683 (p 0.997)"
+  },
+  {
+   "name": "B m6 exponent of moves",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.088 (z -2.79), pull width 0.948; covers 0.722 of 0.683 (p 0.997)"
+  },
+  {
+   "name": "A m6 exponent of sweeps",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.034 (z +1.07), pull width 1.017; covers 0.680 of 0.683 (p 0.431)"
+  },
+  {
+   "name": "B m6 exponent of sweeps",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.034 (z +1.07), pull width 1.017; covers 0.680 of 0.683 (p 0.431)"
+  },
+  {
+   "name": "A m6 slope of ln(odd time)",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.042 (z -1.32), pull width 0.977; covers 0.683 of 0.683 (p 0.512)"
+  },
+  {
+   "name": "B m6 slope of ln(odd time)",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.042 (z -1.32), pull width 0.977; covers 0.683 of 0.683 (p 0.512)"
+  },
+  {
+   "name": "A m6 odd time beta 3.0",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.160 (z +5.07), pull width 1.074; covers 0.655 of 0.683 (p 0.0315); REPEAT 4000 sets: mean pull +0.179 (z +11.34), pull width 1.054; covers 0.661 of 0.683 (p 0.00192)"
+  },
+  {
+   "name": "B m6 odd time beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.160 (z +5.07), pull width 1.074; covers 0.655 of 0.683 (p 0.0315)"
+  },
+  {
+   "name": "A m6 odd time beta 3.5",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.181 (z +5.73), pull width 1.034; covers 0.676 of 0.683 (p 0.328); REPEAT 4000 sets: mean pull +0.155 (z +9.77), pull width 1.048; covers 0.666 of 0.683 (p 0.0112)"
+  },
+  {
+   "name": "B m6 odd time beta 3.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.181 (z +5.73), pull width 1.034; covers 0.676 of 0.683 (p 0.328)"
+  },
+  {
+   "name": "A m6 odd time beta 4.0",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.240 (z +7.60), pull width 1.036; covers 0.649 of 0.683 (p 0.0119); REPEAT 4000 sets: mean pull +0.213 (z +13.50), pull width 1.046; covers 0.649 of 0.683 (p 2.92e-06)"
+  },
+  {
+   "name": "B m6 odd time beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.240 (z +7.60), pull width 1.036; covers 0.649 of 0.683 (p 0.0119)"
+  },
+  {
+   "name": "A m7 like for like pin_m beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.047 (z -1.49), pull width 1.032; covers 0.675 of 0.683 (p 0.304)"
+  },
+  {
+   "name": "B m7 like for like pin_m beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.047 (z -1.49), pull width 1.032; covers 0.675 of 0.683 (p 0.304)"
+  },
+  {
+   "name": "A m7 like for like pin_m beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.019 (z +0.61), pull width 0.990; covers 0.696 of 0.683 (p 0.82)"
+  },
+  {
+   "name": "B m7 like for like pin_m beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.019 (z +0.61), pull width 0.990; covers 0.696 of 0.683 (p 0.82)"
+  },
+  {
+   "name": "A m7 like for like pin_m beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.064 (z -2.01), pull width 1.014; covers 0.659 of 0.683 (p 0.0558)"
+  },
+  {
+   "name": "B m7 like for like pin_m beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.064 (z -2.01), pull width 1.014; covers 0.659 of 0.683 (p 0.0558)"
+  },
+  {
+   "name": "A m7 like for like pore_m beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.05), pull width 0.988; covers 0.684 of 0.683 (p 0.539)"
+  },
+  {
+   "name": "B m7 like for like pore_m beta 2.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.002 (z -0.05), pull width 0.988; covers 0.684 of 0.683 (p 0.539)"
+  },
+  {
+   "name": "A m7 like for like pore_m beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 1.006; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "B m7 like for like pore_m beta 3.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.021 (z -0.67), pull width 1.006; covers 0.677 of 0.683 (p 0.353)"
+  },
+  {
+   "name": "A m7 like for like pore_m beta 4.0",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.114 (z +3.62), pull width 1.021; covers 0.674 of 0.683 (p 0.281); REPEAT 4000 sets: mean pull +0.163 (z +10.31), pull width 1.009; covers 0.681 of 0.683 (p 0.412)"
+  },
+  {
+   "name": "B m7 like for like pore_m beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.114 (z +3.62), pull width 1.021; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "A run mean, healing sweeps of 76 tiles",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.057 (z -1.81), pull width 1.037; covers 0.666 of 0.683 (p 0.131)"
+  },
+  {
+   "name": "B run mean, healing sweeps of 76 tiles",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.057 (z -1.81), pull width 1.037; covers 0.666 of 0.683 (p 0.131)"
+  },
+  {
+   "name": "A run mean, mismatches left 199 tiles fast cooling",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.182 (z -5.76), pull width 1.155; covers 0.674 of 0.683 (p 0.281); REPEAT 4000 sets: mean pull -0.229 (z -14.49), pull width 1.218; covers 0.683 of 0.683 (p 0.533)"
+  },
+  {
+   "name": "B run mean, mismatches left 199 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.182 (z -5.76), pull width 1.155; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "A run mean, mismatches left 521 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.053 (z -1.67), pull width 1.011; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "B run mean, mismatches left 521 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.053 (z -1.67), pull width 1.011; covers 0.674 of 0.683 (p 0.281)"
+  },
+  {
+   "name": "A run mean, mismatches left M7 damage pin_m",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.269 (z -8.42), pull width 1.177; covers 0.636 of 0.683 (p 0.000885); REPEAT 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06)"
+  },
+  {
+   "name": "B run mean, mismatches left M7 damage pin_m",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.269 (z -8.42), pull width 1.177; covers 0.636 of 0.683 (p 0.000885); REPEAT 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06)"
+  },
+  {
+   "name": "A wilson 199 tiles stuck",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.004 (z +0.11), pull width 0.977; covers 0.954 of 0.95 (p 0.739)"
+  },
+  {
+   "name": "B wilson 199 tiles stuck",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.004 (z +0.11), pull width 0.977; covers 0.954 of 0.95 (p 0.739)"
+  },
+  {
+   "name": "A wilson 3,571 tiles fast cooling",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.249 (z -7.88), pull width 1.083; covers 0.941 of 0.95 (p 0.111); REPEAT 4000 sets: mean pull -0.237 (z -14.99), pull width 1.116; covers 0.933 of 0.95 (p 1.05e-06)"
+  },
+  {
+   "name": "B wilson 3,571 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.249 (z -7.88), pull width 1.083; covers 0.941 of 0.95 (p 0.111)"
+  },
+  {
+   "name": "A wilson 521 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.008 (z -0.26), pull width 0.979; covers 0.952 of 0.95 (p 0.634)"
+  },
+  {
+   "name": "B wilson 521 tiles fast cooling",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.008 (z -0.26), pull width 0.979; covers 0.952 of 0.95 (p 0.634)"
+  },
+  {
+   "name": "A wilson 76 tiles beta 4",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.139 (z +4.39), pull width 1.012; covers 0.956 of 0.95 (p 0.827); REPEAT 4000 sets: mean pull +0.117 (z +7.42), pull width 1.057; covers 0.947 of 0.95 (p 0.201)"
+  },
+  {
+   "name": "B wilson 76 tiles beta 4",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.139 (z +4.39), pull width 1.012; covers 0.956 of 0.95 (p 0.827)"
+  },
+  {
+   "name": "A wilson M7 damage pore_m",
+   "passed": false,
+   "detail": "1000 sets: mean pull +0.166 (z +5.25), pull width 1.070; covers 0.946 of 0.95 (p 0.3); REPEAT 4000 sets: mean pull +0.219 (z +13.83), pull width 1.064; covers 0.952 of 0.95 (p 0.729)"
+  },
+  {
+   "name": "B wilson M7 damage pore_m",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.166 (z +5.25), pull width 1.070; covers 0.946 of 0.95 (p 0.3)"
+  },
+  {
+   "name": "A kaplan_meier at the median",
+   "passed": true,
+   "detail": "1000 sets: mean pull +0.058 (z +1.84), pull width 1.016"
+  },
+  {
+   "name": "A m6 trap time 199 tiles beta 4.0",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.161 (z -5.08), pull width 1.040; covers 0.683 of 0.683 (p 0.512); REPEAT 4000 sets: mean pull -0.173 (z -10.94), pull width 1.071; covers 0.680 of 0.683 (p 0.335)"
+  },
+  {
+   "name": "B m6 trap time 199 tiles beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.161 (z -5.08), pull width 1.040; covers 0.683 of 0.683 (p 0.512)"
+  },
+  {
+   "name": "A m6 trap time 199 tiles beta 5.0",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.200 (z -6.31), pull width 1.093; covers 0.707 of 0.683 (p 0.953); REPEAT 4000 sets: mean pull -0.211 (z -13.36), pull width 1.081; covers 0.695 of 0.683 (p 0.947)"
+  },
+  {
+   "name": "B m6 trap time 199 tiles beta 5.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.200 (z -6.31), pull width 1.093; covers 0.707 of 0.683 (p 0.953)"
+  },
+  {
+   "name": "A m6 trap time 76 tiles beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.093 (z -2.94), pull width 1.019; covers 0.702 of 0.683 (p 0.908)"
+  },
+  {
+   "name": "B m6 trap time 76 tiles beta 4.0",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.093 (z -2.94), pull width 1.019; covers 0.702 of 0.683 (p 0.908)"
+  },
+  {
+   "name": "A quantile M6 3571 tiles beta 3.5, q 0.5",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.146 (z -4.63), pull width 1.111; covers 0.941 of 0.95 (p 0.111); REPEAT 4000 sets: mean pull -0.135 (z -8.51), pull width 1.075; covers 0.944 of 0.95 (p 0.0531)"
+  },
+  {
+   "name": "B quantile M6 3571 tiles beta 3.5, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.146 (z -4.63), pull width 1.111; covers 0.941 of 0.95 (p 0.111)"
+  },
+  {
+   "name": "A quantile M6 3571 tiles beta 4.0, q 0.5",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.151 (z -4.79), pull width 1.102; covers 0.947 of 0.95 (p 0.351); REPEAT 4000 sets: mean pull -0.123 (z -7.80), pull width 1.075; covers 0.948 of 0.95 (p 0.267)"
+  },
+  {
+   "name": "B quantile M6 3571 tiles beta 4.0, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.151 (z -4.79), pull width 1.102; covers 0.947 of 0.95 (p 0.351)"
+  },
+  {
+   "name": "A quantile M6 3571 tiles beta 4.0, q 0.9",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.314 (z -9.92), pull width 1.152; covers 0.928 of 0.95 (p 0.00154); REPEAT 4000 sets: mean pull -0.289 (z -18.30), pull width 1.134; covers 0.928 of 0.95 (p 1.08e-09)"
+  },
+  {
+   "name": "B quantile M6 3571 tiles beta 4.0, q 0.9",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.314 (z -9.92), pull width 1.152; covers 0.928 of 0.95 (p 0.00154)"
+  },
+  {
+   "name": "A quantile M6 521 tiles beta 3.5, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.103 (z -3.24), pull width 1.015; covers 0.961 of 0.95 (p 0.957)"
+  },
+  {
+   "name": "B quantile M6 521 tiles beta 3.5, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.103 (z -3.24), pull width 1.015; covers 0.961 of 0.95 (p 0.957)"
+  },
+  {
+   "name": "A quantile M6 521 tiles beta 3.5, q 0.9",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.248 (z -7.84), pull width 1.106; covers 0.942 of 0.95 (p 0.139); REPEAT 4000 sets: mean pull -0.208 (z -13.17), pull width 1.103; covers 0.934 of 0.95 (p 6.93e-06)"
+  },
+  {
+   "name": "B quantile M6 521 tiles beta 3.5, q 0.9",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.248 (z -7.84), pull width 1.106; covers 0.942 of 0.95 (p 0.139)"
+  },
+  {
+   "name": "A quantile M6 76 tiles beta 3.0, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.035 (z -1.11), pull width 1.043; covers 0.951 of 0.95 (p 0.578)"
+  },
+  {
+   "name": "B quantile M6 76 tiles beta 3.0, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.035 (z -1.11), pull width 1.043; covers 0.951 of 0.95 (p 0.578)"
+  },
+  {
+   "name": "A quantile M6 76 tiles beta 3.0, q 0.9",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.234 (z -7.40), pull width 1.059; covers 0.939 of 0.95 (p 0.0671); REPEAT 4000 sets: mean pull -0.205 (z -12.99), pull width 1.107; covers 0.935 of 0.95 (p 3.01e-05)"
+  },
+  {
+   "name": "B quantile M6 76 tiles beta 3.0, q 0.9",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.234 (z -7.40), pull width 1.059; covers 0.939 of 0.95 (p 0.0671)"
+  },
+  {
+   "name": "A quantile M7 clean, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.095 (z -3.00), pull width 1.091; covers 0.945 of 0.95 (p 0.253)"
+  },
+  {
+   "name": "B quantile M7 clean, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.095 (z -3.00), pull width 1.091; covers 0.945 of 0.95 (p 0.253)"
+  },
+  {
+   "name": "A quantile, runs cut at 1.5 medians, q 0.5",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.320 (z -9.39), pull width 1.015; covers 0.943 of 0.95 (p 0.172); REPEAT 4000 sets: mean pull -0.324 (z -19.09), pull width 1.004; covers 0.950 of 0.95 (p 0.481)"
+  },
+  {
+   "name": "B quantile, runs cut at 1.5 medians, q 0.5",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.320 (z -9.39), pull width 1.015; covers 0.943 of 0.95 (p 0.172)"
+  },
+  {
+   "name": "A blocking, tau 20",
+   "passed": true,
+   "detail": "612 sets: mean pull -0.045 (z -1.12), pull width 1.069; covers 0.675 of 0.683 (p 0.346)"
+  },
+  {
+   "name": "B blocking, tau 20",
+   "passed": true,
+   "detail": "612 sets: mean pull -0.045 (z -1.12), pull width 1.069; covers 0.675 of 0.683 (p 0.346)"
+  },
+  {
+   "name": "A blocking, tau 4",
+   "passed": true,
+   "detail": "967 sets: mean pull +0.001 (z +0.02), pull width 0.974; covers 0.693 of 0.683 (p 0.755)"
+  },
+  {
+   "name": "B blocking, tau 4",
+   "passed": true,
+   "detail": "967 sets: mean pull +0.001 (z +0.02), pull width 0.974; covers 0.693 of 0.683 (p 0.755)"
+  },
+  {
+   "name": "A tau_int, tau 20",
+   "passed": false,
+   "detail": "1000 sets: mean pull -0.107 (z -3.40), pull width 0.913; covers 0.743 of 0.683 (p 1); REPEAT 4000 sets: mean pull -0.081 (z -5.10), pull width 0.897; covers 0.746 of 0.683 (p 1)"
+  },
+  {
+   "name": "B tau_int, tau 20",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.107 (z -3.40), pull width 0.913; covers 0.743 of 0.683 (p 1)"
+  },
+  {
+   "name": "A tau_int, tau 4",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.092 (z -2.90), pull width 0.902; covers 0.738 of 0.683 (p 1)"
+  },
+  {
+   "name": "B tau_int, tau 4",
+   "passed": true,
+   "detail": "1000 sets: mean pull -0.092 (z -2.90), pull width 0.902; covers 0.738 of 0.683 (p 1)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S1",
+   "text": "G25 B m2 K: 4000 sets: mean pull -0.013 (z -0.82), pull width 1.967; covers 0.468 of 0.683 (p 2.51e-174) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 B m2 slope: 4000 sets: mean pull +0.002 (z +0.15), pull width 1.967; covers 0.467 of 0.683 (p 1.69e-175) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m6 odd time beta 3.0: 4000 sets: mean pull +0.179 (z +11.34), pull width 1.054; covers 0.661 of 0.683 (p 0.00192) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m6 odd time beta 3.5: 4000 sets: mean pull +0.155 (z +9.77), pull width 1.048; covers 0.666 of 0.683 (p 0.0112) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m6 odd time beta 4.0: 4000 sets: mean pull +0.213 (z +13.50), pull width 1.046; covers 0.649 of 0.683 (p 2.92e-06) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m7 like for like pore_m beta 4.0: 4000 sets: mean pull +0.163 (z +10.31), pull width 1.009; covers 0.681 of 0.683 (p 0.412) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A run mean, mismatches left 199 tiles fast cooling: 4000 sets: mean pull -0.229 (z -14.49), pull width 1.218; covers 0.683 of 0.683 (p 0.533) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A run mean, mismatches left M7 damage pin_m: 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 B run mean, mismatches left M7 damage pin_m: 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A wilson 3,571 tiles fast cooling: 4000 sets: mean pull -0.237 (z -14.99), pull width 1.116; covers 0.933 of 0.95 (p 1.05e-06) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A wilson 76 tiles beta 4: 4000 sets: mean pull +0.117 (z +7.42), pull width 1.057; covers 0.947 of 0.95 (p 0.201) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A wilson M7 damage pore_m: 4000 sets: mean pull +0.219 (z +13.83), pull width 1.064; covers 0.952 of 0.95 (p 0.729) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m6 trap time 199 tiles beta 4.0: 4000 sets: mean pull -0.173 (z -10.94), pull width 1.071; covers 0.680 of 0.683 (p 0.335) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A m6 trap time 199 tiles beta 5.0: 4000 sets: mean pull -0.211 (z -13.36), pull width 1.081; covers 0.695 of 0.683 (p 0.947) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile M6 3571 tiles beta 3.5, q 0.5: 4000 sets: mean pull -0.135 (z -8.51), pull width 1.075; covers 0.944 of 0.95 (p 0.0531) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile M6 3571 tiles beta 4.0, q 0.5: 4000 sets: mean pull -0.123 (z -7.80), pull width 1.075; covers 0.948 of 0.95 (p 0.267) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile M6 3571 tiles beta 4.0, q 0.9: 4000 sets: mean pull -0.289 (z -18.30), pull width 1.134; covers 0.928 of 0.95 (p 1.08e-09) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile M6 521 tiles beta 3.5, q 0.9: 4000 sets: mean pull -0.208 (z -13.17), pull width 1.103; covers 0.934 of 0.95 (p 6.93e-06) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile M6 76 tiles beta 3.0, q 0.9: 4000 sets: mean pull -0.205 (z -12.99), pull width 1.107; covers 0.935 of 0.95 (p 3.01e-05) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A quantile, runs cut at 1.5 medians, q 0.5: 4000 sets: mean pull -0.324 (z -19.09), pull width 1.004; covers 0.950 of 0.95 (p 0.481) (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G25 A tau_int, tau 20: 4000 sets: mean pull -0.081 (z -5.10), pull width 0.897; covers 0.746 of 0.683 (p 1) (for the gates thread to weigh)"
+  }
+ ],
+ "seconds": 7436.8,
+ "table": [
+  {
+   "entry": "m2 K",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.020295405994640973,
+    "z": -0.6417970898090055,
+    "pull_width": 2.0791972614118435,
+    "A": 0.521004939463683,
+    "covered": 0.472,
+    "asked": 0.683,
+    "B": 2.445539396285944e-43
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.012953040456304476,
+    "z": -0.8192222093245775,
+    "pull_width": 1.9667032901878623,
+    "A": 0.4126596457973412,
+    "covered": 0.4675,
+    "asked": 0.683,
+    "B": 2.507841656920853e-174
+   }
+  },
+  {
+   "entry": "m2 K of one wave",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05425078258392381,
+    "z": -1.7155603781179405,
+    "pull_width": 1.724908495747467,
+    "A": 0.08624253563147831,
+    "covered": 0.637,
+    "asked": 0.683,
+    "B": 0.001106898004261766
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.022570628122183963,
+    "z": 1.4274918617350105,
+    "pull_width": 1.6137563611293142,
+    "A": 0.15343816930612042,
+    "covered": 0.62025,
+    "asked": 0.683,
+    "B": 2.608413896113682e-17
+   }
+  },
+  {
+   "entry": "m2 slope",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.009058336613141808,
+    "z": 0.2864497551002364,
+    "pull_width": 2.0807963581178517,
+    "A": 0.7745336713578249,
+    "covered": 0.472,
+    "asked": 0.683,
+    "B": 2.445539396285944e-43
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.0024089779021855234,
+    "z": 0.15235714007841136,
+    "pull_width": 1.9665292334092077,
+    "A": 0.8789052596259852,
+    "covered": 0.46675,
+    "asked": 0.683,
+    "B": 1.685727631243121e-175
+   }
+  },
+  {
+   "entry": "m5 K thermal beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.0057137796098800635,
+    "z": 0.1806855761544932,
+    "pull_width": 1.0187083200958003,
+    "A": 0.8566143809987596,
+    "covered": 0.663,
+    "asked": 0.683,
+    "B": 0.09304048580558472
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 K thermal beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.011222859176805596,
+    "z": -0.3548979685802802,
+    "pull_width": 0.9608765961081143,
+    "A": 0.7226660303871428,
+    "covered": 0.699,
+    "asked": 0.683,
+    "B": 0.8691729579549192
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 K thermal beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.0018095614629357248,
+    "z": 0.05722335788943253,
+    "pull_width": 0.9886093884323948,
+    "A": 0.9543672717386569,
+    "covered": 0.677,
+    "asked": 0.683,
+    "B": 0.3529666514191628
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 entropy 29",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.02610069744233548,
+    "z": -0.8253765243671144,
+    "pull_width": 0.9866206744688376,
+    "A": 0.40915785854853903,
+    "covered": 0.682,
+    "asked": 0.683,
+    "B": 0.48479595944535303
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 inner rings",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.04002703767608628,
+    "z": 1.265766070458057,
+    "pull_width": 1.0055478433979501,
+    "A": 0.2055968458660711,
+    "covered": 0.679,
+    "asked": 0.683,
+    "B": 0.40448512840667256
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 0.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.041563693926039584,
+    "z": 1.3143594077639114,
+    "pull_width": 0.9974608227981578,
+    "A": 0.1887252838773149,
+    "covered": 0.695,
+    "asked": 0.683,
+    "B": 0.8018782792806372
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 0.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.009114440210374048,
+    "z": 0.2882239066220623,
+    "pull_width": 1.0013816653173793,
+    "A": 0.7731753500666173,
+    "covered": 0.68,
+    "asked": 0.683,
+    "B": 0.43096642235997096
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.025205851922354344,
+    "z": -0.7970790243957334,
+    "pull_width": 0.9873239679755446,
+    "A": 0.4254051375553526,
+    "covered": 0.686,
+    "asked": 0.683,
+    "B": 0.5924795932274609
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 0.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.04001571739911843,
+    "z": 1.2654080918684334,
+    "pull_width": 1.0102632231198956,
+    "A": 0.20572507599086265,
+    "covered": 0.692,
+    "asked": 0.683,
+    "B": 0.7399460309705602
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 1.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.005492278575887413,
+    "z": -0.17368109843950166,
+    "pull_width": 1.0148349862627457,
+    "A": 0.8621160930061247,
+    "covered": 0.677,
+    "asked": 0.683,
+    "B": 0.3529666514191628
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 1.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.026551295600076026,
+    "z": 0.839625689246474,
+    "pull_width": 0.9924918047613351,
+    "A": 0.4011182909196113,
+    "covered": 0.688,
+    "asked": 0.683,
+    "B": 0.6443780290222473
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 1.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05827439103750854,
+    "z": -1.8427980493782967,
+    "pull_width": 0.9755590411020372,
+    "A": 0.06535850172966216,
+    "covered": 0.708,
+    "asked": 0.683,
+    "B": 0.9592295106781582
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 1.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.015455844969052767,
+    "z": -0.488756732646614,
+    "pull_width": 1.0362364442862229,
+    "A": 0.6250139333787766,
+    "covered": 0.665,
+    "asked": 0.683,
+    "B": 0.11747753041581029
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.03672469407193255,
+    "z": -1.1613367964019041,
+    "pull_width": 0.9668996091971661,
+    "A": 0.24550496104078068,
+    "covered": 0.71,
+    "asked": 0.683,
+    "B": 0.9699410482972581
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 2.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.011677646567540684,
+    "z": 0.3692796086387586,
+    "pull_width": 0.977831550221037,
+    "A": 0.7119193230760853,
+    "covered": 0.698,
+    "asked": 0.683,
+    "B": 0.8540338184797546
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 2.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.018596608292531538,
+    "z": 0.5880763895837451,
+    "pull_width": 1.021910193781153,
+    "A": 0.5564810200174555,
+    "covered": 0.676,
+    "asked": 0.683,
+    "B": 0.32814104692451296
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.005219647538988203,
+    "z": -0.16505974806495255,
+    "pull_width": 0.9610245089721436,
+    "A": 0.8688969547684526,
+    "covered": 0.706,
+    "asked": 0.683,
+    "B": 0.9456297118185085
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.020652498232566725,
+    "z": -0.6530893378751269,
+    "pull_width": 0.9797601010038761,
+    "A": 0.5136986855471811,
+    "covered": 0.702,
+    "asked": 0.683,
+    "B": 0.908000140260665
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 2.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.00239895877483347,
+    "z": -0.07586173741320787,
+    "pull_width": 0.9667104925068947,
+    "A": 0.9395290982228423,
+    "covered": 0.713,
+    "asked": 0.683,
+    "B": 0.9815758063677829
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.06381574903658895,
+    "z": -2.01803117545317,
+    "pull_width": 1.0073185961331526,
+    "A": 0.04358801460277631,
+    "covered": 0.676,
+    "asked": 0.683,
+    "B": 0.32814104692451296
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.017720231360558395,
+    "z": 0.5603629176450894,
+    "pull_width": 1.0194061363808784,
+    "A": 0.5752319197873978,
+    "covered": 0.664,
+    "asked": 0.683,
+    "B": 0.10474053824579747
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 point K of a wave",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.002038863704199848,
+    "z": -0.0644745314391933,
+    "pull_width": 0.9237817898749927,
+    "A": 0.9485923858751248,
+    "covered": 0.725,
+    "asked": 0.683,
+    "B": 0.9982595433688092
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 point W2",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.038071331400537554,
+    "z": -1.2039212078078685,
+    "pull_width": 0.9420327622733008,
+    "A": 0.228620033904755,
+    "covered": 0.723,
+    "asked": 0.683,
+    "B": 0.9973004002075675
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 point c",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05547897243293903,
+    "z": -1.7543991513378046,
+    "pull_width": 0.9792093551720005,
+    "A": 0.07936213666112342,
+    "covered": 0.706,
+    "asked": 0.683,
+    "B": 0.9456297118185085
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 point e",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.02125023524612694,
+    "z": 0.6719914419214993,
+    "pull_width": 0.9251597329780755,
+    "A": 0.5015891445740659,
+    "covered": 0.729,
+    "asked": 0.683,
+    "B": 0.9993161896931253
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 point index",
+   "first": {
+    "sets": 948,
+    "pulls": 948,
+    "mean_pull": -0.05888901501947791,
+    "z": -1.8131697254493722,
+    "pull_width": 0.9460898077179283,
+    "A": 0.06980564769023036,
+    "covered": 0.6940928270042194,
+    "asked": 0.683,
+    "B": 0.7785049681289008
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 K at beta 0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.0110444186745634,
+    "z": 0.34925518444118303,
+    "pull_width": 0.972063271097182,
+    "A": 0.7268977401583933,
+    "covered": 0.69,
+    "asked": 0.683,
+    "B": 0.6937830451020659
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 common slope",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.03919251133206285,
+    "z": 1.2393760303127839,
+    "pull_width": 1.0286086163259873,
+    "A": 0.2152062739558321,
+    "covered": 0.663,
+    "asked": 0.683,
+    "B": 0.09304048580558472
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 0.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.0484814136946955,
+    "z": 1.533116914601169,
+    "pull_width": 1.0669959038103198,
+    "A": 0.12524705079397416,
+    "covered": 0.645,
+    "asked": 0.683,
+    "B": 0.005743956725896804
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 0.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.012406943513309792,
+    "z": 0.3923420030311054,
+    "pull_width": 1.030936408915014,
+    "A": 0.6948055324554474,
+    "covered": 0.648,
+    "asked": 0.683,
+    "B": 0.00997371748938156
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.021187061925731863,
+    "z": -0.6699937261234591,
+    "pull_width": 0.9624901453904012,
+    "A": 0.5028617896339377,
+    "covered": 0.696,
+    "asked": 0.683,
+    "B": 0.820382000945834
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 0.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.026905007657130418,
+    "z": 0.8508110466080271,
+    "pull_width": 0.9772204420853705,
+    "A": 0.39487432429001107,
+    "covered": 0.71,
+    "asked": 0.683,
+    "B": 0.9699410482972581
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 1.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.02725178142909501,
+    "z": 0.8617769961301865,
+    "pull_width": 1.027217305408233,
+    "A": 0.3888102459988018,
+    "covered": 0.672,
+    "asked": 0.683,
+    "B": 0.23711866758521197
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 1.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.025735002609589937,
+    "z": -0.813812238366812,
+    "pull_width": 0.9645412041646262,
+    "A": 0.4157525229562482,
+    "covered": 0.705,
+    "asked": 0.683,
+    "B": 0.937605512883889
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 1.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.03561439966184891,
+    "z": 1.1262262043097309,
+    "pull_width": 0.998983110556542,
+    "A": 0.26006978452104945,
+    "covered": 0.682,
+    "asked": 0.683,
+    "B": 0.48479595944535303
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 1.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.004596449811384576,
+    "z": -0.14535250554626605,
+    "pull_width": 0.9879775421631554,
+    "A": 0.8844325614211177,
+    "covered": 0.685,
+    "asked": 0.683,
+    "B": 0.5658656300427294
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.057720277130711845,
+    "z": 1.8252754290917785,
+    "pull_width": 1.002250495053347,
+    "A": 0.06795947611896944,
+    "covered": 0.701,
+    "asked": 0.683,
+    "B": 0.8961317646336839
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 2.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.03234660651094449,
+    "z": -1.022889511518168,
+    "pull_width": 0.9945013475556856,
+    "A": 0.3063600891302204,
+    "covered": 0.683,
+    "asked": 0.683,
+    "B": 0.511900316992477
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 2.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.010783012451393993,
+    "z": 0.340988793843607,
+    "pull_width": 1.017091939791182,
+    "A": 0.7331120179496361,
+    "covered": 0.673,
+    "asked": 0.683,
+    "B": 0.2584864462490233
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.02665095395516306,
+    "z": -0.8427771631458826,
+    "pull_width": 1.0333471548994433,
+    "A": 0.39935308234741007,
+    "covered": 0.674,
+    "asked": 0.683,
+    "B": 0.2808226145860584
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.04353955002962077,
+    "z": -1.3768414639245325,
+    "pull_width": 0.9671965761985403,
+    "A": 0.16856126818748193,
+    "covered": 0.706,
+    "asked": 0.683,
+    "B": 0.9456297118185085
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 e(inf) beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.016266460488988322,
+    "z": -0.5143906461433938,
+    "pull_width": 1.0206356827740648,
+    "A": 0.606978897673035,
+    "covered": 0.667,
+    "asked": 0.683,
+    "B": 0.14617429650535158
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 entropy",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.0045651574967043715,
+    "z": -0.14436295566978435,
+    "pull_width": 0.988200133397073,
+    "A": 0.8852138674347008,
+    "covered": 0.693,
+    "asked": 0.683,
+    "B": 0.7616215066001808
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 0.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.013035200746888055,
+    "z": -0.4122092411769427,
+    "pull_width": 0.9720799146043823,
+    "A": 0.6801860643063096,
+    "covered": 0.69,
+    "asked": 0.683,
+    "B": 0.6937830451020659
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 0.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05292474972337942,
+    "z": -1.6736275372024534,
+    "pull_width": 0.9979802996017663,
+    "A": 0.09420382308279227,
+    "covered": 0.699,
+    "asked": 0.683,
+    "B": 0.8691729579549192
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.034438162012916725,
+    "z": -1.0890303039070586,
+    "pull_width": 1.0301973601435666,
+    "A": 0.276140522435952,
+    "covered": 0.668,
+    "asked": 0.683,
+    "B": 0.16217025203252658
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 0.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.0062756007977901405,
+    "z": -0.1984519220698662,
+    "pull_width": 0.9965154023364059,
+    "A": 0.8426914972163039,
+    "covered": 0.668,
+    "asked": 0.683,
+    "B": 0.16217025203252658
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 1.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.02434807866011733,
+    "z": -0.7699538521491148,
+    "pull_width": 0.9951439260406154,
+    "A": 0.4413272675927081,
+    "covered": 0.689,
+    "asked": 0.683,
+    "B": 0.6694424720658282
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 1.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.014935962401538841,
+    "z": -0.47231660235501133,
+    "pull_width": 1.0033685416595806,
+    "A": 0.6367008216959402,
+    "covered": 0.675,
+    "asked": 0.683,
+    "B": 0.3040651736214017
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 1.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.061803178584226286,
+    "z": 1.9543881096429558,
+    "pull_width": 0.9880205603944612,
+    "A": 0.050655335809616175,
+    "covered": 0.704,
+    "asked": 0.683,
+    "B": 0.9286925329103639
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 1.75",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.055698426987465695,
+    "z": -1.7613389136898232,
+    "pull_width": 1.001361891437649,
+    "A": 0.07818105745202938,
+    "covered": 0.657,
+    "asked": 0.683,
+    "B": 0.042248702235213556
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.007076981529036417,
+    "z": 0.22379380590696119,
+    "pull_width": 0.9792168155788616,
+    "A": 0.8229177499111955,
+    "covered": 0.694,
+    "asked": 0.683,
+    "B": 0.7822804917068389
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 2.25",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.012485983590631388,
+    "z": 0.39484146973882606,
+    "pull_width": 1.0050190355240145,
+    "A": 0.692959887857407,
+    "covered": 0.667,
+    "asked": 0.683,
+    "B": 0.14617429650535158
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 2.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.023928252624605604,
+    "z": 0.7566777872165569,
+    "pull_width": 1.0187519729916985,
+    "A": 0.4492429257805842,
+    "covered": 0.684,
+    "asked": 0.683,
+    "B": 0.5389650482858761
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.07142809494214089,
+    "z": -2.2587546894391815,
+    "pull_width": 1.0059321174967013,
+    "A": 0.023898648465850932,
+    "covered": 0.685,
+    "asked": 0.683,
+    "B": 0.5658656300427294
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.07373421730498657,
+    "z": -2.3316806817355973,
+    "pull_width": 0.9982407609910653,
+    "A": 0.019717495836906657,
+    "covered": 0.688,
+    "asked": 0.683,
+    "B": 0.6443780290222473
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 slope ideal beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.026304952325697774,
+    "z": 0.8318356309134832,
+    "pull_width": 0.9798268935557356,
+    "A": 0.40550172899328807,
+    "covered": 0.685,
+    "asked": 0.683,
+    "B": 0.5658656300427294
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 three cells",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.01068050781278356,
+    "z": 0.3377473125561929,
+    "pull_width": 1.0218719570675734,
+    "A": 0.7355536173951538,
+    "covered": 0.678,
+    "asked": 0.683,
+    "B": 0.37844868608206933
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m5 zero strain",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.021244543483370452,
+    "z": -0.671811452579381,
+    "pull_width": 1.0917032320673608,
+    "A": 0.501703736862159,
+    "covered": 0.656,
+    "asked": 0.683,
+    "B": 0.036550285628412144
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m6 exponent of moves",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.08816415517481821,
+    "z": -2.78799538336946,
+    "pull_width": 0.9479317985166525,
+    "A": 0.005303529958340337,
+    "covered": 0.722,
+    "asked": 0.683,
+    "B": 0.9966611719956898
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m6 exponent of sweeps",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.03396581571208756,
+    "z": 1.074093402357306,
+    "pull_width": 1.0174940452231513,
+    "A": 0.2827808212844006,
+    "covered": 0.68,
+    "asked": 0.683,
+    "B": 0.43096642235997096
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m6 slope of ln(odd time)",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.04162164918738169,
+    "z": -1.316192114046225,
+    "pull_width": 0.9770285421302308,
+    "A": 0.18810956986985655,
+    "covered": 0.683,
+    "asked": 0.683,
+    "B": 0.511900316992477
+   },
+   "repeat": null
+  },
+  {
+   "entry": "m6 odd time beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.16044723785272813,
+    "z": 5.073787158974045,
+    "pull_width": 1.0739772583299172,
+    "A": 3.8997523938045056e-07,
+    "covered": 0.655,
+    "asked": 0.683,
+    "B": 0.03149902610186254
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.17937545927717347,
+    "z": 11.34470015309297,
+    "pull_width": 1.054112705178718,
+    "A": 7.879587353380256e-30,
+    "covered": 0.6615,
+    "asked": 0.683,
+    "B": 0.001922594895734455
+   }
+  },
+  {
+   "entry": "m6 odd time beta 3.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.18112244112362136,
+    "z": 5.727594493203904,
+    "pull_width": 1.0335856432640123,
+    "A": 1.0186470030460218e-08,
+    "covered": 0.676,
+    "asked": 0.683,
+    "B": 0.32814104692451296
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.15453076603925586,
+    "z": 9.773383785092905,
+    "pull_width": 1.0475380892258048,
+    "A": 1.46476429950117e-22,
+    "covered": 0.666,
+    "asked": 0.683,
+    "B": 0.011151483793147897
+   }
+  },
+  {
+   "entry": "m6 odd time beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.2401952108990813,
+    "z": 7.5956394950559725,
+    "pull_width": 1.0359405821376508,
+    "A": 3.0627609706987006e-14,
+    "covered": 0.649,
+    "asked": 0.683,
+    "B": 0.011893460529686204
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.21338101691466985,
+    "z": 13.495400457865431,
+    "pull_width": 1.046201786625238,
+    "A": 1.6644828518989785e-41,
+    "covered": 0.64925,
+    "asked": 0.683,
+    "B": 2.922510174312776e-06
+   }
+  },
+  {
+   "entry": "m7 like for like pin_m beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.04718817547871623,
+    "z": -1.4922211314044966,
+    "pull_width": 1.0319232517909398,
+    "A": 0.13564118442917636,
+    "covered": 0.675,
+    "asked": 0.683,
+    "B": 0.3040651736214017
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.019486090235916725,
+    "z": -1.2324085567412928,
+    "pull_width": 1.0360504919024693,
+    "A": 0.21779650614716517,
+    "covered": 0.67125,
+    "asked": 0.683,
+    "B": 0.057389107500866614
+   }
+  },
+  {
+   "entry": "m7 like for like pin_m beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.01940603285816744,
+    "z": 0.6136726417987641,
+    "pull_width": 0.9903670228357481,
+    "A": 0.5394316704229664,
+    "covered": 0.696,
+    "asked": 0.683,
+    "B": 0.820382000945834
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.0003823004859831454,
+    "z": 0.024178805725920308,
+    "pull_width": 1.0099936851214923,
+    "A": 0.9807099837686164,
+    "covered": 0.68625,
+    "asked": 0.683,
+    "B": 0.6761974086844653
+   }
+  },
+  {
+   "entry": "m7 like for like pin_m beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.06370301934445381,
+    "z": -2.014466349582404,
+    "pull_width": 1.0143921365143589,
+    "A": 0.043960594394846154,
+    "covered": 0.659,
+    "asked": 0.683,
+    "B": 0.05580501771063763
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.009016643140618742,
+    "z": -0.5702625834657821,
+    "pull_width": 1.025642194897446,
+    "A": 0.5684996145471546,
+    "covered": 0.676,
+    "asked": 0.683,
+    "B": 0.17496385764533348
+   }
+  },
+  {
+   "entry": "m7 like for like pore_m beta 2.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.0017259731332965782,
+    "z": -0.054580062814745894,
+    "pull_width": 0.9875143751587651,
+    "A": 0.9564730226474003,
+    "covered": 0.684,
+    "asked": 0.683,
+    "B": 0.5389650482858761
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.0028778973468624705,
+    "z": 0.1820142097648208,
+    "pull_width": 1.005210152336607,
+    "A": 0.8555715743928228,
+    "covered": 0.682,
+    "asked": 0.683,
+    "B": 0.45185634962796983
+   }
+  },
+  {
+   "entry": "m7 like for like pore_m beta 3.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.02131684574056946,
+    "z": -0.6740978507065828,
+    "pull_width": 1.0058655899846838,
+    "A": 0.5002491058687425,
+    "covered": 0.677,
+    "asked": 0.683,
+    "B": 0.3529666514191628
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.03251181851477638,
+    "z": -2.056227947614521,
+    "pull_width": 1.0450551373925983,
+    "A": 0.039760549623040986,
+    "covered": 0.66625,
+    "asked": 0.683,
+    "B": 0.012177162978599164
+   }
+  },
+  {
+   "entry": "m7 like for like pore_m beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.11433707476860386,
+    "z": 3.6156557726975764,
+    "pull_width": 1.020904656684309,
+    "A": 0.00029958825823156335,
+    "covered": 0.674,
+    "asked": 0.683,
+    "B": 0.2808226145860584
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.16295591482019495,
+    "z": 10.306236980564076,
+    "pull_width": 1.008995492381274,
+    "A": 6.603658119552234e-25,
+    "covered": 0.68125,
+    "asked": 0.683,
+    "B": 0.4118299650556231
+   }
+  },
+  {
+   "entry": "run mean, healing sweeps of 76 tiles",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05736647654296451,
+    "z": -1.8140872721439003,
+    "pull_width": 1.0369993862918085,
+    "A": 0.06966429077104229,
+    "covered": 0.666,
+    "asked": 0.683,
+    "B": 0.1312813381358002
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.08716454032346445,
+    "z": -5.51276957247475,
+    "pull_width": 1.0208926596979115,
+    "A": 3.532305678613078e-08,
+    "covered": 0.67175,
+    "asked": 0.683,
+    "B": 0.0655808783301332
+   }
+  },
+  {
+   "entry": "run mean, mismatches left 199 tiles fast cooling",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.18203050731113676,
+    "z": -5.756310067391246,
+    "pull_width": 1.1547217506210647,
+    "A": 8.597241068297494e-09,
+    "covered": 0.674,
+    "asked": 0.683,
+    "B": 0.2808226145860584
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.22912518629712547,
+    "z": -14.491149160186358,
+    "pull_width": 1.2176072977367791,
+    "A": 1.378176593701616e-47,
+    "covered": 0.6835,
+    "asked": 0.683,
+    "B": 0.533030918068335
+   }
+  },
+  {
+   "entry": "run mean, mismatches left 521 tiles fast cooling",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.05266195648412226,
+    "z": -1.6653172853049913,
+    "pull_width": 1.0113602410699007,
+    "A": 0.09584947176939788,
+    "covered": 0.674,
+    "asked": 0.683,
+    "B": 0.2808226145860584
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.0779631442147253,
+    "z": -4.930822185334229,
+    "pull_width": 1.0145845743143616,
+    "A": 8.188424416867382e-07,
+    "covered": 0.68325,
+    "asked": 0.683,
+    "B": 0.5195012246593793
+   }
+  },
+  {
+   "entry": "run mean, mismatches left M7 damage pin_m",
+   "first": {
+    "sets": 1000,
+    "pulls": 982,
+    "mean_pull": -0.26854668493632633,
+    "z": -8.415415033999528,
+    "pull_width": 1.1770362737398128,
+    "A": 3.915062831035521e-17,
+    "covered": 0.636,
+    "asked": 0.683,
+    "B": 0.0008849026645865256
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 3918,
+    "mean_pull": -0.257331994031655,
+    "z": -16.107420671440284,
+    "pull_width": 1.1375820436630395,
+    "A": 2.2626704949665735e-58,
+    "covered": 0.64875,
+    "asked": 0.683,
+    "B": 2.1255794151421287e-06
+   }
+  },
+  {
+   "entry": "wilson 199 tiles stuck",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.0036235962079380073,
+    "z": 0.11458817337833213,
+    "pull_width": 0.976960180386447,
+    "A": 0.9087715542341336,
+    "covered": 0.954,
+    "asked": 0.95,
+    "B": 0.7390356825085882
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.055058833722844536,
+    "z": -3.4822263975335335,
+    "pull_width": 1.0029474320682128,
+    "A": 0.0004972630846364438,
+    "covered": 0.9545,
+    "asked": 0.95,
+    "B": 0.911725393536103
+   }
+  },
+  {
+   "entry": "wilson 3,571 tiles fast cooling",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.2492848542143515,
+    "z": -7.88307925500375,
+    "pull_width": 1.0833869589736813,
+    "A": 3.1941033117170715e-15,
+    "covered": 0.941,
+    "asked": 0.95,
+    "B": 0.11056152176081392
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.2369938854694654,
+    "z": -14.988809392331877,
+    "pull_width": 1.1155885855161372,
+    "A": 8.689699865231854e-51,
+    "covered": 0.93275,
+    "asked": 0.95,
+    "B": 1.0484054377164613e-06
+   }
+  },
+  {
+   "entry": "wilson 521 tiles fast cooling",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.008206698702819173,
+    "z": -0.25951859971657887,
+    "pull_width": 0.9792242823155358,
+    "A": 0.7952351329885579,
+    "covered": 0.952,
+    "asked": 0.95,
+    "B": 0.6344399848355813
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.04602437263722911,
+    "z": 2.910836908279489,
+    "pull_width": 1.0373612043938925,
+    "A": 0.003604621165444811,
+    "covered": 0.94075,
+    "asked": 0.95,
+    "B": 0.004832641724505503
+   }
+  },
+  {
+   "entry": "wilson 76 tiles beta 4",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.13886598995492702,
+    "z": 4.391328177916323,
+    "pull_width": 1.0117571798866607,
+    "A": 1.1266034578765356e-05,
+    "covered": 0.956,
+    "asked": 0.95,
+    "B": 0.8267089118605402
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.11737854363693188,
+    "z": 7.423670926523379,
+    "pull_width": 1.0569657421209127,
+    "A": 1.1391798899177203e-13,
+    "covered": 0.947,
+    "asked": 0.95,
+    "B": 0.20110620869015058
+   }
+  },
+  {
+   "entry": "wilson M7 damage pore_m",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.16598553338966612,
+    "z": 5.248923441492738,
+    "pull_width": 1.0698170435374348,
+    "A": 1.529906350337678e-07,
+    "covered": 0.946,
+    "asked": 0.95,
+    "B": 0.3001674287854753
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": 0.21865015833051213,
+    "z": 13.828650221617151,
+    "pull_width": 1.0643494466649266,
+    "A": 1.7120286754816254e-43,
+    "covered": 0.952,
+    "asked": 0.95,
+    "B": 0.7290334142871127
+   }
+  },
+  {
+   "entry": "kaplan_meier at the median",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": 0.058124177413525484,
+    "z": 1.8380478775045512,
+    "pull_width": 1.0160716411749717,
+    "A": 0.06605535064972898
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.018278710293681028,
+    "z": -1.156047144367946,
+    "pull_width": 0.9797095940889833,
+    "A": 0.24766187390802064
+   }
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.16073503628785135,
+    "z": -5.082888144594261,
+    "pull_width": 1.0395692880010186,
+    "A": 3.717386346896556e-07,
+    "covered": 0.683,
+    "asked": 0.683,
+    "B": 0.511900316992477
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.1729335450519654,
+    "z": -10.937277724231043,
+    "pull_width": 1.07129661588217,
+    "A": 7.646138046533076e-28,
+    "covered": 0.67975,
+    "asked": 0.683,
+    "B": 0.3348909455424373
+   }
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 5.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.1995679119275618,
+    "z": -6.310891495749793,
+    "pull_width": 1.093099193726077,
+    "A": 2.7743265800047735e-10,
+    "covered": 0.707,
+    "asked": 0.683,
+    "B": 0.952819085296301
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.21120256005697652,
+    "z": -13.357622748770947,
+    "pull_width": 1.0808675751321588,
+    "A": 1.0692465924609955e-40,
+    "covered": 0.69475,
+    "asked": 0.683,
+    "B": 0.9471143627034606
+   }
+  },
+  {
+   "entry": "m6 trap time 76 tiles beta 4.0",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.09290462987333155,
+    "z": -2.937902355746482,
+    "pull_width": 1.0186520068393219,
+    "A": 0.00330441079879376,
+    "covered": 0.702,
+    "asked": 0.683,
+    "B": 0.908000140260665
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.19400217139849268,
+    "z": -12.269774652752206,
+    "pull_width": 1.0718128216460725,
+    "A": 1.3161914829262889e-34,
+    "covered": 0.6955,
+    "asked": 0.683,
+    "B": 0.9572988622366748
+   }
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 3.5, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.14639099103048647,
+    "z": -4.62928960585617,
+    "pull_width": 1.1106510000529983,
+    "A": 3.6692231266165343e-06,
+    "covered": 0.941,
+    "asked": 0.95,
+    "B": 0.11056152176081392
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.1345410513174015,
+    "z": -8.509123219131725,
+    "pull_width": 1.0753689386771452,
+    "A": 1.752535170526165e-17,
+    "covered": 0.94425,
+    "asked": 0.95,
+    "B": 0.05312336850305015
+   }
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.151315147286165,
+    "z": -4.785005099081275,
+    "pull_width": 1.101624742376996,
+    "A": 1.7098299191877996e-06,
+    "covered": 0.947,
+    "asked": 0.95,
+    "B": 0.35139756428884855
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.12325415869619036,
+    "z": -7.795277451356219,
+    "pull_width": 1.0746100371571283,
+    "A": 6.426711073473594e-15,
+    "covered": 0.94775,
+    "asked": 0.95,
+    "B": 0.2665129827645219
+   }
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.9",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.31354552025657406,
+    "z": -9.915179941532362,
+    "pull_width": 1.151528195934612,
+    "A": 3.576114823042821e-23,
+    "covered": 0.928,
+    "asked": 0.95,
+    "B": 0.0015415873669927234
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.28928917620323563,
+    "z": -18.29625398472012,
+    "pull_width": 1.1339904977554882,
+    "A": 8.863786612827263e-75,
+    "covered": 0.928,
+    "asked": 0.95,
+    "B": 1.080780474793785e-09
+   }
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.10260498537513826,
+    "z": -3.24465453073703,
+    "pull_width": 1.01538237812711,
+    "A": 0.001175931932936532,
+    "covered": 0.961,
+    "asked": 0.95,
+    "B": 0.9566518093930907
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.09783792950879384,
+    "z": -6.1878139760557485,
+    "pull_width": 1.046089605938144,
+    "A": 6.100425676941832e-10,
+    "covered": 0.94775,
+    "asked": 0.95,
+    "B": 0.2665129827645219
+   }
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.9",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.24806161231888074,
+    "z": -7.844396949813458,
+    "pull_width": 1.1062265233129207,
+    "A": 4.3503896880457195e-15,
+    "covered": 0.942,
+    "asked": 0.95,
+    "B": 0.13891894630905358
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.20820127931762522,
+    "z": -13.167805088092061,
+    "pull_width": 1.1026422722057383,
+    "A": 1.3444978339639514e-39,
+    "covered": 0.93425,
+    "asked": 0.95,
+    "B": 6.929262391756015e-06
+   }
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.03512134843349377,
+    "z": -1.1106345554622705,
+    "pull_width": 1.042719649462499,
+    "A": 0.2667256824740828,
+    "covered": 0.951,
+    "asked": 0.95,
+    "B": 0.5779861611339248
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.11588788807030688,
+    "z": -7.329393590576501,
+    "pull_width": 1.0410639722529447,
+    "A": 2.311964642597844e-13,
+    "covered": 0.94925,
+    "asked": 0.95,
+    "B": 0.42391943081015193
+   }
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.9",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.23392095972521698,
+    "z": -7.397230251842008,
+    "pull_width": 1.0590907034438017,
+    "A": 1.3905432107947292e-13,
+    "covered": 0.939,
+    "asked": 0.95,
+    "B": 0.06706251863330866
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.20541611134555657,
+    "z": -12.991655598934278,
+    "pull_width": 1.1069826479003657,
+    "A": 1.364431472222559e-38,
+    "covered": 0.9355,
+    "asked": 0.95,
+    "B": 3.005326542209986e-05
+   }
+  },
+  {
+   "entry": "quantile M7 clean, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.09474406459701365,
+    "z": -2.996070389086861,
+    "pull_width": 1.0913737243809254,
+    "A": 0.002734832969462432,
+    "covered": 0.945,
+    "asked": 0.95,
+    "B": 0.25288191385204867
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.14454053052291643,
+    "z": -9.141545813230088,
+    "pull_width": 1.071407711981725,
+    "A": 6.156591158406474e-20,
+    "covered": 0.94775,
+    "asked": 0.95,
+    "B": 0.2665129827645219
+   }
+  },
+  {
+   "entry": "quantile, runs cut at 1.5 medians, q 0.5",
+   "first": {
+    "sets": 1000,
+    "pulls": 858,
+    "mean_pull": -0.32043503316455507,
+    "z": -9.38606668371408,
+    "pull_width": 1.0147985672806898,
+    "A": 6.2282775688974035e-21,
+    "covered": 0.943,
+    "asked": 0.95,
+    "B": 0.17205773936542715
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 3477,
+    "mean_pull": -0.3236678070350814,
+    "z": -19.08542567128108,
+    "pull_width": 1.0039066840372384,
+    "A": 3.337469596023728e-81,
+    "covered": 0.94975,
+    "asked": 0.95,
+    "B": 0.48119950762519487
+   }
+  },
+  {
+   "entry": "blocking, tau 20",
+   "first": {
+    "sets": 612,
+    "pulls": 612,
+    "mean_pull": -0.04523770592427414,
+    "z": -1.1191190387184724,
+    "pull_width": 1.0694294471957972,
+    "A": 0.26308935863978655,
+    "covered": 0.6748366013071896,
+    "asked": 0.683,
+    "B": 0.3464125478272932
+   },
+   "repeat": {
+    "sets": 2489,
+    "pulls": 2489,
+    "mean_pull": 0.021852423992311982,
+    "z": 1.09021478299998,
+    "pull_width": 1.0713938665680252,
+    "A": 0.275618542898102,
+    "covered": 0.6588991562876657,
+    "asked": 0.683,
+    "B": 0.005407332728734523
+   }
+  },
+  {
+   "entry": "blocking, tau 4",
+   "first": {
+    "sets": 967,
+    "pulls": 967,
+    "mean_pull": 0.0007022267880751079,
+    "z": 0.02183688211828564,
+    "pull_width": 0.9742580866904658,
+    "A": 0.9825780735186753,
+    "covered": 0.6928645294725957,
+    "asked": 0.683,
+    "B": 0.7554017370832918
+   },
+   "repeat": {
+    "sets": 3890,
+    "pulls": 3890,
+    "mean_pull": 0.027698102331133317,
+    "z": 1.7275268897998894,
+    "pull_width": 1.011980782346619,
+    "A": 0.08407308021178854,
+    "covered": 0.6861182519280206,
+    "asked": 0.683,
+    "B": 0.6676694912406539
+   }
+  },
+  {
+   "entry": "tau_int, tau 20",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.10743350629964571,
+    "z": -3.3973457692492848,
+    "pull_width": 0.9128815006493021,
+    "A": 0.0006804293157222998,
+    "covered": 0.743,
+    "asked": 0.683,
+    "B": 0.9999858554884982
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.08069428131577075,
+    "z": -5.10355446216409,
+    "pull_width": 0.8973677297805682,
+    "A": 3.3333252402502387e-07,
+    "covered": 0.74575,
+    "asked": 0.683,
+    "B": 1.0
+   }
+  },
+  {
+   "entry": "tau_int, tau 4",
+   "first": {
+    "sets": 1000,
+    "pulls": 1000,
+    "mean_pull": -0.0918528551017319,
+    "z": -2.904642317108899,
+    "pull_width": 0.902253271881383,
+    "A": 0.00367673006986543,
+    "covered": 0.738,
+    "asked": 0.683,
+    "B": 0.9999368785633693
+   },
+   "repeat": {
+    "sets": 4000,
+    "pulls": 4000,
+    "mean_pull": -0.07034176270900809,
+    "z": -4.448803695831229,
+    "pull_width": 0.8917961531236768,
+    "A": 8.63498901374686e-06,
+    "covered": 0.74975,
+    "asked": 0.683,
+    "B": 1.0
+   }
+  }
+ ],
+ "broken_models": [
+  {
+   "entry": "m2 K",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -100357.52959223941,
+   "z": -3173583.7385922573,
+   "pull_width": 105747.88382066942,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m2 slope",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -5166.220235738221,
+   "z": -163370.22838984794,
+   "pull_width": 2897.974182191461,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m2 K",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.7649522311626324,
+   "z": 24.189913517015505,
+   "pull_width": 2.0585858317302748,
+   "A": 2.840812765856692e-129,
+   "covered": 0.446,
+   "asked": 0.683,
+   "B": 6.873652888604464e-54
+  },
+  {
+   "entry": "m2 slope",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7778924070890201,
+   "z": -24.59911780952215,
+   "pull_width": 2.070688869722479,
+   "A": 1.2909406384021957e-133,
+   "covered": 0.445,
+   "asked": 0.683,
+   "B": 2.5576081530873426e-54
+  },
+  {
+   "entry": "m5 slope W0 beta 0.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -2135.186801069227,
+   "z": -67520.53521307601,
+   "pull_width": 1.0465403379216964,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 0.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -2357.0934602470443,
+   "z": -74537.83992268212,
+   "pull_width": 0.9919397844753571,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 0.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1428.0523793054135,
+   "z": -45158.9813662781,
+   "pull_width": 1.038941166618558,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 0.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1788.591544115063,
+   "z": -56560.2308312113,
+   "pull_width": 0.9713590483494822,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 1.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1249.951076848959,
+   "z": -39526.92366622872,
+   "pull_width": 0.997220753879257,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 1.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1673.3360532830372,
+   "z": -52915.532192512735,
+   "pull_width": 0.9793976092611659,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 1.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1004.9907354087555,
+   "z": -31780.597512592984,
+   "pull_width": 1.0068483972600728,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 1.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1404.9083264222543,
+   "z": -44427.1021522964,
+   "pull_width": 0.9827541672442335,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 2.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1361.256675680797,
+   "z": -43046.71575260457,
+   "pull_width": 0.9983113732166133,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 2.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1207.6415552998812,
+   "z": -38188.97911815811,
+   "pull_width": 0.9987955364263416,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 2.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -646.0502775349702,
+   "z": -20429.903599944177,
+   "pull_width": 0.9969707063532703,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 3.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -561.5508973411274,
+   "z": -17757.79857709354,
+   "pull_width": 1.0072874690568496,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 3.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -511.6175806841905,
+   "z": -16178.76845947009,
+   "pull_width": 0.9984742107846653,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 2.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -32.220468079720305,
+   "z": -1018.9006640866788,
+   "pull_width": 1.0008416194756322,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -14.207599846637086,
+   "z": -449.2837559963215,
+   "pull_width": 0.9923010896336651,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -17.86098831060366,
+   "z": -564.8140432315051,
+   "pull_width": 1.00686036166066,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope W0 beta 0.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6922308936573739,
+   "z": -21.890262906911065,
+   "pull_width": 1.000815459119759,
+   "A": 3.21653730744608e-106,
+   "covered": 0.583,
+   "asked": 0.683,
+   "B": 1.91573864660875e-11
+  },
+  {
+   "entry": "m5 slope W0 beta 0.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6380174367604038,
+   "z": -20.175882870653165,
+   "pull_width": 0.9844870130423733,
+   "A": 1.5949023994404449e-90,
+   "covered": 0.585,
+   "asked": 0.683,
+   "B": 4.5822778080135646e-11
+  },
+  {
+   "entry": "m5 slope W0 beta 0.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6237592444705032,
+   "z": -19.72499924112579,
+   "pull_width": 1.0088124920450146,
+   "A": 1.3155941647217194e-86,
+   "covered": 0.614,
+   "asked": 0.683,
+   "B": 2.3157987091740363e-06
+  },
+  {
+   "entry": "m5 slope W0 beta 0.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.711519010896223,
+   "z": -22.500206729422278,
+   "pull_width": 0.9781908757146313,
+   "A": 4.1313222798812526e-112,
+   "covered": 0.596,
+   "asked": 0.683,
+   "B": 4.159118052411802e-09
+  },
+  {
+   "entry": "m5 slope W0 beta 1.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7341833567582763,
+   "z": -23.216916275441285,
+   "pull_width": 0.9500728866046926,
+   "A": 3.072544993597181e-119,
+   "covered": 0.567,
+   "asked": 0.683,
+   "B": 1.0023030290224032e-14
+  },
+  {
+   "entry": "m5 slope W0 beta 1.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.727795196167532,
+   "z": -23.014904900184497,
+   "pull_width": 1.033055571722833,
+   "A": 3.30593592357326e-117,
+   "covered": 0.547,
+   "asked": 0.683,
+   "B": 1.8759051572873172e-19
+  },
+  {
+   "entry": "m5 slope W0 beta 1.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6970583766908481,
+   "z": -22.042921324427038,
+   "pull_width": 1.0190582568241027,
+   "A": 1.1169304176225604e-107,
+   "covered": 0.568,
+   "asked": 0.683,
+   "B": 1.656352176941742e-14
+  },
+  {
+   "entry": "m5 slope W0 beta 1.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.798338804155076,
+   "z": -25.245689656251354,
+   "pull_width": 1.0018528802726734,
+   "A": 1.2629878460315855e-140,
+   "covered": 0.556,
+   "asked": 0.683,
+   "B": 3.0661485513794345e-17
+  },
+  {
+   "entry": "m5 slope W0 beta 2.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7237575826064548,
+   "z": -22.887224348538624,
+   "pull_width": 1.0034185448609518,
+   "A": 6.228162654818249e-116,
+   "covered": 0.55,
+   "asked": 0.683,
+   "B": 1.0631565243806208e-18
+  },
+  {
+   "entry": "m5 slope W0 beta 2.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7170633659832715,
+   "z": -22.67553463174042,
+   "pull_width": 1.0334654572451027,
+   "A": 7.812709097287451e-114,
+   "covered": 0.562,
+   "asked": 0.683,
+   "B": 7.658515213692732e-16
+  },
+  {
+   "entry": "m5 slope W0 beta 2.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6214185768923131,
+   "z": -19.650980833201878,
+   "pull_width": 0.9663380686012047,
+   "A": 5.6706429178560955e-86,
+   "covered": 0.598,
+   "asked": 0.683,
+   "B": 8.957660303922997e-09
+  },
+  {
+   "entry": "m5 slope W0 beta 3.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6410455726114153,
+   "z": -20.27164093418925,
+   "pull_width": 0.9722079684492168,
+   "A": 2.2889593850034896e-91,
+   "covered": 0.588,
+   "asked": 0.683,
+   "B": 1.644670118984296e-10
+  },
+  {
+   "entry": "m5 slope W0 beta 3.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6819001326738062,
+   "z": -21.563575560202313,
+   "pull_width": 0.9997513003757633,
+   "A": 3.948884083833315e-103,
+   "covered": 0.575,
+   "asked": 0.683,
+   "B": 4.982787498543903e-13
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 2.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.07161654914836095,
+   "z": -2.264714134702126,
+   "pull_width": 1.0066608903117626,
+   "A": 0.023530227526645776,
+   "covered": 0.684,
+   "asked": 0.683,
+   "B": 0.5389650482858761
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.013172876984042844,
+   "z": 0.416562946067849,
+   "pull_width": 1.0109374063922094,
+   "A": 0.6769981169185867,
+   "covered": 0.684,
+   "asked": 0.683,
+   "B": 0.5389650482858761
+  },
+  {
+   "entry": "m5 slope W0 three largest beta 3.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.03010361193495825,
+   "z": -0.9519597951229667,
+   "pull_width": 1.0171194053309731,
+   "A": 0.34111737227864564,
+   "covered": 0.685,
+   "asked": 0.683,
+   "B": 0.5658656300427294
+  },
+  {
+   "entry": "m5 K at beta 0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -7470.173903464466,
+   "z": -236227.640524985,
+   "pull_width": 7.857927857557917,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 0.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -24.297872783774395,
+   "z": -768.3662029374303,
+   "pull_width": 0.9848249922604512,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 0.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -26.300363690991688,
+   "z": -831.690525543266,
+   "pull_width": 1.009894843057228,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 0.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -17.902466717316894,
+   "z": -566.1257056207916,
+   "pull_width": 1.016638790076688,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 0.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -18.37451118176031,
+   "z": -581.0530622659472,
+   "pull_width": 1.034774611847847,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 1.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -18.712570437717,
+   "z": -591.7434345951971,
+   "pull_width": 0.9945565458150617,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 1.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -17.91461111857029,
+   "z": -566.5097453085889,
+   "pull_width": 0.9987323885169271,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 1.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -18.190169892206363,
+   "z": -575.2236788479164,
+   "pull_width": 1.0130998820293178,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 1.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -17.55154701891568,
+   "z": -555.0286503931197,
+   "pull_width": 1.0280974990039062,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 2.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -20.629137649369053,
+   "z": -652.3506113713819,
+   "pull_width": 1.0144864186482023,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 2.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -20.71904406765208,
+   "z": -655.1937019518036,
+   "pull_width": 0.9859391625608113,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 2.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -26.022213387988497,
+   "z": -822.8946406497054,
+   "pull_width": 1.0147597399925727,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 3.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -25.415727921475963,
+   "z": -803.7158862300115,
+   "pull_width": 0.9887802437907868,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 3.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -36.07184450112153,
+   "z": -1140.691880269642,
+   "pull_width": 1.0022067021227408,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 e(inf) beta 4.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -6.782885249054731,
+   "z": -214.4936649457141,
+   "pull_width": 0.989630059081156,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 entropy",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -73.2044579945516,
+   "z": -2314.9282214090504,
+   "pull_width": 1.028563589452654,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 0.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -2135.463766236088,
+   "z": -67529.2936206741,
+   "pull_width": 0.9826808065359001,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 0.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -2357.69070316589,
+   "z": -74556.72640208172,
+   "pull_width": 1.002556383922612,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 0.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1428.3082364600089,
+   "z": -45167.07227991981,
+   "pull_width": 0.999108421397241,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 0.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1789.2852841870358,
+   "z": -56582.16881852693,
+   "pull_width": 1.009069778720392,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 1.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1250.994912961647,
+   "z": -39559.932662429026,
+   "pull_width": 1.0011129591588908,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 1.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1676.6393538378484,
+   "z": -53019.99172800574,
+   "pull_width": 0.9886460375781411,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 1.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1006.7042182183355,
+   "z": -31834.782596691155,
+   "pull_width": 0.9888103006686154,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 1.75",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1412.1367457196372,
+   "z": -44655.68484092084,
+   "pull_width": 1.0052360465082748,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 2.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1374.3192389955962,
+   "z": -43459.79027415381,
+   "pull_width": 0.9450328868332528,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 2.25",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1225.5168653571616,
+   "z": -38754.24605478532,
+   "pull_width": 1.0020113076435904,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 2.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -652.9851261513446,
+   "z": -20649.20276850628,
+   "pull_width": 0.9945738517841906,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 3.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -581.7824992032191,
+   "z": -18397.57800307268,
+   "pull_width": 1.013010148416302,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 3.5",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -535.5309554599193,
+   "z": -16934.9757677953,
+   "pull_width": 0.994959558641296,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 slope ideal beta 4.0",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -71.68685769280322,
+   "z": -2266.9374860962134,
+   "pull_width": 0.9862582426182154,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 three cells",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -5.198942302817997,
+   "z": -164.40499100705702,
+   "pull_width": 1.028549262675798,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m5 K at beta 0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.6322351284894009,
+   "z": 19.993030227957174,
+   "pull_width": 0.9796239860484431,
+   "A": 6.333057046549339e-89,
+   "covered": 0.606,
+   "asked": 0.683,
+   "B": 1.6395101323828985e-07
+  },
+  {
+   "entry": "m5 e(inf) beta 0.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3705391940715551,
+   "z": -11.717478156292742,
+   "pull_width": 0.997097041080273,
+   "A": 1.0371354100184336e-31,
+   "covered": 0.636,
+   "asked": 0.683,
+   "B": 0.0008849026645865256
+  },
+  {
+   "entry": "m5 e(inf) beta 0.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3643052468222757,
+   "z": -11.520343435082099,
+   "pull_width": 1.0030098502156655,
+   "A": 1.0419486955907572e-30,
+   "covered": 0.643,
+   "asked": 0.683,
+   "B": 0.003897934851373109
+  },
+  {
+   "entry": "m5 e(inf) beta 0.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.32281898411274856,
+   "z": -10.208432617379957,
+   "pull_width": 1.0090452712107747,
+   "A": 1.8177740377773145e-24,
+   "covered": 0.648,
+   "asked": 0.683,
+   "B": 0.00997371748938156
+  },
+  {
+   "entry": "m5 e(inf) beta 0.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3109945888943825,
+   "z": -9.834512408939549,
+   "pull_width": 1.0193914699507778,
+   "A": 7.995396371130813e-23,
+   "covered": 0.67,
+   "asked": 0.683,
+   "B": 0.19747901329768625
+  },
+  {
+   "entry": "m5 e(inf) beta 1.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.4490305380040908,
+   "z": -14.199592390637248,
+   "pull_width": 0.9700385323170648,
+   "A": 9.21468178691977e-46,
+   "covered": 0.633,
+   "asked": 0.683,
+   "B": 0.00044134696722412345
+  },
+  {
+   "entry": "m5 e(inf) beta 1.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3274046702297531,
+   "z": -10.353444745023435,
+   "pull_width": 1.0043210553371216,
+   "A": 4.036939743459705e-25,
+   "covered": 0.66,
+   "asked": 0.683,
+   "B": 0.06377134018844845
+  },
+  {
+   "entry": "m5 e(inf) beta 1.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.47909037871694177,
+   "z": -15.150168018181933,
+   "pull_width": 1.0435082002457958,
+   "A": 7.557315699398263e-52,
+   "covered": 0.621,
+   "asked": 0.683,
+   "B": 1.899151483999254e-05
+  },
+  {
+   "entry": "m5 e(inf) beta 1.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3258060674670019,
+   "z": -10.302892486982119,
+   "pull_width": 0.9865761986243418,
+   "A": 6.837389639260945e-25,
+   "covered": 0.672,
+   "asked": 0.683,
+   "B": 0.23711866758521197
+  },
+  {
+   "entry": "m5 e(inf) beta 2.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.28061966854348097,
+   "z": -8.873973088389052,
+   "pull_width": 1.044034907715861,
+   "A": 7.058162354702372e-19,
+   "covered": 0.637,
+   "asked": 0.683,
+   "B": 0.001106898004261766
+  },
+  {
+   "entry": "m5 e(inf) beta 2.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.32896532975148934,
+   "z": -10.40279713243059,
+   "pull_width": 0.9617126816513554,
+   "A": 2.407601203196908e-25,
+   "covered": 0.657,
+   "asked": 0.683,
+   "B": 0.042248702235213556
+  },
+  {
+   "entry": "m5 e(inf) beta 2.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.21509314280605293,
+   "z": -6.801842403509881,
+   "pull_width": 1.007279296301426,
+   "A": 1.0328955858016222e-11,
+   "covered": 0.656,
+   "asked": 0.683,
+   "B": 0.036550285628412144
+  },
+  {
+   "entry": "m5 e(inf) beta 3.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3352693518250572,
+   "z": -10.60214781415511,
+   "pull_width": 0.9899374222748828,
+   "A": 2.9121413092263903e-26,
+   "covered": 0.652,
+   "asked": 0.683,
+   "B": 0.019698236521977743
+  },
+  {
+   "entry": "m5 e(inf) beta 3.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.24316025736790364,
+   "z": -7.689402497153153,
+   "pull_width": 1.0136153107452675,
+   "A": 1.4782373821786956e-14,
+   "covered": 0.68,
+   "asked": 0.683,
+   "B": 0.43096642235997096
+  },
+  {
+   "entry": "m5 e(inf) beta 4.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.24644426893516974,
+   "z": -7.793252061302153,
+   "pull_width": 1.0161322584014043,
+   "A": 6.53061596857126e-15,
+   "covered": 0.655,
+   "asked": 0.683,
+   "B": 0.03149902610186254
+  },
+  {
+   "entry": "m5 entropy",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1.1216632955842991,
+   "z": -35.4701078185707,
+   "pull_width": 0.9950477611490246,
+   "A": 1.4209864643138164e-275,
+   "covered": 0.441,
+   "asked": 0.683,
+   "B": 4.708750046009759e-56
+  },
+  {
+   "entry": "m5 slope ideal beta 0.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6351177695740532,
+   "z": -20.084187342999968,
+   "pull_width": 0.9824145054028613,
+   "A": 1.0147016192135117e-89,
+   "covered": 0.606,
+   "asked": 0.683,
+   "B": 1.6395101323828985e-07
+  },
+  {
+   "entry": "m5 slope ideal beta 0.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6491469326006097,
+   "z": -20.52782843129737,
+   "pull_width": 0.9956987853562874,
+   "A": 1.2148390773521439e-93,
+   "covered": 0.592,
+   "asked": 0.683,
+   "B": 8.542052112281719e-10
+  },
+  {
+   "entry": "m5 slope ideal beta 0.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6279048002611537,
+   "z": -19.856093225783347,
+   "pull_width": 0.9938411559865309,
+   "A": 9.761502451503617e-88,
+   "covered": 0.597,
+   "asked": 0.683,
+   "B": 6.116112685652921e-09
+  },
+  {
+   "entry": "m5 slope ideal beta 0.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6584354588343737,
+   "z": -20.821557421346565,
+   "pull_width": 0.9897371154469254,
+   "A": 2.7606565459379812e-96,
+   "covered": 0.588,
+   "asked": 0.683,
+   "B": 1.644670118984296e-10
+  },
+  {
+   "entry": "m5 slope ideal beta 1.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6593421251886237,
+   "z": -20.850228728919273,
+   "pull_width": 1.0109587546100138,
+   "A": 1.5169571373610297e-96,
+   "covered": 0.559,
+   "asked": 0.683,
+   "B": 1.5602005677063674e-16
+  },
+  {
+   "entry": "m5 slope ideal beta 1.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7249201364720913,
+   "z": -22.92398752971907,
+   "pull_width": 0.9736277044615399,
+   "A": 2.678881892660567e-116,
+   "covered": 0.579,
+   "asked": 0.683,
+   "B": 3.1906005841214536e-12
+  },
+  {
+   "entry": "m5 slope ideal beta 1.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.68906641628143,
+   "z": -21.790193345790506,
+   "pull_width": 1.0015317333385831,
+   "A": 2.8743462220934258e-105,
+   "covered": 0.557,
+   "asked": 0.683,
+   "B": 5.2948957477970103e-17
+  },
+  {
+   "entry": "m5 slope ideal beta 1.75",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7387522086848128,
+   "z": -23.36139605924032,
+   "pull_width": 1.037915221849448,
+   "A": 1.05558800601469e-120,
+   "covered": 0.553,
+   "asked": 0.683,
+   "B": 5.812928039217615e-18
+  },
+  {
+   "entry": "m5 slope ideal beta 2.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.7233301533161111,
+   "z": -22.873707847577066,
+   "pull_width": 0.9773531537940562,
+   "A": 8.490379686289708e-116,
+   "covered": 0.558,
+   "asked": 0.683,
+   "B": 9.107237088958645e-17
+  },
+  {
+   "entry": "m5 slope ideal beta 2.25",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6874165785736237,
+   "z": -21.738020896527516,
+   "pull_width": 1.0017840640803806,
+   "A": 8.968327332230624e-105,
+   "covered": 0.592,
+   "asked": 0.683,
+   "B": 8.542052112281719e-10
+  },
+  {
+   "entry": "m5 slope ideal beta 2.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.5611503990126566,
+   "z": -17.74513370792296,
+   "pull_width": 1.033549089472705,
+   "A": 1.8795225691746482e-70,
+   "covered": 0.595,
+   "asked": 0.683,
+   "B": 2.8169059228065076e-09
+  },
+  {
+   "entry": "m5 slope ideal beta 3.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6902448576446132,
+   "z": -21.827458933756635,
+   "pull_width": 0.9893729706330763,
+   "A": 1.2730363707370438e-105,
+   "covered": 0.592,
+   "asked": 0.683,
+   "B": 8.542052112281719e-10
+  },
+  {
+   "entry": "m5 slope ideal beta 3.5",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.6535793538002461,
+   "z": -20.667993896698036,
+   "pull_width": 1.0231639137740405,
+   "A": 6.725409692434487e-95,
+   "covered": 0.57,
+   "asked": 0.683,
+   "B": 4.4692917002690926e-14
+  },
+  {
+   "entry": "m5 slope ideal beta 4.0",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.770747673476678,
+   "z": -24.373181494620514,
+   "pull_width": 1.0136259509299408,
+   "A": 3.292700364655381e-131,
+   "covered": 0.543,
+   "asked": 0.683,
+   "B": 1.7557572046302933e-20
+  },
+  {
+   "entry": "m5 three cells",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.14851013766707674,
+   "z": -4.696302906531273,
+   "pull_width": 0.9724104721886081,
+   "A": 2.64912606777805e-06,
+   "covered": 0.68,
+   "asked": 0.683,
+   "B": 0.43096642235997096
+  },
+  {
+   "entry": "m6 exponent of moves",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -121398.90410619276,
+   "z": -3838970.424239367,
+   "pull_width": 2.458039327697629,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m6 exponent of sweeps",
+   "break": "C-large",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -38328.34714284299,
+   "z": -1212048.7592099092,
+   "pull_width": 2.0273247743746454,
+   "A": 0.0,
+   "covered": 0.0,
+   "asked": 0.683,
+   "B": 0.0
+  },
+  {
+   "entry": "m6 exponent of moves",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.649578451269194,
+   "z": -20.541474249753463,
+   "pull_width": 1.0096015702421481,
+   "A": 9.1735393175751e-94,
+   "covered": 0.579,
+   "asked": 0.683,
+   "B": 3.1906005841214536e-12
+  },
+  {
+   "entry": "m6 exponent of sweeps",
+   "break": "C-small",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.5906513288163866,
+   "z": -18.67803502064827,
+   "pull_width": 1.0064382701617487,
+   "A": 7.471945443875602e-78,
+   "covered": 0.588,
+   "asked": 0.683,
+   "B": 1.644670118984296e-10
+  },
+  {
+   "entry": "kaplan_meier at the median",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.01824335495462167,
+   "z": -0.5769055381952223,
+   "pull_width": 0.9844425732362455,
+   "A": 0.5640032691626029
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 4.0",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 1.0405141313235289,
+   "z": 32.90394592573902,
+   "pull_width": 0.9710835407604709,
+   "A": 1.930024771483301e-237,
+   "covered": 0.4,
+   "asked": 0.683,
+   "B": 1.8192217687594616e-75
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 5.0",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1.2962563709115302,
+   "z": -40.991225635844685,
+   "pull_width": 1.6000353236933038,
+   "A": 0.0,
+   "covered": 0.484,
+   "asked": 0.683,
+   "B": 7.284739212369364e-39
+  },
+  {
+   "entry": "m6 trap time 76 tiles beta 4.0",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.5971679807066206,
+   "z": -18.88410964756408,
+   "pull_width": 1.280578913777714,
+   "A": 1.5411467763116358e-79,
+   "covered": 0.623,
+   "asked": 0.683,
+   "B": 3.3406320452033776e-05
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 3.5, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.19475640426482463,
+   "z": -6.158738263813766,
+   "pull_width": 1.0980774550777757,
+   "A": 7.332679958262189e-10,
+   "covered": 0.947,
+   "asked": 0.95,
+   "B": 0.35139756428884855
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.14717653731787073,
+   "z": -4.654130760612404,
+   "pull_width": 1.0307542784161523,
+   "A": 3.253502931976318e-06,
+   "covered": 0.955,
+   "asked": 0.95,
+   "B": 0.7853170780140909
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.9",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.29506202227615197,
+   "z": -9.3306804140798,
+   "pull_width": 1.1766554272133172,
+   "A": 1.05193411194041e-20,
+   "covered": 0.922,
+   "asked": 0.95,
+   "B": 9.733741713276653e-05
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.08671289269938276,
+   "z": -2.7421024343183587,
+   "pull_width": 1.0634919330729653,
+   "A": 0.006104730063699968,
+   "covered": 0.941,
+   "asked": 0.95,
+   "B": 0.11056152176081392
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.9",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.32136271344527684,
+   "z": -10.162381295390913,
+   "pull_width": 1.1301234814838792,
+   "A": 2.9185946754396473e-24,
+   "covered": 0.925,
+   "asked": 0.95,
+   "B": 0.0004113434417590803
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.12487045633432046,
+   "z": -3.948750544810527,
+   "pull_width": 1.0635917593331399,
+   "A": 7.856016460156492e-05,
+   "covered": 0.944,
+   "asked": 0.95,
+   "B": 0.21007607928073713
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.9",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.26389939175224225,
+   "z": -8.34523151070139,
+   "pull_width": 1.150207608939045,
+   "A": 7.107451463850746e-17,
+   "covered": 0.926,
+   "asked": 0.95,
+   "B": 0.0006476167399958361
+  },
+  {
+   "entry": "quantile M7 clean, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.1727963688921229,
+   "z": -5.464300971057746,
+   "pull_width": 1.055497307108034,
+   "A": 4.647344689209444e-08,
+   "covered": 0.949,
+   "asked": 0.95,
+   "B": 0.462470959198575
+  },
+  {
+   "entry": "quantile, runs cut at 1.5 medians, q 0.5",
+   "break": "C-0.7",
+   "sets": 1000,
+   "pulls": 569,
+   "mean_pull": -0.7083917963254315,
+   "z": -16.897780185887335,
+   "pull_width": 0.9751094388505451,
+   "A": 4.6716516379614025e-64,
+   "covered": 0.946,
+   "asked": 0.95,
+   "B": 0.3001674287854753
+  },
+  {
+   "entry": "kaplan_meier at the median",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.01979898987321458,
+   "z": 0.6260990336996644,
+   "pull_width": 1.0024210692119357,
+   "A": 0.5312499859950297
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 4.0",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1.5477095087877075,
+   "z": -48.942872040695434,
+   "pull_width": 0.8779886703333021,
+   "A": 0.0,
+   "covered": 0.277,
+   "asked": 0.683,
+   "B": 1.626506145479556e-152
+  },
+  {
+   "entry": "m6 trap time 199 tiles beta 5.0",
+   "break": "C-1.5",
+   "sets": 999,
+   "pulls": 999,
+   "mean_pull": 0.7826083055059643,
+   "z": 24.735870392752904,
+   "pull_width": 0.600562029943347,
+   "A": 4.400296820095105e-135,
+   "covered": 0.5395395395395396,
+   "asked": 0.683,
+   "B": 2.247897035987661e-21
+  },
+  {
+   "entry": "m6 trap time 76 tiles beta 4.0",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.2500892970868821,
+   "z": 7.908517972250602,
+   "pull_width": 0.815849245344865,
+   "A": 2.6047104655362183e-15,
+   "covered": 0.739,
+   "asked": 0.683,
+   "B": 0.999952730094495
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 3.5, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.1212095459755899,
+   "z": -3.8329823943776002,
+   "pull_width": 1.0848698059929245,
+   "A": 0.00012659901715596987,
+   "covered": 0.943,
+   "asked": 0.95,
+   "B": 0.17205773936542715
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.1374674036985916,
+   "z": -4.347100997174042,
+   "pull_width": 1.099956311170848,
+   "A": 1.3794870805593572e-05,
+   "covered": 0.953,
+   "asked": 0.95,
+   "B": 0.6884650501198523
+  },
+  {
+   "entry": "quantile M6 3571 tiles beta 4.0, q 0.9",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.3316482941562534,
+   "z": -10.487639916432714,
+   "pull_width": 1.1490595705646176,
+   "A": 9.845695871632128e-26,
+   "covered": 0.925,
+   "asked": 0.95,
+   "B": 0.0004113434417590803
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.1274023459137486,
+   "z": -4.028815923360914,
+   "pull_width": 1.0102691009839608,
+   "A": 5.6058489906527866e-05,
+   "covered": 0.953,
+   "asked": 0.95,
+   "B": 0.6884650501198523
+  },
+  {
+   "entry": "quantile M6 521 tiles beta 3.5, q 0.9",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.24463929882529145,
+   "z": -7.736173894744756,
+   "pull_width": 1.0604690052126595,
+   "A": 1.0245330763807616e-14,
+   "covered": 0.946,
+   "asked": 0.95,
+   "B": 0.3001674287854753
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.05646889406007695,
+   "z": -1.7857032218059623,
+   "pull_width": 0.9945535265179514,
+   "A": 0.0741473234461201,
+   "covered": 0.951,
+   "asked": 0.95,
+   "B": 0.5779861611339248
+  },
+  {
+   "entry": "quantile M6 76 tiles beta 3.0, q 0.9",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.22008551883598396,
+   "z": -6.959715195415991,
+   "pull_width": 1.0994298704204084,
+   "A": 3.409613237476529e-12,
+   "covered": 0.944,
+   "asked": 0.95,
+   "B": 0.21007607928073713
+  },
+  {
+   "entry": "quantile M7 clean, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.11950608686181503,
+   "z": -3.7791142873725954,
+   "pull_width": 1.1075349494888,
+   "A": 0.00015738718066233241,
+   "covered": 0.939,
+   "asked": 0.95,
+   "B": 0.06706251863330866
+  },
+  {
+   "entry": "quantile, runs cut at 1.5 medians, q 0.5",
+   "break": "C-1.5",
+   "sets": 1000,
+   "pulls": 998,
+   "mean_pull": -0.15170900926582068,
+   "z": -4.7926602472355615,
+   "pull_width": 1.073140527627614,
+   "A": 1.6458421501869395e-06,
+   "covered": 0.944,
+   "asked": 0.95,
+   "B": 0.21007607928073713
+  },
+  {
+   "entry": "blocking, tau 20",
+   "break": "C-second mode",
+   "sets": 377,
+   "pulls": 377,
+   "mean_pull": -0.00696791112914404,
+   "z": -0.1352923617018929,
+   "pull_width": 1.3535911032373282,
+   "A": 0.8923807240332507,
+   "covered": 0.5543766578249337,
+   "asked": 0.683,
+   "B": 1.1720663123119966e-07
+  },
+  {
+   "entry": "blocking, tau 4",
+   "break": "C-second mode",
+   "sets": 869,
+   "pulls": 869,
+   "mean_pull": 0.06648983583539077,
+   "z": 1.9600409679707105,
+   "pull_width": 1.104173279302918,
+   "A": 0.049991002074893764,
+   "covered": 0.6421173762945915,
+   "asked": 0.683,
+   "B": 0.005686021282599468
+  },
+  {
+   "entry": "tau_int, tau 20",
+   "break": "C-second mode",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1.2277287555051264,
+   "z": -38.82419216280187,
+   "pull_width": 1.4597304281318144,
+   "A": 0.0,
+   "covered": 0.447,
+   "asked": 0.683,
+   "B": 1.8398883406211328e-53
+  },
+  {
+   "entry": "tau_int, tau 4",
+   "break": "C-second mode",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -1.2344042351370412,
+   "z": -39.035289363911005,
+   "pull_width": 1.644234122340021,
+   "A": 0.0,
+   "covered": 0.451,
+   "asked": 0.683,
+   "B": 9.07247700475626e-52
+  },
+  {
+   "entry": "windowed error, tau 20",
+   "break": "C-second mode",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": -0.054913903281990736,
+   "z": -1.7365300958128636,
+   "pull_width": 1.1625265658089123,
+   "A": 0.08247014767125481,
+   "covered": 0.613,
+   "asked": 0.683,
+   "B": 1.6869828176113678e-06
+  },
+  {
+   "entry": "windowed error, tau 4",
+   "break": "C-second mode",
+   "sets": 1000,
+   "pulls": 1000,
+   "mean_pull": 0.07419721875473752,
+   "z": 2.3463220731473275,
+   "pull_width": 1.0704958917655758,
+   "A": 0.018959716156523133,
+   "covered": 0.665,
+   "asked": 0.683,
+   "B": 0.11747753041581029
+  }
+ ]
+}

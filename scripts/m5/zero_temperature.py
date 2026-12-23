@@ -5,6 +5,8 @@ Written AFTER the exit test and after the Independent review of M5 (11 December 
 found the point and made the first measurement (/mnt/project-files/independent-review/m5/,
 zero_temperature_width.py and slope_refit.py). This is our own run of the same idea. It
 changes no line of the exit test: the line on Fig. 22 stays failed as committed.
+The pass line on Fig. 22 with the average was added on 23 December 2026 by the acceptance
+gates (G23, copy B34): the statement stood in the log since 11 December, but no line judged it.
 
 Tang and Jaric subtract "the corresponding zero-temperature value" of the width (p. 4541).
 The exit test subtracted the width of ONE ideal tiling. But the lowest level of a periodic
@@ -100,6 +102,8 @@ def main():
         log.say(text)
     log.say(f"    within two combined errors: {inside['ideal']} of {count} with the ideal tiling's width (the "
             f"committed estimator, line failed), {inside['W0']} of {count} with the zero-temperature average")
+    log.line("added 23 December 2026 by the acceptance gates: with the zero-temperature average subtracted, every "
+             "point of Fig. 22 agrees within two combined errors", inside["W0"] == count, f"{inside['W0']} of {count}")
     y = [thermal_width((w["mean"], w["error"]), w0[n]) for n, w in ((n, scan[(n, 0.0)]["W2"]) for n in BASIC)]
     par, err, chi2, dof, _ = wls([math.log(n) for n in BASIC], [v for v, _ in y], [e for _, e in y])
     log.say(f"    beta 0: slope {par[1]:.4f}({err[1]:.4f}), K = 1/(2 pi slope) = {stiffness_and_slope(par[1]):.3f}; "
