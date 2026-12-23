@@ -111,6 +111,23 @@ def wls(x, y, sigma, powers=(0, 1)):
     return params, np.sqrt(np.diag(cov)), chi2, dof, (chi2_probability(chi2, dof) if dof > 0 else float("nan"))
 
 
+def stiffness_and_slope(value):
+    """Stiffness K from the slope of the width against ln N, or that slope from K: the width of a rough
+    tiling grows as ln N / (2 pi K), so each is 1 / (2 pi times the other)."""
+    return 1 / (2 * math.pi * value)
+
+
+def zero_width(cold):
+    """(W0, its error) from the ``point`` of cold chains that wander over all lowest states: the average
+    of the width over that set, not the width of the ideal tiling."""
+    return cold["W2"]["mean"], cold["W2"]["error"]
+
+
+def thermal_width(width, zero):
+    """(W2 - W0, its error) from two (value, error) pairs that are independent of each other."""
+    return width[0] - zero[0], math.hypot(width[1], zero[1])
+
+
 def cell_strain(tiles):
     """Frobenius norm of the exact phason strain of the cell."""
     return strain_norm(strain_from_periods(period_vectors(*CELLS[tiles])))
