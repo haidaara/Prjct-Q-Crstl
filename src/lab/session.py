@@ -620,7 +620,7 @@ def replay_run(run, check_random=True):
             mine = json.loads(dumps(session.snapshot()))
             theirs = rec["snapshot"]
             skip = () if check_random else ("attempts", "counts", "sampler", "tally", "trials", "n_events", "flips")
-            bad = sorted(k for k in set(mine) | set(theirs) if k not in skip and mine.get(k) != theirs.get(k))
+            bad = sorted(k for k in set(mine) | set(theirs) if k not in skip and not same_record(mine.get(k), theirs.get(k)))
             if bad:
                 raise AssertionError(f"Keyframe {rec['n']}: the snapshot differs from the state reached ("
                                      + ", ".join(f"{k}: {theirs.get(k)!r:.60} recorded, {mine.get(k)!r:.60} replayed" for k in bad) + ").")
@@ -766,6 +766,19 @@ def _check_panels(run, tol=1e-9):
         for a, b in zip(rec["diffraction"]["tracked"], new["diffraction"]["tracked"]):
             if abs(a["height"] - b["height"]) > tol:
                 raise AssertionError(f"Panel at event {rec['n']}: {a['name']} differs.")
+
+
+def same_record(a, b, tol=1e-9):
+    """Two JSON values agree: whole numbers, texts and structure exactly, other numbers within
+    ``tol``. The cosines of the C library differ in the last digit between Linux and Windows, and
+    with them every position and width; a run recorded on one must replay on the other."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same_record(a[k], b[k], tol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_record(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, (int, float)) or isinstance(b, float) and isinstance(a, int):
+        return a == b or abs(a - b) <= tol
+    return a == b
 
 
 def dumps(obj):

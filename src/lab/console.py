@@ -47,7 +47,7 @@ from ..lattice.shift import half_turn
 from ..lattice.state import E_PAR
 from ..measures.perp import cell_matrix, window_polygons
 from ..measures.violations import violation_census
-from .session import open_source
+from .session import open_source, same_record
 
 ROOT = Path(__file__).resolve().parents[2]
 CONSOLE_FORMAT = "qlab-anneal/1"
@@ -267,10 +267,28 @@ class AnnealRun:
                                                                     "points": [list(p) for p in points]}
         raise ValueError("A brush is a 'disc' or a 'paint'.")
 
-    def brush(self, how, hot_beta, sweeps, rest_beta=None):
+    def is_zone(self, how, slots, tol=1e-9):
+        """Whether these slots are a zone of the brush ``how``. Vertices at the same distance from
+        the centre are common, and which of them enter a disc last is decided by rounding, which
+        differs between Linux and Windows: any choice among them (within ``tol``) is right."""
+        inside = np.zeros(self.n, dtype=bool)
+        inside[slots] = True
+        if how["mode"] == "disc":
+            _, dist = self._nearest_slot(float(how["x"]), float(how["y"]))
+            if len(slots) != int(round(how["fraction"] * self.n)) or inside.sum() != len(slots):
+                return False
+            return bool(inside.all() or dist[inside].max() <= dist[~inside].min() + tol)
+        dist = np.min([self._nearest_slot(x, y)[1] for x, y in how["points"]], axis=0)
+        return bool((dist[inside] <= how["radius"] + tol).all() and (dist[~inside] >= how["radius"] - tol).all())
+
+    def brush(self, how, hot_beta, sweeps, rest_beta=None, slots=None):
         """Heat a zone now: a stage at ``hot_beta`` for the zone and ``rest_beta`` (default:
-        the running stage's beta) for the rest, put before what is left of the plan."""
+        the running stage's beta) for the rest, put before what is left of the plan. ``slots``:
+        the zone as a record holds it, used if it is a zone of this brush (``is_zone``)."""
+        recorded = slots
         slots, made = self.zone_slots(how)
+        if recorded is not None and self.is_zone(how, recorded):
+            slots = list(recorded)
         if not slots:
             raise ValueError("The brush touched no vertex.")
         if rest_beta is None:
@@ -491,7 +509,8 @@ def replay(rec):
     """Make a recorded console run again from its configuration and events alone.
 
     Returns {"ok", "differences", "run"}. Every reading, every passage, every finished stage
-    and the final hash must agree exactly."""
+    and the final hash must agree: whole numbers and the hash exactly, widths and positions
+    within 1e-9 (``session.same_record``), so a run recorded on Linux replays on Windows."""
     check_events(rec)
     cfg = rec["config"]
     n = rec["n_vertices"]
@@ -514,7 +533,8 @@ def replay(rec):
             run.set_plan(ev["stages"])
         else:
             st = ev["stage"]
-            zid, slots = run.brush(_how_again(ev["how"], run), st["hot_beta"], st["sweeps"], st["beta"])
+            zid, slots = run.brush(_how_again(ev["how"], run), st["hot_beta"], st["sweeps"], st["beta"],
+                                   slots=ev["slots"])
             if slots != ev["slots"] or zid != ev["zone"]:
                 diffs.append(f"brush at {ev['attempt']}: the zone made again differs from the recorded one")
     final = rec["final"]["attempt"]
@@ -524,7 +544,7 @@ def replay(rec):
     run.advance(gap // n)
     again = run.record()
     for key in ("events", "readings", "passages", "stage_log", "keyframes", "final"):
-        if again[key] != rec[key]:
+        if not same_record(again[key], rec[key]):
             diffs.append(_first_difference(key, rec[key], again[key]))
     return {"ok": not diffs, "differences": diffs, "run": run}
 
@@ -540,7 +560,7 @@ def _how_again(how, run):
 def _first_difference(key, a, b):
     if isinstance(a, list) and isinstance(b, list):
         for k, (x, y) in enumerate(zip(a, b)):
-            if x != y:
+            if not same_record(x, y):
                 return f"{key}[{k}]: recorded {x!r}, made again {y!r}"
         return f"{key}: recorded {len(a)} entries, made again {len(b)}"
     return f"{key}: recorded {a!r}, made again {b!r}"

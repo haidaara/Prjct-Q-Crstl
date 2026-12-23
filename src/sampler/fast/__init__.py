@@ -57,8 +57,9 @@ def _windows_commands():
     Python package ``ziglang`` (Clang; ``pip install ziglang`` needs no administrator).
 
     ``-static`` puts GCC's own support code into the library, so it loads without the compiler's
-    folder on the PATH; ziglang does so by itself (with ``-static`` it makes no DLL). The processor type is named and contraction of a*b+c is
-    off, so the arithmetic does not depend on the computer the library was built on."""
+    folder on the PATH; ziglang does so by itself (with ``-static`` it makes no DLL). The
+    processor type is named and contraction of a*b+c is off, so the arithmetic does not depend
+    on the computer the library was built on."""
     cpu = {"win-amd64": "x86_64", "win-arm64": "aarch64", "win32": "i686"}.get(sysconfig.get_platform())
     flags = ["-O2", "-ffp-contract=off", "-shared"]
     commands = []

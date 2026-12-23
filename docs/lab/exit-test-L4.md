@@ -101,3 +101,24 @@ Put on main, which holds M1 to M7 and the acceptance-gate fixes. Nothing in the 
 change: `check-l4.cjs` passes, the seven presets are accepted by the stricter schedules, and
 both demo runs replay without a difference and equal the M6-only script
 (`test_the_committed_demo_runs_replay_on_this_core` now guards the replay).
+
+## 8. On Windows (23 December 2026)
+
+The compiled sampler was built with `cc` into a `.so`, so the console could not run on stock
+Windows. It now builds a DLL there, with GCC (MinGW-w64) or the Python package `ziglang`
+(`src/sampler/fast/__init__.py`). Checked on GitHub's Windows machines, once with each compiler,
+in a folder with spaces in its name (`.github/workflows/windows.yml`):
+
+- the 36 state hashes of `gates/g08_child.py` (plain, two rules with zones, open edges,
+  rejection-free) equal those of Linux, and so does the final hash of the acceptance run
+  (dd3aefffc2ebe964);
+- `check-l4.cjs` passes, 37 of 37.
+
+One difference between the systems was found and handled. The cosines of the C library differ in
+the last digit, so positions do too. A run recorded on Linux was therefore refused by
+**Check replay** on Windows: vertices at equal distance from the brush centre were taken in
+another order at the disc's rim, and keyframes were compared digit by digit. Replay now uses the recorded
+zone if it is a correct zone of that brush up to such ties, and compares widths and positions
+within 1e-9. Tilings, energies, counts and hashes are still compared exactly. A NEW disc brushed
+with the same settings on the two systems can still differ in which of the tied vertices it
+takes; the record says which.
