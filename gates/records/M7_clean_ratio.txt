@@ -62,3 +62,27 @@ Added by gates/diagnostics/m7_clean_hot.py (protocol in its docstring)
 (b) 36 closed ribbons in the cell; the wall zone holds 398 of 2728 shared edges, share 0.1459
 (b) all of them together: 75 of 546, share 0.1374; mean of the ribbons' shares 0.1374
 (a) 48 hot starts, beta 4: wall over bulk 0.9742(0.0118) against 0.9973(0.0014): z -1.95, p 0.0566 on 48 degrees of freedom: agrees
+
+Added by the runner after (a): all hot chains and all chains at beta 4 (z against 0.9973(14), Student)
+48 new hot all, first half, second half: 0.9742(0.0118), 0.9759(0.0118), 0.9732(0.0173) sd of a chain 0.082
+   z against 0.9973(14): -1.95, p 0.0568
+16 old hot all, first half, second half: 0.9654(0.0133), 0.9781(0.0226), 0.9548(0.0243) sd of a chain 0.053
+   z against 0.9973(14): -2.38, p 0.0307
+64 hot all, first half, second half: 0.9720(0.0094), 0.9765(0.0104), 0.9686(0.0143) sd of a chain 0.075
+   z against 0.9973(14): -2.67, p 0.00969
+16 ideal all, first half, second half: 0.9140(0.0225), 0.9266(0.0304), 0.9023(0.0215) sd of a chain 0.090
+   z against 0.9973(14): -3.69, p 0.00218
+80 all, first half, second half: 0.9604(0.0091), 0.9665(0.0104), 0.9554(0.0125) sd of a chain 0.081
+   z against 0.9973(14): -4.02, p 0.000131
+
+gates/diagnostics/m7_clean_orbit.py
+6226 sites of index 2 within 5.0 of x = [ 0.155 -0.759]
+spread 0.7: share of the wall zone by family [0.1454 0.1489 0.1403 0.15   0.1416], wall over bulk 0.9948
+spread 1.0: share of the wall zone by family [0.1458 0.1483 0.1413 0.1503 0.1427], wall over bulk 0.9983
+spread 1.5: share of the wall zone by family [0.1457 0.1477 0.1432 0.1484 0.1441], wall over bulk 0.9995
+spread 2.0: share of the wall zone by family [0.1458 0.147  0.1444 0.147  0.1451], wall over bulk 0.9999
+spread 2.5: share of the wall zone by family [0.146  0.1467 0.1451 0.1464 0.1456], wall over bulk 1.0002
+
+Added by gates/diagnostics/m7_clean_random.py (protocol in its docstring)
+(c) 96 hot starts at beta 4, each with its wall at a random vertex: wall over bulk 1.0062(0.0082) against 1: z +0.76, p 0.452: agrees; against 0.9973: z +1.06
+(c) record: scatter of a chain 0.080 (fixed centre 0.082); edges in the zone 378 to 408; correlation with the zone's share of single-arrow edges of families 2 and 4: -0.03 (error 0.10)
