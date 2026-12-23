@@ -3658,5 +3658,82 @@
    "chains": 16,
    "flags": []
   }
- ]
+ ],
+ "extension": {
+  "gate": "G35x",
+  "title": "Extension of G35: energy correlation time of the plain and the general kernel on 521 tiles",
+  "commit": "8127cbc4a8ae5c6ed544bbea71a6215c8efa2ee0",
+  "passed": true,
+  "lines_passed": 2,
+  "lines_unjudged": 0,
+  "status": "PASSED",
+  "lines": [
+   {
+    "name": "521 tiles, beta 2.0: energy correlation time, general against plain",
+    "passed": true,
+    "detail": "tau_E 7.819 +- 0.084 against 7.948 +- 0.122 sweeps, z -0.87, p 0.387 on 112; at least 64 of 64 chains trusted; 10000 readings every 5 sweeps"
+   },
+   {
+    "name": "521 tiles, beta 3.0: energy correlation time, general against plain",
+    "passed": true,
+    "detail": "tau_E 10.365 +- 0.171 against 10.610 +- 0.221 sweeps, z -0.88, p 0.382 on 118; at least 64 of 64 chains trusted; 10000 readings every 6 sweeps"
+   }
+  ],
+  "findings": [],
+  "seconds": 689.8,
+  "rows": {
+   "2.0": {
+    "plain": {
+     "tau_E": [
+      7.947588826520421,
+      0.12199757735559354
+     ],
+     "energy": [
+      0.04726695057581574,
+      2.5652774411292255e-05
+     ]
+    },
+    "general": {
+     "tau_E": [
+      7.818724607627137,
+      0.08419462605176514
+     ],
+     "energy": [
+      0.047254594529750484,
+      2.5428787934894554e-05
+     ]
+    },
+    "z": -0.8693529415702951,
+    "p": 0.38651476078869745,
+    "dof": 111.91550497289397,
+    "z_energy": -0.34207880757841064
+   },
+   "3.0": {
+    "plain": {
+     "tau_E": [
+      10.609895506152357,
+      0.22124785224269625
+     ],
+     "energy": [
+      0.011688405710172744,
+      1.2801045587223705e-05
+     ]
+    },
+    "general": {
+     "tau_E": [
+      10.364881453797839,
+      0.17071288305094962
+     ],
+     "energy": [
+      0.01170182941458733,
+      1.278027035450301e-05
+     ]
+    },
+    "z": -0.8767656930443531,
+    "p": 0.3823896208595993,
+    "dof": 118.38391051066745,
+    "z_energy": 0.7421032844136605
+   }
+  }
+ }
 }

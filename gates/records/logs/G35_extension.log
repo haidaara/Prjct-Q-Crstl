@@ -1,0 +1,17 @@
+  g35x: 1 of 256 jobs, 9 s
+  g35x: 29 of 256 jobs, 73 s
+  g35x: 57 of 256 jobs, 137 s
+  g35x: 82 of 256 jobs, 199 s
+  g35x: 105 of 256 jobs, 262 s
+  g35x: 127 of 256 jobs, 327 s
+  g35x: 148 of 256 jobs, 388 s
+  g35x: 170 of 256 jobs, 449 s
+  g35x: 192 of 256 jobs, 511 s
+  g35x: 214 of 256 jobs, 572 s
+  g35x: 236 of 256 jobs, 635 s
+  g35x: 256 of 256 jobs, 688 s
+[pass] 521 tiles, beta 2.0: energy correlation time, general against plain: tau_E 7.819 +- 0.084 against 7.948 +- 0.122 sweeps, z -0.87, p 0.387 on 112; at least 64 of 64 chains trusted; 10000 readings every 5 sweeps
+  record: energy per tile 0.047255(0.000025) against 0.047267(0.000026), z -0.34, p 0.733 on 126; at least 62 of 64 chains trusted
+[pass] 521 tiles, beta 3.0: energy correlation time, general against plain: tau_E 10.365 +- 0.171 against 10.610 +- 0.221 sweeps, z -0.88, p 0.382 on 118; at least 64 of 64 chains trusted; 10000 readings every 6 sweeps
+  record: energy per tile 0.011702(0.000013) against 0.011688(0.000013), z +0.74, p 0.459 on 126; at least 58 of 64 chains trusted
+G35x PASSED: 2 of 2 lines, 0 findings, 689.8 s
