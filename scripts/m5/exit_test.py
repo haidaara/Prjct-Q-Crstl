@@ -24,7 +24,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.m5 import targets as T  # noqa: E402
-from scripts.m5.analysis import (cell_strain, combine, point, simpson, simpson_weights,  # noqa: E402
+from scripts.m5.analysis import (cell_strain, combine, point, simpson, simpson_weights, stiffness_and_slope,  # noqa: E402
                                  wls)
 from scripts.m5.common import BASIC, ROOT, Log, start_state  # noqa: E402
 from scripts.m5.production import (SMALL_BETAS, SUPERCELLS, chain_settings, load_times,  # noqa: E402
@@ -456,12 +456,12 @@ def part6(log, pool):
                 f"({big3[1][1]:.4f})]; times exp(2 beta): {row['scaled']:.3f}({row['scaled_err']:.3f}); K of the "
                 f"longest wave on {cells[-1]} tiles: {longest['K']:.3f}({longest['K_error']:.3f})")
     zero = rows[0]
-    published_slope = 1 / (2 * math.pi * T.K_INFINITE)
+    published_slope = stiffness_and_slope(T.K_INFINITE)
     published_err = published_slope * T.K_INFINITE_ERROR / T.K_INFINITE
     log.line("infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I)",
              abs(zero["slope"] - published_slope) <= 2 * math.hypot(published_err, zero["slope_err"]),
              f"{zero['slope']:.4f}({zero['slope_err']:.4f}) against {published_slope:.4f}({published_err:.4f}); "
-             f"K = {1 / (2 * math.pi * zero['slope']):.3f}")
+             f"K = {stiffness_and_slope(zero['slope']):.3f}")
     checks = []
     for r in rows:
         if r["beta"] in T.FIG22:

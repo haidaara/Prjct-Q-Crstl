@@ -1,0 +1,36 @@
+{
+ "gate": "G09",
+ "title": "Damaged files are refused or load to a valid state",
+ "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "passed": true,
+ "lines_passed": 5,
+ "lines": [
+  {
+   "name": "native, 76-tile cell: 1000 damaged copies",
+   "passed": true,
+   "detail": "{'refused (ValueError)': 770, 'loaded, valid': 230}; invalid states handed out: 0 []"
+  },
+  {
+   "name": "native, 199-tile cell with pore and pins: 1000 damaged copies",
+   "passed": true,
+   "detail": "{'refused (ValueError)': 769, 'loaded, valid': 231}; invalid states handed out: 0 []"
+  },
+  {
+   "name": "Metropolis checkpoint: 1000 damaged copies",
+   "passed": true,
+   "detail": "{'loaded, valid': 324, 'refused (ValueError)': 676}; invalid states handed out: 0 []"
+  },
+  {
+   "name": "rejection-free checkpoint: 1000 damaged copies",
+   "passed": true,
+   "detail": "{'refused (ValueError)': 734, 'loaded, valid': 266}; invalid states handed out: 0 []"
+  },
+  {
+   "name": "legacy reference file: 150 damaged copies",
+   "passed": true,
+   "detail": "{'refused (ValueError)': 24, 'loaded, valid': 126}; invalid states handed out: 0 []"
+  }
+ ],
+ "findings": [],
+ "seconds": 1116.4
+}

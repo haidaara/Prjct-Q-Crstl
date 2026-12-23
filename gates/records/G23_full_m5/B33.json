@@ -1,0 +1,22 @@
+{
+ "caught": true,
+ "exit_test": {
+  "failed_only_here": [
+   "[FAIL] infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I) :: 0.2062(0.0005) against 0.4301(0.0186); K = 1.544"
+  ],
+  "differ": [
+   [
+    "  [PASS] infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I) :: 0.2062(0.0005) against 0.2151(0.0093); K = 0.772",
+    "  [FAIL] infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I) :: 0.2062(0.0005) against 0.4301(0.0186); K = 1.544"
+   ],
+   [
+    "38 of 40 lines pass.",
+    "37 of 40 lines pass."
+   ]
+  ]
+ },
+ "zero_temperature": {
+  "failed_only_here": [],
+  "differ": []
+ }
+}

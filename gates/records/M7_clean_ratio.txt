@@ -1,0 +1,88 @@
+beta 2.0
+  wall over bulk, all: 32 chains 0.99748(0.00145); hot 0.99763(0.00182); ideal 0.99734(0.00232); hot - ideal z +0.10
+  wall over bulk, first half: 32 chains 0.99757(0.00215); hot 0.99596(0.00244); ideal 0.99918(0.00358); hot - ideal z -0.74
+  wall over bulk, second half: 32 chains 0.99742(0.00225); hot 0.99930(0.00306); ideal 0.99554(0.00333); hot - ideal z +0.83
+  wall over bulk, second half - first half, 32 chains: -0.00015(0.00332), z -0.04
+  wall over bulk, second half - first half, hot: +0.00334(0.00418), z +0.80
+  wall over bulk, second half - first half, ideal: -0.00363(0.00514), z -0.71
+  wall density, all: 32 chains 0.02436(0.00003); hot 0.02436(0.00004); ideal 0.02435(0.00004); hot - ideal z +0.13
+  wall density, first half: 32 chains 0.02435(0.00005); hot 0.02433(0.00006); ideal 0.02436(0.00007); hot - ideal z -0.32
+  wall density, second half: 32 chains 0.02437(0.00005); hot 0.02439(0.00007); ideal 0.02435(0.00006); hot - ideal z +0.49
+  wall density, second half - first half, 32 chains: +0.00003(0.00007), z +0.35
+  wall density, second half - first half, hot: +0.00006(0.00010), z +0.62
+  wall density, second half - first half, ideal: -0.00001(0.00010), z -0.12
+  bulk density, all: 32 chains 0.02442(0.00001); hot 0.02442(0.00002); ideal 0.02442(0.00002); hot - ideal z +0.01
+  bulk density, first half: 32 chains 0.02441(0.00001); hot 0.02443(0.00002); ideal 0.02438(0.00002); hot - ideal z +1.76
+  bulk density, second half: 32 chains 0.02444(0.00002); hot 0.02441(0.00003); ideal 0.02446(0.00003); hot - ideal z -1.10
+  bulk density, second half - first half, 32 chains: +0.00003(0.00002), z +1.24
+  bulk density, second half - first half, hot: -0.00002(0.00003), z -0.73
+  bulk density, second half - first half, ideal: +0.00008(0.00004), z +2.08
+beta 3.0
+  wall over bulk, all: 32 chains 0.99591(0.00451); hot 1.00151(0.00525); ideal 0.99030(0.00723); hot - ideal z +1.25
+  wall over bulk, first half: 32 chains 0.99213(0.00579); hot 1.00070(0.00720); ideal 0.98355(0.00876); hot - ideal z +1.51
+  wall over bulk, second half: 32 chains 0.99979(0.00625); hot 1.00245(0.00940); ideal 0.99713(0.00850); hot - ideal z +0.42
+  wall over bulk, second half - first half, 32 chains: +0.00766(0.00798), z +0.96
+  wall over bulk, second half - first half, hot: +0.00175(0.01303), z +0.13
+  wall over bulk, second half - first half, ideal: +0.01357(0.00943), z +1.44
+  wall density, all: 32 chains 0.00548(0.00002); hot 0.00551(0.00003); ideal 0.00545(0.00003); hot - ideal z +1.46
+  wall density, first half: 32 chains 0.00547(0.00003); hot 0.00551(0.00004); ideal 0.00542(0.00004); hot - ideal z +1.67
+  wall density, second half: 32 chains 0.00550(0.00003); hot 0.00552(0.00005); ideal 0.00549(0.00004); hot - ideal z +0.47
+  wall density, second half - first half, 32 chains: +0.00004(0.00004), z +0.87
+  wall density, second half - first half, hot: +0.00000(0.00007), z +0.07
+  wall density, second half - first half, ideal: +0.00007(0.00005), z +1.35
+  bulk density, all: 32 chains 0.00551(0.00001); hot 0.00551(0.00001); ideal 0.00551(0.00001); hot - ideal z -0.17
+  bulk density, first half: 32 chains 0.00551(0.00001); hot 0.00551(0.00001); ideal 0.00551(0.00001); hot - ideal z -0.33
+  bulk density, second half: 32 chains 0.00550(0.00001); hot 0.00550(0.00002); ideal 0.00550(0.00002); hot - ideal z -0.03
+  bulk density, second half - first half, 32 chains: -0.00001(0.00001), z -0.67
+  bulk density, second half - first half, hot: -0.00000(0.00002), z -0.29
+  bulk density, second half - first half, ideal: -0.00001(0.00001), z -0.67
+beta 4.0
+  wall over bulk, all: 32 chains 0.93970(0.01368); hot 0.96536(0.01334); ideal 0.91404(0.02253); hot - ideal z +1.96
+  wall over bulk, first half: 32 chains 0.95238(0.01922); hot 0.97812(0.02262); ideal 0.92664(0.03044); hot - ideal z +1.36
+  wall over bulk, second half: 32 chains 0.92856(0.01664); hot 0.95479(0.02432); ideal 0.90232(0.02147); hot - ideal z +1.62
+  wall over bulk, second half - first half, 32 chains: -0.02383(0.02325), z -1.02
+  wall over bulk, second half - first half, hot: -0.02333(0.03855), z -0.61
+  wall over bulk, second half - first half, ideal: -0.02432(0.02736), z -0.89
+  wall density, all: 32 chains 0.00137(0.00002); hot 0.00141(0.00002); ideal 0.00134(0.00003); hot - ideal z +1.96
+  wall density, first half: 32 chains 0.00139(0.00002); hot 0.00142(0.00003); ideal 0.00135(0.00004); hot - ideal z +1.51
+  wall density, second half: 32 chains 0.00136(0.00002); hot 0.00139(0.00003); ideal 0.00133(0.00003); hot - ideal z +1.45
+  wall density, second half - first half, 32 chains: -0.00002(0.00003), z -0.84
+  wall density, second half - first half, hot: -0.00003(0.00005), z -0.67
+  wall density, second half - first half, ideal: -0.00002(0.00004), z -0.48
+  bulk density, all: 32 chains 0.00146(0.00000); hot 0.00146(0.00001); ideal 0.00147(0.00001); hot - ideal z -1.28
+  bulk density, first half: 32 chains 0.00146(0.00001); hot 0.00146(0.00001); ideal 0.00146(0.00001); hot - ideal z -0.27
+  bulk density, second half: 32 chains 0.00147(0.00001); hot 0.00146(0.00001); ideal 0.00148(0.00001); hot - ideal z -1.75
+  bulk density, second half - first half, 32 chains: +0.00001(0.00001), z +1.29
+  bulk density, second half - first half, hot: +0.00000(0.00001), z +0.25
+  bulk density, second half - first half, ideal: +0.00002(0.00001), z +1.87
+
+Added by gates/diagnostics/m7_clean_hot.py (protocol in its docstring)
+(b) ribbon of family 2, 546 tiles, net side -1: 273 single-arrow rungs, 36 in the wall zone, share 0.1319
+(b) ribbon of family 4, 546 tiles, net side +1: 273 single-arrow rungs, 39 in the wall zone, share 0.1429
+(b) 36 closed ribbons in the cell; the wall zone holds 398 of 2728 shared edges, share 0.1459
+(b) all of them together: 75 of 546, share 0.1374; mean of the ribbons' shares 0.1374
+(a) 48 hot starts, beta 4: wall over bulk 0.9742(0.0118) against 0.9973(0.0014): z -1.95, p 0.0566 on 48 degrees of freedom: agrees
+
+Added by the runner after (a): all hot chains and all chains at beta 4 (z against 0.9973(14), Student)
+48 new hot all, first half, second half: 0.9742(0.0118), 0.9759(0.0118), 0.9732(0.0173) sd of a chain 0.082
+   z against 0.9973(14): -1.95, p 0.0568
+16 old hot all, first half, second half: 0.9654(0.0133), 0.9781(0.0226), 0.9548(0.0243) sd of a chain 0.053
+   z against 0.9973(14): -2.38, p 0.0307
+64 hot all, first half, second half: 0.9720(0.0094), 0.9765(0.0104), 0.9686(0.0143) sd of a chain 0.075
+   z against 0.9973(14): -2.67, p 0.00969
+16 ideal all, first half, second half: 0.9140(0.0225), 0.9266(0.0304), 0.9023(0.0215) sd of a chain 0.090
+   z against 0.9973(14): -3.69, p 0.00218
+80 all, first half, second half: 0.9604(0.0091), 0.9665(0.0104), 0.9554(0.0125) sd of a chain 0.081
+   z against 0.9973(14): -4.02, p 0.000131
+
+gates/diagnostics/m7_clean_orbit.py
+6226 sites of index 2 within 5.0 of x = [ 0.155 -0.759]
+spread 0.7: share of the wall zone by family [0.1454 0.1489 0.1403 0.15   0.1416], wall over bulk 0.9948
+spread 1.0: share of the wall zone by family [0.1458 0.1483 0.1413 0.1503 0.1427], wall over bulk 0.9983
+spread 1.5: share of the wall zone by family [0.1457 0.1477 0.1432 0.1484 0.1441], wall over bulk 0.9995
+spread 2.0: share of the wall zone by family [0.1458 0.147  0.1444 0.147  0.1451], wall over bulk 0.9999
+spread 2.5: share of the wall zone by family [0.146  0.1467 0.1451 0.1464 0.1456], wall over bulk 1.0002
+
+Added by gates/diagnostics/m7_clean_random.py (protocol in its docstring)
+(c) 96 hot starts at beta 4, each with its wall at a random vertex: wall over bulk 1.0062(0.0082) against 1: z +0.76, p 0.452: agrees; against 0.9973: z +1.06
+(c) record: scatter of a chain 0.080 (fixed centre 0.082); edges in the zone 378 to 408; correlation with the zone's share of single-arrow edges of families 2 and 4: -0.03 (error 0.10)

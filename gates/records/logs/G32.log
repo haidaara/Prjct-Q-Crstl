@@ -1,0 +1,35 @@
+[pass] 0 29 tiles: the counts by flips equal the counts without flips: by flips (32, 356, 1478), without (32, 356, 1478); 10.1 s, complete True; first-level states reached only through energy 6: 0 (0.00%)
+[pass] 0 76 tiles: the counts by flips equal the counts without flips: by flips (98, 5754, 149072), without (98, 5754, 149136); 103.9 s, complete True; first-level states reached only through energy 6: 16 (0.28%)
+  record: 76 tiles with the limit 8: {2: 98, 4: 5754, 6: 149136, 8: 2263806}, complete True, 318.1 s
+[pass] 0 199 tiles: the counts by flips equal the counts without flips: by flips (288, 69812, 7933312), without (288, 69812, 7936896); 4101.8 s, complete True; first-level states reached only through energy 6: 224 (0.32%)
+[pass] A 29 tiles, beta 4.0: (<E> - E0) / x: measured 22.2088 +- 0.0579, law 22.2290; z -0.35; 31/32 chains trusted
+[pass] C 29 tiles, beta 4.0: share of time in the lowest level: measured 0.9962795 +- 9.6e-06, law 0.9962767 (next term 0.0e+00); z +0.29; 32/32 chains trusted
+[pass] A 29 tiles, beta 4.5: (<E> - E0) / x: measured 22.4519 +- 0.1181, law 22.2423; z +1.77; 31/32 chains trusted
+[pass] C 29 tiles, beta 4.5: share of time in the lowest level: measured 0.9986153 +- 7.3e-06, law 0.9986282 (next term 0.0e+00); z -1.78; 31/32 chains trusted
+[pass] A 29 tiles, beta 5.0: (<E> - E0) / x: measured 22.6170 +- 0.2015, law 22.2472; z +1.84; 31/32 chains trusted
+[pass] C 29 tiles, beta 5.0: share of time in the lowest level: measured 0.9994866 +- 4.6e-06, law 0.9994951 (next term 0.0e+00); z -1.85; 31/32 chains trusted
+[pass] A 29 tiles, beta 5.5: (<E> - E0) / x: measured 22.2085 +- 0.2601, law 22.2490; z -0.16; 30/32 chains trusted
+[pass] C 29 tiles, beta 5.5: share of time in the lowest level: measured 0.9998146 +- 2.2e-06, law 0.9998142 (next term 0.0e+00); z +0.16; 30/32 chains trusted
+[pass] A 29 tiles, beta 6.0: (<E> - E0) / x: measured 22.0308 +- 0.6191, law 22.2496; z -0.35; 32/32 chains trusted
+[pass] C 29 tiles, beta 6.0: share of time in the lowest level: measured 0.9999323 +- 1.9e-06, law 0.9999316 (next term 0.0e+00); z +0.35; 32/32 chains trusted
+[ -- ] B 76 tiles, beta 4.0: (<E> - E0) / x (record only): measured 116.9829 +- 0.2001, law 117.1568; z -0.87; 32/32 chains trusted
+[ -- ] C 76 tiles, beta 4.0: share of time in the lowest level (record only): measured 0.9805440 +- 3.4e-05, law 0.9805194 (next term 3.4e-06); z +0.73; 32/32 chains trusted
+[ -- ] B 76 tiles, beta 4.5: (<E> - E0) / x (record only): measured 117.0477 +- 0.3176, law 117.3286; z -0.88; 31/32 chains trusted
+[ -- ] C 76 tiles, beta 4.5: share of time in the lowest level (record only): measured 0.9928006 +- 1.9e-05, law 0.9927834 (next term 1.7e-07); z +0.89; 31/32 chains trusted
+[pass] B 76 tiles, beta 5.0: (<E> - E0) / x: measured 123.7297 +- 5.3554, law 117.3918; z +1.18; 31/32 chains trusted
+[pass] C 76 tiles, beta 5.0: share of time in the lowest level: measured 0.9971948 +- 1.2e-04, law 0.9973383 (next term 8.4e-09); z -1.18; 31/32 chains trusted
+[pass] B 76 tiles, beta 5.5: (<E> - E0) / x: measured 116.5812 +- 0.8448, law 117.4150; z -0.99; 32/32 chains trusted
+[pass] C 76 tiles, beta 5.5: share of time in the lowest level: measured 0.9990270 +- 7.1e-06, law 0.9990199 (next term 4.2e-10); z +1.00; 32/32 chains trusted
+[pass] B 76 tiles, beta 6.0: (<E> - E0) / x: measured 117.7985 +- 1.2973, law 117.4236; z +0.29; 32/32 chains trusted
+[pass] C 76 tiles, beta 6.0: share of time in the lowest level: measured 0.9996382 +- 4.0e-06, law 0.9996393 (next term 2.1e-11); z -0.28; 32/32 chains trusted
+[ -- ] B 199 tiles, beta 4.0: (<E> - E0) / x (record only): measured 482.4520 +- 0.5504, law 482.3455; z +0.19; 32/32 chains trusted
+[ -- ] C 199 tiles, beta 4.0: share of time in the lowest level (record only): measured 0.9220994 +- 8.3e-05, law 0.9221545 (next term 2.5e-04); z -0.66; 32/32 chains trusted
+[ -- ] B 199 tiles, beta 4.5: (<E> - E0) / x (record only): measured 483.5934 +- 0.8347, law 483.9006; z -0.37; 30/32 chains trusted
+[ -- ] C 199 tiles, beta 4.5: share of time in the lowest level (record only): measured 0.9705719 +- 5.0e-05, law 0.9705587 (next term 1.3e-05); z +0.26; 31/32 chains trusted
+[pass] B 199 tiles, beta 5.0: (<E> - E0) / x: measured 482.2627 +- 0.9818, law 484.4726; z -2.25; 32/32 chains trusted
+[pass] C 199 tiles, beta 5.0: share of time in the lowest level: measured 0.9891103 +- 2.3e-05, law 0.9890592 (next term 6.2e-07); z +2.27; 32/32 chains trusted
+[pass] B 199 tiles, beta 5.5: (<E> - E0) / x: measured 484.2081 +- 1.6158, law 484.6831; z -0.29; 30/32 chains trusted
+[pass] C 199 tiles, beta 5.5: share of time in the lowest level: measured 0.9959639 +- 1.3e-05, law 0.9959602 (next term 3.1e-08); z +0.28; 30/32 chains trusted
+[pass] B 199 tiles, beta 6.0: (<E> - E0) / x: measured 480.8078 +- 3.7119, law 484.7605; z -1.06; 32/32 chains trusted
+[pass] C 199 tiles, beta 6.0: share of time in the lowest level: measured 0.9985239 +- 1.1e-05, law 0.9985118 (next term 1.5e-09); z +1.06; 32/32 chains trusted
+G32 PASSED: 25 of 25 lines, 0 findings, 339.8 s

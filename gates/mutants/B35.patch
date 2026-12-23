@@ -1,0 +1,31 @@
+B35: size extrapolation of the energy in 1 / sqrt(N)
+
+--- a/scripts/m5/exit_test.py
++++ b/scripts/m5/exit_test.py
+@@ -323,7 +323,7 @@
+                  f"{scan[(n, 1.0)]['min_energy']:.0f}")
+     # common slope along the two lines of equal strain
+     fam = [(76, 0), (304, 0), (684, 0), (199, 1), (796, 1)]
+-    a = np.array([[1.0 if f == 0 else 0.0, 1.0 if f == 1 else 0.0, 1.0 / n] for n, f in fam])
++    a = np.array([[1.0 if f == 0 else 0.0, 1.0 if f == 1 else 0.0, 1.0 / math.sqrt(n)] for n, f in fam])
+     y = np.array([e[n]["mean"] for n, _ in fam])
+     s = np.array([e[n]["error"] for n, _ in fam])
+     cov = np.linalg.inv((a / s[:, None]).T @ (a / s[:, None]))
+@@ -354,7 +354,7 @@
+         fits[name] = f
+         log.say(f"    to zero strain, {name} in the strain: e = {f[0][0]:.5f}({f[1][0]:.5f}), chi2 {f[2]:.1f} "
+                 f"on {f[3]} degrees of freedom (p = {f[4]:.3f})")
+-    direct = wls([1 / n for n in (521, 1364, 3571)], [e[n]["mean"] for n in (521, 1364, 3571)],
++    direct = wls([1 / math.sqrt(n) for n in (521, 1364, 3571)], [e[n]["mean"] for n in (521, 1364, 3571)],
+                  [e[n]["error"] for n in (521, 1364, 3571)])
+     log.say(f"    straight line in 1/N through the three largest basic cells: {direct[0][0]:.5f}({direct[1][0]:.5f}), "
+             f"slope {direct[0][1]:.3f}({direct[1][1]:.3f})")
+@@ -371,7 +371,7 @@
+ 
+ def extrapolate(scan, beta, key="e", cells=(199, 521, 1364, 3571)):
+     cells = [n for n in cells if (n, beta) in scan]
+-    return wls([1 / n for n in cells], [scan[(n, beta)][key]["mean"] for n in cells],
++    return wls([1 / math.sqrt(n) for n in cells], [scan[(n, beta)][key]["mean"] for n in cells],
+                [scan[(n, beta)][key]["error"] for n in cells]), cells
+ 
+ 

@@ -1,0 +1,13 @@
+B23: tau_int without the 1/2
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -208,7 +208,7 @@
+     # bias of Gamma from the subtracted mean (Wolff Eq. 49)
+     c = 2 * tau_sum * g0
+     tau = (c + (2 * window + 1) * c / n) / (2 * (g0 + c / n))
+-    tau = max(tau, 0.5 * 1e-3)
++    tau = max(tau - 0.5, 0.5 * 1e-3)
+     tau_error = math.sqrt(max(0.0, 4.0 / n * (window + 0.5 - tau))) * tau
+     return {"tau_int": tau, "tau_error": tau_error, "window": window, "mean": mean,
+             "error": math.sqrt(2 * tau * g0 / n), "naive": naive, "n_eff": n / (2 * tau), "ok": ok,

@@ -1,0 +1,30 @@
+M5 exit test, parts [1, 2]
+
+Part 1. The compiled sampler against the exact tables of the 11- and 29-tile cells
+  [PASS] 11-tile cell: from each of the 20 states the compiled code makes the same moves, to the same states at the same energy change, as the M1 core with the M3 energy :: 68 moves
+  [PASS] 29-tile cell: the same for all 13,888 states :: 116656 moves
+    11 tiles, beta 0.5, start ideal: 100000 states read 11 sweeps apart, 20 of 20 seen; chi2 16.2 on 19 degrees of freedom, p = 0.641
+    11 tiles, beta 0.5, start turned: 100000 states read 11 sweeps apart, 20 of 20 seen; chi2 12.5 on 19 degrees of freedom, p = 0.865
+    11 tiles, beta 1.0, start ideal: 100000 states read 21 sweeps apart, 20 of 20 seen; chi2 23.2 on 19 degrees of freedom, p = 0.230
+    11 tiles, beta 1.0, start turned: 100000 states read 21 sweeps apart, 20 of 20 seen; chi2 25.1 on 19 degrees of freedom, p = 0.158
+    11 tiles, beta 2.0, start ideal: 100000 states read 139 sweeps apart, 20 of 20 seen; chi2 24.9 on 18 degrees of freedom, p = 0.126
+    11 tiles, beta 2.0, start turned: 100000 states read 139 sweeps apart, 20 of 20 seen; chi2 17.0 on 18 degrees of freedom, p = 0.520
+    11 tiles, beta 3.0, start ideal: 100000 states read 1011 sweeps apart, 18 of 20 seen; chi2 15.1 on 17 degrees of freedom, p = 0.592
+    11 tiles, beta 3.0, start turned: 100000 states read 1011 sweeps apart, 18 of 20 seen; chi2 26.4 on 17 degrees of freedom, p = 0.068
+    29 tiles, beta 0.5, start ideal: 200000 states read 14 sweeps apart, 12230 of 13888 seen; chi2 8554.4 on 8610 degrees of freedom, p = 0.663
+    29 tiles, beta 0.5, start turned: 200000 states read 14 sweeps apart, 12333 of 13888 seen; chi2 8403.1 on 8610 degrees of freedom, p = 0.943
+    29 tiles, beta 1.0, start ideal: 200000 states read 16 sweeps apart, 6721 of 13888 seen; chi2 1741.8 on 1866 degrees of freedom, p = 0.981
+    29 tiles, beta 1.0, start turned: 200000 states read 16 sweeps apart, 6687 of 13888 seen; chi2 1854.6 on 1866 degrees of freedom, p = 0.570
+    29 tiles, beta 2.0, start ideal: 200000 states read 87 sweeps apart, 1696 of 13888 seen; chi2 378.8 on 388 degrees of freedom, p = 0.621
+    29 tiles, beta 2.0, start turned: 200000 states read 87 sweeps apart, 1718 of 13888 seen; chi2 423.1 on 388 degrees of freedom, p = 0.106
+    29 tiles, beta 3.0, start ideal: 200000 states read 623 sweeps apart, 452 of 13888 seen; chi2 388.3 on 388 degrees of freedom, p = 0.486
+    29 tiles, beta 3.0, start turned: 200000 states read 623 sweeps apart, 429 of 13888 seen; chi2 349.6 on 388 degrees of freedom, p = 0.919
+  [PASS] histogram of visited states against the exact Boltzmann weights: every p above 0.001 and at most three of sixteen below 0.05 :: smallest p 0.0678, 0 below 0.05
+
+Part 2. The 76-tile cell followed move by move
+  [PASS] beta 1.0: every one of 20,000 attempts leaves the compiled state and a copy moved by the M1 core in the same state with the same energy; refused attempts change nothing :: 3693 accepted moves, 1054 with a centre that crosses the seam of the cell, energy changes {'-2': 677, '0': 2336, '2': 680}
+  [PASS] beta 0.0: every one of 20,000 attempts leaves the compiled state and a copy moved by the M1 core in the same state with the same energy; refused attempts change nothing :: 5718 accepted moves, 2364 with a centre that crosses the seam of the cell, energy changes {'-2': 1646, '0': 2416, '2': 1656}
+  [PASS] beta 3.0: every one of 20,000 attempts leaves the compiled state and a copy moved by the M1 core in the same state with the same energy; refused attempts change nothing :: 1014 accepted moves, 105 with a centre that crosses the seam of the cell, energy changes {'-2': 24, '0': 966, '2': 24}
+  [PASS] the lowest state has energy 2: the ideal cell has 2, and 20 quenches from random tilings (5,000 sweeps at zero temperature) never go below 2 :: ideal 2; random tilings had 20 to 36; after the quench {2: 17, 4: 2, 6: 1}
+
+7 of 7 lines pass.

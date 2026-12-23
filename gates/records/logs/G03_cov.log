@@ -1,0 +1,81 @@
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                     Stmts   Miss  Cover
+------------------------------------------------------------
+src/__init__.py                              0      0   100%
+src/annealing/__init__.py                    0      0   100%
+src/annealing/runner.py                     87      2    98%
+src/annealing/schedules.py                  69      8    88%
+src/annealing/survival.py                   54      2    96%
+src/energy/combinatorial_classifier.py     135     15    89%
+src/energy/legacy_adapter.py                16      5    69%
+src/energy/matching_rules.py               248     10    96%
+src/energy/phason_strain.py                237     56    76%
+src/energy/widom_inspired_energy.py        179     48    73%
+src/lab/__init__.py                          0      0   100%
+src/lab/panels.py                          105      2    98%
+src/lab/session.py                         313     23    93%
+src/lattice/__init__.py                      0      0   100%
+src/lattice/approximant.py                  63      2    97%
+src/lattice/checks.py                      242      1    99%
+src/lattice/json_io.py                     150     12    92%
+src/lattice/obstacles.py                   142     19    87%
+src/lattice/shift.py                        45      1    98%
+src/lattice/state.py                       315      7    98%
+src/measures/__init__.py                     0      0   100%
+src/measures/clusters.py                    93      2    98%
+src/measures/fourier.py                    153      4    97%
+src/measures/local_order.py                 46     19    59%
+src/measures/perp.py                       267     17    94%
+src/measures/ribbons.py                    141     14    90%
+src/measures/stars.py                       54      2    96%
+src/measures/summary.py                     48      2    96%
+src/measures/torus.py                       45      2    96%
+src/measures/violations.py                  68      2    97%
+src/obstacle_healing/__init__.py             1      1     0%
+src/obstacle_healing/damage.py              32     32     0%
+src/obstacle_healing/experiment.py         288    288     0%
+src/obstacle_healing/metrics.py             31     31     0%
+src/obstacle_healing/regions.py            104    104     0%
+src/obstacle_healing/snapshotter.py         33     33     0%
+src/sampler/__init__.py                      0      0   100%
+src/sampler/classes.py                     108      4    96%
+src/sampler/errors.py                      226     18    92%
+src/sampler/exact.py                       198     11    94%
+src/sampler/fast/__init__.py               226     16    93%
+src/sampler/fast/open.py                   226     38    83%
+src/sampler/metropolis.py                  144     11    92%
+src/sampler/rejection_free.py              164      6    96%
+src/sampler/streams.py                      66      0   100%
+src/sampler/variants.py                     48      3    94%
+src/tilings/penrose_lift.py                113     99    12%
+src/utils/__init__.py                        0      0   100%
+src/utils/archive_obstacles.py              21     21     0%
+src/utils/config.py                         48     26    46%
+src/utils/energy_utils.py                   82     82     0%
+src/utils/script_utils.py                   43     43     0%
+src/viz/__init__.py                          9      9     0%
+src/viz/compare_plots.py                   330    330     0%
+src/viz/config.py                           54     54     0%
+src/viz/dashboards.py                      189    189     0%
+src/viz/healing_plots.py                   179    179     0%
+src/viz/io.py                              120    120     0%
+src/viz/movie.py                           284    284     0%
+src/viz/panels.py                          476    476     0%
+src/viz/plotters.py                         40     40     0%
+src/viz/progress.py                         37     37     0%
+src/viz/spatial_plots.py                   137    137     0%
+src/viz/static_plots.py                    440    440     0%
+src/viz/strain_plots.py                    173    173     0%
+src/viz/style.py                            40     40     0%
+src/viz/utils.py                            58     58     0%
+------------------------------------------------------------
+TOTAL                                     8083   3710    54%
+Coverage JSON written to file /tmp/glogs/coverage.json
+289 passed in 622.23s (0:10:22)

@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m5/test_fast.py::test_every_move_of_every_state_of_the_11_tile_cell",
+  "message": "assert 0 == 4\n +  where 0 = <src.sampler.fast.FastSampler object at 0x7fe2984b74d0>.energy",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 9
+ }
+}

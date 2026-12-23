@@ -20,6 +20,8 @@ three grid lines may pass through one point (a regular grid).
 from fractions import Fraction
 from math import ceil, floor
 
+from .arguments import whole
+from .checks import check_edge_to_edge
 from .state import TilingState
 
 # Default shifts: small, sum zero, no symmetry. Any regular choice gives a valid cell.
@@ -56,8 +58,18 @@ def full_shifts(shifts=None):
 
 
 def approximant_faces(u, v, shifts=None):
-    """Faces (base, i, j) of the periodic tiling with period vectors u and v."""
+    """Faces (base, i, j) of the periodic tiling with period vectors u and v.
+
+    Not every pair of integer vectors gives one: when the strain they stand for is so large
+    that some tiles turn over (every P < Q, and negative P or Q), the grid method returns a
+    set of tiles that lie on top of each other. The result is therefore checked edge by edge
+    and vertex by vertex, and refused with a ValueError if tiles overlap.
+    """
     gamma = full_shifts(shifts)
+    u, v = (tuple(whole(x, f"{name}[{a}]", low=None) for a, x in enumerate(vector))
+            for name, vector in (("u", u), ("v", v)))
+    if len(u) != 5 or len(v) != 5:
+        raise ValueError("A period vector has five components.")
     if sum(u) != 0 or sum(v) != 0:
         raise ValueError("Period vectors must be normal to (1,1,1,1,1).")
     faces = set()
@@ -93,11 +105,21 @@ def approximant_faces(u, v, shifts=None):
                                 raise SingularGrid(f"families {a}, {b}, {c} meet at s={s}, t={t}")
                             base[c] = ceil(value)
                     faces.add((tuple(base), a, b))
-    return sorted(faces, key=lambda f: (f[1], f[2], f[0]))
+    faces = sorted(faces, key=lambda f: (f[1], f[2], f[0]))
+    if not faces:
+        raise ValueError(f"The period vectors {u}, {v} span no area.")
+    try:
+        check_edge_to_edge(TilingState(faces, periods=(u, v)))
+    except AssertionError as error:
+        raise ValueError(f"The period vectors {u}, {v} give no tiling: {error}") from None
+    return faces
 
 
 def make_approximant(p, q, shifts=None, four_level=True):
-    """TilingState of the (P, Q) cell. Indices are 1..4 with index_offset = 0."""
+    """TilingState of the (P, Q) cell. Indices are 1..4 with index_offset = 0.
+    ValueError for P, Q that give no tiling (see ``approximant_faces``); every P >= Q >= 0
+    except (0, 0) that was tried does (gate G04)."""
+    p, q = whole(p, "P", low=None), whole(q, "Q", low=None)
     u, v = period_vectors(p, q)
     faces = approximant_faces(u, v, shifts)
     state = TilingState(faces, periods=(u, v), index_offset=0, four_level=four_level,

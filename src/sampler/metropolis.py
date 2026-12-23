@@ -28,6 +28,8 @@ from __future__ import annotations
 
 import math
 
+from ..lattice.arguments import need, temperature, whole
+from ..lattice.checks import check_start
 from ..lattice.json_io import from_native, to_native
 from ..lattice.state import FlipStatus
 from .classes import delta_function
@@ -42,14 +44,8 @@ CHECKPOINT_VERSION = 1
 
 def validate_beta(beta):
     """beta = 1/T as a float; zero (infinite temperature) and math.inf (zero temperature) are
-    allowed, negative values and NaN are not."""
-    try:
-        beta = float(beta)
-    except (TypeError, ValueError):
-        raise ValueError(f"beta must be a number, not {beta!r}.") from None
-    if beta != beta or beta < 0:
-        raise ValueError(f"beta = {beta} is not a temperature: it must be zero or positive.")
-    return beta
+    allowed; negative values, NaN and anything that is not a real number are refused."""
+    return temperature(beta)
 
 
 def acceptance(beta, delta):
@@ -78,6 +74,7 @@ class MetropolisSampler:
     name = "metropolis, uniform pick over all vertices (Tang and Jaric 1990, Eq. 6.1)"
 
     def __init__(self, state, energy, beta, seed=0, generator="mt19937"):
+        check_start(state)
         self.state = state
         self.model = energy
         self.energy = energy.total(state)       # raises OutsideModel for a state outside the model
@@ -153,6 +150,8 @@ class MetropolisSampler:
         ``every``-th sweep (default: the energy)."""
         out = []
         n = len(self.state.slot_vert)
+        sweeps, every = whole(sweeps, "sweeps"), whole(every, "every", low=1)
+        whole(self.attempts + sweeps * n, "the clock after this run")
         step = self.step
         for k in range(1, sweeps + 1):
             for _ in range(n):
@@ -193,7 +192,8 @@ class MetropolisSampler:
     @classmethod
     def restore(cls, data, energy):
         """Continue a run from ``checkpoint()``. ``energy`` must be the rule that was in force."""
-        check_checkpoint(data, "metropolis", energy)
+        check_checkpoint(data, "metropolis", energy, ("attempts", "counts", "accepted_by_delta"), ("pick", "accept"))
+        need(data["counts"], OUTCOMES, "The counters of the checkpoint")
         state, _ = from_native(data["state"])
         sampler = cls.__new__(cls)
         sampler.state, sampler.model = state, energy
@@ -212,11 +212,15 @@ class MetropolisSampler:
         return sampler
 
 
-def check_checkpoint(data, kind, energy):
+def check_checkpoint(data, kind, energy, keys=(), streams=()):
+    """Refuse what is not a complete checkpoint of this sampler and rule. ``keys`` and
+    ``streams``: what this kind stores besides the fields all kinds have."""
     if data.get("format") != CHECKPOINT_FORMAT or data.get("version") != CHECKPOINT_VERSION:
         raise ValueError("Not a sampler checkpoint of a version this code reads.")
     if data.get("sampler") != kind:
         raise ValueError(f"This checkpoint belongs to a {data.get('sampler')!r} sampler, not {kind!r}.")
+    need(data, ("beta", "energy_model", "energy", "seed", "generator", "streams", "state", *keys), "The checkpoint")
+    need(data["streams"], streams, "The random streams of the checkpoint")
     if describe_energy(energy) != data["energy_model"]:
         raise ValueError("The energy given is not the rule that was in force at the checkpoint: "
                          f"{describe_energy(energy)} against {data['energy_model']}.")
