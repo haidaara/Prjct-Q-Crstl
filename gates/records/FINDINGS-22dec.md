@@ -122,7 +122,12 @@ fail outright; the rerun of the exit tests after the fix is the proof. Class S2.
   association, not a bias. What remains is a statement about length: M7's window held 0.6 to
   49 times of x, the rule from G24 asks 800. Runs twenty-four times longer agree with M7's
   values (42 of 42 lines; 8 of 102 numbers move by more than two errors, where about 5 are expected by chance, none by three; three of the eight hold the clean cell at beta 4; no
-  criterion changes). M7's values stand; the long-run values are quoted beside them. On the
+  criterion changes). Added after gate G24c (exact burn-in table on the 29-tile cells with a
+  pin or a pore): a group of 32 runs forgets its starts after 5 slowest times; M7's burn-in
+  of 2,000 sweeps was 0.3 to 4.3 times of x at beta 4, and the same setting on 29 tiles is
+  biased by 1.0 to 1.4 group errors in the wall count there. So M7's beta-4 numbers of part 4
+  (no criterion) are superseded by the long-run values, class S1 for those; the numbers at
+  beta 2 and 3 stand, class S3. On the
   clean cell x diffuses freely and far more slowly than the runs: chains from the ideal
   start stay near one position, which shows at beta 4 in a zone fixed in space (0.914(23) of
   the bulk for ideal starts, 0.965(13) for hot ones, where symmetry demands the 0.9973(14)

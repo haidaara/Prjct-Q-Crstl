@@ -339,7 +339,8 @@ the runs are made again. No printed number changes.
 
 23 December 2026 (acceptance gates). No criterion and no verdict of this record changes
 (42 of 42 as committed; the 16 criteria of part 4 give the same verdicts on runs 24 times
-longer). Four things are corrected or added; the original text above stays as it was.
+longer). The beta-4 numbers of Section 3.4, which carry no criterion, are superseded (item
+2). Four things are corrected or added; the original text above stays as it was.
 
 1. **The exact table of the pinned 29-tile cell was wrong** (`logs/exact_small.log`, read by
    criteria 2.4 and 2.5; found by the Independent review, F1, and fixed as door fix 13). The
@@ -358,15 +359,30 @@ longer). Four things are corrected or added; the original text above stays as it
    82 to 897 sweeps at beta 2, 167 to 3,057 at beta 3 and 461 to 6,559 at beta 4 (longest:
    the small pore; column "Time of x" of `gates/records/REQUOTE_M7.md`). Part 4 read 4,000
    sweeps after a burn-in of 2,000: the burn-in was 0.3 to 24 of these times and the window
-   0.6 to 49. Whether that burn-in forgets the start is judged with the exact
-   burn-in table of gate G24c, added below when it is done. Energy and wall density are associated with x on every layout with an obstacle
+   0.6 to 49. Whether such a burn-in forgets the start has an exact answer on the
+   29-tile cells with the pin and with the pore (gate G24c, `gates/records/G24c_burn_in.txt`):
+   the mean of a group of 32 runs, half hot and half ideal starts, is biased by less than a
+   tenth of its error once the burn-in is 5 slowest times (2 for runs of 10 times or longer);
+   below that the ideal starts are remembered. Part 4 meets this at beta 2 on every layout
+   but the small pore (2.2), at beta 3 on four of six obstacle layouts (not the small pore,
+   0.7, nor the radius-6 pore, 3.6), and at beta 4 on none (0.3 to 4.3). On the 29-tile cells
+   part 4's own setting gives at beta 4 a bias of 1.0 to 1.4 group errors in the wall count
+   and 0.1 to 0.4 in the energy; at beta 3 at most 0.12 (0.23 in x itself); at beta 2 none. On 1,364 tiles the
+   hot starts do not spread x either (item 3, last point), so there the bias is if anything
+   larger. **So the beta-4 numbers of Section 3.4 (which carry no criterion) are superseded
+   by the long-run values of item 3; those of beta 2 and 3 stand.** The long runs drop
+   24,000 sweeps: 3.7 times of x for the small pore at beta 4, 7.9 for it at beta 3, 9 or
+   more elsewhere; the
+   small pore at beta 4 stays provisional (its time of x, 6,559 sweeps, is a lower limit
+   from chains without a plateau).
+   Energy and wall density are associated with x on every layout with an obstacle
    or a fixed edge; that is ordinary equilibrium behaviour and no bias. The sentence of
    Section 3.4, "no sign in the energy of a slow mode on the scale of these runs", is true
-   of the energy and misses x. Runs of 96,000 sweeps on the same layouts, half hot and half ideal starts (32 chains per
-   row, `gates/records/REQUOTE_M7.md`) agree with part 4: 42 of 42 comparison lines, 8 of 102
+   of the energy and misses x. Runs of 96,000 sweeps on the same layouts, half hot and half
+   ideal starts (32 chains per row, `gates/records/REQUOTE_M7.md`) agree with part 4: 42 of 42 comparison lines, 8 of 102
    numbers apart by more than two errors (about 5 are expected by chance; three of the eight
-   hold the clean cell at beta 4, see item 3), none by three. **The values of Section 3.4 stand;
-   the long-run values are the better estimates**, quoted in item 3. On the clean cell x
+   hold the clean cell at beta 4, see item 3), none by three. The long-run values are
+   quoted in item 3. On the clean cell x
    diffuses freely and does not relax within any of these runs (see item 3, last point).
    From M8 on x is a monitor of every run with an obstacle.
 3. **Section 3.4 with the long runs.**

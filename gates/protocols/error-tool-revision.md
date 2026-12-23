@@ -332,3 +332,17 @@ of 130 fits have p below 0.05, as before; the chi-squares move in the second dig
 committed with tests; M5's exit lines repeat on the changed code (33 of 33); no published
 specific heat takes the new "rare" flag (88 rows: 79 without a flag, 6 exact at beta 0, 2
 "c short", 1 "rare, c short" as before, its "rare" from the energy). R4-3 and G24c follow.
+
+Outcome of R4-4, gate G24c (23 December, 15:50 UTC; `gates/records/G24c_burn_in.txt`, exact,
+two routes agree to 2e-10). Smallest burn-in, in slowest times, from which the bias of a group
+of 32 chains stays below 0.1 of its error (worst over pin29, pore29, the clean 29-tile cell and
+beta 2, 3, 4; kept lengths 0.5, 2, 10, 50 slowest times): ideal starts 5, 5, 5, 2 for x and for
+the slowest mode of the clean cell, 5, 5, 2, 2 for the wall count, 2, 2, 1, 0.5 for the energy;
+M7's mix of hot and ideal starts 5, 5, 2, 2 for x. Hot starts need almost none on 29 tiles,
+because 200 sweeps at beta 0 spread x fully there; on 1,364 tiles they do not (clean-cell
+test), so that column does not carry over.
+RULE (U3, group errors): burn-in of at least 5 slowest times of the quantity's slowest
+coordinate, from every start; a hot start counts as forgotten earlier only where the hot
+phase is shown to spread that coordinate. M7's part 4 judged by it: met at beta 2 except on
+the small pore, at beta 3 on four of six obstacle layouts, at beta 4 on none; its beta-4
+numbers are superseded by the long runs (M7 record, Section 4).
