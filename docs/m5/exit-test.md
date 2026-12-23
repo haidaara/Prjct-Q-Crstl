@@ -397,9 +397,11 @@ done after a result had been seen:
      as recorded). With the revised tool no mean moves and no line changes its verdict. Six
      error bars grow by more than 10%, at most by 22% (widths of 199 tiles at beta 3 and 3.5;
      wave powers of 199 and 521 tiles at beta 3.5; mean index of 76 tiles at beta 3.5).
-   - *Degrees of freedom.* Every point is a mean of eight chains, so its error has seven
-     degrees of freedom: a 68.27% interval is 1.08 quoted errors and a 95.45% interval 2.43,
-     not 1 and 2. With that factor no line changes either.
+   - *Degrees of freedom.* Every point is a mean of eight chains. Where the scatter of the
+     eight sets the error it has seven degrees of freedom: a 68.27% interval is then 1.08
+     quoted errors and a 95.45% interval 2.43, not 1 and 2. The interval to use is the larger
+     of that and the plain one from the chains' own errors. With the factor on every point no
+     line changes either.
    - *Points whose error bar is not certified* (they stay, with the mark): "rare" (few
      excursions: the error and the value are correlated, coverage of two errors 0.89 to 0.92
      in the test) for the energy and specific heat of 76 tiles at beta 4, and for wave 2 of
@@ -408,7 +410,8 @@ done after a result had been seen:
      tiles at beta 3.5 (shortest 2,907); "no plateau" for the waves of 1,364 and 3,571 tiles
      at beta 3.5 and wave 2 of 9,349 tiles at beta 2.5. The mean index of 76 tiles at beta 3,
      3.5, 4 was already named as short in Section 3.5 (97, 39 and 15 of its slow times); on
-     new chains of 1,000 slow times it is 2.49972(21), 2.49997(24), 2.49950(26).
+     new chains of 1,000 slow times it is 2.49972(21), 2.49997(24), 2.49950(26) (starts: the
+     ideal tiling and its half turn in equal numbers, so this tests the error bar).
    - *Fits whose error is only formal.* 87 of the 130 fits behind this record have a
      chi-square probability below 0.05; for those the table gives the error times
      sqrt(chi-square / dof). Section 3.3 says this for the energy from beta 1.75 on. New here:

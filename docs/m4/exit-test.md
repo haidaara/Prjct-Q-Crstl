@@ -172,15 +172,17 @@ revision (G24b, 214 of 214 lines) and recomputed every mean of this record with 
 2. **What the tool's "trusted" means, corrected.** A series can show a plateau while a small
    slow part is unresolved: at 16 slow times the reported error was 61% of the true one, at
    160 it is 82 to 86%, at 800 it is right (G24 line G). So the rule for a published number
-   is: a plain mean over at least eight independent chains, each of at least 800 of the
-   slowest times the quantity can feel, combined by `errors.combine_series`; "trusted" never
+   is: a plain mean over at least eight independent chains whose starts are forgotten or
+   checked against each other, combined by `errors.combine_series` (an error taken from one
+   chain alone needs 800 of the slowest times the quantity can feel); "trusted" never
    selects chains (a mean over the trusted chains alone is biased: z = -6.4 in the test).
    A constant series now returns "frozen" and no error, where it returned error 0 and
    "trusted". The specific heat needs 4,000 energy times per chain, and its jackknife error
    has 31 degrees of freedom. None of this moves an M4 number.
 3. **Mean index of the 76-tile cell** (the odd quantity of Section 2), on new chains of 1,000
    of its slow times: 2.49972(21), 2.49997(24), 2.49950(26) at beta 3, 3.5, 4, against the
-   exact 2.5: -1.35, -0.14 and -1.91 errors.
+   exact 2.5: -1.35, -0.14 and -1.91 errors. (The starts are the ideal tiling and its half
+   turn in equal numbers: this tests the error bar, not equilibration.)
 4. **Samplers.** No bias of the sampler at the level tested: 16,000 chains on 29 tiles and
    6,000 on the 36-tile patch at beta 3 give the exact mean energy at z = +0.78 and +0.16.
 5. **The three runs of gate G38** (stored series of this record, recomputed;
