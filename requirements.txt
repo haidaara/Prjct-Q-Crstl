@@ -11,3 +11,4 @@ scipy==1.18.1; python_version >= "3.12"
 scipy==1.17.1; python_version < "3.12"
 toml==0.10.2
 tqdm==4.70.2
+ziglang==0.17.1; sys_platform == "win32"  # C compiler for the compiled samplers
