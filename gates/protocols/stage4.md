@@ -495,3 +495,17 @@ Per gate:
   of the strain on 76, 199, 521 and 3,571 tiles, but a over the strain is not one number
   (-0.04, -0.10, -0.12, -0.01(3), -0.24(8)): a response linear in the strain alone does not
   describe beta 2 either. Nothing is fitted.
+- G34, outcome (4093929, log G34.log), weighed at 23:24 UTC: FAILED as written, 12 pass, 1 fail,
+  1 unjudged of 14. Fail: the size law a_inf + A / N at beta 2 (chi-square 531 on 3, repeat
+  2,273 on 3). Unjudged: its intercept. The records fixed before the repeat: (1) all five
+  signs come again on fresh seeds, and the open one, 1,364 tiles, is positive (+0.00013(4)
+  over both rounds), so the sign alternates on all five cells; (2) a on 3,571 tiles is
+  -0.00014(4) over both rounds, 3.8 errors from zero. Values over both rounds (80 chains):
+  -0.00208(8), +0.00208(5), -0.00069(4), +0.00013(4), -0.00014(4). The two rounds differ by
+  3.4 errors on 521 tiles (one of five comparisons, p 0.002); the runner found no dependence
+  on the start, on halves of the chains, or excess scatter: taken as chance, on record.
+  Verdict: the mirror symmetry (a) holds; isotropy (b) holds at beta 1 within 0.0001 in the
+  limit of the fit; at beta 2 the anisotropy is below 0.001 from 521 tiles on, alternates
+  with the cell, and is still resolved at 0.00014 on the largest cell; no law of approach
+  is claimed. Class S3, closed: a wrong assumption of this protocol, not a fault of the code
+  or of a recorded number. Line C (stiffness by two routes) is judged separately below.
