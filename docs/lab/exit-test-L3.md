@@ -103,3 +103,14 @@ Chromium's touch events at 1366x768 on the reference patch: pinch 80 -> 240 px g
 the point between the fingers staying under them; a drag of (96, 48) px pans (96, 48) px; neither
 flips anything; a tap 5 px beside a dot flips its hexagon (screen = engine); afterwards the kept
 layer equals a full repaint (0 pixels differ). Not yet tried on haidar's touch screen.
+
+## 8. On the corrected core (23 December 2026)
+
+L1 to L3 were put on main, which holds M1 to M7 and the acceptance-gate fixes. One thing broke:
+the demo run no longer replayed. Its panel keyframes held the minimax `outside` counts from
+before door fix 11, which made the minimax origin unique (at event 59, for example, 33 recorded
+and 39 now). The demo was recorded again with the same script and seed: every event and the
+final checksum are unchanged; only the minimax window numbers of the panels differ (origin,
+points, `outside`, `fraction`, `on_edge`). `test_the_committed_demo_run_replays_on_this_core`
+now guards it. A run saved by the lab before door fix 11 still plays on
+the page, but `replay_run` refuses it for the same reason when it holds panel keyframes.
