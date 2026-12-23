@@ -469,3 +469,21 @@ Per gate:
   against 7.948(122) at beta 2 (p 0.39), 10.365(171) against 10.610(221) at beta 3 (p 0.38).
   The sign is opposite to the first run at both temperatures: the lean was chance. Closed
   at 20:36 UTC.
+- G34, first round, weighed at 21:41 UTC while the gate's own repeat runs (the script is left
+  to finish as committed; nothing is changed in mid-run). Lines A pass ten of ten (largest
+  |z| 1.59): the exact mirror holds. B at beta 1 passes (fit p 0.12, a_inf -0.00004(13)).
+  B at beta 2: the adequacy line of the fit a_inf + A / N FAILS (chi-square 531 on 3) and no
+  repeat can save it, so the intercept at beta 2 is UNJUDGED, as the protocol says. a(N) at
+  beta 2: -0.00208(20), +0.00203(12), -0.00096(8), +0.00004(8), -0.00028(9) on 76 to 3,571
+  tiles. Reading by the gates thread: the form of line B was my assumption and it is wrong
+  at beta 2. The sign of a alternates from one cell to the next, as the strain of
+  successive cells does (the cells approach the golden ratio from alternate sides) and as
+  the ideal tilings' own a does (+0.0152, -0.0257, +0.0066, -0.0046, -0.0002); a term linear
+  in that strain is allowed by symmetry. a times N is not constant either (-0.16, +0.40,
+  -0.50, +0.06, -1.0), so the first-round data give no law of approach, only a bound: |a|
+  is 0.002 on the two smallest cells and at most 0.001 from 521 tiles on. Class S3: no
+  number of M2 to M7 uses the isotropy of M (W2 is its trace). The gate will read "FAILS as
+  written, one line; one line unjudged"; the statement that survives is the bound. Fixed now
+  for the repeat (fresh seeds, 64 chains, beta 2): record whether the signs -, +, -, ., -
+  repeat (prediction: yes on 76, 199, 521 and 3,571 tiles; 1,364 open) and the value on
+  3,571 tiles against zero (first round 3.1 errors). No new judged line, no new fit.
