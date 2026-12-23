@@ -54,9 +54,9 @@ def measure(pool, points, first, chains):
     for n, b in points:
         series = {k: [r["E"] for j, r in zip(jobs, got) if (j["tiles"], j["centre"], j["step"]) == (n, b, k)]
                   for k in range(-2, 3)}
-        means = {k: mean_of(v) for k, v in series.items()}
+        means = {k: mean_of(v, f"{n} tiles, beta {b}, step {k}: energy") for k, v in series.items()}
         heat = [errors.specific_heat(x.tolist(), b, n) for x in series[0]]
-        c, ce = combine([v for v, _ in heat], [e for _, e in heat])
+        c, ce = combine([v for v, _ in heat], [e for _, e in heat], f"{n} tiles, beta {b}: specific heat")
         f = -b * b / n
         five = {-2: 1 / (12 * H), -1: -8 / (12 * H), 1: 8 / (12 * H), 2: -1 / (12 * H)}
         three = {-1: -1 / (2 * H), 1: 1 / (2 * H)}

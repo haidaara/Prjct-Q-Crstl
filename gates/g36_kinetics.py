@@ -42,6 +42,11 @@ reaches 2 only where (Omega_1 / Omega_0) exp(-2 beta) is small. Judged line of B
 4 and 4.5 is 2, on each cell; on 76 tiles beta 5 is added and the slope between 4.5 and 5 is judged. The
 line through all betas is a record. Prediction on record: the local slope rises towards 2 from below.
 
+Amendment (gates thread, 23 December 2026, before the run; found by ChatGPT's review R3): in the pilot of
+B, a first crossing at reading 11 to 16 fell at reading 3 to 4 in the next, four times longer round and
+stopped the gate. Now a crossing at reading 4 or earlier keeps the length and halves the reading interval
+(not below 1 sweep) until it falls later. The pilot sets lengths only; no pass line changes.
+
   python gates/g36_kinetics.py
 """
 import math
@@ -208,20 +213,25 @@ if __name__ == "__main__":
                   "tau_slow " + ", ".join(f"{t:.6g}" for t in tau) + " sweeps; slopes " + ", ".join(f"{x:.6f}" for x in local)
                   + f"; largest residual {max(float(r['residual']) for r in exact):.1g}")
         points, pilot = [(n, b) for n in BETAS for b in BETAS[n]], {}
-        todo, sweeps = list(points), 4000
+        todo = {p: (4000, 4) for p in points}                    # point: (sweeps, reading interval)
         while todo:
-            jobs = [dict(tiles=n, beta=b, seed=500 + s, every=sweeps // 1000, sweeps=sweeps, discard=sweeps // 10)
-                    for n, b in todo for s in range(8)]
+            now = list(todo)
+            jobs = [dict(tiles=p[0], beta=p[1], seed=500 + s, every=todo[p][1], sweeps=todo[p][0], discard=todo[p][0] // 10)
+                    for p in now for s in range(8)]
             got = run_jobs(pool, "g36_pilot", odd_chain, jobs)
-            for i, p in enumerate(list(todo)):
+            for i, p in enumerate(now):
+                sweeps, every = todo[p]
                 c = np.sum([r["C"] for r in got[8 * i:8 * i + 8]], axis=0)
                 below = [k for k in range(1, LAGS + 1) if c[k] < c[1] * math.exp(-1)]
-                if below and below[0] * (sweeps // 1000) * 100 <= sweeps and below[0] > 4:
-                    pilot[p] = float(below[0] * (sweeps // 1000))
-                    todo.remove(p)
-                elif below and below[0] <= 4:
-                    raise AssertionError(f"The pilot reads too coarsely at {p}.")
-            sweeps *= 4
+                if below and below[0] <= 4:
+                    if every == 1:
+                        raise AssertionError(f"The pilot reads too coarsely at {p}, also at every sweep.")
+                    todo[p] = (sweeps, every // 2)
+                elif below and below[0] * every * 100 <= sweeps:
+                    pilot[p] = float(below[0] * every)
+                    del todo[p]
+                else:
+                    todo[p] = (4 * sweeps, 4 * sweeps // 1000)
         print("  pilot decay times, sweeps:", pilot, flush=True)
         logs = measure_tau(pool, points, pilot, 0, CHAINS)
         fits = {n: slope_of(logs, n) for n in BETAS}

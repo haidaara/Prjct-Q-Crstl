@@ -105,13 +105,13 @@ def values(runs, tiles, beta):
     """{quantity: (mean, error)} and tau_E in sweeps of one sampler."""
     out = {}
     for name, column, scale in (("E/N", 0, tiles), ("W2", 1, 1), ("F", 2, 1), ("s_b", 3, 1)):
-        mean, error, _ = mean_of([r["x"][:, column] for r in runs])
+        mean, error, _ = mean_of([r["x"][:, column] for r in runs], f"{tiles} tiles, beta {beta}: {name}")
         out[name] = [mean / scale, error / scale]
     heat = [errors.specific_heat(r["x"][:, 0].tolist(), beta, tiles) for r in runs]
-    out["c"] = list(combine([v for v, _ in heat], [e for _, e in heat]))
+    out["c"] = list(combine([v for v, _ in heat], [e for _, e in heat], f"{tiles} tiles, beta {beta}: specific heat"))
     taus = [errors.tau_int(r["x"][:, 0].tolist()) for r in runs]
     every = int(runs[0]["every"])
-    out["tau_E"] = [every * v for v in combine([t["tau_int"] for t in taus], [t["tau_error"] for t in taus])]
+    out["tau_E"] = [every * v for v in combine([t["tau_int"] for t in taus], [t["tau_error"] for t in taus], f"{tiles} tiles, beta {beta}: tau_E")]
     return out
 
 

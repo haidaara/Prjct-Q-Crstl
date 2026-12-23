@@ -39,12 +39,12 @@ import math
 import random
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, run_jobs, start_state
+from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, mean_of, run_jobs, start_state
 
 import numpy as np
 
 from common import P_LINE, Gate, ROOT
-from scripts.m5.analysis import combine as m5_combine, wls
+from scripts.m5.analysis import wls
 from scripts.m5.common import BASIC, run_chain
 from scripts.m5.production import CHAINS, chain_settings, load_times
 from scripts.m6.common import one_run
@@ -152,8 +152,8 @@ if __name__ == "__main__":
             for n in (*BASIC, big):
                 runs = [r["E"] for j, r in zip(jobs, got) if (j["tiles"], j["beta"]) == (n, b)]
                 if runs:
-                    v = m5_combine(runs)
-                    size[(n, b)] = (v["mean"] / n, v["error"] / n, v["trusted"])
+                    mean, error, trusted = mean_of(runs, f"C, {n} tiles, beta {b}: energy")
+                    size[(n, b)] = (mean / n, error / n, trusted >= 6)
         recorded = json.loads((ROOT / "docs" / "m5" / "logs" / "exit_test.json").read_text())["part5"]["rows"]
         print("  M5's rows for comparison:", json.dumps([r for r in recorded if r.get("beta") in betas])[:1500], flush=True)
         for b in betas:

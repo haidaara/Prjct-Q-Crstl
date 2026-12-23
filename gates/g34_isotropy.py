@@ -70,14 +70,14 @@ def chain(tiles, beta, seed):
     return {"M": m, "power": power, "q2": [float(q @ q) for q in qs], "area": s.area}
 
 
-def point(runs):
-    off, off_e, trusted = mean_of([r["M"][:, 2] for r in runs])
-    w2, w2_e, trusted_w = mean_of([r["M"][:, 0] + r["M"][:, 1] for r in runs])
+def point(runs, name):
+    off, off_e, trusted = mean_of([r["M"][:, 2] for r in runs], f"{name}: off-diagonal")
+    w2, w2_e, trusted_w = mean_of([r["M"][:, 0] + r["M"][:, 1] for r in runs], f"{name}: W2")
     share = [(r["M"][:, 0].mean() - r["M"][:, 1].mean()) / (r["M"][:, 0].mean() + r["M"][:, 1].mean()) for r in runs]
     a, a_e = combine(share)
     modes = []
     for k in range(MODES):
-        p, e, _ = mean_of([r["power"][:, k] for r in runs])
+        p, e, _ = mean_of([r["power"][:, k] for r in runs], f"{name}: power of wave {k + 1}")
         q2 = float(runs[0]["q2"][k])
         big_k = 2 * float(runs[0]["area"]) / (q2 * p)
         modes.append([q2, big_k, big_k * e / p])
@@ -102,7 +102,7 @@ if __name__ == "__main__":
     def measure(pool, wanted, first, chains):
         jobs = [dict(tiles=n, beta=b, seed=s) for n, b in wanted for s in range(first, first + chains)]
         got = run_jobs(pool, "g34", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1])
-        return {w: point(got[i * chains:(i + 1) * chains]) for i, w in enumerate(wanted)}
+        return {w: point(got[i * chains:(i + 1) * chains], str(w)) for i, w in enumerate(wanted)}
 
     keys = [(n, b) for b in BETAS for n in CELLS]
     with Pool(4) as pool:

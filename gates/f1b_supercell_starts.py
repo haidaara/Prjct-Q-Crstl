@@ -95,8 +95,8 @@ def descents(tiles, start_name, first, count):
 def values(runs, tiles, beta):
     e, w = [r["x"][:, 0] for r in runs], [r["x"][:, 1] for r in runs]
     heat = [errors.specific_heat(x.tolist(), beta, tiles) for x in e]
-    me, mw = mean_of(e), mean_of(w)
-    return {"E/N": (me[0] / tiles, me[1] / tiles), "c": combine([a for a, _ in heat], [b for _, b in heat]),
+    me, mw = mean_of(e, f"{tiles} tiles, beta {beta}: energy"), mean_of(w, f"{tiles} tiles, beta {beta}: W2")
+    return {"E/N": (me[0] / tiles, me[1] / tiles), "c": combine([a for a, _ in heat], [b for _, b in heat], f"{tiles} tiles, beta {beta}: specific heat"),
             "W2": mw[:2], "trusted": min(me[2], mw[2])}
 
 

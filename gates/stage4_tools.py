@@ -2,6 +2,12 @@
 
 Rule of every z line (gates/protocols/stage4.md): |z| < 3.29, else one repeat with fresh seeds and
 four times the chains at |z| < 2.58 (p > 0.01). A chi-square line: p > 0.001, repeat p > 0.01.
+
+Amendment (gates thread, 23 December 2026, before any of the nine gates ran; found by ChatGPT's review
+R3): chains are combined by the group rule of the revised error tool, without weights. Before, a zero
+error of a frozen chain became 1e-300 and its weight 1/0. A group with a frozen chain is judged with its
+scatter error. The flags of every group, and the groups with a frozen chain, go into the gate's record
+("groups", written by `add_to_record`). Stored chains stay valid.
 """
 import hashlib
 import json
@@ -70,17 +76,30 @@ def run_jobs(pool, gate, work, jobs, cost=None):
     return out
 
 
-def combine(values, own_errors=None):
-    """(mean, error) of independent chains: the larger of scatter and the chains' own errors."""
-    c = errors.combine_runs(list(map(float, values)),
-                            None if own_errors is None else [max(float(e), 1e-300) for e in own_errors])
-    return c["mean"], max(c["error"], c.get("error_internal", 0.0))
+GROUPS = []                      # {"name", "frozen_chains", "flags"} of every group combined in this process
 
 
-def mean_of(series_list):
+def combine(values, own_errors=None, name=""):
+    """(plain mean, error) of independent chains. The error is the larger of the scatter error and
+    sqrt(sum of the squared own errors) / R; with a frozen chain (own error 0) it is the scatter error."""
+    values = [float(v) for v in values]
+    c = errors.combine_runs(values)
+    if own_errors is None:
+        return c["mean"], c["error"]
+    own = [float(e) for e in own_errors]
+    frozen = sum(e <= 0 for e in own)
+    if frozen:
+        GROUPS.append({"name": name, "frozen_chains": frozen, "flags": ["frozen"]})
+        return c["mean"], c["error"]
+    return c["mean"], max(c["error"], math.sqrt(math.fsum(e * e for e in own)) / len(own))
+
+
+def mean_of(series_list, name=""):
     """(mean, error, number of trusted chains) of one quantity over independent chains."""
-    parts = [errors.mean_with_error(np.asarray(x, float).tolist()) for x in series_list]
-    return (*combine([p["mean"] for p in parts], [p["error"] for p in parts]), sum(p["trusted"] for p in parts))
+    c = errors.combine_series([np.asarray(x, float).tolist() for x in series_list])
+    frozen = sum(p["frozen"] for p in c["chains"])
+    GROUPS.append({"name": name, "frozen_chains": frozen, "flags": c["flags"]})
+    return c["value"], c["error_scatter"] if frozen else c["error"], sum(p["trusted"] for p in c["chains"])
 
 
 def z_of(a, ea, b, eb):
@@ -91,4 +110,6 @@ def add_to_record(gate_id, **extra):
     path = RECORDS / f"{gate_id}.json"
     rec = json.loads(path.read_text())
     rec.update(extra)
+    if GROUPS:
+        rec["groups"] = GROUPS
     path.write_text(json.dumps(rec, indent=1))

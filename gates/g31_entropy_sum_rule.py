@@ -137,7 +137,7 @@ if __name__ == "__main__":
         for i, c in enumerate(cells):
             block = got[i * len(GRID) * chains:(i + 1) * len(GRID) * chains]
             by_beta = [block[k * chains:(k + 1) * chains] for k in range(len(GRID))]
-            out[c] = {"E": np.array([combine([r["mean"] for r in rs], [r["error"] for r in rs]) for rs in by_beta]),
+            out[c] = {"E": np.array([combine([r["mean"] for r in rs], [r["error"] for r in rs], f"{c}, beta {b}: energy") for b, rs in zip(GRID, by_beta)]),
                       "means": np.array([[float(r["mean"]) for r in rs] for rs in by_beta]),
                       "p0": np.array([[float(sum(n for e, n in r["levels"].T if e == 2) / r["levels"][1].sum()) for r in rs] for rs in by_beta]),
                       "min": min(float(r["min"]) for r in block), "trusted": min(sum(bool(r["trusted"]) for r in rs) for rs in by_beta)}
