@@ -1,0 +1,103 @@
+  g30_pilot: 1 of 192 jobs, 4 s
+  g30_pilot: 34 of 192 jobs, 65 s
+  g30_pilot: 76 of 192 jobs, 125 s
+  g30_pilot: 192 of 192 jobs, 179 s
+  199 tiles, beta (1.0, 1.1): tau_E at most 4.7 sweeps, states every 24; window found in 16 of 16
+  199 tiles, beta (2.0, 2.1): tau_E at most 6.3 sweeps, states every 32; window found in 16 of 16
+  199 tiles, beta (3.0, 3.1): tau_E at most 6.8 sweeps, states every 34; window found in 16 of 16
+  199 tiles, beta (4.0, 4.2): tau_E at most 10.7 sweeps, states every 54; window found in 16 of 16
+  521 tiles, beta (1.0, 1.1): tau_E at most 5.1 sweeps, states every 26; window found in 16 of 16
+  521 tiles, beta (2.0, 2.1): tau_E at most 10.2 sweeps, states every 51; window found in 16 of 16
+  521 tiles, beta (3.0, 3.1): tau_E at most 21.3 sweeps, states every 107; window found in 16 of 16
+  521 tiles, beta (4.0, 4.2): tau_E at most 20.6 sweeps, states every 104; window found in 16 of 16
+  1364 tiles, beta (1.0, 1.1): tau_E at most 10.8 sweeps, states every 54; window found in 16 of 16
+  1364 tiles, beta (2.0, 2.1): tau_E at most 18.4 sweeps, states every 93; window found in 16 of 16
+  1364 tiles, beta (3.0, 3.1): tau_E at most 34.8 sweeps, states every 175; window found in 16 of 16
+  1364 tiles, beta (4.0, 4.2): tau_E at most 29.9 sweeps, states every 150; window found in 16 of 16
+  g30: 1 of 224 jobs, 280 s
+  g30: 5 of 224 jobs, 539 s
+  g30: 9 of 224 jobs, 824 s
+  g30: 13 of 224 jobs, 1107 s
+  g30: 17 of 224 jobs, 1400 s
+  g30: 21 of 224 jobs, 1693 s
+  g30: 25 of 224 jobs, 1756 s
+  g30: 29 of 224 jobs, 1817 s
+  g30: 34 of 224 jobs, 1895 s
+  g30: 40 of 224 jobs, 1974 s
+  g30: 46 of 224 jobs, 2052 s
+  g30: 49 of 224 jobs, 2184 s
+  g30: 53 of 224 jobs, 2322 s
+  g30: 56 of 224 jobs, 2385 s
+  g30: 57 of 224 jobs, 2467 s
+  g30: 60 of 224 jobs, 2539 s
+  g30: 61 of 224 jobs, 2606 s
+  g30: 64 of 224 jobs, 2682 s
+  g30: 65 of 224 jobs, 2756 s
+  g30: 68 of 224 jobs, 2816 s
+  g30: 69 of 224 jobs, 2912 s
+  g30: 72 of 224 jobs, 2974 s
+  g30: 75 of 224 jobs, 3051 s
+  g30: 79 of 224 jobs, 3126 s
+  g30: 83 of 224 jobs, 3213 s
+  g30: 87 of 224 jobs, 3303 s
+  g30: 91 of 224 jobs, 3380 s
+  g30: 95 of 224 jobs, 3446 s
+  g30: 102 of 224 jobs, 3522 s
+  g30: 106 of 224 jobs, 3586 s
+  g30: 112 of 224 jobs, 3653 s
+  g30: 123 of 224 jobs, 3713 s
+  g30: 134 of 224 jobs, 3785 s
+  g30: 146 of 224 jobs, 3846 s
+  g30: 169 of 224 jobs, 3909 s
+  g30: 202 of 224 jobs, 3971 s
+  g30: 224 of 224 jobs, 3999 s
+[pass] A slope, 199 tiles, beta 1.0 and 1.1: slope -0.09869 +- 0.00142, z +0.93, p 0.354; 14 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 1.0 and 1.1: chi2 20.7 on 12, p 0.055; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 1.0 and 1.1: chi2 25.2 on 19, p 0.156; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 2.0 and 2.1: slope -0.09817 +- 0.00224, z +0.82, p 0.414; 9 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 2.0 and 2.1: chi2 7.8 on 7, p 0.346; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 2.0 and 2.1: chi2 10.0 on 10, p 0.437; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 3.0 and 3.1: slope -0.10079 +- 0.00506, z -0.16, p 0.875; 4 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 3.0 and 3.1: chi2 0.1 on 2, p 0.962; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 3.0 and 3.1: chi2 0.2 on 4, p 0.996; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 4.0 and 4.2: slope -0.21558 +- 0.01469, z -1.06, p 0.289; 2 levels; pilot windows 16 of 16
+[UNJUDGED] A fit, 199 tiles, beta 4.0 and 4.2: no degree of freedom; chi2 0.0 on 0, p nan; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 4.0 and 4.2: chi2 1.1 on 2, p 0.567; pilot windows 16 of 16
+[pass] A slope, 521 tiles, beta 1.0 and 1.1: slope -0.09856 +- 0.00101, z +1.42, p 0.155; 19 levels; pilot windows 16 of 16
+[pass] A fit, 521 tiles, beta 1.0 and 1.1: chi2 19.2 on 17, p 0.317; pilot windows 16 of 16
+[pass] B, 521 tiles, beta 1.0 and 1.1: chi2 31.3 on 29, p 0.352; pilot windows 16 of 16
+[pass] A slope, 521 tiles, beta 2.0 and 2.1: slope -0.10078 +- 0.00139, z -0.56, p 0.576; 15 levels; pilot windows 16 of 16
+[pass] A fit, 521 tiles, beta 2.0 and 2.1: chi2 6.5 on 13, p 0.928; pilot windows 16 of 16
+[pass] B, 521 tiles, beta 2.0 and 2.1: chi2 10.3 on 19, p 0.944; pilot windows 16 of 16
+[pass] A slope, 521 tiles, beta 3.0 and 3.1: slope -0.10340 +- 0.00277, z -1.23, p 0.219; 7 levels; pilot windows 16 of 16
+[pass] A fit, 521 tiles, beta 3.0 and 3.1: chi2 2.9 on 5, p 0.715; pilot windows 16 of 16
+[pass] B, 521 tiles, beta 3.0 and 3.1: chi2 4.6 on 8, p 0.799; pilot windows 16 of 16
+[pass] A slope, 521 tiles, beta 4.0 and 4.2: slope -0.21579 +- 0.00761, z -2.08, p 0.0379; 3 levels; pilot windows 16 of 16
+[pass] A fit, 521 tiles, beta 4.0 and 4.2: chi2 0.0 on 1, p 0.928; pilot windows 16 of 16
+[pass] B, 521 tiles, beta 4.0 and 4.2: chi2 5.3 on 3, p 0.153; pilot windows 16 of 16
+[pass] A slope, 1364 tiles, beta 1.0 and 1.1: slope -0.10038 +- 0.00084, z -0.45, p 0.651; 25 levels; pilot windows 16 of 16
+[pass] A fit, 1364 tiles, beta 1.0 and 1.1: chi2 13.4 on 23, p 0.942; pilot windows 16 of 16
+[pass] B, 1364 tiles, beta 1.0 and 1.1: chi2 27.3 on 43, p 0.97; pilot windows 16 of 16
+[pass] A slope, 1364 tiles, beta 2.0 and 2.1: slope -0.09968 +- 0.00099, z +0.32, p 0.746; 20 levels; pilot windows 16 of 16
+[pass] A fit, 1364 tiles, beta 2.0 and 2.1: chi2 14.3 on 18, p 0.709; pilot windows 16 of 16
+[pass] B, 1364 tiles, beta 2.0 and 2.1: chi2 22.2 on 30, p 0.845; pilot windows 16 of 16
+[pass] A slope, 1364 tiles, beta 3.0 and 3.1: slope -0.10217 +- 0.00166, z -1.31, p 0.191; 12 levels; pilot windows 16 of 16
+[pass] A fit, 1364 tiles, beta 3.0 and 3.1: chi2 3.7 on 10, p 0.961; pilot windows 16 of 16
+[pass] B, 1364 tiles, beta 3.0 and 3.1: chi2 9.1 on 15, p 0.874; pilot windows 16 of 16
+[pass] A slope, 1364 tiles, beta 4.0 and 4.2: slope -0.19478 +- 0.00415, z +1.26, p 0.208; 5 levels; pilot windows 16 of 16
+[pass] A fit, 1364 tiles, beta 4.0 and 4.2: chi2 1.4 on 3, p 0.703; pilot windows 16 of 16
+[pass] B, 1364 tiles, beta 4.0 and 4.2: chi2 3.4 on 5, p 0.633; pilot windows 16 of 16
+[pass] P 1364 tiles, made at beta 1.12, taken for 1.1: the slope must see it: slope -0.11964 +- 0.00096, z -20.44, p 7.11e-93; 24 levels; the smallest error seen at this pair is 0.0032
+[pass] P 1364 tiles, made at beta 2.12, taken for 2.1: the slope must see it: slope -0.11816 +- 0.00106, z -17.07, p 2.29e-65; 19 levels; the smallest error seen at this pair is 0.0035
+[pass] P 1364 tiles, made at beta 3.12, taken for 3.1: the slope must see it: slope -0.11914 +- 0.00169, z -11.31, p 1.22e-29; 12 levels; the smallest error seen at this pair is 0.0056
+[pass] P 1364 tiles, made at beta 4.22, taken for 4.2: the slope must see it: slope -0.22766 +- 0.00424, z -6.52, p 7.14e-11; 5 levels; the smallest error seen at this pair is 0.0140
+G30 INCOMPLETE: 39 pass, 0 fail, 1 unjudged of 40 lines, 0 findings, 4177.7 s
+
+Added by gates/diagnostics/g30_starts.py (record, not judged)
+199 tiles, beta 4.0: random 2.1612(0.0040), ideal 2.1691(0.0042), difference -0.0079(0.0058), z -1.36, p 0.222 on 6; at least 4 of 4 chains trusted; expected of the start-up +0.0015
+199 tiles, beta 4.2: random 2.1046(0.0035), ideal 2.1116(0.0039), difference -0.0070(0.0052), z -1.35, p 0.227 on 6; at least 4 of 4 chains trusted; expected of the start-up +0.0015
+521 tiles, beta 4.0: random 2.5903(0.0079), ideal 2.6005(0.0077), difference -0.0102(0.0110), z -0.92, p 0.391 on 6; at least 4 of 4 chains trusted; expected of the start-up +0.0008
+521 tiles, beta 4.2: random 2.3814(0.0067), ideal 2.3948(0.0078), difference -0.0134(0.0103), z -1.30, p 0.242 on 6; at least 4 of 4 chains trusted; expected of the start-up +0.0008
+1364 tiles, beta 4.0: random 3.9746(0.0224), ideal 3.9727(0.0147), difference +0.0019(0.0268), z +0.07, p 0.946 on 5; at least 4 of 4 chains trusted; expected of the start-up +0.0005
+1364 tiles, beta 4.2: random 3.3399(0.0122), ideal 3.3593(0.0135), difference -0.0194(0.0182), z -1.06, p 0.328 on 6; at least 4 of 4 chains trusted; expected of the start-up +0.0005
+sum of z^2 7.4 over 6 temperatures
