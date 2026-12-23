@@ -34,7 +34,7 @@ Runner, same time, before the run: every sampler, Python too, now has `readings`
 times); the slowest time of M5's pilot holds for all rules but two: the heat bath accepts at least half as
 often (time taken twice as long), the Hastings form is measured (four chains of 2,000 readings) and runs
 1,000 slow and 4,800 energy times.
-Record only (gates thread, 23 December 2026, 16:05 UTC, before the run): M5's slowest time covers even quantities. The
+Record only (gates thread, 23 December 2026, 13:12 UTC, before the run): M5's slowest time covers even quantities. The
 lines of the odd s_b print its own measured time and the length of a chain in those times.
 
   python gates/g35_seven_samplers.py

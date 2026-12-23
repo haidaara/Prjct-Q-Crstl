@@ -41,7 +41,7 @@ the time on 76 tiles at beta 6) that single readings would find chains without a
 chain holds 10,000 readings on every cell, and each reading is the average over so many sub-readings one
 interval apart that the chain is expected to spend 250 sweeps above the lowest level (first-level counts
 over lowest counts of G18, G20 and G32); the share of time in the lowest level is averaged in the same way.
-Runner, 23 December 2026, 15:55 UTC, first run stopped before a chain was finished: the loops over the readings run in C
+Runner, 23 December 2026, 15:50 UTC, first run stopped before a chain was finished: the loops over the readings run in C
 (`chain_loop.py`); the numbers of a chain are the same (checked against the loop in Python, `same_chain`).
 Runner, same day, 16:00 UTC, before any result (rule U3 after G24c: at least five of the slowest times are dropped, from
 every start): on 76 and 199 tiles from beta 3.5 up the chains drop 5 exp(2 beta) sweeps where that is more than M5's rule
