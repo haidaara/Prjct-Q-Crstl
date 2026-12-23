@@ -314,9 +314,13 @@ Per gate:
   Line 0 records the counts with ceilings E0 + 4 and E0 + 6. What line 0 proves: the flips
   reach every tiling of the two lowest levels on 76 and 199 tiles (reached count = flip-free
   count, and the reached set lies inside the other). Level E0 + 4 is short by 64 and 3,584
-  with both ceilings: whether those tilings form a separate flip class is OPEN (question to
-  the ChatGPT thread, which holds the flip-free list). Their weight moves the prediction at
-  beta 5 by 0.0001 and 0.002 at most. No statement on connectivity above the second level.
+  with both ceilings. Added 12:30 UTC: the ChatGPT thread ran the committed counter on 76
+  tiles with the ceiling one step higher (energy 8): 98 / 5,754 / 149,136, equal to the
+  flip-free count, so the 64 are reached through a tiling of energy 8 and flips join every
+  tiling of the three lowest levels on 76 tiles (the runner repeats `count((76, 8))` for the
+  record). On 199 tiles the same is likely for the 3,584 and not tested (the level is too
+  large). Their weight moves the prediction at beta 5 by 0.0001 and 0.002 at most. No
+  statement on connectivity above what was counted.
 - G33. Kept as amended on 22 December.
 - G34. A is run only on chains that cover the slow time of the off-diagonal moment itself
   (pilot first). B: ratio of ensemble means with a chain jackknife; the adequacy of the size
@@ -358,7 +362,7 @@ Per gate:
   coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps), M7's
   window held 0.6 to 49 of its times against the 800 that rule U3 asks, and line B finds no
   discrepancy (42 of 42; in the requote 5 of 102 numbers move by more than 2 errors, none by
-  3). Class of finding 2: S3 for M7's values (they stand), with the amendment that M7's part 3
-  error bars were not certified by their runs and that the long-run values are quoted beside
+  3). Class of finding 2: S3 for M7's values (they stand), with the amendment that the error bars
+  of M7's part 4 (equilibrium near walls, production part p3) were not certified by their runs and that the long-run values are quoted beside
   them as the better estimates. D and E are records. KS on 16 against 16 chains has little
   power (12.6% at a shift of one chain SD): on record.
