@@ -34,6 +34,10 @@ Parts:
   so widened. The common slope of part 4 is no call of `wls`; its chi-square is read from the results,
   and its error would be widened only if p were below 0.05 (the part stops then).
   Added on request: the energy with a term in 1/N^2 on the five cells; no line uses these fits.
+  Correction (gates thread, 23 December, after ChatGPT's review R4 of the error tool): the first replay with
+  the revised tool still took the internal error of a point from the weighted form of `combine_runs`. Now
+  "revised", "student" and the fits use the group rule of `errors.combine_series`, sqrt(sum of the squared
+  errors) / R (`group_runs`), and every point of the replay is checked to have the error of the table.
 - table: writes gates/records/REQUOTE.md from the parts, rows for the gates thread first: error changed
   by more than 10%, a flag, or a changed verdict.
 
@@ -159,6 +163,31 @@ def m5more():
     save("m5more", rows)
 
 
+def group_runs(means, own=None):
+    """`combine_runs` with the internal error of the group rule (`errors.combine_series`)."""
+    c = errors.combine_runs(means, own)
+    if own is not None:
+        c["error_internal"] = math.sqrt(math.fsum(e * e for e in own)) / len(own)
+    return c
+
+
+def same_as_table(scan):
+    """Every mean and error of the replay's scan points is the one of the table's rows (parts m5)."""
+    table = {r["name"]: r for r in json.loads((OUT / "m5.json").read_text())["rows"]}
+    checked = 0
+    for (tiles, beta), p in scan.items():
+        found = {"energy per tile": p["e"], "specific heat": p["c"], "width W2": p["W2"], "mean index": p["index"], "flippable places per tile": p["flippable"]}
+        found |= {f"power of wave {k + 1}": m["power"] for k, m in enumerate(p["modes"])}
+        for label, q in found.items():
+            r = table[f"M5 scan, {tiles} tiles, beta {beta}: {label}"]
+            if r["new_error"] is None:                                 # specific heat at beta 0: no error bar
+                continue
+            if not (math.isclose(q["mean"], r["new"], rel_tol=1e-12) and math.isclose(q["error"], r["new_error"], rel_tol=1e-12)):
+                raise SystemExit(f"{r['name']}: replay {q['mean']} +- {q['error']}, table {r['new']} +- {r['new_error']}")
+            checked += 1
+    print(f"the replay and the table hold the same mean and error in {checked} rows")
+
+
 def exit_lines(tool):
     """[(line, passed, detail)] of parts 3 to 7 of the M5 exit test with "old", "revised" or "student" errors."""
     from scripts.m5 import analysis, exit_test
@@ -166,7 +195,7 @@ def exit_lines(tool):
     factor = errors.student_factor(CHAINS - 1, 0.9545) / 2
 
     def widened(means, own=None):
-        c = errors.combine_runs(means, own)
+        c = group_runs(means, own)
         if own is not None and c["error"] >= c["error_internal"]:
             c["error"] *= factor
         return c
@@ -174,8 +203,8 @@ def exit_lines(tool):
     if tool == "old":
         for k in kept:
             setattr(analysis, k, getattr(OLD_TOOL, k))
-    elif tool == "student":
-        analysis.combine_runs = widened
+    else:
+        analysis.combine_runs = widened if tool == "student" else group_runs
     found = []
 
     class Quiet:
@@ -190,6 +219,8 @@ def exit_lines(tool):
             exit_test.CACHE, exit_test._SCAN = Path(folder), None
             for k in (3, 4, 5, 6, 7):
                 exit_test.PARTS[k](Quiet(), pool)
+            if tool == "revised":
+                same_as_table(exit_test.scan_points(pool))
     finally:
         for k, v in kept.items():
             setattr(analysis, k, v)
@@ -258,7 +289,8 @@ def second_term(scan):
 
 def fits():
     from scripts.m5 import addendum, analysis, exit_test, zero_temperature
-    cache = ROOT / "data" / "gates" / "requote_m5_scan"            # the scan's points with the revised tool
+    cache = ROOT / "data" / "gates" / "requote_m5_scan_group"      # the scan's points with the revised tool
+    analysis.combine_runs = group_runs
     exit_test.CACHE = cache
     zero_temperature.CACHE = addendum.CACHE = cache / "scan_points.json"
     made, lines, widen = [], [], False
@@ -286,7 +318,7 @@ def fits():
     exit_test.wls = zero_temperature.wls = addendum.wls = fit
     result, rows = {}, []
     with Pool(4) as pool:
-        exit_test.scan_points(pool)
+        same_as_table(exit_test.scan_points(pool))
 
         def exits():
             for k in (4, 5, 6):
