@@ -27,6 +27,13 @@ Double-click **`Start Lab.cmd`** (Windows), or from the repository folder:
 It starts the Python engine on this computer only (127.0.0.1, port 8766) and opens the page.
 Needs Python 3.10 or later; numpy only for the "Order measures (M2)" panel.
 
+The annealing console (L4) also needs numpy and a C compiler, which it runs once, on first use.
+On Windows, install both for the Python that starts the lab (no administrator needed):
+
+    py -3 -m pip install numpy ziglang
+
+GCC from MinGW-w64 is used instead when it is on the PATH.
+
 Opened without the server (double-clicking `index.html`), the page replays saved runs only:
 use **Load run** and pick a file such as `runs/demo-cell-199.json`.
 

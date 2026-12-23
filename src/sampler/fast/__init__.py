@@ -14,16 +14,21 @@ without pins or pores and the four-level energy only. It has no checkpoint file 
 own: ``snapshot`` and ``restore`` return and take plain arrays.
 
 The library is built with the C compiler on first use and kept in ``_build`` beside this file
-(not in git). Without a compiler ``available()`` is False and the M4 sampler must be used.
+(not in git): ``cc`` on Linux and macOS; on Windows GCC (MinGW-w64) or the compiler of the Python
+package ``ziglang``. Without a compiler ``available()`` is False and the M4 sampler must be used.
 """
 
 from __future__ import annotations
 
 import ctypes
 import hashlib
+import importlib.util
 import math
 import os
+import shutil
 import subprocess
+import sys
+import sysconfig
 import tempfile
 from pathlib import Path
 
@@ -37,8 +42,61 @@ from ..streams import check_seed
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel.c"
+WINDOWS = os.name == "nt"
 _LIB = None
 MAX_DELTA = 12
+
+
+class NoCompiler(OSError):
+    """No C compiler was found, so the compiled samplers cannot be built."""
+
+
+def _windows_commands():
+    """The compile commands to try on Windows, best first: GCC of the MinGW-w64 family if it is
+    on the PATH and builds for the processor type of this Python, then the compiler of the
+    Python package ``ziglang`` (Clang; ``pip install ziglang`` needs no administrator).
+
+    ``-static`` puts GCC's own support code into the library, so it loads without the compiler's
+    folder on the PATH; ziglang does so by itself (with ``-static`` it makes no DLL). The
+    processor type is named and contraction of a*b+c is off, so the arithmetic does not depend
+    on the computer the library was built on."""
+    cpu = {"win-amd64": "x86_64", "win-arm64": "aarch64", "win32": "i686"}.get(sysconfig.get_platform())
+    flags = ["-O2", "-ffp-contract=off", "-shared"]
+    commands = []
+    for name in ("gcc", "cc"):
+        path = shutil.which(name)
+        if path is None:
+            continue
+        machine = subprocess.run([path, "-dumpmachine"], capture_output=True, text=True).stdout.strip()
+        if cpu and machine.startswith(cpu) and "mingw" in machine:
+            commands.append([path, *flags, "-static"])
+    if cpu and importlib.util.find_spec("ziglang") is not None:
+        target = {"i686": "x86"}.get(cpu, cpu) + "-windows-gnu"
+        commands.append([sys.executable, "-m", "ziglang", "cc", "-target", target, *flags])
+    return commands
+
+
+def _compile_on_windows(source, target, libraries):
+    """Build in a folder of its own, because the compilers leave side files (.pdb, .lib) beside
+    the library, then move the library into place."""
+    failures = []
+    for command in _windows_commands():
+        with tempfile.TemporaryDirectory(prefix=f"{target.stem}-", suffix=".tmp", dir=target.parent) as folder:
+            made = Path(folder) / target.name
+            done = subprocess.run([*command, "-o", str(made), str(source), *libraries],
+                                  capture_output=True, text=True, errors="replace")
+            if done.returncode == 0 and made.exists():
+                try:
+                    os.replace(made, target)
+                except PermissionError:      # another process built it first and has it loaded
+                    if not target.exists():
+                        raise
+                return
+            failures.append(f"{command[0]}: {done.stderr.strip()[-400:]}")
+    if failures:
+        raise NoCompiler("The compiled sampler could not be built. " + " | ".join(failures))
+    raise NoCompiler("The compiled sampler needs a C compiler and none was found. Install one with: "
+                     f'"{sys.executable}" -m pip install ziglang')
 
 
 def build_library(source, stem, *libraries):
@@ -47,9 +105,13 @@ def build_library(source, stem, *libraries):
     file is moved into place in one step, so workers that build at once do not disturb each
     other (until 22 December 2026 forked workers shared one temporary name)."""
     code = source.read_bytes()
-    target = source.parent / "_build" / f"{stem}-{hashlib.sha256(code).hexdigest()[:16]}.so"
+    suffix = ".dll" if WINDOWS else ".so"
+    target = source.parent / "_build" / f"{stem}-{hashlib.sha256(code).hexdigest()[:16]}{suffix}"
     if not target.exists():
         target.parent.mkdir(exist_ok=True)
+        if WINDOWS:
+            _compile_on_windows(source, target, libraries)
+            return target
         handle, temp = tempfile.mkstemp(prefix=f"{stem}-", suffix=".tmp", dir=target.parent)
         os.close(handle)
         try:
@@ -376,5 +438,5 @@ class FastSampler:
         return [surface_power(arrays, q) for q in qs]
 
 
-__all__ = ["FastSampler", "acceptance_table", "available", "build_library", "direction", "library", "stream_seed",
+__all__ = ["FastSampler", "NoCompiler", "acceptance_table", "available", "build_library", "direction", "library", "stream_seed",
            "zone_array"]

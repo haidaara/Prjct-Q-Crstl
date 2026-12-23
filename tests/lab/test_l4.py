@@ -275,3 +275,27 @@ def test_the_committed_demo_runs_replay_on_this_core(label):
     rec = json.loads((ROOT / "lab-studio" / "runs" / f"anneal-demo-{label}.json").read_text(encoding="utf-8"))
     result = replay(rec)
     assert result["ok"], result["differences"]
+
+
+def test_a_zone_replays_with_either_of_two_equally_near_vertices_and_no_other():
+    """On another computer rounding may pick another of the vertices at the disc's rim."""
+    run = AnnealRun(cell=199, seed=3, stages=[{"beta": 2.0, "sweeps": 10}])
+    pos = run.positions(reduced=False)[0]
+    x, y = float(pos[0]), float(pos[1])
+    dist = run._nearest_slot(x, y)[1]
+    order = np.argsort(dist, kind="stable")
+    tied = next(k for k in range(20, run.n - 1) if abs(dist[order[k]] - dist[order[k - 1]]) < 1e-9)
+    far = next(k for k in range(tied, run.n) if dist[order[k]] - dist[order[tied]] > 1e-3)
+    how = {"mode": "disc", "x": x, "y": y, "fraction": tied / run.n}
+    _, slots = run.brush(how, hot_beta=0.0, sweeps=5)
+    before = [int(k) for k in order[:tied - 1]]
+    assert run.is_zone(how, slots)
+    assert run.is_zone(how, before + [int(order[tied])])        # the other vertex of the pair
+    wrong = sorted(before + [int(order[far])])
+    assert not run.is_zone(how, wrong)
+    assert not run.is_zone(how, before) and not run.is_zone(how, before + before[:1])
+    run.advance(15)
+    rec = json.loads(dumps(run.record()))
+    assert replay(rec)["ok"]
+    rec["events"][1]["slots"] = wrong
+    assert not replay(rec)["ok"]

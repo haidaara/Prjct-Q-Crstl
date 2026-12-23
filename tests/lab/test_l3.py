@@ -18,7 +18,7 @@ from src.lab.microscope import (MismatchNames, check_strip, hexagon_edges,  # no
                                 strip_delta, tiles_after)
 from src.lab.panels import perp_panel, run_placement, tile_arrows  # noqa: E402
 from src.lab.session import (LabSession, checksum, dumps, open_source, paper_arrows,  # noqa: E402
-                             replay_run)
+                             replay_run, same_record)
 from src.lattice.state import FlipStatus  # noqa: E402
 from src.measures.perp import window_report  # noqa: E402
 from src.measures.violations import violation_census  # noqa: E402
@@ -237,3 +237,11 @@ def test_the_committed_demo_run_replays_on_this_core():
     """Moves, random numbers and panel keyframes of the demo run against the core as it is now. A
     core change that moves a panel number needs the demo recorded again (tools/record_demo.py)."""
     replay_run(json.loads((ROOT / "lab-studio" / "runs" / "demo-cell-199.json").read_text(encoding="utf-8")))
+
+
+def test_records_compare_whole_numbers_exactly_and_others_to_the_last_digits():
+    a = {"E": 8, "pos": [[1.0, 2.0]], "name": "x"}
+    assert same_record(a, {"E": 8, "pos": [[1.0 + 1e-13, 2]], "name": "x"})
+    for bad in ({"E": 9, "pos": [[1.0, 2.0]], "name": "x"}, {"E": 8, "pos": [[1.0 + 1e-6, 2.0]], "name": "x"},
+                {"E": 8, "pos": [[1.0]], "name": "x"}, {"E": 8, "pos": [[1.0, 2.0]]}):
+        assert not same_record(a, bad)
