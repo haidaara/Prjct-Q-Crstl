@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:00 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:55 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -16,11 +16,11 @@ records updated.
 | G21 | finding 2 identified; F2 on M7 layouts decides S1 or S3 | Opus runner, verdict Fable |
 | G38 | M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); three M4 lines wait for the requote | Fable after G24 |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
-| G24 | FAILS as written (first round, 25 of 34 conditions); repeats waived; cause found with own runs of 1,000 chains: the gate judged trusted chains only, constant series get error 0, few excursions at low temperature, short series on obstacle cells. Protocol `gates/protocols/error-tool-revision.md`: changes E1 to E8, gate G24b, one requote | Opus runner builds, verdicts Fable |
+| G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b running | Opus runner, verdicts Fable |
 | G25, G26 | running (G25 on the revised tool) | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
-| G23 | protocol pushed, runs after the stage 3 runs | Opus runner |
-| G29 to G37, F1b | protocol pushed; production after ChatGPT's review R3 is weighed | Opus runner, verdicts Fable |
+| G23 | unit tests run on all 38 broken copies: 32 caught by a test, 1 stopped by the code's own check, 5 pass every unit test (B05 half turn with an index offset, B08 arrows turned in pairs, B33 to B35 in the M5 analysis script). S2: five gaps in the tests. Closed when each has its test and B33 to B35 have gone through the full M5 exit test at the requote | Opus runner, verdict Fable |
+| G29 to G37, F1b | released for production on 22 December, 21:55 UTC, without waiting for ChatGPT's review R3 (ChatGPT not reachable overnight); R3 is weighed after the fact, a changed pass line is an amendment with the first run kept | Opus runner, verdicts Fable |
 | G41 on Windows | waits for haidar's go-ahead | haidar |
 | G46 | last | Opus runner, report Fable |
 

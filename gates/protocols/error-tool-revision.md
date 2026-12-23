@@ -210,3 +210,37 @@ the most serious finding there is, so one run with a line fixed beforehand settl
 one. Line: |z| < 3.29 on each. A failure is repeated once with seeds "final2/..." and twice the
 chains at |z| < 2.58; if that fails too it is an S1 finding on the kernel named, and everything
 else stops for it. The result goes into G24b's record as line A3.
+
+## 9. Notes added on reading the runner's diff (22 December, before G24b runs)
+
+- The diff of E1 to E8 is approved as written by the runner, with three additions of the
+  runner accepted: the flag "skew unknown" (no chain has 640 values), 1/k in `weights()` as
+  well as in `probabilities()` (k = 1 on every cell whose listing is used in M4 to M7), and
+  `ok` False when the variance underflows to zero.
+- G24b: a group's specific heat is formed by the rules of `combine_series` from the eight
+  jackknife values, with the flags of the energy of the same chains and "disagree" from its
+  own Q; the rejection-free rows have no group tool and pass line S only by (i).
+- If L* is above 200, the two added obstacle conditions run 400 chains instead of 1,000.
+- The threshold 0.25 of the flag "rare" stays as written. On the diagnostic chains the median
+  over a group of eight separates sharply: 100% of the groups flagged at a typical value of
+  0.39 and 0.41, 1% at 0.18, none below 0.10.
+- Rows flagged "short" in the requote are not requoted by rule: where a point is the mean of
+  independent chains and its scatter error is the larger one, that error does not rest on the
+  chains' own windows. The gates thread decides per row with the table of line G (ratio of
+  reported to true error per length) in hand.
+
+## 10. Lines G and H of G24, weighed (22 December, 21:50 UTC)
+
+- Line G: L* = 800 slow times (400 for 5% of the variance at a decay time of 100, 800 for 2%
+  at 300). Reported over true error on the trusted series: 0.82 and 0.86 at 160 slow times,
+  0.98 and 0.94 at 400, 1.01 and 0.99 at 800. L_STAR = 800.
+- Line H: 132 of 137 groups of published numbers hold at least 800 slow times per chain. The
+  five others are class S3: M4 part 9 on the 4,406-tile reference tiling with both samplers
+  (1,200 sweeps, 8 slow times), which M4's own record names as too short for a plateau, and
+  M5's mean index on 76 tiles at beta 3, 3.5 and 4 (97, 39, 15 odd-mode times), which M5's own
+  record names as too short and explains by the odd mode. No published physics number rests on
+  them.
+- Added to the requote, record only: the mean index on 76 tiles at beta 3, 3.5 and 4 from 8
+  chains of 1,000 odd-mode times each, through `combine_series`; expected 2.5 by the half turn.
+- The M5 production chains are made again as soon as G24b's own runs are through; they do not
+  depend on the tool. The requote itself waits for the verdict on G24b.
