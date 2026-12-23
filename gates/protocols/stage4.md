@@ -369,3 +369,36 @@ Per gate:
   numbers of part 4 are superseded by the long runs (S1 for those; beta 2 and 3 stand, S3).
   This rests on G24c, not on line C. D and E are records. KS on 16 against 16 chains has little
   power (12.6% at a shift of one chain SD): on record.
+
+## Amendments and outcomes of 23 December, afternoon (commit times in git are the record)
+
+- G31 (amended by the runner before any chain of the gate was finished, commits 002c3a3 and
+  fd98b0d of 15:50 and 16:00 UTC; read and accepted by the gates thread). (a) The loops over
+  the readings run in C; the script first checks on every cell and at four temperatures that
+  the chain is the same number for number as with the loop in Python, and stops if not.
+  (b) On 76 and 199 tiles from beta 3.5 up every chain drops 5 exp(2 beta) sweeps where that
+  is more than M5's rule gives. Reason: rule U3 (five of the slowest times from every start).
+  A random start is a quench, and a share of quenches ends in one of M6's traps, whose way
+  out costs 2 and opens once in about exp(2 beta) sweeps. Measured on 200 quenches a point:
+  after M5's 2,000 sweeps 20 (76 tiles) and 28 (199 tiles) had not yet seen the lowest level
+  at beta 5, 33 and 40 at beta 6; after 2 exp(2 beta) sweeps at most one. Line B ends at
+  beta 4 and would hardly feel it; the entropy of line C integrates the energy to the
+  lowest temperatures and would. The cells of 11 to 29 tiles have no such trap (0 of 400
+  later than 18 sweeps). The time that matters here is that of the energy (an even
+  quantity): the half-turn mode of M4 does not enter. No judged line and no limit changes.
+- The same question for the other gates (runner's check, accepted): G29, G33, G35, F1b go to
+  beta 3 at most, where 2,000 sweeps are five trap lifetimes; G32 has no random start; G30
+  at beta 4.2 was already sampling and is not changed: the runner's bound is an excess of
+  0.1 to 0.25 in energy for about 2,000 of at least 270,000 sweeps on the random half. Added
+  as a record to G30, from its stored chains: the difference of the mean energy between the
+  random and the ordered starts at each temperature from beta 3.5 up, with its error.
+- G37 E2 (direct test of shared seed names; script and prediction committed before the run).
+  Outcome: PASSED 4 of 4 as written (each p above 0.001). Reading by the gates thread: the
+  prediction "zero" for the shared names is not confirmed and not refuted line by line
+  (+0.087(32), +0.044(32)); the two together give +0.066(22), z = 2.9, p = 0.003, while
+  the names that hold the cell give -0.002(22). The trial number of line E, +0.129(51), is
+  what prompted the test and is not pooled with it. Class S3: a small positive correlation
+  between cells is likely; it changes formal fit errors of M5 by 10% at most (entry in
+  docs/m5/exit-test.md, Section 4 item 8); rule for M8 on: a seed name holds layout and
+  temperature (already Rule 4 for the gates). No change of the core.
+

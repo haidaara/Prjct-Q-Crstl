@@ -449,3 +449,16 @@ done after a result had been seen:
    - *Two addendum lines* (six-cell against five-cell slope at beta 3 and 3.5) would turn
      from fail to pass with the scaled errors, only because those fits are poor (chi-square
      287 and 78 on 4). They stay as recorded: failed.
+   - *Random numbers shared between cells.* The core names a random stream by seed and
+     label only, so the chains of seed 0 to 7 of this record draw the same random numbers on
+     every cell and at every temperature. Gate G37 E2 measured what that does (1,000 seeds,
+     beta 1, correlation of the chain means of the energy between two cells): with the shared
+     names +0.087(32) for 76 and 199 tiles and +0.044(32) for 521 and 1,364 tiles, together
+     +0.066(22); with names that hold the cell -0.023(32) and +0.020(32). Each line passes
+     the gate's limit (p above 0.001); the two shared lines together stand at z = 2.9
+     (p = 0.003), so a small positive correlation is likely and is expected (the same
+     uniform number decides the acceptance of attempt k on both cells). Its size: with a
+     correlation of 0.07 between all cells, the formal error of a value extrapolated across
+     cells is too small by up to about 10% and that of a slope too large by about 4%. The fit
+     errors of this record are already replaced by larger ones above; no value and no
+     verdict is touched. From M8 on a seed name holds the layout and the temperature.

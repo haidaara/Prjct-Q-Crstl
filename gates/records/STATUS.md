@@ -1,6 +1,9 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 17:45 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 16:05 UTC.
+Times of day written by the gates thread inside the records of 22 and 23 December (for example
+"amendments of 23 December, 11:40 UTC" in the stage 4 protocol, committed 11:11 UTC) were not
+read from a clock and can be off by up to about two hours. The commit times in git are the record.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -22,7 +25,9 @@ records updated.
 | G26 | script committed, in the queue | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant found by our own extraction. The blind check against the papers by ChatGPT (C3) was NOT done: haidar stopped ChatGPT work on 23 December; open for when it resumes | open (ChatGPT, GPT-6.2 Sol only) |
 | G23 | CLOSED: 33 of 38 broken copies found (32 by tests, 1 by the code's own check); five gaps, class S2, each now closed by a test. On M5's remade chains the full exit test repeats its log (142 and 74 lines, 0 differ). B33 is caught by the stiffness line; B34 (ideal width for W0) and B35 (wrong size law) pass every exit-test line: the Fig. 22 statement with W0 becomes a judged line of zero_temperature.py, the fit chi-squares go into the requote table | done; M5 amendment Fable |
-| G29 to G37, F1b | protocol amended 23 December 11:40 UTC after ChatGPT's review R3 (14 findings, accepted nearly whole) and BEFORE any of the nine ran: unjudged lines counted (a gate with one is INCOMPLETE), Student's law for z lines on scatter errors, G31's "step" line withdrawn (a correct run fails it 46% of the time), G36 B a record with intervals, G37 line E (M5's random streams recur across cells and temperatures), F1b duplicate start on 684 tiles. In the queue after G32 | Opus runner |
+| G32 | PASSES 25 of 25, as first committed and as amended, no unjudged line (23 December). The low-temperature law (<E> - E0) / exp(-2 beta) = 2 Omega_1 / Omega_0 holds with the COUNTED coefficients on 29, 76 and 199 tiles (22.25, 117.4, 484.8) at beta 5 to 6; largest z 2.27. Line 0: flips reach every tiling of the three lowest levels on 76 tiles (count with the ceiling at energy 8: 98 / 5,754 / 149,136 / 2,263,806) and of the two lowest on 199. Note: on 76 tiles at beta 5 two of 32 chains sat for a whole bin in one of the 16 first-level tilings that can be left only through energy 6 (the traps of M6); the scatter error carries it (six times larger), the mean agrees | done |
+| G33 | PASSES 16 of 16 (23 December): time reversal in equilibrium on a large cell; 40 two-time differences per sampler and temperature are zero (smallest p 0.0067 of 120), Hotelling tests per lag pass; the same test sees a cooling run at z -30.7 | done |
+| G29 to G37, F1b | protocol amended 23 December 11:40 UTC after ChatGPT's review R3 (14 findings, accepted nearly whole) and BEFORE any of the nine ran: unjudged lines counted (a gate with one is INCOMPLETE), Student's law for z lines on scatter errors, G31's "step" line withdrawn (a correct run fails it 46% of the time), G36 B a record with intervals, G37 line E (M5's random streams recur across cells and temperatures), F1b duplicate start on 684 tiles. G31 amended before any result (23 December, 16:00 UTC): 76 and 199 tiles from beta 3.5 up drop 5 exp(2 beta) sweeps (random starts can sit in M6's traps; 10 to 20% had not left after 2,000 sweeps at beta 5 and 6), loops in C with a same-chain check. G31 and G30 running | Opus runner |
 | G41 on Windows | waits for haidar's go-ahead | haidar |
 | G46 | last | Opus runner, report Fable |
 
@@ -48,11 +53,11 @@ records updated.
 | `Listing.probabilities` without 1/k on supercells | S3 | fix with a unit test in the tool revision batch |
 | Lowest energy of a k x k supercell is 2 k^2 | S3 | DONE: sentence in docs/m5 Section 4, item 8 |
 | M5 fits: error bars of extrapolated numbers are formal where the fit is poor (87 of 130 fits have p < 0.05). M5's record already said so for the energy from beta 1.75 and for the width; new: it starts at beta 1.5, a 1/N^2 term repairs 1.5 and 1.75 only, K at beta 0 is 0.76 to 0.77 by four fits | S1 for those error bars (values stand, no verdict changes) | AMENDED in docs/m5 (Section 4, item 8): error of the infinite-size energy = difference of the two forms |
-| Flips reach every tiling of the three lowest energy levels on 76 tiles and of the two lowest on 199 (G32 line 0 equals ChatGPT's flip-free counts; the 64 tilings missing at the third level are reached through energy 8) | record | runner repeats count((76, 8)) for the record; 199 tiles third level not testable |
+| Flips reach every tiling of the three lowest energy levels on 76 tiles and of the two lowest on 199 (G32 line 0 equals ChatGPT's flip-free counts; the 64 tilings missing at the third level are reached through energy 8) | record | DONE: count((76, 8)) repeated by the runner, in the G32 record; 199 tiles third level not testable |
 | Records: unpinned requirements, stale M6 dry log, untraced numbers, dead February engine | S3 | runner clean-ups; the engine's removal is haidar's decision |
 | `state_key` merges shifted copies on a periodic cell with pinned tiles (Independent review of M7, F1; confirmed 23 Dec: docs/m7/logs/exact_small.log has 5,844 states where 6,624 exist) | S1 for the pinned table of that log, S2 for the door | door fix 13 DONE (approved, committed, tests; new log exact_small_absolute_names.log; lines 2.4 and 2.5 pass); M7 record amended |
 | Pin ratio next to pinned tiles counts frozen edges (Independent review of M7, F2) | S1 for one M7 statement | DONE: M7 record, Section 4: on changeable edges 0.772(2), 0.704(6), 0.673(9) at beta 2, 3, 4 |
-| M5's random streams are named by seed and label only: chains of seed 0 to 7 use the same random numbers on every cell and at every temperature (R3, confirmed in src/sampler/streams.py) | S3 until G37 line E says otherwise | G37 line E: correlation of chain means across the eight seeds |
+| M5's random streams are named by seed and label only: chains of seed 0 to 7 use the same random numbers on every cell and at every temperature (R3, confirmed in src/sampler/streams.py) | S3, closed: G37 E2 passes 4 of 4 (1,000 seeds, beta 1): shared names +0.087(32) and +0.044(32), together +0.066(22), z 2.9; names with the cell -0.002(22). A small correlation is likely; formal fit errors across cells move by 10% at most; entry in the M5 record; seed names hold layout and temperature from M8 on; no core change | done; G37 line E still prints its record |
 | ChatGPT's review R4 of the error tool: the requote's replay of M5's lines and fits did not use the new combination rule; three holes (frozen branch of M5's combine, zero jackknife error, the specific heat's own flags); G24b never read `certified`; rule U3 too crude for groups of chains | S1 candidate for fit statistics, S2 for the holes | R4-1 replay through E6 and M5 amendment corrected; R4-2 changes E9 to E11 (diff read); R4-3 lines Z and K of G24b; R4-4 exact burn-in table G24c; record in error-tool-revision.md Section 12 |
 | Citations to confirm on the page before the report: Newman-Barkema Eq. 3.60 (entropy), Landau-Binder Eq. 2.13 against 2.14 and Sec. 5.9.6, Henley 1991 (1/N) | S3 | References notes do not settle them; ask through the coordinator at the end |
 
@@ -68,7 +73,9 @@ resuming: `/mnt/project-files/chatgpt-review/gates-dec22/R2_findings.md`.
 ## Order of the remaining work
 
 Done: stages 0 to 3, door fixes 1 to 13, G23, G38, error tool revision (E1 to E11) and
-requote, burn-in rule (G24c), amendments of M2, M4, M5, M6, M7. Pull request of the gates
-branch opened 23 December. Left, in order: G32 sampling lines; G24b lines Z and K; G37 E2;
-the nine stage 4 gates as amended; G26; G39 for M6 and M7; G46 on the final tree; final
+requote, burn-in rule (G24c), amendments of M2, M4, M5, M6, M7, G32, G33. On haidar's word
+of 23 December the whole milestone stack was merged into main (pull requests 15, 12, 11,
+10, 9, 8, 5, 3, 2; main at 564bebd, equal in content to the gates tree at 7bd3356). The
+lab pull requests 6, 7, 13, 14 are not merged (not part of the tested tree). What follows
+goes to main as a follow-up pull request. Left, in order: the eight remaining stage 4 gates as amended (G31 and G30 running); G26; G39 for M6 and M7; G46 on the final tree; final
 report and plan document.
