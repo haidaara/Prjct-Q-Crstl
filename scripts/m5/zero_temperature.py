@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.m5 import targets as T  # noqa: E402
-from scripts.m5.analysis import point, wls  # noqa: E402
+from scripts.m5.analysis import point, stiffness_and_slope, thermal_width, wls, zero_width  # noqa: E402
 from scripts.m5.common import BASIC, ROOT, Log, run_chain_job, start_state  # noqa: E402
 from scripts.m5.production import chain_settings, load_times, points  # noqa: E402
 from src.sampler.fast import FastSampler  # noqa: E402
@@ -58,7 +58,7 @@ def main():
     for n in BASIC:
         c = cold[n]
         ideal[n] = FastSampler(start_state(n), 1.0).width()
-        w0[n] = (c["W2"]["mean"], c["W2"]["error"])
+        w0[n] = zero_width(c)
         log.say(f"    {n:5d} tiles: energy {c['e']['mean'] * n:.3f} (lowest level 2, highest seen "
                 f"{max(c['e']['chain_means']) * n:.3f}); width of the ideal tiling {ideal[n]:.5f}; "
                 f"W0 = {w0[n][0]:.5f}({w0[n][1]:.5f}), chains "
@@ -80,9 +80,9 @@ def main():
         x = [math.log(n) for n in cells]
         out = {}
         for name in ("ideal", "W0"):
-            y = [scan[(n, beta)]["W2"]["mean"] - (ideal[n] if name == "ideal" else w0[n][0]) for n in cells]
-            e = [math.hypot(scan[(n, beta)]["W2"]["error"], 0.0 if name == "ideal" else w0[n][1]) for n in cells]
-            par, err, chi2, dof, _ = wls(x, y, e)
+            y = [thermal_width((w["mean"], w["error"]), (ideal[n], 0.0) if name == "ideal" else w0[n])
+                 for n, w in ((n, scan[(n, beta)]["W2"]) for n in cells)]
+            par, err, chi2, dof, _ = wls(x, [v for v, _ in y], [e for _, e in y])
             out[name] = (par[1] * math.exp(2 * beta), err[1] * math.exp(2 * beta), chi2, dof)
         text = (f"    beta {beta:<4}: ideal tiling subtracted (exit test) {out['ideal'][0]:7.3f}({out['ideal'][1]:.3f}), "
                 f"chi2 {out['ideal'][2]:.0f} on {out['ideal'][3]}; W0 subtracted {out['W0'][0]:6.3f}({out['W0'][1]:.3f}), "
@@ -100,16 +100,15 @@ def main():
         log.say(text)
     log.say(f"    within two combined errors: {inside['ideal']} of {count} with the ideal tiling's width (the "
             f"committed estimator, line failed), {inside['W0']} of {count} with the zero-temperature average")
-    par, err, chi2, dof, _ = wls([math.log(n) for n in BASIC],
-                                 [scan[(n, 0.0)]["W2"]["mean"] - w0[n][0] for n in BASIC],
-                                 [math.hypot(scan[(n, 0.0)]["W2"]["error"], w0[n][1]) for n in BASIC])
-    log.say(f"    beta 0: slope {par[1]:.4f}({err[1]:.4f}), K = 1/(2 pi slope) = {1 / (2 * math.pi * par[1]):.3f}; "
+    y = [thermal_width((w["mean"], w["error"]), w0[n]) for n, w in ((n, scan[(n, 0.0)]["W2"]) for n in BASIC)]
+    par, err, chi2, dof, _ = wls([math.log(n) for n in BASIC], [v for v, _ in y], [e for _, e in y])
+    log.say(f"    beta 0: slope {par[1]:.4f}({err[1]:.4f}), K = 1/(2 pi slope) = {stiffness_and_slope(par[1]):.3f}; "
             f"published 0.740(32)")
 
     log.say("\n  (2) exp(-2 beta) x K of the three longest waves, thermal part only (zero-temperature power "
             "taken out), and N e - 2")
     for beta in (0.0, 1.0, 2.0, 2.5, 3.0, 3.5, 4.0):
-        fig = f"; Fig. 22 gives {1 / (2 * math.pi * T.FIG22[beta][0]):.3f}" if beta in T.FIG22 else ""
+        fig = f"; Fig. 22 gives {stiffness_and_slope(T.FIG22[beta][0]):.3f}" if beta in T.FIG22 else ""
         log.say(f"    beta {beta}{fig}")
         for n in BASIC:
             if (n, beta) not in scan:
