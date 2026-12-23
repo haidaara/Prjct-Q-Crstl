@@ -242,3 +242,17 @@ lines of the first text were wrong or too crude and are replaced:
   compared with the ratio the autocorrelation of the one-sweep series demands, within 15%.
   The first text ("errors within 15%") cannot hold when the interval passes the correlation
   time.
+
+## Amendments of 23 December, 07:00 UTC (gates thread; two faults named by ChatGPT's review R3 and confirmed in the code; no result of the gates concerned had been seen by the gates thread)
+
+- Shared tool (`gates/stage4_tools.py`). `combine` replaced an error of zero by 1e-300 and
+  `combine_runs` then divided by its square, which is zero in floating point: any group with
+  a frozen chain stopped the gate (G31 on the 11-tile cell at beta 6). Stage 4 now uses the
+  group rule of the revised error tool (`gates/protocols/error-tool-revision.md`, E6): plain
+  mean over all chains, error the larger of the scatter error and sqrt(sum of the chains'
+  squared errors) / R, `mean_of` through `errors.combine_series` with its flags kept in the
+  record. A group with a frozen chain is judged with its scatter error and named.
+- G36 line B, pilot. A crossing at reading 11 to 16 fell to reading 3 or 4 when the length and
+  the reading interval were both multiplied by 4, and the script stopped. Now: when the first
+  crossing falls at reading 4 or earlier, the length is kept and the reading interval halved
+  (not below 1 sweep) until the crossing is past reading 4. The pilot sets lengths only.
