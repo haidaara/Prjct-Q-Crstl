@@ -9,6 +9,6 @@
  },
  "since": {
   "caught_by": "tests/doors/test_surviving_copies.py::test_the_size_extrapolation_is_a_line_in_one_over_n",
-  "note": "scripts/m5/exit_test.py parts 4 and 5, not reached by the quick exit tests. The full exit test on it follows with the requote."
+  "note": "It passes every line of the full M5 exit test (gates/records/logs/G23_m5_step_b.log); there the chi-squares of the size fits rise, 5.7 to 542 on 3 degrees of freedom at beta 1 and 1.2 to 53 on 2 at beta 0, and no line judges them."
  }
 }

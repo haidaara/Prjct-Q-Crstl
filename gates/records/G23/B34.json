@@ -8,7 +8,7 @@
   "seconds": 1148
  },
  "since": {
-  "caught_by": null,
-  "note": "scripts/m5/zero_temperature.py, not part of the quick exit tests. Open until the full M5 exit test has run on the chains of the requote."
+  "caught_by": "tests/doors/test_surviving_copies.py::test_the_subtracted_width_is_the_average_over_the_lowest_states",
+  "note": "It passes every line of the full M5 exit test and of zero_temperature.py (gates/records/logs/G23_m5_step_b.log); there only a printed sentence changes, 7 of 13 points of Fig. 22 inside instead of 13 of 13."
  }
 }
