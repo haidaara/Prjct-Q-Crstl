@@ -268,3 +268,10 @@ def test_peak_ratios_of_the_ideal_cell_are_one_and_fall_with_q_perp_when_hot():
     assert spread(ideal) > 0.95 and spread(hot) < spread(ideal)
     with pytest.raises(ValueError):
         spot_phase(ideal, m, radius=40)
+
+
+@pytest.mark.parametrize("label", ["A", "B"])
+def test_the_committed_demo_runs_replay_on_this_core(label):
+    rec = json.loads((ROOT / "lab-studio" / "runs" / f"anneal-demo-{label}.json").read_text(encoding="utf-8"))
+    result = replay(rec)
+    assert result["ok"], result["differences"]

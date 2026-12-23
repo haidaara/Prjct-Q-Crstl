@@ -94,3 +94,10 @@ and Q⊥ independently.
   the time is a repair; the research note and lesson no longer suggest that heating erases the
   phase of strong spots. Demo runs and the preview were recorded again (same passages).
 - After the fixes: `pytest tests/lab` 64 passed; `check-l4.cjs` 37 of 37.
+
+## 7. On the corrected core (23 December 2026)
+
+Put on main, which holds M1 to M7 and the acceptance-gate fixes. Nothing in the console had to
+change: `check-l4.cjs` passes, the seven presets are accepted by the stricter schedules, and
+both demo runs replay without a difference and equal the M6-only script
+(`test_the_committed_demo_runs_replay_on_this_core` now guards the replay).
