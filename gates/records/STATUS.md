@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 06:55 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 08:05 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -20,7 +20,7 @@ records updated.
 | G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain | done |
 | G25, G26 | running (G25 on the revised tool) | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
-| G23 | unit tests run on all 38 broken copies: 32 caught by a test, 1 stopped by the code's own check, 5 pass every unit test (B05 half turn with an index offset, B08 arrows turned in pairs, B33 to B35 in the M5 analysis script). S2: five gaps in the tests. Closed when each has its test and B33 to B35 have gone through the full M5 exit test at the requote | Opus runner, verdict Fable |
+| G23 | CLOSED: 33 of 38 broken copies found (32 by tests, 1 by the code's own check); five gaps, class S2, each now closed by a test. On M5's remade chains the full exit test repeats its log (142 and 74 lines, 0 differ). B33 is caught by the stiffness line; B34 (ideal width for W0) and B35 (wrong size law) pass every exit-test line: the Fig. 22 statement with W0 becomes a judged line of zero_temperature.py, the fit chi-squares go into the requote table | done; M5 amendment Fable |
 | G29 to G37, F1b | released for production on 22 December, 21:55 UTC, without waiting for ChatGPT's review R3 (ChatGPT not reachable overnight); R3 is weighed after the fact, a changed pass line is an amendment with the first run kept | Opus runner, verdicts Fable |
 | G41 on Windows | waits for haidar's go-ahead | haidar |
 | G46 | last | Opus runner, report Fable |
@@ -46,6 +46,8 @@ records updated.
 | Noise scale of the tail test (ChatGPT C4) | S3 | confirmed; fires on noise in about 5% of series and adds under 1% to the error; left as it is (safe side), recorded |
 | `Listing.probabilities` without 1/k on supercells | S3 | fix with a unit test in the tool revision batch |
 | Lowest energy of a k x k supercell is 2 k^2 | S3 | sentence in the M5 record |
+| M5 width fits against ln N have chi-square 14 on 3 at beta 0 and up to 254 on 3 at beta 1.75 to 2.5 even with W0: the quoted slope errors are formal (found reading G23 step b) | S3, S1 if a verdict turns | requote table with scaled errors; M5 amendment |
+| Flips reach every tiling of the two lowest energy levels on 76 and 199 tiles (G32 line 0 equals ChatGPT's flip-free counts); third level short by 64 and 3,584 with the search capped at E0 + 4 | record | count with the cap E0 + 6 on 76 tiles |
 | Records: unpinned requirements, stale M6 dry log, untraced numbers, dead February engine | S3 | runner clean-ups; the engine's removal is haidar's decision |
 | M7 review findings F1 (pinned table by absolute names) and F2 (pin ratio 0.8) | S1 for two M7 statements | M7 record amended (Independent review, 11 Dec) |
 
