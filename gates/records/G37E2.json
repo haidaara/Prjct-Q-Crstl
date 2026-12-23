@@ -1,0 +1,55 @@
+{
+ "gate": "G37E2",
+ "title": "Do chains of one seed name influence each other across cells?",
+ "commit": "002c3a3a2ce21ce00d9ec525c2f67cae12131ca1",
+ "passed": true,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "76 and 199 tiles, the same seed name",
+   "passed": true,
+   "detail": "correlation +0.0874 +- 0.032, z +2.77, p 0.00568"
+  },
+  {
+   "name": "76 and 199 tiles, names with the cell",
+   "passed": true,
+   "detail": "correlation -0.0235 +- 0.032, z -0.74, p 0.458"
+  },
+  {
+   "name": "521 and 1364 tiles, the same seed name",
+   "passed": true,
+   "detail": "correlation +0.0441 +- 0.032, z +1.39, p 0.163"
+  },
+  {
+   "name": "521 and 1364 tiles, names with the cell",
+   "passed": true,
+   "detail": "correlation +0.0201 +- 0.032, z +0.63, p 0.526"
+  }
+ ],
+ "findings": [],
+ "seconds": 884.9,
+ "correlations": {
+  "76 and 199 tiles, the same seed name": [
+   0.08737020790357293,
+   0.03167031776097682,
+   0.005678454752762073
+  ],
+  "76 and 199 tiles, names with the cell": [
+   -0.023478254934478957,
+   0.03167031776097682,
+   0.4584089014791876
+  ],
+  "521 and 1364 tiles, the same seed name": [
+   0.0441047790181453,
+   0.03167031776097682,
+   0.1634607958067818
+  ],
+  "521 and 1364 tiles, names with the cell": [
+   0.020073622398142168,
+   0.03167031776097682,
+   0.5261356818837751
+  ]
+ }
+}
