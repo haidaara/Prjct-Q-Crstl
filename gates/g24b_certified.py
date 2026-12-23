@@ -19,6 +19,8 @@ Choices of the runner, fixed before the run:
   125 are G24b's). Lines S and U use all groups of a condition.
 - Beside the shares of line G stand, as a record, those of the interval of Sec. 12, max(t(7, q) x scatter error,
   z(q) x internal error) with q = 0.683 and 0.954.
+- The chains are read by the loop in C of `chain_loop.py` (added 23 December 2026, 13:45 UTC, the run was 5% done): the same
+  series as `stage3_chains.chain`, number for number, checked on every fixture before the run starts.
 - A failed line S or U is repeated as in G24b: fresh seeds, four times the chains, p > 0.01.
 
   python gates/g24b_certified.py
@@ -33,6 +35,7 @@ os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"      # 
 
 import numpy as np
 
+import chain_loop as loop
 import g24b_revised_error_tool as B
 import stage3_chains as S
 from common import P_LINE, P_REPEAT, RECORDS, ROOT, Gate
@@ -52,7 +55,7 @@ def group(job):
     if path.exists():
         return job, pickle.loads(path.read_bytes())
     x, samples, discard, slow = B.settings(fixture, beta, "fast", times)
-    series = [S.chain(fixture, beta, f"{tag}/{fixture}/fast/{beta}/{times}/{k}", samples, 1, discard, "fast")
+    series = [loop.chain(fixture, beta, f"{tag}/{fixture}/fast/{beta}/{times}/{k}", samples, 1, discard)
               for k in range(first, first + B.GROUP)]
     out = {}
     for q in ("energy", "flippable", "index"):
@@ -115,6 +118,8 @@ def same_as_store(got):
 
 if __name__ == "__main__":
     gate = Gate("G24b_certified", "The certified groups, and the specific heat with its own rule")
+    if not all(loop.same_as_python(f, 2.0) for f in S.FIXTURES):
+        raise SystemExit("The loop in C does not give the series of the Python loop.")
     with Pool(4) as pool:
         first = collect(pool, FAST, "g24b", 1)
         truth = {(key, q): S.exact_values(*key[:2])[q] for key in first for q in QUANTITIES}
