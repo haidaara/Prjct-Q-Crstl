@@ -1,0 +1,16 @@
+{
+ "gate": "G04",
+ "title": "Cell generator: valid tiling or named refusal",
+ "commit": "96286f53e737ab9b3ebf0c2f66f077794e08c177",
+ "passed": true,
+ "lines_passed": 1,
+ "lines": [
+  {
+   "name": "cells with every call valid or refused",
+   "passed": true,
+   "detail": "289 of 289; valid tilings 1836, refusals 3944"
+  }
+ ],
+ "findings": [],
+ "seconds": 165.1
+}

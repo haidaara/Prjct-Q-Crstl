@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>validate_obstacles.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>validate_obstacles.py</h1><pre><span id="L1">#!/usr/bin/env python3</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">VALIDATION 2: OBSTACLES (Milestone 2)</span>
+<span id="L4">Checks obstacle JSONs under data/obstacles/pores/*.json.</span>
+<span id="L5"></span>
+<span id="L6">Rules:</span>
+<span id="L7">- If obstacle metadata gives a pore count, it must match the number of pore tiles.</span>
+<span id="L8">- If metadata is missing =&gt; WARN but DO NOT FAIL (prevents false failures).</span>
+<span id="L9">&quot;&quot;&quot;</span>
+<span id="L10">import sys</span>
+<span id="L11">import json</span>
+<span id="L12">from pathlib import Path</span>
+<span id="L13"></span>
+<span id="L14">project_root = Path(__file__).resolve().parent.parent.parent</span>
+<span id="L15">sys.path.insert(0, str(project_root))</span>
+<span id="L16"></span>
+<span id="L17"></span>
+<span id="L18">def check_obstacles() -&gt; bool:</span>
+<span id="L19">    print(&quot;  VALIDATING OBSTACLES&quot;)</span>
+<span id="L20">    print(&quot;=&quot; * 60)</span>
+<span id="L21"></span>
+<span id="L22">    obstacle_dir = project_root / &quot;data&quot; / &quot;obstacles&quot; / &quot;pores&quot;</span>
+<span id="L23">    if not obstacle_dir.exists():</span>
+<span id="L24">        print(&quot;  No obstacle data found (data/obstacles/pores/). Run obstacle generation first.&quot;)</span>
+<span id="L25">        return True</span>
+<span id="L26"></span>
+<span id="L27">    files = sorted(obstacle_dir.glob(&quot;*.json&quot;))</span>
+<span id="L28">    print(f&quot;   Found {len(files)} obstacle configurations.&quot;)</span>
+<span id="L29"></span>
+<span id="L30">    all_passed = True</span>
+<span id="L31">    for f in files:</span>
+<span id="L32">        with open(f, &quot;r&quot;, encoding=&quot;utf-8&quot;) as jf:</span>
+<span id="L33">            data = json.load(jf)</span>
+<span id="L34"></span>
+<span id="L35">        meta = data.get(&quot;obstacle_metadata&quot;, {}) or {}</span>
+<span id="L36">        expected = meta.get(&quot;obstacle_count&quot;, None)</span>
+<span id="L37"></span>
+<span id="L38">        # New format support (preferred)</span>
+<span id="L39">        if expected is None:</span>
+<span id="L40">            expected = meta.get(&quot;removed_count&quot;, None)</span>
+<span id="L41"></span>
+<span id="L42">        # Fallback: if pores store explicit pore lists</span>
+<span id="L43">        if expected is None:</span>
+<span id="L44">            positions = meta.get(&quot;positions&quot;, [])</span>
+<span id="L45">            if isinstance(positions, list) and positions:</span>
+<span id="L46">                expected = len(positions)</span>
+<span id="L47"></span>
+<span id="L48">        tiles = data.get(&quot;tiles&quot;, [])</span>
+<span id="L49"></span>
+<span id="L50">        # pores are removed tiles (still should be counted)</span>
+<span id="L51">        counted = sum(</span>
+<span id="L52">            1 for t in tiles</span>
+<span id="L53">            if (t.get(&quot;obstacle_type&quot;) == &quot;pore&quot;) or (t.get(&quot;removed&quot;, False) and t.get(&quot;obstacle_type&quot;) != &quot;fixed_defect&quot;)</span>
+<span id="L54">        )</span>
+<span id="L55"></span>
+<span id="L56"></span>
+<span id="L57">        if expected is None:</span>
+<span id="L58">            print(f&quot; WARNING {f.name}: expected pore count missing; counted {counted} pore-marked tiles&quot;)</span>
+<span id="L59">            continue</span>
+<span id="L60"></span>
+<span id="L61">        if counted != expected:</span>
+<span id="L62">            print(f&quot; FAIL {f.name}: metadata={expected}, grid_count={counted}&quot;)</span>
+<span id="L63">            all_passed = False</span>
+<span id="L64">        else:</span>
+<span id="L65">            print(f&quot; PASS {f.name}: {expected} pores confirmed&quot;)</span>
+<span id="L66"></span>
+<span id="L67">    return all_passed</span>
+<span id="L68"></span>
+<span id="L69"></span>
+<span id="L70">if __name__ == &quot;__main__&quot;:</span>
+<span id="L71">    sys.exit(0 if check_obstacles() else 1)</span></pre>

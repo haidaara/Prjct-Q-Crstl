@@ -1,0 +1,72 @@
+flowchart TD
+    subgraph foundation ["Geometry and energy"]
+        penrose["Penrose P3 theory"]
+        generator["Tile generator (penrose_p3.py)"]
+        lift["Projection and calibration"]
+        energy["Local energy model"]
+        scaffold[("Processed tiling JSON")]
+    end
+
+    subgraph setup ["Experiment setup"]
+        obstacles["Clean, pores, or pins"]
+        regions["Move and scoring masks"]
+        anneal["Heating and cooling"]
+        growth["Occupancy growth (growth_engine.py)"]
+    end
+
+    subgraph move ["One Monte Carlo proposal"]
+        candidates["Find eligible hexagons"]
+        flip["Tentative flip (flip_engine.py)"]
+        delta["Recompute local energy"]
+        decision{"Accept Metropolis move?"}
+        commitState["Keep new lattice state"]
+        rollback["Restore saved state"]
+    end
+
+    subgraph measurement ["Trajectories and outputs"]
+        attach["Attach one frontier layer"]
+        snapshots[("Snapshots and run summaries")]
+        scores["Regional and growth metrics"]
+        visuals["Plots, FFTs, animations"]
+        tests["Geometry and energy checks"]
+    end
+
+    subgraph claims ["Findings and scientific scope"]
+        result["Flags rise, means fall"]
+        gaps["Reproduced coding gaps"]
+        physical["Independent structural validation"]
+    end
+
+    penrose --> generator
+    generator -->|"Polygons and indices"| lift
+    lift -->|"Loads calibration"| energy
+    energy -->|"Initializes tile scores"| scaffold
+    scaffold --> obstacles
+    obstacles --> regions
+    regions --> anneal
+    obstacles --> growth
+    anneal -->|"Proposes while cooling"| candidates
+    growth -->|"Relaxes occupied sites"| candidates
+    candidates --> flip
+    flip --> delta
+    delta --> decision
+    decision -->|"Accept"| commitState
+    decision -->|"Reject"| rollback
+    commitState -->|"Sampled healing state"| snapshots
+    rollback -->|"Sampled healing state"| snapshots
+    growth -->|"After relaxation"| attach
+    attach -->|"Fresh energy and births"| snapshots
+    snapshots --> scores
+    scores --> visuals
+    snapshots --> tests
+    scores -->|"Controlled pilot"| result
+    tests --> gaps
+    result --> physical
+    gaps --> physical
+
+    style foundation fill:#E7EFFC,stroke:#5580C4
+    style setup fill:#E4F3EF,stroke:#478F82
+    style move fill:#EEE8F9,stroke:#805CAD
+    style measurement fill:#E5F3F6,stroke:#4A8999
+    style claims fill:#FFF1DD,stroke:#B38237
+    style decision fill:#FFF1DD,stroke:#B38237

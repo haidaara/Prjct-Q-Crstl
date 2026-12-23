@@ -33,7 +33,7 @@ from scripts.validation.validate_energy_landscape import (
 
 
 
-def main():
+def main() -> bool:
     """complete energy landscape validation and logging"""
     print("ENERGY LANDSCAPE VALIDATION")
     print("=" * 50)
@@ -194,7 +194,7 @@ def main():
     print(f"   - Vertex statistics: {stats_file}")
     print(f"   - Validation report: {validation_file}")
     print(f"   - Simulation-ready tiling: {tiling_file}")
-    
+    return all_valid
 
 if __name__ == "__main__":
     success = main()

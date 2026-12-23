@@ -1,11 +1,11 @@
 [run]
 input = "data/obstacles/fixed_defects/fixed_defects_density_0.1.json"
 output_dir = "data/experiments/obstacle_healing"
-run_name = "run_009_3150_steps_baseline"
+run_name = "run_009_4150_steps_baseline"
+seed = 123
 
 [notes]
-note = " Obstacle healing with fixed defects, target 150 additional defects, 3150 annealing steps., testing if sytem keep stable when healing basline defects."
-seed = 123
+note = "Baseline stability run with fixed defects and 4150 annealing steps."
 
 [logging]
 mode = "debug"      # only: "normal" or "debug"
@@ -48,7 +48,7 @@ schedule = [
   {T = 0.3,  steps = 950, name = "T0.3"},
   {T = 0.15, steps = 1100, name = "T0.15"},
   {T = 0.1,  steps = 1200, name = "T0.1"},
-]    ## 4 temperatures, total 3150 steps 
+]    # 4 temperatures, 4150 steps total
 
 
 # schedule = [

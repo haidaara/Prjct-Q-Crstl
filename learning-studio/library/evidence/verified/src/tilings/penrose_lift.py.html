@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>penrose_lift.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>penrose_lift.py</h1><pre><span id="L1">&quot;&quot;&quot;Integer corner coordinates for the rhombi produced by the Penrose generator.&quot;&quot;&quot;</span>
+<span id="L2"></span>
+<span id="L3">from numbers import Integral</span>
+<span id="L4"></span>
+<span id="L5">import numpy as np</span>
+<span id="L6"></span>
+<span id="L7"></span>
+<span id="L8">_ANGLES = np.arange(5) * (2 * np.pi / 5)</span>
+<span id="L9">PENROSE_PROJECTION = np.array([np.cos(_ANGLES), -np.sin(_ANGLES)])</span>
+<span id="L10"># The bundled polygons have coordinates rounded to six decimal places.</span>
+<span id="L11">VERTEX_TOLERANCE = 2e-6</span>
+<span id="L12"></span>
+<span id="L13"></span>
+<span id="L14">def read_tile_lift(tile):</span>
+<span id="L15">    &quot;&quot;&quot;Read the maximal vertex and its two edge families when present.&quot;&quot;&quot;</span>
+<span id="L16">    indices = tile.get(&quot;lattice_coords&quot;)</span>
+<span id="L17">    strips = tile.get(&quot;strips&quot;)</span>
+<span id="L18">    if not isinstance(indices, (list, tuple)) or len(indices) != 5:</span>
+<span id="L19">        return None</span>
+<span id="L20">    if not all(isinstance(index, Integral) and not isinstance(index, bool) for index in indices):</span>
+<span id="L21">        return None</span>
+<span id="L22">    if not isinstance(strips, (list, tuple)) or len(strips) != 2:</span>
+<span id="L23">        return None</span>
+<span id="L24">    if not all(isinstance(strip, dict) and isinstance(strip.get(&quot;family&quot;), Integral) for strip in strips):</span>
+<span id="L25">        return None</span>
+<span id="L26">    families = tuple(sorted(int(strip[&quot;family&quot;]) for strip in strips))</span>
+<span id="L27">    if not 0 &lt;= families[0] &lt; families[1] &lt; 5:</span>
+<span id="L28">        return None</span>
+<span id="L29">    return np.asarray(indices, dtype=int), families</span>
+<span id="L30"></span>
+<span id="L31"></span>
+<span id="L32">def infer_families(vertices, projection):</span>
+<span id="L33">    &quot;&quot;&quot;Identify the two unoriented projected unit directions in a polygon.&quot;&quot;&quot;</span>
+<span id="L34">    polygon = np.asarray(vertices, dtype=float)</span>
+<span id="L35">    if polygon.shape != (4, 2):</span>
+<span id="L36">        return None</span>
+<span id="L37">    edges = np.roll(polygon, -1, axis=0) - polygon</span>
+<span id="L38">    axes = projection.T</span>
+<span id="L39">    forward = np.linalg.norm(edges[:, None, :] - axes, axis=2)</span>
+<span id="L40">    backward = np.linalg.norm(edges[:, None, :] + axes, axis=2)</span>
+<span id="L41">    error = np.minimum(forward, backward)</span>
+<span id="L42">    matches = np.argmin(error, axis=1)</span>
+<span id="L43">    families = tuple(sorted(set(matches.tolist())))</span>
+<span id="L44">    if len(families) != 2 or np.max(error[np.arange(4), matches]) &gt; VERTEX_TOLERANCE:</span>
+<span id="L45">        return None</span>
+<span id="L46">    return families</span>
+<span id="L47"></span>
+<span id="L48"></span>
+<span id="L49">def lattice_corners(indices, families):</span>
+<span id="L50">    corners = np.tile(indices, (4, 1))</span>
+<span id="L51">    corners[[1, 3], families[0]] -= 1</span>
+<span id="L52">    corners[[2, 3], families[1]] -= 1</span>
+<span id="L53">    return corners</span>
+<span id="L54"></span>
+<span id="L55"></span>
+<span id="L56">def vertex_key(vertex):</span>
+<span id="L57">    return tuple(round(float(value), 10) for value in vertex)</span>
+<span id="L58"></span>
+<span id="L59"></span>
+<span id="L60">def lift_hexagon(polygons, lifts, interior, projection, origin):</span>
+<span id="L61">    &quot;&quot;&quot;Find the opposite corner of the lifted unit cube and its vertex correspondence.&quot;&quot;&quot;</span>
+<span id="L62">    corner_map = {}</span>
+<span id="L63">    for polygon, (indices, families) in zip(polygons, lifts):</span>
+<span id="L64">        corners = lattice_corners(indices, families)</span>
+<span id="L65">        projected = (corners @ projection.T) + origin</span>
+<span id="L66">        distances = np.linalg.norm(np.asarray(polygon)[:, None, :] - projected, axis=2)</span>
+<span id="L67">        matches = np.argmin(distances, axis=1)</span>
+<span id="L68">        if len(set(matches)) != 4 or np.max(distances[np.arange(4), matches]) &gt; VERTEX_TOLERANCE:</span>
+<span id="L69">            raise ValueError(&quot;Rhombus vertices disagree with their lattice lift&quot;)</span>
+<span id="L70">        for vertex, match in zip(polygon, matches):</span>
+<span id="L71">            key = vertex_key(vertex)</span>
+<span id="L72">            corner = tuple(corners[match].tolist())</span>
+<span id="L73">            if corner_map.setdefault(key, corner) != corner:</span>
+<span id="L74">                raise ValueError(&quot;Shared rhombus vertex has conflicting lattice coordinates&quot;)</span>
+<span id="L75"></span>
+<span id="L76">    old_corner = corner_map.get(vertex_key(interior))</span>
+<span id="L77">    corners = set(corner_map.values())</span>
+<span id="L78">    if old_corner is None or len(corner_map) != 7 or len(corners) != 7:</span>
+<span id="L79">        raise ValueError(&quot;A flippable hexagon must contain seven lifted vertices&quot;)</span>
+<span id="L80">    lower = np.min(list(corners), axis=0)</span>
+<span id="L81">    upper = np.max(list(corners), axis=0)</span>
+<span id="L82">    if np.count_nonzero(upper - lower == 1) != 3 or np.any(upper - lower &gt; 1):</span>
+<span id="L83">        raise ValueError(&quot;A flippable hexagon must lift to three unit directions&quot;)</span>
+<span id="L84">    opposite = tuple((lower + upper - np.asarray(old_corner)).tolist())</span>
+<span id="L85">    if opposite in corners:</span>
+<span id="L86">        raise ValueError(&quot;The opposite cube vertex is already present&quot;)</span>
+<span id="L87">    # Use the same vertex precision as the generator and preserve boundary vertices.</span>
+<span id="L88">    new_vertex = tuple(np.round(projection @ opposite + origin, 6).tolist())</span>
+<span id="L89">    corner_map[vertex_key(new_vertex)] = opposite</span>
+<span id="L90">    return new_vertex, corner_map</span>
+<span id="L91"></span>
+<span id="L92"></span>
+<span id="L93">def lift_face(vertices, corner_map):</span>
+<span id="L94">    corners = np.asarray([corner_map[vertex_key(vertex)] for vertex in vertices])</span>
+<span id="L95">    upper = corners.max(axis=0)</span>
+<span id="L96">    span = upper - corners.min(axis=0)</span>
+<span id="L97">    families = tuple(np.flatnonzero(span).tolist())</span>
+<span id="L98">    if len(families) != 2 or np.any(span &gt; 1):</span>
+<span id="L99">        raise ValueError(&quot;Flipped rhombus is not a unit lattice face&quot;)</span>
+<span id="L100">    expected = lattice_corners(upper, families)</span>
+<span id="L101">    if set(map(tuple, expected)) != set(map(tuple, corners)):</span>
+<span id="L102">        raise ValueError(&quot;Flipped rhombus corners do not form a lattice face&quot;)</span>
+<span id="L103">    return upper, families</span></pre>

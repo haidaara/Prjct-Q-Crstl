@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2,400-step healing study · Qcrystal Field Studio</title>
+<style>
+:root {color-scheme:light; --ink:#162b38; --muted:#4d6270; --line:#d1dce1; --page:#f7f9fa}
+* {box-sizing:border-box}
+body {margin:0; background:var(--page); color:var(--ink); font:16px/1.55 system-ui,sans-serif}
+header {background:#17394d; color:white; padding:34px 22px 39px}
+header div,main {max-width:1110px;margin:auto}
+header a {color:#d8f0f1}
+h1,h2 {line-height:1.12; font-family:Georgia,serif; font-weight:normal}
+h1 {font-size:clamp(2.15rem,5.6vw,3.7rem); max-width:22ch; margin:.45em 0 .24em}
+h2 {font-size:1.8rem; margin:0 0 .55em}
+header p {max-width:70ch;margin:.6em 0 0}
+main {padding:20px 22px 42px}
+section {margin:25px 0; padding:22px; background:white; border:1px solid var(--line); border-radius:9px}
+a {color:#17577b; text-underline-offset:2px}
+.table-wrap {overflow-x:auto}
+table {border-collapse:collapse;width:100%; font-variant-numeric:tabular-nums; font-size:.93rem}
+th,td {padding:.55em .7em;border-bottom:1px solid var(--line);text-align:left}
+td {white-space:nowrap}
+figure {margin:16px 0}
+img {display:block;max-width:100%;height:auto}
+figcaption,.meta {font-size:.93rem;color:var(--muted)}
+nav {display:flex; flex-wrap:wrap; gap:6px 18px}
+code {overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div>
+<a href="../simulation-audit.html#obstacles">Qcrystal Field Studio · Simulation audit</a>
+<h1>Can the pinned tiling heal during cooling?</h1>
+<p>Two 2,400-proposal Monte Carlo runs from the same prepared tile state.</p>
+</div></header>
+<main>
+<nav aria-label="Report sections"><a href="#outcome">Outcome</a><a href="#plots">Plots</a>
+<a href="#protocol">Protocol</a><a href="#phason">Phason rescoring</a>
+<a href="#checks">Simulator checks</a><a href="#data">Data and source</a></nav>
+<section id="outcome">
+<h2>Cooling lowered model energy</h2>
+<p>From the shared starting state, the total model energy changed by <strong>-37.388452</strong> during cooling
+and <strong>+47.807287</strong> at constant T = 5.
+The average of the last five checkpoints was 669.876351 for cooling and
+752.549946 for the constant-temperature branch.</p>
+<p>The cooled tiling regained 231 of the
+566 original faces missing at the start.
+Another 1,320 faces went missing, so the net number of missing original faces
+changed by +1,089. The same quantity changed by +1,069 in the constant-temperature branch.</p>
+<p>Across the measured tiles near pins, mean local energy was 0.053525 at the shared
+start and 0.047017 after cooling.</p>
+<p>The project’s cutoff flagged up to 92 tiles across measured checkpoints. The face metric measures exact recovery of original rhombi independently of the energy classifier. This comparison uses one initial layout and a single matched seed.
+It measures the simulator’s response to the prescribed temperatures.</p>
+</section>
+<section id="plots">
+<h2>Energy, tile faces and proposals</h2>
+<figure><img src="series.png" alt="Four plots compare energy, missing faces, defect counts, and candidate counts in the two runs.">
+<figcaption>Vertical lines mark the end of each 600-proposal stage. Energy and flag lines use the installed scorer.
+Green diamonds mark the saved-lift rescoring of two constant-temperature checkpoints.</figcaption></figure>
+<figure><img src="faces.png" alt="Maps of the pinned Penrose tiling show new faces before and after the two runs.">
+<figcaption>Each map shows the entire 4,406-tile layout. Orange marks lattice faces absent from the original reference.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Run</th><th scope="col">Proposals</th><th scope="col">T</th><th scope="col">Accepted in stage</th>
+<th scope="col">Fresh energy</th><th scope="col">Flags</th><th scope="col">Missing faces</th></tr></thead>
+<tbody><tr><th scope='row'>Cooling</th><td>600</td><td>0.6</td><td>572 / 600</td><td>693.005366</td><td>0</td><td>1,223</td></tr>
+<tr><th scope='row'>Cooling</th><td>1,200</td><td>0.3</td><td>505 / 600</td><td>680.156856</td><td>0</td><td>1,478</td></tr>
+<tr><th scope='row'>Cooling</th><td>1,800</td><td>0.15</td><td>446 / 600</td><td>674.260740</td><td>0</td><td>1,582</td></tr>
+<tr><th scope='row'>Cooling</th><td>2,400</td><td>0.1</td><td>395 / 600</td><td>667.404552</td><td>0</td><td>1,655</td></tr><tr><th scope='row'>Constant</th><td>600</td><td>5</td><td>591 / 600</td><td>716.713400</td><td>18</td><td>1,210</td></tr>
+<tr><th scope='row'>Constant</th><td>1,200</td><td>5</td><td>581 / 600</td><td>726.753903</td><td>46</td><td>1,613</td></tr>
+<tr><th scope='row'>Constant</th><td>1,800</td><td>5</td><td>570 / 600</td><td>747.780163</td><td>75</td><td>1,580</td></tr>
+<tr><th scope='row'>Constant</th><td>2,400</td><td>5</td><td>573 / 600</td><td>752.600291</td><td>90</td><td>1,635</td></tr></tbody>
+</table></div>
+</section>
+<section id="protocol">
+<h2>What the study actually ran</h2>
+<p>Heating ran for 180 proposals at T = 5. It ended at 700.681510 energy units with 0 flags and 447 original faces missing. A deliberate preparation phase then accepted 80 of 240 sampled proposals by requiring a model-energy increase greater than 10⁻⁵. The shared starting energy was 704.793004, or -0.394274 relative to the original baseline. The preparation target was an increase of 4.0 above the original baseline. The phase ended at its proposal limit.</p>
+<p>Both branches started from that exact state and used seed 271828.
+The cooling schedule was T = 0.6, 0.3, 0.15 and 0.1. The constant-temperature branch used T = 5 for the same 2,400 proposals.
+The starting state provides the zero-proposal reference. Temperatures and energies are in model units.</p>
+<p>The region selectors fixed the cohort at 2,856 measured tile IDs and
+3,560 eligible mobile tile IDs near the fixed defects.
+The cutoff <strong>0.133985735</strong> used freshly computed baseline energies and the project's existing percentile and mean rule.
+The study driver called <code>MonteCarloEngine.run_step</code>. It memoized deterministic results for identical inputs.
+A 24-proposal comparison verified identical choices, decisions, energies and final tile records with the memoization enabled.</p>
+</section>
+
+<section id="phason">
+<h2>What changed when the same states were rescored?</h2>
+<p>In each saved state, all four corners of every tile projected to the stored polygon and shared vertices
+agreed on their integer coordinates. The diagnostic rescore projected those saved lifts into internal space,
+keeping the polygons, neighbors, cutoff and energy formula fixed.</p>
+<p>At proposal 240, tile 262 had the saved lift <code>[3, -17, -14, 8, 19]</code>. Its projected center agreed with the stored center within 1.39e-07 tiling units. The scorer chose <code>[3, -17, -15, 9, 18]</code>, shifting that tile's internal coordinate by 1.72 internal-space units.</p><p>The production scorer searches the calibrated label sums <code>[-3, -2]</code>. Tile 262 has a verified sum of -1. The scorer's reconstruction residual was 0.224514 tiling units.</p><p>The checkpoint contained 7 lift discrepancies, including 7 raw-center fallbacks. Using the saved lifts changed the total energy by -4.724953 and changed the number of flagged tiles from 8 to 1. The shift from the shared start was +3.093234 with the original scorer and -1.631719 with the saved lifts.</p>
+<p>Cooling proposal 142 included tiles 262, 1866, 1867. The installed scorer gave ΔE = 3.792255. Using the saved lifts gave ΔE = 2.222270. Under the same Metropolis rule the probability rose from 0.180% to 2.463%. The recorded draw (1.807%) falls between them, so the scorer changed the decision for this proposal.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">State</th><th scope="col">Proposal</th><th scope="col">Lift mismatches</th>
+<th scope="col">Regular energy</th><th scope="col">Rescored energy</th>
+<th scope="col">Regular flags</th><th scope="col">Rescored flags</th></tr></thead>
+<tbody><tr><th scope='row'>baseline</th><td>0</td><td>0</td><td>705.187279</td><td>705.187279</td><td>0</td><td>0</td></tr><tr><th scope='row'>heated</th><td>180</td><td>0</td><td>700.681510</td><td>700.681510</td><td>0</td><td>0</td></tr><tr><th scope='row'>prepared</th><td>0</td><td>0</td><td>704.793004</td><td>704.793004</td><td>0</td><td>0</td></tr><tr><th scope='row'>constant checkpoint</th><td>240</td><td>7</td><td>707.886238</td><td>703.161285</td><td>8</td><td>1</td></tr><tr><th scope='row'>cooling</th><td>2,400</td><td>0</td><td>667.404552</td><td>667.404552</td><td>0</td><td>0</td></tr><tr><th scope='row'>constant</th><td>2,400</td><td>84</td><td>752.600291</td><td>709.678948</td><td>90</td><td>11</td></tr></tbody>
+</table></div>
+<p>Rescoring the two final states gives energy changes of
+-37.388452 for cooling and
++4.885944 at constant temperature, measured from the shared start.</p>
+<p>In the final constant-temperature state, 84 verified lifts differed
+from the scorer's choices (48 at sum -1, 36 at sum -4). Using the verified lifts removed 79 threshold flags.</p>
+<p>The two trajectories were generated with the installed scorer. The rescore measures the effect of
+the choice of lift on identical states.</p>
+</section>
+<section id="checks">
+<h2>Simulator checks</h2>
+<p>Across 54 checkpoints, the largest difference between tracked and freshly computed energy
+was <strong>4.21e-12</strong> model energy units. The largest residual between a stored vertex
+and its integer-lattice projection was <strong>1.91e-06</strong> tiling units.
+The maximum checkpoint counts were 0 immobile tiles displaced, 0 adjacency disagreements, 0 edges with more than two owners, 0 invalid tile labels, 0 disagreements at shared lattice corners. The scorer disagreed with at most
+84 stored tile lifts at a checkpoint.</p>
+<p>Agreement between tracked and fresh energy checks the update bookkeeping. The lift comparison tests
+the scoring input against the independently verified geometry.</p>
+<p>Candidate counts changed after 2,844 accepted proposals across the two branches. At cooling step 1, the engine chose tiles 571, 1792, 4368 from 1,185 candidates. The reverse list had 1,184 candidates. Applying the inverse in an independent copy restored all three original faces by tile ID.</p><p>The engine chooses uniformly from the current candidate list and uses the energy-only Metropolis acceptance rule. With one forward and one reverse proposal for a pair of states, the Metropolis–Hastings acceptance probability also uses the ratio of the old candidate count to the new count. This matters for claims about equilibrium sampling at fixed temperature. <a href='https://doi.org/10.1093/biomet/57.1.97'>Hastings (1970)</a></p><p>Applying that ratio to the logged accepted moves that listed a reverse cluster would change 1,299 conditional acceptance probabilities. The largest change on those moves was 0.308 percentage points.</p>
+<p>Among the accepted moves, the reverse cluster was missing from the next candidate list 0 times.</p>
+<h3>Next verification</h3>
+<p>In <code>src/energy/phason_strain.py</code>, use the geometry-verified lift saved by
+<code>src/simulation/flip_engine.py</code> for tagged tiles. Keep the original and rescored test cases
+from this run as regression inputs, then repeat the same schedules and compare the energy and face measurements.
+Calibrate the healing cutoff after baseline energy initialization in <code>src/obstacle_healing/experiment.py</code>.
+Check proposal symmetry separately in <code>src/simulation/mc_engine.py</code>.</p>
+</section>
+<section id="data">
+<h2>Data and reproduction</h2>
+<p>Download <a href="checkpoints.csv">checkpoint measurements</a>, <a href="proposals.csv">individual proposals</a>,
+<a href="summary.json">summary and source hashes</a>, and the <a href="run_study.py">study driver</a>.</p>
+<p>Download the <a href="matched-rescore.json">matched rescoring results</a>,
+<a href="rescore.py">rescoring script</a> and <a href="audited-constant.json.gz">in-run audited state</a>.</p>
+<p>Replay the <a href="cooling-trial-witness.json">acceptance example</a>
+with the <a href="trace_witness.py">recorded-trial script</a>.</p>
+<p>Lattice snapshots <a href="heated-state.json.gz">after heating</a>, <a href="prepared-state.json.gz">at the branch point</a>,
+<a href="cooled-final.json.gz">after cooling</a> and <a href="constant-final.json.gz">after the constant-temperature run</a>.</p>
+<p class="meta">Input <code>data/sample_example/obstacles/fixed_defects_density_0.1.json</code>.
+Energy settings <code>configs/phase2_experiments.toml</code>.</p>
+</section>
+</main>
+</body>
+</html>

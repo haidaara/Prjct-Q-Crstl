@@ -1,0 +1,254 @@
+{
+ "gate": "G20",
+ "title": "Supercells with symmetric tilings: census, class weights, samplers",
+ "commit": "f9fa563c0062dcf6c2011a635cde4a3fc8076408",
+ "passed": false,
+ "lines_passed": 44,
+ "lines": [
+  {
+   "name": "C s2u: census without flips = flip listing",
+   "passed": true,
+   "detail": "418 census states, 418 listed, 0 differ; levels {4: 32, 6: 132, 8: 164, 10: 72, 12: 16, 14: 2}"
+  },
+  {
+   "name": "K s2u: k by census = k by core route",
+   "passed": true,
+   "detail": "(energy, k) counts {(4, 1): 24, (4, 2): 8, (6, 1): 132, (8, 1): 154, (8, 2): 10, (10, 1): 72, (12, 1): 14, (12, 2): 2, (14, 1): 2}"
+  },
+  {
+   "name": "B s2u: exact balance with x**E/k, broken without 1/k",
+   "passed": true,
+   "detail": "violations with 1/k 0, stationarity defect 0; without 1/k 68 pairs"
+  },
+  {
+   "name": "C suv: census without flips = flip listing",
+   "passed": false,
+   "detail": "514 census states, 342 listed, 172 differ; levels {4: 20, 6: 104, 8: 150, 10: 58, 12: 10}; missed states form flip components: 172 states (valid, levels {8: 16, 10: 48, 12: 93, 14: 12, 16: 3}, 0 shared with the listing)"
+  },
+  {
+   "name": "K suv: k by census = k by core route",
+   "passed": true,
+   "detail": "(energy, k) counts {(4, 1): 12, (4, 2): 8, (6, 1): 104, (8, 1): 140, (8, 2): 10, (10, 1): 58, (12, 1): 8, (12, 2): 2}"
+  },
+  {
+   "name": "B suv: exact balance with x**E/k, broken without 1/k",
+   "passed": true,
+   "detail": "violations with 1/k 0, stationarity defect 0; without 1/k 68 pairs"
+  },
+  {
+   "name": "C s3u: census without flips = flip listing",
+   "passed": true,
+   "detail": "12536 census states, 12536 listed, 0 differ; levels {6: 144, 8: 1368, 10: 3528, 12: 4044, 14: 2426, 16: 846, 18: 170, 20: 10}"
+  },
+  {
+   "name": "K s3u: k by census = k by core route",
+   "passed": true,
+   "detail": "(energy, k) counts {(6, 1): 136, (6, 3): 8, (8, 1): 1368, (10, 1): 3528, (12, 1): 4034, (12, 3): 10, (14, 1): 2426, (16, 1): 846, (18, 1): 168, (18, 3): 2, (20, 1): 10}"
+  },
+  {
+   "name": "B s3u: exact balance with x**E/k, broken without 1/k",
+   "passed": true,
+   "detail": "violations with 1/k 0, stationarity defect 0; without 1/k 68 pairs"
+  },
+  {
+   "name": "S s2u fast beta 0.0",
+   "passed": true,
+   "detail": "p 0.867 (chi2 3.2/7), spacing 344, samples 1500; without 1/k p 0.0113"
+  },
+  {
+   "name": "S s2u fast beta 0.5",
+   "passed": true,
+   "detail": "p 0.546 (chi2 4.0/5), spacing 287, samples 1500; without 1/k p 6.66e-05"
+  },
+  {
+   "name": "S s2u fast beta 1.0",
+   "passed": true,
+   "detail": "p 0.383 (chi2 4.2/4), spacing 500, samples 1500; without 1/k p 6.08e-13"
+  },
+  {
+   "name": "S s2u fast beta 2.0",
+   "passed": true,
+   "detail": "p 0.12 (chi2 4.2/2), spacing 3106, samples 1500; without 1/k p 1.33e-14"
+  },
+  {
+   "name": "S s2u fast_general beta 0.0",
+   "passed": true,
+   "detail": "p 0.434 (chi2 7.0/7), spacing 344, samples 1500; without 1/k p 5.73e-05"
+  },
+  {
+   "name": "S s2u fast_general beta 0.5",
+   "passed": true,
+   "detail": "p 0.172 (chi2 7.7/5), spacing 287, samples 1500; without 1/k p 7.63e-07"
+  },
+  {
+   "name": "S s2u fast_general beta 1.0",
+   "passed": true,
+   "detail": "p 0.666 (chi2 2.4/4), spacing 500, samples 1500; without 1/k p 2.05e-10"
+  },
+  {
+   "name": "S s2u fast_general beta 2.0",
+   "passed": true,
+   "detail": "p 0.774 (chi2 0.5/2), spacing 3106, samples 1500; without 1/k p 3.89e-17"
+  },
+  {
+   "name": "S s2u py_metropolis beta 0.0",
+   "passed": true,
+   "detail": "p 0.815 (chi2 2.2/5), spacing 344, samples 400; without 1/k p 0.128"
+  },
+  {
+   "name": "S s2u py_metropolis beta 0.5",
+   "passed": true,
+   "detail": "p 0.171 (chi2 6.4/4), spacing 287, samples 400; without 1/k p 0.00033"
+  },
+  {
+   "name": "S s2u py_metropolis beta 1.0",
+   "passed": true,
+   "detail": "p 0.827 (chi2 0.9/3), spacing 500, samples 400; without 1/k p 0.000129"
+  },
+  {
+   "name": "S s2u py_metropolis beta 2.0",
+   "passed": true,
+   "detail": "p 0.469 (chi2 1.5/2), spacing 3106, samples 400; without 1/k p 0.000235"
+  },
+  {
+   "name": "S suv fast beta 0.0",
+   "passed": true,
+   "detail": "p 0.312 (chi2 7.1/6), spacing 372, samples 1500; without 1/k p 0.000424"
+  },
+  {
+   "name": "S suv fast beta 0.5",
+   "passed": true,
+   "detail": "p 0.834 (chi2 2.1/5), spacing 308, samples 1500; without 1/k p 9.56e-10"
+  },
+  {
+   "name": "S suv fast beta 1.0",
+   "passed": true,
+   "detail": "p 0.683 (chi2 2.3/4), spacing 523, samples 1500; without 1/k p 1.38e-15"
+  },
+  {
+   "name": "S suv fast beta 2.0",
+   "passed": true,
+   "detail": "p 0.79 (chi2 0.5/2), spacing 3147, samples 1500; without 1/k p 1.89e-31"
+  },
+  {
+   "name": "S suv fast_general beta 0.0",
+   "passed": true,
+   "detail": "p 0.656 (chi2 4.2/6), spacing 372, samples 1500; without 1/k p 0.000158"
+  },
+  {
+   "name": "S suv fast_general beta 0.5",
+   "passed": true,
+   "detail": "p 0.558 (chi2 3.9/5), spacing 308, samples 1500; without 1/k p 7.65e-12"
+  },
+  {
+   "name": "S suv fast_general beta 1.0",
+   "passed": true,
+   "detail": "p 0.531 (chi2 3.2/4), spacing 523, samples 1500; without 1/k p 2.54e-20"
+  },
+  {
+   "name": "S suv fast_general beta 2.0",
+   "passed": true,
+   "detail": "p 0.637 (chi2 0.9/2), spacing 3147, samples 1500; without 1/k p 3.89e-25"
+  },
+  {
+   "name": "S suv py_metropolis beta 0.0",
+   "passed": true,
+   "detail": "p 0.198 (chi2 8.6/6), spacing 372, samples 400; without 1/k p 0.0917"
+  },
+  {
+   "name": "S suv py_metropolis beta 0.5",
+   "passed": true,
+   "detail": "p 0.339 (chi2 4.5/4), spacing 308, samples 400; without 1/k p 0.000294"
+  },
+  {
+   "name": "S suv py_metropolis beta 1.0",
+   "passed": true,
+   "detail": "p 0.947 (chi2 0.4/3), spacing 523, samples 400; without 1/k p 1.81e-05"
+  },
+  {
+   "name": "S suv py_metropolis beta 2.0",
+   "passed": true,
+   "detail": "p 0.471 (chi2 1.5/2), spacing 3147, samples 400; without 1/k p 3.54e-11"
+  },
+  {
+   "name": "S s3u fast beta 0.0",
+   "passed": true,
+   "detail": "p 0.848 (chi2 2.7/6), spacing 681, samples 1500; without 1/k p 0.808"
+  },
+  {
+   "name": "S s3u fast beta 0.5",
+   "passed": true,
+   "detail": "p 0.716 (chi2 2.9/5), spacing 700, samples 1500; without 1/k p 0.238"
+  },
+  {
+   "name": "S s3u fast beta 1.0",
+   "passed": true,
+   "detail": "p 0.287 (chi2 5.0/4), spacing 1159, samples 1500; without 1/k p 0.000388"
+  },
+  {
+   "name": "S s3u fast beta 2.0",
+   "passed": true,
+   "detail": "p 0.796 (chi2 1.0/3), spacing 6110, samples 1500; without 1/k p 5.7e-07"
+  },
+  {
+   "name": "S s3u fast_general beta 0.0",
+   "passed": true,
+   "detail": "p 0.0659 (chi2 11.8/6), spacing 681, samples 1500; without 1/k p 0.0526"
+  },
+  {
+   "name": "S s3u fast_general beta 0.5",
+   "passed": true,
+   "detail": "p 0.724 (chi2 2.8/5), spacing 700, samples 1500; without 1/k p 0.525"
+  },
+  {
+   "name": "S s3u fast_general beta 1.0",
+   "passed": true,
+   "detail": "p 0.127 (chi2 7.2/4), spacing 1159, samples 1500; without 1/k p 9.41e-05"
+  },
+  {
+   "name": "S s3u fast_general beta 2.0",
+   "passed": true,
+   "detail": "p 0.58 (chi2 2.0/3), spacing 6110, samples 1500; without 1/k p 9.25e-09"
+  },
+  {
+   "name": "S s3u py_metropolis beta 0.0",
+   "passed": true,
+   "detail": "p 0.585 (chi2 3.8/5), spacing 681, samples 400; without 1/k p 0.511"
+  },
+  {
+   "name": "S s3u py_metropolis beta 0.5",
+   "passed": true,
+   "detail": "p 0.808 (chi2 1.6/4), spacing 700, samples 400; without 1/k p 0.868"
+  },
+  {
+   "name": "S s3u py_metropolis beta 1.0",
+   "passed": true,
+   "detail": "p 0.87 (chi2 0.7/3), spacing 1159, samples 400; without 1/k p 0.189"
+  },
+  {
+   "name": "S s3u py_metropolis beta 2.0",
+   "passed": true,
+   "detail": "p 0.601 (chi2 1.0/2), spacing 6110, samples 400; without 1/k p 0.0121"
+  },
+  {
+   "name": "P power: s2u fast beta 0 rejects weights without 1/k",
+   "passed": false,
+   "detail": "p without 1/k 0.0113 (chi2 19.8/8)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "Listing.probabilities / level_probabilities weigh a class exp(-beta E) without 1/k; right on the seven Tang-Jaric cells (k = 1), wrong on a supercell. No milestone uses Listing on a supercell (M5's supercells use samplers only)."
+  },
+  {
+   "severity": "S1?",
+   "text": "On the 22-tile supercell with periods u+v, u-v, flips do NOT connect all four-level tilings: the census finds 514 states, the flip listing from the generator's start 342; the other 172 are valid (core full_check) and form one flip component of their own (lowest energy 8, against 4). On 2u,v and 3u,v the two agree. A sampler started from the generator stays in one component. Whether the M5 supercells (304, 684, 796 tiles, Tang-Jaric Fig. 17) have such components, and whether the ensemble should hold them, is for the Fable gates thread (Tang-Jaric used flips too, so the comparison is like for like)."
+  },
+  {
+   "severity": "S3",
+   "text": "Line P failed on the design of the line, not the code: at beta 0 the k > 1 classes carry too little weight for p < 0.001 with 1,500 samples (p = 0.011); the same data reject the weights without 1/k at p 7e-5 to 4e-31 on 28 of the 36 sampler lines at beta >= 0.5. Amend line P (beta 1) next week."
+  }
+ ],
+ "seconds": 360.2
+}

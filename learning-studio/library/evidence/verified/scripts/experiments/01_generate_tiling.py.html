@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>01_generate_tiling.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>01_generate_tiling.py</h1><pre><span id="L1"># Environment Setup</span>
+<span id="L2">import sys, os</span>
+<span id="L3"># Adjust path to find &#x27;src&#x27; from &#x27;scripts/subfolder/&#x27;</span>
+<span id="L4">project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), &#x27;../..&#x27;))</span>
+<span id="L5">if project_root not in sys.path: sys.path.insert(0, project_root)</span>
+<span id="L6"># ------------------------------</span>
+<span id="L7">import sys</span>
+<span id="L8">import os</span>
+<span id="L9"></span>
+<span id="L10">from src.utils.config import ConfigManager</span>
+<span id="L11">from src.tilings.penrose_p3 import PenroseTiling</span>
+<span id="L12">from src.viz.plotters import TilingVisualizer</span>
+<span id="L13">import json</span>
+<span id="L14">from pathlib import Path</span>
+<span id="L15"></span>
+<span id="L16"></span>
+<span id="L17">def main():</span>
+<span id="L18">    # Load configuration</span>
+<span id="L19">    config = ConfigManager(&quot;configs/phase2_experiments.toml&quot;)</span>
+<span id="L20"></span>
+<span id="L21">    print(&quot;Starting Penrose Tiling Generation...&quot;)</span>
+<span id="L22">    print(f&quot;Using config: {config.config_path}&quot;)</span>
+<span id="L23">    </span>
+<span id="L24">    # Generate tiling</span>
+<span id="L25">    print(&quot;Generating Penrose P3 tiling...&quot;)</span>
+<span id="L26">    penrose = PenroseTiling(config)</span>
+<span id="L27">    tiling_data = penrose.generate()</span>
+<span id="L28">    </span>
+<span id="L29">    # Visualize + Export</span>
+<span id="L30">    print(&quot;Creating visualization...&quot;)</span>
+<span id="L31">    viz = TilingVisualizer(config)</span>
+<span id="L32"></span>
+<span id="L33">    # Use the explicit file path if provided (canonical &amp; safest)</span>
+<span id="L34">    output_file = Path(config.exports.get(&quot;tiling_json&quot;, &quot;data/raw/penrose_tiling.json&quot;))</span>
+<span id="L35">    output_dir = output_file.parent</span>
+<span id="L36">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L37">    </span>
+<span id="L38">    viz.plot_tiling(tiling_data, save_path=str(output_dir / &quot;penrose_tiling.png&quot;))</span>
+<span id="L39">    </span>
+<span id="L40">    # Export data for future phases</span>
+<span id="L41">    if config.exports.get(&quot;format&quot;) == &quot;json&quot;:</span>
+<span id="L42">        with open(output_file, &#x27;w&#x27;) as f:</span>
+<span id="L43">            json.dump(tiling_data, f, indent=2)</span>
+<span id="L44">        print(f&quot;Data exported to: {output_file}&quot;)</span>
+<span id="L45">    </span>
+<span id="L46">    # Print summary</span>
+<span id="L47">    metadata = tiling_data[&quot;metadata&quot;]</span>
+<span id="L48">    print(&quot;\nTiling Generation Complete.&quot;)</span>
+<span id="L49">    print(f&quot;   - Generated {metadata[&#x27;tile_count&#x27;]} tiles&quot;)</span>
+<span id="L50">    print(f&quot;   - Thick/Thin ratio: {metadata[&#x27;thick_count&#x27;]}/{metadata[&#x27;thin_count&#x27;]}&quot;)</span>
+<span id="L51">    print(f&quot;   - Adjacency computed: {metadata[&#x27;adjacency_computed&#x27;]}&quot;)</span>
+<span id="L52">    # Validate window origin metadata</span>
+<span id="L53">    window_origin = metadata.get(&quot;window_origin&quot;, None)</span>
+<span id="L54">    if window_origin is not None:</span>
+<span id="L55">        print(f&quot;   - Window: {window_origin} to {metadata[&#x27;window_size&#x27;]}&quot;)</span>
+<span id="L56">    else:</span>
+<span id="L57">        print(f&quot;   - Window size: {metadata[&#x27;window_size&#x27;]}&quot;)</span>
+<span id="L58"></span>
+<span id="L59">        </span>
+<span id="L60"></span>
+<span id="L61"></span>
+<span id="L62">if __name__ == &quot;__main__&quot;:</span>
+<span id="L63">    main()</span></pre>

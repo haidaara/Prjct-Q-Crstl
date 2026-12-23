@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>verify_mc_sampling.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>verify_mc_sampling.py</h1><pre><span id="L1">&quot;&quot;&quot;Check the acceptance rule and document the proposal odds for a finite anneal.&quot;&quot;&quot;</span>
+<span id="L2"></span>
+<span id="L3">import math</span>
+<span id="L4">from pathlib import Path</span>
+<span id="L5">import random</span>
+<span id="L6">import sys</span>
+<span id="L7">from unittest.mock import patch</span>
+<span id="L8"></span>
+<span id="L9"></span>
+<span id="L10">PROJECT_ROOT = Path(__file__).resolve().parents[2]</span>
+<span id="L11">sys.path.insert(0, str(PROJECT_ROOT))</span>
+<span id="L12"></span>
+<span id="L13">from scripts.validation.verify_flip_lattice import (</span>
+<span id="L14">    CLEAN,</span>
+<span id="L15">    HISTORICAL,</span>
+<span id="L16">    assert_restored,</span>
+<span id="L17">    check_lifts,</span>
+<span id="L18">    engine_for,</span>
+<span id="L19">    load_tiling,</span>
+<span id="L20">    measured_step,</span>
+<span id="L21">    signature,</span>
+<span id="L22">)</span>
+<span id="L23"></span>
+<span id="L24"></span>
+<span id="L25">def replay(temperature):</span>
+<span id="L26">    state = load_tiling(CLEAN)</span>
+<span id="L27">    mc = engine_for(state)</span>
+<span id="L28">    mc.temperature = temperature</span>
+<span id="L29">    random.seed(123)</span>
+<span id="L30">    metrics = mc.run_sweep(state, steps=6)</span>
+<span id="L31">    assert metrics[&quot;accepted&quot;] &gt; 0</span>
+<span id="L32">    return metrics, mc.metrics[&quot;energy_history&quot;], signature(state)</span>
+<span id="L33"></span>
+<span id="L34"></span>
+<span id="L35">def main():</span>
+<span id="L36">    state = load_tiling(CLEAN)</span>
+<span id="L37">    mc = engine_for(state)</span>
+<span id="L38">    mc.temperature = 0.6</span>
+<span id="L39">    first, audited = HISTORICAL</span>
+<span id="L40">    assert measured_step(mc, state, first, accept=True)[0]</span>
+<span id="L41"></span>
+<span id="L42">    forward = mc.flip_engine.find_flippable_hexagons(state)</span>
+<span id="L43">    original = signature(state)</span>
+<span id="L44">    starting_energy = mc.current_energy</span>
+<span id="L45">    assert forward.count(audited) == 1</span>
+<span id="L46">    accepted, delta, evaluated = measured_step(mc, state, audited, accept=True)</span>
+<span id="L47">    assert accepted and evaluated</span>
+<span id="L48">    check_lifts(mc, state, audited)</span>
+<span id="L49">    backward = mc.flip_engine.find_flippable_hexagons(state)</span>
+<span id="L50">    assert backward.count(audited) == 1</span>
+<span id="L51">    assert len(forward) != len(backward)</span>
+<span id="L52">    accepted, reverse_delta, evaluated = measured_step(mc, state, audited, accept=True)</span>
+<span id="L53">    assert accepted and evaluated</span>
+<span id="L54">    assert abs(delta + reverse_delta) &lt; 1e-8</span>
+<span id="L55">    assert abs(starting_energy - mc.current_energy) &lt; 1e-8</span>
+<span id="L56">    check_lifts(mc, state, audited)</span>
+<span id="L57">    assert_restored(original, signature(state))</span>
+<span id="L58"></span>
+<span id="L59">    uphill = abs(delta)</span>
+<span id="L60">    cutoff = math.exp(-uphill / mc.temperature)</span>
+<span id="L61">    for draw, expected in ((cutoff / 2, True), ((1 + cutoff) / 2, False)):</span>
+<span id="L62">        with patch(&quot;src.simulation.mc_engine.random.random&quot;, return_value=draw):</span>
+<span id="L63">            assert mc._metropolis_accept(uphill) is expected</span>
+<span id="L64">    with patch(&quot;src.simulation.mc_engine.random.random&quot;) as draw:</span>
+<span id="L65">        assert mc._metropolis_accept(0.0) and mc._metropolis_accept(-uphill)</span>
+<span id="L66">        draw.assert_not_called()</span>
+<span id="L67"></span>
+<span id="L68">    print(f&quot;Reversible move {audited}: proposals {len(forward)} -&gt; {len(backward)}&quot;)</span>
+<span id="L69">    print(f&quot;Forward q={1/len(forward):.9g}, reverse q={1/len(backward):.9g}, ratio={len(forward)/len(backward):.9g}&quot;)</span>
+<span id="L70">    print(f&quot;Delta E={delta:.9g}, reverse Delta E={reverse_delta:.9g}, uphill acceptance={cutoff:.9g}&quot;)</span>
+<span id="L71">    first_run, repeated = replay(mc.temperature), replay(mc.temperature)</span>
+<span id="L72">    assert first_run == repeated</span>
+<span id="L73">    print(f&quot;Seed 123 reproduced all six proposal results and the final tile state.&quot;)</span>
+<span id="L74">    print(&quot;Study protocol: finite annealing using the verified acceptance rule.&quot;)</span>
+<span id="L75"></span>
+<span id="L76"></span>
+<span id="L77">if __name__ == &quot;__main__&quot;:</span>
+<span id="L78">    main()</span></pre>

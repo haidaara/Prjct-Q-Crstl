@@ -1,0 +1,103 @@
+{
+  "growth_attachment_only": {
+    "seed_sites": 95,
+    "attachments_by_layer": [
+      33
+    ],
+    "accepted_flips_by_layer": [
+      0
+    ],
+    "maximum_energy_discrepancy": 0.0,
+    "moved_sites": 0,
+    "maximum_center_reconstruction_error": 0.0,
+    "unoccupied_zero_energy_sites": 4055,
+    "stationary_locked_sites": 223,
+    "obstacle_coverage": {
+      "removed_tiles": 0,
+      "fixed_defects": 0
+    },
+    "final_energy": 1131.7437564897054
+  },
+  "growth_clean": {
+    "seed_sites": 95,
+    "attachments_by_layer": [
+      31,
+      36,
+      43
+    ],
+    "accepted_flips_by_layer": [
+      8,
+      7,
+      8
+    ],
+    "maximum_energy_discrepancy": 4.547473508864641e-13,
+    "moved_sites": 60,
+    "maximum_center_reconstruction_error": 0.0,
+    "unoccupied_zero_energy_sites": 3978,
+    "stationary_locked_sites": 223,
+    "obstacle_coverage": {
+      "removed_tiles": 0,
+      "fixed_defects": 0
+    },
+    "final_energy": 1141.750564148192
+  },
+  "growth_pores": {
+    "seed_sites": 57,
+    "attachments_by_layer": [
+      17,
+      23,
+      25
+    ],
+    "accepted_flips_by_layer": [
+      8,
+      5,
+      6
+    ],
+    "maximum_energy_discrepancy": 9.094947017729282e-13,
+    "moved_sites": 37,
+    "maximum_center_reconstruction_error": 0.0,
+    "unoccupied_zero_energy_sites": 4061,
+    "stationary_locked_sites": 704,
+    "obstacle_coverage": {
+      "removed_tiles": 481,
+      "fixed_defects": 0
+    },
+    "final_energy": 1143.7564817312807
+  },
+  "growth_fixed_defects": {
+    "seed_sites": 85,
+    "attachments_by_layer": [
+      30,
+      29,
+      36
+    ],
+    "accepted_flips_by_layer": [
+      8,
+      6,
+      6
+    ],
+    "maximum_energy_discrepancy": 1.8189894035458565e-12,
+    "moved_sites": 36,
+    "maximum_center_reconstruction_error": 0.0,
+    "unoccupied_zero_energy_sites": 3585,
+    "stationary_locked_sites": 641,
+    "obstacle_coverage": {
+      "removed_tiles": 0,
+      "fixed_defects": 418
+    },
+    "final_energy": 3288.320850927922
+  },
+  "clean_replay_matches": true,
+  "pore_batch": {
+    "density": 0.1,
+    "removed_tiles": 481,
+    "steps": 2
+  },
+  "analysis": {
+    "growth_csv_rows": 3,
+    "sweep_temperatures": [
+      0.1,
+      0.8
+    ]
+  }
+}

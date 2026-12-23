@@ -1,0 +1,46 @@
+[
+  {
+    "protocol": "cooling",
+    "step": 28,
+    "cluster": [
+      262,
+      1866,
+      1867
+    ],
+    "outside_calibration": [
+      262,
+      1866,
+      1867
+    ],
+    "temperature": 0.6,
+    "original_delta": 3.792254854602673,
+    "rescored_delta": 2.222270382702959,
+    "original_probability": 0.0017991791287678227,
+    "rescored_probability": 0.024630150137008994,
+    "observed_draw": 0.04163977448644629,
+    "originally_accepted": false,
+    "would_accept": false
+  },
+  {
+    "protocol": "cooling",
+    "step": 142,
+    "cluster": [
+      262,
+      1866,
+      1867
+    ],
+    "outside_calibration": [
+      262,
+      1866,
+      1867
+    ],
+    "temperature": 0.6,
+    "original_delta": 3.792254854602671,
+    "rescored_delta": 2.2222703827027317,
+    "original_probability": 0.0017991791287678275,
+    "rescored_probability": 0.024630150137018334,
+    "observed_draw": 0.018069725491260513,
+    "originally_accepted": false,
+    "would_accept": true
+  }
+]

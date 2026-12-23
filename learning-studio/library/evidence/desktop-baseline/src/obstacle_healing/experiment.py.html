@@ -1,0 +1,557 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>experiment.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>experiment.py</h1><pre><span id="L1"># src/obstacle_healing/experiment.py</span>
+<span id="L2">from __future__ import annotations</span>
+<span id="L3"></span>
+<span id="L4">import json</span>
+<span id="L5">import random</span>
+<span id="L6">import time</span>
+<span id="L7">from dataclasses import dataclass</span>
+<span id="L8">from pathlib import Path</span>
+<span id="L9">from typing import Any, Dict, List, Tuple</span>
+<span id="L10"></span>
+<span id="L11">import numpy as np</span>
+<span id="L12"></span>
+<span id="L13">from src.energy.combinatorial_classifier import CombinatorialVertexClassifier</span>
+<span id="L14">from src.energy.widom_inspired_energy import WidomInspiredEnergy, EnergyParameters</span>
+<span id="L15">from src.utils.config import ConfigManager</span>
+<span id="L16">from src.simulation.flip_engine import FlipEngine</span>
+<span id="L17">from src.simulation.mc_engine import MonteCarloEngine</span>
+<span id="L18"></span>
+<span id="L19">from src.obstacle_healing.metrics import RunMetrics</span>
+<span id="L20">from src.obstacle_healing.snapshotter import Snapshotter</span>
+<span id="L21">from src.obstacle_healing.regions import select_measurement_tiles, select_active_tiles</span>
+<span id="L22">from src.obstacle_healing.damage import count_defects_fast, damage_by_heating</span>
+<span id="L23"></span>
+<span id="L24"></span>
+<span id="L25">def _ensure_dir(path: Path) -&gt; None:</span>
+<span id="L26">    path.mkdir(parents=True, exist_ok=True)</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">def _clear_run_dir_outputs(run_dir: Path) -&gt; None:</span>
+<span id="L30">    &quot;&quot;&quot;</span>
+<span id="L31">    Overwrite-mode cleanup to prevent snapshot mixing when reusing the same run_name.</span>
+<span id="L32">    Removes:</span>
+<span id="L33">      - snapshots/snapshot_*.json</span>
+<span id="L34">      - snapshot_index.json</span>
+<span id="L35">      - run_metrics.json</span>
+<span id="L36">    &quot;&quot;&quot;</span>
+<span id="L37">    snap_dir = run_dir / &quot;snapshots&quot;</span>
+<span id="L38">    if snap_dir.exists():</span>
+<span id="L39">        for p in snap_dir.glob(&quot;snapshot_*.json&quot;):</span>
+<span id="L40">            try:</span>
+<span id="L41">                p.unlink()</span>
+<span id="L42">            except OSError:</span>
+<span id="L43">                pass</span>
+<span id="L44"></span>
+<span id="L45">    for fname in (&quot;snapshot_index.json&quot;, &quot;run_metrics.json&quot;):</span>
+<span id="L46">        p = run_dir / fname</span>
+<span id="L47">        if p.exists():</span>
+<span id="L48">            try:</span>
+<span id="L49">                p.unlink()</span>
+<span id="L50">            except OSError:</span>
+<span id="L51">                pass</span>
+<span id="L52"></span>
+<span id="L53"></span>
+<span id="L54"></span>
+<span id="L55">def parse_anneal_schedule(ann_cfg: Dict[str, Any]) -&gt; List[Tuple[float, int, str]]:</span>
+<span id="L56">    &quot;&quot;&quot;Parse [anneal].schedule = [{T=..., steps=..., name=&quot;...&quot;}, ...].&quot;&quot;&quot;</span>
+<span id="L57">    schedule = ann_cfg.get(&quot;schedule&quot;)</span>
+<span id="L58">    if not isinstance(schedule, list) or not schedule:</span>
+<span id="L59">        raise ValueError(&quot;[anneal].schedule must be a non-empty list&quot;)</span>
+<span id="L60"></span>
+<span id="L61">    out: List[Tuple[float, int, str]] = []</span>
+<span id="L62">    for i, st in enumerate(schedule):</span>
+<span id="L63">        if not isinstance(st, dict):</span>
+<span id="L64">            raise TypeError(f&quot;[anneal].schedule[{i}] must be a dict, got {type(st)}&quot;)</span>
+<span id="L65">        if &quot;T&quot; not in st or &quot;steps&quot; not in st:</span>
+<span id="L66">            raise ValueError(f&quot;[anneal].schedule[{i}] must contain keys T and steps&quot;)</span>
+<span id="L67">        T = float(st[&quot;T&quot;])</span>
+<span id="L68">        steps = int(st[&quot;steps&quot;])</span>
+<span id="L69">        if steps &lt;= 0:</span>
+<span id="L70">            raise ValueError(f&quot;[anneal].schedule[{i}] steps must be &gt; 0 (got {steps})&quot;)</span>
+<span id="L71">        name = str(st.get(&quot;name&quot;, f&quot;T{T:g}&quot;))</span>
+<span id="L72">        out.append((T, steps, name))</span>
+<span id="L73">    return out</span>
+<span id="L74"></span>
+<span id="L75"></span>
+<span id="L76">def _apply_flippable_mask(tiling: Dict, active_ids: List[int]) -&gt; None:</span>
+<span id="L77">    active = set(active_ids)</span>
+<span id="L78">    for i, t in enumerate(tiling[&quot;tiles&quot;]):</span>
+<span id="L79">        if t.get(&quot;removed&quot;, False) or t.get(&quot;immobile&quot;, False):</span>
+<span id="L80">            t[&quot;flippable&quot;] = False</span>
+<span id="L81">        else:</span>
+<span id="L82">            t[&quot;flippable&quot;] = (i in active)</span>
+<span id="L83"></span>
+<span id="L84"></span>
+<span id="L85">@dataclass</span>
+<span id="L86">class ObstacleHealingExperiment:</span>
+<span id="L87">    input_path: str</span>
+<span id="L88">    output_dir: str</span>
+<span id="L89">    run_name: str = &quot;obstacle_healing_run&quot;</span>
+<span id="L90"></span>
+<span id="L91">    cfg: Dict[str, Any] = None</span>
+<span id="L92"></span>
+<span id="L93">    # optional injection</span>
+<span id="L94">    energy_model: Any = None</span>
+<span id="L95">    flip_engine: Any = None</span>
+<span id="L96">    mc_engine: Any = None</span>
+<span id="L97"></span>
+<span id="L98">    def run(self) -&gt; Dict[str, Any]:</span>
+<span id="L99">        assert self.cfg is not None, &quot;cfg must be provided&quot;</span>
+<span id="L100"></span>
+<span id="L101">        run_cfg = self.cfg.get(&quot;run&quot;, {}) or {}</span>
+<span id="L102">        log_cfg = self.cfg.get(&quot;logging&quot;, {}) or {}</span>
+<span id="L103">        obs_cfg = self.cfg.get(&quot;obstacles&quot;, {}) or {}</span>
+<span id="L104">        reg_cfg = self.cfg.get(&quot;regions&quot;, {}) or {}</span>
+<span id="L105">        dmg_cfg = self.cfg.get(&quot;damage&quot;, {}) or {}</span>
+<span id="L106">        def_cfg = self.cfg.get(&quot;defects&quot;, {}) or {}</span>
+<span id="L107">        ann_cfg = self.cfg.get(&quot;anneal&quot;, {}) or {}</span>
+<span id="L108"></span>
+<span id="L109">        mode = str(log_cfg.get(&quot;mode&quot;, &quot;normal&quot;)).lower()</span>
+<span id="L110">        debug = (mode == &quot;debug&quot;)</span>
+<span id="L111"></span>
+<span id="L112">        seed = run_cfg.get(&quot;seed&quot;)</span>
+<span id="L113">        if seed is not None:</span>
+<span id="L114">            seed = int(seed)</span>
+<span id="L115">            random.seed(seed)</span>
+<span id="L116">            np.random.seed(seed)</span>
+<span id="L117"></span>
+<span id="L118">        t0 = time.time()</span>
+<span id="L119"></span>
+<span id="L120">        # ---- load tiling</span>
+<span id="L121">        with open(self.input_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</span>
+<span id="L122">            tiling = json.load(f)</span>
+<span id="L123"></span>
+<span id="L124">        # stamp run_id from configuration (NO timestamps)</span>
+<span id="L125">        tiling.setdefault(&quot;metadata&quot;, {})</span>
+<span id="L126">        tiling[&quot;metadata&quot;][&quot;run_id&quot;] = self.run_name</span>
+<span id="L127"></span>
+<span id="L128"></span>
+<span id="L129">        total_tiles = len(tiling.get(&quot;tiles&quot;, []))</span>
+<span id="L130">        obstacle_meta = tiling.get(&quot;obstacle_metadata&quot;) or {}</span>
+<span id="L131">        obstacle_mode = str(obs_cfg.get(&quot;mode&quot;, obstacle_meta.get(&quot;type&quot;, &quot;pores&quot;))).lower()</span>
+<span id="L132">        if obstacle_mode == &quot;pores&quot;:</span>
+<span id="L133">            obstacle_mode = &quot;pores&quot;</span>
+<span id="L134">        if obstacle_mode == &quot;fixed_defects&quot;:</span>
+<span id="L135">            obstacle_mode = &quot;fixed_defects&quot;</span>
+<span id="L136"></span>
+<span id="L137"># ---- engines (load phase2 energy config so phason/strain is enabled)</span>
+<span id="L138">        if self.energy_model is None:</span>
+<span id="L139">            energy_cfg = self.cfg.get(&quot;energy&quot;, {}) or {}</span>
+<span id="L140">            energy_config_path = str(energy_cfg.get(&quot;config_path&quot;, &quot;configs/phase2_experiments.toml&quot;))</span>
+<span id="L141"></span>
+<span id="L142">            # IMPORTANT: we want phason strain to exist; fail fast if config is missing.</span>
+<span id="L143">            cfg_mgr = ConfigManager(energy_config_path)</span>
+<span id="L144">            self.energy_model = WidomInspiredEnergy.from_config(cfg_mgr)</span>
+<span id="L145"></span>
+<span id="L146">        </span>
+<span id="L147"></span>
+<span id="L148"></span>
+<span id="L149">        if self.flip_engine is None:</span>
+<span id="L150">            classifier = CombinatorialVertexClassifier()</span>
+<span id="L151">            self.flip_engine = FlipEngine(classifier, self.energy_model, verbose=debug)</span>
+<span id="L152"></span>
+<span id="L153">        if self.mc_engine is None:</span>
+<span id="L154">            mc_conf = {</span>
+<span id="L155">                &quot;verbosity&quot;: 2 if debug else 1,</span>
+<span id="L156">                &quot;trace_every&quot;: int(log_cfg.get(&quot;trace_every&quot;, 50)),</span>
+<span id="L157">                &quot;neighborhood_radius&quot;: int(ann_cfg.get(&quot;neighborhood_radius&quot;, 3)),</span>
+<span id="L158">            }</span>
+<span id="L159">            self.mc_engine = MonteCarloEngine(</span>
+<span id="L160">                temperature=float(ann_cfg.get(&quot;initial_T&quot;, 0.3)),</span>
+<span id="L161">                energy_model=self.energy_model,</span>
+<span id="L162">                flip_engine=self.flip_engine,</span>
+<span id="L163">                config=mc_conf,</span>
+<span id="L164">            )</span>
+<span id="L165"></span>
+<span id="L166">        # ---- regions</span>
+<span id="L167">        inner = float(reg_cfg.get(&quot;annulus_inner&quot;, 2.0))</span>
+<span id="L168">        outer = float(reg_cfg.get(&quot;annulus_outer&quot;, 16.0))</span>
+<span id="L169">        relative = bool(reg_cfg.get(&quot;relative_to_obstacle_radius&quot;, True))</span>
+<span id="L170">        fixed_k = int(reg_cfg.get(&quot;fixed_k&quot;, 2))</span>
+<span id="L171"></span>
+<span id="L172">        measurement_ids = select_measurement_tiles(</span>
+<span id="L173">            tiling, mode=obstacle_mode, inner=inner, outer=outer,</span>
+<span id="L174">            relative_to_radius=relative, fixed_k=fixed_k</span>
+<span id="L175">        )</span>
+<span id="L176"></span>
+<span id="L177">        active_buffer = float(reg_cfg.get(&quot;active_buffer&quot;, 6.0))</span>
+<span id="L178">        fixed_active_k = int(reg_cfg.get(&quot;fixed_active_k&quot;, 3))</span>
+<span id="L179">        active_ids = select_active_tiles(</span>
+<span id="L180">            tiling, mode=obstacle_mode, measurement_ids=measurement_ids,</span>
+<span id="L181">            active_buffer=active_buffer, fixed_active_k=fixed_active_k</span>
+<span id="L182">        )</span>
+<span id="L183"></span>
+<span id="L184">        if not measurement_ids:</span>
+<span id="L185">            raise ValueError(</span>
+<span id="L186">                f&quot;Empty measurement region (mode={obstacle_mode}). &quot;</span>
+<span id="L187">                &quot;Check obstacle_metadata (pores) or immobile tiles (fixed_defects).&quot;</span>
+<span id="L188">            )</span>
+<span id="L189"></span>
+<span id="L190">        if not active_ids:</span>
+<span id="L191">            raise ValueError(</span>
+<span id="L192">                f&quot;Empty active region (mode={obstacle_mode}). &quot;</span>
+<span id="L193">                &quot;MC would run with no flippable tiles.&quot;</span>
+<span id="L194">            )</span>
+<span id="L195"></span>
+<span id="L196">        _apply_flippable_mask(tiling, active_ids)</span>
+<span id="L197"></span>
+<span id="L198">        # ---- output</span>
+<span id="L199">        run_dir = Path(self.output_dir) / self.run_name</span>
+<span id="L200">        _ensure_dir(run_dir)</span>
+<span id="L201"></span>
+<span id="L202">        # Overwrite by default (matches current workflow); set run.overwrite = false to keep history.</span>
+<span id="L203">        overwrite = bool(run_cfg.get(&quot;overwrite&quot;, True))</span>
+<span id="L204">        if overwrite:</span>
+<span id="L205">            _clear_run_dir_outputs(run_dir)</span>
+<span id="L206"></span>
+<span id="L207">        snapshotter = Snapshotter(run_dir)</span>
+<span id="L208">        metrics = RunMetrics()</span>
+<span id="L209"></span>
+<span id="L210"></span>
+<span id="L211">        defect_threshold = float(def_cfg.get(&quot;threshold&quot;, 1.5))</span>
+<span id="L212"></span>
+<span id="L213">        # Optional: auto-calibrate if defect_cfg.auto_threshold = true</span>
+<span id="L214">        if bool(def_cfg.get(&quot;auto_threshold&quot;, True)):</span>
+<span id="L215">            vals = []</span>
+<span id="L216">            tiles = tiling[&quot;tiles&quot;]</span>
+<span id="L217">            for tid in measurement_ids:</span>
+<span id="L218">                t = tiles[tid]</span>
+<span id="L219">                if t.get(&quot;removed&quot;) or t.get(&quot;immobile&quot;):</span>
+<span id="L220">                    continue</span>
+<span id="L221">                e = t.get(&quot;local_energy&quot;)</span>
+<span id="L222">                if e is not None:</span>
+<span id="L223">                    vals.append(float(e))</span>
+<span id="L224">            if vals:</span>
+<span id="L225">                vals_sorted = sorted(vals)</span>
+<span id="L226">                p999 = vals_sorted[int(0.999 * (len(vals_sorted)-1))]</span>
+<span id="L227">                mean = sum(vals)/len(vals)</span>
+<span id="L228">                # choose conservative threshold above baseline tail</span>
+<span id="L229">                defect_threshold = max(p999 * 1.5, mean * 2.5)</span>
+<span id="L230"></span>
+<span id="L231">        # baseline init (fills local_energy)</span>
+<span id="L232">        self.energy_model.update_tiling_energy(tiling)</span>
+<span id="L233">        self.mc_engine.initialize_energy(tiling)</span>
+<span id="L234"></span>
+<span id="L235">        baseline_energy = float(self.mc_engine.current_energy)</span>
+<span id="L236">        if debug:</span>
+<span id="L237">            print(</span>
+<span id="L238">                f&quot;[DEFECT_COUNT] PRE tag=baseline step=0 &quot;</span>
+<span id="L239">                f&quot;measurement={len(measurement_ids)} threshold={defect_threshold}&quot;,</span>
+<span id="L240">                flush=True,</span>
+<span id="L241">            )</span>
+<span id="L242"></span>
+<span id="L243">        baseline_defects = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L244"></span>
+<span id="L245">        def _p(msg: str) -&gt; None:</span>
+<span id="L246">            print(msg, flush=True)</span>
+<span id="L247"></span>
+<span id="L248">        ########## print debug info</span>
+<span id="L249">        def _dbg_before_defect_count(tag: str, step: int, T: float) -&gt; None:</span>
+<span id="L250">            # Print context RIGHT BEFORE calling count_defects_fast(...)</span>
+<span id="L251">            if not debug:</span>
+<span id="L252">                return</span>
+<span id="L253">            tiles = tiling[&quot;tiles&quot;]</span>
+<span id="L254">            missing = removed = immobile = 0</span>
+<span id="L255">            mn = float(&quot;inf&quot;)</span>
+<span id="L256">            mx = float(&quot;-inf&quot;)</span>
+<span id="L257"></span>
+<span id="L258">            for tid in measurement_ids:</span>
+<span id="L259">                t = tiles[tid]</span>
+<span id="L260">                if t.get(&quot;removed&quot;, False):</span>
+<span id="L261">                    removed += 1</span>
+<span id="L262">                if t.get(&quot;immobile&quot;, False):</span>
+<span id="L263">                    immobile += 1</span>
+<span id="L264"></span>
+<span id="L265">                e = t.get(&quot;local_energy&quot;, None)</span>
+<span id="L266">                if e is None:</span>
+<span id="L267">                    missing += 1</span>
+<span id="L268">                    continue</span>
+<span id="L269">                e = float(e)</span>
+<span id="L270">                if e &lt; mn:</span>
+<span id="L271">                    mn = e</span>
+<span id="L272">                if e &gt; mx:</span>
+<span id="L273">                    mx = e</span>
+<span id="L274"></span>
+<span id="L275">            if mn == float(&quot;inf&quot;):</span>
+<span id="L276">                mn = float(&quot;nan&quot;)</span>
+<span id="L277">                mx = float(&quot;nan&quot;)</span>
+<span id="L278"></span>
+<span id="L279"></span>
+<span id="L280">            _p(</span>
+<span id="L281">                f&quot;[DEFECT_COUNT] PRE tag={tag} step={step} T={T} &quot;</span>
+<span id="L282">                f&quot;measurement={len(measurement_ids)} removed={removed} immobile={immobile} &quot;</span>
+<span id="L283">                f&quot;missing_local={missing} min_local={mn:.6g} max_local={mx:.6g} &quot;</span>
+<span id="L284">                f&quot;threshold={defect_threshold}&quot;</span>
+<span id="L285">            )</span>
+<span id="L286">        ##########</span>
+<span id="L287"></span>
+<span id="L288">        _p(&quot;=&quot; * 79)</span>
+<span id="L289">        _p(&quot;OBSTACLE HEALING EXPERIMENT - START&quot;)</span>
+<span id="L290">        _p(&quot;=&quot; * 79)</span>
+<span id="L291">        _p(f&quot;Input: {self.input_path}&quot;)</span>
+<span id="L292">        _p(f&quot;Run dir: {run_dir}&quot;)</span>
+<span id="L293">        _p(f&quot;Tiles: total={total_tiles} measurement={len(measurement_ids)} active={len(active_ids)}&quot;)</span>
+<span id="L294">        _p(f&quot;Obstacle mode: {obstacle_mode}  meta_type={obstacle_meta.get(&#x27;type&#x27;,&#x27;&#x27;)} density={obstacle_meta.get(&#x27;density&#x27;,&#x27;&#x27;)}&quot;)</span>
+<span id="L295">        _p(f&quot;Defect threshold: local_energy &gt; {defect_threshold}&quot;)</span>
+<span id="L296">        _p(&quot;-&quot; * 79)</span>
+<span id="L297"></span>
+<span id="L298"></span>
+<span id="L299">        # ############ print debug info </span>
+<span id="L300">        # missing = self._count_missing_local_energy(tiling, measurement_ids)</span>
+<span id="L301">        # if self.verbosity &gt;= 2 and missing:</span>
+<span id="L302">        #     print(f&quot;[DEFECT-WARN] step={global_step} missing_local_energy_in_measurement={missing}&quot;, flush=True)</span>
+<span id="L303">        # ############</span>
+<span id="L304">        </span>
+<span id="L305">        </span>
+<span id="L306">        snapshotter.save_snapshot(</span>
+<span id="L307">            tiling=tiling, step=0, label=&quot;baseline&quot;,</span>
+<span id="L308">            temperature=float(ann_cfg.get(&quot;initial_T&quot;, 0.0)),</span>
+<span id="L309">            metrics={&quot;energy&quot;: baseline_energy, &quot;defects&quot;: baseline_defects},</span>
+<span id="L310">        )</span>
+<span id="L311">        _p(f&quot;BASELINE: E={baseline_energy:.6f} defects={baseline_defects}/{len(measurement_ids)}&quot;)</span>
+<span id="L312"></span>
+<span id="L313">        # ---- damage (publication-meaningful: still MC dynamics, just at high T)</span>
+<span id="L314">        damage_enabled = bool(dmg_cfg.get(&quot;enabled&quot;, True))</span>
+<span id="L315">        target_additional = int(dmg_cfg.get(&quot;target_defects&quot;, 15))  # additional defects above baseline</span>
+<span id="L316">        damage_T = float(dmg_cfg.get(&quot;temperature&quot;, 5.0))</span>
+<span id="L317">        damage_max_steps = int(dmg_cfg.get(&quot;max_steps&quot;, 5000))</span>
+<span id="L318">        damage_check_every = int(dmg_cfg.get(&quot;check_every&quot;, 200))</span>
+<span id="L319">        damage_print_every = int(dmg_cfg.get(&quot;print_every&quot;, 200))</span>
+<span id="L320"></span>
+<span id="L321"></span>
+<span id="L322">        ############ print debug info </span>
+<span id="L323">        # missing = self._count_missing_local_energy(tiling, measurement_ids)</span>
+<span id="L324">        # if self.verbosity &gt;= 2 and missing:</span>
+<span id="L325">        #     print(f&quot;[DEFECT-WARN] step={global_step} missing_local_energy_in_measurement={missing}&quot;, flush=True)</span>
+<span id="L326">        # ############</span>
+<span id="L327">        </span>
+<span id="L328">        damaged_energy = baseline_energy</span>
+<span id="L329">        damaged_defects = baseline_defects</span>
+<span id="L330">        damage_steps = 0</span>
+<span id="L331"></span>
+<span id="L332">        if damage_enabled and target_additional &gt; 0:</span>
+<span id="L333">            _p(&quot;-&quot; * 79)</span>
+<span id="L334">            _p(&quot;DAMAGE PHASE&quot;)</span>
+<span id="L335">            _p(&quot;-&quot; * 79)</span>
+<span id="L336">            _p(f&quot;Target additional defects: +{target_additional} (above baseline {baseline_defects})&quot;)</span>
+<span id="L337">            _p(f&quot;Heating at T={damage_T} (max_steps={damage_max_steps}, check_every={damage_check_every})&quot;)</span>
+<span id="L338"></span>
+<span id="L339">            last_print = 0</span>
+<span id="L340"></span>
+<span id="L341">            def log_cb(**kw):</span>
+<span id="L342">                nonlocal last_print</span>
+<span id="L343">                steps = kw.get(&quot;steps&quot;, 0)</span>
+<span id="L344">                defects_now = kw.get(&quot;defects&quot;, 0)</span>
+<span id="L345">                target_total = kw.get(&quot;target&quot;, 0)</span>
+<span id="L346">                if steps - last_print &gt;= damage_print_every or defects_now &gt;= target_total or steps == damage_max_steps:</span>
+<span id="L347">                    _p(f&quot;  damage step {steps:5d}: defects={defects_now}/{len(measurement_ids)} target={target_total}&quot;)</span>
+<span id="L348">                    last_print = steps</span>
+<span id="L349"></span>
+<span id="L350">            _target_total, damaged_defects, damage_steps = damage_by_heating(</span>
+<span id="L351">                tiling,</span>
+<span id="L352">                mc_engine=self.mc_engine,</span>
+<span id="L353">                measurement_ids=measurement_ids,</span>
+<span id="L354">                defect_threshold=defect_threshold,</span>
+<span id="L355">                baseline_defects=baseline_defects,</span>
+<span id="L356">                target_additional_defects=target_additional,</span>
+<span id="L357">                max_steps=damage_max_steps,</span>
+<span id="L358">                temperature=damage_T,</span>
+<span id="L359">                check_every=damage_check_every,</span>
+<span id="L360">                log_cb=log_cb,</span>
+<span id="L361">            )</span>
+<span id="L362"></span>
+<span id="L363">            # refresh local_energy for snapshot correctness</span>
+<span id="L364">            self.energy_model.update_tiling_energy(tiling)</span>
+<span id="L365">            self.mc_engine.initialize_energy(tiling)   # re-sync after full recompute</span>
+<span id="L366"></span>
+<span id="L367">            # ############ print debug info </span>
+<span id="L368">            # missing = self._count_missing_local_energy(tiling, measurement_ids)</span>
+<span id="L369">            # if self.verbosity &gt;= 2 and missing:</span>
+<span id="L370">            #     print(f&quot;[DEFECT-WARN] step={global_step} missing_local_energy_in_measurement={missing}&quot;, flush=True)</span>
+<span id="L371">            # ############</span>
+<span id="L372"></span>
+<span id="L373"></span>
+<span id="L374">            damaged_energy = float(self.mc_engine.current_energy)</span>
+<span id="L375"></span>
+<span id="L376">            </span>
+<span id="L377">            # Recompute defects AFTER the refresh so the scalar matches the saved tile energies</span>
+<span id="L378">            self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L379"></span>
+<span id="L380">            ##### print debug info</span>
+<span id="L381"></span>
+<span id="L382">            _dbg_before_defect_count(&quot;after_damage&quot;, damage_steps, float(damage_T))</span>
+<span id="L383">            damaged_defects = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L384">            ############</span>
+<span id="L385"></span>
+<span id="L386">            # ############ print debug info </span>
+<span id="L387">            # missing = self._count_missing_local_energy(tiling, measurement_ids)</span>
+<span id="L388">            # if self.verbosity &gt;= 2 and missing:</span>
+<span id="L389">            #     print(f&quot;[DEFECT-WARN] step={global_step} missing_local_energy_in_measurement={missing}&quot;, flush=True)</span>
+<span id="L390">            # ############</span>
+<span id="L391"></span>
+<span id="L392">            snapshotter.save_snapshot(</span>
+<span id="L393">                tiling=tiling, step=damage_steps, label=&quot;damaged&quot;, temperature=damage_T,</span>
+<span id="L394">                metrics={&quot;energy&quot;: damaged_energy, &quot;defects&quot;: damaged_defects, &quot;damage_steps&quot;: damage_steps},</span>
+<span id="L395">            )</span>
+<span id="L396"></span>
+<span id="L397"></span>
+<span id="L398">            _p(f&quot;DAMAGE DONE: defects={damaged_defects}/{len(measurement_ids)} steps={damage_steps}&quot;)</span>
+<span id="L399"></span>
+<span id="L400">        # ---- annealing / healing</span>
+<span id="L401">        _p(&quot;-&quot; * 79)</span>
+<span id="L402">        _p(&quot;HEALING PHASE&quot;)</span>
+<span id="L403">        _p(&quot;-&quot; * 79)</span>
+<span id="L404"></span>
+<span id="L405">        stages = parse_anneal_schedule(ann_cfg)</span>
+<span id="L406">        metrics_every = int(ann_cfg.get(&quot;metrics_every&quot;, 10))</span>
+<span id="L407">        snapshot_every = int(ann_cfg.get(&quot;snapshot_every&quot;, 50))</span>
+<span id="L408">        verify_every = int(ann_cfg.get(&quot;verify_every&quot;, 50))</span>
+<span id="L409">        print_every = int(log_cfg.get(&quot;print_every&quot;, 50))</span>
+<span id="L410"></span>
+<span id="L411">        global_step = damage_steps</span>
+<span id="L412">        drift_max = 0.0</span>
+<span id="L413"></span>
+<span id="L414">        for si, (T, steps_in_stage, name) in enumerate(stages, start=1):</span>
+<span id="L415">            metrics.add_stage_transition(step=global_step, T=T, name=name, steps_in_stage=steps_in_stage)</span>
+<span id="L416">            self.mc_engine.temperature = float(T)</span>
+<span id="L417"></span>
+<span id="L418">            self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L419">            ############ print debug info</span>
+<span id="L420">            _dbg_before_defect_count(f&quot;stage{si}_start&quot;, global_step, float(T))</span>
+<span id="L421">            #############</span>
+<span id="L422">            stage_start_defects = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L423">            stage_start_energy = float(self.mc_engine.current_energy)</span>
+<span id="L424"></span>
+<span id="L425">            acc_accepted = 0</span>
+<span id="L426">            acc_proposed = 0</span>
+<span id="L427"></span>
+<span id="L428">            _p(f&quot;Stage {si}/{len(stages)}: {name}  T={T}  steps={steps_in_stage}&quot;)</span>
+<span id="L429"></span>
+<span id="L430">            for k in range(1, steps_in_stage + 1):</span>
+<span id="L431">                accepted, _dE = self.mc_engine.run_step(tiling, debug_mode=False)</span>
+<span id="L432">                acc_proposed += 1</span>
+<span id="L433">                if accepted:</span>
+<span id="L434">                    acc_accepted += 1</span>
+<span id="L435">                global_step += 1</span>
+<span id="L436"></span>
+<span id="L437">                drift = 0.0</span>
+<span id="L438">                if global_step % max(1, verify_every) == 0:</span>
+<span id="L439">                    drift = float(self.mc_engine._verify_energy_consistency(tiling, message=f&quot;step {global_step}&quot;))</span>
+<span id="L440">                    drift_max = max(drift_max, abs(drift))</span>
+<span id="L441"></span>
+<span id="L442">                if global_step % metrics_every == 0 or (k == steps_in_stage):</span>
+<span id="L443">                    E = float(self.mc_engine.current_energy)</span>
+<span id="L444">                    self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L445">                    </span>
+<span id="L446">                    ############ print debug info</span>
+<span id="L447">                    _dbg_before_defect_count(f&quot;stage{si}_metrics&quot;, global_step, float(T))</span>
+<span id="L448">                    #########</span>
+<span id="L449">                    dcount = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L450">                    density = dcount / max(1, len(measurement_ids))</span>
+<span id="L451">                    acc_rate = (acc_accepted / max(1, acc_proposed))</span>
+<span id="L452">                    metrics.record(</span>
+<span id="L453">                        step=global_step, T=T, energy=E,</span>
+<span id="L454">                        defects=dcount, defect_density=density,</span>
+<span id="L455">                        acceptance_rate=acc_rate, energy_drift=drift</span>
+<span id="L456">                    )</span>
+<span id="L457">                </span>
+<span id="L458"></span>
+<span id="L459">                # ---- periodic snapshots (drives movie frames)</span>
+<span id="L460">                if snapshot_every &gt; 0 and (global_step % snapshot_every == 0):</span>
+<span id="L461">                    # ensure snapshot contains fresh energies for measurement region</span>
+<span id="L462">                    self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L463">                    snap_defects = count_defects_fast(</span>
+<span id="L464">                        tiling, measurement_ids, defect_threshold=defect_threshold</span>
+<span id="L465">                    )</span>
+<span id="L466"></span>
+<span id="L467">                    snapshotter.save_snapshot(</span>
+<span id="L468">                        tiling=tiling,</span>
+<span id="L469">                        step=global_step,</span>
+<span id="L470">                        label=&quot;healing&quot;,</span>
+<span id="L471">                        temperature=T,</span>
+<span id="L472">                        metrics={</span>
+<span id="L473">                            &quot;energy&quot;: float(self.mc_engine.current_energy),</span>
+<span id="L474">                            &quot;defects&quot;: int(snap_defects),</span>
+<span id="L475">                            &quot;acceptance_rate&quot;: float(acc_accepted / max(1, acc_proposed)),</span>
+<span id="L476">                            &quot;energy_drift&quot;: float(drift),</span>
+<span id="L477">                            &quot;stage_index&quot;: si,</span>
+<span id="L478">                            &quot;stage_name&quot;: name,</span>
+<span id="L479">                        },</span>
+<span id="L480">                    )</span>
+<span id="L481"></span>
+<span id="L482"></span>
+<span id="L483">                if (global_step % print_every == 0) and (not debug) and metrics.steps:</span>
+<span id="L484">                    i = len(metrics.steps) - 1</span>
+<span id="L485">                    _p(</span>
+<span id="L486">                        f&quot;  step {global_step:5d}: &quot;</span>
+<span id="L487">                        f&quot;E={metrics.energies[i]:.3f} defects={metrics.defects[i]} &quot;</span>
+<span id="L488">                        f&quot;acc={metrics.acceptance_rates[i]*100:.1f}% drift={metrics.energy_drifts[i]:.2e}&quot;</span>
+<span id="L489">                    )</span>
+<span id="L490"></span>
+<span id="L491"></span>
+<span id="L492">            self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L493">            ############ print debug info</span>
+<span id="L494">            _dbg_before_defect_count(f&quot;stage{si}_end&quot;, global_step, float(T))</span>
+<span id="L495">            #############</span>
+<span id="L496">            stage_end_defects = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L497">            stage_end_energy = float(self.mc_engine.current_energy)</span>
+<span id="L498">            _p(</span>
+<span id="L499">                f&quot;  stage summary: defects {stage_start_defects}→{stage_end_defects} &quot;</span>
+<span id="L500">                f&quot;(Δ={stage_end_defects - stage_start_defects:+d})  &quot;</span>
+<span id="L501">                f&quot;E {stage_start_energy:.3f}→{stage_end_energy:.3f}  drift_max={drift_max:.2e}&quot;</span>
+<span id="L502">            )</span>
+<span id="L503"></span>
+<span id="L504">        self.mc_engine._compute_region_energy_fresh(list(measurement_ids), tiling, extra_ring=1)</span>
+<span id="L505">        </span>
+<span id="L506">        ########## print debug info</span>
+<span id="L507">        _dbg_before_defect_count(&quot;final&quot;, global_step, float(T))</span>
+<span id="L508">        ###########</span>
+<span id="L509">        final_defects = count_defects_fast(tiling, measurement_ids, defect_threshold=defect_threshold)</span>
+<span id="L510">        final_energy = float(self.mc_engine.current_energy)</span>
+<span id="L511"></span>
+<span id="L512">        snapshotter.save_snapshot(</span>
+<span id="L513">            tiling=tiling, step=global_step, label=&quot;final&quot;, temperature=float(stages[-1][0]),</span>
+<span id="L514">            metrics={&quot;energy&quot;: final_energy, &quot;defects&quot;: final_defects}</span>
+<span id="L515">        )</span>
+<span id="L516"></span>
+<span id="L517"></span>
+<span id="L518">        # ############ print debug info </span>
+<span id="L519">        # missing = self._count_missing_local_energy(tiling, measurement_ids)</span>
+<span id="L520">        # if self.verbosity &gt;= 2 and missing:</span>
+<span id="L521">        #     print(f&quot;[DEFECT-WARN] step={global_step} missing_local_energy_in_measurement={missing}&quot;, flush=True)</span>
+<span id="L522">        # ############</span>
+<span id="L523">        </span>
+<span id="L524">        metrics.finalize_summary(</span>
+<span id="L525">            baseline_defects=baseline_defects,</span>
+<span id="L526">            damaged_defects=damaged_defects,</span>
+<span id="L527">            final_defects=final_defects,</span>
+<span id="L528">            baseline_energy=baseline_energy,</span>
+<span id="L529">            damaged_energy=damaged_energy,</span>
+<span id="L530">            final_energy=final_energy,</span>
+<span id="L531">            drift_max=drift_max,</span>
+<span id="L532">            measurement_tiles=len(measurement_ids),</span>
+<span id="L533">            total_mc_steps=global_step,</span>
+<span id="L534">            damage_steps=damage_steps,</span>
+<span id="L535">        )</span>
+<span id="L536">        if seed is not None:</span>
+<span id="L537">            metrics.summary[&quot;seed&quot;] = seed</span>
+<span id="L538"></span>
+<span id="L539">        with open(run_dir / &quot;run_metrics.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</span>
+<span id="L540">            json.dump(metrics.to_dict(), f, ensure_ascii=False, indent=2)</span>
+<span id="L541">        snapshotter.write_index()</span>
+<span id="L542"></span>
+<span id="L543">        dt = time.time() - t0</span>
+<span id="L544">        _p(&quot;-&quot; * 79)</span>
+<span id="L545">        _p(&quot;EXPERIMENT COMPLETE&quot;)</span>
+<span id="L546">        _p(f&quot;Elapsed: {dt:.2f} s   MC steps: {global_step}&quot;)</span>
+<span id="L547">        _p(f&quot;Defects: {damaged_defects} → {final_defects}  efficiency={metrics.summary.get(&#x27;healing_efficiency&#x27;,0.0):.3f}&quot;)</span>
+<span id="L548">        _p(f&quot;Energy:  {damaged_energy:.3f} → {final_energy:.3f}  ΔE={damaged_energy - final_energy:.3f}&quot;)</span>
+<span id="L549">        _p(f&quot;Energy drift max: {drift_max:.2e}&quot;)</span>
+<span id="L550">        _p(&quot;=&quot; * 79)</span>
+<span id="L551"></span>
+<span id="L552">        return {</span>
+<span id="L553">            &quot;run_dir&quot;: str(run_dir),</span>
+<span id="L554">            &quot;metrics_file&quot;: str(run_dir / &quot;run_metrics.json&quot;),</span>
+<span id="L555">            &quot;snapshot_index&quot;: str(run_dir / &quot;snapshot_index.json&quot;),</span>
+<span id="L556">            &quot;summary&quot;: metrics.summary,</span>
+<span id="L557">        }</span></pre>

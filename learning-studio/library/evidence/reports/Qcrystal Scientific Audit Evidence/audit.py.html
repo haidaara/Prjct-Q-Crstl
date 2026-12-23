@@ -1,0 +1,372 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>audit.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../index.html">Field Studio</a><h1>audit.py</h1><pre><span id="L1">&quot;&quot;&quot;Read-only checks of Qcrystal and reanalysis of the saved three-seed pilot.</span>
+<span id="L2"></span>
+<span id="L3">Run from the Qcrystal-Verification directory with the project Python environment.</span>
+<span id="L4">Only this evidence directory and tool-created temporary files receive writes.</span>
+<span id="L5">&quot;&quot;&quot;</span>
+<span id="L6"></span>
+<span id="L7">from collections import Counter</span>
+<span id="L8">from contextlib import redirect_stdout</span>
+<span id="L9">from copy import deepcopy</span>
+<span id="L10">from hashlib import sha256</span>
+<span id="L11">from io import StringIO</span>
+<span id="L12">import json</span>
+<span id="L13">import math</span>
+<span id="L14">from pathlib import Path</span>
+<span id="L15">from random import Random</span>
+<span id="L16">from statistics import fmean, stdev</span>
+<span id="L17">import sys</span>
+<span id="L18">from tempfile import TemporaryDirectory</span>
+<span id="L19"></span>
+<span id="L20">import numpy as np</span>
+<span id="L21">import tomllib</span>
+<span id="L22">from unittest.mock import patch</span>
+<span id="L23"></span>
+<span id="L24"></span>
+<span id="L25">ROOT = Path.cwd()</span>
+<span id="L26">EVIDENCE = Path(__file__).resolve().parent</span>
+<span id="L27">sys.path.insert(0, str(ROOT))</span>
+<span id="L28"></span>
+<span id="L29">from src.obstacle.obstacle_creator import ObstacleCreator, ObstacleSpec</span>
+<span id="L30">from src.obstacle_healing import experiment</span>
+<span id="L31">from src.obstacle_healing.regions import select_active_tiles, select_measurement_tiles</span>
+<span id="L32">from src.simulation.mc_engine import MonteCarloEngine</span>
+<span id="L33">from src.tilings.penrose_lift import lattice_corners, read_tile_lift, vertex_key</span>
+<span id="L34">from src.utils.config import ConfigManager</span>
+<span id="L35">from src.utils.energy_utils import compute_total_energy_fresh</span>
+<span id="L36">from src.utils.script_utils import setup_simulation_components</span>
+<span id="L37"></span>
+<span id="L38"></span>
+<span id="L39">SAMPLES = ROOT / &quot;data/sample_example&quot;</span>
+<span id="L40">SAVED = ROOT / &quot;data/verification&quot;</span>
+<span id="L41">CLEAN = SAMPLES / &quot;processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L42">PORES = SAMPLES / &quot;obstacles/pores_density_0.1.json&quot;</span>
+<span id="L43">FIXED = SAMPLES / &quot;obstacles/fixed_defects_density_0.1.json&quot;</span>
+<span id="L44">PHASE = ROOT / &quot;configs/phase2_experiments.toml&quot;</span>
+<span id="L45">HEALING = ROOT / &quot;configs/obstacle_healing.toml&quot;</span>
+<span id="L46"></span>
+<span id="L47"></span>
+<span id="L48">def load(path):</span>
+<span id="L49">    return json.loads(path.read_bytes())</span>
+<span id="L50"></span>
+<span id="L51"></span>
+<span id="L52">def check_progress(name, outcome):</span>
+<span id="L53">    print(f&quot;{name}: {json.dumps(outcome)}&quot;, flush=True)</span>
+<span id="L54">    return outcome</span>
+<span id="L55"></span>
+<span id="L56"></span>
+<span id="L57">def source_fingerprint():</span>
+<span id="L58">    filenames = sorted(</span>
+<span id="L59">        path for directory in (&quot;src&quot;, &quot;scripts&quot;, &quot;configs&quot;)</span>
+<span id="L60">        for path in Path(directory).rglob(&quot;*&quot;)</span>
+<span id="L61">        if path.is_file() and &quot;__pycache__&quot; not in path.parts</span>
+<span id="L62">    )</span>
+<span id="L63">    digest = sha256()</span>
+<span id="L64">    for path in filenames:</span>
+<span id="L65">        digest.update(path.as_posix().encode())</span>
+<span id="L66">        digest.update(sha256(path.read_bytes()).digest())</span>
+<span id="L67">    return {&quot;files&quot;: len(filenames), &quot;sha256&quot;: digest.hexdigest()}</span>
+<span id="L68"></span>
+<span id="L69"></span>
+<span id="L70">def intrinsic(tile):</span>
+<span id="L71">    return tuple(deepcopy(tile.get(k)) for k in (&quot;center&quot;, &quot;vertices&quot;, &quot;lattice_coords&quot;, &quot;strips&quot;, &quot;type&quot;))</span>
+<span id="L72"></span>
+<span id="L73"></span>
+<span id="L74">class TraceRandom(Random):</span>
+<span id="L75">    def __init__(self, seed):</span>
+<span id="L76">        super().__init__(seed)</span>
+<span id="L77">        self.moves = []</span>
+<span id="L78"></span>
+<span id="L79">    def choice(self, values):</span>
+<span id="L80">        value = super().choice(values)</span>
+<span id="L81">        self.moves.append(value)</span>
+<span id="L82">        return value</span>
+<span id="L83"></span>
+<span id="L84"></span>
+<span id="L85">def replay_with_verification(flag):</span>
+<span id="L86">    state = load(CLEAN)</span>
+<span id="L87">    _, model, flip = setup_simulation_components(str(PHASE))</span>
+<span id="L88">    rng = TraceRandom(123)</span>
+<span id="L89">    mc = MonteCarloEngine(0.6, model, flip, {</span>
+<span id="L90">        &quot;verify_energy&quot;: flag, &quot;verify_frequency&quot;: 1.0,</span>
+<span id="L91">    }, rng=rng)</span>
+<span id="L92">    mc.initialize_energy(state)</span>
+<span id="L93">    outcomes = [mc.run_step(state)[0] for _ in range(6)]</span>
+<span id="L94">    return {</span>
+<span id="L95">        &quot;moves&quot;: rng.moves, &quot;accepted&quot;: outcomes, &quot;final_energy&quot;: mc.current_energy,</span>
+<span id="L96">        &quot;verification_checks&quot;: len(mc.metrics[&quot;energy_drift_history&quot;]),</span>
+<span id="L97">    }</span>
+<span id="L98"></span>
+<span id="L99"></span>
+<span id="L100">def check_monte_carlo():</span>
+<span id="L101">    without = replay_with_verification(False)</span>
+<span id="L102">    with_checks = replay_with_verification(True)</span>
+<span id="L103">    assert without[&quot;moves&quot;][0] == with_checks[&quot;moves&quot;][0]</span>
+<span id="L104">    assert without[&quot;moves&quot;] != with_checks[&quot;moves&quot;]</span>
+<span id="L105"></span>
+<span id="L106">    state = load(CLEAN)</span>
+<span id="L107">    _, model, flip = setup_simulation_components(str(PHASE))</span>
+<span id="L108">    uphill = [3592, 3593, 4362]</span>
+<span id="L109">    initial = {i: intrinsic(state[&quot;tiles&quot;][i]) for i in uphill}</span>
+<span id="L110">    rng = Random(123)</span>
+<span id="L111">    mc = MonteCarloEngine(0.0, model, flip, rng=rng)</span>
+<span id="L112">    mc.initialize_energy(state)</span>
+<span id="L113">    assert uphill in flip.find_flippable_hexagons(state)</span>
+<span id="L114">    with patch.object(rng, &quot;choice&quot;, return_value=uphill):</span>
+<span id="L115">        try:</span>
+<span id="L116">            mc.run_step(state)</span>
+<span id="L117">        except ZeroDivisionError:</span>
+<span id="L118">            error = &quot;ZeroDivisionError&quot;</span>
+<span id="L119">        else:</span>
+<span id="L120">            raise AssertionError(&quot;The zero-temperature uphill test did not raise&quot;)</span>
+<span id="L121">    changed = [i for i in uphill if intrinsic(state[&quot;tiles&quot;][i]) != initial[i]]</span>
+<span id="L122">    tracked = mc.current_energy</span>
+<span id="L123">    fresh = compute_total_energy_fresh(model, state)</span>
+<span id="L124">    assert len(changed) == 3 and fresh &gt; tracked</span>
+<span id="L125">    return {</span>
+<span id="L126">        &quot;verification_off&quot;: without,</span>
+<span id="L127">        &quot;verification_on&quot;: with_checks,</span>
+<span id="L128">        &quot;zero_temperature&quot;: {</span>
+<span id="L129">            &quot;exception&quot;: error, &quot;changed_tiles&quot;: changed,</span>
+<span id="L130">            &quot;tracked_energy&quot;: tracked, &quot;fresh_energy&quot;: fresh, &quot;difference&quot;: fresh - tracked,</span>
+<span id="L131">        },</span>
+<span id="L132">    }</span>
+<span id="L133"></span>
+<span id="L134"></span>
+<span id="L135">def all_corners(state, calculator):</span>
+<span id="L136">    seen = {}</span>
+<span id="L137">    mismatches = 0</span>
+<span id="L138">    max_error = 0.0</span>
+<span id="L139">    for t in state[&quot;tiles&quot;]:</span>
+<span id="L140">        indices, families = read_tile_lift(t)</span>
+<span id="L141">        corners = lattice_corners(indices, families)</span>
+<span id="L142">        vertices = np.asarray(t[&quot;vertices&quot;])</span>
+<span id="L143">        projected = corners @ calculator.M_par.T + calculator.origin</span>
+<span id="L144">        distances = np.linalg.norm(vertices[:, None, :] - projected, axis=2)</span>
+<span id="L145">        nearest = distances.argmin(axis=1)</span>
+<span id="L146">        assert len(set(nearest)) == 4</span>
+<span id="L147">        max_error = max(max_error, float(np.max(distances[np.arange(4), nearest])))</span>
+<span id="L148">        for vertex, match in zip(vertices, nearest):</span>
+<span id="L149">            key = vertex_key(vertex)</span>
+<span id="L150">            lifted = tuple(int(i) for i in corners[match])</span>
+<span id="L151">            mismatches += int(seen.setdefault(key, lifted) != lifted)</span>
+<span id="L152">    return {</span>
+<span id="L153">        &quot;tiles&quot;: len(state[&quot;tiles&quot;]), &quot;unique_projected_vertices&quot;: len(seen),</span>
+<span id="L154">        &quot;contradictory_lift_assignments&quot;: mismatches, &quot;max_corner_residual&quot;: max_error,</span>
+<span id="L155">    }</span>
+<span id="L156"></span>
+<span id="L157"></span>
+<span id="L158">def check_lifts():</span>
+<span id="L159">    state = load(CLEAN)</span>
+<span id="L160">    _, model, _ = setup_simulation_components(str(PHASE))</span>
+<span id="L161">    calc = model.phason_calculator</span>
+<span id="L162">    i = next(i for i, t in enumerate(state[&quot;tiles&quot;]) if len(t[&quot;neighbors&quot;]) == 4 and not t[&quot;immobile&quot;])</span>
+<span id="L163">    before = calc.diagnostics_for_tile(i, state)</span>
+<span id="L164">    original_local = calc.compute_energy_for_tile(i, state)</span>
+<span id="L165">    altered = state[&quot;tiles&quot;][i]</span>
+<span id="L166">    altered[&quot;lattice_coords&quot;] = [value + 1 for value in altered[&quot;lattice_coords&quot;]]</span>
+<span id="L167">    for strip in altered[&quot;strips&quot;]:</span>
+<span id="L168">        strip[&quot;multiple&quot;] += 1</span>
+<span id="L169">    after = calc.diagnostics_for_tile(i, state)</span>
+<span id="L170">    with_cache = calc.compute_energy_for_tile(i, state)</span>
+<span id="L171">    calc.clear_cache()</span>
+<span id="L172">    fresh_local = calc.compute_energy_for_tile(i, state)</span>
+<span id="L173">    assert before[&quot;gauge_ok&quot;] and not after[&quot;gauge_ok&quot;]</span>
+<span id="L174">    assert after[&quot;reconstruction_error&quot;] &lt;= 1e-10 and fresh_local != original_local</span>
+<span id="L175"></span>
+<span id="L176">    corners = {&quot;reference&quot;: all_corners(load(CLEAN), calc)}</span>
+<span id="L177">    for name in (&quot;growth_clean&quot;, &quot;growth_pores&quot;, &quot;growth_fixed_defects&quot;):</span>
+<span id="L178">        corners[name] = all_corners(load(SAVED / &quot;growth/runs&quot; / name / f&quot;{name}_final.json&quot;), calc)</span>
+<span id="L179">    return {</span>
+<span id="L180">        &quot;shifted_tile&quot;: i, &quot;allowed_sums&quot;: calc.allowed_sums,</span>
+<span id="L181">        &quot;before_shift&quot;: before, &quot;after_shift&quot;: after,</span>
+<span id="L182">        &quot;projected_all_ones_norm&quot;: float(np.linalg.norm(calc.M_par @ np.ones(5))),</span>
+<span id="L183">        &quot;perpendicular_change_norm&quot;: float(np.linalg.norm(np.array(after[&quot;perp&quot;]) - before[&quot;perp&quot;])),</span>
+<span id="L184">        &quot;local_phason_energy_before&quot;: original_local, &quot;after_with_warm_cache&quot;: with_cache,</span>
+<span id="L185">        &quot;after_clearing_cache&quot;: fresh_local, &quot;shared_corner_checks&quot;: corners,</span>
+<span id="L186">    }</span>
+<span id="L187"></span>
+<span id="L188"></span>
+<span id="L189">def check_threshold():</span>
+<span id="L190">    template = load(FIXED)</span>
+<span id="L191">    cfg = tomllib.loads(HEALING.read_text(encoding=&quot;utf-8&quot;))</span>
+<span id="L192">    cfg[&quot;run&quot;][&quot;overwrite&quot;] = False</span>
+<span id="L193">    cfg[&quot;damage&quot;][&quot;enabled&quot;] = False</span>
+<span id="L194">    cfg[&quot;logging&quot;][&quot;mode&quot;] = &quot;normal&quot;</span>
+<span id="L195">    cfg[&quot;anneal&quot;].update(schedule=[{&quot;T&quot;: 0.6, &quot;steps&quot;: 1}], snapshot_every=0, verify_every=1)</span>
+<span id="L196">    actual_counter = experiment.count_defects_fast</span>
+<span id="L197">    outcomes = {}</span>
+<span id="L198">    with TemporaryDirectory(prefix=&quot;qcrystal-audit-&quot;) as temporary:</span>
+<span id="L199">        for label, scale in ((&quot;archived&quot;, 1.0), (&quot;scaled_cached_values&quot;, 0.01), (&quot;missing_cached_values&quot;, None)):</span>
+<span id="L200">            data = deepcopy(template)</span>
+<span id="L201">            for tile in data[&quot;tiles&quot;]:</span>
+<span id="L202">                if scale is None:</span>
+<span id="L203">                    tile.pop(&quot;local_energy&quot;, None)</span>
+<span id="L204">                elif &quot;local_energy&quot; in tile:</span>
+<span id="L205">                    tile[&quot;local_energy&quot;] *= scale</span>
+<span id="L206">            src = Path(temporary) / f&quot;{label}.json&quot;</span>
+<span id="L207">            src.write_text(json.dumps(data), encoding=&quot;utf-8&quot;)</span>
+<span id="L208">            thresholds = []</span>
+<span id="L209"></span>
+<span id="L210">            def capture(tiling, ids, *, defect_threshold):</span>
+<span id="L211">                thresholds.append(defect_threshold)</span>
+<span id="L212">                return actual_counter(tiling, ids, defect_threshold=defect_threshold)</span>
+<span id="L213"></span>
+<span id="L214">            with patch.object(experiment, &quot;count_defects_fast&quot;, side_effect=capture), redirect_stdout(StringIO()):</span>
+<span id="L215">                results = experiment.ObstacleHealingExperiment(str(src), temporary, label, cfg=cfg).run()[&quot;summary&quot;]</span>
+<span id="L216">            outcomes[label] = {</span>
+<span id="L217">                &quot;threshold&quot;: thresholds[0], &quot;baseline_energy&quot;: results[&quot;baseline_energy&quot;],</span>
+<span id="L218">                &quot;baseline_flags&quot;: results[&quot;baseline_defects&quot;], &quot;final_flags&quot;: results[&quot;final_defects&quot;],</span>
+<span id="L219">                &quot;measurement_sites&quot;: results[&quot;measurement_tiles&quot;],</span>
+<span id="L220">            }</span>
+<span id="L221">    assert len({row[&quot;baseline_energy&quot;] for row in outcomes.values()}) == 1</span>
+<span id="L222">    assert len({row[&quot;baseline_flags&quot;] for row in outcomes.values()}) &gt; 1</span>
+<span id="L223">    return outcomes</span>
+<span id="L224"></span>
+<span id="L225"></span>
+<span id="L226">def polygon_area(vertices):</span>
+<span id="L227">    return abs(math.fsum(</span>
+<span id="L228">        x1 * y2 - y1 * x2 for (x1, y1), (x2, y2) in zip(vertices, vertices[1:] + vertices[:1])</span>
+<span id="L229">    )) / 2</span>
+<span id="L230"></span>
+<span id="L231"></span>
+<span id="L232">def check_obstacles():</span>
+<span id="L233">    clean, pores, fixed = (load(path) for path in (CLEAN, PORES, FIXED))</span>
+<span id="L234">    settings = dict(inner=2, outer=16, relative_to_radius=True, fixed_k=2)</span>
+<span id="L235">    ids = select_measurement_tiles(clean, mode=&quot;fixed_defects&quot;, **settings)</span>
+<span id="L236">    active = select_active_tiles(clean, mode=&quot;fixed_defects&quot;, measurement_ids=ids, fixed_active_k=3)</span>
+<span id="L237">    assert not any(t.get(&quot;obstacle_type&quot;) == &quot;fixed_defect&quot; for t in clean[&quot;tiles&quot;]) and ids</span>
+<span id="L238">    creator = ObstacleCreator(ConfigManager(str(PHASE)))</span>
+<span id="L239">    with redirect_stdout(StringIO()):</span>
+<span id="L240">        zero_density = creator.create_obstacles(clean, ObstacleSpec(&quot;fixed_defects&quot;, [], [], 0))</span>
+<span id="L241">        no_mobile = deepcopy(clean)</span>
+<span id="L242">        for t in no_mobile[&quot;tiles&quot;]:</span>
+<span id="L243">            t[&quot;immobile&quot;] = True</span>
+<span id="L244">        try:</span>
+<span id="L245">            creator.create_obstacles(no_mobile, ObstacleSpec(&quot;fixed_defects&quot;, [], [], 0.1))</span>
+<span id="L246">        except ZeroDivisionError:</span>
+<span id="L247">            no_eligible = &quot;ZeroDivisionError&quot;</span>
+<span id="L248">        else:</span>
+<span id="L249">            raise AssertionError(&quot;The no-eligible-pins probe did not raise&quot;)</span>
+<span id="L250">    zero_pins = sum(t.get(&quot;obstacle_type&quot;) == &quot;fixed_defect&quot; for t in zero_density[&quot;tiles&quot;])</span>
+<span id="L251">    assert zero_pins == 1</span>
+<span id="L252"></span>
+<span id="L253">    _, model, _ = setup_simulation_components(str(PHASE))</span>
+<span id="L254">    model.compute_total_energy(clean)</span>
+<span id="L255">    interior = [t for t in clean[&quot;tiles&quot;] if len(t[&quot;neighbors&quot;]) == 4 and not t[&quot;immobile&quot;]]</span>
+<span id="L256">    degree_counts = Counter(len(t[&quot;neighbors&quot;]) for t in clean[&quot;tiles&quot;])</span>
+<span id="L257">    areas = [polygon_area(t[&quot;vertices&quot;]) for t in clean[&quot;tiles&quot;]]</span>
+<span id="L258">    added_fixed = [i for i, t in enumerate(fixed[&quot;tiles&quot;]) if t.get(&quot;obstacle_type&quot;) == &quot;fixed_defect&quot;]</span>
+<span id="L259">    removed = [i for i, t in enumerate(pores[&quot;tiles&quot;]) if t.get(&quot;removed&quot;)]</span>
+<span id="L260">    included = set(removed)</span>
+<span id="L261">    disks = list(zip(pores[&quot;obstacle_metadata&quot;][&quot;positions&quot;], pores[&quot;obstacle_metadata&quot;][&quot;radii&quot;]))</span>
+<span id="L262">    inside_centers = 0</span>
+<span id="L263">    inside_vertices = 0</span>
+<span id="L264">    for i, t in enumerate(pores[&quot;tiles&quot;]):</span>
+<span id="L265">        if i in included:</span>
+<span id="L266">            continue</span>
+<span id="L267">        inside_centers += any(math.dist(t[&quot;center&quot;], c) &lt; r - 1e-6 for c, r in disks)</span>
+<span id="L268">        inside_vertices += any(math.dist(v, c) &lt; r - 1e-6 for c, r in disks for v in t[&quot;vertices&quot;])</span>
+<span id="L269"></span>
+<span id="L270">    return {</span>
+<span id="L271">        &quot;clean_input_in_fixed_mode&quot;: {&quot;tagged_pins&quot;: 0, &quot;measured_sites&quot;: len(ids), &quot;mobile_sites&quot;: len(active)},</span>
+<span id="L272">        &quot;zero_requested_fixed_density&quot;: {&quot;realized_added_pins&quot;: zero_pins},</span>
+<span id="L273">        &quot;zero_eligible_fixed_sites&quot;: no_eligible,</span>
+<span id="L274">        &quot;bundled_pores&quot;: {</span>
+<span id="L275">            &quot;tile_count&quot;: len(removed), &quot;fraction_of_clean_eligible_sites&quot;: len(removed) / len(interior),</span>
+<span id="L276">            &quot;polygon_area_fraction&quot;: math.fsum(areas[i] for i in removed) / math.fsum(areas),</span>
+<span id="L277">            &quot;retained_centers_inside_nominal_disks&quot;: inside_centers,</span>
+<span id="L278">            &quot;retained_polygons_with_a_vertex_inside_nominal_disks&quot;: inside_vertices,</span>
+<span id="L279">        },</span>
+<span id="L280">        &quot;bundled_fixed&quot;: {</span>
+<span id="L281">            &quot;tile_count&quot;: len(added_fixed), &quot;fraction_of_clean_eligible_sites&quot;: len(added_fixed) / len(interior),</span>
+<span id="L282">        },</span>
+<span id="L283">        &quot;ideal_reference&quot;: {</span>
+<span id="L284">            &quot;tiles&quot;: len(clean[&quot;tiles&quot;]), &quot;mobile_four_neighbor_sites&quot;: len(interior),</span>
+<span id="L285">            &quot;degree_counts&quot;: dict(sorted(degree_counts.items())),</span>
+<span id="L286">            &quot;interior_geometry_classes&quot;: dict(Counter(t[&quot;vertex_class&quot;] for t in interior)),</span>
+<span id="L287">            &quot;interior_phason_min_mean_max&quot;: [</span>
+<span id="L288">                min(t[&quot;phason_energy&quot;] for t in interior), fmean(t[&quot;phason_energy&quot;] for t in interior),</span>
+<span id="L289">                max(t[&quot;phason_energy&quot;] for t in interior),</span>
+<span id="L290">            ],</span>
+<span id="L291">        },</span>
+<span id="L292">    }</span>
+<span id="L293"></span>
+<span id="L294"></span>
+<span id="L295">def reanalyze_pilot():</span>
+<span id="L296">    seeds = (123, 124, 125)</span>
+<span id="L297">    datasets = {s: load(SAVED / f&quot;healing-{s}.json&quot;) for s in seeds}</span>
+<span id="L298">    arms = []</span>
+<span id="L299">    for seed, dataset in datasets.items():</span>
+<span id="L300">        assert len(dataset[&quot;matched_interior_ids&quot;]) == 549</span>
+<span id="L301">        for case, by_heat in dataset[&quot;cases&quot;].items():</span>
+<span id="L302">            for heat, row in by_heat.items():</span>
+<span id="L303">                pre, post = (row[point][&quot;interior&quot;] for point in (&quot;after_preamble&quot;, &quot;final&quot;))</span>
+<span id="L304">                arms.append({</span>
+<span id="L305">                    &quot;seed&quot;: seed, &quot;obstacle&quot;: case, &quot;arm&quot;: heat,</span>
+<span id="L306">                    &quot;eligible_sites&quot;: row[&quot;active_tiles&quot;], &quot;pre_proposals&quot;: row[&quot;pre_proposals&quot;],</span>
+<span id="L307">                    &quot;pre_accepted&quot;: row[&quot;pre_accepted&quot;], &quot;pre_flags&quot;: pre[&quot;excess_flags&quot;],</span>
+<span id="L308">                    &quot;final_flags&quot;: post[&quot;excess_flags&quot;],</span>
+<span id="L309">                    &quot;flag_change&quot;: post[&quot;excess_flags&quot;] - pre[&quot;excess_flags&quot;],</span>
+<span id="L310">                    &quot;pre_mean_excess_bulk&quot;: pre[&quot;mean_excess_bulk&quot;],</span>
+<span id="L311">                    &quot;final_mean_excess_bulk&quot;: post[&quot;mean_excess_bulk&quot;],</span>
+<span id="L312">                    &quot;mean_bulk_change&quot;: post[&quot;mean_excess_bulk&quot;] - pre[&quot;mean_excess_bulk&quot;],</span>
+<span id="L313">                    &quot;mean_phason_change&quot;: post[&quot;mean_excess_phason&quot;] - pre[&quot;mean_excess_phason&quot;],</span>
+<span id="L314">                    &quot;final_absolute_0p5&quot;: post[&quot;absolute_bulk_0p5&quot;],</span>
+<span id="L315">                    &quot;final_absolute_1p5&quot;: post[&quot;absolute_bulk_1p5&quot;],</span>
+<span id="L316">                    &quot;accepted_by_cooling_stage&quot;: [stage[&quot;accepted&quot;] for stage in row[&quot;cooling&quot;]],</span>
+<span id="L317">                })</span>
+<span id="L318">    lookup = {(r[&quot;obstacle&quot;], r[&quot;arm&quot;], r[&quot;seed&quot;]): r for r in arms}</span>
+<span id="L319">    contrasts = {}</span>
+<span id="L320">    for obstacle in (&quot;clean&quot;, &quot;pores&quot;, &quot;fixed_defects&quot;):</span>
+<span id="L321">        hot_rows = [lookup[obstacle, &quot;heated&quot;, seed] for seed in seeds]</span>
+<span id="L322">        sham_rows = [lookup[obstacle, &quot;unheated&quot;, seed] for seed in seeds]</span>
+<span id="L323">        paired = [hot[&quot;flag_change&quot;] - sham[&quot;flag_change&quot;] for hot, sham in zip(hot_rows, sham_rows)]</span>
+<span id="L324">        contrasts[obstacle] = {</span>
+<span id="L325">            &quot;flag_change_heated_mean&quot;: fmean(row[&quot;flag_change&quot;] for row in hot_rows),</span>
+<span id="L326">            &quot;flag_change_unheated_mean&quot;: fmean(row[&quot;flag_change&quot;] for row in sham_rows),</span>
+<span id="L327">            &quot;paired_flag_change_difference&quot;: paired,</span>
+<span id="L328">            &quot;paired_difference_mean&quot;: fmean(paired),</span>
+<span id="L329">            &quot;paired_difference_sd&quot;: stdev(paired),</span>
+<span id="L330">            &quot;bulk_mean_change_heated&quot;: fmean(row[&quot;mean_bulk_change&quot;] for row in hot_rows),</span>
+<span id="L331">            &quot;bulk_mean_change_unheated&quot;: fmean(row[&quot;mean_bulk_change&quot;] for row in sham_rows),</span>
+<span id="L332">        }</span>
+<span id="L333">    assert len(arms) == 18 and all(row[&quot;flag_change&quot;] &gt; 0 for row in arms)</span>
+<span id="L334">    return {</span>
+<span id="L335">        &quot;cooling_arms&quot;: arms,</span>
+<span id="L336">        &quot;flags_increased&quot;: len(arms),</span>
+<span id="L337">        &quot;mean_bulk_excess_decreased&quot;: sum(row[&quot;mean_bulk_change&quot;] &lt; 0 for row in arms),</span>
+<span id="L338">        &quot;mean_phason_excess_decreased&quot;: sum(row[&quot;mean_phason_change&quot;] &lt; 0 for row in arms),</span>
+<span id="L339">        &quot;last_temperature_acceptance_range&quot;: [</span>
+<span id="L340">            min(row[&quot;accepted_by_cooling_stage&quot;][-1] for row in arms),</span>
+<span id="L341">            max(row[&quot;accepted_by_cooling_stage&quot;][-1] for row in arms),</span>
+<span id="L342">        ],</span>
+<span id="L343">        &quot;paired_contrasts&quot;: contrasts,</span>
+<span id="L344">    }</span>
+<span id="L345"></span>
+<span id="L346"></span>
+<span id="L347">def main():</span>
+<span id="L348">    started = source_fingerprint()</span>
+<span id="L349">    result = {</span>
+<span id="L350">        &quot;python&quot;: sys.version.split()[0],</span>
+<span id="L351">        &quot;monte_carlo&quot;: check_progress(&quot;monte_carlo&quot;, check_monte_carlo()),</span>
+<span id="L352">        &quot;lifts&quot;: check_progress(&quot;lifts&quot;, check_lifts()),</span>
+<span id="L353">        &quot;threshold&quot;: check_progress(&quot;threshold&quot;, check_threshold()),</span>
+<span id="L354">        &quot;obstacles&quot;: check_progress(&quot;obstacles&quot;, check_obstacles()),</span>
+<span id="L355">        &quot;pilot&quot;: reanalyze_pilot(),</span>
+<span id="L356">    }</span>
+<span id="L357">    summary = result[&quot;pilot&quot;].copy()</span>
+<span id="L358">    summary.pop(&quot;cooling_arms&quot;)</span>
+<span id="L359">    check_progress(&quot;pilot&quot;, summary)</span>
+<span id="L360">    finished = source_fingerprint()</span>
+<span id="L361">    assert started == finished</span>
+<span id="L362">    result[&quot;source_fingerprint_before_and_after&quot;] = started</span>
+<span id="L363">    result[&quot;input_sha256&quot;] = {</span>
+<span id="L364">        path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest()</span>
+<span id="L365">        for path in (CLEAN, PORES, FIXED, PHASE, HEALING, ROOT / &quot;configs/phason_calibration.json&quot;,</span>
+<span id="L366">                     *(SAVED / f&quot;healing-{s}.json&quot; for s in (123, 124, 125)))</span>
+<span id="L367">    }</span>
+<span id="L368">    (EVIDENCE / &quot;results.json&quot;).write_text(json.dumps(result, indent=2, allow_nan=False) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)</span>
+<span id="L369"></span>
+<span id="L370"></span>
+<span id="L371">if __name__ == &quot;__main__&quot;:</span>
+<span id="L372">    main()</span></pre>

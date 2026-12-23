@@ -1,0 +1,1631 @@
+{
+ "cell11": {
+  "states": 20,
+  "levels": {
+   "2": 8,
+   "4": 10,
+   "6": 2
+  },
+  "vertices": 11,
+  "tiles": 11,
+  "W2_exact": {
+   "0.0": 0.7943056208505138,
+   "0.5": 0.7768253059990508,
+   "1.0": 0.767194882283948,
+   "2.0": 0.7611642923252051
+  },
+  "times": {
+   "0.5": {
+    "second_eigenvalue": 0.9592126658190224,
+    "relaxation_sweeps": 2.1830859020338655,
+    "tau_int_energy": 0.6476485375364429,
+    "tau_int_flippable": 0.8171673371130885,
+    "tau_int_index": 1.7640331121359145,
+    "relaxation_times_exp_minus_2beta": 0.8031124216694726,
+    "tau_int_width": 0.8164671300370219,
+    "overlap_with_slowest_mode": {
+     "energy": -1.2019908550581154e-07,
+     "flippable": 3.713806396615748e-06,
+     "width": -3.1347030554965176e-06,
+     "index": -0.8276505491777245
+    },
+    "even_part_of_mode": 3.482003881142296e-11,
+    "mode_is_odd": true
+   },
+   "1.0": {
+    "second_eigenvalue": 0.978361206529228,
+    "relaxation_sweeps": 4.15558858875024,
+    "tau_int_energy": 0.6763440245109398,
+    "tau_int_flippable": 0.7336492748823967,
+    "tau_int_index": 3.189749420256801,
+    "relaxation_times_exp_minus_2beta": 0.5623977586733494,
+    "tau_int_width": 0.8276901705522695,
+    "overlap_with_slowest_mode": {
+     "energy": -6.918400405421933e-07,
+     "flippable": 1.7693149633435965e-06,
+     "width": -2.049292932836691e-06,
+     "index": 0.8418952976661308
+    },
+    "even_part_of_mode": 9.321267390200795e-12,
+    "mode_is_odd": true
+   },
+   "2.0": {
+    "second_eigenvalue": 0.9967166959687949,
+    "relaxation_sweeps": 27.642815637084922,
+    "tau_int_energy": 0.7018623240550932,
+    "tau_int_flippable": 0.6395176186712569,
+    "tau_int_index": 21.997393559563235,
+    "relaxation_times_exp_minus_2beta": 0.5062958290767019,
+    "tau_int_width": 0.6797927814557564,
+    "overlap_with_slowest_mode": {
+     "energy": -7.094524832560212e-07,
+     "flippable": 4.768578723881678e-07,
+     "width": -9.20978191086258e-07,
+     "index": 0.8890654161166124
+    },
+    "even_part_of_mode": 2.945561759492685e-12,
+    "mode_is_odd": true
+   },
+   "3.0": {
+    "second_eigenvalue": 0.9995501582353962,
+    "relaxation_sweeps": 202.04580626888102,
+    "tau_int_energy": 0.7061073713515796,
+    "tau_int_flippable": 0.6206014243190737,
+    "tau_int_index": 164.60176735060466,
+    "relaxation_times_exp_minus_2beta": 0.5008214820752982,
+    "tau_int_width": 0.5640379666196121,
+    "overlap_with_slowest_mode": {
+     "energy": -7.782322171835692e-07,
+     "flippable": 1.86382046964246e-07,
+     "width": -4.2737515283500857e-07,
+     "index": 0.9022689262327439
+    },
+    "even_part_of_mode": 3.0916515894471466e-12,
+    "mode_is_odd": true
+   }
+  }
+ },
+ "cell29": {
+  "states": 13888,
+  "levels": {
+   "2": 32,
+   "4": 356,
+   "6": 1478,
+   "8": 3038,
+   "10": 3706,
+   "12": 2916,
+   "14": 1626,
+   "16": 618,
+   "18": 110,
+   "20": 8
+  },
+  "vertices": 29,
+  "tiles": 29,
+  "W2_exact": {
+   "0.0": 1.036562209476241,
+   "0.5": 0.9187020822758399,
+   "1.0": 0.8614450928317916,
+   "2.0": 0.8233717450977681
+  },
+  "times": {
+   "0.5": {
+    "second_eigenvalue": 0.9876817667353469,
+    "relaxation_sweeps": 2.7820496506536823,
+    "tau_int_energy": 1.4442526864894658,
+    "tau_int_flippable": 0.933836840564773,
+    "tau_int_index": 1.161894964031919,
+    "relaxation_times_exp_minus_2beta": 1.023458870793683,
+    "tau_int_width": 1.8911711966614462,
+    "overlap_with_slowest_mode": {
+     "energy": 0.48979641912130056,
+     "flippable": -0.23204620250612337,
+     "width": 0.6453464508502854,
+     "index": 1.2327934909846978e-08
+    },
+    "even_part_of_mode": 0.999999999999993,
+    "mode_is_odd": false
+   },
+   "1.0": {
+    "second_eigenvalue": 0.9891951038838394,
+    "relaxation_sweeps": 3.1741286207994572,
+    "tau_int_energy": 1.2736047723376578,
+    "tau_int_flippable": 0.8747425019821589,
+    "tau_int_index": 1.1133364617230606,
+    "relaxation_times_exp_minus_2beta": 0.4295715959253334,
+    "tau_int_width": 1.6090503414785782,
+    "overlap_with_slowest_mode": {
+     "energy": 3.2088032031211825e-05,
+     "flippable": -7.538099685270421e-06,
+     "width": 4.6809259194900615e-05,
+     "index": 0.32176728167746643
+    },
+    "even_part_of_mode": 5.975876303712126e-09,
+    "mode_is_odd": true
+   },
+   "2.0": {
+    "second_eigenvalue": 0.9980170340024201,
+    "relaxation_sweeps": 17.372238496927594,
+    "tau_int_energy": 1.3421878077307419,
+    "tau_int_flippable": 0.8814748801363099,
+    "tau_int_index": 2.497490680241193,
+    "relaxation_times_exp_minus_2beta": 0.318183646998692,
+    "tau_int_width": 1.3254771994700443,
+    "overlap_with_slowest_mode": {
+     "energy": -4.26372656538807e-06,
+     "flippable": -5.752610475736423e-07,
+     "width": -5.157105147223214e-06,
+     "index": 0.30757617371661994
+    },
+    "even_part_of_mode": 1.8714348246624634e-10,
+    "mode_is_odd": true
+   },
+   "3.0": {
+    "second_eigenvalue": 0.9997232969131665,
+    "relaxation_sweeps": 124.60282988645932,
+    "tau_int_energy": 1.371717435589765,
+    "tau_int_flippable": 0.8554084641930447,
+    "tau_int_index": 12.310121110511954,
+    "relaxation_times_exp_minus_2beta": 0.30885953579984904,
+    "tau_int_width": 0.8993498344651881,
+    "overlap_with_slowest_mode": {
+     "energy": -2.568820706146516e-06,
+     "flippable": -6.45625541304154e-07,
+     "width": -1.6953203480660669e-06,
+     "index": 0.30214389782407336
+    },
+    "even_part_of_mode": 1.133567249968413e-10,
+    "mode_is_odd": true
+   }
+  }
+ },
+ "patch36": {
+  "states": 3930,
+  "levels": {
+   "0": 1,
+   "1": 10,
+   "2": 49,
+   "3": 153,
+   "4": 336,
+   "5": 551,
+   "6": 703,
+   "7": 712,
+   "8": 585,
+   "9": 404,
+   "10": 242,
+   "11": 122,
+   "12": 47,
+   "13": 12,
+   "14": 3
+  },
+  "vertices": 52,
+  "tiles": 36,
+  "times": {
+   "0.5": {
+    "second_eigenvalue": 0.9977755760020295,
+    "relaxation_sweeps": 8.635661464535733,
+    "tau_int_energy": 2.4281731413149266,
+    "tau_int_flippable": 1.3471040931277942,
+    "tau_int_index": 1.329127357213733,
+    "relaxation_times_exp_minus_2beta": 3.176882313719165
+   },
+   "1.0": {
+    "second_eigenvalue": 0.9974785778843093,
+    "relaxation_sweeps": 7.617334069749672,
+    "tau_int_energy": 2.07660241664329,
+    "tau_int_flippable": 1.5119651239843672,
+    "tau_int_index": 1.1573609226851442,
+    "relaxation_times_exp_minus_2beta": 1.0308940638374717
+   },
+   "2.0": {
+    "second_eigenvalue": 0.996981591945796,
+    "relaxation_sweeps": 6.361542610834305,
+    "tau_int_energy": 2.188646738424654,
+    "tau_int_flippable": 1.7378047230293547,
+    "tau_int_index": 1.2662584734323505,
+    "relaxation_times_exp_minus_2beta": 0.11651571723533635
+   },
+   "3.0": {
+    "second_eigenvalue": 0.9965890172470167,
+    "relaxation_sweeps": 5.628276081286231,
+    "tau_int_energy": 2.6709217861174817,
+    "tau_int_flippable": 1.9195488282943414,
+    "tau_int_index": 1.6826823491467486,
+    "relaxation_times_exp_minus_2beta": 0.013951101587367447
+   }
+  }
+ },
+ "region_census": [
+  {
+   "system": "patch36",
+   "free_tiles": 36,
+   "flip_listing": 3930,
+   "census": 3930,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 1
+  },
+  {
+   "system": "patch19",
+   "free_tiles": 19,
+   "flip_listing": 69,
+   "census": 69,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 2
+  },
+  {
+   "system": "patch27",
+   "free_tiles": 27,
+   "flip_listing": 398,
+   "census": 398,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 2
+  },
+  {
+   "system": "patch35, off centre",
+   "free_tiles": 35,
+   "flip_listing": 9766,
+   "census": 9766,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 2
+  },
+  {
+   "system": "patch36 with pore of radius 0.6",
+   "free_tiles": 35,
+   "flip_listing": 1144,
+   "census": 1144,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 2
+  },
+  {
+   "system": "patch36 with pore of radius 0.9",
+   "free_tiles": 32,
+   "flip_listing": 186,
+   "census": 186,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 4
+  },
+  {
+   "system": "patch36 with pore of radius 1.2",
+   "free_tiles": 30,
+   "flip_listing": 144,
+   "census": 144,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 16
+  },
+  {
+   "system": "patch36 with pinned tiles of radius 0.6",
+   "free_tiles": 35,
+   "flip_listing": 1144,
+   "census": 1144,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 1
+  },
+  {
+   "system": "patch36 with pinned tiles of radius 0.9",
+   "free_tiles": 32,
+   "flip_listing": 186,
+   "census": 186,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 1
+  },
+  {
+   "system": "patch36 with pinned tiles of radius 1.2",
+   "free_tiles": 30,
+   "flip_listing": 144,
+   "census": 144,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 1
+  },
+  {
+   "system": "patch42 with pore of radius 0.9",
+   "free_tiles": 38,
+   "flip_listing": 1548,
+   "census": 1548,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 2
+  },
+  {
+   "system": "patch42 with pore of radius 1.3",
+   "free_tiles": 36,
+   "flip_listing": 1228,
+   "census": 1228,
+   "same": true,
+   "lowest_level": 0,
+   "states_at_lowest": 8
+  }
+ ],
+ "histograms": [
+  {
+   "kind": "metropolis",
+   "system": "cell11",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 11,
+   "states_chi2": 32.549123153011685,
+   "states_dof": 19,
+   "states_prob": 0.027081060582700413,
+   "levels_chi2": 3.1801799683968084,
+   "levels_dof": 2,
+   "levels_prob": 0.2039072624770918,
+   "energy": [
+    2.7045863636363636,
+    0.0018430569764638317,
+    2.706330459541785
+   ],
+   "energy_error_blocking": 0.0018430569764638317,
+   "energy_error_window": 0.0017913298295764983,
+   "trusted": true,
+   "tau_int": [
+    0.6463429243839143,
+    0.004714984773828026,
+    0.6476485375364429
+   ],
+   "specific_heat": [
+    0.02482326781057198,
+    4.6708296609963296e-05,
+    0.024885644703711653
+   ],
+   "moves_per_attempt": 0.2532514734368353,
+   "flippable": [
+    3.8266,
+    0.006206289064376454,
+    3.814206280472517
+   ],
+   "width": [
+    0.7764537050063803,
+    0.00016101766362900142,
+    0.7768253059990508
+   ],
+   "index": [
+    2.4992136363636366,
+    0.0010497597638360924,
+    2.5
+   ],
+   "z": {
+    "energy": -0.9463060164139079,
+    "specific_heat": -1.3354563892695497,
+    "tau_int": -0.2769071831951287,
+    "flippable": 1.9969613723958894,
+    "width": -2.3078275034881797,
+    "index": -0.7490891377755263
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell11",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 11,
+   "states_chi2": 14.353294411457028,
+   "states_dof": 19,
+   "states_prob": 0.7627202278203045,
+   "levels_chi2": 1.6475411796531014,
+   "levels_dof": 2,
+   "levels_prob": 0.4387740943438122,
+   "energy": [
+    2.7075863636363637,
+    0.001799624073487289,
+    2.706330459541785
+   ],
+   "energy_error_blocking": 0.0017789398901909097,
+   "energy_error_window": 0.001799624073487289,
+   "trusted": true,
+   "tau_int": [
+    0.6500805619161056,
+    0.004740736100776312,
+    0.6476485375364429
+   ],
+   "specific_heat": [
+    0.024909654932798952,
+    6.668856406892655e-05,
+    0.024885644703711653
+   ],
+   "moves_per_attempt": 0.25272549675575434,
+   "flippable": [
+    3.80565,
+    0.006287423178835329,
+    3.814206280472517
+   ],
+   "width": [
+    0.7770425499639458,
+    0.00016522587076888266,
+    0.7768253059990508
+   ],
+   "index": [
+    2.498865909090909,
+    0.0010663554953163359,
+    2.5
+   ],
+   "z": {
+    "energy": 0.6978702458370033,
+    "specific_heat": 0.3600351787824244,
+    "tau_int": 0.513005644685531,
+    "flippable": -1.3608564636335119,
+    "width": 1.31483020113095,
+    "index": -1.0635204808078196
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell11",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 21,
+   "states_chi2": 23.332834537431822,
+   "states_dof": 19,
+   "states_prob": 0.22299975784805032,
+   "levels_chi2": 2.378006029635246,
+   "levels_dof": 2,
+   "levels_prob": 0.3045247194042442,
+   "energy": [
+    2.3041690476190477,
+    0.0009811128031925079,
+    2.303858956775007
+   ],
+   "energy_error_blocking": 0.0009811128031925079,
+   "energy_error_window": 0.00094279544986175,
+   "trusted": true,
+   "tau_int": [
+    0.6831329656233431,
+    0.003892136003826725,
+    0.6763440245109398
+   ],
+   "specific_heat": [
+    0.04968063560803815,
+    0.00015968253181294242,
+    0.04969058700994756
+   ],
+   "moves_per_attempt": 0.21398175371188866,
+   "flippable": [
+    4.056925,
+    0.005931736107305025,
+    4.061063427302239
+   ],
+   "width": [
+    0.7673576980760645,
+    0.00012100175331396183,
+    0.767194882283948
+   ],
+   "index": [
+    2.499875,
+    0.0008921772540717281,
+    2.5
+   ],
+   "z": {
+    "energy": 0.3160603378444555,
+    "specific_heat": -0.062319915625254754,
+    "tau_int": 1.7442712962056082,
+    "flippable": -0.697675558618089,
+    "width": 1.3455655613018649,
+    "index": -0.14010668780186497
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell11",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 21,
+   "states_chi2": 16.17229690513183,
+   "states_dof": 19,
+   "states_prob": 0.6457529655511471,
+   "levels_chi2": 0.31349525666665723,
+   "levels_dof": 2,
+   "levels_prob": 0.8549197891264835,
+   "energy": [
+    2.3041238095238095,
+    0.0009401739148474466,
+    2.303858956775007
+   ],
+   "energy_error_blocking": 0.0009358954570794996,
+   "energy_error_window": 0.0009401739148474466,
+   "trusted": true,
+   "tau_int": [
+    0.6783769996357293,
+    0.003866387023354063,
+    0.6763440245109398
+   ],
+   "specific_heat": [
+    0.049751094559983944,
+    0.0001584211997377303,
+    0.04969058700994756
+   ],
+   "moves_per_attempt": 0.2139522230226878,
+   "flippable": [
+    4.0548,
+    0.005868627183560521,
+    4.061063427302239
+   ],
+   "width": [
+    0.7671364469191528,
+    0.00011786808798851626,
+    0.767194882283948
+   ],
+   "index": [
+    2.498947727272727,
+    0.000886143449883166,
+    2.5
+   ],
+   "z": {
+    "energy": 0.28170612332427375,
+    "specific_heat": 0.3819409910829949,
+    "tau_int": 0.5258074560331814,
+    "flippable": -1.067272993551886,
+    "width": -0.4957691754608819,
+    "index": -1.1874744742643595
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell11",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 139,
+   "states_chi2": 20.80455072812254,
+   "states_dof": 17,
+   "states_prob": 0.23515505614893886,
+   "levels_chi2": 0.6839359457287951,
+   "levels_dof": 1,
+   "levels_prob": 0.4082346813151846,
+   "energy": [
+    2.0450960431654677,
+    0.00015028816273862652,
+    2.0450884976715247
+   ],
+   "energy_error_blocking": 0.00015014577811006585,
+   "energy_error_window": 0.00015028816273862652,
+   "trusted": true,
+   "tau_int": [
+    0.7064471488649388,
+    0.001672784589963561,
+    0.7018623240550932
+   ],
+   "specific_heat": [
+    0.03232079995185355,
+    0.00011245082884245987,
+    0.03229086453612803
+   ],
+   "moves_per_attempt": 0.18669136654694235,
+   "flippable": [
+    4.227725,
+    0.005532510580758807,
+    4.2218401844163465
+   ],
+   "width": [
+    0.7612509381615282,
+    7.19733355331576e-05,
+    0.7611642923252051
+   ],
+   "index": [
+    2.4992272727272726,
+    0.0007730814784782026,
+    2.5
+   ],
+   "z": {
+    "energy": 0.05020684134729921,
+    "specific_heat": 0.2662089380190952,
+    "tau_int": 2.7408339587498474,
+    "flippable": 1.0636790472882962,
+    "width": 1.2038602307545003,
+    "index": -0.999541826106699
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell11",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 40000,
+   "spacing_sweeps": 139,
+   "states_chi2": 24.84262371044383,
+   "states_dof": 17,
+   "states_prob": 0.09828802082713736,
+   "levels_chi2": 0.6828960001733652,
+   "levels_dof": 1,
+   "levels_prob": 0.40859127714837484,
+   "energy": [
+    2.045071942446043,
+    0.00015562075591198993,
+    2.0450884976715247
+   ],
+   "energy_error_blocking": 0.00015562075591198993,
+   "energy_error_window": 0.00014989088346430355,
+   "trusted": true,
+   "tau_int": [
+    0.7036511056969683,
+    0.0016664627379969826,
+    0.7018623240550932
+   ],
+   "specific_heat": [
+    0.032277899907907415,
+    0.00010282175210884541,
+    0.03229086453612803
+   ],
+   "moves_per_attempt": 0.18678365199349312,
+   "flippable": [
+    4.2262,
+    0.005541241434364311,
+    4.2218401844163465
+   ],
+   "width": [
+    0.7611705425266015,
+    7.154157519362698e-05,
+    0.7611642923252051
+   ],
+   "index": [
+    2.5005863636363634,
+    0.0007740337741182105,
+    2.5
+   ],
+   "z": {
+    "energy": -0.10638186008407331,
+    "specific_heat": -0.12608838066574152,
+    "tau_int": 1.0734003233850673,
+    "flippable": 0.7867940127308501,
+    "width": 0.08736460414135917,
+    "index": 0.7575427015848678
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell29",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 14,
+   "states_chi2": 366.378678713673,
+   "states_dof": 388,
+   "states_prob": 0.7784643124487258,
+   "levels_chi2": 12.512262627827107,
+   "levels_dof": 7,
+   "levels_prob": 0.08492210842155369,
+   "energy": [
+    6.5786,
+    0.007940565683291755,
+    6.561195900732817
+   ],
+   "energy_error_blocking": 0.007940565683291755,
+   "energy_error_window": 0.00789720789757925,
+   "trusted": true,
+   "tau_int": [
+    1.4759249416891416,
+    0.02089066985146704,
+    1.4442526864894658
+   ],
+   "specific_heat": [
+    0.05099858849234673,
+    0.0001894276424928863,
+    0.05065312317773036
+   ],
+   "moves_per_attempt": 0.2497872816838334,
+   "flippable": [
+    10.3588,
+    0.012899280893614909,
+    10.37006607693602
+   ],
+   "width": [
+    0.9194388788125765,
+    0.0005423645965353628,
+    0.9187020822758399
+   ],
+   "index": [
+    2.5014689655172413,
+    0.0008929588430659777,
+    2.5
+   ],
+   "z": {
+    "energy": 2.191795894819428,
+    "specific_heat": 1.823732323698978,
+    "tau_int": 1.5160957223902318,
+    "flippable": -0.8733879841004155,
+    "width": 1.3584893657204045,
+    "index": 1.6450540006945842
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell29",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 14,
+   "states_chi2": 394.5080974908654,
+   "states_dof": 388,
+   "states_prob": 0.398884647459509,
+   "levels_chi2": 15.433225845551569,
+   "levels_dof": 7,
+   "levels_prob": 0.030830141984256463,
+   "energy": [
+    6.554464285714285,
+    0.0078242007730341,
+    6.561195900732817
+   ],
+   "energy_error_blocking": 0.0078242007730341,
+   "energy_error_window": 0.007731742091614227,
+   "trusted": true,
+   "tau_int": [
+    1.4312267105770555,
+    0.020290256087124686,
+    1.4442526864894658
+   ],
+   "specific_heat": [
+    0.05041036140746025,
+    0.00019980070394077628,
+    0.05065312317773036
+   ],
+   "moves_per_attempt": 0.24988447513078055,
+   "flippable": [
+    10.3878,
+    0.01277766494458482,
+    10.37006607693602
+   ],
+   "width": [
+    0.9177857480678198,
+    0.0005345078935707319,
+    0.9187020822758399
+   ],
+   "index": [
+    2.4999706896551723,
+    0.0008873252515261495,
+    2.5
+   ],
+   "z": {
+    "energy": -0.8603581648533113,
+    "specific_heat": -1.2150195944358164,
+    "tau_int": -0.6419818387938435,
+    "flippable": 1.38788449539806,
+    "width": -1.7143511237947995,
+    "index": -0.03303224468959819
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell29",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 16,
+   "states_chi2": 349.9685491237469,
+   "states_dof": 388,
+   "states_prob": 0.9175012323427958,
+   "levels_chi2": 9.250645383726038,
+   "levels_dof": 5,
+   "levels_prob": 0.09947479446068916,
+   "energy": [
+    4.25220625,
+    0.0054746473006672645,
+    4.2486734154263806
+   ],
+   "energy_error_blocking": 0.0054746473006672645,
+   "energy_error_window": 0.005282383477155878,
+   "trusted": true,
+   "tau_int": [
+    1.2801898998690493,
+    0.015822009153387284,
+    1.2736047723376578
+   ],
+   "specific_heat": [
+    0.1202571220361186,
+    0.00044334973810040236,
+    0.11989038901976334
+   ],
+   "moves_per_attempt": 0.19053521909125357,
+   "flippable": [
+    11.83245,
+    0.011293592304327122,
+    11.838887128316431
+   ],
+   "width": [
+    0.8612226153910267,
+    0.0003481663669231742,
+    0.8614450928317916
+   ],
+   "index": [
+    2.5012775862068963,
+    0.0006609677764013016,
+    2.5
+   ],
+   "z": {
+    "energy": 0.645308159520937,
+    "specific_heat": 0.8271867215408323,
+    "tau_int": 0.416200462757394,
+    "flippable": -0.5699805821717956,
+    "width": -0.6389975078033865,
+    "index": 1.9329024084233932
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell29",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 16,
+   "states_chi2": 367.6285639818234,
+   "states_dof": 388,
+   "states_prob": 0.7643778689454637,
+   "levels_chi2": 1.4233088298633048,
+   "levels_dof": 5,
+   "levels_prob": 0.9217466578551479,
+   "energy": [
+    4.2526,
+    0.0054603477401127445,
+    4.2486734154263806
+   ],
+   "energy_error_blocking": 0.0054603477401127445,
+   "energy_error_window": 0.005250956536443157,
+   "trusted": true,
+   "tau_int": [
+    1.2734875978276272,
+    0.015743490365160085,
+    1.2736047723376578
+   ],
+   "specific_heat": [
+    0.11945567588122685,
+    0.00033045015957556005,
+    0.11989038901976334
+   ],
+   "moves_per_attempt": 0.1904661071686934,
+   "flippable": [
+    11.83535,
+    0.011263141737236979,
+    11.838887128316431
+   ],
+   "width": [
+    0.8618848669969824,
+    0.00035375668106172714,
+    0.8614450928317916
+   ],
+   "index": [
+    2.4995793103448274,
+    0.0006609778448713534,
+    2.5
+   ],
+   "z": {
+    "energy": 0.7191088847280139,
+    "specific_heat": -1.315518016680184,
+    "tau_int": -0.007442727585356484,
+    "flippable": -0.3140445533715399,
+    "width": 1.2431543734267254,
+    "index": -0.636465591754428
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell29",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 10000,
+   "spacing_sweeps": 87,
+   "states_chi2": 33.53460896927691,
+   "states_dof": 32,
+   "states_prob": 0.3928218594531834,
+   "levels_chi2": 1.198271858638093,
+   "levels_dof": 2,
+   "levels_prob": 0.5492860530735254,
+   "energy": [
+    2.3877885057471264,
+    0.0015084930700010122,
+    2.3878385818956094
+   ],
+   "energy_error_blocking": 0.0015084930700010122,
+   "energy_error_window": 0.0015073072460755964,
+   "trusted": true,
+   "tau_int": [
+    1.339478039108654,
+    0.010808006519496748,
+    1.3421878077307419
+   ],
+   "specific_heat": [
+    0.10177422497016408,
+    0.0003484449477314648,
+    0.10191361312410467
+   ],
+   "moves_per_attempt": 0.12050916003901828,
+   "flippable": [
+    13.1066,
+    0.010699303318868519,
+    13.106418415562958
+   ],
+   "width": [
+    0.8236973727287344,
+    0.0002468129069628167,
+    0.8233717450977681
+   ],
+   "index": [
+    2.500168965517241,
+    0.0006464323956772342,
+    2.5
+   ],
+   "z": {
+    "energy": -0.033196140889745394,
+    "specific_heat": -0.40002920073333537,
+    "tau_int": -0.2507186331910171,
+    "flippable": 0.016971613163080858,
+    "width": 1.3193298315447772,
+    "index": 0.261381574269957
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell29",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 87,
+   "states_chi2": 439.9229711264881,
+   "states_dof": 388,
+   "states_prob": 0.03511673713346194,
+   "levels_chi2": 0.5493226458955864,
+   "levels_dof": 3,
+   "levels_prob": 0.9079292490681019,
+   "energy": [
+    2.388096551724138,
+    0.0010787501577235153,
+    2.3878385818956094
+   ],
+   "energy_error_blocking": 0.0010787501577235153,
+   "energy_error_window": 0.0010670349228245521,
+   "trusted": true,
+   "tau_int": [
+    1.3422309273570154,
+    0.007923193387110831,
+    1.3421878077307419
+   ],
+   "specific_heat": [
+    0.10179233430811241,
+    0.0002967134604175974,
+    0.10191361312410467
+   ],
+   "moves_per_attempt": 0.12036780104556562,
+   "flippable": [
+    13.10175,
+    0.007504509494839613,
+    13.106418415562958
+   ],
+   "width": [
+    0.8233914163535916,
+    0.00017138760298021267,
+    0.8233717450977681
+   ],
+   "index": [
+    2.500455172413793,
+    0.0004536153363385152,
+    2.5
+   ],
+   "z": {
+    "energy": 0.239137697159592,
+    "specific_heat": -0.40874052637036873,
+    "tau_int": 0.005442202930918533,
+    "flippable": -0.6220813720295788,
+    "width": 0.11477642187307747,
+    "index": 1.0034325943808862
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "patch36",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 44,
+   "states_chi2": 1106.5003024225757,
+   "states_dof": 1100,
+   "states_prob": 0.4393876668415433,
+   "levels_chi2": 17.08987480945157,
+   "levels_dof": 12,
+   "levels_prob": 0.1462476833007017,
+   "energy": [
+    4.7468272727272725,
+    0.004451219677262125,
+    4.746033159386102
+   ],
+   "energy_error_blocking": 0.004451219677262125,
+   "energy_error_window": 0.004349863496940113,
+   "trusted": true,
+   "tau_int": [
+    2.311592699121118,
+    0.023732059786903965,
+    2.4281731413149266
+   ],
+   "specific_heat": [
+    0.02501108295467369,
+    6.060587745007984e-05,
+    0.025026719673657615
+   ],
+   "moves_per_attempt": 0.13102878327965742,
+   "flippable": [
+    9.52835,
+    0.011151055159784602,
+    9.526029077039723
+   ],
+   "index": [
+    2.500169230769231,
+    0.0004136802931874025,
+    2.499509326081014
+   ],
+   "z": {
+    "energy": 0.17840353852376817,
+    "specific_heat": -0.2580066429498301,
+    "tau_int": -4.912360883994614,
+    "flippable": 0.2081348291277879,
+    "index": 1.5952045555093122
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "patch36",
+   "beta": 0.5,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 44,
+   "states_chi2": 1092.9671919750679,
+   "states_dof": 1100,
+   "states_prob": 0.5541048240655222,
+   "levels_chi2": 15.016127512546165,
+   "levels_dof": 12,
+   "levels_prob": 0.24055566601438216,
+   "energy": [
+    4.751596590909091,
+    0.004625374786980241,
+    4.746033159386102
+   ],
+   "energy_error_blocking": 0.004625374786980241,
+   "energy_error_window": 0.004464377252517818,
+   "trusted": true,
+   "tau_int": [
+    2.4262625309545895,
+    0.025380385312551892,
+    2.4281731413149266
+   ],
+   "specific_heat": [
+    0.025100188846473026,
+    4.9810376542138757e-05,
+    0.025026719673657615
+   ],
+   "moves_per_attempt": 0.13095938152756334,
+   "flippable": [
+    9.5358,
+    0.011160741288431758,
+    9.526029077039723
+   ],
+   "index": [
+    2.498592307692308,
+    0.00041026034633176895,
+    2.499509326081014
+   ],
+   "z": {
+    "energy": 1.2028066436148461,
+    "specific_heat": 1.4749772620822732,
+    "tau_int": -0.07527901317526976,
+    "flippable": 0.8754725790843647,
+    "index": -2.2352108774470114
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "patch36",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 39,
+   "states_chi2": 540.8523814490865,
+   "states_dof": 549,
+   "states_prob": 0.589774436980828,
+   "levels_chi2": 13.400963044958772,
+   "levels_dof": 10,
+   "levels_prob": 0.2021092655854216,
+   "energy": [
+    3.185596153846154,
+    0.003779095249538397,
+    3.18417414703184
+   ],
+   "energy_error_blocking": 0.003779095249538397,
+   "energy_error_window": 0.0037080320563049147,
+   "trusted": true,
+   "tau_int": [
+    2.0119197515656086,
+    0.020622626764026954,
+    2.07660241664329
+   ],
+   "specific_heat": [
+    0.07403662927453158,
+    0.00020300779778624825,
+    0.073983078156452
+   ],
+   "moves_per_attempt": 0.09863235876549487,
+   "flippable": [
+    10.6382,
+    0.010485968518777311,
+    10.639634858379152
+   ],
+   "index": [
+    2.4998817307692307,
+    0.00031647860819097797,
+    2.4994908945171925
+   ],
+   "z": {
+    "energy": 0.3762823428405271,
+    "specific_heat": 0.2637884783912189,
+    "tau_int": -3.136490119217518,
+    "flippable": -0.1368360372800039,
+    "index": 1.2349531435070165
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "patch36",
+   "beta": 1.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 39,
+   "states_chi2": 525.1120750703496,
+   "states_dof": 549,
+   "states_prob": 0.7615937464659869,
+   "levels_chi2": 10.92046166665134,
+   "levels_dof": 10,
+   "levels_prob": 0.36374829526993047,
+   "energy": [
+    3.184275641025641,
+    0.003664596208774408,
+    3.18417414703184
+   ],
+   "energy_error_blocking": 0.003641678833606002,
+   "energy_error_window": 0.003664596208774408,
+   "trusted": true,
+   "tau_int": [
+    1.973129088027392,
+    0.019744881014980373,
+    2.07660241664329
+   ],
+   "specific_heat": [
+    0.0737281731780941,
+    0.00020491276416881885,
+    0.073983078156452
+   ],
+   "moves_per_attempt": 0.09864041284159628,
+   "flippable": [
+    10.6432,
+    0.010389421783922829,
+    10.639634858379152
+   ],
+   "index": [
+    2.499320192307692,
+    0.00031379367228383676,
+    2.4994908945171925
+   ],
+   "z": {
+    "energy": 0.02769581913496187,
+    "specific_heat": -1.2439682778759924,
+    "tau_int": -5.240514163513729,
+    "flippable": 0.3431511103308291,
+    "index": -0.5439950661151153
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "patch36",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 32,
+   "states_chi2": 199.78305693432807,
+   "states_dof": 213,
+   "states_prob": 0.7329079724237082,
+   "levels_chi2": 12.86564811008361,
+   "levels_dof": 6,
+   "levels_prob": 0.04521977537747222,
+   "energy": [
+    1.29669375,
+    0.0028987429223154447,
+    1.2968197096686647
+   ],
+   "energy_error_blocking": 0.002875344150138179,
+   "energy_error_window": 0.0028987429223154447,
+   "trusted": true,
+   "tau_int": [
+    2.183689268535317,
+    0.02520500974534437,
+    2.188646738424654
+   ],
+   "specific_heat": [
+    0.13681680684909736,
+    0.0005337256162379225,
+    0.13634850361907846
+   ],
+   "moves_per_attempt": 0.04567025522554369,
+   "flippable": [
+    12.0882,
+    0.007215167422315756,
+    12.094568799137585
+   ],
+   "index": [
+    2.492198076923077,
+    0.00019103938471138677,
+    2.492320412452801
+   ],
+   "z": {
+    "energy": -0.04345320438560123,
+    "specific_heat": 0.8774231848188776,
+    "tau_int": -0.19668589456717092,
+    "flippable": -0.88269596044115,
+    "index": -0.6403681100051756
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "patch36",
+   "beta": 2.0,
+   "generator": "mt19937",
+   "samples": 20000,
+   "spacing_sweeps": 32,
+   "states_chi2": 203.32911792487812,
+   "states_dof": 213,
+   "states_prob": 0.67126533214797,
+   "levels_chi2": 2.799038755841473,
+   "levels_dof": 6,
+   "levels_prob": 0.8336138757032332,
+   "energy": [
+    1.3015890625,
+    0.0029592259517866506,
+    1.2968197096686647
+   ],
+   "energy_error_blocking": 0.0029592259517866506,
+   "energy_error_window": 0.0029075434412353294,
+   "trusted": true,
+   "tau_int": [
+    2.1998925687991204,
+    0.025382382141693992,
+    2.188646738424654
+   ],
+   "specific_heat": [
+    0.13663454121472718,
+    0.00048120634804482,
+    0.13634850361907846
+   ],
+   "moves_per_attempt": 0.04579597085606701,
+   "flippable": [
+    12.08805,
+    0.007132489291627065,
+    12.094568799137585
+   ],
+   "index": [
+    2.4925865384615387,
+    0.00019275381975886508,
+    2.492320412452801
+   ],
+   "z": {
+    "energy": 1.6116893096506393,
+    "specific_heat": 0.5944177519912351,
+    "tau_int": 0.4430565386529837,
+    "flippable": -0.9139584892523943,
+    "index": 1.380652321549152
+   }
+  },
+  {
+   "kind": "metropolis",
+   "system": "cell29",
+   "beta": 1.0,
+   "generator": "pcg64",
+   "samples": 20000,
+   "spacing_sweeps": 16,
+   "states_chi2": 368.00953176807275,
+   "states_dof": 388,
+   "states_prob": 0.7599946066588832,
+   "levels_chi2": 2.306242139472833,
+   "levels_dof": 5,
+   "levels_prob": 0.8053496343686064,
+   "energy": [
+    4.24304375,
+    0.005267127225227312,
+    4.2486734154263806
+   ],
+   "energy_error_blocking": 0.005267127225227312,
+   "energy_error_window": 0.005241466112125561,
+   "trusted": true,
+   "tau_int": [
+    1.2675806713961877,
+    0.015674250922565403,
+    1.2736047723376578
+   ],
+   "specific_heat": [
+    0.119579141836339,
+    0.0003651034522548563,
+    0.11989038901976334
+   ],
+   "moves_per_attempt": 0.1901848151848152,
+   "flippable": [
+    11.838,
+    0.011329793387829742,
+    11.838887128316431
+   ],
+   "width": [
+    0.8615641739842902,
+    0.00035122739196322817,
+    0.8614450928317916
+   ],
+   "index": [
+    2.5001275862068963,
+    0.0006654707303712318,
+    2.5
+   ],
+   "z": {
+    "energy": -1.068830348243124,
+    "specific_heat": -0.852490387319272,
+    "tau_int": -0.38433102616709525,
+    "flippable": -0.07830048493070682,
+    "width": 0.33904289706156354,
+    "index": 0.19172324352293071
+   }
+  },
+  {
+   "kind": "rejection_free",
+   "system": "cell29",
+   "beta": 1.0,
+   "generator": "pcg64",
+   "samples": 20000,
+   "spacing_sweeps": 16,
+   "states_chi2": 358.57072044001046,
+   "states_dof": 388,
+   "states_prob": 0.8554999828651012,
+   "levels_chi2": 6.67747921227803,
+   "levels_dof": 5,
+   "levels_prob": 0.24575252332189546,
+   "energy": [
+    4.24976875,
+    0.005241739362004932,
+    4.2486734154263806
+   ],
+   "energy_error_blocking": 0.0051707494458548,
+   "energy_error_window": 0.005241739362004932,
+   "trusted": true,
+   "tau_int": [
+    1.2658927818159718,
+    0.01565445927576617,
+    1.2736047723376578
+   ],
+   "specific_heat": [
+    0.11975094561575883,
+    0.0004362799880405808,
+    0.11989038901976334
+   ],
+   "moves_per_attempt": 0.19023067449791586,
+   "flippable": [
+    11.84025,
+    0.011239787076082704,
+    11.838887128316431
+   ],
+   "width": [
+    0.861476823624088,
+    0.000347889292020907,
+    0.8614450928317916
+   ],
+   "index": [
+    2.499398275862069,
+    0.0006564849803711203,
+    2.5
+   ],
+   "z": {
+    "energy": 0.2089639522253559,
+    "specific_heat": -0.3196190699252128,
+    "tau_int": -0.49263857574592496,
+    "flippable": 0.12125422611148694,
+    "width": 0.0912094537662295,
+    "index": -0.9165847748578535
+   }
+  }
+ ],
+ "verdicts": [
+  [
+   "cell11: number of states and energy levels as listed on 10 December",
+   true
+  ],
+  [
+   "cell11: exact mean energy at beta 0.5, 1, 2",
+   true
+  ],
+  [
+   "cell11: every pick accounted for; as many picks lead from mu to nu as back",
+   true
+  ],
+  [
+   "cell29: number of states and energy levels as listed on 10 December",
+   true
+  ],
+  [
+   "cell29: exact mean energy at beta 0.5, 1, 2",
+   true
+  ],
+  [
+   "cell29: every pick accounted for; as many picks lead from mu to nu as back",
+   true
+  ],
+  [
+   "patch36: every pick accounted for; as many picks lead from mu to nu as back",
+   true
+  ],
+  [
+   "cell11: the census without flips finds exactly the states that flips reach",
+   true
+  ],
+  [
+   "fixed outline, with a hole and with pinned tiles: flips reach every four-level tiling (12 small regions)",
+   true
+  ],
+  [
+   "cell11: the half turn maps the list of states onto itself, keeps the energy and turns the mean index k into 5 - k",
+   true
+  ],
+  [
+   "cell29: the half turn maps the list of states onto itself, keeps the energy and turns the mean index k into 5 - k",
+   true
+  ],
+  [
+   "cell11: exact mean width W2 at infinite temperature and at beta = 1",
+   true
+  ],
+  [
+   "cell29: exact mean width W2 at infinite temperature and at beta = 1",
+   true
+  ],
+  [
+   "cell11: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly",
+   true
+  ],
+  [
+   "cell11: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E)",
+   true
+  ],
+  [
+   "cell11: with the factor F_old/F_new the old rule obeys detailed balance exactly",
+   true
+  ],
+  [
+   "cell29: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly",
+   true
+  ],
+  [
+   "cell29: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E)",
+   true
+  ],
+  [
+   "cell29: with the factor F_old/F_new the old rule obeys detailed balance exactly",
+   true
+  ],
+  [
+   "patch36: uniform-pick Metropolis obeys detailed balance for exp(-beta E) exactly",
+   true
+  ],
+  [
+   "patch36: the old rule (pick among flippable places) is exactly stationary for F exp(-beta E) and not for exp(-beta E)",
+   true
+  ],
+  [
+   "patch36: with the factor F_old/F_new the old rule obeys detailed balance exactly",
+   true
+  ],
+  [
+   "cell29: the slowest mode slows down as exp(2 beta) while the energy keeps a correlation time near 1.3 sweeps",
+   true
+  ],
+  [
+   "cell11: at beta 2 and 3 the slowest mode is odd under the half turn; the energy, the width and the number of flippable places contain none of it, the mean index does",
+   true
+  ],
+  [
+   "cell29: at beta 2 and 3 the slowest mode is odd under the half turn; the energy, the width and the number of flippable places contain none of it, the mean index does",
+   true
+  ],
+  [
+   "cell11 beta 0.5 metropolis",
+   true
+  ],
+  [
+   "cell11 beta 0.5 rejection_free",
+   true
+  ],
+  [
+   "cell11 beta 1.0 metropolis",
+   true
+  ],
+  [
+   "cell11 beta 1.0 rejection_free",
+   true
+  ],
+  [
+   "cell11 beta 2.0 metropolis",
+   true
+  ],
+  [
+   "cell11 beta 2.0 rejection_free",
+   true
+  ],
+  [
+   "cell29 beta 0.5 metropolis",
+   true
+  ],
+  [
+   "cell29 beta 0.5 rejection_free",
+   true
+  ],
+  [
+   "cell29 beta 1.0 metropolis",
+   true
+  ],
+  [
+   "cell29 beta 1.0 rejection_free",
+   true
+  ],
+  [
+   "cell29 beta 2.0 metropolis",
+   true
+  ],
+  [
+   "cell29 beta 2.0 rejection_free",
+   true
+  ],
+  [
+   "patch36 beta 0.5 metropolis",
+   true
+  ],
+  [
+   "patch36 beta 0.5 rejection_free",
+   true
+  ],
+  [
+   "patch36 beta 1.0 metropolis",
+   true
+  ],
+  [
+   "patch36 beta 1.0 rejection_free",
+   true
+  ],
+  [
+   "patch36 beta 2.0 metropolis",
+   true
+  ],
+  [
+   "patch36 beta 2.0 rejection_free",
+   true
+  ],
+  [
+   "cell29 beta 1.0 metropolis [pcg64]",
+   true
+  ],
+  [
+   "cell29 beta 1.0 rejection_free [pcg64]",
+   true
+  ],
+  [
+   "the chi-square probabilities are spread as they should be (not all high, not many low)",
+   true
+  ],
+  [
+   "the windowed correlation time of the energy agrees with the exact one",
+   false
+  ],
+  [
+   "blocking finds its plateau in all but at most two of the runs (calibrated miss rate 2 in 100)",
+   true
+  ],
+  [
+   "blocking and the windowed sum give the same error bar (runs with a plateau)",
+   true
+  ]
+ ]
+}

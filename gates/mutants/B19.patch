@@ -1,0 +1,13 @@
+B19: compiled rejection-free: one neighbour of the flipped vertex keeps its old class
+
+--- a/src/sampler/fast/kernel_open.c
++++ b/src/sampler/fast/kernel_open.c
+@@ -339,7 +339,7 @@
+         counts[0]++;
+         counts[6 + DMAX + clamp(delta)]++;
+         refresh(&t, &k, v);
+-        for (int m = 0; m < 3; m++) { refresh(&t, &k, h.a[m]); refresh(&t, &k, h.b[m]); }
++        for (int m = 0; m < 3; m++) { refresh(&t, &k, h.a[m]); if (m < 2) refresh(&t, &k, h.b[m]); }
+     }
+     *time = now;
+     *energy = e;

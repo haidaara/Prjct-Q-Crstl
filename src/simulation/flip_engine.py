@@ -9,6 +9,10 @@ import numpy as np
 from typing import Dict, List, Set, Tuple, Any, Optional
 from collections import defaultdict, Counter
 import itertools
+from copy import deepcopy
+
+from src.tilings.penrose_lift import PENROSE_PROJECTION, VERTEX_TOLERANCE, lift_face, lift_hexagon, vertex_key
+from src.utils.energy_utils import clear_all_caches
 
 class FlipEngine:
     def __init__(self, vertex_classifier, energy_model, verbose=False): 
@@ -149,7 +153,7 @@ class FlipEngine:
         
         edge_to_tiles = defaultdict(set)
         for tile_id, tile in enumerate(tiling_data["tiles"]):
-            if tile.get("removed", False) or not tile.get("flippable", True):
+            if tile.get("removed", False) or tile.get("immobile", False) or not tile.get("flippable", True):
                 continue
             vertices = tile["vertices"]
             for i in range(4):
@@ -182,78 +186,47 @@ class FlipEngine:
         return clusters
 
     def capture_state(self, tile_ids, tiling_data):
-        """
-        Capture state for undo. 
-        Accepts specific tile_ids (e.g., the energy calculation region).
-        """
-        # If passed a list/set of specific IDs (like from MC engine), use those.
-        # Otherwise calculate neighborhood (legacy behavior fallback).
-        if (isinstance(tile_ids, list) or isinstance(tile_ids, set)) and len(tile_ids) > 3:
-             affected_tiles = set(tile_ids)
-        else:
-             affected_tiles = self._get_k_ring_neighborhood(tile_ids, tiling_data, k=3)
-
-        undo_info = {
-            "tile_states": {},
-            "adjacency_graph": {},
-            "captured_ids": list(affected_tiles)
+        """Save changed tile records and the fields replaced by a global rebuild."""
+        affected = set(tile_ids)
+        if len(affected) <= 3:
+            affected = self._get_k_ring_neighborhood(affected, tiling_data, k=3)
+        tiles = tiling_data["tiles"]
+        topology_fields = ("id", "neighbors", "neighbors_full")
+        return {
+            "tile_states": {i: deepcopy(tiles[i]) for i in affected},
+            "topology": [
+                {key: tile[key] for key in topology_fields if key in tile}
+                for tile in tiles
+            ],
+            # The rebuild replaces the graph and neighbor lists instead of mutating them.
+            "adjacency_graph": tiling_data["adjacency_graph"].copy(),
+            "rebuild_flag": {key: tiling_data[key] for key in ("_flip_did_global_rebuild",) if key in tiling_data},
         }
-        
-        for tile_id in affected_tiles:
-            tile = tiling_data["tiles"][tile_id]
-            undo_info["tile_states"][tile_id] = {
-                "type": tile["type"],
-                "vertex_class": tile.get("vertex_class"),
-                "local_energy": tile.get("local_energy"),
-                "phason_energy": tile.get("phason_energy"),
-                "neighbors": tile.get("neighbors", [])[:],
-                "neighbors_full": tile.get("neighbors_full", [])[:],
-                "vertices": [v[:] for v in tile["vertices"]],
-                "center": tile["center"][:],
-                "flippable": tile.get("flippable", True),
-                "growth_status": tile.get("growth_status", "ungrown")
-            }
-        
-        # Copy adjacency for affected tiles
-        for tile_id in affected_tiles:
-            key = str(tile_id)
-            if key in tiling_data["adjacency_graph"]:
-                undo_info["adjacency_graph"][key] = tiling_data["adjacency_graph"][key][:]
-        
-        return undo_info
-    
+
     def restore_state(self, undo_info, tiling_data):
-        """Restore state from undo"""
-        # Restore tiles
-        for tile_id, state in undo_info["tile_states"].items():
-            tile = tiling_data["tiles"][tile_id]
-            for key, value in state.items():
-                tile[key] = value
-        
-        # If the flip attempt performed a global rebuild, we MUST rebuild globally again
-        # after restoring tile geometry; otherwise we leave neighbors/graph inconsistent.
-        did_rebuild = bool(tiling_data.get("_flip_did_global_rebuild", False))
-        
-        if did_rebuild:
-            # Reconstruct neighbors + adjacency from the restored geometry
-            self._rebuild_adjacency_global(tiling_data)
-        else:
-            # Lightweight restore path (used when apply_flip failed before rebuild)
-            for key, neighbors in undo_info["adjacency_graph"].items():
-                tiling_data["adjacency_graph"][key] = neighbors
-        
-        # Clear cache for a safety neighborhood (energies depend on neighbors)
-        if hasattr(self.energy_model, "clear_cache"):
-            self.energy_model.clear_cache(tile_ids=list(undo_info["tile_states"].keys()))
-
-
+        """Restore exact records, including missing fields and neighbor order."""
+        tiles = tiling_data["tiles"]
+        for tile, topology in zip(tiles, undo_info["topology"]):
+            for key in ("id", "neighbors", "neighbors_full"):
+                if key in topology:
+                    tile[key] = topology[key]
+                else:
+                    tile.pop(key, None)
+        for i, state in undo_info["tile_states"].items():
+            tiles[i].clear()
+            tiles[i].update(state)
+        tiling_data["adjacency_graph"] = undo_info["adjacency_graph"]
+        tiling_data.pop("_flip_did_global_rebuild", None)
+        tiling_data.update(undo_info["rebuild_flag"])
+        clear_all_caches(self.energy_model)
 
     def apply_flip(self, cluster_ids: List[int], tiling_data: Dict) -> bool:
         """Apply phason flip"""
-        # Track whether we performed a full adjacency rebuild in this attempt
-        tiling_data["_flip_did_global_rebuild"] = False
-
-        if len(cluster_ids) != 3:
+        if len(cluster_ids) != 3 or len(set(cluster_ids)) != 3:
+            return False
+        tiles = tiling_data["tiles"]
+        if any(tiles[i].get("removed") or tiles[i].get("immobile") or not tiles[i].get("flippable", True)
+               for i in cluster_ids):
             return False
 
         
@@ -295,6 +268,33 @@ class FlipEngine:
         target_vertices = [boundary_cycle[i] for i in target_indices]
         new_interior = self._compute_new_interior(target_vertices, L)
         if new_interior is None: return False
+
+        nearby = set(cluster_ids)
+        for edge in boundary_edges:
+            nearby.update(edge_to_tiles[edge])
+        calculator = getattr(self.energy_model, "phason_calculator", None)
+        projection = calculator.M_par if calculator is not None else PENROSE_PROJECTION
+        origin = calculator.origin if calculator is not None else np.zeros(2)
+        try:
+            lift = lift_hexagon(
+                tiles, tiling_data["adjacency_graph"], edge_counts,
+                interior_vertex, nearby, projection, origin,
+            )
+        except ValueError as error:
+            if self.verbose:
+                print(f"   Rejected flip {cluster_ids}: {error}")
+            return False
+
+        if lift is not None:
+            corner_map, opposite = lift
+            projected = projection @ opposite + origin
+            residual = self._distance(new_interior, projected)
+            if residual > eps_len:
+                return False
+            if residual > VERTEX_TOLERANCE:
+                # Correct accumulated roundoff while retaining the fixed boundary.
+                new_interior = projected.tolist()
+            corner_map[vertex_key(new_interior)] = opposite
         if self._distance(new_interior, interior_vertex) < 0.1 * L: return False
         
         V = boundary_cycle
@@ -307,18 +307,37 @@ class FlipEngine:
         
         for vertices in new_rhombi_vertices:
             if not self._verify_rhombus(vertices, L, eps_len, eps_cross): return False
-            
+
+        new_lifts = None
+        if lift is not None:
+            try:
+                new_lifts = [lift_face(vertices, corner_map) for vertices in new_rhombi_vertices]
+            except (KeyError, ValueError) as error:
+                if self.verbose:
+                    print(f"   Rejected flip {cluster_ids}: {error}")
+                return False
+
         old_centers = [np.mean(tiling_data["tiles"][tid]["vertices"], axis=0) for tid in cluster_ids]
         new_centers = [np.mean(verts, axis=0) for verts in new_rhombi_vertices]
         best_perm, _ = self._find_best_permutation(old_centers, new_centers)
         
-        # Apply updates
+        # Both representations passed validation. Install them before scoring the trial.
+        tiling_data["_flip_did_global_rebuild"] = False
         for i, tile_id in enumerate(cluster_ids):
             tile = tiling_data["tiles"][tile_id]
             rhombus_idx = best_perm[i]
             tile["vertices"] = new_rhombi_vertices[rhombus_idx]
             tile["center"] = new_centers[rhombus_idx].tolist()
             tile["type"] = self._determine_tile_type(tile["vertices"])
+            if new_lifts is None:
+                tile.pop("lattice_coords", None)
+                tile.pop("strips", None)
+            else:
+                indices, families = new_lifts[rhombus_idx]
+                tile["lattice_coords"] = indices.tolist()
+                tile["strips"] = [
+                    {"family": family, "multiple": int(indices[family])} for family in families
+                ]
             
         # ---------------------------------------------------------
         # CRITICAL FIX: Replaced local updates with Global Rebuild
@@ -391,9 +410,7 @@ class FlipEngine:
         return len([v for v, c in vertex_counts.items() if c==3]) == 1
 
     def _normalize_edge(self, v1, v2):
-        v1_t = tuple(round(float(x), 10) for x in v1)
-        v2_t = tuple(round(float(x), 10) for x in v2)
-        return tuple(sorted([v1_t, v2_t]))
+        return tuple(sorted((vertex_key(v1), vertex_key(v2))))
 
     def _get_tolerance(self, scale=1.0): return max(1e-6, abs(scale)*1e-4)
     def _distance(self, v1, v2): return np.linalg.norm(np.array(v1)-np.array(v2))

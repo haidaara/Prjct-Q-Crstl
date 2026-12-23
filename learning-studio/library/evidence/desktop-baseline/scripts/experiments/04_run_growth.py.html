@@ -1,0 +1,435 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>04_run_growth.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>04_run_growth.py</h1><pre><span id="L1">#!/usr/bin/env python3</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">Run config-driven growth experiments with obstacle healing</span>
+<span id="L4">&quot;&quot;&quot;</span>
+<span id="L5"></span>
+<span id="L6">import json</span>
+<span id="L7">import toml</span>
+<span id="L8">from pathlib import Path</span>
+<span id="L9">import sys</span>
+<span id="L10">from datetime import datetime</span>
+<span id="L11">import numpy as np</span>
+<span id="L12">import traceback</span>
+<span id="L13"></span>
+<span id="L14"># Add project root</span>
+<span id="L15">project_root = Path(__file__).parent.parent.parent</span>
+<span id="L16">sys.path.append(str(project_root))</span>
+<span id="L17"></span>
+<span id="L18">PROJECT_ROOT = Path(__file__).resolve().parents[2]</span>
+<span id="L19"></span>
+<span id="L20">def short_path(p) -&gt; str:</span>
+<span id="L21">    p = Path(p)</span>
+<span id="L22">    try:</span>
+<span id="L23">        return str(p.resolve().relative_to(PROJECT_ROOT.resolve()))</span>
+<span id="L24">    except Exception:</span>
+<span id="L25">        parts = p.parts</span>
+<span id="L26">        return str(Path(*parts[-4:])) if len(parts) &gt; 4 else str(p)</span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29">from typing import Union</span>
+<span id="L30"></span>
+<span id="L31">def load_config(config_path: Union[str, Path] = &quot;configs/phase2_experiments.toml&quot;) -&gt; dict:</span>
+<span id="L32">    &quot;&quot;&quot;Load experiment configuration from TOML&quot;&quot;&quot;</span>
+<span id="L33">    config_path = Path(str(config_path))</span>
+<span id="L34">    if not config_path.exists():</span>
+<span id="L35">        print(f&quot;Config file not found: {config_path}&quot;)</span>
+<span id="L36">        sys.exit(1)</span>
+<span id="L37"></span>
+<span id="L38">    with open(config_path, &#x27;r&#x27;) as f:</span>
+<span id="L39">        config = toml.load(f)</span>
+<span id="L40"></span>
+<span id="L41">    # Ensure output directory exists</span>
+<span id="L42">    output_dir = Path(config.get(&quot;project&quot;, {}).get(&quot;output_dir&quot;, &quot;data/growth_experiments&quot;))</span>
+<span id="L43">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L44"></span>
+<span id="L45">    return config</span>
+<span id="L46"></span>
+<span id="L47">import re</span>
+<span id="L48">import shutil</span>
+<span id="L49"></span>
+<span id="L50">def density_token(d: float) -&gt; str:</span>
+<span id="L51">    return &quot;d&quot; + f&quot;{d:.3f}&quot;.replace(&quot;.&quot;, &quot;p&quot;)</span>
+<span id="L52"></span>
+<span id="L53">def next_run_id(folder: Path) -&gt; int:</span>
+<span id="L54">    nums = []</span>
+<span id="L55">    for p in folder.glob(&quot;*_run_*.json&quot;):</span>
+<span id="L56">        m = re.search(r&quot;_run_(\d+)$&quot;, p.stem)</span>
+<span id="L57">        if m:</span>
+<span id="L58">            nums.append(int(m.group(1)))</span>
+<span id="L59">    return (max(nums) + 1) if nums else 1</span>
+<span id="L60"></span>
+<span id="L61">def overwrite_latest(run_file: Path, latest_path: Path) -&gt; None:</span>
+<span id="L62">    shutil.copyfile(run_file, latest_path)</span>
+<span id="L63"></span>
+<span id="L64">from typing import Optional</span>
+<span id="L65"></span>
+<span id="L66">def find_obstacle_file(obstacle_type: str, density: float) -&gt; Optional[Path]:</span>
+<span id="L67">    &quot;&quot;&quot;Find obstacle file with flexible naming&quot;&quot;&quot;</span>
+<span id="L68">    base_path = Path(&quot;data/obstacles&quot;)</span>
+<span id="L69"></span>
+<span id="L70">    if not base_path.exists():</span>
+<span id="L71">        print(f&quot;Obstacle directory not found: {base_path}&quot;)</span>
+<span id="L72">        return None</span>
+<span id="L73"></span>
+<span id="L74">    patterns = [</span>
+<span id="L75">        f&quot;{obstacle_type}_density_{density}.json&quot;,</span>
+<span id="L76">        f&quot;{obstacle_type}_density_{density:.3f}.json&quot;,</span>
+<span id="L77">        f&quot;{obstacle_type}_density_{str(density).rstrip(&#x27;0&#x27;).rstrip(&#x27;.&#x27;)}.json&quot;</span>
+<span id="L78">    ]</span>
+<span id="L79"></span>
+<span id="L80">    for pattern in patterns:</span>
+<span id="L81">        file_path = base_path / obstacle_type / pattern</span>
+<span id="L82">        if file_path.exists():</span>
+<span id="L83">            return file_path</span>
+<span id="L84"></span>
+<span id="L85">    try:</span>
+<span id="L86">        import glob</span>
+<span id="L87">        pattern = f&quot;{obstacle_type}_density_*.json&quot;</span>
+<span id="L88">        files = list((base_path / obstacle_type).glob(pattern))</span>
+<span id="L89"></span>
+<span id="L90">        if files:</span>
+<span id="L91">            closest = min(files, key=lambda f: abs(float(f.stem.split(&#x27;_&#x27;)[-1]) - density))</span>
+<span id="L92">            print(f&quot;Using closest density: {closest.stem.split(&#x27;_&#x27;)[-1]} (requested: {density})&quot;)</span>
+<span id="L93">            return closest</span>
+<span id="L94">    except Exception:</span>
+<span id="L95">        pass</span>
+<span id="L96"></span>
+<span id="L97">    return None</span>
+<span id="L98"></span>
+<span id="L99">from typing import Optional</span>
+<span id="L100"></span>
+<span id="L101">def run_growth_experiment(config: dict, experiment_name: Optional[str] = None):</span>
+<span id="L102">    &quot;&quot;&quot;Run a single growth experiment&quot;&quot;&quot;</span>
+<span id="L103"></span>
+<span id="L104">    debug = config.get(&quot;debug&quot;, {})</span>
+<span id="L105">    verbosity = int(debug.get(&quot;verbosity&quot;, 1) or 1)</span>
+<span id="L106">    verbosity = 2 if verbosity &gt;= 2 else 1</span>
+<span id="L107"></span>
+<span id="L108">    progress_every = int(debug.get(&quot;progress_every&quot;, 1) or 1)</span>
+<span id="L109">    progress_every = max(1, progress_every)</span>
+<span id="L110"></span>
+<span id="L111">    trace_every = int(debug.get(&quot;trace_every&quot;, 50) or 50)</span>
+<span id="L112">    trace_every = max(1, trace_every)</span>
+<span id="L113"></span>
+<span id="L114">    if verbosity &gt;= 1:</span>
+<span id="L115">        print(&quot;Running growth experiment...&quot;)</span>
+<span id="L116">        print(&quot;=&quot; * 50)</span>
+<span id="L117">        print(f&quot;debug: verbosity={verbosity}, progress_every={progress_every}, trace_every={trace_every}&quot;)</span>
+<span id="L118"></span>
+<span id="L119">    import os, sys</span>
+<span id="L120">    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), &quot;..&quot;))</span>
+<span id="L121">    if ROOT not in sys.path:</span>
+<span id="L122">        sys.path.insert(0, ROOT)</span>
+<span id="L123"></span>
+<span id="L124">    from src.energy.combinatorial_classifier import CombinatorialVertexClassifier</span>
+<span id="L125">    from src.energy.widom_inspired_energy import EnergyParameters, WidomInspiredEnergy</span>
+<span id="L126">    from src.simulation.flip_engine import FlipEngine</span>
+<span id="L127">    from src.simulation.mc_engine import MonteCarloEngine</span>
+<span id="L128">    from src.simulation.growth_engine import GrowthSimulator</span>
+<span id="L129"></span>
+<span id="L130">    output_dir = Path(config.get(&quot;project&quot;, {}).get(&quot;output_dir&quot;, &quot;data/experiments/growth&quot;))</span>
+<span id="L131">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L132"></span>
+<span id="L133">    obstacle_type = config[&quot;obstacles&quot;][&quot;active_type&quot;]</span>
+<span id="L134">    density = config[&quot;obstacles&quot;][&quot;test_densities&quot;][0]</span>
+<span id="L135">    dtoken = density_token(density)</span>
+<span id="L136"></span>
+<span id="L137">    run_id = next_run_id(output_dir)</span>
+<span id="L138"></span>
+<span id="L139">    if experiment_name is None:</span>
+<span id="L140">        experiment_name = f&quot;growth_{obstacle_type}_{dtoken}_run_{run_id:03d}&quot;</span>
+<span id="L141"></span>
+<span id="L142">    print(f&quot;Experiment: {experiment_name}&quot;)</span>
+<span id="L143"></span>
+<span id="L144">    obstacle_type = config[&quot;obstacles&quot;][&quot;active_type&quot;]</span>
+<span id="L145">    density = float(config[&quot;obstacles&quot;][&quot;test_densities&quot;][0])</span>
+<span id="L146"></span>
+<span id="L147">    preferred_base = Path(</span>
+<span id="L148">        config.get(&quot;growth&quot;, {}).get(</span>
+<span id="L149">            &quot;tiling_path&quot;,</span>
+<span id="L150">            &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L151">        )</span>
+<span id="L152">    )</span>
+<span id="L153"></span>
+<span id="L154">    input_tiling_path = None</span>
+<span id="L155"></span>
+<span id="L156">    def load_json(p: Path) -&gt; dict:</span>
+<span id="L157">        with open(p, &quot;r&quot;) as f:</span>
+<span id="L158">            return json.load(f)</span>
+<span id="L159"></span>
+<span id="L160">    base_paths = [</span>
+<span id="L161">        preferred_base,</span>
+<span id="L162">        Path(&quot;data/processed/penrose_tiling_energy_initialized.json&quot;),</span>
+<span id="L163">        Path(&quot;penrose_tiling_energy_initialized.json&quot;),</span>
+<span id="L164">    ]</span>
+<span id="L165"></span>
+<span id="L166">    if density &gt; 0:</span>
+<span id="L167">        obstacle_file = find_obstacle_file(obstacle_type, density)</span>
+<span id="L168">        if obstacle_file and obstacle_file.exists():</span>
+<span id="L169">            print(f&quot;Loading obstacles: {obstacle_file}&quot;)</span>
+<span id="L170">            tiling_data = load_json(obstacle_file)</span>
+<span id="L171">            input_tiling_path = str(obstacle_file)</span>
+<span id="L172">        else:</span>
+<span id="L173">            # FIX: Crash if density &gt; 0 but file missing</span>
+<span id="L174">            print(f&quot;CRITICAL ERROR: Obstacle file not found for density {density}&quot;)</span>
+<span id="L175">            print(f&quot;   Expected path like: data/obstacles/{obstacle_type}/..._density_{density}.json&quot;)</span>
+<span id="L176">            print(f&quot;   Run &#x27;python scripts/02_generate_obstacles.py&#x27; to create it.&quot;)</span>
+<span id="L177">            sys.exit(1)</span>
+<span id="L178">    else:</span>
+<span id="L179">        for base_path in base_paths:</span>
+<span id="L180">            if base_path.exists():</span>
+<span id="L181">                tiling_data = load_json(base_path)</span>
+<span id="L182">                input_tiling_path = str(base_path)</span>
+<span id="L183">                break</span>
+<span id="L184">        else:</span>
+<span id="L185">            raise FileNotFoundError(&quot;Base tiling file not found&quot;)</span>
+<span id="L186"></span>
+<span id="L187">    if verbosity &gt;= 1:</span>
+<span id="L188">        print(&quot;Initializing simulation components...&quot;)</span>
+<span id="L189">    classifier = CombinatorialVertexClassifier()</span>
+<span id="L190"></span>
+<span id="L191">    energy_config = config.get(&quot;energy&quot;, {})</span>
+<span id="L192">    energy_params = EnergyParameters(</span>
+<span id="L193">        high_energy_penalty=energy_config.get(&quot;high_energy_penalty&quot;, 2.0),</span>
+<span id="L194">        medium_energy_penalty=energy_config.get(&quot;medium_energy_penalty&quot;, 1.0),</span>
+<span id="L195">        low_energy_reference=energy_config.get(&quot;low_energy_reference&quot;, 0.0),</span>
+<span id="L196">        neighbor_interaction_strength=energy_config.get(&quot;neighbor_interaction_strength&quot;, 0.1),</span>
+<span id="L197">        geometric_strain_penalty=energy_config.get(&quot;geometric_strain_penalty&quot;, 0.2)</span>
+<span id="L198">    )</span>
+<span id="L199">    energy_model = WidomInspiredEnergy(energy_params)</span>
+<span id="L200"></span>
+<span id="L201">    flip_engine = FlipEngine(classifier, energy_model)</span>
+<span id="L202"></span>
+<span id="L203">    mc_config = dict(config.get(&quot;monte_carlo&quot;, {}))</span>
+<span id="L204">    mc_config[&quot;verbosity&quot;] = verbosity</span>
+<span id="L205">    mc_config[&quot;trace_every&quot;] = trace_every</span>
+<span id="L206"></span>
+<span id="L207">    mc_engine = MonteCarloEngine(</span>
+<span id="L208">        temperature=mc_config.get(&quot;temperature&quot;, 1.5),</span>
+<span id="L209">        energy_model=energy_model,</span>
+<span id="L210">        flip_engine=flip_engine,</span>
+<span id="L211">        config=mc_config</span>
+<span id="L212">    )</span>
+<span id="L213"></span>
+<span id="L214">    growth_config = config.get(&quot;growth&quot;, {})</span>
+<span id="L215">    growth_sim = GrowthSimulator(mc_engine, growth_config)</span>
+<span id="L216"></span>
+<span id="L217">    window_size = tiling_data.get(&quot;window_size&quot;, [60.0, 60.0])</span>
+<span id="L218">    seed_center = [window_size[0] / 2, window_size[1] / 2]</span>
+<span id="L219">    tiling_data = growth_sim.initialize_seed(tiling_data, seed_center)</span>
+<span id="L220"></span>
+<span id="L221">    mc_engine.initialize_energy(tiling_data)</span>
+<span id="L222">    if verbosity &gt;= 1:</span>
+<span id="L223">        print(f&quot;Initial energy: {mc_engine.current_energy:.2f}&quot;)</span>
+<span id="L224"></span>
+<span id="L225">    growth_steps = growth_config.get(&quot;growth_steps&quot;, 10)</span>
+<span id="L226">    if verbosity &gt;= 1:</span>
+<span id="L227">        print(f&quot;Running {growth_steps} growth steps...&quot;)</span>
+<span id="L228"></span>
+<span id="L229">    config_path_used = config.get(&quot;_meta_config_path&quot;, &quot;configs/phase2_experiments.toml&quot;)</span>
+<span id="L230">    growth_cfg = config.get(&quot;growth&quot;, {})</span>
+<span id="L231"></span>
+<span id="L232">    experiment_data = {</span>
+<span id="L233">        &quot;meta&quot;: {</span>
+<span id="L234">            &quot;experiment&quot;: &quot;growth&quot;,</span>
+<span id="L235">            &quot;obstacle_type&quot;: obstacle_type,</span>
+<span id="L236">            &quot;density&quot;: density,</span>
+<span id="L237">            &quot;density_token&quot;: dtoken,</span>
+<span id="L238">            &quot;run_id&quot;: run_id,</span>
+<span id="L239">            &quot;input_tiling&quot;: input_tiling_path,</span>
+<span id="L240">            &quot;config&quot;: str(config_path_used)</span>
+<span id="L241">        },</span>
+<span id="L242">        &quot;params&quot;: {</span>
+<span id="L243">            &quot;growth_steps&quot;: growth_steps,</span>
+<span id="L244">            &quot;mc_steps_per_growth&quot;: growth_cfg.get(&quot;mc_steps_per_growth&quot;),</span>
+<span id="L245">            &quot;temperature&quot;: config.get(&quot;monte_carlo&quot;, {}).get(&quot;temperature&quot;),</span>
+<span id="L246">        },</span>
+<span id="L247">        &quot;metrics&quot;: {},</span>
+<span id="L248">        &quot;series&quot;: {</span>
+<span id="L249">            &quot;growth_steps&quot;: []</span>
+<span id="L250">        }</span>
+<span id="L251">    }</span>
+<span id="L252"></span>
+<span id="L253">    for step in range(growth_steps):</span>
+<span id="L254">        step_num = step + 1</span>
+<span id="L255">        do_progress_print = (verbosity &gt;= 1) and (</span>
+<span id="L256">            step_num == 1 or</span>
+<span id="L257">            step_num == growth_steps or</span>
+<span id="L258">            (step_num % progress_every == 0)</span>
+<span id="L259">        )</span>
+<span id="L260"></span>
+<span id="L261">        if do_progress_print:</span>
+<span id="L262">            print(f&quot;\n  Step {step_num}/{growth_steps}&quot;)</span>
+<span id="L263"></span>
+<span id="L264">        tiling_data, new_tiles, mc_stats = growth_sim.grow_step(tiling_data, obstacles={})</span>
+<span id="L265"></span>
+<span id="L266">        energy_model.update_tiling_energy(tiling_data)</span>
+<span id="L267">        </span>
+<span id="L268">        # --- METRIC REFINEMENT ---</span>
+<span id="L269">        # Get threshold from config</span>
+<span id="L270">        defect_thresh = config.get(&quot;healing&quot;, {}).get(&quot;defect_threshold&quot;, 1.5)</span>
+<span id="L271">        </span>
+<span id="L272">        # Filter for &quot;Grown&quot; tiles (Active region)</span>
+<span id="L273">        grown_tiles = [</span>
+<span id="L274">            t for t in tiling_data[&quot;tiles&quot;] </span>
+<span id="L275">            if t.get(&quot;growth_status&quot;) in [&quot;grown&quot;, &quot;frontier&quot;, &quot;seed&quot;] </span>
+<span id="L276">            and not t.get(&quot;removed&quot;, False)</span>
+<span id="L277">        ]</span>
+<span id="L278">        </span>
+<span id="L279">        # 1. Total Defects (Energy Based)</span>
+<span id="L280">        total_defects = sum(1 for t in grown_tiles if t.get(&quot;local_energy&quot;, 0.0) &gt; defect_thresh)</span>
+<span id="L281">        </span>
+<span id="L282">        # 2. Bulk Defects (Geometric Violations Only) - HEALABLE</span>
+<span id="L283">        # We use the original vertex_class here or the is_boundary flag</span>
+<span id="L284">        bulk_defects = sum(1 for t in grown_tiles </span>
+<span id="L285">                           if t.get(&quot;local_energy&quot;, 0.0) &gt; defect_thresh </span>
+<span id="L286">                           and not t.get(&quot;is_boundary&quot;, False))</span>
+<span id="L287">        </span>
+<span id="L288">        # 3. Surface Defects (Topology) - IRREDUCIBLE at edges</span>
+<span id="L289">        surface_defects = sum(1 for t in grown_tiles </span>
+<span id="L290">                              if t.get(&quot;local_energy&quot;, 0.0) &gt; defect_thresh </span>
+<span id="L291">                              and t.get(&quot;is_boundary&quot;, False))</span>
+<span id="L292"></span>
+<span id="L293">        step_metrics = {</span>
+<span id="L294">            &quot;step&quot;: step + 1,</span>
+<span id="L295">            &quot;new_tiles&quot;: len(new_tiles),</span>
+<span id="L296">            &quot;total_energy&quot;: mc_engine.current_energy,</span>
+<span id="L297">            &quot;defect_count&quot;: total_defects,      # The raw count (will look high)</span>
+<span id="L298">            &quot;bulk_defects&quot;: bulk_defects,       # The healable count (should go down)</span>
+<span id="L299">            &quot;surface_defects&quot;: surface_defects, # The boundary cost</span>
+<span id="L300">            &quot;acceptance_rate&quot;: mc_stats.get(&quot;acceptance_rate&quot;, 0.0),</span>
+<span id="L301">            # ...</span>
+<span id="L302">        }</span>
+<span id="L303">        </span>
+<span id="L304">        step_metrics = {</span>
+<span id="L305">            &quot;step&quot;: step + 1,</span>
+<span id="L306">            &quot;new_tiles&quot;: len(new_tiles),</span>
+<span id="L307">            &quot;acceptance_rate&quot;: mc_stats.get(&quot;acceptance_rate&quot;, 0.0),</span>
+<span id="L308">            &quot;delta_mean&quot;: mc_stats.get(&quot;delta_mean&quot;),</span>
+<span id="L309">            &quot;delta_std&quot;: mc_stats.get(&quot;delta_std&quot;),</span>
+<span id="L310">            &quot;positive_ratio&quot;: mc_stats.get(&quot;positive_ratio&quot;),   </span>
+<span id="L311">            &quot;total_energy&quot;: mc_engine.current_energy</span>
+<span id="L312">        }</span>
+<span id="L313"></span>
+<span id="L314">        grown_tiles = [t for t in tiling_data[&#x27;tiles&#x27;]</span>
+<span id="L315">                      if t.get(&#x27;growth_status&#x27;) in [&#x27;seed&#x27;, &#x27;grown&#x27;, &#x27;frontier&#x27;, &#x27;recently_grown&#x27;]]</span>
+<span id="L316">        if grown_tiles:</span>
+<span id="L317">            defects = sum(1 for t in grown_tiles if t.get(&#x27;vertex_class&#x27;) == &#x27;HIGH_ENERGY&#x27;)</span>
+<span id="L318">            step_metrics[&quot;defect_count&quot;] = defects</span>
+<span id="L319">            step_metrics[&quot;defect_density&quot;] = defects / len(grown_tiles)</span>
+<span id="L320"></span>
+<span id="L321">        experiment_data[&quot;series&quot;][&quot;growth_steps&quot;].append(step_metrics)</span>
+<span id="L322"></span>
+<span id="L323">        if do_progress_print:</span>
+<span id="L324">            print(f&quot;    New tiles: {len(new_tiles)}, Defects: {step_metrics.get(&#x27;defect_count&#x27;, 0)}&quot;)</span>
+<span id="L325">            print(f&quot;    Acceptance rate: {step_metrics[&#x27;acceptance_rate&#x27;]:.1%}&quot;)</span>
+<span id="L326"></span>
+<span id="L327">    series = experiment_data[&quot;series&quot;][&quot;growth_steps&quot;]</span>
+<span id="L328">    last = series[-1] if series else {}</span>
+<span id="L329"></span>
+<span id="L330">    experiment_data[&quot;metrics&quot;] = {</span>
+<span id="L331">        &quot;final_energy&quot;: last.get(&quot;total_energy&quot;),</span>
+<span id="L332">        &quot;defects_end&quot;: last.get(&quot;defect_count&quot;),</span>
+<span id="L333">        &quot;defect_density_end&quot;: last.get(&quot;defect_density&quot;),</span>
+<span id="L334">        &quot;mean_acceptance_rate&quot;: (</span>
+<span id="L335">            sum(s.get(&quot;acceptance_rate&quot;, 0.0) for s in series) / len(series)</span>
+<span id="L336">            if series else None</span>
+<span id="L337">        ),</span>
+<span id="L338">        &quot;total_new_tiles&quot;: int(sum(s.get(&quot;new_tiles&quot;, 0) for s in series)) if series else 0</span>
+<span id="L339">    }</span>
+<span id="L340"></span>
+<span id="L341">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L342"></span>
+<span id="L343">    experiment_file = output_dir / f&quot;{experiment_name}.json&quot;</span>
+<span id="L344">    latest_file = output_dir / &quot;latest.json&quot;</span>
+<span id="L345"></span>
+<span id="L346">    import copy</span>
+<span id="L347">    save_data = copy.deepcopy(experiment_data)</span>
+<span id="L348"></span>
+<span id="L349">    def convert_for_json(obj):</span>
+<span id="L350">        if isinstance(obj, np.integer):</span>
+<span id="L351">            return int(obj)</span>
+<span id="L352">        elif isinstance(obj, np.floating):</span>
+<span id="L353">            return float(obj)</span>
+<span id="L354">        elif isinstance(obj, np.ndarray):</span>
+<span id="L355">            return obj.tolist()</span>
+<span id="L356">        elif isinstance(obj, dict):</span>
+<span id="L357">            return {k: convert_for_json(v) for k, v in obj.items()}</span>
+<span id="L358">        elif isinstance(obj, list):</span>
+<span id="L359">            return [convert_for_json(item) for item in obj]</span>
+<span id="L360">        else:</span>
+<span id="L361">            return obj</span>
+<span id="L362"></span>
+<span id="L363">    save_data = convert_for_json(save_data)</span>
+<span id="L364"></span>
+<span id="L365">    with open(experiment_file, &#x27;w&#x27;) as f:</span>
+<span id="L366">        json.dump(save_data, f, indent=2)</span>
+<span id="L367"></span>
+<span id="L368">    overwrite_latest(experiment_file, latest_file)</span>
+<span id="L369"></span>
+<span id="L370"># --- CONTRACT FIX: Create Run Directory ---</span>
+<span id="L371">    run_dir = output_dir / experiment_name</span>
+<span id="L372">    run_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L373"></span>
+<span id="L374">    # 1. Save Full State (Geometry) inside the Run Folder</span>
+<span id="L375">    if config.get(&quot;metrics&quot;, {}).get(&quot;save_full_state&quot;, False):</span>
+<span id="L376">        tiling_file = run_dir / f&quot;{experiment_name}_final.json&quot;</span>
+<span id="L377">        with open(tiling_file, &#x27;w&#x27;) as f:</span>
+<span id="L378">            json.dump(tiling_data, f, indent=2)</span>
+<span id="L379"></span>
+<span id="L380">    # 2. Visualization (New: Saves to .../run_XXX/viz/)</span>
+<span id="L381">    if config.get(&quot;metrics&quot;, {}).get(&quot;save_visualization&quot;, False):</span>
+<span id="L382">        print(f&quot;Generating visualization...&quot;)</span>
+<span id="L383">        try:</span>
+<span id="L384">            from src.viz.static_plots import plot_physics_matrix</span>
+<span id="L385">            </span>
+<span id="L386">            viz_dir = run_dir / &quot;viz&quot;</span>
+<span id="L387">            viz_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L388">            </span>
+<span id="L389">            fmt = config.get(&quot;metrics&quot;, {}).get(&quot;plot_format&quot;, &quot;png&quot;)</span>
+<span id="L390">            viz_path = viz_dir / f&quot;{experiment_name}_matrix.{fmt}&quot;</span>
+<span id="L391">            </span>
+<span id="L392">            # Use &#x27;tiling_data&#x27; which is available in your script</span>
+<span id="L393">            plot_physics_matrix(tiling_data, save_path=str(viz_path))</span>
+<span id="L394">            </span>
+<span id="L395">        except Exception as e:</span>
+<span id="L396">            print(f&quot;   Visualization failed: {e}&quot;)</span>
+<span id="L397">            # import traceback; traceback.print_exc()</span>
+<span id="L398"></span>
+<span id="L399">    if verbosity &gt;= 1:</span>
+<span id="L400">        print(f&quot;\nExperiment complete!&quot;)</span>
+<span id="L401">    print(f&quot;Results saved to: {short_path(experiment_file)}&quot;)</span>
+<span id="L402"></span>
+<span id="L403">    return experiment_data</span>
+<span id="L404"></span>
+<span id="L405">if __name__ == &quot;__main__&quot;:</span>
+<span id="L406">    import argparse</span>
+<span id="L407"></span>
+<span id="L408">    parser = argparse.ArgumentParser(description=&quot;Run growth experiment&quot;)</span>
+<span id="L409">    parser.add_argument(&quot;--config&quot;, &quot;-c&quot;, default=&quot;configs/phase2_experiments.toml&quot;,</span>
+<span id="L410">                       help=&quot;Configuration file path&quot;)</span>
+<span id="L411">    parser.add_argument(&quot;--name&quot;, &quot;-n&quot;, help=&quot;Experiment name (optional)&quot;)</span>
+<span id="L412"></span>
+<span id="L413">    args = parser.parse_args()</span>
+<span id="L414"></span>
+<span id="L415">    try:</span>
+<span id="L416">        config = load_config(args.config)</span>
+<span id="L417">        config[&quot;_meta_config_path&quot;] = args.config</span>
+<span id="L418"></span>
+<span id="L419">        results = run_growth_experiment(config, args.name)</span>
+<span id="L420"></span>
+<span id="L421">        series = results.get(&quot;series&quot;, {}).get(&quot;growth_steps&quot;, [])</span>
+<span id="L422">        print(&quot;\n&quot; + &quot;=&quot; * 50)</span>
+<span id="L423">        print(&quot;EXPERIMENT SUMMARY:&quot;)</span>
+<span id="L424">        print(f&quot;  Total steps: {len(series)}&quot;)</span>
+<span id="L425"></span>
+<span id="L426">        if series:</span>
+<span id="L427">            last_step = series[-1]</span>
+<span id="L428">            print(f&quot;  Final energy: {last_step.get(&#x27;total_energy&#x27;, float(&#x27;nan&#x27;)):.2f}&quot;)</span>
+<span id="L429">            if &#x27;defect_density&#x27; in last_step:</span>
+<span id="L430">                print(f&quot;  Final defect density: {last_step[&#x27;defect_density&#x27;]:.3f}&quot;)</span>
+<span id="L431"></span>
+<span id="L432">    except Exception as e:</span>
+<span id="L433">        print(f&quot;Error running experiment: {e}&quot;)</span>
+<span id="L434">        traceback.print_exc()</span>
+<span id="L435">        sys.exit(1)</span></pre>

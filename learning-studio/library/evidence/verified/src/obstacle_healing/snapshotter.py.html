@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>snapshotter.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>snapshotter.py</h1><pre><span id="L1"># src/obstacle_healing/snapshotter.py</span>
+<span id="L2">from __future__ import annotations</span>
+<span id="L3"></span>
+<span id="L4">import json</span>
+<span id="L5">from dataclasses import dataclass, field</span>
+<span id="L6">from pathlib import Path</span>
+<span id="L7">from typing import Any, Dict, List, Optional</span>
+<span id="L8"></span>
+<span id="L9"></span>
+<span id="L10">@dataclass</span>
+<span id="L11">class SnapshotIndexEntry:</span>
+<span id="L12">    step: int</span>
+<span id="L13">    label: str</span>
+<span id="L14">    filename: str</span>
+<span id="L15">    temperature: float</span>
+<span id="L16"></span>
+<span id="L17"></span>
+<span id="L18">@dataclass</span>
+<span id="L19">class Snapshotter:</span>
+<span id="L20">    run_dir: Path</span>
+<span id="L21">    snapshots_subdir: str = &quot;snapshots&quot;</span>
+<span id="L22">    index: List[SnapshotIndexEntry] = field(default_factory=list)</span>
+<span id="L23"></span>
+<span id="L24">    def __post_init__(self) -&gt; None:</span>
+<span id="L25">        self.run_dir = Path(self.run_dir)</span>
+<span id="L26">        (self.run_dir / self.snapshots_subdir).mkdir(parents=True, exist_ok=True)</span>
+<span id="L27"></span>
+<span id="L28">    def save_snapshot(</span>
+<span id="L29">        self, *,</span>
+<span id="L30">        tiling: Dict,</span>
+<span id="L31">        step: int,</span>
+<span id="L32">        label: str,</span>
+<span id="L33">        temperature: float,</span>
+<span id="L34">        metrics: Optional[Dict[str, Any]] = None</span>
+<span id="L35">    ) -&gt; str:</span>
+<span id="L36">        fname = f&quot;snapshot_{step:04d}_{label}.json&quot;</span>
+<span id="L37">        path = self.run_dir / self.snapshots_subdir / fname</span>
+<span id="L38"></span>
+<span id="L39">        payload = {</span>
+<span id="L40">            &quot;meta&quot;: {</span>
+<span id="L41">                &quot;run_id&quot;: str(tiling.get(&quot;metadata&quot;, {}).get(&quot;run_id&quot;, &quot;UNKNOWN_RUN&quot;)),</span>
+<span id="L42">                &quot;step&quot;: int(step),</span>
+<span id="L43">                &quot;label&quot;: str(label),</span>
+<span id="L44">                &quot;temperature&quot;: float(temperature),</span>
+<span id="L45">            },</span>
+<span id="L46">            &quot;metrics&quot;: metrics or {},</span>
+<span id="L47">            &quot;obstacle_metadata&quot;: tiling.get(&quot;obstacle_metadata&quot;),</span>
+<span id="L48">            &quot;tiling&quot;: tiling,</span>
+<span id="L49">        }</span>
+<span id="L50">        with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</span>
+<span id="L51">            json.dump(payload, f, ensure_ascii=False, indent=2)</span>
+<span id="L52"></span>
+<span id="L53">        self.index.append(SnapshotIndexEntry(</span>
+<span id="L54">            step=int(step),</span>
+<span id="L55">            label=str(label),</span>
+<span id="L56">            filename=str(path.relative_to(self.run_dir)),</span>
+<span id="L57">            temperature=float(temperature),</span>
+<span id="L58">        ))</span>
+<span id="L59">        return str(path)</span>
+<span id="L60"></span>
+<span id="L61">    def write_index(self) -&gt; str:</span>
+<span id="L62">        path = self.run_dir / &quot;snapshot_index.json&quot;</span>
+<span id="L63">        data = [{&quot;step&quot;: e.step, &quot;label&quot;: e.label, &quot;temperature&quot;: e.temperature, &quot;file&quot;: e.filename} for e in self.index]</span>
+<span id="L64">        with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</span>
+<span id="L65">            json.dump({&quot;snapshots&quot;: data}, f, ensure_ascii=False, indent=2)</span>
+<span id="L66">        return str(path)</span></pre>

@@ -1,0 +1,15 @@
+start: 4406 tiles, old engine offers 2142 clusters, new core 2142 flippable vertices
+250 flips: identical face sets, identical pools of 1798 (78 s)
+500 flips: identical face sets, identical pools of 1641 (155 s)
+750 flips: identical face sets, identical pools of 1535 (238 s)
+1000 flips: identical face sets, identical pools of 1464 (321 s)
+1250 flips: identical face sets, identical pools of 1452 (398 s)
+1500 flips: identical face sets, identical pools of 1454 (476 s)
+1750 flips: identical face sets, identical pools of 1462 (556 s)
+2000 flips: identical face sets, identical pools of 1446 (637 s)
+2250 flips: identical face sets, identical pools of 1436 (717 s)
+2500 flips: identical face sets, identical pools of 1410 (798 s)
+2750 flips: identical face sets, identical pools of 1421 (877 s)
+3000 flips: identical face sets, identical pools of 1421 (957 s)
+RESULT: PASS. 3000 flips, compared every 1; pools compared 12 times; largest corner difference 1.78e-06; index histogram {0: 42, 1: 654, 2: 1569, 3: 1621, 4: 651, 5: 45}; vertices outside four levels 87
+time per flip, geometry only: old 157.8 ms, new 73.6 us, ratio 2144

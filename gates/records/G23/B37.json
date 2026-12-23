@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m6/test_annealing.py::test_run_until_stops_at_the_flip_that_reaches_the_target",
+  "message": "assert 2 > 2\n +  where 2 = <src.sampler.fast.FastSampler object at 0x7f37b16a69c0>.energy",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 173
+ }
+}

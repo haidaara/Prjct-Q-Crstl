@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Qcrystal Verification Results.md</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../index.html">Field Studio</a><h1>Qcrystal Verification Results.md</h1><pre># Qcrystal Verification Results
+
+The steps below use the isolated `verification/steps-1-5` branch in <a href="../verified/contents.html">Qcrystal-Verification</a>. The <a href="../desktop-baseline/contents.html">Desktop checkout</a> is the reference. The checks use its Python 3.14.7 virtual environment.
+
+## 1. Post-flip coordinates
+
+The flip reconstructs the opposite vertex of a lifted three-dimensional unit cube. Each new rhombus receives its own lattice anchor and strip indices. Matching the three faces by strip family pair preserves the tile IDs when the move is reversed. The energy model checks stored lifts and uses an integer fit when reading older geometric records.
+
+- The two historical flips exercised all six previously problematic sites. Both moves and their reverses passed the center reconstruction gate of `10⁻⁸`. Projected corners agreed with the stored polygons within `2 × 10⁻⁶`, which accommodates the six-decimal exported vertices.
+- The reversal restored the original geometry, tile IDs, lattice tags, adjacency, and total energy. Forced rejection also restored the structural state. Pore-rim and occupied growth-front moves passed the same reconstruction and energy checks.
+- Largest observed discrepancy between tracked and freshly recomputed energy was `1.14 × 10⁻¹³` model energy units. The full 4,406-tile reference still passed reconstruction with maximum residual `2.07 × 10⁻¹³`.
+
+The regression entry point is `scripts/validation/verify_flip_lattice.py`. <a href="../verified/scripts/validation/verify_flip_lattice.py.html">Flip regression</a>
+
+## 2. Monte Carlo sampling
+
+The reversible move on tiles 2971, 2972, and 3355 yielded 2,141 forward candidates and 2,139 reverse candidates. The two proposal probabilities were `0.000467071462` and `0.000467508181`. The reverse-to-forward proposal ratio was `1.00093502`. Forward and reverse energy changes were `−0.02427051` and `+0.02427051`, respectively.
+
+At `T = 0.6`, the uphill acceptance cutoff was `0.960356365`. Draws on either side of the cutoff produced the expected acceptance and rejection. Both equal and downhill energy changes passed without a random draw. Two independent state loads with seed 123 reproduced the same six accepted steps, energy history, and final state.
+
+The study uses **finite annealing**. The measured difference in proposal probabilities matters for any future equilibrium claim. <a href="../verified/scripts/validation/verify_mc_sampling.py.html">Sampling verification</a>
+
+## 3. Shared defect criterion
+
+The clean, pore, and fixed-defect samples were scored on the same 1,799 initially mobile four-neighbor sites, using the same flippable mask for the sensitivity test. Each case received 20 proposals at `T = 10` with seeds 123, 124, and 125. Forced-rejection controls preserved centers and the original bulk energies.
+
+| Seed | Clean | Pores | Fixed defects |
+| --- | ---: | ---: | ---: |
+| 123 | 25 | 25 | 25 |
+| 124 | 27 | 26 | 27 |
+| 125 | 34 | 34 | 34 |
+
+These counts use **a bulk-energy increase greater than 0.01 from the same tile’s pre-run baseline**. The chosen screening threshold is one percent of the configured unit step between the low and medium geometry penalties. The absolute 0.5 and 1.5 cutoffs both flagged zero interior tiles after heating in every case. The baseline-relative counts responded across the nine heated runs, and pore-rim and outer-edge scores were recorded separately. Every moved center passed reconstruction and the largest energy discrepancy was `5.68 × 10⁻¹³`. The flags describe excess energy in this model.
+
+Per-seed output is in `data/verification/criterion-123.json` through `criterion-125.json`.
+
+## 4. Controlled healing comparison
+
+The 30 × 30 patch had 1,116 tiles and 1,006 eligible starting sites. The pore and fixed-defect cases each affected exactly 101 eligible sites. All conditions used the same 549 interior scoring IDs and their own physical constraints. The heated arms received 40 initial proposals at `T = 10`. The unheated arms received the same 40 proposals at `T = 0.6`. Both then received 20 proposals at each of `0.6`, `0.3`, `0.15`, and `0.1`.
+
+| Condition | Heated, pre-cooling mean → final mean ± SD | Unheated, pre-cooling mean → final mean ± SD |
+| --- | ---: | ---: |
+| Clean | 34.3 → 68.7 ± 9.3 | 32.3 → 64.7 ± 5.5 |
+| Pores | 34.0 → 64.7 ± 4.9 | 33.0 → 67.7 ± 1.2 |
+| Fixed defects | 29.3 → 56.0 ± 2.6 | 25.7 → 47.3 ± 8.1 |
+
+Counts are baseline-relative interior flags across seeds 123–125. Every arm finished with more flags than it had immediately before cooling. This pilot provides no evidence of recovery under the selected short schedule. Maximum tracked-to-fresh energy discrepancy was `1.59 × 10⁻¹²`, and all checked moved centers passed reconstruction. The generator flagged one tile with a single neighbor at the clipped edge. It was pinned and excluded from the interior scoring cohort. The per-seed files contain the paired outcomes, regional counts, acceptance, and energy checks.
+
+Per-seed output is in `data/verification/healing-123.json` through `healing-125.json`.
+
+## 5. Growth, batch, and analysis
+
+Growth now relaxes the occupied mobile tiles, attaches one layer of adjacent empty sites, and recomputes the energy on the resulting state. Empty and removed sites contribute zero energy. Fixed sites stay occupied and their geometry stays in place. This is a growth front on a precomputed Penrose scaffold.
+
+The single-layer test attached 33 tiles with zero Monte Carlo proposals. Its stored energy and fresh recomputation agreed at `1131.7437564897054` model energy units. The three-layer runs used seed 123, eight proposals per layer, and `T = 0.8`. All three used seed center `[20, 30]` with radius 5 because a pore in the bundled layout covers the default center `[30, 30]`.
+
+| Input | Seed sites | Attachments by layer | Accepted proposals by layer | Largest energy discrepancy |
+| --- | ---: | ---: | ---: | ---: |
+| Clean | 95 | 31, 36, 43 | 8, 7, 8 | 4.55 × 10⁻¹³ |
+| Pores | 57 | 17, 23, 25 | 8, 5, 6 | 9.09 × 10⁻¹³ |
+| Fixed defects | 85 | 30, 29, 36 | 8, 6, 6 | 1.82 × 10⁻¹² |
+
+- The audit checked every layer&#x27;s neighbor eligibility, birth records, saved energies, and surface bond counts. All moved sites passed center reconstruction and all locked sites retained their geometry. A second clean run reproduced its metrics, tile state, and adjacency.
+- The pore batch loaded the nominal 10% input and recorded 481 actual removals. Its two steps matched the first two standalone pore steps. The standalone fixed-defect input retained all 418 added pins. The clean file was rejected when presented as the 10% pore case, and a missing 7% file did not select the nearby 10% input.
+- The growth analyzer produced three rows. The temperature analyzer read both two-layer runs at 0.1 and 0.8. Both wrote populated CSVs and valid plots and still read the older root-level growth data format. Growth defect counts are the existing geometric classification used by the growth runner.
+- All four existing growth gateway tests passed. The Desktop checkout had the same Git status and source, script, and configuration fingerprint across all 81 files checked.
+- After the growth changes, the flip and sampling checks passed again. The seed-123 criterion and controlled-healing reports reproduced byte for byte.
+
+<a href="../verified/data/verification/growth/audit-results.json">Growth audit and exact results</a> · <a href="../verified/data/verification/growth/contents.html">Growth inputs, outputs, and analysis files</a>
+</pre>

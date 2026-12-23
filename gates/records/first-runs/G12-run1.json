@@ -1,0 +1,114 @@
+{
+ "gate": "G12",
+ "title": "Error and survival tools on degenerate input",
+ "commit": "6eca318fbedfc4b7b8e2bb8f696074bd484e928d",
+ "passed": false,
+ "lines_passed": 6,
+ "lines": [
+  {
+   "name": "1. NaN in the input is refused by every tool",
+   "passed": false,
+   "detail": "0 of 11 refuse; not: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: HANG (still running after 30 s)', 'quantile_time: HANG (still running after 30 s)', 'survival.mean_with_error: ok']"
+  },
+  {
+   "name": "1. +inf in the input is refused by every tool",
+   "passed": false,
+   "detail": "0 of 11 refuse; not: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: ok', 'quantile_time: ok', 'survival.mean_with_error: ok']"
+  },
+  {
+   "name": "1. -inf in the input is refused by every tool",
+   "passed": false,
+   "detail": "0 of 11 refuse; not: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: ok', 'quantile_time: ok', 'survival.mean_with_error: ok']"
+  },
+  {
+   "name": "2. constant series: finite numbers, error 0",
+   "passed": true,
+   "detail": "{'blocking': 'ok', 'tau_int': 'ok', 'mean_with_error': 'ok', 'specific_heat': 'ok', 'weighted_mean': 'ok'}"
+  },
+  {
+   "name": "3. trend or step: never trusted",
+   "passed": true,
+   "detail": "trusted in 0 (ramp), 0 (step at the middle), 0 (step in the last eighth) of 100 series each"
+  },
+  {
+   "name": "4. alternating series: finite, error not above naive",
+   "passed": true,
+   "detail": "ok: error 0.0004941058844013092, naive 0.015626907697949846"
+  },
+  {
+   "name": "5. series of 1 to 64 values",
+   "passed": true,
+   "detail": "0 bad results (e.g. []); trusted 0 times"
+  },
+  {
+   "name": "6. heavy tails: finite or refused",
+   "passed": true,
+   "detail": "0 bad results; e.g. []"
+  },
+  {
+   "name": "7. independent values",
+   "passed": false,
+   "detail": "error / (sigma/sqrt n) from 0.979 to 1.223; trusted 200 of 200"
+  },
+  {
+   "name": "8. AR(1), tau_int 9.5",
+   "passed": true,
+   "detail": "mean error / exact = 1.028 (spread 0.077)"
+  },
+  {
+   "name": "9. wilson",
+   "passed": false,
+   "detail": "not refused: [(2.5, 2)]; bounds in order: False"
+  },
+  {
+   "name": "10. survival tools",
+   "passed": false,
+   "detail": "none finished -> inf: ok; all tied -> 4: ok; one run: ok; unequal lengths refused: WRONG; no runs refused: WRONG; negative time refused: WRONG; early-censored runs kept: ok"
+  },
+  {
+   "name": "11. combine_runs with a zero error is refused",
+   "passed": false,
+   "detail": "other: ZeroDivisionError: float division by zero"
+  },
+  {
+   "name": "12. a count in a cell of zero expectation gives probability 0",
+   "passed": false,
+   "detail": "pooled_chi2, 5 counts where 0 expected: p = 1; pooled_chi2, totals equal: p = 1; grouped_chi2, 5 counts where 0 expected: p = 0.752"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "11 tools take NaN without refusing: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: HANG (still running after 30 s)', 'quantile_time: HANG (still running after 30 s)', 'survival.mean_with_error: ok']"
+  },
+  {
+   "severity": "S2",
+   "text": "11 tools take +inf without refusing: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: ok', 'quantile_time: ok', 'survival.mean_with_error: ok']"
+  },
+  {
+   "severity": "S2",
+   "text": "11 tools take -inf without refusing: ['blocking: ok', 'tau_int: ok', 'mean_with_error: ok', 'specific_heat: ok', 'weighted_mean: ok', 'weighted_mean (weights): ok', 'combine_runs (means): ok', 'combine_runs (errors): ok', 'kaplan_meier: ok', 'quantile_time: ok', 'survival.mean_with_error: ok']"
+  },
+  {
+   "severity": "S3",
+   "text": "wilson does not refuse impossible counts with a ValueError: [(2.5, 2)]"
+  },
+  {
+   "severity": "S2",
+   "text": "survival tools: 'unequal lengths refused' fails."
+  },
+  {
+   "severity": "S2",
+   "text": "survival tools: 'no runs refused' fails."
+  },
+  {
+   "severity": "S2",
+   "text": "survival tools: 'negative time refused' fails."
+  },
+  {
+   "severity": "S2",
+   "text": "The chi-square tools pool a cell of zero expectation with its neighbours: a move the exact table forbids would not fail the test by itself. To check: whether any exit test relies on it."
+  }
+ ],
+ "seconds": 68.4
+}

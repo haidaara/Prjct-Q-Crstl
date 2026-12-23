@@ -1,0 +1,127 @@
+
+=== tiling topology ===
+VALIDATING TILING STRUCTURE
+============================================================
+1) ID consistency (id == index)
+2) Parse adjacency + invariants
+3) Coordination (active tiles only)
+   Active tiles: 4406
+   Coordination distribution: {1: 12, 2: 103, 3: 108, 4: 4183}
+PASS: tiling topology looks healthy.
+
+=== pores topology ===
+VALIDATING TILING STRUCTURE
+============================================================
+1) ID consistency (id == index)
+2) Parse adjacency + invariants
+3) Coordination (active tiles only)
+   Active tiles: 3925
+   Coordination distribution: {1: 12, 2: 160, 3: 216, 4: 3537}
+PASS: tiling topology looks healthy.
+
+=== pins topology ===
+VALIDATING TILING STRUCTURE
+============================================================
+1) ID consistency (id == index)
+2) Parse adjacency + invariants
+3) Coordination (active tiles only)
+   Active tiles: 4406
+   Coordination distribution: {1: 12, 2: 103, 3: 108, 4: 4183}
+PASS: tiling topology looks healthy.
+
+=== Obstacles ===
+PASS pores_density_0.1.json: 481 treatment tiles, 481 removed, 223 immobile.
+PASS fixed_defects_density_0.1.json: 418 treatment tiles, 0 removed, 641 immobile.
+
+=== Clean phason calibration ===
+   NOTE: multiple gauge sums exist in calibration: {'-3': 2226, '-2': 2180}
+    If lifting enforces a single target_sum, other-gauge tiles will show nonzero reconstruction_error.
+
+=== Single-tile diagnostics ===
+tile_id: 100
+center: [2.772542485937363, 36.14640348708876]
+indices: [1, -14, -10, 7, 14]
+gauge_sum: -2
+target_sum: -3
+gauge_ok: True
+perp: [-0.2930253604485743, -0.7213961828359251, -0.47905992114816387]
+reconstruction_error: 5.18520508776607e-14
+best_pair_key: 0,4
+stored_lattice_coords: [1, -14, -10, 7, 14]
+stored_lattice_sum   : -2
+pair_key_hint(from strips): 0,4
+indices_delta(lift - stored): [0, 0, 0, 0, 0]  delta_sum=0
+forward_pair_key: 0,4
+forward_error   : 5.18520508777e-14
+
+=== Sample summary ===
+samples: 120
+reconstruction_error: mean=6.37858e-14  p95=1.30651e-13  max=1.57766e-13
+gauge_ok: 120/120
+status: PASS
+
+Worst 10 tiles (by reconstruction_error):
+  tile=2992 err=1.57766090405e-13 stored_sum=-2 gauge_sum=-2 hint=2,3 best=2,3
+  tile=3032 err=1.45791180221e-13 stored_sum=-2 gauge_sum=-2 hint=2,4 best=2,4
+  tile=1597 err=1.43873938408e-13 stored_sum=-2 gauge_sum=-2 hint=0,2 best=0,2
+  tile=4205 err=1.37962443879e-13 stored_sum=-2 gauge_sum=-2 hint=3,4 best=3,4
+  tile=1594 err=1.32168588875e-13 stored_sum=-2 gauge_sum=-2 hint=0,3 best=0,3
+  tile=2993 err=1.31017606823e-13 stored_sum=-3 gauge_sum=-3 hint=2,4 best=2,4
+  tile=1735 err=1.30631692562e-13 stored_sum=-2 gauge_sum=-2 hint=0,1 best=0,1
+  tile=1858 err=1.2570784245e-13 stored_sum=-2 gauge_sum=-2 hint=1,4 best=1,4
+  tile=1944 err=1.2570784245e-13 stored_sum=-3 gauge_sum=-3 hint=1,2 best=1,2
+  tile=2373 err=1.2570784245e-13 stored_sum=-2 gauge_sum=-2 hint=1,4 best=1,4
+
+phason_energy(tile=100): 0.0432295
+
+=== Flip lattice coordinates ===
+test_accepted_flip_survives_save_reload_and_inverse (__main__.FlipLatticeRegression.test_accepted_flip_survives_save_reload_and_inverse) ... ok
+test_conflicting_absolute_labels_leave_the_tiling_intact (__main__.FlipLatticeRegression.test_conflicting_absolute_labels_leave_the_tiling_intact) ... ok
+test_geometry_only_layout_remains_supported (__main__.FlipLatticeRegression.test_geometry_only_layout_remains_supported) ... ok
+test_legacy_labels_recover_from_a_more_distant_shared_anchor (__main__.FlipLatticeRegression.test_legacy_labels_recover_from_a_more_distant_shared_anchor) ... ok
+test_rejection_restores_labels_as_well_as_polygons (__main__.FlipLatticeRegression.test_rejection_restores_labels_as_well_as_polygons) ... ok
+test_roundoff_correction_uses_the_projected_cube_corner (__main__.FlipLatticeRegression.test_roundoff_correction_uses_the_projected_cube_corner) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 25.941s
+
+OK
+
+=== Monte Carlo rollback and repeatability ===
+test_exception_after_flip_restores_graph_and_records (__main__.MonteCarloTransactions.test_exception_after_flip_restores_graph_and_records) ... ok
+test_exception_during_verification_restores_trial_and_total (__main__.MonteCarloTransactions.test_exception_during_verification_restores_trial_and_total) ... ok
+test_invalid_temperature_is_rejected (__main__.MonteCarloTransactions.test_invalid_temperature_is_rejected) ... ok
+test_pinned_tile_is_excluded_even_with_stale_flippable_flag (__main__.MonteCarloTransactions.test_pinned_tile_is_excluded_even_with_stale_flippable_flag) ... ok
+test_pore_constraint_restores_trial_before_metropolis (__main__.MonteCarloTransactions.test_pore_constraint_restores_trial_before_metropolis) ... ok
+test_positive_temperature_rejection_restores_all_fields (__main__.MonteCarloTransactions.test_positive_temperature_rejection_restores_all_fields) ... ok
+test_verification_preserves_seeded_proposals_and_decisions (__main__.MonteCarloTransactions.test_verification_preserves_seeded_proposals_and_decisions) ... ok
+test_zero_temperature_rejects_uphill_without_mutation (__main__.MonteCarloTransactions.test_zero_temperature_rejects_uphill_without_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 73.764s
+
+OK
+
+=== Fresh energy and drift ===
+ENERGY ENGINE VALIDATOR
+============================================================
+
+1) Determinism
+   PASS: deterministic (E=705.187279)
+
+2) Convention (Total vs Sum(Local))
+   PASS: convention consistent
+
+3) MC drift (internal + ground truth)
+   MC sweep: 12/12 accepted (100.0%), max drift: 0.000000
+   MC internal max drift: 0.000000
+   True final drift:      0.000000
+   PASS: drift contained
+
+ALL PHYSICS CHECKS PASSED.
+
+Passed all 8 Desktop checks.
+
+real	2m54.116s
+user	2m54.897s
+sys	0m0.398s

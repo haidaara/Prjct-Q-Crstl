@@ -1,0 +1,182 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>publication_plots.toml</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../index.html">Field Studio</a><h1>publication_plots.toml</h1><pre><span id="L1"></span>
+<span id="L2"># configs/publication_plots.toml</span>
+<span id="L3"># Visualization configuration for Quasi-Phason project</span>
+<span id="L4"></span>
+<span id="L5">[publication]</span>
+<span id="L6">format = &quot;png&quot;</span>
+<span id="L7">dpi = 200</span>
+<span id="L8">transparent_background = false</span>
+<span id="L9">tight_layout = true</span>
+<span id="L10"></span>
+<span id="L11">[fonts]</span>
+<span id="L12">family = &quot;DejaVu Sans&quot;</span>
+<span id="L13">base_size = 10</span>
+<span id="L14">title_size = 12</span>
+<span id="L15">label_size = 10</span>
+<span id="L16"></span>
+<span id="L17">[lines]</span>
+<span id="L18">line_width = 0.5</span>
+<span id="L19">marker_size = 4</span>
+<span id="L20"></span>
+<span id="L21"># [figure]</span>
+<span id="L22"># default_figsize = [6.5, 4.0]</span>
+<span id="L23"># matrix_figsize = [18, 18]</span>
+<span id="L24"># grid_figsize = [22, 14]</span>
+<span id="L25"></span>
+<span id="L26">[paths]</span>
+<span id="L27">output_dir = &quot;data/viz/&quot;</span>
+<span id="L28"></span>
+<span id="L29"></span>
+<span id="L30"></span>
+<span id="L31">[viz_jobs]</span>
+<span id="L32">enabled = true</span>
+<span id="L33"></span>
+<span id="L34"># what to draw</span>
+<span id="L35">view = &quot;energy&quot;          # aliases allowed: &quot;energy_local&quot;, &quot;local_energy&quot;, &quot;phason_strain&quot;</span>
+<span id="L36"></span>
+<span id="L37"># change/drift robustness</span>
+<span id="L38">compare_position_threshold = 0.01</span>
+<span id="L39"></span>
+<span id="L40"># defects view</span>
+<span id="L41">defect_threshold = 1.5</span>
+<span id="L42"></span>
+<span id="L43"># scaling controls used by panels/movie</span>
+<span id="L44">energy_percentile = [5, 99.8]</span>
+<span id="L45">strain_percentile = [5, 95]</span>
+<span id="L46">energy_vmin = 0.0</span>
+<span id="L47">energy_vmax = 3.0</span>
+<span id="L48">energy_gamma = 0.25</span>
+<span id="L49"></span>
+<span id="L50"># forced strain scale for movie comparability</span>
+<span id="L51">strain_vmin = 0.0</span>
+<span id="L52">strain_vmax = 0.3  # Matches our actual max strain (0.15)</span>
+<span id="L53"></span>
+<span id="L54">treat_immobile_as_fixed = false</span>
+<span id="L55"></span>
+<span id="L56"># Movie defaults (avoids CLI or job duplication)</span>
+<span id="L57">fps = 3</span>
+<span id="L58">format = &quot;png&quot;</span>
+<span id="L59">movie_view = &quot;strain&quot;</span>
+<span id="L60">n_frames = 12</span>
+<span id="L61">ncols = 4</span>
+<span id="L62"></span>
+<span id="L63"># movie-frame stability controls (used after Patch A)</span>
+<span id="L64"># movie_figsize = [8, 8]</span>
+<span id="L65">movie_dpi = 200</span>
+<span id="L66">movie_title = true</span>
+<span id="L67"></span>
+<span id="L68">enabled_plots = [&quot;pair&quot;, &quot;triptych&quot;, &quot;change_panel&quot;, &quot;phason_drift_series&quot;]</span>
+<span id="L69"></span>
+<span id="L70">matrix_2x2_panels = [&quot;geometry&quot;,&quot;energy&quot;,&quot;class&quot;,&quot;growth&quot;]</span>
+<span id="L71"></span>
+<span id="L72"></span>
+<span id="L73"></span>
+<span id="L74"></span>
+<span id="L75"></span>
+<span id="L76"># IMPORTANT PLOTS - Individual toggles</span>
+<span id="L77">[viz_jobs.plots_enabled]</span>
+<span id="L78">matrix_2x2 = true</span>
+<span id="L79">grid_3x3 = false</span>
+<span id="L80">diffraction = true</span>
+<span id="L81">vertex_dist = true</span>
+<span id="L82">radial_defects = true</span>
+<span id="L83">strain_map = true</span>
+<span id="L84">strain_hist = true</span>
+<span id="L85">strain_vs_distance = true</span>
+<span id="L86">pair = true</span>
+<span id="L87">triptych = true</span>
+<span id="L88">change_panel = true</span>
+<span id="L89">phason_drift_series = true</span>
+<span id="L90">strain_series = true</span>
+<span id="L91">strain_vs_defects = true</span>
+<span id="L92">defect_density_by_distance = true</span>
+<span id="L93">storyboard = true</span>
+<span id="L94">movie = true</span>
+<span id="L95"></span>
+<span id="L96"></span>
+<span id="L97"></span>
+<span id="L98"># GROUP TOGGLES - Less critical plot groups</span>
+<span id="L99">[viz_jobs.groups_enabled]</span>
+<span id="L100">dashboards = true</span>
+<span id="L101">healing_plots = true</span>
+<span id="L102">individual_panels = true</span>
+<span id="L103"></span>
+<span id="L104"># ===== EXAMPLE JOBS =====</span>
+<span id="L105"></span>
+<span id="L106">[[viz_jobs.jobs]]</span>
+<span id="L107">kind = &quot;state&quot;</span>
+<span id="L108">input = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L109">outdir = &quot;data/viz/state/&quot;</span>
+<span id="L110">matrix_2x2_panels = [&quot;geometry&quot;,&quot;energy&quot;,&quot;strain&quot;,&quot;fft&quot;]</span>
+<span id="L111"></span>
+<span id="L112">[[viz_jobs.jobs]]</span>
+<span id="L113">kind = &quot;compare&quot;</span>
+<span id="L114">baseline = &quot;data/experiments/obstacle_healing/run_003/snapshots/snapshot_0000_baseline.json&quot;</span>
+<span id="L115"># damaged = &quot;data/experiments/obstacle_healing/run_001/snapshots/snapshot_0000_baseline.json&quot;</span>
+<span id="L116">healed = &quot;data/experiments/obstacle_healing/run_003/snapshots/snapshot_3400_final.json&quot;</span>
+<span id="L117">view = &quot;strain&quot;              # or &quot;strain&quot;,</span>
+<span id="L118">outdir = &quot;data/viz/compare&quot;</span>
+<span id="L119"></span>
+<span id="L120">[[viz_jobs.jobs]]</span>
+<span id="L121">kind = &quot;movie&quot;</span>
+<span id="L122">snapshot_dir = &quot;data/experiments/obstacle_healing/run_006_1260_steps_damage15/snapshots&quot;</span>
+<span id="L123">movie_view = &quot;strain&quot;</span>
+<span id="L124"># outdir = &quot;data/viz/movies/run_006_1260_steps_damage15/&quot;</span>
+<span id="L125"></span>
+<span id="L126"># override defaults job: </span>
+<span id="L127">strain_vmin = 0.0</span>
+<span id="L128">strain_vmax = 0.3  # Set relative to maximum system strain (0.15)</span>
+<span id="L129"></span>
+<span id="L130"># [[viz_jobs.jobs]]</span>
+<span id="L131"># kind = &quot;movie&quot;</span>
+<span id="L132"># snapshot_dir = &quot;data/experiments/obstacle_healing/run_006_1260_steps_damage15/snapshots&quot;</span>
+<span id="L133"># movie_view = &quot;energy&quot;</span>
+<span id="L134"># outdir = &quot;data/viz/movies/run_006_1260_steps_damage15/&quot;</span>
+<span id="L135"></span>
+<span id="L136"># Job-specific overrides:</span>
+<span id="L137"># movie_dpi = 300</span>
+<span id="L138"># energy_vmin = 0.0</span>
+<span id="L139"># energy_vmax = 3.0</span>
+<span id="L140"># energy_gamma = 0.5</span>
+<span id="L141"></span>
+<span id="L142"></span>
+<span id="L143"># [[viz_jobs.jobs]]</span>
+<span id="L144"># kind = &quot;movie&quot;</span>
+<span id="L145"># snapshot_dir = &quot;data/experiments/obstacle_healing/run_006_1260_steps_damage15/snapshots&quot;</span>
+<span id="L146"># movie_view = &quot;matrix_2x2&quot;</span>
+<span id="L147"># # outdir = &quot;data/viz/movies/run_006_1260_steps_damage15/&quot;</span>
+<span id="L148"></span>
+<span id="L149"># matrix_2x2_panels = [&quot;geometry&quot;,&quot;energy&quot;,&quot;strain&quot;,&quot;fft&quot;]</span>
+<span id="L150"># # movie_figsize = [14, 14]</span>
+<span id="L151"># # movie_dpi = 250</span>
+<span id="L152"></span>
+<span id="L153">[[viz_jobs.jobs]]</span>
+<span id="L154">kind = &quot;movie&quot;</span>
+<span id="L155">snapshot_dir = &quot;data/experiments/obstacle_healing/run_007_5800_steps_damage15/snapshots/&quot;</span>
+<span id="L156">movie_view = &quot;matrix_2x2&quot;</span>
+<span id="L157"># outdir = &quot;data/viz/movies/run_006_1260_steps_damage15/&quot;</span>
+<span id="L158"></span>
+<span id="L159">matrix_2x2_panels = [&quot;geometry&quot;,&quot;energy&quot;,&quot;strain&quot;,&quot;fft&quot;]</span>
+<span id="L160"></span>
+<span id="L161"># [[viz_jobs.jobs]]</span>
+<span id="L162"># kind = &quot;movie&quot;</span>
+<span id="L163"># snapshot_dir = &quot;data/experiments/obstacle_healing/run_001/snapshots&quot;</span>
+<span id="L164"># movie_view = &quot;energy&quot;</span>
+<span id="L165"># outdir = &quot;data/viz/movies&quot;</span>
+<span id="L166"># energy_gamma = 0.5</span>
+<span id="L167"></span>
+<span id="L168"># [[viz_jobs.jobs]]</span>
+<span id="L169"># kind = &quot;storyboard&quot;</span>
+<span id="L170"># snapshot_dir = &quot;data/experiments/obstacle_healing/run_003/snapshots&quot;</span>
+<span id="L171"># movie_view = &quot;energy&quot;</span>
+<span id="L172"># outdir = &quot;data/viz/storyboards&quot;</span>
+<span id="L173"></span>
+<span id="L174">[[viz_jobs.jobs]]</span>
+<span id="L175">kind = &quot;spatial&quot;</span>
+<span id="L176">input = &quot;data/experiments/obstacle_healing/run_003/snapshots/snapshot_0001_damaged.json&quot;</span>
+<span id="L177">bin_edges = [0, 2, 4, 6, 8, 10]</span>
+<span id="L178">outdir = &quot;data/viz/spatial&quot;</span>
+<span id="L179"></span>
+<span id="L180">[viz_config.strain_limits]</span>
+<span id="L181">min = 0.0</span>
+<span id="L182">max = 0.2  # Matches your actual max strain (0.15)</span></pre>

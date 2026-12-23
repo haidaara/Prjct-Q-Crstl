@@ -1,0 +1,211 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>phase2_experiments.toml</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../index.html">Field Studio</a><h1>phase2_experiments.toml</h1><pre><span id="L1"># configs/phase2_experiments.toml</span>
+<span id="L2"># =====================================================================</span>
+<span id="L3"># PHASE 2 CONFIGURATION FILE</span>
+<span id="L4"># =====================================================================</span>
+<span id="L5"></span>
+<span id="L6">[project]</span>
+<span id="L7">name = &quot;quasi-phason&quot;                  # Project label (pure metadata)</span>
+<span id="L8">phase = 2                              # Phase label (metadata)</span>
+<span id="L9">output_dir = &quot;data/experiments/growth&quot; # Default experiment output dir (04 uses it)</span>
+<span id="L10">random_seed = 42                       # Global seed (used if script reads it; safe metadata)</span>
+<span id="L11"></span>
+<span id="L12"># ---------------------------------------------------------------------</span>
+<span id="L13"># 1) TILING GEOMETRY (01 uses these to generate raw Penrose tiling)</span>
+<span id="L14"># ---------------------------------------------------------------------</span>
+<span id="L15">[tiling]</span>
+<span id="L16">method = &quot;de_bruijn_pentagrid&quot;         # Geometry construction method (keep as implemented)</span>
+<span id="L17">window_origin = [0.0, 0.0]             # Lower-left of sampling window [x0, y0]</span>
+<span id="L18">window_size = [60.0, 60.0]             # Window size [W, H] in tiling units</span>
+<span id="L19">offsets = [0.0625, 0.1875, 0.34375, 0.15625, 0.25]  # 5 offsets controlling Penrose phase</span>
+<span id="L20">seed = 42                               # Seed for any random choices in generation</span>
+<span id="L21"></span>
+<span id="L22"># ---------------------------------------------------------------------</span>
+<span id="L23"># 2) EXPORTS (01/02: where files get written)</span>
+<span id="L24"># ---------------------------------------------------------------------</span>
+<span id="L25">[exports]</span>
+<span id="L26">format = &quot;json&quot;                        # Output format for generated assets</span>
+<span id="L27">include_adjacency = true               # Save adjacency/topology if generator supports it</span>
+<span id="L28">save_lattice_coords = true             # Save lattice/cut-projection coords if available</span>
+<span id="L29">tiling_json = &quot;data/raw/penrose_tiling.json&quot;  # Raw geometry output path (01 writes here)</span>
+<span id="L30">output_dir = &quot;data/obstacles&quot;          # Base output dir for obstacle variants (02 writes here)</span>
+<span id="L31"></span>
+<span id="L32"># ---------------------------------------------------------------------</span>
+<span id="L33"># 3) VISUALIZATION DEFAULTS (01 tiling plots + 02 obstacle plots)</span>
+<span id="L34"># ---------------------------------------------------------------------</span>
+<span id="L35">[visualization]</span>
+<span id="L36">show_tile_ids = false                  # Overlay tile IDs (debug; makes plots busy)</span>
+<span id="L37">show_plots = false                     # Show interactive window (local only)</span>
+<span id="L38">save_plots = true                      # Save plots to disk (recommended)</span>
+<span id="L39">plot_dpi = 300                         # DPI for saved figures</span>
+<span id="L40">figsize = [12, 12]                     # Figure size in inches [width, height]</span>
+<span id="L41"></span>
+<span id="L42">[visualization.tile_colors]</span>
+<span id="L43">THICK = &quot;#e74c3c&quot;                      # Color for thick tiles</span>
+<span id="L44">THIN  = &quot;#3498db&quot;                      # Color for thin tiles</span>
+<span id="L45"></span>
+<span id="L46">[visualization.obstacle_colors]</span>
+<span id="L47">pore = &quot;#2c3e50&quot;                       # Color for pore obstacles (removed/immobile tiles)</span>
+<span id="L48">fixed_defect = &quot;#f39c13&quot;               # Color for fixed defects</span>
+<span id="L49"></span>
+<span id="L50"># ---------------------------------------------------------------------</span>
+<span id="L51"># 4) PHYSICS / ENERGY MODEL (used by 03/04; must match src logic)</span>
+<span id="L52"># ---------------------------------------------------------------------</span>
+<span id="L53">[energy]</span>
+<span id="L54"># Base Widom Map</span>
+<span id="L55">high_energy_penalty = 2.0</span>
+<span id="L56">medium_energy_penalty = 1.0</span>
+<span id="L57">low_energy_reference = 0.0</span>
+<span id="L58"></span>
+<span id="L59"># Corrections</span>
+<span id="L60">neighbor_interaction_strength = 0.1</span>
+<span id="L61">geometric_strain_penalty = 0.2</span>
+<span id="L62"></span>
+<span id="L63"># Surface Tension Physics</span>
+<span id="L64">surface_tension_per_bond = 1.0</span>
+<span id="L65">matching_rule_weight = 1.0</span>
+<span id="L66">continuous_correction_weight = 0.5</span>
+<span id="L67">energy_class_thresholds = [0.5, 1.5]</span>
+<span id="L68"></span>
+<span id="L69"></span>
+<span id="L70"># --- Phason Parameters ---</span>
+<span id="L71">phason_enabled = true</span>
+<span id="L72">phason_calibration_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L73">phason_stiffness = 0.3</span>
+<span id="L74">phason_weight = 0.5</span>
+<span id="L75">phason_degree_normalize = true</span>
+<span id="L76">phason_cache_max = 200000</span>
+<span id="L77"></span>
+<span id="L78">[phason_calibration]</span>
+<span id="L79">input_tiling = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L80">output_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L81">exclude_boundary = false</span>
+<span id="L82"></span>
+<span id="L83"></span>
+<span id="L84"># ---------------------------------------------------------------------</span>
+<span id="L85"># PHASON VALIDATION (scripts/validation/validate_phason_strain.py)</span>
+<span id="L86"># ---------------------------------------------------------------------</span>
+<span id="L87">[phason_validation]</span>
+<span id="L88"># inputs</span>
+<span id="L89">tiling_path = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L90">calibration_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L91"></span>
+<span id="L92"># what to probe</span>
+<span id="L93">tile_id = 100</span>
+<span id="L94">samples = 3000</span>
+<span id="L95">rng_seed = 42</span>
+<span id="L96"></span>
+<span id="L97"># console output</span>
+<span id="L98">print_top_k_worst = 10</span>
+<span id="L99">forward_check = true</span>
+<span id="L100"></span>
+<span id="L101"># thresholds for reconstruction_error (lift diagnostic)</span>
+<span id="L102">warn_reconstruction_error = 1e-10</span>
+<span id="L103">fail_reconstruction_error = 1e-8</span>
+<span id="L104"></span>
+<span id="L105"># optional report (set to &quot;&quot; to disable)</span>
+<span id="L106">report_file = &quot;data/energy/phason_validation_report.json&quot;</span>
+<span id="L107"></span>
+<span id="L108"># (optional) used only for reporting phason_energy(tile=...)</span>
+<span id="L109"># if omitted, falls back to [energy].phason_stiffness</span>
+<span id="L110">stiffness = 0.3</span>
+<span id="L111"></span>
+<span id="L112"></span>
+<span id="L113"></span>
+<span id="L114"># ---------------------------------------------------------------------</span>
+<span id="L115"># 5) MONTE CARLO DYNAMICS (03 uses steps/R; 04 uses temperature/base_steps)</span>
+<span id="L116"># ---------------------------------------------------------------------</span>
+<span id="L117">[monte_carlo]</span>
+<span id="L118"># 0.1–0.5 conservative; ~0.8 good healing; 1.0–1.5 more random/melting</span>
+<span id="L119">temperature = 0.1                      # MC temperature T (05 overrides per sweep)</span>
+<span id="L120"># 50 quick; 100 normal; 200+ more stable (if used)</span>
+<span id="L121">base_steps = 100                       # Base steps (used by some runners/engines)</span>
+<span id="L122">burn_in_steps = 50                     # Burn-in equilibration steps (if used)</span>
+<span id="L123">#(03) 100 quick; 200 normal; 500–2000 for better stats</span>
+<span id="L124">steps =  3000                            # Total MC steps for healing sweeps (03 expects this)</span>
+<span id="L125">neighborhood_radius = 3                # Local neighborhood radius (R) for MC moves</span>
+<span id="L126">verify_energy = true                  # Expensive checks; True only for debugging</span>
+<span id="L127">steps_per_growth = 200              # MC steps after each growth step (04 expects this)</span>
+<span id="L128"></span>
+<span id="L129"># Legacy alias (keep for backward compat if any script still reads [mc])</span>
+<span id="L130">[mc]</span>
+<span id="L131">temperature = 0.8                      # Alias of monte_carlo.temperature</span>
+<span id="L132">steps = 200                            # Alias of monte_carlo.steps</span>
+<span id="L133">neighborhood_radius = 4                # Alias of monte_carlo.neighborhood_radius</span>
+<span id="L134">verify_energy = false                  # Alias of monte_carlo.verify_energy</span>
+<span id="L135"></span>
+<span id="L136"># ---------------------------------------------------------------------</span>
+<span id="L137"># 11) DEBUG / PRINTING (03/04/05 read this)</span>
+<span id="L138"># ---------------------------------------------------------------------</span>
+<span id="L139">[debug]</span>
+<span id="L140">verbosity = 2                          # 1=progress; 2=step-level debug traces</span>
+<span id="L141">progress_every = 10                     # Print progress summary every N outer steps</span>
+<span id="L142">trace_every = 50                       # Verbosity=2: print MC trace every N MC steps</span>
+<span id="L143"></span>
+<span id="L144"># ---------------------------------------------------------------------</span>
+<span id="L145"># 6) OBSTACLES (02 generator + 04 growth selection)</span>
+<span id="L146"># ---------------------------------------------------------------------</span>
+<span id="L147">[obstacles]</span>
+<span id="L148">types = [&quot;pores&quot;, &quot;fixed_defects&quot;]     # Obstacle families generator can produce</span>
+<span id="L149">placement = &quot;multiple_scalable&quot;        # Placement algorithm name (must match code)</span>
+<span id="L150"></span>
+<span id="L151">density_sweep = [0.05, 0.1]      # Densities to generate in 02</span>
+<span id="L152">min_radius = 2.0                       # Minimum obstacle radius</span>
+<span id="L153">max_radius = 8.0                       # Maximum obstacle radius</span>
+<span id="L154">defect_cluster_size = 1                # Fixed_defect cluster size (1 = single-tile)</span>
+<span id="L155">min_separation = 2.0                   # Min spacing between obstacles to avoid overlap</span>
+<span id="L156">output_dir = &quot;data/obstacles&quot;          # Where obstacle variants are saved (02)</span>
+<span id="L157"></span>
+<span id="L158">active_type = &quot;pores&quot;                  # Which obstacle type 04 uses when density &gt; 0</span>
+<span id="L159">test_densities = [0.0]                 # Densities to test in 04 (first element used)</span>
+<span id="L160">placement_method = &quot;multiple_scalable&quot; # Tag for metadata/naming consistency</span>
+<span id="L161"></span>
+<span id="L162"># ---------------------------------------------------------------------</span>
+<span id="L163"># 7) GROWTH EXPERIMENT (04 reads this)</span>
+<span id="L164"># ---------------------------------------------------------------------</span>
+<span id="L165">[growth]</span>
+<span id="L166">tiling_path = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;  # Canonical input</span>
+<span id="L167">seed_radius = 5.0                      # Seed radius for initial growth region</span>
+<span id="L168"># 3 quick test; 5–10 normal; 20–50 production</span>
+<span id="L169">growth_steps = 5                       # Number of growth iterations</span>
+<span id="L170"># 50 quick; 200 normal; 500+ production relaxation</span>
+<span id="L171">mc_steps_per_growth = 200          # MC steps after each growth step</span>
+<span id="L172">healing_radius = 3.0                   # Optional: local healing radius (if used by engine)</span>
+<span id="L173"></span>
+<span id="L174"># ---------------------------------------------------------------------</span>
+<span id="L175"># 8) HEALING EXPERIMENT (03 reads this)</span>
+<span id="L176"># ---------------------------------------------------------------------</span>
+<span id="L177">[healing]</span>
+<span id="L178">scenario = &quot;base&quot;                      # Scenario label used in filenames/meta</span>
+<span id="L179">tiling_path = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;  # Canonical input</span>
+<span id="L180">output_dir = &quot;data/experiments/healing&quot; # Output dir for healing runs</span>
+<span id="L181">seed_radius = 10.0                     # Seed region radius for defect insertion</span>
+<span id="L182">num_defects = 15                       # Number of defects to inject</span>
+<span id="L183">defect_threshold = 1.5               # Threshold used by defect finder/classifier</span>
+<span id="L184"># Robust continuous schedule: Damage(5.0) -&gt; Liquid -&gt; Glass -&gt; Freeze(0.05)</span>
+<span id="L185">annealing_schedule = [5.0, 2.5, 1.2, 0.6, 0.3, 0.15, 0.05]</span>
+<span id="L186"># ---------------------------------------------------------------------</span>
+<span id="L187"># 9) TEMPERATURE SWEEP (05 reads this; calls 04 repeatedly)</span>
+<span id="L188"># ---------------------------------------------------------------------</span>
+<span id="L189">[temp_sweep]</span>
+<span id="L190">output_dir = &quot;data/experiments/temp_sweep&quot;  # Sweep output dir (summary + runs)</span>
+<span id="L191">temperatures = [0.8, 1.0, 1.2, 1.5]          # Temperature list to loop over</span>
+<span id="L192"></span>
+<span id="L193"># ---------------------------------------------------------------------</span>
+<span id="L194"># 10) METRICS / SAVING POLICY (04 reads save_full_state)</span>
+<span id="L195"># ---------------------------------------------------------------------</span>
+<span id="L196">[metrics]</span>
+<span id="L197">track_defects = true                   # Track defect count/density metrics</span>
+<span id="L198">track_energy = true                    # Track energy summaries</span>
+<span id="L199">save_full_state = true                 # Save final tiling state file (large; set false to keep small)</span>
+<span id="L200">save_visualization = true              # Enable plotting outputs if script supports it</span>
+<span id="L201">plot_format = &quot;png&quot;                    # Plot format (png/pdf)</span>
+<span id="L202">plot_dpi = 200                         # DPI used for run-level plots</span>
+<span id="L203"></span>
+<span id="L204"></span>
+<span id="L205"># ---------------------------------------------------------------------</span>
+<span id="L206"># 12) VALIDATION (used by validators / obstacle checks if enabled)</span>
+<span id="L207"># ---------------------------------------------------------------------</span>
+<span id="L208">[validation]</span>
+<span id="L209">check_overlaps = true                  # Validate obstacles do not overlap (if supported)</span>
+<span id="L210">verify_counts = true                   # Validate expected counts/densities (if supported)</span>
+<span id="L211">max_density = 0.5                      # Safety cap for obstacle density (avoid nonsense)</span></pre>

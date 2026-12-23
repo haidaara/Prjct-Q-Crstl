@@ -1,0 +1,272 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>penrose_p3.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>penrose_p3.py</h1><pre><span id="L1"># src/tilings/penrose_p3.py</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">Research-grade Penrose P3 tiling generator - FIXED VERSION</span>
+<span id="L4">Proper neighbor list synchronization with adjacency graph</span>
+<span id="L5">&quot;&quot;&quot;</span>
+<span id="L6"></span>
+<span id="L7">from pynrose import Tiling, Grid, Vector, RhombusType # type: ignore</span>
+<span id="L8">from collections import defaultdict</span>
+<span id="L9">from src.utils.config import ConfigManager</span>
+<span id="L10"></span>
+<span id="L11">class PenroseTiling:</span>
+<span id="L12">    &quot;&quot;&quot;</span>
+<span id="L13">    Research-grade Penrose P3 tiling generator using cut-and-project method.</span>
+<span id="L14">    Neighbor lists properly synchronized with adjacency graph</span>
+<span id="L15">    &quot;&quot;&quot;</span>
+<span id="L16">    </span>
+<span id="L17">    def __init__(self, config: ConfigManager):</span>
+<span id="L18">        self.config = config</span>
+<span id="L19">        self.tiling_config = config.tiling</span>
+<span id="L20">        </span>
+<span id="L21">        # Initialize from config with safe defaults</span>
+<span id="L22">        self.offsets = self.tiling_config.get(&quot;offsets&quot;, [0.1, -0.2, 0.05, 0.07, -0.02])</span>
+<span id="L23">        window_origin = self.tiling_config.get(&quot;window_origin&quot;, [0.0, 0.0])</span>
+<span id="L24">        window_size = self.tiling_config.get(&quot;window_size&quot;, [60.0, 60.0])</span>
+<span id="L25">        </span>
+<span id="L26">        # Core pynrose objects</span>
+<span id="L27">        self.tiling = Tiling(offsets=self.offsets)</span>
+<span id="L28">        self.grid = Grid(</span>
+<span id="L29">            Vector(window_origin[0], window_origin[1]),</span>
+<span id="L30">            Vector(window_size[0], window_size[1])</span>
+<span id="L31">        )</span>
+<span id="L32">        </span>
+<span id="L33">        # Data storage</span>
+<span id="L34">        self.tiles = []</span>
+<span id="L35">        self.adjacency_graph = defaultdict(list)</span>
+<span id="L36">        self.edge_map = defaultdict(list)</span>
+<span id="L37">        </span>
+<span id="L38">    def generate(self) -&gt; dict:</span>
+<span id="L39">        &quot;&quot;&quot;</span>
+<span id="L40">        Generate the complete tiling with adjacency information.</span>
+<span id="L41">        Proper neighbor list synchronization</span>
+<span id="L42">        &quot;&quot;&quot;</span>
+<span id="L43">        cell = self.grid.cell(0, 0)</span>
+<span id="L44">        </span>
+<span id="L45">        # First pass: collect all edges for adjacency detection</span>
+<span id="L46">        self._build_edge_mapping(cell)</span>
+<span id="L47">        </span>
+<span id="L48">        # Second pass: build tiles with neighbor information</span>
+<span id="L49">        self._build_tiles_with_adjacency(cell)</span>
+<span id="L50">        </span>
+<span id="L51">        # CRITICtical to fix: Synchronize neighbor lists with adjacency graph</span>
+<span id="L52">        self._synchronize_neighbor_lists()</span>
+<span id="L53">        </span>
+<span id="L54">        # Validation</span>
+<span id="L55">        self._validate_tiling()</span>
+<span id="L56">        </span>
+<span id="L57">        return {</span>
+<span id="L58">            &quot;tiles&quot;: self.tiles,</span>
+<span id="L59">            &quot;adjacency_graph&quot;: dict(self.adjacency_graph),</span>
+<span id="L60">            &quot;metadata&quot;: self._get_metadata()</span>
+<span id="L61">        }</span>
+<span id="L62">    </span>
+<span id="L63">    def _build_edge_mapping(self, cell):</span>
+<span id="L64">        &quot;&quot;&quot;Build mapping from edges to tiles for adjacency detection&quot;&quot;&quot;</span>
+<span id="L65">        for rh in self.tiling.rhombii(cell):</span>
+<span id="L66">            verts = self._get_vertex_coordinates(rh)</span>
+<span id="L67">            </span>
+<span id="L68">            # Map each edge to this tile</span>
+<span id="L69">            for i in range(4):</span>
+<span id="L70">                edge = self._normalize_edge(verts[i], verts[(i+1)%4])</span>
+<span id="L71">                self.edge_map[edge].append({</span>
+<span id="L72">                    &quot;vertices&quot;: verts,</span>
+<span id="L73">                    &quot;type&quot;: rh.type(),</span>
+<span id="L74">                    &quot;center&quot;: self._get_midpoint(rh)</span>
+<span id="L75">                })</span>
+<span id="L76">    </span>
+<span id="L77">    def _build_tiles_with_adjacency(self, cell):</span>
+<span id="L78">        &quot;&quot;&quot;Build tiles and compute adjacency graph&quot;&quot;&quot;</span>
+<span id="L79">        tile_index = 0</span>
+<span id="L80">        </span>
+<span id="L81">        for rh in self.tiling.rhombii(cell):</span>
+<span id="L82">            verts = self._get_vertex_coordinates(rh)</span>
+<span id="L83">            </span>
+<span id="L84">            # Get strip information for Phase 2 phason analysis</span>
+<span id="L85">            s1, s2 = rh.ordered_strips()</span>
+<span id="L86">            </span>
+<span id="L87">            # Safe access to lattice_coords</span>
+<span id="L88">            lattice_coords = getattr(rh, &#x27;lattice_coords&#x27;, None)</span>
+<span id="L89">            </span>
+<span id="L90">            tile_data = {</span>
+<span id="L91">                &quot;id&quot;: tile_index,</span>
+<span id="L92">                &quot;type&quot;: &quot;THICK&quot; if rh.type() == RhombusType.THICK else &quot;THIN&quot;,</span>
+<span id="L93">                &quot;vertices&quot;: verts,</span>
+<span id="L94">                &quot;center&quot;: self._get_midpoint(rh),</span>
+<span id="L95">                &quot;lattice_coords&quot;: lattice_coords,</span>
+<span id="L96">                &quot;strips&quot;: [</span>
+<span id="L97">                    {</span>
+<span id="L98">                        &quot;family&quot;: s1.family.pentangle.pentangle, </span>
+<span id="L99">                        &quot;multiple&quot;: s1.multiple</span>
+<span id="L100">                    },</span>
+<span id="L101">                    {</span>
+<span id="L102">                        &quot;family&quot;: s2.family.pentangle.pentangle, </span>
+<span id="L103">                        &quot;multiple&quot;: s2.multiple</span>
+<span id="L104">                    },</span>
+<span id="L105">                ],</span>
+<span id="L106">                &quot;neighbors&quot;: [],  # Will be populated by synchronization</span>
+<span id="L107">                # WEEK 1 PHYSICS FIELDS:</span>
+<span id="L108">                &quot;vertex_class&quot;: &quot;LOW_ENERGY&quot;,</span>
+<span id="L109">                &quot;local_energy&quot;: 0.0,</span>
+<span id="L110">                &quot;growth_status&quot;: &quot;grown&quot;,</span>
+<span id="L111">                &quot;flippable&quot;: True</span>
+<span id="L112">            }</span>
+<span id="L113">            </span>
+<span id="L114">            self.tiles.append(tile_data)</span>
+<span id="L115">            self._find_neighbors(tile_index, verts)</span>
+<span id="L116">            tile_index += 1</span>
+<span id="L117">    </span>
+<span id="L118">    def _synchronize_neighbor_lists(self):</span>
+<span id="L119">        &quot;&quot;&quot;</span>
+<span id="L120">        CRITICtical fixed: Ensure tile neighbor lists match adjacency graph</span>
+<span id="L121">        This fixes the coordination number inconsistency</span>
+<span id="L122">        &quot;&quot;&quot;</span>
+<span id="L123">        print(&quot;  Synchronizing neighbor lists with adjacency graph...&quot;)</span>
+<span id="L124">        </span>
+<span id="L125">        sync_count = 0</span>
+<span id="L126">        for tile_id_str, neighbors in self.adjacency_graph.items():</span>
+<span id="L127">            tile_id = int(tile_id_str)</span>
+<span id="L128">            if tile_id &lt; len(self.tiles):</span>
+<span id="L129">                # Convert neighbor IDs to integers and ensure uniqueness</span>
+<span id="L130">                neighbor_ids = list(set(int(n) for n in neighbors))</span>
+<span id="L131">                self.tiles[tile_id][&quot;neighbors&quot;] = neighbor_ids</span>
+<span id="L132">                sync_count += 1</span>
+<span id="L133">        </span>
+<span id="L134">        print(f&quot;   Synchronized {sync_count} tile neighbor lists&quot;)</span>
+<span id="L135">        </span>
+<span id="L136">        # Validate synchronization</span>
+<span id="L137">        self._validate_synchronization()</span>
+<span id="L138">    </span>
+<span id="L139">    def _validate_synchronization(self):</span>
+<span id="L140">        &quot;&quot;&quot;Validate that neighbor lists match adjacency graph&quot;&quot;&quot;</span>
+<span id="L141">        errors = []</span>
+<span id="L142">        </span>
+<span id="L143">        for tile_id_str, adj_neighbors in self.adjacency_graph.items():</span>
+<span id="L144">            tile_id = int(tile_id_str)</span>
+<span id="L145">            if tile_id &gt;= len(self.tiles):</span>
+<span id="L146">                continue</span>
+<span id="L147">                </span>
+<span id="L148">            tile_neighbors = self.tiles[tile_id][&quot;neighbors&quot;]</span>
+<span id="L149">            adj_neighbors_int = [int(n) for n in adj_neighbors]</span>
+<span id="L150">            </span>
+<span id="L151">            # Check if sets match (order doesn&#x27;t matter)</span>
+<span id="L152">            if set(tile_neighbors) != set(adj_neighbors_int):</span>
+<span id="L153">                errors.append(f&quot;Tile {tile_id}: neighbor list mismatch&quot;)</span>
+<span id="L154">        </span>
+<span id="L155">        if errors:</span>
+<span id="L156">            print(f&quot;    Synchronization validation found {len(errors)} mismatches&quot;)</span>
+<span id="L157">            for error in errors[:5]:</span>
+<span id="L158">                print(f&quot;   - {error}&quot;)</span>
+<span id="L159">        else:</span>
+<span id="L160">            print(&quot;   Neighbor list synchronization validated&quot;)</span>
+<span id="L161">    </span>
+<span id="L162">    def _find_neighbors(self, tile_index: int, vertices: list):</span>
+<span id="L163">        &quot;&quot;&quot;Find all neighbors for a given tile&quot;&quot;&quot;</span>
+<span id="L164">        for i in range(4):</span>
+<span id="L165">            edge = self._normalize_edge(vertices[i], vertices[(i+1)%4])</span>
+<span id="L166"></span>
+<span id="L167">            # Find other tiles sharing this edge</span>
+<span id="L168">            for potential_neighbor in self.edge_map[edge]:</span>
+<span id="L169">                if potential_neighbor[&quot;vertices&quot;] != vertices:  # Not self</span>
+<span id="L170">                    # Find the neighbor&#x27;s index</span>
+<span id="L171">                    for idx, tile in enumerate(self.tiles):</span>
+<span id="L172">                        if tile[&quot;vertices&quot;] == potential_neighbor[&quot;vertices&quot;]:</span>
+<span id="L173">                            # Add to adjacency graph (primary source)</span>
+<span id="L174">                            if idx not in self.adjacency_graph[tile_index]:</span>
+<span id="L175">                                self.adjacency_graph[tile_index].append(idx)</span>
+<span id="L176">                            if tile_index not in self.adjacency_graph.get(idx, []):</span>
+<span id="L177">                                if idx not in self.adjacency_graph:</span>
+<span id="L178">                                    self.adjacency_graph[idx] = []</span>
+<span id="L179">                                self.adjacency_graph[idx].append(tile_index)</span>
+<span id="L180">                            break</span>
+<span id="L181">    </span>
+<span id="L182">    def _get_vertex_coordinates(self, rhombus):</span>
+<span id="L183">        &quot;&quot;&quot;Extract vertex coordinates from Rhombus - FIXED API&quot;&quot;&quot;</span>
+<span id="L184">        vertices = []</span>
+<span id="L185">        for vertex in rhombus.vertices():</span>
+<span id="L186">            if hasattr(vertex, &#x27;vector&#x27;) and hasattr(vertex.vector, &#x27;x&#x27;) and hasattr(vertex.vector, &#x27;y&#x27;):</span>
+<span id="L187">                vertices.append((vertex.vector.x, vertex.vector.y))</span>
+<span id="L188">            else:</span>
+<span id="L189">                for attr in [&#x27;vector&#x27;, &#x27;coord&#x27;, &#x27;position&#x27;, &#x27;v&#x27;]:</span>
+<span id="L190">                    if hasattr(vertex, attr):</span>
+<span id="L191">                        vec = getattr(vertex, attr)</span>
+<span id="L192">                        if hasattr(vec, &#x27;x&#x27;) and hasattr(vec, &#x27;y&#x27;):</span>
+<span id="L193">                            vertices.append((vec.x, vec.y))</span>
+<span id="L194">                            break</span>
+<span id="L195">                else:</span>
+<span id="L196">                    vertex_str = str(vertex)</span>
+<span id="L197">                    if &#x27;Vector(&#x27; in vertex_str:</span>
+<span id="L198">                        try:</span>
+<span id="L199">                            coord_str = vertex_str.split(&#x27;Vector(&#x27;)[1].split(&#x27;)&#x27;)[0]</span>
+<span id="L200">                            x, y = map(float, coord_str.split(&#x27;, &#x27;))</span>
+<span id="L201">                            vertices.append((x, y))</span>
+<span id="L202">                        except:</span>
+<span id="L203">                            vertices.append((0, 0))</span>
+<span id="L204">                    else:</span>
+<span id="L205">                        vertices.append((0, 0))</span>
+<span id="L206">        return vertices</span>
+<span id="L207">    </span>
+<span id="L208">    def _get_midpoint(self, rhombus):</span>
+<span id="L209">        &quot;&quot;&quot;Extract midpoint coordinates - FIXED API&quot;&quot;&quot;</span>
+<span id="L210">        mp = rhombus.midpoint</span>
+<span id="L211">        if hasattr(mp, &#x27;x&#x27;) and hasattr(mp, &#x27;y&#x27;):</span>
+<span id="L212">            return (mp.x, mp.y)</span>
+<span id="L213">        else:</span>
+<span id="L214">            verts = self._get_vertex_coordinates(rhombus)</span>
+<span id="L215">            if verts and len(verts) == 4:</span>
+<span id="L216">                x_avg = sum(v[0] for v in verts) / 4</span>
+<span id="L217">                y_avg = sum(v[1] for v in verts) / 4</span>
+<span id="L218">                return (x_avg, y_avg)</span>
+<span id="L219">            return (0, 0)</span>
+<span id="L220">    </span>
+<span id="L221">    def _normalize_edge(self, v1: tuple, v2: tuple) -&gt; tuple:</span>
+<span id="L222">        &quot;&quot;&quot;Create canonical edge representation for hashing&quot;&quot;&quot;</span>
+<span id="L223">        return tuple(sorted([v1, v2]))</span>
+<span id="L224">    </span>
+<span id="L225">    def _validate_tiling(self):</span>
+<span id="L226">        &quot;&quot;&quot;Run consistency checks on the generated tiling&quot;&quot;&quot;</span>
+<span id="L227">        errors = []</span>
+<span id="L228">        </span>
+<span id="L229">        # Check all tiles have proper vertex count</span>
+<span id="L230">        for i, tile in enumerate(self.tiles):</span>
+<span id="L231">            if len(tile[&quot;vertices&quot;]) != 4:</span>
+<span id="L232">                errors.append(f&quot;Tile {i} has {len(tile[&#x27;vertices&#x27;])} vertices&quot;)</span>
+<span id="L233">        </span>
+<span id="L234">        # Check coordination numbers are reasonable</span>
+<span id="L235">        coord_distribution = {}</span>
+<span id="L236">        for tile_id, neighbors in self.adjacency_graph.items():</span>
+<span id="L237">            coord = len(neighbors)</span>
+<span id="L238">            coord_distribution[coord] = coord_distribution.get(coord, 0) + 1</span>
+<span id="L239">        </span>
+<span id="L240">        # Check for physically impossible coordination numbers</span>
+<span id="L241">        for coord, count in coord_distribution.items():</span>
+<span id="L242">            if coord == 0:</span>
+<span id="L243">                errors.append(f&quot;Found {count} tiles with 0 neighbors&quot;)</span>
+<span id="L244">            elif coord == 1:</span>
+<span id="L245">                errors.append(f&quot;Found {count} tiles with only 1 neighbor&quot;)</span>
+<span id="L246">        </span>
+<span id="L247">        if errors:</span>
+<span id="L248">            print(f&quot;Tiling validation found {len(errors)} issues:&quot;)</span>
+<span id="L249">            for error in errors[:5]:</span>
+<span id="L250">                print(f&quot;  - {error}&quot;)</span>
+<span id="L251">        else:</span>
+<span id="L252">            print(&quot;   Tiling validation passed&quot;)</span>
+<span id="L253">            </span>
+<span id="L254">    def _get_metadata(self) -&gt; dict:</span>
+<span id="L255">        &quot;&quot;&quot;Get generation metadata for reproducibility&quot;&quot;&quot;</span>
+<span id="L256">        # Calculate coordination distribution for metadata</span>
+<span id="L257">        coord_distribution = {}</span>
+<span id="L258">        for neighbors in self.adjacency_graph.values():</span>
+<span id="L259">            coord = len(neighbors)</span>
+<span id="L260">            coord_distribution[coord] = coord_distribution.get(coord, 0) + 1</span>
+<span id="L261">        </span>
+<span id="L262">        return {</span>
+<span id="L263">            &quot;method&quot;: &quot;cut_and_project&quot;,</span>
+<span id="L264">            &quot;offsets&quot;: self.offsets,</span>
+<span id="L265">            &quot;window_origin&quot;: [self.grid.origin.x, self.grid.origin.y],</span>
+<span id="L266">            &quot;window_size&quot;: [self.grid.grid_size.x, self.grid.grid_size.y],</span>
+<span id="L267">            &quot;tile_count&quot;: len(self.tiles),</span>
+<span id="L268">            &quot;thick_count&quot;: len([t for t in self.tiles if t[&quot;type&quot;] == &quot;THICK&quot;]),</span>
+<span id="L269">            &quot;thin_count&quot;: len([t for t in self.tiles if t[&quot;type&quot;] == &quot;THIN&quot;]),</span>
+<span id="L270">            &quot;adjacency_computed&quot;: len(self.adjacency_graph) &gt; 0,</span>
+<span id="L271">            &quot;coordination_distribution&quot;: coord_distribution</span>
+<span id="L272">        }</span></pre>

@@ -1,0 +1,296 @@
+{
+ "gate": "G06",
+ "title": "Argument fuzz of samplers and schedules",
+ "commit": "0313a6b9ac98289232116bbc190356c2b1af2dc2",
+ "passed": true,
+ "lines_passed": 57,
+ "lines": [
+  {
+   "name": "FastSampler.set_beta: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_attempts: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.flip: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.run_plain: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.flip: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "OpenSampler.advance: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "FastSampler.run_general: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "MetropolisSampler.run: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.set_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "RejectionFreeSampler.run: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.Stage: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (a) outside the domain is refused",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (b) inside the domain is accepted",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (c) sampler sound after accepted calls",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "schedules.linear_beta: (d) no other exception, no hang",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "seeds: equal numbers of different type give equal streams or are refused",
+   "passed": true,
+   "detail": "True: refused; np.int64(1): refused; np.int32(1): refused; 1.0: refused; np.float64(1.0): refused"
+  }
+ ],
+ "findings": [],
+ "seconds": 6.9
+}

@@ -1,0 +1,9 @@
+T 0.05 E0 705.187278569786
+step 50 acc 42 E 700.0750 dE_tot -5.1123 missing_faces 126 scorer_lift_mismatch 0 sums {-3: 2218, -2: 2188} interior_classes {'LOW_ENERGY': 4183} t/step 0.58s
+step 100 acc 83 E 698.8536 dE_tot -6.3337 missing_faces 246 scorer_lift_mismatch 0 sums {-3: 2217, -2: 2189} interior_classes {'LOW_ENERGY': 4183} t/step 0.59s
+step 150 acc 124 E 698.1675 dE_tot -7.0198 missing_faces 351 scorer_lift_mismatch 0 sums {-3: 2204, -2: 2202} interior_classes {'LOW_ENERGY': 4183} t/step 0.58s
+step 200 acc 164 E 697.4087 dE_tot -7.7785 missing_faces 464 scorer_lift_mismatch 0 sums {-3: 2208, -2: 2198} interior_classes {'LOW_ENERGY': 4183} t/step 0.59s
+step 250 acc 211 E 695.4285 dE_tot -9.7588 missing_faces 591 scorer_lift_mismatch 0 sums {-3: 2223, -2: 2183} interior_classes {'LOW_ENERGY': 4183} t/step 0.60s
+step 300 acc 246 E 694.6839 dE_tot -10.5034 missing_faces 680 scorer_lift_mismatch 0 sums {-3: 2216, -2: 2190} interior_classes {'LOW_ENERGY': 4183} t/step 0.61s
+step 350 acc 282 E 693.2384 dE_tot -11.9489 missing_faces 746 scorer_lift_mismatch 0 sums {-3: 2220, -2: 2186} interior_classes {'LOW_ENERGY': 4183} t/step 0.62s
+step 400 acc 318 E 692.5304 dE_tot -12.6569 missing_faces 799 scorer_lift_mismatch 0 sums {-3: 2230, -2: 2176} interior_classes {'LOW_ENERGY': 4183} t/step 0.64s

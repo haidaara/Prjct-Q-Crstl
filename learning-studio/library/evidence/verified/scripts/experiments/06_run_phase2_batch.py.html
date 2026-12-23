@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>06_run_phase2_batch.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>06_run_phase2_batch.py</h1><pre><span id="L1">#!/usr/bin/env python3</span>
+<span id="L2">&quot;&quot;&quot;Run one growth experiment for every generated pore input.&quot;&quot;&quot;</span>
+<span id="L3"></span>
+<span id="L4">import argparse</span>
+<span id="L5">import copy</span>
+<span id="L6">import importlib.util</span>
+<span id="L7">import json</span>
+<span id="L8">import sys</span>
+<span id="L9">import time</span>
+<span id="L10">from pathlib import Path</span>
+<span id="L11"></span>
+<span id="L12">from tqdm import tqdm</span>
+<span id="L13"></span>
+<span id="L14">PROJECT_ROOT = Path(__file__).resolve().parents[2]</span>
+<span id="L15">sys.path.insert(0, str(PROJECT_ROOT))</span>
+<span id="L16"></span>
+<span id="L17"></span>
+<span id="L18">def import_numbered_script(path, name):</span>
+<span id="L19">    spec = importlib.util.spec_from_file_location(name, PROJECT_ROOT / path)</span>
+<span id="L20">    module = importlib.util.module_from_spec(spec)</span>
+<span id="L21">    spec.loader.exec_module(module)</span>
+<span id="L22">    return module</span>
+<span id="L23"></span>
+<span id="L24"></span>
+<span id="L25">def main(config_path=&quot;configs/phase2_experiments.toml&quot;):</span>
+<span id="L26">    growth = import_numbered_script(&quot;scripts/experiments/04_run_growth.py&quot;, &quot;run_growth&quot;)</span>
+<span id="L27">    base_config = growth.load_config(config_path)</span>
+<span id="L28">    base_config[&quot;_meta_config_path&quot;] = config_path</span>
+<span id="L29">    output_dir = Path(base_config.get(&quot;project&quot;, {}).get(&quot;output_dir&quot;, &quot;data/experiments/growth&quot;))</span>
+<span id="L30">    obstacle_dir = PROJECT_ROOT / &quot;data&quot; / &quot;obstacles&quot; / &quot;pores&quot;</span>
+<span id="L31">    inputs = sorted(obstacle_dir.glob(&quot;pores_density_*.json&quot;))</span>
+<span id="L32">    if not inputs:</span>
+<span id="L33">        raise FileNotFoundError(f&quot;No pore configurations in {obstacle_dir}&quot;)</span>
+<span id="L34"></span>
+<span id="L35">    viz = None</span>
+<span id="L36">    if base_config.get(&quot;metrics&quot;, {}).get(&quot;save_visualization&quot;, False):</span>
+<span id="L37">        viz = import_numbered_script(&quot;scripts/validation/visualize_growth_fidelity.py&quot;, &quot;viz_fidelity&quot;)</span>
+<span id="L38"></span>
+<span id="L39">    rows = []</span>
+<span id="L40">    failures = 0</span>
+<span id="L41">    prefix = &quot;pores_density_&quot;</span>
+<span id="L42">    for input_path in tqdm(inputs, desc=&quot;Batch growth&quot;, unit=&quot;run&quot;):</span>
+<span id="L43">        try:</span>
+<span id="L44">            density = float(input_path.stem.removeprefix(prefix))</span>
+<span id="L45">            if not 0 &lt; density &lt;= 1:</span>
+<span id="L46">                raise ValueError(&quot;Pore batch density must be in (0, 1]&quot;)</span>
+<span id="L47">            config = copy.deepcopy(base_config)</span>
+<span id="L48">            config.setdefault(&quot;obstacles&quot;, {}).update(active_type=&quot;pores&quot;, test_densities=[density])</span>
+<span id="L49">            name = f&quot;growth_pores_d{density:.3f}_{time.time_ns()}&quot;</span>
+<span id="L50">            start = time.monotonic()</span>
+<span id="L51">            result = growth.run_growth_experiment(config, name, input_path=input_path)</span>
+<span id="L52">            meta = result[&quot;meta&quot;]</span>
+<span id="L53">            row = {</span>
+<span id="L54">                **result[&quot;metrics&quot;],</span>
+<span id="L55">                &quot;density&quot;: meta[&quot;density&quot;],</span>
+<span id="L56">                &quot;file&quot;: input_path.name,</span>
+<span id="L57">                &quot;input_tiling&quot;: meta[&quot;input_tiling&quot;],</span>
+<span id="L58">                &quot;coverage&quot;: meta[&quot;coverage&quot;],</span>
+<span id="L59">                &quot;duration&quot;: time.monotonic() - start,</span>
+<span id="L60">            }</span>
+<span id="L61">            if viz is not None and config[&quot;metrics&quot;].get(&quot;save_full_state&quot;, False):</span>
+<span id="L62">                with (output_dir / name / f&quot;{name}_final.json&quot;).open(encoding=&quot;utf-8&quot;) as stream:</span>
+<span id="L63">                    state = json.load(stream)</span>
+<span id="L64">                viz.plot_growth_forensics(</span>
+<span id="L65">                    state, output_dir / f&quot;{name}_forensic.png&quot;, input_tiling_path=input_path,</span>
+<span id="L66">                )</span>
+<span id="L67">            rows.append(row)</span>
+<span id="L68">        except Exception as exc:</span>
+<span id="L69">            failures += 1</span>
+<span id="L70">            tqdm.write(f&quot;Failed processing {input_path.name}: {exc}&quot;, file=sys.stderr)</span>
+<span id="L71"></span>
+<span id="L72">    summary_path = output_dir / &quot;batch_summary.json&quot;</span>
+<span id="L73">    with summary_path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as stream:</span>
+<span id="L74">        json.dump(rows, stream, indent=2)</span>
+<span id="L75">    print(f&quot;Saved {len(rows)} successful runs to {summary_path}. Failed runs: {failures}.&quot;)</span>
+<span id="L76">    return 1 if failures else 0</span>
+<span id="L77"></span>
+<span id="L78"></span>
+<span id="L79">if __name__ == &quot;__main__&quot;:</span>
+<span id="L80">    parser = argparse.ArgumentParser(description=__doc__)</span>
+<span id="L81">    parser.add_argument(&quot;--config&quot;, &quot;-c&quot;, default=&quot;configs/phase2_experiments.toml&quot;)</span>
+<span id="L82">    args = parser.parse_args()</span>
+<span id="L83">    raise SystemExit(main(args.config))</span></pre>

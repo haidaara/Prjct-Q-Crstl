@@ -109,11 +109,11 @@ class ObstacleHealingExperiment:
         mode = str(log_cfg.get("mode", "normal")).lower()
         debug = (mode == "debug")
 
-        seed = run_cfg.get("seed", None)
+        seed = run_cfg.get("seed")
         if seed is not None:
-            seed_i = int(seed)
-            random.seed(seed_i)
-            np.random.seed(seed_i)
+            seed = int(seed)
+            random.seed(seed)
+            np.random.seed(seed)
 
         t0 = time.time()
 
@@ -533,6 +533,8 @@ class ObstacleHealingExperiment:
             total_mc_steps=global_step,
             damage_steps=damage_steps,
         )
+        if seed is not None:
+            metrics.summary["seed"] = seed
 
         with open(run_dir / "run_metrics.json", "w", encoding="utf-8") as f:
             json.dump(metrics.to_dict(), f, ensure_ascii=False, indent=2)

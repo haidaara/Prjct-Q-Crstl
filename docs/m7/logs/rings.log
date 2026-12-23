@@ -1,0 +1,40 @@
+M7: every rhombus tiling of five small rings, listed without flips (scripts/m7/rings.py)
+ring K: decagon of side 2 with a decagonal hole of side 1 (drawn by hand; Kenyon's Fig. 8 in the Penrose directions): 30 tiles; 786 tilings (20011 nodes, 1.7 s)
+   heights of the hole: {0: 393, 1: 393}
+   flip groups: 2, sizes [393, 393]; groups per height {0: 1, 1: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 0, in 0 flip group(s)
+   four-level tilings by height: {}
+ring K has two heights that flips do not join: True
+-- hole of 6 tiles
+ring A: 199-tile cell, patch radius 3.0 at (0.50, 0.50), hole = star of one vertex: 28 tiles; 600 tilings (6482 nodes, 0.8 s)
+   heights of the hole: {0: 600}
+   flip groups: 1, sizes [600]; groups per height {0: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 456, in 1 flip group(s)
+-- hole of 4 tiles
+ring B: 199-tile cell, patch radius 3.3 at (0.20, 0.70), hole = star of one vertex: 37 tiles; 2880 tilings (22862 nodes, 4.6 s)
+   heights of the hole: {0: 2880}
+   flip groups: 1, sizes [2880]; groups per height {0: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 1665, in 1 flip group(s)
+-- hole of 6 tiles
+ring C: 199-tile cell, patch radius 3.6 at (0.50, 0.50), hole radius 1.3: 45 tiles; 187880 tilings (1533052 nodes, 526.7 s)
+   heights of the hole: {0: 187880}
+   flip groups: 1, sizes [187880]; groups per height {0: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 42400, in 1 flip group(s)
+-- hole of 10 tiles
+ring D: 521-tile cell, patch radius 3.6 at (0.30, 0.40), hole radius 1.6: 40 tiles; 7020 tilings (59723 nodes, 13.5 s)
+   heights of the hole: {0: 7020}
+   flip groups: 1, sizes [7020]; groups per height {0: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 4320, in 1 flip group(s)
+-- hole of 16 tiles
+ring E: 521-tile cell, patch radius 4.0 at (0.70, 0.20), hole radius 2.0: 45 tiles; 1512 tilings (14273 nodes, 2.8 s)
+   heights of the hole: {0: 1512}
+   flip groups: 1, sizes [1512]; groups per height {0: 1}
+   height and ribbon data constant inside every group: True; they tell all groups apart: True
+   four-level tilings: 1188, in 1 flip group(s)
+height and ribbon data constant inside every flip group, all rings: True
+four-level tilings joined by flips in every ring: True

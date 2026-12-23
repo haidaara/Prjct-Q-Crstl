@@ -1,0 +1,137 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>clean.toml</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../../index.html">Field Studio</a><h1>clean.toml</h1><pre><span id="L1">[project]</span>
+<span id="L2">name = &quot;quasi-phason&quot;</span>
+<span id="L3">phase = 2</span>
+<span id="L4">output_dir = &quot;data/verification/growth/runs&quot;</span>
+<span id="L5">random_seed = 123</span>
+<span id="L6"></span>
+<span id="L7">[tiling]</span>
+<span id="L8">method = &quot;de_bruijn_pentagrid&quot;</span>
+<span id="L9">window_origin = [ 0.0, 0.0,]</span>
+<span id="L10">window_size = [ 60.0, 60.0,]</span>
+<span id="L11">offsets = [ 0.0625, 0.1875, 0.34375, 0.15625, 0.25,]</span>
+<span id="L12">seed = 42</span>
+<span id="L13"></span>
+<span id="L14">[exports]</span>
+<span id="L15">format = &quot;json&quot;</span>
+<span id="L16">include_adjacency = true</span>
+<span id="L17">save_lattice_coords = true</span>
+<span id="L18">tiling_json = &quot;data/raw/penrose_tiling.json&quot;</span>
+<span id="L19">output_dir = &quot;data/obstacles&quot;</span>
+<span id="L20"></span>
+<span id="L21">[visualization]</span>
+<span id="L22">show_tile_ids = false</span>
+<span id="L23">show_plots = false</span>
+<span id="L24">save_plots = true</span>
+<span id="L25">plot_dpi = 300</span>
+<span id="L26">figsize = [ 12, 12,]</span>
+<span id="L27"></span>
+<span id="L28">[energy]</span>
+<span id="L29">high_energy_penalty = 2.0</span>
+<span id="L30">medium_energy_penalty = 1.0</span>
+<span id="L31">low_energy_reference = 0.0</span>
+<span id="L32">neighbor_interaction_strength = 0.1</span>
+<span id="L33">geometric_strain_penalty = 0.2</span>
+<span id="L34">surface_tension_per_bond = 1.0</span>
+<span id="L35">matching_rule_weight = 1.0</span>
+<span id="L36">continuous_correction_weight = 0.5</span>
+<span id="L37">energy_class_thresholds = [ 0.5, 1.5,]</span>
+<span id="L38">phason_enabled = true</span>
+<span id="L39">phason_calibration_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L40">phason_stiffness = 0.3</span>
+<span id="L41">phason_weight = 0.5</span>
+<span id="L42">phason_degree_normalize = true</span>
+<span id="L43">phason_cache_max = 200000</span>
+<span id="L44"></span>
+<span id="L45">[phason_calibration]</span>
+<span id="L46">input_tiling = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L47">output_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L48">exclude_boundary = false</span>
+<span id="L49"></span>
+<span id="L50">[phason_validation]</span>
+<span id="L51">tiling_path = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L52">calibration_file = &quot;configs/phason_calibration.json&quot;</span>
+<span id="L53">tile_id = 100</span>
+<span id="L54">samples = 3000</span>
+<span id="L55">rng_seed = 42</span>
+<span id="L56">print_top_k_worst = 10</span>
+<span id="L57">forward_check = true</span>
+<span id="L58">warn_reconstruction_error = 1e-10</span>
+<span id="L59">fail_reconstruction_error = 1e-8</span>
+<span id="L60">report_file = &quot;data/energy/phason_validation_report.json&quot;</span>
+<span id="L61">stiffness = 0.3</span>
+<span id="L62"></span>
+<span id="L63">[monte_carlo]</span>
+<span id="L64">temperature = 0.8</span>
+<span id="L65">base_steps = 100</span>
+<span id="L66">burn_in_steps = 50</span>
+<span id="L67">steps = 3000</span>
+<span id="L68">neighborhood_radius = 3</span>
+<span id="L69">verify_energy = true</span>
+<span id="L70">steps_per_growth = 200</span>
+<span id="L71">verify_frequency = 1.0</span>
+<span id="L72"></span>
+<span id="L73">[mc]</span>
+<span id="L74">temperature = 0.8</span>
+<span id="L75">steps = 200</span>
+<span id="L76">neighborhood_radius = 4</span>
+<span id="L77">verify_energy = false</span>
+<span id="L78"></span>
+<span id="L79">[debug]</span>
+<span id="L80">verbosity = 1</span>
+<span id="L81">progress_every = 1</span>
+<span id="L82">trace_every = 50</span>
+<span id="L83"></span>
+<span id="L84">[obstacles]</span>
+<span id="L85">types = [ &quot;pores&quot;, &quot;fixed_defects&quot;,]</span>
+<span id="L86">placement = &quot;multiple_scalable&quot;</span>
+<span id="L87">density_sweep = [ 0.05, 0.1,]</span>
+<span id="L88">min_radius = 2.0</span>
+<span id="L89">max_radius = 8.0</span>
+<span id="L90">defect_cluster_size = 1</span>
+<span id="L91">min_separation = 2.0</span>
+<span id="L92">output_dir = &quot;data/obstacles&quot;</span>
+<span id="L93">active_type = &quot;pores&quot;</span>
+<span id="L94">test_densities = [ 0.0,]</span>
+<span id="L95">placement_method = &quot;multiple_scalable&quot;</span>
+<span id="L96"></span>
+<span id="L97">[growth]</span>
+<span id="L98">tiling_path = &quot;data/sample_example/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L99">seed_radius = 5.0</span>
+<span id="L100">growth_steps = 3</span>
+<span id="L101">mc_steps_per_growth = 8</span>
+<span id="L102">healing_radius = 3.0</span>
+<span id="L103">seed_center = [ 20.0, 30.0,]</span>
+<span id="L104"></span>
+<span id="L105">[healing]</span>
+<span id="L106">scenario = &quot;base&quot;</span>
+<span id="L107">tiling_path = &quot;data/processed/penrose_tiling_energy_initialized.json&quot;</span>
+<span id="L108">output_dir = &quot;data/experiments/healing&quot;</span>
+<span id="L109">seed_radius = 10.0</span>
+<span id="L110">num_defects = 15</span>
+<span id="L111">defect_threshold = 1.5</span>
+<span id="L112">annealing_schedule = [ 5.0, 2.5, 1.2, 0.6, 0.3, 0.15, 0.05,]</span>
+<span id="L113"></span>
+<span id="L114">[temp_sweep]</span>
+<span id="L115">output_dir = &quot;data/verification/growth/sweep&quot;</span>
+<span id="L116">temperatures = [ 0.1, 0.8,]</span>
+<span id="L117"></span>
+<span id="L118">[metrics]</span>
+<span id="L119">track_defects = true</span>
+<span id="L120">track_energy = true</span>
+<span id="L121">save_full_state = true</span>
+<span id="L122">save_visualization = false</span>
+<span id="L123">plot_format = &quot;png&quot;</span>
+<span id="L124">plot_dpi = 200</span>
+<span id="L125"></span>
+<span id="L126">[validation]</span>
+<span id="L127">check_overlaps = true</span>
+<span id="L128">verify_counts = true</span>
+<span id="L129">max_density = 0.5</span>
+<span id="L130"></span>
+<span id="L131">[visualization.tile_colors]</span>
+<span id="L132">THICK = &quot;#e74c3c&quot;</span>
+<span id="L133">THIN = &quot;#3498db&quot;</span>
+<span id="L134"></span>
+<span id="L135">[visualization.obstacle_colors]</span>
+<span id="L136">pore = &quot;#2c3e50&quot;</span>
+<span id="L137">fixed_defect = &quot;#f39c13&quot;</span></pre>

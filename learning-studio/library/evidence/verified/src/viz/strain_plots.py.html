@@ -1,0 +1,301 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>strain_plots.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>strain_plots.py</h1><pre><span id="L1">&quot;&quot;&quot;Phason-strain (energy) visualization.</span>
+<span id="L2"></span>
+<span id="L3">In current snapshots we expect per-tile ``phason_energy`` to be present (this is</span>
+<span id="L4">already computed by the phason-strain model).</span>
+<span id="L5"></span>
+<span id="L6">This module treats ``phason_energy`` as a *strain energy density* field suitable for publication:</span>
+<span id="L7">- maps (spatial distribution)</span>
+<span id="L8">- time series over snapshots (mean/max/total)</span>
+<span id="L9">- correlations with defect count (optional)</span>
+<span id="L10">&quot;&quot;&quot;</span>
+<span id="L11"></span>
+<span id="L12">from __future__ import annotations</span>
+<span id="L13"></span>
+<span id="L14">from pathlib import Path</span>
+<span id="L15">from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union</span>
+<span id="L16"></span>
+<span id="L17">import numpy as np</span>
+<span id="L18">import matplotlib.pyplot as plt</span>
+<span id="L19"></span>
+<span id="L20">from .config import load_publication_config</span>
+<span id="L21">from .io import load_tiling_state, list_snapshots, parse_step, short_path</span>
+<span id="L22">from .panels import build_patch_cache, draw_strain</span>
+<span id="L23">from .style import mpl_style, save_figure, resolve_output_path</span>
+<span id="L24"></span>
+<span id="L25">PathLike = Union[str, Path]</span>
+<span id="L26"></span>
+<span id="L27"></span>
+<span id="L28">def extract_phason_energy(state: Dict[str, Any]) -&gt; np.ndarray:</span>
+<span id="L29">    vals = []</span>
+<span id="L30">    for t in state.get(&quot;tiles&quot;, []):</span>
+<span id="L31">        vals.append(float(t.get(&quot;phason_energy&quot;, 0.0) or 0.0))</span>
+<span id="L32">    return np.asarray(vals, dtype=float)</span>
+<span id="L33"></span>
+<span id="L34"></span>
+<span id="L35">def compute_strain_series_from_states(states: Sequence[Dict[str, Any]]) -&gt; Dict[str, Any]:</span>
+<span id="L36">    &quot;&quot;&quot;Compute mean/max/total phason_energy for each state.&quot;&quot;&quot;</span>
+<span id="L37">    mean_v = []</span>
+<span id="L38">    max_v = []</span>
+<span id="L39">    sum_v = []</span>
+<span id="L40"></span>
+<span id="L41">    for s in states:</span>
+<span id="L42">        e = extract_phason_energy(s)</span>
+<span id="L43">        mean_v.append(float(np.mean(e)) if e.size else float(&quot;nan&quot;))</span>
+<span id="L44">        max_v.append(float(np.max(e)) if e.size else float(&quot;nan&quot;))</span>
+<span id="L45">        sum_v.append(float(np.sum(e)) if e.size else float(&quot;nan&quot;))</span>
+<span id="L46"></span>
+<span id="L47">    return {</span>
+<span id="L48">        &quot;mean&quot;: mean_v,</span>
+<span id="L49">        &quot;max&quot;: max_v,</span>
+<span id="L50">        &quot;sum&quot;: sum_v,</span>
+<span id="L51">    }</span>
+<span id="L52"></span>
+<span id="L53"></span>
+<span id="L54">def compute_strain_series_from_snapshots(snapshot_paths: Sequence[PathLike]) -&gt; Dict[str, Any]:</span>
+<span id="L55">    &quot;&quot;&quot;Load snapshots and compute strain series.</span>
+<span id="L56"></span>
+<span id="L57">    Returns dict with:</span>
+<span id="L58">      - steps</span>
+<span id="L59">      - mean/max/sum</span>
+<span id="L60">      - paths</span>
+<span id="L61">    &quot;&quot;&quot;</span>
+<span id="L62">    paths = [Path(p) for p in snapshot_paths]</span>
+<span id="L63"></span>
+<span id="L64">    states = []</span>
+<span id="L65">    kept_paths = []</span>
+<span id="L66">    for p in paths:</span>
+<span id="L67">        try:</span>
+<span id="L68">            states.append(load_tiling_state(p))</span>
+<span id="L69">            kept_paths.append(p)</span>
+<span id="L70">        except ValueError:</span>
+<span id="L71">            # metrics/summary json -&gt; skip</span>
+<span id="L72">            continue</span>
+<span id="L73"></span>
+<span id="L74">    if not states:</span>
+<span id="L75">        raise ValueError(&quot;No state snapshots found (no &#x27;tiles&#x27; / &#x27;tiling.tiles&#x27;).&quot;)</span>
+<span id="L76"></span>
+<span id="L77">    paths = kept_paths</span>
+<span id="L78"></span>
+<span id="L79">    steps = [parse_step(s, default=i) for i, s in enumerate(states)]</span>
+<span id="L80"></span>
+<span id="L81">    series = compute_strain_series_from_states(states)</span>
+<span id="L82">    series.update({&quot;steps&quot;: steps, &quot;paths&quot;: [str(p) for p in kept_paths]})</span>
+<span id="L83">    return series</span>
+<span id="L84"></span>
+<span id="L85"></span>
+<span id="L86">def plot_strain_energy_map(</span>
+<span id="L87">    state: Dict[str, Any],</span>
+<span id="L88">    *,</span>
+<span id="L89">    save_path: Optional[PathLike] = None,</span>
+<span id="L90">    config_path: Optional[PathLike] = None,</span>
+<span id="L91">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L92">    outdir: Optional[PathLike] = None,</span>
+<span id="L93">    percentile: Optional[Tuple[float, float]] = None,</span>
+<span id="L94">) -&gt; plt.Figure:</span>
+<span id="L95">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L96">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L97">    if percentile is None:</span>
+<span id="L98">        p = viz.get(&quot;strain_percentile&quot;, [5, 95])</span>
+<span id="L99">        percentile = (float(p[0]), float(p[1]))</span>
+<span id="L100"></span>
+<span id="L101">    with mpl_style(cfg):</span>
+<span id="L102">        fig, ax = plt.subplots(figsize=(8, 8))</span>
+<span id="L103">        cache = build_patch_cache(state)</span>
+<span id="L104">        draw_strain(ax, state, cache=cache, percentile=percentile, title=&quot;Phason strain energy&quot;)</span>
+<span id="L105"></span>
+<span id="L106">        if save_path is not None or outdir is not None:</span>
+<span id="L107">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;phason_strain_energy_map&quot;)</span>
+<span id="L108">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L109">            print(f&quot;      Saved strain map: {short_path(saved)}&quot;)</span>
+<span id="L110"></span>
+<span id="L111">    return fig</span>
+<span id="L112"></span>
+<span id="L113"></span>
+<span id="L114">def plot_strain_series(</span>
+<span id="L115">    series: Dict[str, Any],</span>
+<span id="L116">    *,</span>
+<span id="L117">    save_path: Optional[PathLike] = None,</span>
+<span id="L118">    config_path: Optional[PathLike] = None,</span>
+<span id="L119">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L120">    outdir: Optional[PathLike] = None,</span>
+<span id="L121">    title: str = &quot;Phason strain energy vs step&quot;,</span>
+<span id="L122">) -&gt; plt.Figure:</span>
+<span id="L123">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L124"></span>
+<span id="L125">    steps = series.get(&quot;steps&quot;, [])</span>
+<span id="L126">    mean_v = series.get(&quot;mean&quot;, [])</span>
+<span id="L127">    max_v = series.get(&quot;max&quot;, [])</span>
+<span id="L128"></span>
+<span id="L129">    with mpl_style(cfg):</span>
+<span id="L130">        fig, ax = plt.subplots(figsize=(10, 6))</span>
+<span id="L131">        if not steps or not mean_v:</span>
+<span id="L132">            ax.text(0.5, 0.5, &quot;Missing strain series&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L133">            ax.axis(&quot;off&quot;)</span>
+<span id="L134">        else:</span>
+<span id="L135">            ax.plot(steps, mean_v, marker=&quot;o&quot;, linewidth=2, label=&quot;Mean&quot;)</span>
+<span id="L136">            if max_v:</span>
+<span id="L137">                ax.plot(steps, max_v, linestyle=&quot;--&quot;, linewidth=1.5, label=&quot;Max&quot;)</span>
+<span id="L138">            ax.set_xlabel(&quot;Step&quot;)</span>
+<span id="L139">            ax.set_ylabel(&quot;Phason strain energy&quot;)</span>
+<span id="L140">            ax.set_title(title)</span>
+<span id="L141">            ax.grid(True, alpha=0.3)</span>
+<span id="L142">            ax.legend(loc=&quot;best&quot;)</span>
+<span id="L143"></span>
+<span id="L144">        if save_path is not None or outdir is not None:</span>
+<span id="L145">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;phason_strain_series&quot;)</span>
+<span id="L146">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L147">            print(f&quot;      Saved strain series: {short_path(saved)}&quot;)</span>
+<span id="L148"></span>
+<span id="L149">    return fig</span>
+<span id="L150"></span>
+<span id="L151"></span>
+<span id="L152">def plot_strain_vs_defects(</span>
+<span id="L153">    strain_series: Dict[str, Any],</span>
+<span id="L154">    defect_series: Sequence[float],</span>
+<span id="L155">    *,</span>
+<span id="L156">    save_path: Optional[PathLike] = None,</span>
+<span id="L157">    config_path: Optional[PathLike] = None,</span>
+<span id="L158">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L159">    outdir: Optional[PathLike] = None,</span>
+<span id="L160">    title: str = &quot;Defects vs phason strain energy&quot;,</span>
+<span id="L161">) -&gt; plt.Figure:</span>
+<span id="L162">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L163"></span>
+<span id="L164">    mean_v = np.asarray(strain_series.get(&quot;mean&quot;, []), dtype=float)</span>
+<span id="L165">    defects = np.asarray(defect_series, dtype=float)</span>
+<span id="L166"></span>
+<span id="L167">    with mpl_style(cfg):</span>
+<span id="L168">        fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L169">        n = min(mean_v.size, defects.size)</span>
+<span id="L170">        if n == 0:</span>
+<span id="L171">            ax.text(0.5, 0.5, &quot;Missing data&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L172">            ax.axis(&quot;off&quot;)</span>
+<span id="L173">        else:</span>
+<span id="L174">            ax.scatter(defects[:n], mean_v[:n])</span>
+<span id="L175">            ax.set_xlabel(&quot;Defect count&quot;)</span>
+<span id="L176">            ax.set_ylabel(&quot;Mean phason strain energy&quot;)</span>
+<span id="L177">            ax.set_title(title)</span>
+<span id="L178">            ax.grid(True, alpha=0.3)</span>
+<span id="L179"></span>
+<span id="L180">        if save_path is not None or outdir is not None:</span>
+<span id="L181">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;defects_vs_strain&quot;)</span>
+<span id="L182">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L183">            print(f&quot;      Saved defects-vs-strain: {short_path(saved)}&quot;)</span>
+<span id="L184"></span>
+<span id="L185">    return fig</span>
+<span id="L186"></span>
+<span id="L187"></span>
+<span id="L188">def plot_strain_histogram(</span>
+<span id="L189">    state: Dict[str, Any],</span>
+<span id="L190">    *,</span>
+<span id="L191">    bins: int = 40,</span>
+<span id="L192">    save_path: Optional[PathLike] = None,</span>
+<span id="L193">    config_path: Optional[PathLike] = None,</span>
+<span id="L194">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L195">    outdir: Optional[PathLike] = None,</span>
+<span id="L196">    title: str = &quot;Distribution of phason strain energy&quot;,</span>
+<span id="L197">) -&gt; plt.Figure:</span>
+<span id="L198">    &quot;&quot;&quot;Histogram of per-tile phason_energy (active tiles only when obstacles exist).&quot;&quot;&quot;</span>
+<span id="L199">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L200"></span>
+<span id="L201">    # Exclude obstacles if obstacle_type exists</span>
+<span id="L202">    try:</span>
+<span id="L203">        from .panels import get_obstacle_mask</span>
+<span id="L204">        from .io import iter_tiles</span>
+<span id="L205">        obs = get_obstacle_mask(state)</span>
+<span id="L206">        vals = []</span>
+<span id="L207">        for tid, t in iter_tiles(state):</span>
+<span id="L208">            if obs.get(tid) is not None:</span>
+<span id="L209">                continue</span>
+<span id="L210">            vals.append(float(t.get(&quot;phason_energy&quot;, 0.0) or 0.0))</span>
+<span id="L211">        e = np.asarray(vals, dtype=float)</span>
+<span id="L212">    except Exception:</span>
+<span id="L213">        e = extract_phason_energy(state)</span>
+<span id="L214"></span>
+<span id="L215">    with mpl_style(cfg):</span>
+<span id="L216">        fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L217">        if e.size == 0:</span>
+<span id="L218">            ax.text(0.5, 0.5, &quot;No phason_energy data&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L219">            ax.axis(&quot;off&quot;)</span>
+<span id="L220">        else:</span>
+<span id="L221">            ax.hist(e, bins=bins)</span>
+<span id="L222">            ax.set_xlabel(&quot;phason_energy&quot;)</span>
+<span id="L223">            ax.set_ylabel(&quot;Tile count&quot;)</span>
+<span id="L224">            ax.set_title(title)</span>
+<span id="L225">            ax.grid(True, alpha=0.25, axis=&quot;y&quot;)</span>
+<span id="L226">            ax.text(0.02, 0.98, f&quot;mean={np.mean(e):.4g}\nmax={np.max(e):.4g}&quot;,</span>
+<span id="L227">                    transform=ax.transAxes, va=&quot;top&quot;,</span>
+<span id="L228">                    bbox=dict(boxstyle=&quot;round&quot;, facecolor=&quot;white&quot;, alpha=0.85))</span>
+<span id="L229"></span>
+<span id="L230">        if save_path is not None or outdir is not None:</span>
+<span id="L231">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;phason_strain_hist&quot;)</span>
+<span id="L232">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L233">            print(f&quot;      Saved strain histogram: {short_path(saved)}&quot;)</span>
+<span id="L234"></span>
+<span id="L235">    return fig</span>
+<span id="L236"></span>
+<span id="L237"></span>
+<span id="L238">def plot_strain_vs_distance(</span>
+<span id="L239">    state: Dict[str, Any],</span>
+<span id="L240">    *,</span>
+<span id="L241">    bin_edges: Sequence[float] = (0, 2, 4, 6, 8, 10, 12),</span>
+<span id="L242">    treat_immobile_as_fixed: bool = False,</span>
+<span id="L243">    save_path: Optional[PathLike] = None,</span>
+<span id="L244">    config_path: Optional[PathLike] = None,</span>
+<span id="L245">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L246">    outdir: Optional[PathLike] = None,</span>
+<span id="L247">    title: str = &quot;Mean phason strain energy vs distance to obstacle&quot;,</span>
+<span id="L248">) -&gt; plt.Figure:</span>
+<span id="L249">    &quot;&quot;&quot;Publication-ready distance profile of phason strain energy around obstacles.&quot;&quot;&quot;</span>
+<span id="L250">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L251"></span>
+<span id="L252">    from .spatial_plots import compute_distance_to_nearest_obstacle</span>
+<span id="L253">    from .io import iter_tiles</span>
+<span id="L254">    from .panels import get_obstacle_mask</span>
+<span id="L255"></span>
+<span id="L256">    obs = get_obstacle_mask(state, treat_immobile_as_fixed=treat_immobile_as_fixed)</span>
+<span id="L257">    d = compute_distance_to_nearest_obstacle(state, treat_immobile_as_fixed=treat_immobile_as_fixed)</span>
+<span id="L258"></span>
+<span id="L259">    strain = []</span>
+<span id="L260">    active = []</span>
+<span id="L261">    for (tid, t), di in zip(iter_tiles(state), d):</span>
+<span id="L262">        if obs.get(tid) is not None:</span>
+<span id="L263">            continue</span>
+<span id="L264">        if np.isnan(di):</span>
+<span id="L265">            continue</span>
+<span id="L266">        strain.append(float(t.get(&quot;phason_energy&quot;, 0.0) or 0.0))</span>
+<span id="L267">        active.append(float(di))</span>
+<span id="L268">    strain = np.asarray(strain, dtype=float)</span>
+<span id="L269">    active = np.asarray(active, dtype=float)</span>
+<span id="L270"></span>
+<span id="L271">    edges = np.asarray(list(bin_edges), dtype=float)</span>
+<span id="L272">    means = []</span>
+<span id="L273">    </span>
+<span id="L274">    centers = []</span>
+<span id="L275">    for i in range(len(edges)-1):</span>
+<span id="L276">        r0, r1 = edges[i], edges[i+1]</span>
+<span id="L277">        mask = (active &gt;= r0) &amp; (active &lt; r1)</span>
+<span id="L278">        if np.any(mask):</span>
+<span id="L279">            means.append(float(np.mean(strain[mask])))</span>
+<span id="L280">        else:</span>
+<span id="L281">            means.append(float(&quot;nan&quot;))</span>
+<span id="L282">        centers.append(float(0.5*(r0+r1)))</span>
+<span id="L283"></span>
+<span id="L284">    with mpl_style(cfg):</span>
+<span id="L285">        fig, ax = plt.subplots(figsize=(9, 6))</span>
+<span id="L286">        if strain.size == 0:</span>
+<span id="L287">            ax.text(0.5, 0.5, &quot;No obstacle distances or strain values&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L288">            ax.axis(&quot;off&quot;)</span>
+<span id="L289">        else:</span>
+<span id="L290">            ax.plot(centers, means, marker=&quot;o&quot;, linewidth=2)</span>
+<span id="L291">            ax.set_xlabel(&quot;Distance to nearest obstacle&quot;)</span>
+<span id="L292">            ax.set_ylabel(&quot;Mean phason strain energy&quot;)</span>
+<span id="L293">            ax.set_title(title)</span>
+<span id="L294">            ax.grid(True, alpha=0.3)</span>
+<span id="L295"></span>
+<span id="L296">        if save_path is not None or outdir is not None:</span>
+<span id="L297">            pth = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;phason_strain_vs_distance&quot;)</span>
+<span id="L298">            saved = save_figure(fig, pth, cfg)</span>
+<span id="L299">            print(f&quot;      Saved strain vs distance: {short_path(saved)}&quot;)</span>
+<span id="L300"></span>
+<span id="L301">    return fig</span></pre>

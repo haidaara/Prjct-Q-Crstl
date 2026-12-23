@@ -1,0 +1,14 @@
+M5: energy per tile in rings from the fixed outline, 4,406-tile patch, beta = 1
+  4406 tiles, 223 pinned; 8 chains, 3000 sweeps discarded, 400 readings 30 sweeps apart; acceptance 0.173
+  whole patch: 0.14681(0.00011) per tile; plateau in 7 of 8 chains; Q = 0.40; tau_int 16 sweeps
+  [PASS] whole patch within 3 combined standard errors of the pilot's 0.1469(4) :: -0.00009
+  ring (distance from the outline in edge lengths): tiles, energy per tile
+       0 to      3:   886.5 tiles, 0.1045(0.0002)
+       3 to      6:   740.2 tiles, 0.1576(0.0003)
+       6 to      9:   671.9 tiles, 0.1467(0.0003)
+       9 to     12:   579.8 tiles, 0.1603(0.0003)
+      12 to     15:   474.5 tiles, 0.1668(0.0003)
+      15 to     18:   384.6 tiles, 0.1567(0.0004)
+      18 to     21:   299.5 tiles, 0.1594(0.0004)
+      21 to centre:   369.0 tiles, 0.1597(0.0006)
+  three innermost rings together: 0.1583(0.0002); periodic cells at beta = 1: 0.1600 at infinite size and zero strain

@@ -1,0 +1,213 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>06_run_phase2_batch.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>06_run_phase2_batch.py</h1><pre><span id="L1">#!/usr/bin/env python3</span>
+<span id="L2">&quot;&quot;&quot;</span>
+<span id="L3">MILESTONE 2B: BATCH SIMULATION RUNNER (FIXED &amp; ROBUST)</span>
+<span id="L4">Systematically runs growth experiments across all generated obstacle densities.</span>
+<span id="L5"></span>
+<span id="L6">Pipeline:</span>
+<span id="L7">1. Scan data/obstacles/pores/*.json</span>
+<span id="L8">2. For each obstacle file:</span>
+<span id="L9">    a. Load simulation config</span>
+<span id="L10">    b. Override &#x27;input_tiling&#x27; to point to the obstacle file (TRIPLE INJECTION)</span>
+<span id="L11">    c. Run Growth Experiment</span>
+<span id="L12">    d. Run Forensic Visualization</span>
+<span id="L13">3. Aggregate results into data/experiments/growth/batch_summary.json</span>
+<span id="L14">&quot;&quot;&quot;</span>
+<span id="L15"></span>
+<span id="L16">import sys</span>
+<span id="L17">import json</span>
+<span id="L18">import time</span>
+<span id="L19">import pandas as pd</span>
+<span id="L20">from pathlib import Path</span>
+<span id="L21">from tqdm import tqdm</span>
+<span id="L22">import importlib.util</span>
+<span id="L23">import copy</span>
+<span id="L24">import gc</span>
+<span id="L25"></span>
+<span id="L26"># Add project root</span>
+<span id="L27">project_root = Path(__file__).resolve().parents[2]</span>
+<span id="L28">if str(project_root) not in sys.path:</span>
+<span id="L29">    sys.path.append(str(project_root))</span>
+<span id="L30"></span>
+<span id="L31">from src.utils.config import ConfigManager</span>
+<span id="L32"></span>
+<span id="L33"># --- HELPER: Clean Paths for Display ---</span>
+<span id="L34">def clean_path(p: Path) -&gt; str:</span>
+<span id="L35">    try:</span>
+<span id="L36">        return str(p.relative_to(project_root))</span>
+<span id="L37">    except ValueError:</span>
+<span id="L38">        return str(p.name)</span>
+<span id="L39"></span>
+<span id="L40"># --- DYNAMIC IMPORT HELPER ---</span>
+<span id="L41">def import_numbered_script(path_from_root, module_name):</span>
+<span id="L42">    full_path = project_root / path_from_root</span>
+<span id="L43">    if not full_path.exists():</span>
+<span id="L44">        return None</span>
+<span id="L45">    spec = importlib.util.spec_from_file_location(module_name, full_path)</span>
+<span id="L46">    module = importlib.util.module_from_spec(spec)</span>
+<span id="L47">    sys.modules[module_name] = module</span>
+<span id="L48">    spec.loader.exec_module(module)</span>
+<span id="L49">    return module</span>
+<span id="L50"></span>
+<span id="L51"># Import the growth runner logic directly</span>
+<span id="L52">growth_script = import_numbered_script(&quot;scripts/experiments/04_run_growth.py&quot;, &quot;run_growth&quot;)</span>
+<span id="L53"># Import visualization logic</span>
+<span id="L54">viz_module = import_numbered_script(&quot;scripts/validation/visualize_growth_fidelity.py&quot;, &quot;viz_fidelity&quot;)</span>
+<span id="L55"></span>
+<span id="L56">def main():</span>
+<span id="L57">    print(&quot;BATCH SIMULATION RUNNER: PHASE 2&quot;)</span>
+<span id="L58">    print(&quot;=&quot; * 60)</span>
+<span id="L59">    </span>
+<span id="L60">    # 1. Setup Paths</span>
+<span id="L61">    obstacle_dir = project_root / &quot;data&quot; / &quot;obstacles&quot; / &quot;pores&quot;</span>
+<span id="L62">    output_dir = project_root / &quot;data&quot; / &quot;experiments&quot; / &quot;growth&quot;</span>
+<span id="L63">    output_dir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L64">    </span>
+<span id="L65">    # 2. Find Obstacle Files</span>
+<span id="L66">    if not obstacle_dir.exists():</span>
+<span id="L67">        print(f&quot;Obstacle directory not found: {clean_path(obstacle_dir)}&quot;)</span>
+<span id="L68">        return</span>
+<span id="L69">        </span>
+<span id="L70">    obstacle_files = sorted(list(obstacle_dir.glob(&quot;*.json&quot;)))</span>
+<span id="L71">    if not obstacle_files:</span>
+<span id="L72">        print(f&quot;No obstacle files found in {clean_path(obstacle_dir)}&quot;)</span>
+<span id="L73">        return</span>
+<span id="L74">    </span>
+<span id="L75">    print(f&quot;Found {len(obstacle_files)} obstacle configurations.&quot;)</span>
+<span id="L76">    print(f&quot;Output directory: {clean_path(output_dir)}&quot;)</span>
+<span id="L77">    </span>
+<span id="L78">    # 3. Load Base Config</span>
+<span id="L79">    config_path = &quot;configs/phase2_experiments.toml&quot;</span>
+<span id="L80">    print(f&quot;Using base config: {config_path}&quot;)</span>
+<span id="L81">    base_config_manager = ConfigManager(config_path)</span>
+<span id="L82">    # Access the raw dictionary for copying</span>
+<span id="L83">    base_config = base_config_manager._config </span>
+<span id="L84">    </span>
+<span id="L85">    # Print the Critical Physics Parameters being used</span>
+<span id="L86">    mc_cfg = base_config.get(&quot;monte_carlo&quot;, {})</span>
+<span id="L87">    print(&quot;\nPHYSICS SETTINGS (Applied to ALL runs):&quot;)</span>
+<span id="L88">    print(f&quot;   - Temperature: {mc_cfg.get(&#x27;temperature&#x27;, &#x27;???&#x27;)} (Should be 0.8)&quot;)</span>
+<span id="L89">    print(f&quot;   - Radius:      {mc_cfg.get(&#x27;neighborhood_radius&#x27;, &#x27;???&#x27;)}&quot;)</span>
+<span id="L90">    print(f&quot;   - Steps:       {mc_cfg.get(&#x27;steps_per_growth&#x27;, &#x27;???&#x27;)}&quot;)</span>
+<span id="L91">    print(&quot;-&quot; * 60)</span>
+<span id="L92"></span>
+<span id="L93">    batch_results = []</span>
+<span id="L94">    </span>
+<span id="L95">    # 4. Run Loop</span>
+<span id="L96">    pbar = tqdm(obstacle_files, desc=&quot;Batch Progress&quot;, unit=&quot;run&quot;)</span>
+<span id="L97">    </span>
+<span id="L98">    for obs_file in pbar:</span>
+<span id="L99">        try:</span>
+<span id="L100">            # Extract density from filename (e.g. &quot;pores_density_0.05.json&quot;)</span>
+<span id="L101">            fname = obs_file.stem </span>
+<span id="L102">            parts = fname.split(&quot;_&quot;)</span>
+<span id="L103">            </span>
+<span id="L104">            # Robust Density Parser</span>
+<span id="L105">            density_val = 0.0</span>
+<span id="L106">            try:</span>
+<span id="L107">                # Try the last part (standard naming)</span>
+<span id="L108">                density_val = float(parts[-1])</span>
+<span id="L109">            except ValueError:</span>
+<span id="L110">                # Fallback: Try to find any part that looks like a float</span>
+<span id="L111">                for p in parts:</span>
+<span id="L112">                    try:</span>
+<span id="L113">                        if &quot;.&quot; in p:</span>
+<span id="L114">                            density_val = float(p)</span>
+<span id="L115">                            break</span>
+<span id="L116">                    except: continue</span>
+<span id="L117">            </span>
+<span id="L118">            density_token = f&quot;d{density_val:.3f}&quot;</span>
+<span id="L119">            pbar.set_postfix(density=density_token)</span>
+<span id="L120">            </span>
+<span id="L121">            # Prepare Run Config</span>
+<span id="L122">            run_config = copy.deepcopy(base_config)</span>
+<span id="L123">            </span>
+<span id="L124">            # --- CRITICAL FIX: TRIPLE PATH INJECTION ---</span>
+<span id="L125">            # We inject the input path in every place the code might look</span>
+<span id="L126">            str_obs_path = str(obs_file)</span>
+<span id="L127">            </span>
+<span id="L128">            # 1. Tiling section (Primary)</span>
+<span id="L129">            if &quot;tiling&quot; not in run_config: run_config[&quot;tiling&quot;] = {}</span>
+<span id="L130">            run_config[&quot;tiling&quot;][&quot;input_tiling&quot;] = str_obs_path</span>
+<span id="L131">            </span>
+<span id="L132">            # 2. Project section (Fallback)</span>
+<span id="L133">            if &quot;project&quot; not in run_config: run_config[&quot;project&quot;] = {}</span>
+<span id="L134">            run_config[&quot;project&quot;][&quot;input_tiling&quot;] = str_obs_path</span>
+<span id="L135">            </span>
+<span id="L136">            # 3. Meta section (Safety)</span>
+<span id="L137">            if &quot;meta&quot; not in run_config: run_config[&quot;meta&quot;] = {}</span>
+<span id="L138">            run_config[&quot;meta&quot;][&quot;input_tiling&quot;] = str_obs_path</span>
+<span id="L139">            # -------------------------------------------</span>
+<span id="L140"></span>
+<span id="L141">            experiment_name = f&quot;growth_pores_{density_token}_{int(time.time())}&quot;</span>
+<span id="L142">            </span>
+<span id="L143">            # Run Growth Experiment</span>
+<span id="L144">            start_t = time.time()</span>
+<span id="L145">            </span>
+<span id="L146">            # Capture stdout to prevent spamming the progress bar</span>
+<span id="L147">            # (Optional: redirect stdout if desired, but for now we let it print if verbosity is low)</span>
+<span id="L148">            result_data = growth_script.run_growth_experiment(run_config, experiment_name)</span>
+<span id="L149">            </span>
+<span id="L150">            duration = time.time() - start_t</span>
+<span id="L151">            </span>
+<span id="L152">            # Forensic Visualization</span>
+<span id="L153">            # We import the viz script dynamically to use its plotting logic</span>
+<span id="L154">            viz_path = output_dir / f&quot;{experiment_name}_forensic.png&quot;</span>
+<span id="L155">            </span>
+<span id="L156">            if viz_module and hasattr(viz_module, &quot;plot_growth_forensics&quot;):</span>
+<span id="L157">                # Load the final state file</span>
+<span id="L158">                final_tiling_path = output_dir / f&quot;{experiment_name}_final.json&quot;</span>
+<span id="L159">                if final_tiling_path.exists():</span>
+<span id="L160">                    with open(final_tiling_path, &#x27;r&#x27;) as f:</span>
+<span id="L161">                        final_tiling = json.load(f)</span>
+<span id="L162">                    try:</span>
+<span id="L163">                        viz_module.plot_growth_forensics(final_tiling, str(viz_path))</span>
+<span id="L164">                    except Exception as e:</span>
+<span id="L165">                        # Don&#x27;t crash batch on plotting error</span>
+<span id="L166">                        pass </span>
+<span id="L167">            </span>
+<span id="L168">            # Collect Metrics</span>
+<span id="L169">            metrics = result_data.get(&quot;metrics&quot;, {})</span>
+<span id="L170">            metrics[&quot;density&quot;] = density_val</span>
+<span id="L171">            metrics[&quot;file&quot;] = obs_file.name</span>
+<span id="L172">            metrics[&quot;duration&quot;] = duration</span>
+<span id="L173">            </span>
+<span id="L174">            # Add Key Physics Outcomes</span>
+<span id="L175">            steps = result_data.get(&quot;series&quot;, {}).get(&quot;growth_steps&quot;, [])</span>
+<span id="L176">            if steps:</span>
+<span id="L177">                metrics[&quot;final_energy&quot;] = steps[-1].get(&quot;total_energy&quot;, 0.0)</span>
+<span id="L178">                metrics[&quot;defects_end&quot;] = steps[-1].get(&quot;defect_count&quot;, 0)</span>
+<span id="L179">            </span>
+<span id="L180">            batch_results.append(metrics)</span>
+<span id="L181">            </span>
+<span id="L182">            # Garbage Collection to keep memory clean</span>
+<span id="L183">            del result_data</span>
+<span id="L184">            del steps</span>
+<span id="L185">            gc.collect()</span>
+<span id="L186">            </span>
+<span id="L187">        except Exception as e:</span>
+<span id="L188">            tqdm.write(f&quot;Failed processing {obs_file.name}: {e}&quot;)</span>
+<span id="L189">            import traceback</span>
+<span id="L190">            traceback.print_exc()</span>
+<span id="L191"></span>
+<span id="L192">    # 5. Save Summary</span>
+<span id="L193">    summary_path = output_dir / &quot;batch_summary.json&quot;</span>
+<span id="L194">    with open(summary_path, &#x27;w&#x27;) as f:</span>
+<span id="L195">        json.dump(batch_results, f, indent=2)</span>
+<span id="L196">        </span>
+<span id="L197">    print(&quot;\n&quot; + &quot;=&quot;*60)</span>
+<span id="L198">    print(&quot;BATCH COMPLETE&quot;)</span>
+<span id="L199">    print(f&quot;Results: {clean_path(output_dir)}&quot;)</span>
+<span id="L200">    print(f&quot;Summary: {clean_path(summary_path)}&quot;)</span>
+<span id="L201">    </span>
+<span id="L202">    if batch_results:</span>
+<span id="L203">        try:</span>
+<span id="L204">            df = pd.DataFrame(batch_results)</span>
+<span id="L205">            cols_to_show = [&quot;density&quot;, &quot;defects_end&quot;, &quot;mean_acceptance_rate&quot;]</span>
+<span id="L206">            existing_cols = [c for c in cols_to_show if c in df.columns]</span>
+<span id="L207">            print(&quot;\nSnapshot:&quot;)</span>
+<span id="L208">            print(df[existing_cols].head(10))</span>
+<span id="L209">        except ImportError:</span>
+<span id="L210">            pass</span>
+<span id="L211"></span>
+<span id="L212">if __name__ == &quot;__main__&quot;:</span>
+<span id="L213">    main()</span></pre>

@@ -1,0 +1,567 @@
+{
+  "date": "2026-11-24",
+  "git_head": "358c96a3790fdf58f7a9fcd49e5281c4872402cd",
+  "python": "3.14.7",
+  "fingerprints_unchanged": {
+    "configs/obstacle_healing.toml": "065798066703974eac56eccaef00c6bb098e067a54bafc79abee48d0ced0f431",
+    "configs/phase2_experiments.toml": "52e4ed44e8232e0b44be8dfd7e6879bb8d4ee8d6f3bdb8026b1a440fc8e4e127",
+    "configs/phason_calibration.json": "53953cb089710fb77b1550082359f82ebdd67bd4bb4e9967a6a5f0b63c4e55e3",
+    "configs/publication_plots.toml": "3a031c5728a39120df748b0f9f517a0bf33639f9a65c89f63859dfcee0ead66c",
+    "data/sample_example/obstacles/fixed_defects_density_0.1.json": "f041b5c8b72f36bcc1fdcad55c512580f4a8053b1c9690bce193e7643a84f430",
+    "data/sample_example/obstacles/pores_density_0.1.json": "9435ddc6e972ac6ca9d52066363f10ca31a5a9f4d9e7bb481ea6c6b212f6870a",
+    "data/sample_example/processed/penrose_tiling_energy_initialized.json": "8cffc9536030d8514d67dc837c808acb4c6c14752bb53fff2075d0e33cdbf180",
+    "scripts/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/analysis/analyze_growth_results.py": "9966a43a7f5240e0d983def05eb8bec55b4be9b4cf6dd4989c6bd7f46ecbc41b",
+    "scripts/analysis/analyze_temperature_results.py": "f743f063a89a2f120afc88a206b3f964190a139853c1db85558a4c1c4ff26947",
+    "scripts/analysis/batch_visualize.py": "ac55f4798db31f6374ca9c03408d378c2d28e9cac8395fe8cd2e876d6a96179e",
+    "scripts/analysis/plot_energy_landscape.py": "93553a62559efec6fa1357c871647cd355c3350d4688cf3a4762882c1a1d1f42",
+    "scripts/analysis/visualize_state.py": "17ee85f7aaf0f4889a0af2b151d19ded95ec4517dbc8e6e43d75480b1694c495",
+    "scripts/dev_tools/calibrate_phason_basis.py": "4d7fabf475f3a6430283ae651d2f34fdf6d7019046e6e10c2766f667a702ed02",
+    "scripts/dev_tools/debug_flip_geometry.py": "f529ba999a6806d6c99fb242742b1d38927da8824098828d7adfb461a5731002",
+    "scripts/dev_tools/diagnose_active_region_flips.py": "13cce6bd3840fed67e4896c539f991ec7102cadfb964e147523f29c0e80bfea8",
+    "scripts/dev_tools/quick_defect_check.py": "6a8f3ae85fb64e34a443b8c85c2849971d4e4d30ed9a724ae4c15a2b15b7f7f7",
+    "scripts/dev_tools/system_diagnostic.py": "d47dd8e044af93f06203c78256765491795b34b8a97921896ae3f067a8240106",
+    "scripts/experiments/01_generate_tiling.py": "669190b3f08a1bde80136b7753bd9f524cc4d58cc665c133d4c899f322dfae68",
+    "scripts/experiments/01_prepare_processed_tiling.py": "d1e85b78bf919ef58d2c6b20dd24c3cf4eed751034bd7310811d96a149dfce8c",
+    "scripts/experiments/02_generate_obstacles.py": "e688b3b19233fbc65370326b1ca3c2a951aba65dcf2b2f986826f484351b30d5",
+    "scripts/experiments/03_obstacle_healing.py": "f1f9f54fc87aa7c23023c2bcfe07afd552e196631882894c4d0a56a9d75c1384",
+    "scripts/experiments/03_run_healing_test.py": "a78c108f1794bf2588df1240237c85d976e0032cb2cf0ee1b73a4f608776a258",
+    "scripts/experiments/04_run_growth.py": "655aeff7c81f2cd7dc0757936d527ba423427ef587d2f4da91551afdb317b2c1",
+    "scripts/experiments/05_temperature_sweep.py": "9331eff54354d295b9d18fa5a320b3b8233b62e76322b8a03dc18db311dceed2",
+    "scripts/experiments/06_run_phase2_batch.py": "f5346110604870386953994f3b6d7bac38f4f5a42a6a3c36c7bdcc152f1b8547",
+    "scripts/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/experiments/verif.py": "e15d69376651d9024ff9294ec31cf3197e211bdd581a23377430dfe1adf2ee54",
+    "scripts/test_growth_gateway.py": "d304933f01f51c5a30723c7b96deefd0d862c8cd19d0aee7e9e1c519aee0132c",
+    "scripts/validation/run_all.py": "20d7a3899313f433aee6364f97a7d9dd22ce4f969424ec13ecc4d0eab91aa625",
+    "scripts/validation/validate_energy.py": "7d05d781707b63d97fb66905ec614a0bc75d929da52c7a46d384d389ccb586f3",
+    "scripts/validation/validate_energy_landscape.py": "35c173e0cd7d3c569c0b915e4d2fc379f10ff09df6a1525ac9cb7dceb7f62dc8",
+    "scripts/validation/validate_obstacles.py": "a0068858edb41ee5dc3e5958515d1b5c3d8d1fb47d79e1cf8d07623f1ef870bc",
+    "scripts/validation/validate_phason_strain.py": "aa5929f772f0d34662747e96ed4058847738bd4ba273da129d75ab0674e6e54c",
+    "scripts/validation/validate_tiling.py": "bc9530c42c45f2cf2f99f275a97819e9f20a7cadd0c298a95e4484f46339cea0",
+    "scripts/validation/visualize_growth_fidelity.py": "4db067d00986ceec3cb33803e8e95b87e8e5baf12429e91717cab496c65fb5e6",
+    "scripts/viz/00_viz_from_toml.py": "2fa9dfc1535a8db1789843731490dd032743ee06c29826223299c4cc3c70bc46",
+    "scripts/viz/01_viz_state.py": "d121fef73357f846e5ba2dc5cf2e032288365845c856ec0596b0ab87bfde7a3f",
+    "scripts/viz/02_viz_compare.py": "e9c772e04704e77263cf1adecd7268ecc66276eab41ae0ea73b73f6c6b67dfb9",
+    "scripts/viz/03_viz_spatial.py": "426a6a348a9fa59b1f5f669fa2e35a5f8edce3c90ec17a61c7e5155b92caabc5",
+    "scripts/viz/04_viz_strain_dynamics.py": "c6a95bf07bb9c0407703f92e0787f53730454604f9fe198508b4cc072dd8001a",
+    "scripts/viz/05_viz_movie.py": "c1dd2b9af40dbe5934938a1f2118d312990a5a4d3017d7acb9b0d3b2949267bb",
+    "scripts/viz/_utils.py": "e4b20608a2de1516f99b3b3a43aa214850a55fe5bda8d4444043dfd9be8c4096",
+    "src/__init__.py": "0cda499f67bd3a6ba709c1c1584bb795b8b4c50e436e56b7bdf6c403b6071729",
+    "src/energy/combinatorial_classifier.py": "97efea426d14c7e9807a80ed1e0e8dfa8212fcd6bf29eaa1140a87cf78f98e0b",
+    "src/energy/energy_logger.py": "7c01445936db15d28f5e4a2df25a6e8d2e0d2bebd76bc3f3cd6a522136439bea",
+    "src/energy/phason_strain.py": "f4afa202b0952ca4bc09934d90842abbed991f73decfc6c389988cd9ef45cb91",
+    "src/energy/widom_inspired_energy.py": "a92ab097e9b5bacc0411f5a0d523f45d91e54a4046ccdda1c6e2c88b78a903be",
+    "src/growth/adapters.py": "b7ac2f9edbbf689eaf0ee975406a9463d5da620aa2146a34905e61fb41917360",
+    "src/growth/gateway.py": "9d4226f24fa08197b8c86e313fb85d30ae9062b1f31cace59fc2fcf1500a29ca",
+    "src/obstacle/obstacle_config.py": "574383c7bff0a18db4631c68552b0873ad241536e877ce9c97eb4209c7691efa",
+    "src/obstacle/obstacle_creator.py": "ba6665f0a690c66f2a6ff7bb6eaed85936427a64dc6dee502ae03f4f3410fcfb",
+    "src/obstacle/obstacle_visualizer.py": "c11556cc46901ca71d2cc5d3695a90848d16a23ed9c6e00ed71292896a87f71b",
+    "src/obstacle_healing/__init__.py": "e3c903b31e7dc4d4801b6cdbb644bc03a6ac3125919d6bf04eba03219993616c",
+    "src/obstacle_healing/damage.py": "d08067556a1682a92a76618058eef24dfc1230cd88ff39d77a50cf86bf20adad",
+    "src/obstacle_healing/experiment.py": "9fe9f3267e4fca62a8e0096029b4820a9327cf454a5dd7a0df8672d96e03dc94",
+    "src/obstacle_healing/metrics.py": "7eae67270aa846d9d27bf2ba7a2be8c0f01c2c5a7c165cbf68befdfc8f3a6b17",
+    "src/obstacle_healing/regions.py": "49bd6d6c36a62ff59db62165f24a914e5638efadb1fa5e8c9396ce8245be13d6",
+    "src/obstacle_healing/snapshotter.py": "c9815f1b3671865ae2a674eee2f5171cab41e314195a2151a52eddbdfdeffa5c",
+    "src/simulation/flip_engine.py": "309e6d7d0b982babb86a8911e053135cffe1bdd3fc6308422e06079cbd9d2a4c",
+    "src/simulation/growth_engine.py": "e8a9acb3bf93770f2b6a1aa1e2f56e5b5d0e179ca14f09c7b86390c63be0da54",
+    "src/simulation/mc_engine.py": "b6fb2263a628fb693dca8ae3ab20f3d30cc1587779e705ce40fbd4d070b58c26",
+    "src/tilings/penrose_p3.py": "9ae2692c4455eedbcc77246769d7219b03532a39a3b0c360282f80d5f664a106",
+    "src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/utils/archive_obstacles.py": "97c599ddd448cfff117f8cdb8b7f4e539050ca65c427c67aa7975c678ba291ab",
+    "src/utils/config.py": "034b6ad76ecf1d2f9dd0d33be21af073463df302a5b7b46c7c3604ff9fe4df03",
+    "src/utils/energy_utils.py": "f8efc5f741f2ff73d7c238382f205b5a925849254015625b50f46fed554cce28",
+    "src/utils/script_utils.py": "f2f3ac8ada8834b2a3a9450464b97baea4c51630932230ac6a0991d045bb33fe",
+    "src/viz/__init__.py": "d705f8064277950b5ccf1f239dcbf3502cfe5d2c68ef3e4ee3825555817a6d81",
+    "src/viz/compare_plots.py": "2fc526406650c361d4917c556c9fe8f9298d739775af3c48441e77d438f6b609",
+    "src/viz/config.py": "05459edbc674be35e207358286dcaf8d22ce05edb4eba7ffd9f53d24233afc07",
+    "src/viz/dashboards.py": "06301c50766afb607231e45cc8358a4ed1d0c9684a003e5ddc5adab189ba0127",
+    "src/viz/healing_plots.py": "74bbfe4865b6ace999497d81f5154039afeeb5ab62c65912948eba406f75f8e3",
+    "src/viz/io.py": "0527111c97b5572f57f2d07a931050a43338c74de65df32f4cfb306216b9a67b",
+    "src/viz/movie.py": "adcebc470f32dc8fd4d11dd09f6b3a044443f1035ea93f64236d5cc8b6a98276",
+    "src/viz/panels.py": "852cc66abf5e98d061e3c92265c23c8aef150c582f4de0226523cca796237e98",
+    "src/viz/plotters.py": "37dbdd504848363897a8c9f6d95e40df9388913a2420b3c0e2351229d0a3b565",
+    "src/viz/progress.py": "6a275ceecc5c86e04e15777ac66e28bc7de8560ad3918a24c6576f69ca11d688",
+    "src/viz/spatial_plots.py": "d3f7d7000ff3e58067d946678a57b22a8198895ae22c4b54f9d366eeb14c5eda",
+    "src/viz/static_plots.py": "e1b951879eea3e539d7709da7e28463cd9c897904a79f145b9358d2ef4fbfcc8",
+    "src/viz/strain_plots.py": "5f7a678c518066dd9c0b42e73eccea89a2ed697ede7f508e17ddd2248c9feee6",
+    "src/viz/style.py": "f616dfbbde26b3e65842ebeef65759c27039e6aaaa7e4507759dd36c8a37fbe2",
+    "src/viz/utils.py": "ef354de4362a689997bd145d121095100b1f9f1e5dc18c4df29fb9a00a85587a"
+  },
+  "replay_provenance": {
+    "replay": {
+      "iterations": 24,
+      "recorded_head": "358c96a3790fdf58f7a9fcd49e5281c4872402cd",
+      "source_hash_differences": [],
+      "clean_reference_hash_matches": true
+    },
+    "cooling": {
+      "iterations": 24,
+      "recorded_head": "358c96a3790fdf58f7a9fcd49e5281c4872402cd",
+      "source_hash_differences": [],
+      "clean_reference_hash_matches": true
+    },
+    "pores": {
+      "iterations": 24,
+      "recorded_head": "358c96a3790fdf58f7a9fcd49e5281c4872402cd",
+      "source_hash_differences": [],
+      "clean_reference_hash_matches": true
+    },
+    "pins": {
+      "iterations": 24,
+      "recorded_head": "358c96a3790fdf58f7a9fcd49e5281c4872402cd",
+      "source_hash_differences": [],
+      "clean_reference_hash_matches": true
+    }
+  },
+  "probes": {
+    "mc": {
+      "results": {
+        "zero_temperature": {
+          "temperature": "0.0",
+          "result": null,
+          "error": "ZeroDivisionError",
+          "changes": {
+            "geometry": [
+              3592,
+              3593,
+              4362
+            ],
+            "neighbors": 6
+          },
+          "tracked": 705.187278569786,
+          "fresh": 708.2158949417762
+        },
+        "negative_temperature": {
+          "temperature": "-0.1",
+          "result": [
+            true,
+            3.0286163719901555
+          ],
+          "error": null,
+          "changes": {
+            "geometry": [
+              3592,
+              3593,
+              4362
+            ],
+            "neighbors": 6
+          },
+          "tracked": 708.2158949417762,
+          "fresh": 708.2158949417762
+        },
+        "nan_temperature": {
+          "temperature": "nan",
+          "result": [
+            false,
+            3.0286163719901555
+          ],
+          "error": null,
+          "changes": {
+            "geometry": [],
+            "neighbors": 0
+          },
+          "tracked": 705.187278569786,
+          "fresh": 705.187278569786
+        },
+        "forced_rejection": {
+          "temperature": "0.8",
+          "result": [
+            false,
+            3.0286163719901555
+          ],
+          "error": null,
+          "changes": {
+            "geometry": [],
+            "neighbors": 0
+          },
+          "tracked": 705.187278569786,
+          "fresh": 705.187278569786
+        },
+        "rng_verification_off": {
+          "moves": [
+            [
+              3592,
+              3593,
+              4362
+            ],
+            [
+              1611,
+              1612,
+              2970
+            ],
+            [
+              201,
+              202,
+              1762
+            ],
+            [
+              1319,
+              1320,
+              3489
+            ],
+            [
+              256,
+              257,
+              3592
+            ],
+            [
+              1341,
+              1342,
+              2636
+            ]
+          ],
+          "steps": [
+            [
+              false,
+              3.0286163719901555
+            ],
+            [
+              true,
+              0.7046807433062554
+            ],
+            [
+              true,
+              0.9302716975475214
+            ],
+            [
+              true,
+              1.1830088983036173
+            ],
+            [
+              true,
+              1.1830088852011063
+            ],
+            [
+              false,
+              2.0690421410100654
+            ]
+          ],
+          "tracked": 709.1882487941444,
+          "fresh": 709.1882487941446
+        },
+        "rng_verification_on": {
+          "moves": [
+            [
+              3592,
+              3593,
+              4362
+            ],
+            [
+              1611,
+              1612,
+              2970
+            ],
+            [
+              201,
+              202,
+              1762
+            ],
+            [
+              2528,
+              2529,
+              3210
+            ],
+            [
+              666,
+              667,
+              2616
+            ],
+            [
+              986,
+              987,
+              3330
+            ]
+          ],
+          "steps": [
+            [
+              false,
+              3.0286163719901555
+            ],
+            [
+              true,
+              0.7046807433062554
+            ],
+            [
+              true,
+              0.9302716975475214
+            ],
+            [
+              false,
+              1.1830088701327002
+            ],
+            [
+              true,
+              2.046960107168114
+            ],
+            [
+              true,
+              1.1073857787870347
+            ]
+          ],
+          "tracked": 709.9765768965949,
+          "fresh": 709.9765768965948
+        },
+        "candidate_pool": {
+          "before": 2142,
+          "after": 2140,
+          "forward_occurrences": 1,
+          "reverse_occurrences": 1,
+          "energy_change": 0.7046807298780777
+        },
+        "stale_lift_center_error": {
+          "2971": 0.30901745747538406,
+          "2972": 0.587784965627599,
+          "3355": 0.5877849017557369
+        },
+        "inverse_roundtrip": {
+          "geometry": [
+            2971,
+            2972,
+            3355
+          ],
+          "neighbors": 0,
+          "max_nearest_corner_difference": 2.4455025648961737e-07
+        },
+        "immobile_with_flippable_true_enters_pool": true
+      },
+      "diagnostic_log": ""
+    },
+    "inputs": {
+      "results": {
+        "archived_graphs": {
+          "penrose_tiling_energy_initialized.json": {
+            "tiles": 4406,
+            "polygon_neighbor_mismatches": 0,
+            "graph_neighbor_mismatches": 0,
+            "non_manifold_edges": 0,
+            "removed": 0,
+            "fixed_defects": 0
+          },
+          "pores_density_0.1.json": {
+            "tiles": 4406,
+            "polygon_neighbor_mismatches": 0,
+            "graph_neighbor_mismatches": 0,
+            "non_manifold_edges": 0,
+            "removed": 481,
+            "fixed_defects": 0
+          },
+          "fixed_defects_density_0.1.json": {
+            "tiles": 4406,
+            "polygon_neighbor_mismatches": 0,
+            "graph_neighbor_mismatches": 0,
+            "non_manifold_edges": 0,
+            "removed": 0,
+            "fixed_defects": 418
+          }
+        },
+        "zero_requested_density_added_pins": 1,
+        "empty_eligible_pool_exception": "ZeroDivisionError",
+        "clean_input_fixed_mode_measurement_sites": 422,
+        "threshold_cache_probe": {
+          "measurement_sites": 2856,
+          "thresholds": [
+            0.13398573478108528,
+            0.0013398573478108527
+          ],
+          "flags": [
+            0,
+            2856
+          ]
+        },
+        "desktop_healing_entrypoint": {
+          "original": {
+            "baseline_defects": 0,
+            "damaged_defects": 0,
+            "final_defects": 0,
+            "defect_reduction": 0,
+            "healing_efficiency": 0.0,
+            "baseline_energy": 705.187278569786,
+            "damaged_energy": 705.187278569786,
+            "final_energy": 705.187278569786,
+            "energy_reduction": 0.0,
+            "energy_drift_max": 0.0,
+            "measurement_tiles": 2856,
+            "total_mc_steps": 1,
+            "damage_steps": 0,
+            "seed": 123
+          },
+          "scaled": {
+            "baseline_defects": 2856,
+            "damaged_defects": 2856,
+            "final_defects": 2856,
+            "defect_reduction": 0,
+            "healing_efficiency": 0.0,
+            "baseline_energy": 705.187278569786,
+            "damaged_energy": 705.187278569786,
+            "final_energy": 705.187278569786,
+            "energy_reduction": 0.0,
+            "energy_drift_max": 0.0,
+            "measurement_tiles": 2856,
+            "total_mc_steps": 1,
+            "damage_steps": 0,
+            "seed": 123
+          }
+        },
+        "lift_cache_probe": {
+          "tile": 57,
+          "original": {
+            "tile_id": 57,
+            "center": [
+              2.7725424859373686,
+              1.0633135104400502
+            ],
+            "indices": [
+              1,
+              0,
+              -2,
+              -1,
+              0
+            ],
+            "gauge_sum": -2,
+            "target_sum": -3,
+            "gauge_ok": true,
+            "perp": [
+              -0.8328944093416566,
+              -0.18152713394198805,
+              -0.6612615405648503
+            ],
+            "reconstruction_error": 1.6040509790365025e-13,
+            "best_pair_key": "0,1"
+          },
+          "shifted": {
+            "tile_id": 57,
+            "center": [
+              2.7725424859373686,
+              1.0633135104400502
+            ],
+            "indices": [
+              1,
+              0,
+              -2,
+              -1,
+              0
+            ],
+            "gauge_sum": -2,
+            "target_sum": -3,
+            "gauge_ok": true,
+            "perp": [
+              -0.8328944093416566,
+              -0.18152713394198805,
+              -0.6612615405648503
+            ],
+            "reconstruction_error": 1.6040509790365025e-13,
+            "best_pair_key": "0,1"
+          },
+          "original_score": 0.04145898033750224,
+          "shifted_warm_score": 0.04145898033750224,
+          "shifted_cold_score": 0.04145898033750224
+        }
+      },
+      "diagnostic_log": "   Creating fixed_defects obstacles (density: 0.0)\n   Built spatial index with KDTree\n   → Created 1 fixed defects (target: 1)\n   Creating fixed_defects obstacles (density: 0.1)\n   Built spatial index with KDTree\n===============================================================================\nOBSTACLE HEALING EXPERIMENT - START\n===============================================================================\nInput: data\\sample_example\\obstacles\\fixed_defects_density_0.1.json\nRun dir: C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{28d58907-7b6b-4c09-b62e-5173adc41a6d}\\Temp\\qc-healing-3_lf3w_7\\original\nTiles: total=4406 measurement=2856 active=3560\nObstacle mode: fixed_defects  meta_type=fixed_defects density=0.1\nDefect threshold: local_energy > 0.13398573478108528\n-------------------------------------------------------------------------------\nBASELINE: E=705.187279 defects=0/2856\n-------------------------------------------------------------------------------\nHEALING PHASE\n-------------------------------------------------------------------------------\nStage 1/1: T0.3  T=0.3  steps=1\n  stage summary: defects 0→0 (Δ=+0)  E 705.187→705.187  drift_max=0.00e+00\n-------------------------------------------------------------------------------\nEXPERIMENT COMPLETE\nElapsed: 35.83 s   MC steps: 1\nDefects: 0 → 0  efficiency=0.000\nEnergy:  705.187 → 705.187  ΔE=0.000\nEnergy drift max: 0.00e+00\n===============================================================================\n===============================================================================\nOBSTACLE HEALING EXPERIMENT - START\n===============================================================================\nInput: C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{28d58907-7b6b-4c09-b62e-5173adc41a6d}\\Temp\\qc-healing-3_lf3w_7\\scaled.json\nRun dir: C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{28d58907-7b6b-4c09-b62e-5173adc41a6d}\\Temp\\qc-healing-3_lf3w_7\\scaled\nTiles: total=4406 measurement=2856 active=3560\nObstacle mode: fixed_defects  meta_type=fixed_defects density=0.1\nDefect threshold: local_energy > 0.0013398573478108527\n-------------------------------------------------------------------------------\nBASELINE: E=705.187279 defects=2856/2856\n-------------------------------------------------------------------------------\nHEALING PHASE\n-------------------------------------------------------------------------------\nStage 1/1: T0.3  T=0.3  steps=1\n  stage summary: defects 2856→2856 (Δ=+0)  E 705.187→705.187  drift_max=0.00e+00\n-------------------------------------------------------------------------------\nEXPERIMENT COMPLETE\nElapsed: 36.76 s   MC steps: 1\nDefects: 2856 → 2856  efficiency=0.000\nEnergy:  705.187 → 705.187  ΔE=0.000\nEnergy drift max: 0.00e+00\n===============================================================================\n"
+    },
+    "growth": {
+      "results": {
+        "penrose_tiling_energy_initialized.json": {
+          "seed_occupied": 95,
+          "initial_pin_statuses": [],
+          "initial_pins_marked_flippable": 0,
+          "attached": 33,
+          "attached_removed_or_immobile": 0,
+          "accepted": 1,
+          "tracked_after_attachment": 14.923586859515915,
+          "fresh_after_attachment": 19.379275330022153,
+          "first_pool_size": 59,
+          "first_pool_with_an_ungrown_tile": 19
+        },
+        "pores_density_0.1.json": {
+          "seed_occupied": 0,
+          "initial_pin_statuses": [],
+          "initial_pins_marked_flippable": 0,
+          "attached": 0,
+          "attached_removed_or_immobile": 0,
+          "accepted": 0,
+          "tracked_after_attachment": 0.0,
+          "fresh_after_attachment": 0.0,
+          "first_pool_size": 0,
+          "first_pool_with_an_ungrown_tile": 0
+        },
+        "fixed_defects_density_0.1.json": {
+          "seed_occupied": 95,
+          "initial_pin_statuses": [
+            "frontier",
+            "seed",
+            "ungrown"
+          ],
+          "initial_pins_marked_flippable": 418,
+          "attached": 29,
+          "attached_removed_or_immobile": 0,
+          "accepted": 0,
+          "tracked_after_attachment": 14.306717671827187,
+          "fresh_after_attachment": 22.64193071747404,
+          "first_pool_size": 44,
+          "first_pool_with_an_ungrown_tile": 13
+        },
+        "desktop_entrypoint": {
+          "configured_phason_enabled": true,
+          "effective_energy": {
+            "phason_enabled": false,
+            "treat_ungrown_as_vacuum": false
+          },
+          "first_step": {
+            "step": 1,
+            "new_tiles": 33,
+            "acceptance_rate": 0.5,
+            "delta_mean": 1.0726250110337787e-08,
+            "delta_std": 0.0,
+            "positive_ratio": 1.0,
+            "total_energy": 8967.398333344048,
+            "defect_count": 2,
+            "defect_density": 0.015625
+          },
+          "saved_full_state": true
+        }
+      },
+      "diagnostic_log": "   Initializing growth seed...\n   Growth seed: 95 tiles initialized at [30.0, 30.0]\n   Growth step 0...\n   Running 2 MC steps for healing...\n   MC sweep: 1/2 accepted (50.0%), max drift: 0.000000\n   Growth step 1: added 33 tiles\n   Initializing growth seed...\n   Growth seed: 0 tiles initialized at [30.0, 30.0]\n   Growth step 0...\n   Running 2 MC steps for healing...\n   MC sweep: 0/2 accepted (0.0%), max drift: 0.000000\n   Growth step 1: added 0 tiles\n   Initializing growth seed...\n   Growth seed: 95 tiles initialized at [30.0, 30.0]\n   Growth step 0...\n   Running 2 MC steps for healing...\n   MC sweep: 0/2 accepted (0.0%), max drift: 0.000000\n   Growth step 1: added 29 tiles\nRunning growth experiment...\n==================================================\ndebug: verbosity=1, progress_every=10, trace_every=50\nExperiment: audit_clean\nInitializing simulation components...\n   Initializing growth seed...\n   Growth seed: 95 tiles initialized at [30.0, 30.0]\nInitial energy: 8967.40\nRunning 1 growth steps...\n\n  Step 1/1\n   Growth step 0...\n   Running 2 MC steps for healing...\n   MC sweep: 1/2 accepted (50.0%), max drift: 0.000000\n   Growth step 1: added 33 tiles\n    New tiles: 33, Defects: 2\n    Acceptance rate: 50.0%\n\nExperiment complete!\nResults saved to: #!sandbox.{74641c31-082c-47d7-8cc4-144ed225b1cf}\\Temp\\qc-growth-msbh5xzx\\audit_clean.json\n"
+    },
+    "validators": {
+      "results": {
+        "default_suite": {
+          "exit": 1,
+          "stdout": "VALIDATING TILING STRUCTURE\n============================================================\n\n RUNNING: validate_tiling.py\n\n   ERROR: HALT: validate_tiling.py failed.\n",
+          "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\aberation master\\Prjct-Q-Crstl\\scripts\\validation\\validate_tiling.py\", line 115, in <module>\n    sys.exit(0 if check_structure(tiling_path=args.tiling) else 1)\n                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\aberation master\\Prjct-Q-Crstl\\scripts\\validation\\validate_tiling.py\", line 40, in check_structure\n    tiling = load_tiling(tiling_path)\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\aberation master\\Prjct-Q-Crstl\\src\\utils\\script_utils.py\", line 24, in load_tiling\n    raise FileNotFoundError(f\"Missing data file: {path}\")\nFileNotFoundError: Missing data file: data/processed/penrose_tiling_energy_initialized.json\n"
+        },
+        "obstacle_default": {
+          "exit": 0,
+          "stdout": "  VALIDATING OBSTACLES\n============================================================\n  No obstacle data found (data/obstacles/pores/). Run obstacle generation first.\n",
+          "stderr": ""
+        },
+        "growth_gateway": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\aberation master\\Prjct-Q-Crstl\\scripts\\test_growth_gateway.py\", line 33, in <module>\n    from src.growth.context import create_growth_context, make_working_copy_index_ids  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'src.growth.context'\n"
+        },
+        "phason_clean": {
+          "exit": 0,
+          "stdout": "   NOTE: multiple gauge sums exist in calibration: {'-3': 2226, '-2': 2180}\n    If lifting enforces a single target_sum, other-gauge tiles will show nonzero reconstruction_error.\n\n=== Single-tile diagnostics ===\ntile_id: 100\ncenter: [2.772542485937363, 36.14640348708876]\nindices: [1, -14, -10, 7, 14]\ngauge_sum: -2\ntarget_sum: -3\ngauge_ok: True\nperp: [-0.2930253604485743, -0.7213961828359251, -0.47905992114816387]\nreconstruction_error: 5.18520508776607e-14\nbest_pair_key: 0,4\nstored_lattice_coords: [1, -14, -10, 7, 14]\nstored_lattice_sum   : -2\npair_key_hint(from strips): 0,4\nindices_delta(lift - stored): [0, 0, 0, 0, 0]  delta_sum=0\nforward_pair_key: 0,4\nforward_error   : 5.18520508777e-14\n\n=== Sample summary ===\nsamples: 120\nreconstruction_error: mean=6.37858e-14  p95=1.30651e-13  max=1.57766e-13\ngauge_ok: 120/120\nstatus: PASS\n\nWorst 3 tiles (by reconstruction_error):\n  tile=2992 err=1.57766090405e-13 stored_sum=-2 gauge_sum=-2 hint=2,3 best=2,3\n  tile=3032 err=1.45791180221e-13 stored_sum=-2 gauge_sum=-2 hint=2,4 best=2,4\n  tile=1597 err=1.43873938408e-13 stored_sum=-2 gauge_sum=-2 hint=0,2 best=0,2\n\nphason_energy(tile=100): 0.0432295\nreport_saved: C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{66645e50-28a4-4917-9af1-9c6634c5f34f}\\Temp\\qc-check-5x1m44yp\\phason.json\n",
+          "stderr": ""
+        },
+        "geometry_clean": {
+          "exit": 0,
+          "stdout": "VALIDATING TILING STRUCTURE\n============================================================\n1) ID consistency (id == index)\n2) Parse adjacency + invariants\n3) Coordination (active tiles only)\n   Active tiles: 4406\n   Coordination distribution: {1: 12, 2: 103, 3: 108, 4: 4183}\nPASS: tiling topology looks healthy.\n",
+          "stderr": ""
+        },
+        "geometry_pores": {
+          "exit": 0,
+          "stdout": "VALIDATING TILING STRUCTURE\n============================================================\n1) ID consistency (id == index)\n2) Parse adjacency + invariants\n3) Coordination (active tiles only)\n   Active tiles: 3925\n   Coordination distribution: {1: 12, 2: 160, 3: 216, 4: 3537}\nPASS: tiling topology looks healthy.\n",
+          "stderr": ""
+        },
+        "geometry_pins": {
+          "exit": 0,
+          "stdout": "VALIDATING TILING STRUCTURE\n============================================================\n1) ID consistency (id == index)\n2) Parse adjacency + invariants\n3) Coordination (active tiles only)\n   Active tiles: 4406\n   Coordination distribution: {1: 12, 2: 103, 3: 108, 4: 4183}\nPASS: tiling topology looks healthy.\n",
+          "stderr": ""
+        }
+      },
+      "diagnostic_log": ""
+    }
+  }
+}

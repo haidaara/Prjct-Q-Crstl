@@ -1,0 +1,7 @@
+M6 diagnostic: do the flips forbidden by the four index levels hold the traps? (76 tiles)
+  traps at energy 4 with 8 states (29 runs): forbidden hexagons touching a mismatch, mean per state 0.00; share of states with at least one 0.00
+  traps at energy 6 with 32 states (19 runs): forbidden hexagons touching a mismatch, mean per state 0.00; share of states with at least one 0.00
+  lowest states, set A (49 states): forbidden hexagons touching a mismatch, mean per state 0.00; share of states with at least one 0.00
+  lowest states, set B (49 states): forbidden hexagons touching a mismatch, mean per state 0.00; share of states with at least one 0.00
+  for scale: the ideal 76-tile cell has 39 hexagons, 0 of them forbidden by the index rule
+  forbidden hexagons in the final states of all stuck runs together: 0; in one hot state (beta = 0): 2 of 27

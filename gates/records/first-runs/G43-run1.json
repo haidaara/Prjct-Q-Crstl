@@ -1,0 +1,26 @@
+{
+ "gate": "G43",
+ "title": "M7 laws after every move: ribbon balance, invariants, bound, hole height",
+ "commit": "f70a58185da1d5be979ef60a944da8a952938e4a",
+ "passed": false,
+ "lines_passed": 1,
+ "lines": [
+  {
+   "name": "0 violations after every move",
+   "passed": true,
+   "detail": "200 layouts, 59400 checked moves; tiles 16..521; layouts by kind {'cell pin': 46, 'patch pore': 21, 'cell pore pin': 39, 'patch pin': 23, 'patch pore pin': 37, 'cell pore': 34}; short walks 2 ['walk 64 (open_plain, cell 76; pore 17, pore 32, pin 27): 0', 'walk 101 (open_rf_zones, cell 76; pin 41, pin 28): 0']; walks with violations 0, violations 0; e.g. []"
+  },
+  {
+   "name": "harness: every walk made its moves",
+   "passed": false,
+   "detail": "2 short walks"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "exact part of G43 = G18 lines pore29 and pin29 (open_plain, open_heat_bath, open_rf)"
+  }
+ ],
+ "seconds": 0.0
+}

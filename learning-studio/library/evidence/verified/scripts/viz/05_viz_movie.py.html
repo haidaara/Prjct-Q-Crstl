@@ -1,0 +1,321 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>05_viz_movie.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>05_viz_movie.py</h1><pre><span id="L1">#!/usr/bin/env python3</span>
+<span id="L2">&quot;&quot;&quot;Create movies from snapshot directories.</span>
+<span id="L3"></span>
+<span id="L4">Usage:</span>
+<span id="L5">  # Single run - REQUIRES --snapshot_dir</span>
+<span id="L6">  python 05_viz_movie.py --snapshot_dir data/snapshots</span>
+<span id="L7">  </span>
+<span id="L8">  # With custom view and FPS</span>
+<span id="L9">  python 05_viz_movie.py --snapshot_dir data/snapshots --view energy --fps 24</span>
+<span id="L10">  </span>
+<span id="L11">  # Create storyboard only</span>
+<span id="L12">  python 05_viz_movie.py --snapshot_dir data/snapshots --storyboard</span>
+<span id="L13">  </span>
+<span id="L14">  # TOML batch mode (no --snapshot_dir, requires enabled TOML jobs)</span>
+<span id="L15">  python 05_viz_movie.py</span>
+<span id="L16"></span>
+<span id="L17">TOML defaults + CLI overrides all parameters.</span>
+<span id="L18">Output defaults to: snapshot_dir/viz</span>
+<span id="L19">&quot;&quot;&quot;</span>
+<span id="L20"></span>
+<span id="L21">from __future__ import annotations</span>
+<span id="L22"></span>
+<span id="L23">import sys</span>
+<span id="L24">import time</span>
+<span id="L25">import argparse</span>
+<span id="L26">from pathlib import Path</span>
+<span id="L27"></span>
+<span id="L28"># Project root</span>
+<span id="L29">ROOT = Path(__file__).resolve().parents[2]</span>
+<span id="L30">if str(ROOT) not in sys.path:</span>
+<span id="L31">    sys.path.insert(0, str(ROOT))</span>
+<span id="L32"></span>
+<span id="L33">sys.path.insert(0, str(Path(__file__).parent))</span>
+<span id="L34">import _utils</span>
+<span id="L35"></span>
+<span id="L36">from src.viz.config import load_publication_config, get_viz_jobs</span>
+<span id="L37">from src.viz.io import short_path, list_snapshots</span>
+<span id="L38">from src.viz.progress import progress</span>
+<span id="L39">from src.viz.movie import make_movie, make_storyboard</span>
+<span id="L40"></span>
+<span id="L41"></span>
+<span id="L42">def main() -&gt; int:</span>
+<span id="L43">    start_time = time.time()</span>
+<span id="L44">    </span>
+<span id="L45">    parser = argparse.ArgumentParser(</span>
+<span id="L46">        description=__doc__,</span>
+<span id="L47">        formatter_class=argparse.RawDescriptionHelpFormatter</span>
+<span id="L48">    )</span>
+<span id="L49">    parser.add_argument(&quot;--snapshot_dir&quot;, help=&quot;Directory with snapshot JSON files&quot;)</span>
+<span id="L50">    parser.add_argument(&quot;--outdir&quot;, help=&quot;Output directory (default: snapshot_dir/viz)&quot;)</span>
+<span id="L51"></span>
+<span id="L52">    parser.add_argument(&quot;--config&quot;, default=None, help=&quot;Path to publication_plots.toml&quot;)</span>
+<span id="L53">    </span>
+<span id="L54">    # CRITICAL FIX: Set CLI defaults to None so job/TOML can override</span>
+<span id="L55">    parser.add_argument(&quot;--view&quot;, default=None, help=&quot;View type (strain, energy, geometry, etc.)&quot;)</span>
+<span id="L56">    parser.add_argument(&quot;--fps&quot;, type=int, default=None, help=&quot;Frames per second&quot;)</span>
+<span id="L57">    parser.add_argument(&quot;--format&quot;, default=None, choices=[&quot;gif&quot;, &quot;mp4&quot;], help=&quot;Output format&quot;)</span>
+<span id="L58">    </span>
+<span id="L59">    # Movie/storyboard options</span>
+<span id="L60">    parser.add_argument(&quot;--movie&quot;, action=argparse.BooleanOptionalAction, default=None, </span>
+<span id="L61">                       help=&quot;Generate animated movie&quot;)</span>
+<span id="L62">    parser.add_argument(&quot;--storyboard&quot;, action=argparse.BooleanOptionalAction, default=None,</span>
+<span id="L63">                       help=&quot;Generate storyboard contact sheet&quot;)</span>
+<span id="L64">    parser.add_argument(&quot;--n_frames&quot;, type=int, default=None, help=&quot;Number of frames for storyboard&quot;)</span>
+<span id="L65">    parser.add_argument(&quot;--ncols&quot;, type=int, default=None, help=&quot;Columns in storyboard grid&quot;)</span>
+<span id="L66">    </span>
+<span id="L67">    args = parser.parse_args()</span>
+<span id="L68">    </span>
+<span id="L69">    # CRITICAL FIX: Handle config loading with error checking</span>
+<span id="L70">    try:</span>
+<span id="L71">        cfg = load_publication_config(args.config)</span>
+<span id="L72">    except Exception as e:</span>
+<span id="L73">        parser.print_help()</span>
+<span id="L74">        print(f&quot;\nError loading config: {e}&quot;)</span>
+<span id="L75">        return 1</span>
+<span id="L76">    </span>
+<span id="L77">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L78">    </span>
+<span id="L79">    # ===== TOML BATCH MODE (no --snapshot_dir) =====</span>
+<span id="L80">    if not args.snapshot_dir:</span>
+<span id="L81">        print(f&quot;\n{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L82">        print(&quot;MOVIE GENERATION: TOML Batch Mode&quot;)</span>
+<span id="L83">        print(f&quot;{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L84">        </span>
+<span id="L85">        if not viz.get(&quot;enabled&quot;, False):</span>
+<span id="L86">            parser.print_help()</span>
+<span id="L87">            print(&quot;\nError: --snapshot_dir required when TOML jobs disabled&quot;)</span>
+<span id="L88">            return 1</span>
+<span id="L89">        </span>
+<span id="L90">        jobs = [j for j in get_viz_jobs(cfg)</span>
+<span id="L91">                if str(j.get(&quot;kind&quot;, &quot;&quot;)).strip().lower() in {&quot;movie&quot;, &quot;storyboard&quot;}]</span>
+<span id="L92">        </span>
+<span id="L93">        if not jobs:</span>
+<span id="L94">            parser.print_help()</span>
+<span id="L95">            print(&quot;\nError: --snapshot_dir required when no TOML jobs found&quot;)</span>
+<span id="L96">            return 1</span>
+<span id="L97">        </span>
+<span id="L98">        print(f&quot;Found {len(jobs)} jobs&quot;)</span>
+<span id="L99">        </span>
+<span id="L100">        for idx, job in enumerate(progress(jobs, desc=&quot;Processing jobs&quot;), 1):</span>
+<span id="L101">            snapdir = job.get(&quot;snapshot_dir&quot;)</span>
+<span id="L102">            if not snapdir:</span>
+<span id="L103">                print(f&quot;Warning: Job {idx} missing snapshot_dir -&gt; skipped&quot;)</span>
+<span id="L104">                continue</span>
+<span id="L105">            </span>
+<span id="L106">            # CRITICAL FIX: Use proper precedence with None handling</span>
+<span id="L107">            # View: special two-step fallback for movie_view then view</span>
+<span id="L108">            view = args.view</span>
+<span id="L109">            if view is None:</span>
+<span id="L110">                if &quot;movie_view&quot; in job:</span>
+<span id="L111">                    view = job[&quot;movie_view&quot;]</span>
+<span id="L112">                elif &quot;view&quot; in job:</span>
+<span id="L113">                    view = job[&quot;view&quot;]</span>
+<span id="L114">                elif &quot;movie_view&quot; in viz:</span>
+<span id="L115">                    view = viz[&quot;movie_view&quot;]</span>
+<span id="L116">                elif &quot;view&quot; in viz:</span>
+<span id="L117">                    view = viz[&quot;view&quot;]</span>
+<span id="L118">                else:</span>
+<span id="L119">                    view = &quot;strain&quot;</span>
+<span id="L120">            </span>
+<span id="L121">            fps = _utils.get_parameter(&quot;fps&quot;, viz, job, args.fps, 12)</span>
+<span id="L122">            format_type = _utils.get_parameter(&quot;format&quot;, viz, job, args.format, &quot;gif&quot;)</span>
+<span id="L123">            n_frames = _utils.get_parameter(&quot;n_frames&quot;, viz, job, args.n_frames, 12)</span>
+<span id="L124">            ncols = _utils.get_parameter(&quot;ncols&quot;, viz, job, args.ncols, 4)</span>
+<span id="L125">            </span>
+<span id="L126">            # Determine if we should create movie or storyboard based on job kind</span>
+<span id="L127">            job_kind = str(job.get(&quot;kind&quot;, &quot;&quot;)).strip().lower()</span>
+<span id="L128">            </span>
+<span id="L129">            # Use proper boolean precedence</span>
+<span id="L130">            create_movie = _utils.get_parameter(&quot;movie&quot;, viz, job, args.movie, job_kind == &quot;movie&quot;)</span>
+<span id="L131">            create_storyboard = _utils.get_parameter(&quot;storyboard&quot;, viz, job, args.storyboard, job_kind == &quot;storyboard&quot;)</span>
+<span id="L132">            </span>
+<span id="L133">            # Output directory: CLI &gt; Job &gt; default (input/viz)</span>
+<span id="L134">            if args.outdir:</span>
+<span id="L135">                outdir = Path(args.outdir)</span>
+<span id="L136">            elif job.get(&quot;outdir&quot;):</span>
+<span id="L137">                outdir = Path(job[&quot;outdir&quot;])</span>
+<span id="L138">            else:</span>
+<span id="L139">                outdir = Path(snapdir) / &quot;viz&quot;</span>
+<span id="L140">            </span>
+<span id="L141">            print(f&quot;\n--- Job {idx}/{len(jobs)} ---&quot;)</span>
+<span id="L142">            print(f&quot;Input: {short_path(Path(snapdir))}&quot;)</span>
+<span id="L143">            print(f&quot;Output: {short_path(outdir)}&quot;)</span>
+<span id="L144">            print(f&quot;View: {view}&quot;)</span>
+<span id="L145">            print(f&quot;FPS: {fps}&quot;)</span>
+<span id="L146">            print(f&quot;Format: {format_type}&quot;)</span>
+<span id="L147">            </span>
+<span id="L148">            outdir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L149"></span>
+<span id="L150">            # Apply per-job overrides (scales, dpi, figsize, gamma, etc.)</span>
+<span id="L151">            job_cfg = _utils.cfg_with_job_overrides(cfg, job)</span>
+<span id="L152">            </span>
+<span id="L153">            # Check if enabled in TOML</span>
+<span id="L154">            if create_movie and not _utils.is_plot_enabled(&quot;movie&quot;, viz, job):</span>
+<span id="L155"></span>
+<span id="L156">                print(&quot;  Movie disabled in TOML -&gt; skipped&quot;)</span>
+<span id="L157">                create_movie = False</span>
+<span id="L158">            </span>
+<span id="L159">            if create_storyboard and not _utils.is_plot_enabled(&quot;storyboard&quot;, viz, job):</span>
+<span id="L160">                print(&quot;  Storyboard disabled in TOML -&gt; skipped&quot;)</span>
+<span id="L161">                create_storyboard = False</span>
+<span id="L162">            </span>
+<span id="L163">            # Generate movie</span>
+<span id="L164">            if create_movie:</span>
+<span id="L165">                print(f&quot;  Generating movie ({format_type}, {fps} fps)...&quot;)</span>
+<span id="L166">                with _utils.Timer() as t:</span>
+<span id="L167">                    save_path = Path(outdir) / f&quot;movie_{Path(str(snapdir)).name}_{view}.{str(format_type).lower()}&quot;</span>
+<span id="L168">                    result = make_movie(</span>
+<span id="L169">                        snapdir,</span>
+<span id="L170">                        view=view,</span>
+<span id="L171">                        fps=fps,</span>
+<span id="L172">                        save_path=save_path,</span>
+<span id="L173">                        outdir=outdir,</span>
+<span id="L174">                        cfg=job_cfg</span>
+<span id="L175">                    )</span>
+<span id="L176"></span>
+<span id="L177">                    if result:</span>
+<span id="L178">                        print(f&quot;    Movie saved: {short_path(result)}&quot;)</span>
+<span id="L179">                    else:</span>
+<span id="L180">                        print(f&quot;    Movie generation failed&quot;)</span>
+<span id="L181">            # Wall-clock runtime (not video duration)</span>
+<span id="L182">            wall_s = float(t.elapsed)  # use t.elapsed for float conversion</span>
+<span id="L183">            </span>
+<span id="L184">            # Expected video duration from frames/fps</span>
+<span id="L185">            try:</span>
+<span id="L186">                frames_dir = Path(outdir) / &quot;frames&quot; / f&quot;{Path(str(snapdir)).name}_{view}&quot;</span>
+<span id="L187">                n = len(list(frames_dir.glob(&quot;frame_*.png&quot;)))</span>
+<span id="L188">            except Exception:</span>
+<span id="L189">                n = None</span>
+<span id="L190">            </span>
+<span id="L191">            if n is not None and fps &gt; 0:</span>
+<span id="L192">                dur = n / float(fps)</span>
+<span id="L193">                print(f&quot;  Wall time: {wall_s:.1f}s&quot;)</span>
+<span id="L194">                print(f&quot;  Video duration: {dur:.2f}s  ({n} frames @ {fps} fps)&quot;)</span>
+<span id="L195">            else:</span>
+<span id="L196">                print(f&quot;  Wall time: {wall_s:.1f}s&quot;)</span>
+<span id="L197">                        </span>
+<span id="L198">            # Generate storyboard</span>
+<span id="L199">            if create_storyboard:</span>
+<span id="L200">                print(f&quot;  Generating storyboard ({n_frames} frames)...&quot;)</span>
+<span id="L201">                with _utils.Timer() as t:</span>
+<span id="L202">                    make_storyboard(</span>
+<span id="L203">                        snapdir,</span>
+<span id="L204">                        view=view,</span>
+<span id="L205">                        n_frames=n_frames,</span>
+<span id="L206">                        ncols=ncols,</span>
+<span id="L207">                        outdir=outdir,</span>
+<span id="L208">                        cfg=job_cfg</span>
+<span id="L209">                    )</span>
+<span id="L210">                print(f&quot;  Storyboard time: {t}&quot;)</span>
+<span id="L211">        </span>
+<span id="L212">        total_time = time.time() - start_time</span>
+<span id="L213">        print(f&quot;\n{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L214">        print(f&quot;Total time: {total_time:.1f}s&quot;)</span>
+<span id="L215">        print(f&quot;{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L216">        return 0</span>
+<span id="L217">    </span>
+<span id="L218">    # ===== SINGLE-RUN MODE (with --snapshot_dir) =====</span>
+<span id="L219">    print(f&quot;\n{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L220">    print(&quot;MOVIE GENERATION: Single Run&quot;)</span>
+<span id="L221">    print(f&quot;{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L222">    print(f&quot;Input: {short_path(Path(args.snapshot_dir))}&quot;)</span>
+<span id="L223">    </span>
+<span id="L224">    # Add input validation</span>
+<span id="L225">    snap_paths = list_snapshots(args.snapshot_dir)</span>
+<span id="L226">    if not snap_paths:</span>
+<span id="L227">        print(f&quot;Error: No snapshots found in {args.snapshot_dir}&quot;)</span>
+<span id="L228">        return 1</span>
+<span id="L229">    </span>
+<span id="L230">    # Get parameters with proper precedence</span>
+<span id="L231">    # View: special two-step fallback for movie_view then view</span>
+<span id="L232">    view = args.view</span>
+<span id="L233">    if view is None:</span>
+<span id="L234">        if &quot;movie_view&quot; in viz:</span>
+<span id="L235">            view = viz[&quot;movie_view&quot;]</span>
+<span id="L236">        elif &quot;view&quot; in viz:</span>
+<span id="L237">            view = viz[&quot;view&quot;]</span>
+<span id="L238">        else:</span>
+<span id="L239">            view = &quot;strain&quot;</span>
+<span id="L240">    </span>
+<span id="L241">    fps = _utils.get_parameter(&quot;fps&quot;, viz, None, args.fps, 12)</span>
+<span id="L242">    format_type = _utils.get_parameter(&quot;format&quot;, viz, None, args.format, &quot;gif&quot;)</span>
+<span id="L243">    n_frames = _utils.get_parameter(&quot;n_frames&quot;, viz, None, args.n_frames, 12)</span>
+<span id="L244">    ncols = _utils.get_parameter(&quot;ncols&quot;, viz, None, args.ncols, 4)</span>
+<span id="L245">    </span>
+<span id="L246">    # Determine what to create</span>
+<span id="L247">    create_movie = args.movie</span>
+<span id="L248">    create_storyboard = args.storyboard</span>
+<span id="L249">    </span>
+<span id="L250">    # If no explicit flags, check TOML defaults</span>
+<span id="L251">    if create_movie is None and create_storyboard is None:</span>
+<span id="L252">        enabled_plots = _utils.get_enabled_plots(viz, &quot;movie&quot;)</span>
+<span id="L253">        create_movie = &quot;movie&quot; in enabled_plots</span>
+<span id="L254">        create_storyboard = &quot;storyboard&quot; in enabled_plots</span>
+<span id="L255">    else:</span>
+<span id="L256">        # Interpret None as False when the other is explicitly set</span>
+<span id="L257">        if create_movie is None:</span>
+<span id="L258">            create_movie = False</span>
+<span id="L259">        if create_storyboard is None:</span>
+<span id="L260">            create_storyboard = False</span>
+<span id="L261"></span>
+<span id="L262">    </span>
+<span id="L263">    # Output directory: CLI &gt; default (input/viz)</span>
+<span id="L264">    if args.outdir:</span>
+<span id="L265">        outdir = Path(args.outdir)</span>
+<span id="L266">    else:</span>
+<span id="L267">        outdir = Path(args.snapshot_dir) / &quot;viz&quot;</span>
+<span id="L268">    </span>
+<span id="L269">    print(f&quot;Output: {short_path(outdir)}&quot;)</span>
+<span id="L270">    outdir.mkdir(parents=True, exist_ok=True)</span>
+<span id="L271">    </span>
+<span id="L272">    # Generate movie</span>
+<span id="L273">    if create_movie:</span>
+<span id="L274">        print(f&quot;\nGenerating movie ({format_type}, {fps} fps)...&quot;)</span>
+<span id="L275">        with _utils.Timer() as t:</span>
+<span id="L276">            save_path = outdir / f&quot;movie_{Path(str(args.snapshot_dir)).name}_{view}.{str(format_type).lower()}&quot;</span>
+<span id="L277">            result = make_movie(</span>
+<span id="L278">                args.snapshot_dir,</span>
+<span id="L279">                view=view,</span>
+<span id="L280">                fps=fps,</span>
+<span id="L281">                save_path=save_path,</span>
+<span id="L282">                outdir=outdir,</span>
+<span id="L283">                cfg=cfg</span>
+<span id="L284">            )</span>
+<span id="L285"></span>
+<span id="L286"></span>
+<span id="L287">            if result:</span>
+<span id="L288">                print(f&quot;  Movie saved: {short_path(result)}&quot;)</span>
+<span id="L289">            else:</span>
+<span id="L290">                print(f&quot;  Movie generation failed&quot;)</span>
+<span id="L291">        print(f&quot;  Completed in {t}&quot;)</span>
+<span id="L292">    </span>
+<span id="L293">    # Generate storyboard</span>
+<span id="L294">    if create_storyboard:</span>
+<span id="L295">        print(f&quot;\nGenerating storyboard ({n_frames} frames)...&quot;)</span>
+<span id="L296">        with _utils.Timer() as t:</span>
+<span id="L297">            make_storyboard(</span>
+<span id="L298">                args.snapshot_dir,</span>
+<span id="L299">                view=view,</span>
+<span id="L300">                n_frames=n_frames,</span>
+<span id="L301">                ncols=ncols,</span>
+<span id="L302">                outdir=outdir,</span>
+<span id="L303">                cfg=cfg</span>
+<span id="L304">            )</span>
+<span id="L305">        print(f&quot;  Completed in {t}&quot;)</span>
+<span id="L306">    </span>
+<span id="L307">    # If nothing was created</span>
+<span id="L308">    if not create_movie and not create_storyboard:</span>
+<span id="L309">        print(&quot;\nNote: No action specified and nothing enabled in TOML.&quot;)</span>
+<span id="L310">        print(&quot;      Use --movie, --storyboard, or enable in TOML.&quot;)</span>
+<span id="L311">    </span>
+<span id="L312">    total_time = time.time() - start_time</span>
+<span id="L313">    print(f&quot;\n{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L314">    print(f&quot;Total time: {total_time:.1f}s&quot;)</span>
+<span id="L315">    print(f&quot;{&#x27;=&#x27;*60}&quot;)</span>
+<span id="L316">    </span>
+<span id="L317">    return 0</span>
+<span id="L318"></span>
+<span id="L319"></span>
+<span id="L320">if __name__ == &quot;__main__&quot;:</span>
+<span id="L321">    raise SystemExit(main())</span></pre>

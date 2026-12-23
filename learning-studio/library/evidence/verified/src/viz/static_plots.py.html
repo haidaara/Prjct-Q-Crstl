@@ -1,0 +1,828 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>static_plots.py</title><style>body{max-width:1080px;margin:3vw auto;padding:16px;background:#f7f7f0;color:#203935;font:16px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}a{color:#285e57}h1{overflow-wrap:anywhere}span:target{background:#f6e7b6}</style><a href="../../../../../index.html">Field Studio</a><h1>static_plots.py</h1><pre><span id="L1">from __future__ import annotations</span>
+<span id="L2"></span>
+<span id="L3">from pathlib import Path</span>
+<span id="L4">from typing import Any, Dict, List, Optional, Sequence, Tuple, Union</span>
+<span id="L5"></span>
+<span id="L6">import numpy as np</span>
+<span id="L7">import matplotlib.pyplot as plt</span>
+<span id="L8"></span>
+<span id="L9">from .config import load_publication_config</span>
+<span id="L10">from .io import extract_tile_positions, iter_tiles, short_path</span>
+<span id="L11">from .panels import (</span>
+<span id="L12">    build_patch_cache,</span>
+<span id="L13">    draw_geometry,</span>
+<span id="L14">    draw_energy,</span>
+<span id="L15">    draw_defects,</span>
+<span id="L16">    draw_class,</span>
+<span id="L17">    draw_growth,</span>
+<span id="L18">    draw_strain,</span>
+<span id="L19">    get_obstacle_mask,</span>
+<span id="L20">    get_energy_map,</span>
+<span id="L21">    get_phason_energy_map,</span>
+<span id="L22">    draw_named_panel,</span>
+<span id="L23">)</span>
+<span id="L24">from .style import mpl_style, save_figure, resolve_output_path</span>
+<span id="L25">from .progress import progress</span>
+<span id="L26"></span>
+<span id="L27"></span>
+<span id="L28"></span>
+<span id="L29"></span>
+<span id="L30">def _state_stats(state: Dict[str, Any], *, defect_threshold: float, treat_immobile_as_fixed: bool) -&gt; Dict[str, Any]:</span>
+<span id="L31">    cache = build_patch_cache(state)</span>
+<span id="L32">    obs = get_obstacle_mask(state, treat_immobile_as_fixed=treat_immobile_as_fixed)</span>
+<span id="L33">    emap = get_energy_map(state)</span>
+<span id="L34">    smap = get_phason_energy_map(state)</span>
+<span id="L35"></span>
+<span id="L36">    n_total = len(cache.ids)</span>
+<span id="L37">    n_pore = sum(1 for tid in cache.ids if obs.get(tid) == &#x27;pore&#x27;)</span>
+<span id="L38">    n_fixed = sum(1 for tid in cache.ids if obs.get(tid) == &#x27;fixed&#x27;)</span>
+<span id="L39"></span>
+<span id="L40">    energies = [emap.get(tid, np.nan) for tid in cache.ids if obs.get(tid) is None]</span>
+<span id="L41">    energies = np.asarray([e for e in energies if not np.isnan(e)], dtype=float)</span>
+<span id="L42">    e_mean = float(np.mean(energies)) if energies.size else float(&#x27;nan&#x27;)</span>
+<span id="L43"></span>
+<span id="L44">    defects = [tid for tid in cache.ids if obs.get(tid) is None and not np.isnan(emap.get(tid, np.nan)) and emap.get(tid, 0.0) &gt;= defect_threshold]</span>
+<span id="L45">    n_def = len(defects)</span>
+<span id="L46"></span>
+<span id="L47">    strains = [smap.get(tid, np.nan) for tid in cache.ids if obs.get(tid) is None]</span>
+<span id="L48">    strains = np.asarray([s for s in strains if not np.isnan(s)], dtype=float)</span>
+<span id="L49">    s_mean = float(np.mean(strains)) if strains.size else float(&#x27;nan&#x27;)</span>
+<span id="L50"></span>
+<span id="L51">    class_counts: Dict[str, int] = {}</span>
+<span id="L52">    for _, t in iter_tiles(state):</span>
+<span id="L53">        if t.get(&#x27;removed&#x27;, False):</span>
+<span id="L54">            continue</span>
+<span id="L55">        cls = str(t.get(&#x27;energy_class&#x27;, &#x27;UNKNOWN&#x27;))</span>
+<span id="L56">        class_counts[cls] = class_counts.get(cls, 0) + 1</span>
+<span id="L57"></span>
+<span id="L58">    growth_counts: Dict[str, int] = {}</span>
+<span id="L59">    for _, t in iter_tiles(state):</span>
+<span id="L60">        if t.get(&#x27;removed&#x27;, False):</span>
+<span id="L61">            continue</span>
+<span id="L62">        g = str(t.get(&#x27;growth_status&#x27;, &#x27;UNKNOWN&#x27;))</span>
+<span id="L63">        growth_counts[g] = growth_counts.get(g, 0) + 1</span>
+<span id="L64"></span>
+<span id="L65">    return {</span>
+<span id="L66">        &#x27;n_total&#x27;: n_total,</span>
+<span id="L67">        &#x27;n_pore&#x27;: n_pore,</span>
+<span id="L68">        &#x27;n_fixed&#x27;: n_fixed,</span>
+<span id="L69">        &#x27;e_mean&#x27;: e_mean,</span>
+<span id="L70">        &#x27;n_defects&#x27;: n_def,</span>
+<span id="L71">        &#x27;s_mean&#x27;: s_mean,</span>
+<span id="L72">        &#x27;class_counts&#x27;: class_counts,</span>
+<span id="L73">        &#x27;growth_counts&#x27;: growth_counts,</span>
+<span id="L74">    }</span>
+<span id="L75"></span>
+<span id="L76">PathLike = Union[str, Path]</span>
+<span id="L77"></span>
+<span id="L78"></span>
+<span id="L79">def draw_matrix_2x2(</span>
+<span id="L80">    axes,</span>
+<span id="L81">    state: Dict[str, Any],</span>
+<span id="L82">    *,</span>
+<span id="L83">    panels: Sequence[str],</span>
+<span id="L84">    cfg: Dict[str, Any],</span>
+<span id="L85">    cache=None,</span>
+<span id="L86">    defect_threshold: float = 1.5,</span>
+<span id="L87">    treat_immobile_as_fixed: bool = False,</span>
+<span id="L88">    line_width: float = 0.5,</span>
+<span id="L89">) -&gt; None:</span>
+<span id="L90">    &quot;&quot;&quot;Draw a configurable 2x2 panel matrix into the provided 4 axes.</span>
+<span id="L91"></span>
+<span id="L92">    Supported panel kinds (same philosophy as grid_3x3):</span>
+<span id="L93">      geometry, energy, defects, class, strain, growth,</span>
+<span id="L94">      fft, vertex_dist, energy_hist, energy_cdf, energy_quantiles, strain_hist</span>
+<span id="L95"></span>
+<span id="L96">    Titles are numbered by position (1..4) to remain publication-friendly.</span>
+<span id="L97">    &quot;&quot;&quot;</span>
+<span id="L98">    if len(panels) != 4:</span>
+<span id="L99">        raise ValueError(&quot;matrix_2x2 panels must be a list of exactly 4 panel names&quot;)</span>
+<span id="L100"></span>
+<span id="L101">    if cache is None:</span>
+<span id="L102">        cache = build_patch_cache(state)</span>
+<span id="L103"></span>
+<span id="L104">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L105"></span>
+<span id="L106">    ep = viz.get(&quot;energy_percentile&quot;, [5, 99.8])</span>
+<span id="L107">    sp = viz.get(&quot;strain_percentile&quot;, [5, 95])</span>
+<span id="L108">    energy_percentile = (float(ep[0]), float(ep[1]))</span>
+<span id="L109">    strain_percentile = (float(sp[0]), float(sp[1]))</span>
+<span id="L110"></span>
+<span id="L111">    energy_gamma = float(viz.get(&quot;energy_gamma&quot;, 4.0))</span>
+<span id="L112"></span>
+<span id="L113">    energy_vmin = viz.get(&quot;energy_vmin&quot;, None)</span>
+<span id="L114">    energy_vmax = viz.get(&quot;energy_vmax&quot;, None)</span>
+<span id="L115">    energy_vmin = float(energy_vmin) if energy_vmin is not None else None</span>
+<span id="L116">    energy_vmax = float(energy_vmax) if energy_vmax is not None else None</span>
+<span id="L117"></span>
+<span id="L118">    strain_vmin = viz.get(&quot;strain_vmin&quot;, None)</span>
+<span id="L119">    strain_vmax = viz.get(&quot;strain_vmax&quot;, None)</span>
+<span id="L120">    strain_vmin = float(strain_vmin) if strain_vmin is not None else None</span>
+<span id="L121">    strain_vmax = float(strain_vmax) if strain_vmax is not None else None</span>
+<span id="L122"></span>
+<span id="L123">    stats = _state_stats(</span>
+<span id="L124">        state,</span>
+<span id="L125">        defect_threshold=defect_threshold,</span>
+<span id="L126">        treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L127">    )</span>
+<span id="L128"></span>
+<span id="L129">    def _class_title(prefix: str) -&gt; str:</span>
+<span id="L130">        cc = stats.get(&quot;class_counts&quot;, {}) or {}</span>
+<span id="L131">        low = cc.get(&quot;LOW_ENERGY&quot;, cc.get(&quot;low&quot;, 0))</span>
+<span id="L132">        med = cc.get(&quot;MEDIUM_ENERGY&quot;, cc.get(&quot;medium&quot;, 0))</span>
+<span id="L133">        high = cc.get(&quot;HIGH_ENERGY&quot;, cc.get(&quot;high&quot;, 0))</span>
+<span id="L134">        return f&quot;{prefix}Energy Class (L={low}, M={med}, H={high})&quot;</span>
+<span id="L135"></span>
+<span id="L136">    def _growth_title(prefix: str) -&gt; str:</span>
+<span id="L137">        gc = stats.get(&quot;growth_counts&quot;, {}) or {}</span>
+<span id="L138">        return (</span>
+<span id="L139">            f&quot;{prefix}Growth &quot;</span>
+<span id="L140">            f&quot;(seed={gc.get(&#x27;seed&#x27;,0)}, frontier={gc.get(&#x27;frontier&#x27;,0)}, &quot;</span>
+<span id="L141">            f&quot;grown={gc.get(&#x27;grown&#x27;,0)}, ungrown={gc.get(&#x27;ungrown&#x27;,0)})&quot;</span>
+<span id="L142">        )</span>
+<span id="L143"></span>
+<span id="L144">    for i, kind in enumerate(panels):</span>
+<span id="L145">        ax = axes[i]</span>
+<span id="L146">        k = str(kind).lower().strip()</span>
+<span id="L147">        prefix = f&quot;{i+1}. &quot;</span>
+<span id="L148"></span>
+<span id="L149">        if k == &quot;geometry&quot;:</span>
+<span id="L150">            draw_geometry(</span>
+<span id="L151">                ax,</span>
+<span id="L152">                state,</span>
+<span id="L153">                cache=cache,</span>
+<span id="L154">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L155">                line_width=line_width,</span>
+<span id="L156">                title=f&quot;{prefix}Geometry &amp; Obstacles (pores={stats[&#x27;n_pore&#x27;]}, fixed={stats[&#x27;n_fixed&#x27;]})&quot;,</span>
+<span id="L157">                legend=True,</span>
+<span id="L158">            )</span>
+<span id="L159"></span>
+<span id="L160">        elif k == &quot;energy&quot;:</span>
+<span id="L161">            draw_energy(</span>
+<span id="L162">                ax,</span>
+<span id="L163">                state,</span>
+<span id="L164">                cache=cache,</span>
+<span id="L165">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L166">                line_width=line_width,</span>
+<span id="L167">                percentile=energy_percentile,</span>
+<span id="L168">                gamma=energy_gamma,</span>
+<span id="L169">                title=f&quot;{prefix}Local Energy&quot;,</span>
+<span id="L170">                add_colorbar=True,</span>
+<span id="L171">                vmin=energy_vmin,</span>
+<span id="L172">                vmax=energy_vmax,</span>
+<span id="L173">            )</span>
+<span id="L174"></span>
+<span id="L175">        elif k == &quot;class&quot;:</span>
+<span id="L176">            draw_class(</span>
+<span id="L177">                ax,</span>
+<span id="L178">                state,</span>
+<span id="L179">                cache=cache,</span>
+<span id="L180">                prefer=&quot;energy_class&quot;,</span>
+<span id="L181">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L182">                line_width=line_width,</span>
+<span id="L183">                title=_class_title(prefix),</span>
+<span id="L184">                legend=True,</span>
+<span id="L185">            )</span>
+<span id="L186"></span>
+<span id="L187">        elif k == &quot;growth&quot;:</span>
+<span id="L188">            draw_growth(</span>
+<span id="L189">                ax,</span>
+<span id="L190">                state,</span>
+<span id="L191">                cache=cache,</span>
+<span id="L192">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L193">                line_width=line_width,</span>
+<span id="L194">                title=_growth_title(prefix),</span>
+<span id="L195">                legend=True,</span>
+<span id="L196">            )</span>
+<span id="L197"></span>
+<span id="L198">        elif k == &quot;strain&quot;:</span>
+<span id="L199">            draw_strain(</span>
+<span id="L200">                ax,</span>
+<span id="L201">                state,</span>
+<span id="L202">                cache=cache,</span>
+<span id="L203">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L204">                line_width=line_width,</span>
+<span id="L205">                percentile=strain_percentile,</span>
+<span id="L206">                title=f&quot;{prefix}Phason Strain Energy&quot;,</span>
+<span id="L207">                add_colorbar=True,</span>
+<span id="L208">                vmin=strain_vmin,</span>
+<span id="L209">                vmax=strain_vmax,</span>
+<span id="L210">            )</span>
+<span id="L211"></span>
+<span id="L212">        elif k == &quot;defects&quot;:</span>
+<span id="L213">            draw_defects(</span>
+<span id="L214">                ax,</span>
+<span id="L215">                state,</span>
+<span id="L216">                cache=cache,</span>
+<span id="L217">                defect_threshold=defect_threshold,</span>
+<span id="L218">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L219">                line_width=line_width,</span>
+<span id="L220">                title=f&quot;{prefix}Defects (E≥{defect_threshold})&quot;,</span>
+<span id="L221">                legend=False,</span>
+<span id="L222">            )</span>
+<span id="L223"></span>
+<span id="L224">        elif k == &quot;fft&quot;:</span>
+<span id="L225">            _draw_fft_panel(ax, state, add_colorbar=False)</span>
+<span id="L226">            ax.set_title(f&quot;{prefix}Diffraction (FFT)&quot;)</span>
+<span id="L227"></span>
+<span id="L228">        elif k == &quot;vertex_dist&quot;:</span>
+<span id="L229">            _draw_vertex_dist_panel(ax, state)</span>
+<span id="L230">            ax.set_title(f&quot;{prefix}Vertex Distribution&quot;)</span>
+<span id="L231"></span>
+<span id="L232">        elif k == &quot;energy_hist&quot;:</span>
+<span id="L233">            _draw_energy_hist_panel(ax, state)</span>
+<span id="L234">            ax.set_title(f&quot;{prefix}Energy Histogram&quot;)</span>
+<span id="L235"></span>
+<span id="L236">        elif k == &quot;energy_cdf&quot;:</span>
+<span id="L237">            _draw_energy_cdf_panel(ax, state)</span>
+<span id="L238">            ax.set_title(f&quot;{prefix}Energy CDF&quot;)</span>
+<span id="L239"></span>
+<span id="L240">        elif k == &quot;energy_quantiles&quot;:</span>
+<span id="L241">            _draw_energy_quantiles_panel(ax, state)</span>
+<span id="L242">            ax.set_title(f&quot;{prefix}Energy Quantiles&quot;)</span>
+<span id="L243"></span>
+<span id="L244">        elif k == &quot;strain_hist&quot;:</span>
+<span id="L245">            _draw_strain_hist_panel(ax, state)</span>
+<span id="L246">            ax.set_title(f&quot;{prefix}Strain Histogram&quot;)</span>
+<span id="L247"></span>
+<span id="L248">        else:</span>
+<span id="L249">            ax.text(0.5, 0.5, f&quot;Unknown panel\n&#x27;{kind}&#x27;&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L250">            ax.axis(&quot;off&quot;)</span>
+<span id="L251"></span>
+<span id="L252"></span>
+<span id="L253">def plot_physics_matrix(</span>
+<span id="L254">    state: Dict[str, Any],</span>
+<span id="L255">    *,</span>
+<span id="L256">    panels: Optional[Sequence[str]] = None,</span>
+<span id="L257">    save_path: Optional[PathLike] = None,</span>
+<span id="L258">    config_path: Optional[PathLike] = None,</span>
+<span id="L259">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L260">    outdir: Optional[PathLike] = None,</span>
+<span id="L261">    title: Optional[str] = None,</span>
+<span id="L262">    defect_threshold: Optional[float] = None,</span>
+<span id="L263">    log: bool = True,</span>
+<span id="L264">) -&gt; plt.Figure:</span>
+<span id="L265"></span>
+<span id="L266"></span>
+<span id="L267">    &quot;&quot;&quot;2x2 publication matrix.</span>
+<span id="L268"></span>
+<span id="L269">    Panels:</span>
+<span id="L270">    1) Geometry + obstacles</span>
+<span id="L271">    2) Local energy map</span>
+<span id="L272">    3) Energy class map</span>
+<span id="L273">    4) Growth status map</span>
+<span id="L274">    &quot;&quot;&quot;</span>
+<span id="L275">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L276">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L277"></span>
+<span id="L278">    treat_immobile_as_fixed = bool(viz.get(&quot;treat_immobile_as_fixed&quot;, False))</span>
+<span id="L279">    defect_threshold = float(defect_threshold if defect_threshold is not None else viz.get(&quot;defect_threshold&quot;, 1.5))</span>
+<span id="L280"></span>
+<span id="L281">    ep = viz.get(&quot;energy_percentile&quot;, [5, 99.8])</span>
+<span id="L282">    sp = viz.get(&quot;strain_percentile&quot;, [5, 95])</span>
+<span id="L283">    energy_percentile = (float(ep[0]), float(ep[1]))</span>
+<span id="L284">    strain_percentile = (float(sp[0]), float(sp[1]))</span>
+<span id="L285"></span>
+<span id="L286">    energy_gamma = float(viz.get(&quot;energy_gamma&quot;, 4.0))</span>
+<span id="L287"></span>
+<span id="L288">    energy_vmin = viz.get(&quot;energy_vmin&quot;, None)</span>
+<span id="L289">    energy_vmax = viz.get(&quot;energy_vmax&quot;, None)</span>
+<span id="L290">    energy_vmin = float(energy_vmin) if energy_vmin is not None else None</span>
+<span id="L291">    energy_vmax = float(energy_vmax) if energy_vmax is not None else None</span>
+<span id="L292"></span>
+<span id="L293">    strain_vmin = viz.get(&quot;strain_vmin&quot;, None)</span>
+<span id="L294">    strain_vmax = viz.get(&quot;strain_vmax&quot;, None)</span>
+<span id="L295">    strain_vmin = float(strain_vmin) if strain_vmin is not None else None</span>
+<span id="L296">    strain_vmax = float(strain_vmax) if strain_vmax is not None else None</span>
+<span id="L297"></span>
+<span id="L298">    fs = viz.get(&quot;matrix_figsize&quot;, None)</span>
+<span id="L299">    figsize = tuple(fs if fs is not None else cfg.get(&quot;figure&quot;, {}).get(&quot;matrix_figsize&quot;, [18, 18]))</span>
+<span id="L300">    lw = float(cfg.get(&quot;lines&quot;, {}).get(&quot;line_width&quot;, 0.5))</span>
+<span id="L301"></span>
+<span id="L302">    cache = build_patch_cache(state)</span>
+<span id="L303">    stats = _state_stats(state, defect_threshold=defect_threshold, treat_immobile_as_fixed=treat_immobile_as_fixed)</span>
+<span id="L304"></span>
+<span id="L305">    default_panels = [&quot;geometry&quot;, &quot;energy&quot;, &quot;class&quot;, &quot;growth&quot;]</span>
+<span id="L306">    if panels is None:</span>
+<span id="L307">        panels = viz.get(&quot;matrix_2x2_panels&quot;, default_panels)</span>
+<span id="L308">    panels = [str(p).strip() for p in panels]</span>
+<span id="L309">    if len(panels) != 4:</span>
+<span id="L310">        raise ValueError(f&quot;matrix_2x2_panels must have exactly 4 entries, got {len(panels)}&quot;)</span>
+<span id="L311"></span>
+<span id="L312">    with mpl_style(cfg):</span>
+<span id="L313">        fig, axes = plt.subplots(2, 2, figsize=figsize)</span>
+<span id="L314">        axes = axes.ravel()</span>
+<span id="L315"></span>
+<span id="L316">        for ax, kind in zip(axes, panels):</span>
+<span id="L317">            k = str(kind).lower().strip()</span>
+<span id="L318"></span>
+<span id="L319">            panel_kwargs: Dict[str, Any] = dict(</span>
+<span id="L320">                cache=cache,</span>
+<span id="L321">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L322">                line_width=lw,</span>
+<span id="L323">                title=None,</span>
+<span id="L324">            )</span>
+<span id="L325"></span>
+<span id="L326">            if k in {&quot;geometry&quot;, &quot;geom&quot;}:</span>
+<span id="L327">                panel_kwargs.update(</span>
+<span id="L328">                    legend=True,</span>
+<span id="L329">                    title=f&quot;1. Geometry &amp; Obstacles (N={stats[&#x27;n_total&#x27;]}, pores={stats[&#x27;n_pore&#x27;]}, fixed={stats[&#x27;n_fixed&#x27;]})&quot;,</span>
+<span id="L330">                )</span>
+<span id="L331"></span>
+<span id="L332">            elif k in {&quot;energy&quot;, &quot;energy_local&quot;, &quot;local_energy&quot;}:</span>
+<span id="L333">                panel_kwargs.update(</span>
+<span id="L334">                    add_colorbar=True,</span>
+<span id="L335">                    percentile=energy_percentile,</span>
+<span id="L336">                    gamma=energy_gamma,</span>
+<span id="L337">                    vmin=energy_vmin,</span>
+<span id="L338">                    vmax=energy_vmax,</span>
+<span id="L339">                    title=&quot;Local Energy&quot;,</span>
+<span id="L340">                )</span>
+<span id="L341"></span>
+<span id="L342">            elif k in {&quot;class&quot;, &quot;energy_class&quot;}:</span>
+<span id="L343">                panel_kwargs.update(</span>
+<span id="L344">                    prefer=&quot;energy_class&quot;,</span>
+<span id="L345">                    legend=True,</span>
+<span id="L346">                    title=_format_class_title(stats),</span>
+<span id="L347">                )</span>
+<span id="L348"></span>
+<span id="L349">            elif k in {&quot;growth&quot;}:</span>
+<span id="L350">                panel_kwargs.update(</span>
+<span id="L351">                    legend=True,</span>
+<span id="L352">                    title=(</span>
+<span id="L353">                        f&quot;4. Growth (seed={stats[&#x27;growth_counts&#x27;].get(&#x27;seed&#x27;,0)}, frontier={stats[&#x27;growth_counts&#x27;].get(&#x27;frontier&#x27;,0)}, &quot;</span>
+<span id="L354">                        f&quot;grown={stats[&#x27;growth_counts&#x27;].get(&#x27;grown&#x27;,0)}, ungrown={stats[&#x27;growth_counts&#x27;].get(&#x27;ungrown&#x27;,0)})&quot;</span>
+<span id="L355">                    ),</span>
+<span id="L356">                )</span>
+<span id="L357"></span>
+<span id="L358">            elif k in {&quot;strain&quot;, &quot;phason&quot;, &quot;phason_energy&quot;}:</span>
+<span id="L359">                panel_kwargs.update(</span>
+<span id="L360">                    add_colorbar=True,</span>
+<span id="L361">                    percentile=strain_percentile,</span>
+<span id="L362">                    vmin=strain_vmin,</span>
+<span id="L363">                    vmax=strain_vmax,</span>
+<span id="L364">                    title=&quot;Phason strain energy&quot;,</span>
+<span id="L365">                )</span>
+<span id="L366"></span>
+<span id="L367">            elif k in {&quot;defects&quot;, &quot;defect&quot;}:</span>
+<span id="L368">                panel_kwargs.update(</span>
+<span id="L369">                    defect_threshold=defect_threshold,</span>
+<span id="L370">                    title=&quot;Defects&quot;,</span>
+<span id="L371">                )</span>
+<span id="L372"></span>
+<span id="L373">            try:</span>
+<span id="L374">                draw_named_panel(ax, state, k, **panel_kwargs)</span>
+<span id="L375">            except Exception as e:</span>
+<span id="L376">                ax.text(0.5, 0.5, f&quot;Panel &#x27;{k}&#x27; failed:\n{e}&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L377">                ax.axis(&quot;off&quot;)</span>
+<span id="L378"></span>
+<span id="L379">        if title:</span>
+<span id="L380">            fig.suptitle(title, fontweight=&quot;bold&quot;)</span>
+<span id="L381"></span>
+<span id="L382">        if save_path is not None:</span>
+<span id="L383">            p = Path(save_path)</span>
+<span id="L384">        else:</span>
+<span id="L385">            p = resolve_output_path(cfg, outdir=outdir, filename=&quot;matrix_2x2&quot;)</span>
+<span id="L386"></span>
+<span id="L387">        if save_path is not None or outdir is not None:</span>
+<span id="L388">            saved = save_figure(fig, p, cfg)</span>
+<span id="L389">            if log:</span>
+<span id="L390">                print(f&quot;Saved 2x2 matrix: {short_path(saved)}&quot;)</span>
+<span id="L391"></span>
+<span id="L392">    return fig</span>
+<span id="L393"></span>
+<span id="L394"></span>
+<span id="L395"></span>
+<span id="L396"># Backward-compatible alias used in some scripts</span>
+<span id="L397">plot_publication_matrix_2x2 = plot_physics_matrix</span>
+<span id="L398"></span>
+<span id="L399"></span>
+<span id="L400"></span>
+<span id="L401"></span>
+<span id="L402">def _format_class_title(stats: Dict[str, Any]) -&gt; str:</span>
+<span id="L403">    cc = stats.get(&#x27;class_counts&#x27;, {}) or {}</span>
+<span id="L404">    low = cc.get(&#x27;LOW_ENERGY&#x27;, cc.get(&#x27;low&#x27;, 0))</span>
+<span id="L405">    med = cc.get(&#x27;MEDIUM_ENERGY&#x27;, cc.get(&#x27;medium&#x27;, 0))</span>
+<span id="L406">    high = cc.get(&#x27;HIGH_ENERGY&#x27;, cc.get(&#x27;high&#x27;, 0))</span>
+<span id="L407">    return f&quot;3. Energy Class (L={low}, M={med}, H={high})&quot;</span>
+<span id="L408"></span>
+<span id="L409">def plot_publication_grid_3x3(</span>
+<span id="L410">    state: Dict[str, Any],</span>
+<span id="L411">    *,</span>
+<span id="L412">    panels: Optional[Sequence[str]] = None,</span>
+<span id="L413">    save_path: Optional[PathLike] = None,</span>
+<span id="L414">    config_path: Optional[PathLike] = None,</span>
+<span id="L415">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L416">    outdir: Optional[PathLike] = None,</span>
+<span id="L417">    title: Optional[str] = None,</span>
+<span id="L418">    defect_threshold: Optional[float] = None,</span>
+<span id="L419">) -&gt; plt.Figure:</span>
+<span id="L420">    &quot;&quot;&quot;3x3 grid for publication.</span>
+<span id="L421"></span>
+<span id="L422">    Default panel list (9):</span>
+<span id="L423">      geometry, energy, defects,</span>
+<span id="L424">      class, strain, growth,</span>
+<span id="L425">      fft, vertex_dist, energy_hist</span>
+<span id="L426"></span>
+<span id="L427">    You can override by providing a list of 9 panel names.</span>
+<span id="L428">    &quot;&quot;&quot;</span>
+<span id="L429">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L430">    viz = cfg.get(&quot;viz_jobs&quot;, {})</span>
+<span id="L431"></span>
+<span id="L432">    treat_immobile_as_fixed = bool(viz.get(&quot;treat_immobile_as_fixed&quot;, False))</span>
+<span id="L433">    defect_threshold = float(defect_threshold if defect_threshold is not None else viz.get(&quot;defect_threshold&quot;, 1.5))</span>
+<span id="L434"></span>
+<span id="L435">    ep = viz.get(&quot;energy_percentile&quot;, [5, 99.8])</span>
+<span id="L436">    sp = viz.get(&quot;strain_percentile&quot;, [5, 95])</span>
+<span id="L437">    energy_percentile = (float(ep[0]), float(ep[1]))</span>
+<span id="L438">    strain_percentile = (float(sp[0]), float(sp[1]))</span>
+<span id="L439"></span>
+<span id="L440">    energy_gamma = float(viz.get(&quot;energy_gamma&quot;, 4.0))</span>
+<span id="L441">    energy_vmin = viz.get(&quot;energy_vmin&quot;, None)</span>
+<span id="L442">    energy_vmax = viz.get(&quot;energy_vmax&quot;, None)</span>
+<span id="L443">    energy_vmin = float(energy_vmin) if energy_vmin is not None else None</span>
+<span id="L444">    energy_vmax = float(energy_vmax) if energy_vmax is not None else None</span>
+<span id="L445"></span>
+<span id="L446">    if panels is None:</span>
+<span id="L447">        panels = viz.get(</span>
+<span id="L448">            &quot;grid_3x3_panels&quot;,</span>
+<span id="L449">            [</span>
+<span id="L450">                &quot;geometry&quot;, &quot;energy&quot;, &quot;defects&quot;,</span>
+<span id="L451">                &quot;class&quot;, &quot;strain&quot;, &quot;growth&quot;,</span>
+<span id="L452">                &quot;fft&quot;, &quot;energy_cdf&quot;, &quot;energy_quantiles&quot;,</span>
+<span id="L453">            ],</span>
+<span id="L454">        )</span>
+<span id="L455"></span>
+<span id="L456"></span>
+<span id="L457">    if len(panels) != 9:</span>
+<span id="L458">        raise ValueError(&quot;panels must be a list of exactly 9 panel names&quot;)</span>
+<span id="L459"></span>
+<span id="L460">    lw = float(cfg.get(&quot;lines&quot;, {}).get(&quot;line_width&quot;, 0.4))</span>
+<span id="L461">    cache = build_patch_cache(state)</span>
+<span id="L462"></span>
+<span id="L463">    figsize = tuple(cfg.get(&quot;figure&quot;, {}).get(&quot;grid_figsize&quot;, [22, 14]))</span>
+<span id="L464"></span>
+<span id="L465">    with mpl_style(cfg):</span>
+<span id="L466">        fig, axes = plt.subplots(3, 3, figsize=figsize)</span>
+<span id="L467">        axes = axes.ravel()</span>
+<span id="L468"></span>
+<span id="L469">        for i, kind in enumerate(progress(panels, desc=&quot;grid_3x3&quot;)):</span>
+<span id="L470">            ax = axes[i]</span>
+<span id="L471">            k = str(kind).lower().strip()</span>
+<span id="L472"></span>
+<span id="L473">            strain_vmin = viz.get(&quot;strain_vmin&quot;, None)</span>
+<span id="L474">            strain_vmax = viz.get(&quot;strain_vmax&quot;, None)</span>
+<span id="L475">            strain_vmin = float(strain_vmin) if strain_vmin is not None else None</span>
+<span id="L476">            strain_vmax = float(strain_vmax) if strain_vmax is not None else None</span>
+<span id="L477"></span>
+<span id="L478">            panel_kwargs: Dict[str, Any] = dict(</span>
+<span id="L479">                cache=cache,</span>
+<span id="L480">                treat_immobile_as_fixed=treat_immobile_as_fixed,</span>
+<span id="L481">                line_width=lw,</span>
+<span id="L482">                legend=False,</span>
+<span id="L483">                add_colorbar=False,</span>
+<span id="L484">                title=None,</span>
+<span id="L485">            )</span>
+<span id="L486"></span>
+<span id="L487">            if k in {&quot;energy&quot;, &quot;energy_local&quot;, &quot;local_energy&quot;}:</span>
+<span id="L488">                panel_kwargs.update(</span>
+<span id="L489">                    percentile=energy_percentile,</span>
+<span id="L490">                    gamma=energy_gamma,</span>
+<span id="L491">                    vmin=energy_vmin,</span>
+<span id="L492">                    vmax=energy_vmax,</span>
+<span id="L493">                    title=&quot;Local Energy&quot;,</span>
+<span id="L494">                )</span>
+<span id="L495"></span>
+<span id="L496">            elif k in {&quot;strain&quot;, &quot;phason&quot;, &quot;phason_energy&quot;}:</span>
+<span id="L497">                panel_kwargs.update(</span>
+<span id="L498">                    percentile=strain_percentile,</span>
+<span id="L499">                    vmin=strain_vmin,</span>
+<span id="L500">                    vmax=strain_vmax,</span>
+<span id="L501">                    title=&quot;Phason Strain Energy&quot;,</span>
+<span id="L502">                )</span>
+<span id="L503"></span>
+<span id="L504">            elif k in {&quot;defects&quot;, &quot;defect&quot;}:</span>
+<span id="L505">                panel_kwargs.update(</span>
+<span id="L506">                    defect_threshold=defect_threshold,</span>
+<span id="L507">                    title=f&quot;Defects (E≥{defect_threshold})&quot;,</span>
+<span id="L508">                )</span>
+<span id="L509"></span>
+<span id="L510">            elif k in {&quot;class&quot;, &quot;energy_class&quot;}:</span>
+<span id="L511">                panel_kwargs.update(</span>
+<span id="L512">                    prefer=&quot;energy_class&quot;,</span>
+<span id="L513">                    title=&quot;Energy Class&quot;,</span>
+<span id="L514">                )</span>
+<span id="L515"></span>
+<span id="L516">            elif k in {&quot;growth&quot;}:</span>
+<span id="L517">                panel_kwargs.update(title=&quot;Growth&quot;)</span>
+<span id="L518"></span>
+<span id="L519">            elif k in {&quot;geometry&quot;, &quot;geom&quot;}:</span>
+<span id="L520">                panel_kwargs.update(title=&quot;Geometry&quot;)</span>
+<span id="L521"></span>
+<span id="L522">            try:</span>
+<span id="L523">                draw_named_panel(ax, state, k, **panel_kwargs)</span>
+<span id="L524">            except Exception as e:</span>
+<span id="L525">                ax.text(0.5, 0.5, f&quot;Unknown panel\n&#x27;{k}&#x27;\n\n{e}&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L526">                ax.axis(&quot;off&quot;)</span>
+<span id="L527"></span>
+<span id="L528">        if title:</span>
+<span id="L529">            fig.suptitle(title, fontweight=&quot;bold&quot;)</span>
+<span id="L530"></span>
+<span id="L531">        if save_path is not None:</span>
+<span id="L532">            p = Path(save_path)</span>
+<span id="L533">        else:</span>
+<span id="L534">            p = resolve_output_path(cfg, outdir=outdir, filename=&quot;grid_3x3&quot;)</span>
+<span id="L535"></span>
+<span id="L536">        if save_path is not None or outdir is not None:</span>
+<span id="L537">            saved = save_figure(fig, p, cfg)</span>
+<span id="L538">            print(f&quot;      Saved 3x3 grid: {short_path(saved)}&quot;)</span>
+<span id="L539"></span>
+<span id="L540">    return fig</span>
+<span id="L541"></span>
+<span id="L542"></span>
+<span id="L543">def plot_diffraction_pattern(state: Dict[str, Any], *, save_path: Optional[PathLike] = None,</span>
+<span id="L544">                             config_path: Optional[PathLike] = None, cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L545">                             outdir: Optional[PathLike] = None) -&gt; plt.Figure:</span>
+<span id="L546">    &quot;&quot;&quot;Diffraction/structure-factor style FFT panel as a single figure.&quot;&quot;&quot;</span>
+<span id="L547">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L548"></span>
+<span id="L549">    with mpl_style(cfg):</span>
+<span id="L550">        fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L551">        draw_named_panel(ax, state, &quot;fft&quot;, add_colorbar=True)</span>
+<span id="L552"></span>
+<span id="L553">        if save_path is not None or outdir is not None:</span>
+<span id="L554">            p = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;fft&quot;)</span>
+<span id="L555">            saved = save_figure(fig, p, cfg)</span>
+<span id="L556">            print(f&quot;      Saved FFT: {short_path(saved)}&quot;)</span>
+<span id="L557"></span>
+<span id="L558">    return fig</span>
+<span id="L559"></span>
+<span id="L560"></span>
+<span id="L561">def plot_vertex_distribution(state: Dict[str, Any], *, save_path: Optional[PathLike] = None,</span>
+<span id="L562">                             config_path: Optional[PathLike] = None, cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L563">                             outdir: Optional[PathLike] = None) -&gt; plt.Figure:</span>
+<span id="L564">    &quot;&quot;&quot;Bar chart of vertex_class distribution.&quot;&quot;&quot;</span>
+<span id="L565">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L566"></span>
+<span id="L567">    counts: Dict[str, int] = {}</span>
+<span id="L568">    for _, t in iter_tiles(state):</span>
+<span id="L569">        if t.get(&quot;removed&quot;, False):</span>
+<span id="L570">            continue</span>
+<span id="L571">        cls = str(t.get(&quot;vertex_class&quot;, &quot;UNKNOWN&quot;))</span>
+<span id="L572">        counts[cls] = counts.get(cls, 0) + 1</span>
+<span id="L573"></span>
+<span id="L574">    items = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)</span>
+<span id="L575"></span>
+<span id="L576">    with mpl_style(cfg):</span>
+<span id="L577">        fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L578">        if not items:</span>
+<span id="L579">            ax.text(0.5, 0.5, &quot;No vertex_class data&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L580">            ax.axis(&quot;off&quot;)</span>
+<span id="L581">        else:</span>
+<span id="L582">            labels = [k for k, _ in items]</span>
+<span id="L583">            values = [v for _, v in items]</span>
+<span id="L584">            x = np.arange(len(labels))</span>
+<span id="L585">            ax.bar(x, values)</span>
+<span id="L586">            ax.set_xticks(x)</span>
+<span id="L587">            ax.set_xticklabels(labels, rotation=45, ha=&quot;right&quot;)</span>
+<span id="L588">            ax.set_ylabel(&quot;Count&quot;)</span>
+<span id="L589">            ax.set_title(&quot;Vertex Class Distribution&quot;)</span>
+<span id="L590">            ax.grid(True, alpha=0.25, axis=&quot;y&quot;)</span>
+<span id="L591">            ax.text(0.02, 0.98, f&quot;Total: {sum(values)}&quot;, transform=ax.transAxes, va=&quot;top&quot;,</span>
+<span id="L592">                    bbox=dict(boxstyle=&quot;round&quot;, facecolor=&quot;white&quot;, alpha=0.85))</span>
+<span id="L593"></span>
+<span id="L594">        if save_path is not None or outdir is not None:</span>
+<span id="L595">            p = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;vertex_distribution&quot;)</span>
+<span id="L596">            saved = save_figure(fig, p, cfg)</span>
+<span id="L597">            print(f&quot;      Saved vertex distribution: {short_path(saved)}&quot;)</span>
+<span id="L598"></span>
+<span id="L599">    return fig</span>
+<span id="L600"></span>
+<span id="L601"></span>
+<span id="L602">def plot_radial_defect_density(</span>
+<span id="L603">    state: Dict[str, Any],</span>
+<span id="L604">    *,</span>
+<span id="L605">    center: Optional[Tuple[float, float]] = None,</span>
+<span id="L606">    defect_threshold: float = 1.5,</span>
+<span id="L607">    nbins: int = 25,</span>
+<span id="L608">    max_radius: Optional[float] = None,</span>
+<span id="L609">    save_path: Optional[PathLike] = None,</span>
+<span id="L610">    config_path: Optional[PathLike] = None,</span>
+<span id="L611">    cfg: Optional[Dict[str, Any]] = None,</span>
+<span id="L612">    outdir: Optional[PathLike] = None,</span>
+<span id="L613">) -&gt; plt.Figure:</span>
+<span id="L614">    &quot;&quot;&quot;Defect density vs radius (useful for obstacle influence studies).&quot;&quot;&quot;</span>
+<span id="L615">    cfg = cfg or load_publication_config(config_path)</span>
+<span id="L616"></span>
+<span id="L617">    pts = []</span>
+<span id="L618">    defects = []</span>
+<span id="L619">    obs_map = get_obstacle_mask(state)</span>
+<span id="L620">    energy = get_energy_map(state)</span>
+<span id="L621"></span>
+<span id="L622">    for tid, t in iter_tiles(state):</span>
+<span id="L623">        if t.get(&quot;removed&quot;, False) or obs_map.get(tid) in (&quot;pore&quot;, &quot;fixed&quot;):</span>
+<span id="L624">            continue</span>
+<span id="L625">        c = t.get(&quot;center&quot;)</span>
+<span id="L626">        if not isinstance(c, (list, tuple)) or len(c) &lt; 2:</span>
+<span id="L627">            continue</span>
+<span id="L628">        pts.append((float(c[0]), float(c[1])))</span>
+<span id="L629">        e = energy.get(tid, np.nan)</span>
+<span id="L630">        defects.append((not np.isnan(e)) and (e &gt;= defect_threshold))</span>
+<span id="L631"></span>
+<span id="L632">    if not pts:</span>
+<span id="L633">        pts_arr = np.zeros((0, 2))</span>
+<span id="L634">    else:</span>
+<span id="L635">        pts_arr = np.asarray(pts)</span>
+<span id="L636"></span>
+<span id="L637">    if center is None:</span>
+<span id="L638">        center = (0.0, 0.0)</span>
+<span id="L639"></span>
+<span id="L640">    r = np.sqrt((pts_arr[:, 0] - center[0]) ** 2 + (pts_arr[:, 1] - center[1]) ** 2) if len(pts_arr) else np.asarray([])</span>
+<span id="L641">    if max_radius is None and r.size:</span>
+<span id="L642">        max_radius = float(np.max(r))</span>
+<span id="L643"></span>
+<span id="L644">    with mpl_style(cfg):</span>
+<span id="L645">        fig, ax = plt.subplots(figsize=(8, 6))</span>
+<span id="L646">        if r.size == 0 or max_radius is None:</span>
+<span id="L647">            ax.text(0.5, 0.5, &quot;No positions&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)</span>
+<span id="L648">            ax.axis(&quot;off&quot;)</span>
+<span id="L649">        else:</span>
+<span id="L650">            bins = np.linspace(0, max_radius, nbins + 1)</span>
+<span id="L651">            idx = np.minimum(np.digitize(r, bins) - 1, nbins - 1)</span>
+<span id="L652"></span>
+<span id="L653">            # counts per annulus</span>
+<span id="L654">            total_counts = np.bincount(idx, minlength=nbins)</span>
+<span id="L655">            defect_counts = np.bincount(idx, weights=np.asarray(defects, dtype=float), minlength=nbins)</span>
+<span id="L656"></span>
+<span id="L657">            # area per annulus</span>
+<span id="L658">            r0 = bins[:-1]</span>
+<span id="L659">            r1 = bins[1:]</span>
+<span id="L660">            area = np.pi * (r1**2 - r0**2)</span>
+<span id="L661"></span>
+<span id="L662">            density = np.where(total_counts &gt; 0, defect_counts / area, 0.0)</span>
+<span id="L663">            rc = 0.5 * (r0 + r1)</span>
+<span id="L664"></span>
+<span id="L665">            ax.plot(rc, density, marker=&quot;o&quot;)</span>
+<span id="L666">            ax.set_xlabel(&quot;Radius&quot;)</span>
+<span id="L667">            ax.set_ylabel(&quot;Defect density (count / area)&quot;)</span>
+<span id="L668">            ax.set_title(f&quot;Radial Defect Density (E≥{defect_threshold})&quot;)</span>
+<span id="L669">            ax.grid(True, alpha=0.3)</span>
+<span id="L670"></span>
+<span id="L671">        if save_path is not None or outdir is not None:</span>
+<span id="L672">            p = Path(save_path) if save_path is not None else resolve_output_path(cfg, outdir=outdir, filename=&quot;radial_defect_density&quot;)</span>
+<span id="L673">            saved = save_figure(fig, p, cfg)</span>
+<span id="L674">            print(f&quot;      Saved radial defect density: {short_path(saved)}&quot;)</span>
+<span id="L675"></span>
+<span id="L676">    return fig</span>
+<span id="L677"></span>
+<span id="L678"></span>
+<span id="L679"># ----- internal helper panels for grids -----</span>
+<span id="L680"></span>
+<span id="L681">def _draw_fft_panel(ax, state: Dict[str, Any], *, add_colorbar: bool = False):</span>
+<span id="L682">    positions = extract_tile_positions(state)</span>
+<span id="L683">    if not positions:</span>
+<span id="L684">        ax.text(0.5, 0.5, &quot;No tile positions&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L685">        ax.axis(&quot;off&quot;)</span>
+<span id="L686">        return</span>
+<span id="L687"></span>
+<span id="L688">    # Diffraction: huge DC peak at k=0 hides everything.</span>
+<span id="L689">    # Fix: grid density -&gt; subtract mean -&gt; FFT -&gt; log scale -&gt; percentile clip.</span>
+<span id="L690">    pts = np.asarray(positions, dtype=float)</span>
+<span id="L691">    pts = pts - np.mean(pts, axis=0, keepdims=True)</span>
+<span id="L692"></span>
+<span id="L693">    N = 512</span>
+<span id="L694">    xmin, ymin = np.min(pts, axis=0)</span>
+<span id="L695">    xmax, ymax = np.max(pts, axis=0)</span>
+<span id="L696">    Lx = max(1e-12, float(xmax - xmin))</span>
+<span id="L697">    Ly = max(1e-12, float(ymax - ymin))</span>
+<span id="L698"></span>
+<span id="L699">    ix = np.clip(((pts[:, 0] - xmin) / Lx * (N - 1)).astype(int), 0, N - 1)</span>
+<span id="L700">    iy = np.clip(((pts[:, 1] - ymin) / Ly * (N - 1)).astype(int), 0, N - 1)</span>
+<span id="L701"></span>
+<span id="L702">    grid = np.zeros((N, N), dtype=float)</span>
+<span id="L703">    np.add.at(grid, (iy, ix), 1.0)</span>
+<span id="L704">    grid = grid - grid.mean()</span>
+<span id="L705"></span>
+<span id="L706">    wx = np.hanning(N)</span>
+<span id="L707">    wy = np.hanning(N)</span>
+<span id="L708">    grid *= wy[:, None] * wx[None, :]</span>
+<span id="L709"></span>
+<span id="L710">    F = np.fft.fftshift(np.fft.fft2(grid))</span>
+<span id="L711">    I = np.abs(F) ** 2</span>
+<span id="L712">    I[N // 2, N // 2] = 0.0</span>
+<span id="L713">    logI = np.log1p(I)</span>
+<span id="L714"></span>
+<span id="L715">    dx = Lx / (N - 1)</span>
+<span id="L716">    dy = Ly / (N - 1)</span>
+<span id="L717">    kx = 2 * np.pi * np.fft.fftshift(np.fft.fftfreq(N, d=dx))</span>
+<span id="L718">    ky = 2 * np.pi * np.fft.fftshift(np.fft.fftfreq(N, d=dy))</span>
+<span id="L719"></span>
+<span id="L720">    show_k = 8.0</span>
+<span id="L721">    mx = np.where(np.abs(kx) &lt;= show_k)[0]</span>
+<span id="L722">    my = np.where(np.abs(ky) &lt;= show_k)[0]</span>
+<span id="L723"></span>
+<span id="L724">    crop = logI[my.min(): my.max() + 1, mx.min(): mx.max() + 1]</span>
+<span id="L725">    crop_kx = kx[mx]</span>
+<span id="L726">    crop_ky = ky[my]</span>
+<span id="L727">    extent = [crop_kx.min(), crop_kx.max(), crop_ky.min(), crop_ky.max()]</span>
+<span id="L728"></span>
+<span id="L729">    pos = crop[crop &gt; 0]</span>
+<span id="L730">    vmax = float(np.percentile(pos, 99.7)) if pos.size else float(np.max(crop))</span>
+<span id="L731"></span>
+<span id="L732">    im = ax.imshow(crop, extent=extent, origin=&quot;lower&quot;, aspect=&quot;equal&quot;, vmin=0.0, vmax=vmax)</span>
+<span id="L733">    ax.set_title(&quot;Diffraction (FFT, log scale)&quot;)</span>
+<span id="L734">    ax.set_xlabel(r&quot;$k_x$&quot;)</span>
+<span id="L735">    ax.set_ylabel(r&quot;$k_y$&quot;)</span>
+<span id="L736"></span>
+<span id="L737">    if add_colorbar:</span>
+<span id="L738">        plt.colorbar(im, ax=ax, label=r&quot;$\log(1+I)$&quot;)</span>
+<span id="L739"></span>
+<span id="L740"></span>
+<span id="L741"></span>
+<span id="L742"></span>
+<span id="L743">def _draw_energy_cdf_panel(ax, state: Dict[str, Any]):</span>
+<span id="L744">    obs_map = get_obstacle_mask(state)</span>
+<span id="L745">    emap = get_energy_map(state)</span>
+<span id="L746">    vals = [v for tid, v in emap.items() if not np.isnan(v) and obs_map.get(tid) is None]</span>
+<span id="L747">    if not vals:</span>
+<span id="L748">        ax.text(0.5, 0.5, &quot;No energy&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L749">        ax.axis(&quot;off&quot;)</span>
+<span id="L750">        return</span>
+<span id="L751">    x = np.sort(np.asarray(vals, dtype=float))</span>
+<span id="L752">    y = np.linspace(0.0, 1.0, x.size)</span>
+<span id="L753">    ax.plot(x, y)</span>
+<span id="L754">    ax.set_title(&quot;Energy CDF&quot;)</span>
+<span id="L755">    ax.set_xlabel(&quot;Local energy&quot;)</span>
+<span id="L756">    ax.set_ylabel(&quot;CDF&quot;)</span>
+<span id="L757">    ax.grid(True, alpha=0.25)</span>
+<span id="L758"></span>
+<span id="L759"></span>
+<span id="L760">def _draw_energy_quantiles_panel(ax, state: Dict[str, Any]):</span>
+<span id="L761">    obs_map = get_obstacle_mask(state)</span>
+<span id="L762">    emap = get_energy_map(state)</span>
+<span id="L763">    vals = [v for tid, v in emap.items() if not np.isnan(v) and obs_map.get(tid) is None]</span>
+<span id="L764">    if not vals:</span>
+<span id="L765">        ax.text(0.5, 0.5, &quot;No energy&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L766">        ax.axis(&quot;off&quot;)</span>
+<span id="L767">        return</span>
+<span id="L768">    vals = np.asarray(vals, dtype=float)</span>
+<span id="L769">    qs = np.array([0.5, 0.75, 0.9, 0.95, 0.99])</span>
+<span id="L770">    qv = np.quantile(vals, qs)</span>
+<span id="L771">    ax.plot(qs, qv, marker=&#x27;o&#x27;)</span>
+<span id="L772">    ax.set_title(&quot;Energy quantiles&quot;)</span>
+<span id="L773">    ax.set_xlabel(&quot;Quantile&quot;)</span>
+<span id="L774">    ax.set_ylabel(&quot;Energy&quot;)</span>
+<span id="L775">    ax.set_xticks(qs)</span>
+<span id="L776">    ax.grid(True, alpha=0.25)</span>
+<span id="L777"></span>
+<span id="L778">def _draw_vertex_dist_panel(ax, state: Dict[str, Any]):</span>
+<span id="L779">    counts: Dict[str, int] = {}</span>
+<span id="L780">    for _, t in iter_tiles(state):</span>
+<span id="L781">        if t.get(&quot;removed&quot;, False):</span>
+<span id="L782">            continue</span>
+<span id="L783">        cls = str(t.get(&quot;vertex_class&quot;, &quot;UNKNOWN&quot;))</span>
+<span id="L784">        counts[cls] = counts.get(cls, 0) + 1</span>
+<span id="L785">    if not counts:</span>
+<span id="L786">        ax.text(0.5, 0.5, &quot;No vertex_class&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L787">        ax.axis(&quot;off&quot;)</span>
+<span id="L788">        return</span>
+<span id="L789"></span>
+<span id="L790">    items = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)</span>
+<span id="L791">    labels = [k for k, _ in items]</span>
+<span id="L792">    values = [v for _, v in items]</span>
+<span id="L793">    x = np.arange(len(labels))</span>
+<span id="L794">    ax.bar(x, values)</span>
+<span id="L795">    ax.set_xticks(x)</span>
+<span id="L796">    ax.set_xticklabels(labels, rotation=45, ha=&quot;right&quot;)</span>
+<span id="L797">    ax.set_title(&quot;Vertex classes&quot;)</span>
+<span id="L798">    ax.grid(True, alpha=0.25, axis=&quot;y&quot;)</span>
+<span id="L799"></span>
+<span id="L800"></span>
+<span id="L801">def _draw_energy_hist_panel(ax, state: Dict[str, Any]):</span>
+<span id="L802">    obs_map = get_obstacle_mask(state)</span>
+<span id="L803">    emap = get_energy_map(state)</span>
+<span id="L804">    vals = [v for tid, v in emap.items() if not np.isnan(v) and obs_map.get(tid) is None]</span>
+<span id="L805">    if not vals:</span>
+<span id="L806">        ax.text(0.5, 0.5, &quot;No energy&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L807">        ax.axis(&quot;off&quot;)</span>
+<span id="L808">        return</span>
+<span id="L809">    ax.hist(vals, bins=50, density=True)</span>
+<span id="L810">    ax.set_title(&quot;Energy histogram&quot;)</span>
+<span id="L811">    ax.set_xlabel(&quot;Local energy&quot;)</span>
+<span id="L812">    ax.set_ylabel(&quot;Density&quot;)</span>
+<span id="L813">    ax.grid(True, alpha=0.25)</span>
+<span id="L814"></span>
+<span id="L815"></span>
+<span id="L816">def _draw_strain_hist_panel(ax, state: Dict[str, Any]):</span>
+<span id="L817">    obs_map = get_obstacle_mask(state)</span>
+<span id="L818">    smap = get_phason_energy_map(state)</span>
+<span id="L819">    vals = [v for tid, v in smap.items() if not np.isnan(v) and obs_map.get(tid) is None]</span>
+<span id="L820">    if not vals:</span>
+<span id="L821">        ax.text(0.5, 0.5, &quot;No phason_energy&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, transform=ax.transAxes)</span>
+<span id="L822">        ax.axis(&quot;off&quot;)</span>
+<span id="L823">        return</span>
+<span id="L824">    ax.hist(vals, bins=50, density=True)</span>
+<span id="L825">    ax.set_title(&quot;Phason strain energy hist&quot;)</span>
+<span id="L826">    ax.set_xlabel(&quot;Phason strain energy&quot;)</span>
+<span id="L827">    ax.set_ylabel(&quot;Density&quot;)</span>
+<span id="L828">    ax.grid(True, alpha=0.25)</span></pre>

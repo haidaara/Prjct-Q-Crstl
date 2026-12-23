@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m7/test_surviving_mutants.py::test_a_wait_is_one_attempt_or_more",
+  "message": "assert 2841.7105263157982 < (4 * 28.57529418349218)\n +  where 2841.7105263157982 = abs((4000 - 1158.2894736842018))\n +    where 4000 = <src.sampler.fast.open.OpenSampler object at 0x7f29de89fce0>.move",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 49
+ }
+}

@@ -9,6 +9,7 @@ Checks:
 - symmetry (A->B implies B->A), optionally ignoring removed endpoints
 - no orphan active tiles
 """
+import argparse
 import sys
 from pathlib import Path
 from collections import Counter
@@ -19,6 +20,9 @@ sys.path.insert(0, str(project_root))
 from src.utils.script_utils import load_tiling
 
 
+DEFAULT_TILING = "data/processed/penrose_tiling_energy_initialized.json"
+
+
 def _to_int(x):
     if isinstance(x, int):
         return x
@@ -27,11 +31,13 @@ def _to_int(x):
     raise TypeError(f"Unsupported id type: {type(x)}")
 
 
-def check_structure(ignore_removed_in_symmetry: bool = True) -> bool:
+def check_structure(
+    ignore_removed_in_symmetry: bool = True, *, tiling_path: str = DEFAULT_TILING
+) -> bool:
     print("VALIDATING TILING STRUCTURE")
     print("=" * 60)
 
-    tiling = load_tiling()
+    tiling = load_tiling(tiling_path)
     tiles = tiling["tiles"]
     adj = tiling.get("adjacency_graph", {})
     num_tiles = len(tiles)
@@ -103,5 +109,7 @@ def check_structure(ignore_removed_in_symmetry: bool = True) -> bool:
 
 
 if __name__ == "__main__":
-    ok = check_structure(ignore_removed_in_symmetry=True)
-    sys.exit(0 if ok else 1)
+    parser = argparse.ArgumentParser(description="Validate tiling topology and adjacency.")
+    parser.add_argument("--tiling", default=DEFAULT_TILING, help="Path to a tiling JSON file")
+    args = parser.parse_args()
+    sys.exit(0 if check_structure(tiling_path=args.tiling) else 1)

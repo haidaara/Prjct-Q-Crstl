@@ -1,0 +1,7 @@
+Verified both opposite-edge pairs on every tile. Unique physical edges by family: 1796, 1793, 1801, 1802, 1795 Maximum angular mismatch: 0.000046353246191225475 degrees.
+Checked pentagrid tags and all four projected corners for every archived tile, plus the calibrated internal basis.
+replay 24 iterations with matching decisions, energy and lifted perimeters. Accepted: 4 Metropolis rejections: 20
+cooling 24 iterations with matching decisions, energy and lifted perimeters. Accepted: 1 Metropolis rejections: 23
+pores 24 iterations with matching decisions, energy and lifted perimeters. Accepted: 0 Metropolis rejections: 24
+pins 24 iterations with matching decisions, energy and lifted perimeters. Accepted: 4 Metropolis rejections: 20
+Checked all 4,406 centers, a shared-edge tie, both footprints, 24 projected face vertices, both six-edge perimeters and 20 lesson presets. Active axes: 1,2,3

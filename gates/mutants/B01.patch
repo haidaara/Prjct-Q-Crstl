@@ -1,0 +1,13 @@
+B01: expected_tile_count leaves out the orientation pair (3, 4)
+
+--- a/src/lattice/approximant.py
++++ b/src/lattice/approximant.py
+@@ -37,7 +37,7 @@
+ 
+ 
+ def expected_tile_count(u, v):
+-    return sum(abs(u[a] * v[b] - u[b] * v[a]) for a in range(5) for b in range(a + 1, 5))
++    return sum(abs(u[a] * v[b] - u[b] * v[a]) for a in range(5) for b in range(a + 1, 5) if (a, b) != (3, 4))
+ 
+ 
+ def fibonacci_cell(k):
