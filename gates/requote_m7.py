@@ -213,6 +213,14 @@ def changeable(data):
             (m, e), (m0, e0) = r["pin_m"], r["clean"]
             out.append({"beta": beta, "edges": name, "ratio": m / m0, "error": m / m0 * math.hypot(e / m, e0 / m0),
                         "pin_over_bulk": [m, e], "clean_over_bulk": [m0, e0]})
+    for name in {r["edges"] for r in out}:                       # the clean ratio cannot depend on beta: pool beta 2 and 3
+        mine = [r for r in out if r["edges"] == name]
+        known = [r["clean_over_bulk"] for r in mine if r["beta"] < 4]
+        weight = sum(1 / e ** 2 for _, e in known)
+        m0, e0 = sum(m / e ** 2 for m, e in known) / weight, weight ** -0.5
+        for r in mine:
+            m, e = r["pin_over_bulk"]
+            r["clean_pooled"], r["against_pooled"] = [m0, e0], [m / m0, m / m0 * math.hypot(e / m, e0 / m0)]
     return out, {k: int(v) for k, v in zip(CLASSES, edges)}
 
 
@@ -274,8 +282,10 @@ def table(folder):
         (a, ea), (c, ec), (d, ed) = old[lay][b]["like_for_like"], new[lay][b]["like_for_like"], new["clean"][b]["wall_over_bulk"]
         md.append(f"| {name} | {a:.4f} ({ea:.2g}) | {c:.4f} ({ec:.2g}) | {d:.4f} ({ed:.2g}) | {v:.4f} ({e:.2g}) |")
     md += ["", "## Changeable edges next to the pins, like for like", "", f"Edges of pin_m by class: {edges}.", "",
-           "| beta | Edges | pin_m over clean (error) |", "| --- | --- | --- |"]
-    md += [f"| {r['beta']} | {r['edges']} | {r['ratio']:.3f} ({r['error']:.3f}) |" for r in zone]
+           "| beta | Edges | pin_m over clean of the same beta (error) | pin_m over clean pooled over beta 2 and 3 (error) | Clean over bulk, same beta | Clean over bulk, pooled |",
+           "| --- | --- | --- | --- | --- | --- |"]
+    md += [f"| {r['beta']} | {r['edges']} | {r['ratio']:.3f} ({r['error']:.3f}) | {r['against_pooled'][0]:.3f} ({r['against_pooled'][1]:.3f}) | "
+           f"{r['clean_over_bulk'][0]:.4f} ({r['clean_over_bulk'][1]:.4f}) | {r['clean_pooled'][0]:.4f} ({r['clean_pooled'][1]:.4f}) |" for r in zone]
     md += ["", "## Criteria of part 4", "", f"Verdict changed: {'; '.join(changed) or 'none'}.", "", "| M7 | Long runs |", "| --- | --- |"]
     md += [f"| {v['old'][0]}: {'pass' if v['old'][1] else 'FAIL'} | {v['new'][0]}: {'pass' if v['new'][1] else 'FAIL'} |" for v in verdicts] + [""]
     (RECORDS / "REQUOTE_M7.md").write_text("\n".join(md))

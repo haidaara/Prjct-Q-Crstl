@@ -131,17 +131,17 @@ Clean cell, wall over bulk, pooled over beta 2 and 3: 0.99734 (0.00138).
 
 Edges of pin_m by class: {'frozen': 257, 'wall': 54, 'near': 205, 'bulk': 2212}.
 
-| beta | Edges | pin_m over clean (error) |
-| --- | --- | --- |
-| 2.0 | changeable (wall and near) | 0.772 (0.002) |
-| 2.0 | wall edges | 0.608 (0.006) |
-| 2.0 | near edges | 0.816 (0.003) |
-| 3.0 | changeable (wall and near) | 0.709 (0.006) |
-| 3.0 | wall edges | 0.597 (0.010) |
-| 3.0 | near edges | 0.738 (0.006) |
-| 4.0 | changeable (wall and near) | 0.743 (0.021) |
-| 4.0 | wall edges | 0.714 (0.032) |
-| 4.0 | near edges | 0.749 (0.021) |
+| beta | Edges | pin_m over clean of the same beta (error) | pin_m over clean pooled over beta 2 and 3 (error) | Clean over bulk, same beta | Clean over bulk, pooled |
+| --- | --- | --- | --- | --- | --- |
+| 2.0 | changeable (wall and near) | 0.772 (0.002) | 0.772 (0.002) | 0.9850 (0.0026) | 0.9841 (0.0024) |
+| 2.0 | wall edges | 0.608 (0.006) | 0.616 (0.005) | 1.0039 (0.0101) | 0.9912 (0.0081) |
+| 2.0 | near edges | 0.816 (0.003) | 0.816 (0.003) | 0.9801 (0.0029) | 0.9799 (0.0027) |
+| 3.0 | changeable (wall and near) | 0.709 (0.006) | 0.704 (0.004) | 0.9769 (0.0070) | 0.9841 (0.0024) |
+| 3.0 | wall edges | 0.597 (0.010) | 0.583 (0.007) | 0.9684 (0.0136) | 0.9912 (0.0081) |
+| 3.0 | near edges | 0.738 (0.006) | 0.737 (0.004) | 0.9791 (0.0069) | 0.9799 (0.0027) |
+| 4.0 | changeable (wall and near) | 0.743 (0.021) | 0.673 (0.009) | 0.8913 (0.0223) | 0.9841 (0.0024) |
+| 4.0 | wall edges | 0.714 (0.032) | 0.570 (0.015) | 0.7911 (0.0286) | 0.9912 (0.0081) |
+| 4.0 | near edges | 0.749 (0.021) | 0.702 (0.009) | 0.9177 (0.0238) | 0.9799 (0.0027) |
 
 ## Criteria of part 4
 

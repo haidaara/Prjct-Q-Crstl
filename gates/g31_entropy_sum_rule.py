@@ -29,18 +29,31 @@ Choices of the runner (22 December 2026, fixed before the run):
 - C: a state is a tiling up to the shifts of the cell (as in the exact tables), so the number of placed
   tilings is N times larger; both entropies are printed. Omega_0 = 98 and 288 (G32).
 
+Amendments (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md): the line "step" is
+withdrawn (a correct run fails it in 46% of the cases per cell). A: the simulation is compared with the
+same Simpson sum and tail rule applied to the exact <E>, z by Welch's law; the exact mesh-and-tail bias is
+printed. B: p from resampled chains, chi-square p beside it. On 76 and 199 tiles the mesh bias is
+estimated as (coarse - fine) / 15 with its paired error; if that is resolved (p < 0.001) and above a quarter
+of the statistical error, the line is UNJUDGED and the grid is halved. C counts states as `list_states` names
+them, shifted copies merged. A common wrong Omega_0 would pass B; Omega_0 is tested by G32 line 0.
+Runner, same time, before the run: at beta 3.5 and above an excited moment is so rare (a share of 4e-4 of
+the time on 76 tiles at beta 6) that single readings would find chains without any and flag them. There a
+chain holds 10,000 readings on every cell, and each reading is the average over so many sub-readings one
+interval apart that the chain is expected to spend 400 sweeps above the lowest level (first-level counts
+over lowest counts of G18, G20 and G32); the share of time in the lowest level is averaged in the same way.
+
   python gates/g31_entropy_sum_rule.py
 """
 import math
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, combine, m5_times, run_jobs, start_state
+from stage4_tools import Sum, add_to_record, combine, m5_times, mean_of, rejected, run_jobs, start_state, verdict, why_of
 
 import numpy as np
 
 import g18_exact_counts as G
 import g20_supercells as S
-from common import P_LINE, P_REPEAT, Gate
+from common import P_LINE, Gate
 from src.lattice.approximant import make_approximant
 from src.sampler import errors
 from src.sampler.fast import FastSampler
@@ -49,6 +62,7 @@ from src.sampler.fast.open import OpenSampler
 STEP, LAST, CHAINS, TURN = 0.05, 6.0, 16, 3.5
 GRID = [round(k * STEP, 10) for k in range(round(LAST / STEP) + 1)]
 SMALL, LARGE, OMEGA_0 = ("cell11", "cell29", "s2u"), (76, 199), {76: 98, 199: 288}
+EXCITED = {"cell11": 10 / 8, "cell29": 356 / 32, "s2u": 132 / 28, 76: 5754 / 98, 199: 69812 / 288}      # Omega_1 / Omega_0
 CONSTANT_AT = (2.5, 3.0, 3.5, 4.0)
 
 
@@ -58,25 +72,30 @@ def first_state(cell):
     return start_state(cell) if isinstance(cell, int) else make_approximant(*{"cell11": (1, 1), "cell29": (2, 1)}[cell])
 
 
-def chain(cell, beta, seed):
-    if isinstance(cell, int):
-        _, every, discard, hot = m5_times(cell, beta)
-        samples = 10_000
-    else:
-        every, discard, hot, samples = 2, 2000, 200, 40_000
+def settings(cell, beta):
+    """(slow time, reading interval, sweeps to drop, sweeps at beta 0 of a random start, readings, sub-readings)"""
+    slow, every, discard, hot = m5_times(cell, beta) if isinstance(cell, int) else (None, 2, 2000, 200)
+    if beta >= TURN:
+        return slow, every, discard, hot, 10_000, math.ceil(400 / (EXCITED[cell] * math.exp(-2 * beta) * 10_000 * every))
+    return slow, every, discard, hot, 10_000 if isinstance(cell, int) else 40_000, 1
+
+
+def chain(cell, beta, seed, every, discard, hot, samples, sub):
     s = (OpenSampler if beta >= TURN else FastSampler)(first_state(cell), 0.0, seed=f"G31/{cell}/{beta}/{seed}")
     if seed % 2:
         s.run(hot)
     s.set_beta(beta)
     s.run(discard)
-    e = np.empty(samples)
+    e, low = np.empty(samples), 0
     for k in range(samples):
-        s.run(every)
-        e[k] = s.energy
+        total = 0
+        for _ in range(sub):
+            s.run(every)
+            total += s.energy
+            low += s.energy == 2
+        e[k] = total / sub
     s.verify()
-    a = errors.mean_with_error(e.tolist())
-    return {"mean": a["mean"], "error": a["error"], "trusted": a["trusted"], "min": e.min(),
-            "levels": np.array(np.unique(e, return_counts=True))}
+    return {"E": e, "p0": low / (samples * sub), "min": e.min()}
 
 
 def simpson(n, h):
@@ -90,100 +109,121 @@ def simpson(n, h):
     return w
 
 
-def integral(e, e0, stride=1):
-    """(integral of <E> - E0 to infinity, its error) on every ``stride``-th point of the grid."""
-    points = e[::stride]
-    w = simpson(len(points) - 1, STEP * stride)
+def grid_weights(stride=1):
+    """Weights of the integral of <E> - E0 to infinity on every ``stride``-th point of the grid."""
+    w = np.zeros(len(GRID))
+    w[::stride] = simpson((len(GRID) - 1) // stride, STEP * stride)
     w[-1] += 0.5
-    return float(w @ (points[:, 0] - e0)), float(np.sqrt(((w * points[:, 1]) ** 2).sum()))
+    return w
 
 
-def one_constant(means, shares, e0):
-    """(chi2, values) of the four y_i; ``means`` and ``shares``: temperatures x chains."""
+def integral(e, e0, stride=1):
+    """`Sum` of <E> - E0 over the grid; ``e``: one `Mean` per temperature."""
+    w = grid_weights(stride)
+    return Sum([(a, m) for a, m in zip(w, e) if a], constant=-e0 * float(w.sum()))
+
+
+def one_constant(means, shares, e0, count=20_000):
+    """(chi2, p from resampled chains, values, errors) of the four y_i; ``means`` and ``shares``: temperatures
+    x chains. ``lean``: what each chain adds to the four values, to first order."""
     at = [GRID.index(b) for b in CONSTANT_AT]
-    cov, y = np.zeros((4, 4)), np.array([-GRID[k] * e0 - math.log(shares[k].mean()) for k in at])
+    y = np.array([-GRID[k] * e0 - math.log(shares[k].mean()) for k in at])
     weight = np.zeros((4, len(GRID)))
     for i, k in enumerate(at[1:], 1):
         weight[i, at[0]:k + 1] = simpson(k - at[0], STEP)
     y += weight @ means.mean(axis=1)
+    rng = np.random.default_rng(31)
+    cov, cov_drawn, y_drawn = np.zeros((4, 4)), np.zeros((count, 4, 4)), np.zeros((count, 4))
     for k in range(at[0], at[-1] + 1):
         lean = np.outer(weight[:, k], means[k] - means[k].mean())
         if k in at:
             lean[at.index(k)] -= (shares[k] - shares[k].mean()) / shares[k].mean()
-        cov += lean @ lean.T / (lean.shape[1] * (lean.shape[1] - 1))
-    inverse = np.linalg.inv(cov)
-    best = (inverse @ y).sum() / inverse.sum()
-    return float((y - best) @ inverse @ (y - best)), y, np.sqrt(np.diag(cov))
+        r = lean.shape[1]
+        cov += lean @ lean.T / (r * (r - 1))
+        drawn = lean[:, rng.integers(0, r, (count, r))].transpose(1, 0, 2)            # resamples x 4 x chains
+        middle = drawn.mean(axis=2, keepdims=True)
+        y_drawn += middle[:, :, 0]
+        cov_drawn += (drawn - middle) @ (drawn - middle).transpose(0, 2, 1) / (r * (r - 1))
+
+    def chi2(y, cov):
+        inverse = np.linalg.inv(cov)
+        best = (inverse @ y[:, :, None]).sum(axis=(1, 2)) / inverse.sum(axis=(1, 2))
+        d = y - best[:, None]
+        return np.einsum("ni,nij,nj->n", d, inverse, d)
+
+    seen = float(chi2(y[None], cov[None])[0])
+    return seen, float((1 + (chi2(y_drawn, cov_drawn) >= seen).sum()) / (1 + count)), y, np.sqrt(np.diag(cov))
 
 
 def exact(cell):
-    """(ln(Omega_all / Omega_0), E0) from the table; supercell states weigh 1 / k."""
+    """(ln(Omega_all / Omega_0), E0, the grid's sum over the exact <E>) from the table; supercell states
+    weigh 1 / k."""
     if cell == "s2u":
         lst, ks = S.fixture("s2u")
     else:
         lst = G.listing(cell)
         ks = [1] * len(lst)
     e0 = min(lst.energies)
-    return math.log(sum(1 / k for k in ks) / sum(1 / k for e, k in zip(lst.energies, ks) if e == e0)), e0
+    e, k = np.array(lst.energies, float) - e0, np.array(ks, float)
+    mean = [float((e * np.exp(-b * e) / k).sum() / (np.exp(-b * e) / k).sum()) for b in GRID]
+    return math.log((1 / k).sum() / (1 / k[e == 0]).sum()), e0, float(grid_weights() @ mean)
 
 
 if __name__ == "__main__":
     gate = Gate("G31", "Entropy sum rule: the integral of the energy counts the states")
 
     def measure(pool, cells, first, chains):
-        jobs = [dict(cell=c, beta=b, seed=s) for c in cells for b in GRID for s in range(first, first + chains)]
-        got = run_jobs(pool, "g31", chain, jobs, cost=lambda j: j["cell"] if isinstance(j["cell"], int) else 100)
+        jobs = [dict(zip(("cell", "beta", "seed", "every", "discard", "hot", "samples", "sub"), (c, b, s, *settings(c, b)[1:])))
+                for c in cells for b in GRID for s in range(first, first + chains)]
+        got = run_jobs(pool, "g31", chain, jobs, cost=lambda j: (j["cell"] if isinstance(j["cell"], int) else 25)
+                       * j["every"] * j["samples"] * j["sub"])
         out = {}
         for i, c in enumerate(cells):
             block = got[i * len(GRID) * chains:(i + 1) * len(GRID) * chains]
             by_beta = [block[k * chains:(k + 1) * chains] for k in range(len(GRID))]
-            out[c] = {"E": np.array([combine([r["mean"] for r in rs], [r["error"] for r in rs], f"{c}, beta {b}: energy") for b, rs in zip(GRID, by_beta)]),
-                      "means": np.array([[float(r["mean"]) for r in rs] for rs in by_beta]),
-                      "p0": np.array([[float(sum(n for e, n in r["levels"].T if e == 2) / r["levels"][1].sum()) for r in rs] for rs in by_beta]),
-                      "min": min(float(r["min"]) for r in block), "trusted": min(sum(bool(r["trusted"]) for r in rs) for rs in by_beta)}
+            slow = [settings(c, b)[0] and settings(c, b)[0] / settings(c, b)[1] / settings(c, b)[5] for b in GRID]
+            energy = [mean_of([r["E"] for r in rs], f"{c}, beta {b}: energy", t) for b, rs, t in zip(GRID, by_beta, slow)]
+            out[c] = {"E": energy, "means": np.array([m.values for m in energy]),
+                      "p0": np.array([[float(r["p0"]) for r in rs] for rs in by_beta]), "min": min(float(r["min"]) for r in block)}
         return out
 
     cells, record = list(SMALL) + list(LARGE), {}
-    laws = {c: exact(c) for c in SMALL} | {c: (None, 2) for c in LARGE}
+    laws = {c: exact(c) for c in SMALL} | {c: (None, 2, None) for c in LARGE}
+
+    def line_a(c, data):
+        s = integral(data["E"], laws[c][1])
+        d = Sum(s.terms, s.value - laws[c][2] - sum(w * m.value for w, m in s.terms))
+        return d.p, (f"integral {s.value:.5f} +- {s.error:.5f}, the same sum over the exact energies {laws[c][2]:.5f} "
+                     f"(exact ln ratio {laws[c][0]:.5f}, mesh and tail {laws[c][2] - laws[c][0]:+.2g}); {d}"), s.why
+
+    def line_b(c, data):
+        chi2, p, y, e = one_constant(data["means"], data["p0"], 2)
+        fine = integral(data["E"], 2)
+        mesh = Sum([(w, m) for w, m in zip((grid_weights(2) - grid_weights()) / 15, data["E"]) if w])
+        coarse = mesh.p < P_LINE and abs(mesh.value) > fine.error / 4
+        near = data["E"][GRID.index(CONSTANT_AT[0]):GRID.index(CONSTANT_AT[-1]) + 1]
+        return p, (f"chi2 {chi2:.1f} on 3, p {p:.3g} (resampled chains; chi-square law {errors.chi2_probability(chi2, 3):.3g}); "
+                   "ln Omega_all - ln Omega_0 - integral below 2.5: " + ", ".join(f"{a:.4f}({b:.4f})" for a, b in zip(y, e))
+                   + f"; mesh bias {mesh.value:+.2g}({mesh.error:.1g}) against the error {fine.error:.2g} of the whole integral; lowest energy seen "
+                   f"{data['min']:.0f}; at least {min(m.trusted for m in near)} of {near[0].chains} chains trusted"), "the grid is too coarse" if coarse else why_of(near)
+
+    lines = {c: line_a for c in SMALL} | {c: line_b for c in LARGE}
     with Pool(4) as pool:
         data = measure(pool, cells, 0, CHAINS)
-        steps, z, chis = {}, {}, {}
-        for c in cells:
-            fine, coarse = integral(data[c]["E"], laws[c][1]), integral(data[c]["E"], laws[c][1], 2)
-            steps[c] = (fine, coarse)
-            if c in SMALL:
-                z[c] = (fine[0] - laws[c][0]) / fine[1]
-            else:
-                chis[c] = one_constant(data[c]["means"], data[c]["p0"], 2)
-        bad = [c for c in SMALL if abs(z[c]) >= Z_LINE] + [c for c in LARGE if errors.chi2_probability(chis[c][0], 3) <= P_LINE]
+        first = {c: lines[c](c, data[c]) for c in cells}
+        bad = [c for c in cells if rejected(first[c][0], first[c][2])]
         more = measure(pool, bad, 1000, 4 * CHAINS) if bad else {}
-    gate.line("step: grids of step 0.05 and 0.1 differ by less than the statistical error",
-              all(abs(f[0] - g[0]) < f[1] for f, g in steps.values()),
-              "; ".join(f"{c}: {f[0]:.5f}({f[1]:.5f}) and {g[0]:.5f}" for c, (f, g) in steps.items()))
-    for c in SMALL:
-        f, ok = steps[c][0], abs(z[c]) < Z_LINE
-        detail = f"integral {f[0]:.5f} +- {f[1]:.5f}, exact {laws[c][0]:.5f}, z {z[c]:.2f}; at least {data[c]['trusted']} of {CHAINS} chains trusted"
-        if not ok:
-            g = integral(more[c]["E"], laws[c][1])
-            z2 = (g[0] - laws[c][0]) / g[1]
-            ok, detail = abs(z2) < Z_REPEAT, detail + f"; repeat: {g[0]:.5f} +- {g[1]:.5f}, z {z2:.2f}"
-        gate.line(f"A {c}", ok, detail)
+    for c in cells:
+        p, detail, why = first[c]
+        verdict(gate, f"A {c}" if c in SMALL else f"B {c} tiles: one constant from four temperatures", p, detail, why,
+                lines[c](c, more[c]) if c in more else None)
     for c in LARGE:
-        chi2, y, e = chis[c]
-        p = errors.chi2_probability(chi2, 3)
-        ok, detail = p > P_LINE, (f"chi2 {chi2:.1f} on 3, p {p:.3g}; ln Omega_all - ln Omega_0 - integral below 2.5: "
-                                  + ", ".join(f"{a:.4f}({b:.4f})" for a, b in zip(y, e))
-                                  + f"; lowest energy seen {data[c]['min']:.0f}; at least {data[c]['trusted']} of {CHAINS} chains trusted")
-        if not ok:
-            p = errors.chi2_probability(one_constant(more[c]["means"], more[c]["p0"], 2)[0], 3)
-            ok, detail = p > P_REPEAT, detail + f"; repeat p {p:.3g}"
-        gate.line(f"B {c} tiles: one constant from four temperatures", ok, detail)
-    for c in LARGE:
-        (value, error), low = steps[c][0], OMEGA_0[c]
-        total = value + math.log(low)
-        record[c] = {"ln_ratio": [value, error], "ln_omega_all": total, "per_tile": [total / c, error / c],
-                     "per_tile_placed": (total + math.log(c)) / c}
-        print(f"C {c} tiles: ln Omega_all = {total:.4f} +- {error:.4f}, per tile {total / c:.5f} +- {error / c:.5f}; "
-              f"placed tilings (times N): {(total + math.log(c)) / c:.5f}", flush=True)
+        s, low = integral(data[c]["E"], 2), OMEGA_0[c]
+        total = s.value + math.log(low)
+        record[c] = {"ln_ratio": [s.value, s.error], "ln_omega_all": total, "per_tile": [total / c, s.error / c],
+                     "per_tile_placed": (total + math.log(c)) / c, "flags": s.why}
+        print(f"C {c} tiles: ln Omega_all = {total:.4f} +- {s.error:.4f}, per tile {total / c:.5f} +- {s.error / c:.5f}, states as "
+              f"list_states names them (shifted copies merged); placed tilings (times N): {(total + math.log(c)) / c:.5f}"
+              + (f"; flags: {s.why}" if s.why else ""), flush=True)
     gate.close()
-    add_to_record("G31", entropy=record, curves={str(c): data[c]["E"].tolist() for c in cells}, grid=GRID)
+    add_to_record("G31", entropy=record, curves={str(c): [m[:4] for m in data[c]["E"]] for c in cells}, grid=GRID)

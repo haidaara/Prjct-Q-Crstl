@@ -35,6 +35,12 @@ class Gate:
         self.lines.append({"name": name, "passed": bool(passed), "detail": str(detail)})
         print(f"[{'pass' if passed else 'FAIL'}] {name}: {detail}", flush=True)
 
+    def unjudged(self, name, reason, detail=""):
+        """A line that cannot be judged (stage 4, amendment of 23 December 2026): never a pass; the gate is
+        INCOMPLETE until the line is run longer or waived in writing."""
+        self.lines.append({"name": name, "passed": False, "unjudged": str(reason), "detail": str(detail)})
+        print(f"[UNJUDGED] {name}: {reason}; {detail}", flush=True)
+
     def finding(self, severity, text):
         """severity: S1 (a record number may be wrong), S2 (silent misuse possible), S3 (record)."""
         self.findings.append({"severity": severity, "text": text})
@@ -42,11 +48,13 @@ class Gate:
 
     def close(self):
         passed = all(l["passed"] for l in self.lines)
+        ok, open_ = sum(l["passed"] for l in self.lines), sum("unjudged" in l for l in self.lines)
+        status = "PASSED" if passed else "FAILED" if ok + open_ < len(self.lines) else "INCOMPLETE"
         out = {"gate": self.id, "title": self.title, "commit": commit(), "passed": passed,
-               "lines_passed": sum(l["passed"] for l in self.lines), "lines": self.lines,
+               "lines_passed": ok, "lines_unjudged": open_, "status": status, "lines": self.lines,
                "findings": self.findings, "seconds": round(time.time() - self.t0, 1)}
         RECORDS.mkdir(exist_ok=True)
         (RECORDS / f"{self.id}.json").write_text(json.dumps(out, indent=1))
-        print(f"{self.id} {'PASSED' if passed else 'FAILED'}: {out['lines_passed']} of "
-              f"{len(self.lines)} lines, {len(self.findings)} findings, {out['seconds']} s")
+        counts = f"{ok} pass, {len(self.lines) - ok - open_} fail, {open_} unjudged of {len(self.lines)} lines" if open_ else f"{ok} of {len(self.lines)} lines"
+        print(f"{self.id} {status}: {counts}, {len(self.findings)} findings, {out['seconds']} s")
         return passed
