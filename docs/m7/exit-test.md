@@ -336,3 +336,69 @@ seeds and before the protocol commit; it is described in Section 1, item 6.
 unique (the mean of the best positions). The window excess of the final states, stored with
 all its digits in `logs/results.json`, may differ in the last digits (up to about 1e-12) when
 the runs are made again. No printed number changes.
+
+23 December 2026 (acceptance gates). No criterion and no verdict of this record changes
+(42 of 42 as committed; the 16 criteria of part 4 give the same verdicts on runs 24 times
+longer). Four things are corrected or added; the original text above stays as it was.
+
+1. **The exact table of the pinned 29-tile cell was wrong** (`logs/exact_small.log`, read by
+   criteria 2.4 and 2.5; found by the Independent review, F1, and fixed as door fix 13). The
+   listing named a state by its shift class, and with pinned tiles two tilings that are
+   shifted copies of each other are different states. Correct table, in
+   `logs/exact_small_absolute_names.log`: 6,624 states (not 5,844); 32 lowest states in three
+   groups 16 + 8 + 8 (not 24 in 16 + 8); slowest mode 196, 1,363 and 9,987 sweeps at beta 2,
+   3, 4 (not 49, 420, 3,189); correlation time of the energy 3.4, 11.0, 66.5 sweeps (not
+   1.6, 1.5, 1.5); mean energy 2.33248, 2.04680, 2.00637 (not 2.35058, 2.04962, 2.00676).
+   The clean cell and both pore cells are unchanged, and criteria 2.4 and 2.5 pass on the
+   new log. The samplers were never affected. So the pinned cell is as slow as the cell with
+   the 3-tile pore (10,286 sweeps at beta 4), not three times faster.
+2. **The position of the tiling relative to an obstacle is the slowest coordinate, and part 4
+   did not watch it** (gates G21 and F2). With x the mean perpendicular coordinate of the
+   tiling in the frame the obstacle fixes, its correlation time on the layouts of part 4 is
+   82 to 897 sweeps at beta 2, 167 to 3,057 at beta 3 and 461 to 6,559 at beta 4 (longest:
+   the small pore; column "Time of x" of `gates/records/REQUOTE_M7.md`). Part 4 read 4,000
+   sweeps after a burn-in of 2,000: the burn-in was 0.3 to 24 of these times and the window
+   0.6 to 49. Whether that burn-in forgets the start is judged with the exact
+   burn-in table of gate G24c, added below when it is done. Energy and wall density are associated with x on every layout with an obstacle
+   or a fixed edge; that is ordinary equilibrium behaviour and no bias. The sentence of
+   Section 3.4, "no sign in the energy of a slow mode on the scale of these runs", is true
+   of the energy and misses x. Runs of 96,000 sweeps on the same layouts, half hot and half ideal starts (32 chains per
+   row, `gates/records/REQUOTE_M7.md`) agree with part 4: 42 of 42 comparison lines, 5 of 102
+   numbers apart by more than two errors, none by three. **The values of Section 3.4 stand;
+   the long-run values are the better estimates**, quoted in item 3. On the clean cell x
+   diffuses freely and does not relax within any of these runs (see item 3, last point).
+   From M8 on x is a monitor of every run with an obstacle.
+3. **Section 3.4 with the long runs.**
+   - Next to pinned tiles, like for like: 0.524(1), 0.476(2), 0.455(6) at beta 2, 3, 4
+     (Section 3.4: 0.530(6), 0.501(14), 0.40(3)).
+   - That ratio counts all edges of the zone, and 257 of its 516 edges lie between two
+     pinned tiles and cannot carry a mismatch (Independent review, F2). On the edges that
+     can change the ratio is **0.772(2), 0.704(6), 0.673(9)**; on the 54 edges of the wall
+     itself 0.608(6), 0.583(10), 0.570(15); on the 205 near edges 0.816(3), 0.737(6),
+     0.702(9). So "half as many mismatches next to pinned tiles" is to be read as: a quarter
+     to a third fewer on the edges that are free to change, and about 40% fewer on the wall.
+     Criterion 4.2 passes either way.
+   - Next to the wall of the radius-6 pore, like for like: 0.895(2), 1.000(4), 1.179(12)
+     (Section 3.4: 0.892(7), 1.05(3), 1.10(6)). "At most a weak gathering at low
+     temperature" becomes: no excess at beta 3, and 18% more mismatches at the wall at beta 4.
+     Raw ratios to the bulk at beta 4: small pore 1.80(8), radius 6 1.175(12), radius 10
+     1.290(6).
+   - Open rim of the patch, raw ratio to the bulk: 0.922(1), 1.084(2), 1.310(5) (Section 3.4:
+     0.927(3), 1.09(1), 1.31(2)); with the pore in the patch 0.930(1), 1.074(2), 1.235(4).
+   - Wall density of the small pore at beta 4: 0.00236(12) (part 4: 0.0045(15), the run
+     named in Section 3.4 as far from the rest).
+   - The clean partner. Like for like divides by the same zone of the clean cell. By the
+     shift symmetry of the cell that clean ratio is one number at every temperature, and it
+     is measured at beta 2 and 3: 0.9975(14) and 0.9959(45), pooled 0.9973(14). At beta 4
+     the clean runs give 1.03(4) in part 4 and 0.960(9) in 80 long chains, because there the
+     tiling does not move (x spreads by 0.2 within a chain and by less than 1 between chains,
+     hot starts included, where the average needs about 2): such a run measures the zone at
+     one position of the tiling, not the equilibrium average. The beta-4 values above
+     therefore use the pooled clean value. Tested beforehand-stated: 96
+     clean chains at beta 4, each with its zone at a random place of the cell, give 1.006(8)
+     (`gates/records/M7_clean_ratio.txt`).
+4. **Means over few events.** Many "mismatches left" and like means of parts 3, 5 and 6 rest
+   on fewer than 20 events, some on none (printed 0 with error 0). For those the printed
+   standard error is not an interval; exact intervals and upper limits are in table 3 of
+   `gates/records/G25_systematics.md`. Example: damage round the radius-6 pin, 0.08(6) from 4
+   events: the exact 68.27% interval is 0.042 to 0.143.
