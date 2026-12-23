@@ -1,0 +1,14 @@
+B02: flip_plan does not check that the tiles agree on the direction of the second family
+
+--- a/src/lattice/state.py
++++ b/src/lattice/state.py
+@@ -282,7 +282,8 @@
+             k = self.tile_corners[serial].index(c)
+             si, sj = 1 - 2 * (k & 1), 1 - (k & 2)
+             i, j = self.tile_i[serial], self.tile_j[serial]
+-            if signs.setdefault(i, si) != si or signs.setdefault(j, sj) != sj:
++            signs.setdefault(j, sj)
++            if signs.setdefault(i, si) != si:
+                 return FlipStatus.OPEN, None
+         if len(signs) != 3:
+             return FlipStatus.OPEN, None

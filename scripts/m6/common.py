@@ -65,7 +65,8 @@ def quick_key(sampler):
     not share). The faces are written relative to an anchor vertex, reduced by the periods
     and sorted; the anchors tried are the vertices of the rarest kind (index and set of edge
     directions), a choice that a shift cannot change. Two states have the same name exactly
-    when one is a shifted copy of the other (tested against ``state_key``)."""
+    when one is a shifted copy of the other (tested against ``state_key``). Not to be used with
+    pins or pores: they fix the frame, so there shifted copies are different states."""
     periods = sampler.periods
     if periods not in _REDUCERS:
         from src.lattice.state import PeriodReducer

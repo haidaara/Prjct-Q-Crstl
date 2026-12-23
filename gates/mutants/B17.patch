@@ -1,0 +1,13 @@
+B17: a run of s sweeps makes s (N - 1) attempts (FastSampler)
+
+--- a/src/sampler/fast/__init__.py
++++ b/src/sampler/fast/__init__.py
+@@ -218,7 +218,7 @@
+         self.attempts += attempts
+ 
+     def run(self, sweeps):
+-        self.run_attempts(whole(sweeps, "sweeps") * self.n)
++        self.run_attempts(whole(sweeps, "sweeps") * (self.n - 1))
+ 
+     # -- M6: stop at a target energy, other acceptance rules, zones of different temperature
+     def run_general(self, attempts, betas=None, rule="metropolis", zone=None, target=None):

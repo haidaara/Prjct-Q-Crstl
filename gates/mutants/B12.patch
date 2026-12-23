@@ -1,0 +1,13 @@
+B12: an uphill move is accepted with exp(-beta d / 2) (Python samplers)
+
+--- a/src/sampler/metropolis.py
++++ b/src/sampler/metropolis.py
+@@ -54,7 +54,7 @@
+         return 1.0
+     if beta == INF:
+         return 0.0
+-    return math.exp(-beta * delta)
++    return math.exp(-beta * delta / 2)
+ 
+ 
+ def describe_energy(energy):

@@ -1,0 +1,100 @@
+{
+ "caught": false,
+ "exit_test": {
+  "failed_only_here": [],
+  "differ": [
+   [
+    "    common slope -1.400(0.021); intercepts 0.16487(0.00009) and 0.16081(0.00009); chi2 0.9 on 2 degrees of freedom",
+    "    common slope -0.192(0.003); intercepts 0.17027(0.00016) and 0.16613(0.00015); chi2 160.3 on 2 degrees of freedom"
+   ],
+   [
+    "  [PASS] the intercept is larger at larger strain (76 family above 199 family) :: +0.00407",
+    "  [PASS] the intercept is larger at larger strain (76 family above 199 family) :: +0.00415"
+   ],
+   [
+    "    to zero strain, quadratic in the strain: e = 0.16016(0.00002), chi2 5.7 on 3 degrees of freedom (p = 0.128)",
+    "    to zero strain, quadratic in the strain: e = 0.15960(0.00002), chi2 541.7 on 3 degrees of freedom (p = 0.000)"
+   ],
+   [
+    "    to zero strain, linear in the strain: e = 0.16004(0.00003), chi2 25.1 on 3 degrees of freedom (p = 0.000)",
+    "    to zero strain, linear in the strain: e = 0.16002(0.00003), chi2 36.5 on 3 degrees of freedom (p = 0.000)"
+   ],
+   [
+    "    straight line in 1/N through the three largest basic cells: 0.16010(0.00004), slope -1.256(0.061)",
+    "    straight line in 1/N through the three largest basic cells: 0.16090(0.00007), slope -0.068(0.003)"
+   ],
+   [
+    "  [PASS] infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12) :: 0.16016(0.00002); spread between the three estimates 0.00012",
+    "  [PASS] infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12) :: 0.15960(0.00002); spread between the three estimates 0.00131"
+   ],
+   [
+    "    beta 0.0 : e(infinite) = 0.38393(0.00004) [line in 1/N through [199, 521, 1364, 3571], chi2 1.2 on 2; with 76: 0.38392], published fit 0.38410, difference -0.00017; c(3571) = 0.0000(0.0000)",
+    "    beta 0.0 : e(infinite) = 0.38498(0.00008) [line in 1/N through [199, 521, 1364, 3571], chi2 52.9 on 2; with 76: 0.38537], published fit 0.38410, difference +0.00088; c(3571) = 0.0000(0.0000)"
+   ],
+   [
+    "    beta 0.25: e(infinite) = 0.31748(0.00004) [line in 1/N through [199, 521, 1364, 3571], chi2 0.3 on 2; with 76: 0.31747], published fit 0.31731, difference +0.00017; c(3571) = 0.0159(0.0001)",
+    "    beta 0.25: e(infinite) = 0.31872(0.00008) [line in 1/N through [199, 521, 1364, 3571], chi2 54.5 on 2; with 76: 0.31920], published fit 0.31731, difference +0.00141; c(3571) = 0.0159(0.0001)"
+   ],
+   [
+    "    beta 0.5 : e(infinite) = 0.25744(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 1.1 on 2; with 76: 0.25742], published fit 0.25723, difference +0.00021; c(3571) = 0.0567(0.0003)",
+    "    beta 0.5 : e(infinite) = 0.25864(0.00006) [line in 1/N through [199, 521, 1364, 3571], chi2 55.1 on 2; with 76: 0.25902], published fit 0.25723, difference +0.00141; c(3571) = 0.0567(0.0003)"
+   ],
+   [
+    "    beta 0.75: e(infinite) = 0.20474(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 0.9 on 2; with 76: 0.20471], published fit 0.20468, difference +0.00006; c(3571) = 0.1091(0.0006)",
+    "    beta 0.75: e(infinite) = 0.20596(0.00006) [line in 1/N through [199, 521, 1364, 3571], chi2 66.9 on 2; with 76: 0.20631], published fit 0.20468, difference +0.00128; c(3571) = 0.1091(0.0006)"
+   ],
+   [
+    "    beta 1.0 : e(infinite) = 0.16011(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 3.0 on 2; with 76: 0.16002], published fit 0.15999, difference +0.00012; c(3571) = 0.1632(0.0010)",
+    "    beta 1.0 : e(infinite) = 0.16131(0.00006) [line in 1/N through [199, 521, 1364, 3571], chi2 112.9 on 2; with 76: 0.16177], published fit 0.15999, difference +0.00132; c(3571) = 0.1632(0.0010)"
+   ],
+   [
+    "    beta 1.25: e(infinite) = 0.12308(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 1.8 on 2; with 76: 0.12291], published fit 0.12317, difference -0.00009; c(3571) = 0.2104(0.0010)",
+    "    beta 1.25: e(infinite) = 0.12433(0.00005) [line in 1/N through [199, 521, 1364, 3571], chi2 77.4 on 2; with 76: 0.12452], published fit 0.12317, difference +0.00116; c(3571) = 0.2104(0.0010)"
+   ],
+   [
+    "    beta 1.5 : e(infinite) = 0.09286(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 9.2 on 2; with 76: 0.09265], published fit 0.09331, difference -0.00045; c(3571) = 0.2436(0.0011)",
+    "    beta 1.5 : e(infinite) = 0.09414(0.00006) [line in 1/N through [199, 521, 1364, 3571], chi2 53.5 on 2; with 76: 0.09403], published fit 0.09331, difference +0.00082; c(3571) = 0.2436(0.0011)"
+   ],
+   [
+    "    beta 1.75: e(infinite) = 0.06867(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 62.7 on 2; with 76: 0.06835], published fit 0.06909, difference -0.00041; c(3571) = 0.2623(0.0019)",
+    "    beta 1.75: e(infinite) = 0.06985(0.00005) [line in 1/N through [199, 521, 1364, 3571], chi2 9.2 on 2; with 76: 0.06930], published fit 0.06909, difference +0.00076; c(3571) = 0.2623(0.0019)"
+   ],
+   [
+    "    beta 2.0 : e(infinite) = 0.04970(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 126.0 on 2; with 76: 0.04929], published fit 0.04999, difference -0.00029; c(3571) = 0.2649(0.0013)",
+    "    beta 2.0 : e(infinite) = 0.05071(0.00004) [line in 1/N through [199, 521, 1364, 3571], chi2 17.4 on 2; with 76: 0.04962], published fit 0.04999, difference +0.00072; c(3571) = 0.2649(0.0013)"
+   ],
+   [
+    "    beta 2.25: e(infinite) = 0.03523(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 481.1 on 2; with 76: 0.03472], published fit 0.03544, difference -0.00021; c(3571) = 0.2517(0.0013)",
+    "    beta 2.25: e(infinite) = 0.03597(0.00004) [line in 1/N through [199, 521, 1364, 3571], chi2 233.4 on 2; with 76: 0.03442], published fit 0.03544, difference +0.00052; c(3571) = 0.2517(0.0013)"
+   ],
+   [
+    "    beta 2.5 : e(infinite) = 0.02433(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 1116.8 on 2; with 76: 0.02393], published fit 0.02469, difference -0.00036; c(3571) = 0.2237(0.0011)",
+    "    beta 2.5 : e(infinite) = 0.02446(0.00003) [line in 1/N through [199, 521, 1364, 3571], chi2 1091.0 on 2; with 76: 0.02352], published fit 0.02469, difference -0.00023; c(3571) = 0.2237(0.0011)"
+   ],
+   [
+    "    beta 3.0 : e(infinite) = 0.01087(0.00001) [line in 1/N through [199, 521, 1364, 3571], chi2 1540.1 on 2; with 76: 0.01059], published fit 0.01149, difference -0.00062; c(3571) = 0.1655(0.0009)",
+    "    beta 3.0 : e(infinite) = 0.01008(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 3188.3 on 2; with 76: 0.00860], published fit 0.01149, difference -0.00141; c(3571) = 0.1655(0.0009)"
+   ],
+   [
+    "    beta 3.5 : e(infinite) = 0.00438(0.00001) [line in 1/N through [199, 521, 1364, 3571], chi2 473.2 on 2; with 76: 0.00418], published fit 0.00513, difference -0.00075; c(3571) = 0.0996(0.0010)",
+    "    beta 3.5 : e(infinite) = 0.00253(0.00002) [line in 1/N through [199, 521, 1364, 3571], chi2 3026.5 on 2; with 76: 0.00048], published fit 0.00513, difference -0.00260; c(3571) = 0.0996(0.0010)"
+   ],
+   [
+    "    beta 4.0 : e(infinite) = 0.00153(0.00001) [line in 1/N through [199, 521, 1364], chi2 32.9 on 1; with 76: 0.00143], published fit 0.00222, difference -0.00069; c(1364) = 0.0455(0.0005)",
+    "    beta 4.0 : e(infinite) = -0.00204(0.00002) [line in 1/N through [199, 521, 1364], chi2 2085.9 on 1; with 76: -0.00415], published fit 0.00222, difference -0.00426; c(1364) = 0.0455(0.0005)"
+   ],
+   [
+    "  [PASS] energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3 :: largest difference -0.00062 at beta 3.0",
+    "  [PASS] energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3 :: largest difference -0.00141 at beta 3.0"
+   ],
+   [
+    "  [PASS] entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14) :: 0.3914(0.0000)",
+    "  [PASS] entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14) :: 0.3900(0.0001)"
+   ]
+  ]
+ },
+ "zero_temperature": {
+  "failed_only_here": [],
+  "differ": []
+ }
+}

@@ -1,0 +1,43 @@
+[pass] B cell29 beta 1.0 at 40 tau_E: plain bias -4.47% of c, predicted -3.98%, ratio 1.123(0.067) (8000 chains of 50 tau_E); z against 1 +1.85
+        (record) jackknife value there: bias -2.394% of c, z -8.78, p 1.63e-18 (8000 chains of 64 sweeps = 50 tau_E)
+[pass] B cell29 beta 1.0 at 100 tau_E: plain bias -2.02% of c, predicted -1.99%, ratio 1.013(0.141) (4000 chains of 101 tau_E); z against 1 +0.09
+        (record) jackknife value there: bias -0.649% of c, z -2.26, p 0.024 (4000 chains of 128 sweeps = 101 tau_E)
+[pass] A cell29 beta 1.0 at 400 tau_E: bias +0.146% of c, z +0.72, p 0.474 (2000 chains of 512 sweeps = 402 tau_E)
+[pass] A cell29 beta 1.0 at 4000 tau_E: bias -0.195% of c, z -1.52, p 0.129 (500 chains of 5120 sweeps = 4020 tau_E)
+[pass] B cell29 beta 2.0 at 40 tau_E: plain bias -3.70% of c, predicted -4.19%, ratio 0.883(0.118) (8000 chains of 48 tau_E); z against 1 -0.99
+        (record) jackknife value there: bias -1.550% of c, z -3.04, p 0.00237 (8000 chains of 64 sweeps = 48 tau_E)
+[pass] B cell29 beta 2.0 at 100 tau_E: plain bias -1.73% of c, predicted -1.68%, ratio 1.034(0.271) (4000 chains of 119 tau_E); z against 1 +0.13
+        (record) jackknife value there: bias -0.506% of c, z -1.09, p 0.274 (4000 chains of 160 sweeps = 119 tau_E)
+[pass] A cell29 beta 2.0 at 400 tau_E: bias -0.080% of c, z -0.22, p 0.824 (2000 chains of 544 sweeps = 405 tau_E)
+[pass] A cell29 beta 2.0 at 4000 tau_E: bias +0.308% of c, z +1.33, p 0.183 (500 chains of 5376 sweeps = 4005 tau_E)
+[not judged] B cell29 beta 3.0 at 40 tau_E: plain bias -3.17% of c, predicted -4.29%, ratio 0.739(0.307) (8000 chains of 47 tau_E)
+        (record) jackknife value there: bias -0.974% of c, z -0.72, p 0.471 (8000 chains of 64 sweeps = 47 tau_E)
+[not judged] B cell29 beta 3.0 at 100 tau_E: plain bias -0.68% of c, predicted -1.71%, ratio 0.399(0.692) (4000 chains of 117 tau_E); REPEAT plain bias -2.25% of c, predicted -1.71%, ratio 1.311(0.354) (16000 chains of 117 tau_E)
+        (record) jackknife value there: bias +0.589% of c, z +0.49, p 0.626 (4000 chains of 160 sweeps = 117 tau_E)
+[pass] A cell29 beta 3.0 at 400 tau_E: bias -0.295% of c, z -0.32, p 0.752 (2000 chains of 576 sweeps = 420 tau_E)
+[pass] A cell29 beta 3.0 at 4000 tau_E: bias +0.358% of c, z +0.60, p 0.552 (500 chains of 5504 sweeps = 4012 tau_E)
+[pass] B patch36 beta 1.0 at 40 tau_E: plain bias -4.38% of c, predicted -4.33%, ratio 1.013(0.052) (8000 chains of 46 tau_E); z against 1 +0.25
+        (record) jackknife value there: bias -2.779% of c, z -12.13, p 7.51e-34 (8000 chains of 96 sweeps = 46 tau_E)
+[pass] B patch36 beta 1.0 at 100 tau_E: plain bias -2.04% of c, predicted -1.85%, ratio 1.101(0.123) (4000 chains of 108 tau_E); z against 1 +0.82
+        (record) jackknife value there: bias -1.063% of c, z -4.55, p 5.48e-06 (4000 chains of 224 sweeps = 108 tau_E)
+[pass] A patch36 beta 1.0 at 400 tau_E: bias +0.231% of c, z +1.26, p 0.206 (2000 chains of 832 sweeps = 401 tau_E)
+[pass] A patch36 beta 1.0 at 4000 tau_E: bias +0.047% of c, z +0.43, p 0.669 (500 chains of 8320 sweeps = 4007 tau_E)
+[pass] B patch36 beta 2.0 at 40 tau_E: plain bias -3.96% of c, predicted -4.56%, ratio 0.868(0.060) (8000 chains of 44 tau_E); z against 1 -2.22
+        (record) jackknife value there: bias -2.133% of c, z -7.65, p 1.97e-14 (8000 chains of 96 sweeps = 44 tau_E)
+[pass] B patch36 beta 2.0 at 100 tau_E: plain bias -2.48% of c, predicted -1.95%, ratio 1.271(0.131) (4000 chains of 102 tau_E); z against 1 +2.07
+        (record) jackknife value there: bias -1.347% of c, z -5.16, p 2.46e-07 (4000 chains of 224 sweeps = 102 tau_E)
+[pass] A patch36 beta 2.0 at 400 tau_E: bias -0.224% of c, z -1.09, p 0.275 (2000 chains of 896 sweeps = 409 tau_E)
+[pass] A patch36 beta 2.0 at 4000 tau_E: bias +0.171% of c, z +1.36, p 0.174 (500 chains of 8768 sweeps = 4006 tau_E)
+[pass] B patch36 beta 3.0 at 40 tau_E: plain bias -3.89% of c, predicted -4.17%, ratio 0.931(0.080) (8000 chains of 48 tau_E); z against 1 -0.87
+        (record) jackknife value there: bias -2.153% of c, z -6.32, p 2.55e-10 (8000 chains of 128 sweeps = 48 tau_E)
+[pass] B patch36 beta 3.0 at 100 tau_E: plain bias -1.75% of c, predicted -1.85%, ratio 0.944(0.181) (4000 chains of 108 tau_E); z against 1 -0.31
+        (record) jackknife value there: bias -0.591% of c, z -1.73, p 0.0841 (4000 chains of 288 sweeps = 108 tau_E)
+[pass] A patch36 beta 3.0 at 400 tau_E: bias +0.040% of c, z +0.16, p 0.875 (2000 chains of 1088 sweeps = 407 tau_E)
+[pass] A patch36 beta 3.0 at 4000 tau_E: bias +0.136% of c, z +0.82, p 0.412 (500 chains of 10688 sweeps = 4002 tau_E)
+[pass] C the shortest series behind an M5 specific heat is not below a length judged in A: shortest: 2907 tau_E (3571 tiles, beta 3.5); next: [(3175, '76 tiles, beta 4.0'), (3649, '1364 tiles, beta 3.5'), (4004, '199 tiles, beta 3.5')]; A judged at 400 tau_E
+D (record only), pilot at beta 1: variance per run, no correction
+  cell_199: 8 runs of 65536 sweeps, tau_E 3.30 sweeps: specific heat low by 2 tau_E / n = 0.010% of itself
+  cell_76: 8 runs of 65536 sweeps, tau_E 2.21 sweeps: specific heat low by 2 tau_E / n = 0.007% of itself
+  cell_76_other_shifts: 2 runs of 65536 sweeps, tau_E 2.21 sweeps: specific heat low by 2 tau_E / n = 0.007% of itself
+  patch_4406: 4 runs of 2048 sweeps, tau_E 4.21 sweeps: specific heat low by 2 tau_E / n = 0.411% of itself
+G27 PASSED: 23 of 23 lines, 0 findings, 0.0 s

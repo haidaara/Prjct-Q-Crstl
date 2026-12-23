@@ -1,0 +1,12 @@
+unchanged: 28 passed in 3.55s
+B33: 2 failed, 26 passed in 3.90s
+    E       assert 0.43014849484296036 == 0.21508076448880617 ± 2.2e-04
+    E       assert 0.12732395447351627 == 0.06366390628868664 ± 6.4e-05
+    FAILED tests/doors/test_surviving_copies.py::test_stiffness_and_slope_against_a_sum_over_waves[0.74]
+    FAILED tests/doors/test_surviving_copies.py::test_stiffness_and_slope_against_a_sum_over_waves[2.5]
+B34: 1 failed, 27 passed in 4.43s
+    E       assert 0.8225863 == 0.8309278001012472 ± 1.0e-12
+    FAILED tests/doors/test_surviving_copies.py::test_the_subtracted_width_is_the_average_over_the_lowest_states
+thermal width without the error of W0: 1 failed, 27 passed in 3.97s
+    E       assert (0.5, 0.03) == approx((0.5 ±...05 ± 5.0e-08))
+    FAILED tests/doors/test_surviving_copies.py::test_thermal_width_takes_out_value_and_error

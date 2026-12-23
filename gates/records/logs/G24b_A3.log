@@ -1,0 +1,2 @@
+{'fixture': 'cell29', 'passed': True, 'detail': '16000 chains of 5487, seeds final: mean 0.0708557, exact 0.0708541, z +0.78'}
+{'fixture': 'patch36', 'passed': True, 'detail': '6000 chains of 10684, seeds final: mean 0.0136591, exact 0.0136582, z +0.16'}

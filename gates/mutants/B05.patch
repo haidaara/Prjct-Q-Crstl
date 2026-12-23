@@ -1,0 +1,13 @@
+B05: half_turn uses 5 - index_offset
+
+--- a/src/lattice/shift.py
++++ b/src/lattice/shift.py
+@@ -75,7 +75,7 @@
+ 
+     Serial numbers, pins and pores are carried over tile by tile; stored arrows are dropped.
+     """
+-    total = 5 - 2 * state.index_offset
++    total = 5 - state.index_offset
+     faces = []
+     for serial in range(len(state.tile_base)):
+         base, i, j = state.face(serial)
