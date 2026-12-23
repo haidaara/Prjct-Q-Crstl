@@ -456,7 +456,7 @@ done after a result had been seen:
      names +0.087(32) for 76 and 199 tiles and +0.044(32) for 521 and 1,364 tiles, together
      +0.066(22); with names that hold the cell -0.023(32) and +0.020(32). Each line passes
      the gate's limit (p above 0.001); the two shared lines together stand at z = 2.9
-     (p = 0.004), so a small positive correlation is likely and is expected (the same
+     (p = 0.003), so a small positive correlation is likely and is expected (the same
      uniform number decides the acceptance of attempt k on both cells). Its size: with a
      correlation of 0.07 between all cells, the formal error of a value extrapolated across
      cells is too small by up to about 10% and that of a slope too large by about 4%. The fit

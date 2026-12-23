@@ -395,7 +395,7 @@ Per gate:
 - G37 E2 (direct test of shared seed names; script and prediction committed before the run).
   Outcome: PASSED 4 of 4 as written (each p above 0.001). Reading by the gates thread: the
   prediction "zero" for the shared names is not confirmed and not refuted line by line
-  (+0.087(32), +0.044(32)); the two together give +0.066(22), z = 2.9, p = 0.004, while
+  (+0.087(32), +0.044(32)); the two together give +0.066(22), z = 2.9, p = 0.003, while
   the names that hold the cell give -0.002(22). The trial number of line E, +0.129(51), is
   what prompted the test and is not pooled with it. Class S3: a small positive correlation
   between cells is likely; it changes formal fit errors of M5 by 10% at most (entry in
