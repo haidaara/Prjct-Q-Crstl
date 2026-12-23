@@ -346,3 +346,14 @@ coordinate, from every start; a hot start counts as forgotten earlier only where
 phase is shown to spread that coordinate. M7's part 4 judged by it: met at beta 2 except on
 the small pore, at beta 3 on four of six obstacle layouts, at beta 4 on none; its beta-4
 numbers are superseded by the long runs (M7 record, Section 4).
+
+Outcome of R4-3 (23 December, 17:45 UTC; `gates/records/logs/G24b_certified.log`): PASSED, 86
+of 86 lines, no repeat. Line R: 4,100 stored groups of G24b come back digit for digit. Line
+Z: 24,784 groups, 12,898 certified, none certified against its flags; the deliberately short
+group is flagged and not certified, for the energy and for c. Line K: the 30 conditions and
+quantities with 200 or more certified groups all pass as line G (within 1 error 0.693 to
+0.793, within 2 errors 0.953 to 0.988; largest mean pull x sqrt(n) +2.71): no sign of a
+selection bias among certified groups. Lines S and U for the specific heat with its own
+rule pass. Record: on pin29 and pore29 no group of 4,000 tau_E is certified, and the runs of
+2 L* are certified 48 to 50 of 50 with 0.92 to 0.98 inside two errors. With this every item
+of R4 is closed; the tool stands as revised (E1 to E11).

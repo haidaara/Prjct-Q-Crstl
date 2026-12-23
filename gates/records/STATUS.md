@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 17:30 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 17:45 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -17,7 +17,7 @@ records updated.
 | G38 | CLOSED: M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); the three M4 runs equal the log in every value, the error of the mean differs by +0.1%, +0.2% and by a factor 0.55 on the short reference-tiling run without plateau (flagged, not certified by either tool; G38_m4_revised.txt, M4 record Sec. 6 item 5) | done |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
 | G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b PASSES, see next row | Opus runner, verdicts Fable |
-| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain | done |
+| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain Added after ChatGPT's review R4: G24b_certified PASSES 86 of 86 (certified never against a flag; coverage of the certified groups alone passes in all 30 testable conditions; specific heat with its own rare-event flag) | done |
 | G25 | FAILS as written, 178 of 199 (repeats done). One S1: M2's slope of W2 against ln N and K = 0.766(4) has an error two times too small (value unbiased): AMENDED in docs/m2 (0.766 +- 0.008). The rest S3: estimator biases of at most 0.37 of the quoted error, four 90% times from short runs, means of few events: notes in docs/m6. Tables in G25_systematics.md | done |
 | G26 | script committed, in the queue | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant found by our own extraction. The blind check against the papers by ChatGPT (C3) was NOT done: haidar stopped ChatGPT work on 23 December; open for when it resumes | open (ChatGPT, GPT-6.2 Sol only) |
