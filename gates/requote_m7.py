@@ -20,7 +20,8 @@ their seeds and reads the zones too; every E and wall density must equal F2's st
 3. Changeable edges next to the pins (Independent review of M7, F2): mismatches on the edges with at
    least one free tile within 2 edge lengths, over the bulk outside the pinned region, pin_m divided by
    clean. In the clean cell a mismatch belongs to the class of the nearest edge of the pinned layout, as
-   the review did it. Beside it, the same with "wall" (pinned-free) and "near" (free-free) edges alone.
+   the review did it; where several edges are equally near (about 1% of the mismatches lie between edges of
+   two classes) it is shared equally among them, so that rounding decides nothing. Beside it, the same with "wall" (pinned-free) and "near" (free-free) edges alone.
    Error: M7's rule for its like-for-like ratio (mean over chains of the ratio in each cell, errors in quadrature).
 
   python gates/requote_m7.py chains <F2 store> | table <F2 store>
@@ -32,6 +33,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 import f2_m7_layouts as F2
 from common import RECORDS, ROOT
@@ -64,6 +66,23 @@ def edge_classes():
     return np.array(points), np.array(kinds)
 
 
+def nearest_edge(lay):
+    """Function: number of points per class of the pinned layout's nearest edge, across the periods of the
+    cell; a point with several nearest edges is shared among them."""
+    points, kinds = edge_classes()
+    points, (u, v) = O.wrap(points, lay.periods), O.cell_vectors(lay.periods)
+    images = np.concatenate([points + a * u + b * v for a in range(-2, 3) for b in range(-2, 3)])
+    tree = cKDTree(images)
+
+    def count(x):
+        gap, which = tree.query(O.wrap(np.asarray(x), lay.periods), k=12)
+        near = gap < gap[:, :1] + 1e-6
+        if near[:, -1].any():
+            raise AssertionError("More than eleven nearest edges.")
+        return np.bincount(kinds[which % len(points)].ravel(), weights=(near / near.sum(axis=1, keepdims=True)).ravel(), minlength=4)
+    return count
+
+
 def file_of(folder, layout, beta, start, k):
     return Path(folder) / f"f2_{layout}_{beta}_{start}_{k}_{F2.SWEEPS}.npz"
 
@@ -78,7 +97,7 @@ def chain(job):
     lay = C.layout(layout)
     classed = layout in ("clean", "pin_m")
     if classed:
-        points, kinds = edge_classes()
+        count_classes = nearest_edge(lay)
     s = OpenSampler(lay.state, 0.0, seed=f"f2/{layout}/{beta}/{start}/{k}")         # as f2_m7_layouts.chain
     if start == "hot":
         s.advance(C.hot_sweeps(lay) * s.n)
@@ -98,8 +117,7 @@ def chain(job):
         row[:3] += zones
         row[3:4 + C.BINS] += np.bincount(np.minimum(dw.astype(int), C.BINS), minlength=C.BINS + 1)
         if classed and len(bad):
-            gap = O.wrap((points[None, :, :] - np.asarray(bad)[:, None, :]).reshape(-1, 2), lay.periods).reshape(len(bad), -1, 2)
-            row[4 + C.BINS:] += np.bincount(kinds[(gap ** 2).sum(axis=2).argmin(axis=1)], minlength=4)
+            row[4 + C.BINS:] += count_classes(bad)
     STORE.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp.npz")
     np.savez(temp, rows=sums / WINDOW)
