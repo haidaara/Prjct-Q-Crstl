@@ -9,6 +9,9 @@ no repeat before it has been seen.
 of their single-arrow rungs inside the wall zone, against the zone's share of all shared edges. Prediction:
 about 0.12 against 0.146.
 
+Outcome of (b), seen before (a): the share is 0.137, so the prediction 0.12 failed in size; the two ribbons
+explain about 3% for the ideal starts, not the 8.6% seen (gates thread, 13:25 UTC).
+
   python gates/diagnostics/m7_clean_hot.py        (adds its lines to gates/records/M7_clean_ratio.txt)
 """
 import math
