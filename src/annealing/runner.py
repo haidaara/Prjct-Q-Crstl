@@ -18,6 +18,7 @@ import math
 
 import numpy as np
 
+from ..lattice.arguments import whole
 from ..lattice.state import E_PAR
 from ..measures.perp import _half_planes, cell_matrix, window_polygons
 from ..sampler.fast import FastSampler
@@ -101,7 +102,7 @@ def anneal(sampler, schedule, target=LOWEST_PERIODIC, rule="metropolis", zone=No
     start = sampler.attempts
     bounds = schedule.boundaries(n)
     total = bounds[-1] if bounds else 0
-    readings = sorted(int(t) for t in readings)
+    readings = sorted(whole(t, "reading", low=None) for t in readings)
     if readings and (readings[0] < 0 or readings[-1] > total):
         raise ValueError("A reading lies outside the schedule.")
     first = 0 if (target is not None and sampler.energy <= target) else None

@@ -1,0 +1,13 @@
+B24: the error of a mean lacks the factor 2
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -211,7 +211,7 @@
+     tau = max(tau, 0.5 * 1e-3)
+     tau_error = math.sqrt(max(0.0, 4.0 / n * (window + 0.5 - tau))) * tau
+     return {"tau_int": tau, "tau_error": tau_error, "window": window, "mean": mean,
+-            "error": math.sqrt(2 * tau * g0 / n), "naive": naive, "n_eff": n / (2 * tau), "ok": ok,
++            "error": math.sqrt(tau * g0 / n), "naive": naive, "n_eff": n / (2 * tau), "ok": ok,
+             "wolff_window": wolff_window, "tail_time": tail_time}
+ 
+ 

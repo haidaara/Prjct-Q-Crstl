@@ -1,0 +1,36 @@
+{
+ "gate": "G40",
+ "title": "Numbers in the M4-M7 result summaries trace to logs",
+ "commit": "af133f38acd9fa3abb9b25cea06b68635a9dd230",
+ "passed": true,
+ "lines_passed": 4,
+ "lines": [
+  {
+   "name": "60 numbers drawn (15 per summary, Random('G40'))",
+   "passed": true,
+   "detail": "gates/records/G40_draw.json"
+  },
+  {
+   "name": "each traced to a committed log or record",
+   "passed": true,
+   "detail": "59 verbatim in a log/record, 1 from JSON: M6 '144' = (F-1)^2 with F = 13, recomputed by hand"
+  },
+  {
+   "name": "contexts read by hand (short tokens such as 100, 199, 3.5 match the right log line)",
+   "passed": true,
+   "detail": "all 60 contexts reviewed; M7 '9,072 runs, 5.8 core-hours' docs/m7/exit-test.md:172; M5 '0.81 to 1.25' docs/m5/logs/error_tools.log:65; M4 '179' docs/m4/logs/unit_tests.log:4"
+  },
+  {
+   "name": "M6 '217 unit tests' (only in docs/m6/M6-result-summary.md:17, no log)",
+   "passed": true,
+   "detail": "recounted: pytest --collect-only at the M6 head (branch byjz47) collects 217 tests"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "M6 has no committed unit-test log; '217 unit tests' was traceable only by recounting at the M6 head"
+  }
+ ],
+ "seconds": 0.0
+}

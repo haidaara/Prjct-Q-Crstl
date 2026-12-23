@@ -50,8 +50,8 @@ with one random number changed is caught (test `test_saved_run_replays_and_a_cha
 
 ## 4. Engine tests (tests/lab)
 
-- The energy change counted on the hexagon's nine edges equals a full recount after every
-  move, with M2's violation census and with the model choice pilot's independent acute/obtuse
+- The energy change counted on the hexagon's twelve edges (six outline, three inner before
+  and three after) equals a full recount after every move, with M2's violation census and with the model choice pilot's independent acute/obtuse
   rule (29 and 199 cells, reference patch, 3,000 trials each). No double or mixed violation.
 - Lowest states: 2 mismatches on the 199 and 1,364 cells, 0 on the reference patch.
 - Metropolis: dE <= 0 is always accepted and draws no number; dE > 0 is accepted exactly when

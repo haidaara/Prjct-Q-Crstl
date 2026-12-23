@@ -1,0 +1,14 @@
+B04: the reduction uses the first period only
+
+--- a/src/lattice/state.py
++++ b/src/lattice/state.py
+@@ -99,9 +99,6 @@
+         q = n[self.c1] // b1[self.c1]
+         if q:
+             n = tuple(a - q * b for a, b in zip(n, b1))
+-        q = n[self.c2] // b2[self.c2]
+-        if q:
+-            n = tuple(a - q * b for a, b in zip(n, b2))
+         return tuple(n)
+ 
+ 

@@ -257,6 +257,18 @@ def validate_import(state):
         raise ValueError(f"Not a valid tiling: {error}") from None
 
 
+def check_start(state):
+    """What a sampler runs on its start state. Raises ValueError for an empty state and for
+    one that fails ``full_check`` (tiles that overlap, tables that do not belong to the
+    tiles): from such a start every number of a run would be wrong without a sign of it."""
+    if not state.faces:
+        raise ValueError("The start state has no tiles.")
+    try:
+        full_check(state)
+    except AssertionError as error:
+        raise ValueError(f"The start state is not a valid tiling: {error}") from None
+
+
 def orientation_counts(state):
     """Number of present tiles for each of the ten family pairs (i, j)."""
     counts = Counter((i, j) for (_, i, j) in state.faces)

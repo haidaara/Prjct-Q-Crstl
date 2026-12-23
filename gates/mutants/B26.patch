@@ -1,0 +1,13 @@
+B26: jackknife with 1 / g
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -259,7 +259,7 @@
+     full = estimator(totals)
+     partial = [estimator([totals[k] - b[k] for k in range(width)]) for b in blocks]
+     mean_partial = math.fsum(partial) / g
+-    error = math.sqrt((g - 1) / g * math.fsum((p - mean_partial) ** 2 for p in partial))
++    error = math.sqrt(1 / g * math.fsum((p - mean_partial) ** 2 for p in partial))
+     return g * full - (g - 1) * mean_partial, error, full
+ 
+ 

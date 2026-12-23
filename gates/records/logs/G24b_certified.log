@@ -1,0 +1,194 @@
+0 conditions repeated with four times the chains: []
+[pass] R the energy groups of G24b come back the same: 4100 groups compared, 0 differ
+[pass] Z certified exactly if no flag: 24784 groups, 12898 certified, 0 wrong
+[pass] Z a short group, energy: 100 slow times: flags ['skew unknown', 'short', 'no plateau'], certified False
+[pass] Z a short group, specific heat: 100 slow times: flags ['skew unknown', 'short', 'no plateau', 'disagree'], certified False
+[pass] K cell11 beta 1.0 4000 tau_E energy: 256 of 256 groups certified; 256 groups: within 1 error 0.730, 2 errors 0.965 (p 0.836); mean pull x sqrt(n) +0.45; mean pull +0.028; interval of Sec. 12: 0.730, 0.969
+[pass] K cell11 beta 1.0 4000 tau_E flippable: 254 of 256 groups certified; 254 groups: within 1 error 0.693, 2 errors 0.976 (p 0.655); mean pull x sqrt(n) -0.85; mean pull -0.053; interval of Sec. 12: 0.697, 0.984
+  record K cell11 beta 1.0 4000 tau_E index: 0 of 256 groups certified
+[pass] K cell11 beta 1.0 4000 tau_E c: 254 of 256 groups certified; 254 groups: within 1 error 0.748, 2 errors 0.953 (p 0.504); mean pull x sqrt(n) +0.58; mean pull +0.036; interval of Sec. 12: 0.752, 0.957
+[pass] S cell11 beta 1.0 4000 tau_E specific heat: A2 z +1.01; B2 0.680/0.956 (p 0.4); C2 mean pull -0.032; frozen 0/2048; flagged groups 1% {'disagree': 2}; width 1.035, rms error/scatter 1.003, trusted 100%
+[pass] U cell11 beta 1.0 4000 tau_E specific heat: A2 z +1.01; B2 0.680/0.956 (p 0.4); C2 mean pull -0.032; frozen 0/2048; flagged groups 1% {'disagree': 2}; width 1.035, rms error/scatter 1.003, trusted 100%
+  record K cell11 beta 1.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.752, 2 errors 0.992 (p 0.963); mean pull x sqrt(n) +0.34; mean pull +0.030; interval of Sec. 12: 0.752, 0.992
+  record K cell11 beta 1.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.720, 2 errors 0.976 (p 0.838); mean pull x sqrt(n) -0.62; mean pull -0.055; interval of Sec. 12: 0.728, 0.984
+  record K cell11 beta 1.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.760, 2 errors 0.992 (p 0.976); mean pull x sqrt(n) -1.40; mean pull -0.125; interval of Sec. 12: 0.768, 0.992
+  record K cell11 beta 1.0 16000 tau_E c: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.984 (p 0.98); mean pull x sqrt(n) +0.17; mean pull +0.016; interval of Sec. 12: 0.768, 0.984
+[pass] S cell11 beta 1.0 16000 tau_E specific heat: A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%
+[pass] U cell11 beta 1.0 16000 tau_E specific heat: A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%
+[pass] K cell11 beta 2.0 4000 tau_E energy: 255 of 256 groups certified; 255 groups: within 1 error 0.745, 2 errors 0.984 (p 0.987); mean pull x sqrt(n) +0.11; mean pull +0.007; interval of Sec. 12: 0.749, 0.984
+[pass] K cell11 beta 2.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.734, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) +0.17; mean pull +0.011; interval of Sec. 12: 0.734, 0.980
+  record K cell11 beta 2.0 4000 tau_E index: 0 of 256 groups certified
+[pass] K cell11 beta 2.0 4000 tau_E c: 252 of 256 groups certified; 252 groups: within 1 error 0.730, 2 errors 0.980 (p 0.955); mean pull x sqrt(n) +0.16; mean pull +0.010; interval of Sec. 12: 0.734, 0.980
+[pass] S cell11 beta 2.0 4000 tau_E specific heat: A2 z +0.93; B2 0.672/0.944 (p 0.0184); C2 mean pull -0.090; frozen 0/2048; flagged groups 2% {'disagree': 3, 'rare': 1}; width 1.074, rms error/scatter 0.996, trusted 100%
+[pass] U cell11 beta 2.0 4000 tau_E specific heat: A2 z +0.93; B2 0.672/0.944 (p 0.0184); C2 mean pull -0.090; frozen 0/2048; flagged groups 2% {'disagree': 3, 'rare': 1}; width 1.074, rms error/scatter 0.996, trusted 100%
+  record K cell11 beta 2.0 16000 tau_E energy: 123 of 125 groups certified; 123 groups: within 1 error 0.789, 2 errors 0.976 (p 0.926); mean pull x sqrt(n) +1.15; mean pull +0.104; interval of Sec. 12: 0.797, 0.976
+  record K cell11 beta 2.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.744, 2 errors 0.984 (p 0.943); mean pull x sqrt(n) -0.31; mean pull -0.028; interval of Sec. 12: 0.744, 0.984
+  record K cell11 beta 2.0 16000 tau_E index: 0 of 125 groups certified
+  record K cell11 beta 2.0 16000 tau_E c: 123 of 125 groups certified; 123 groups: within 1 error 0.805, 2 errors 0.967 (p 0.822); mean pull x sqrt(n) +1.31; mean pull +0.118; interval of Sec. 12: 0.805, 0.967
+[pass] S cell11 beta 2.0 16000 tau_E specific heat: A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%
+[pass] U cell11 beta 2.0 16000 tau_E specific heat: A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%
+  record K cell11 beta 3.0 4000 tau_E energy: 0 of 256 groups certified
+[pass] K cell11 beta 3.0 4000 tau_E flippable: 255 of 256 groups certified; 255 groups: within 1 error 0.706, 2 errors 0.976 (p 0.802); mean pull x sqrt(n) -1.59; mean pull -0.100; interval of Sec. 12: 0.710, 0.976
+  record K cell11 beta 3.0 4000 tau_E index: 0 of 256 groups certified
+  record K cell11 beta 3.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S cell11 beta 3.0 4000 tau_E specific heat: A2 z -0.62; B2 0.634/0.914 (p 3.21e-15); C2 mean pull -0.320; frozen 3/2048; flagged groups 100% {'disagree': 25, 'frozen': 3, 'no plateau': 2, 'rare': 256}; width 1.330, rms error/scatter 0.998, trusted 100%
+  record K cell11 beta 3.0 16000 tau_E energy: 107 of 125 groups certified; 107 groups: within 1 error 0.804, 2 errors 0.963 (p 0.73); mean pull x sqrt(n) +1.49; mean pull +0.144; interval of Sec. 12: 0.804, 0.972
+  record K cell11 beta 3.0 16000 tau_E flippable: 124 of 125 groups certified; 124 groups: within 1 error 0.726, 2 errors 0.960 (p 0.679); mean pull x sqrt(n) +0.71; mean pull +0.064; interval of Sec. 12: 0.726, 0.960
+  record K cell11 beta 3.0 16000 tau_E index: 0 of 125 groups certified
+  record K cell11 beta 3.0 16000 tau_E c: 104 of 125 groups certified; 104 groups: within 1 error 0.798, 2 errors 0.952 (p 0.524); mean pull x sqrt(n) +1.37; mean pull +0.134; interval of Sec. 12: 0.798, 0.962
+[pass] S cell11 beta 3.0 16000 tau_E specific heat: A2 z +1.52; B2 0.680/0.942 (p 0.045); C2 mean pull -0.085; frozen 0/1000; flagged groups 17% {'disagree': 4, 'rare': 17}; width 1.115, rms error/scatter 0.984, trusted 100%
+[pass] K cell29 beta 1.0 4000 tau_E energy: 255 of 256 groups certified; 255 groups: within 1 error 0.749, 2 errors 0.973 (p 0.951); mean pull x sqrt(n) +1.56; mean pull +0.098; interval of Sec. 12: 0.749, 0.973
+[pass] K cell29 beta 1.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.711, 2 errors 0.969 (p 0.848); mean pull x sqrt(n) -0.82; mean pull -0.051; interval of Sec. 12: 0.715, 0.977
+[pass] K cell29 beta 1.0 4000 tau_E index: 255 of 256 groups certified; 255 groups: within 1 error 0.729, 2 errors 0.969 (p 0.903); mean pull x sqrt(n) +0.29; mean pull +0.018; interval of Sec. 12: 0.737, 0.973
+[pass] K cell29 beta 1.0 4000 tau_E c: 252 of 256 groups certified; 252 groups: within 1 error 0.710, 2 errors 0.960 (p 0.726); mean pull x sqrt(n) +0.27; mean pull +0.017; interval of Sec. 12: 0.710, 0.964
+[pass] S cell29 beta 1.0 4000 tau_E specific heat: A2 z +0.57; B2 0.669/0.952 (p 0.09); C2 mean pull -0.064; frozen 0/2048; flagged groups 2% {'disagree': 3, 'no plateau': 1}; width 1.049, rms error/scatter 1.007, trusted 100%
+[pass] U cell29 beta 1.0 4000 tau_E specific heat: A2 z +0.57; B2 0.669/0.952 (p 0.09); C2 mean pull -0.064; frozen 0/2048; flagged groups 2% {'disagree': 3, 'no plateau': 1}; width 1.049, rms error/scatter 1.007, trusted 100%
+  record K cell29 beta 1.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.704, 2 errors 0.984 (p 0.723); mean pull x sqrt(n) -0.11; mean pull -0.010; interval of Sec. 12: 0.704, 0.984
+  record K cell29 beta 1.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.736, 2 errors 0.976 (p 0.916); mean pull x sqrt(n) -0.28; mean pull -0.025; interval of Sec. 12: 0.736, 0.984
+  record K cell29 beta 1.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.976 (p 0.93); mean pull x sqrt(n) +0.12; mean pull +0.011; interval of Sec. 12: 0.768, 1.000
+  record K cell29 beta 1.0 16000 tau_E c: 124 of 125 groups certified; 124 groups: within 1 error 0.782, 2 errors 0.984 (p 0.98); mean pull x sqrt(n) +0.89; mean pull +0.080; interval of Sec. 12: 0.782, 0.992
+[pass] S cell29 beta 1.0 16000 tau_E specific heat: A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%
+[pass] U cell29 beta 1.0 16000 tau_E specific heat: A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%
+[pass] K cell29 beta 2.0 4000 tau_E energy: 256 of 256 groups certified; 256 groups: within 1 error 0.723, 2 errors 0.980 (p 0.925); mean pull x sqrt(n) +2.71; mean pull +0.170; interval of Sec. 12: 0.723, 0.984
+[pass] K cell29 beta 2.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.711, 2 errors 0.977 (p 0.848); mean pull x sqrt(n) -1.05; mean pull -0.066; interval of Sec. 12: 0.715, 0.977
+  record K cell29 beta 2.0 4000 tau_E index: 0 of 256 groups certified
+[pass] K cell29 beta 2.0 4000 tau_E c: 253 of 256 groups certified; 253 groups: within 1 error 0.727, 2 errors 0.960 (p 0.73); mean pull x sqrt(n) +2.20; mean pull +0.138; interval of Sec. 12: 0.731, 0.964
+[pass] S cell29 beta 2.0 4000 tau_E specific heat: A2 z +2.86; B2 0.688/0.950 (p 0.19); C2 mean pull -0.003; frozen 0/2048; flagged groups 1% {'disagree': 3}; width 1.038, rms error/scatter 1.003, trusted 100%
+[pass] U cell29 beta 2.0 4000 tau_E specific heat: A2 z +2.86; B2 0.688/0.950 (p 0.19); C2 mean pull -0.003; frozen 0/2048; flagged groups 1% {'disagree': 3}; width 1.038, rms error/scatter 1.003, trusted 100%
+  record K cell29 beta 2.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.720, 2 errors 0.968 (p 0.832); mean pull x sqrt(n) -1.31; mean pull -0.118; interval of Sec. 12: 0.720, 0.976
+  record K cell29 beta 2.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.720, 2 errors 0.976 (p 0.838); mean pull x sqrt(n) -0.18; mean pull -0.016; interval of Sec. 12: 0.720, 0.984
+  record K cell29 beta 2.0 16000 tau_E index: 124 of 125 groups certified; 124 groups: within 1 error 0.702, 2 errors 0.935 (p 0.212); mean pull x sqrt(n) +0.43; mean pull +0.039; interval of Sec. 12: 0.702, 0.952
+  record K cell29 beta 2.0 16000 tau_E c: 124 of 125 groups certified; 124 groups: within 1 error 0.718, 2 errors 0.968 (p 0.823); mean pull x sqrt(n) -1.53; mean pull -0.137; interval of Sec. 12: 0.718, 0.976
+[pass] S cell29 beta 2.0 16000 tau_E specific heat: A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%
+[pass] U cell29 beta 2.0 16000 tau_E specific heat: A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%
+[pass] K cell29 beta 3.0 4000 tau_E energy: 253 of 256 groups certified; 253 groups: within 1 error 0.763, 2 errors 0.976 (p 0.977); mean pull x sqrt(n) -0.31; mean pull -0.019; interval of Sec. 12: 0.763, 0.984
+[pass] K cell29 beta 3.0 4000 tau_E flippable: 255 of 256 groups certified; 255 groups: within 1 error 0.702, 2 errors 0.976 (p 0.762); mean pull x sqrt(n) -1.14; mean pull -0.071; interval of Sec. 12: 0.706, 0.980
+  record K cell29 beta 3.0 4000 tau_E index: 0 of 256 groups certified
+[pass] K cell29 beta 3.0 4000 tau_E c: 242 of 256 groups certified; 242 groups: within 1 error 0.740, 2 errors 0.975 (p 0.968); mean pull x sqrt(n) -0.57; mean pull -0.037; interval of Sec. 12: 0.740, 0.983
+[pass] S cell29 beta 3.0 4000 tau_E specific heat: A2 z +0.40; B2 0.684/0.940 (p 0.00203); C2 mean pull -0.109; frozen 0/2048; flagged groups 5% {'disagree': 1, 'no plateau': 2, 'rare': 11}; width 1.063, rms error/scatter 1.013, trusted 100%
+[pass] U cell29 beta 3.0 4000 tau_E specific heat: A2 z +0.40; B2 0.684/0.940 (p 0.00203); C2 mean pull -0.109; frozen 0/2048; flagged groups 5% {'disagree': 1, 'no plateau': 2, 'rare': 11}; width 1.063, rms error/scatter 1.013, trusted 100%
+  record K cell29 beta 3.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.776, 2 errors 0.984 (p 0.98); mean pull x sqrt(n) -1.17; mean pull -0.105; interval of Sec. 12: 0.776, 0.984
+  record K cell29 beta 3.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.776, 2 errors 0.976 (p 0.93); mean pull x sqrt(n) -1.56; mean pull -0.139; interval of Sec. 12: 0.776, 0.984
+  record K cell29 beta 3.0 16000 tau_E index: 0 of 125 groups certified
+  record K cell29 beta 3.0 16000 tau_E c: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.984 (p 0.98); mean pull x sqrt(n) -1.25; mean pull -0.112; interval of Sec. 12: 0.768, 0.992
+[pass] S cell29 beta 3.0 16000 tau_E specific heat: A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%
+[pass] U cell29 beta 3.0 16000 tau_E specific heat: A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%
+[pass] K patch36 beta 1.0 4000 tau_E energy: 255 of 256 groups certified; 255 groups: within 1 error 0.780, 2 errors 0.965 (p 0.833); mean pull x sqrt(n) +0.81; mean pull +0.051; interval of Sec. 12: 0.780, 0.969
+[pass] K patch36 beta 1.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.746, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -0.14; mean pull -0.009; interval of Sec. 12: 0.746, 0.977
+[pass] K patch36 beta 1.0 4000 tau_E index: 256 of 256 groups certified; 256 groups: within 1 error 0.754, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -0.91; mean pull -0.057; interval of Sec. 12: 0.758, 0.980
+[pass] K patch36 beta 1.0 4000 tau_E c: 253 of 256 groups certified; 253 groups: within 1 error 0.755, 2 errors 0.968 (p 0.899); mean pull x sqrt(n) +0.58; mean pull +0.037; interval of Sec. 12: 0.755, 0.976
+[pass] S patch36 beta 1.0 4000 tau_E specific heat: A2 z +1.24; B2 0.675/0.942 (p 0.00652); C2 mean pull -0.061; frozen 0/2048; flagged groups 1% {'disagree': 2, 'no plateau': 1}; width 1.074, rms error/scatter 0.982, trusted 100%
+[pass] U patch36 beta 1.0 4000 tau_E specific heat: A2 z +1.24; B2 0.675/0.942 (p 0.00652); C2 mean pull -0.061; frozen 0/2048; flagged groups 1% {'disagree': 2, 'no plateau': 1}; width 1.074, rms error/scatter 0.982, trusted 100%
+  record K patch36 beta 1.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.960 (p 0.686); mean pull x sqrt(n) +0.50; mean pull +0.045; interval of Sec. 12: 0.776, 0.960
+  record K patch36 beta 1.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.784, 2 errors 0.968 (p 0.832); mean pull x sqrt(n) -0.77; mean pull -0.069; interval of Sec. 12: 0.784, 0.976
+  record K patch36 beta 1.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.680, 2 errors 0.976 (p 0.505); mean pull x sqrt(n) -0.25; mean pull -0.022; interval of Sec. 12: 0.680, 0.976
+  record K patch36 beta 1.0 16000 tau_E c: 125 of 125 groups certified; 125 groups: within 1 error 0.736, 2 errors 0.952 (p 0.516); mean pull x sqrt(n) -0.14; mean pull -0.013; interval of Sec. 12: 0.736, 0.960
+[pass] S patch36 beta 1.0 16000 tau_E specific heat: A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%
+[pass] U patch36 beta 1.0 16000 tau_E specific heat: A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%
+[pass] K patch36 beta 2.0 4000 tau_E energy: 256 of 256 groups certified; 256 groups: within 1 error 0.742, 2 errors 0.977 (p 0.979); mean pull x sqrt(n) -1.65; mean pull -0.103; interval of Sec. 12: 0.746, 0.984
+[pass] K patch36 beta 2.0 4000 tau_E flippable: 255 of 256 groups certified; 255 groups: within 1 error 0.718, 2 errors 0.976 (p 0.896); mean pull x sqrt(n) +1.69; mean pull +0.106; interval of Sec. 12: 0.718, 0.980
+[pass] K patch36 beta 2.0 4000 tau_E index: 256 of 256 groups certified; 256 groups: within 1 error 0.703, 2 errors 0.977 (p 0.775); mean pull x sqrt(n) -0.68; mean pull -0.042; interval of Sec. 12: 0.707, 0.984
+[pass] K patch36 beta 2.0 4000 tau_E c: 249 of 256 groups certified; 249 groups: within 1 error 0.703, 2 errors 0.968 (p 0.769); mean pull x sqrt(n) -2.06; mean pull -0.131; interval of Sec. 12: 0.711, 0.968
+[pass] S patch36 beta 2.0 4000 tau_E specific heat: A2 z -1.26; B2 0.673/0.939 (p 0.00149); C2 mean pull -0.137; frozen 0/2048; flagged groups 3% {'disagree': 1, 'rare': 6}; width 1.084, rms error/scatter 0.988, trusted 100%
+[pass] U patch36 beta 2.0 4000 tau_E specific heat: A2 z -1.26; B2 0.673/0.939 (p 0.00149); C2 mean pull -0.137; frozen 0/2048; flagged groups 3% {'disagree': 1, 'rare': 6}; width 1.084, rms error/scatter 0.988, trusted 100%
+  record K patch36 beta 2.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.752, 2 errors 0.992 (p 0.963); mean pull x sqrt(n) -0.58; mean pull -0.052; interval of Sec. 12: 0.752, 1.000
+  record K patch36 beta 2.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.760, 2 errors 0.968 (p 0.832); mean pull x sqrt(n) +1.55; mean pull +0.139; interval of Sec. 12: 0.760, 0.968
+  record K patch36 beta 2.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.744, 2 errors 0.984 (p 0.943); mean pull x sqrt(n) -0.24; mean pull -0.021; interval of Sec. 12: 0.752, 0.984
+  record K patch36 beta 2.0 16000 tau_E c: 124 of 125 groups certified; 124 groups: within 1 error 0.702, 2 errors 0.968 (p 0.703); mean pull x sqrt(n) -1.22; mean pull -0.109; interval of Sec. 12: 0.702, 0.984
+[pass] S patch36 beta 2.0 16000 tau_E specific heat: A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%
+[pass] U patch36 beta 2.0 16000 tau_E specific heat: A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%
+[pass] K patch36 beta 3.0 4000 tau_E energy: 255 of 256 groups certified; 255 groups: within 1 error 0.773, 2 errors 0.973 (p 0.951); mean pull x sqrt(n) +1.03; mean pull +0.065; interval of Sec. 12: 0.780, 0.976
+[pass] K patch36 beta 3.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.793, 2 errors 0.977 (p 0.979); mean pull x sqrt(n) -0.59; mean pull -0.037; interval of Sec. 12: 0.793, 0.984
+[pass] K patch36 beta 3.0 4000 tau_E index: 255 of 256 groups certified; 255 groups: within 1 error 0.784, 2 errors 0.988 (p 0.999); mean pull x sqrt(n) -0.02; mean pull -0.001; interval of Sec. 12: 0.788, 0.988
+[pass] K patch36 beta 3.0 4000 tau_E c: 253 of 256 groups certified; 253 groups: within 1 error 0.759, 2 errors 0.988 (p 0.997); mean pull x sqrt(n) +0.74; mean pull +0.047; interval of Sec. 12: 0.759, 0.992
+[pass] S patch36 beta 3.0 4000 tau_E specific heat: A2 z +1.05; B2 0.667/0.946 (p 0.0455); C2 mean pull -0.075; frozen 0/2048; flagged groups 1% {'disagree': 1, 'no plateau': 1, 'rare': 1}; width 1.087, rms error/scatter 0.984, trusted 100%
+[pass] U patch36 beta 3.0 4000 tau_E specific heat: A2 z +1.05; B2 0.667/0.946 (p 0.0455); C2 mean pull -0.075; frozen 0/2048; flagged groups 1% {'disagree': 1, 'no plateau': 1, 'rare': 1}; width 1.087, rms error/scatter 0.984, trusted 100%
+  record K patch36 beta 3.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.744, 2 errors 0.992 (p 0.943); mean pull x sqrt(n) -0.01; mean pull -0.001; interval of Sec. 12: 0.744, 0.992
+  record K patch36 beta 3.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.760, 2 errors 0.992 (p 0.976); mean pull x sqrt(n) +0.60; mean pull +0.053; interval of Sec. 12: 0.760, 1.000
+  record K patch36 beta 3.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 1.000 (p 0.986); mean pull x sqrt(n) -0.55; mean pull -0.049; interval of Sec. 12: 0.768, 1.000
+  record K patch36 beta 3.0 16000 tau_E c: 124 of 125 groups certified; 124 groups: within 1 error 0.774, 2 errors 0.992 (p 0.99); mean pull x sqrt(n) +0.08; mean pull +0.008; interval of Sec. 12: 0.774, 0.992
+[pass] S patch36 beta 3.0 16000 tau_E specific heat: A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%
+[pass] U patch36 beta 3.0 16000 tau_E specific heat: A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%
+  record K pore29 beta 1.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pore29 beta 1.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pore29 beta 1.0 4000 tau_E index: 0 of 256 groups certified
+  record K pore29 beta 1.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pore29 beta 1.0 4000 tau_E specific heat: A2 z +0.75; B2 0.673/0.941 (p 0.0037); C2 mean pull -0.101; frozen 0/2048; flagged groups 100% {'disagree': 5, 'no plateau': 1, 'rare': 4, 'short': 256}; width 1.083, rms error/scatter 0.984, trusted 100%
+  record K pore29 beta 1.0 16000 tau_E energy: 0 of 125 groups certified
+  record K pore29 beta 1.0 16000 tau_E flippable: 0 of 125 groups certified
+  record K pore29 beta 1.0 16000 tau_E index: 0 of 125 groups certified
+  record K pore29 beta 1.0 16000 tau_E c: 0 of 125 groups certified
+[pass] S pore29 beta 1.0 16000 tau_E specific heat: A2 z +0.66; B2 0.701/0.956 (p 0.64); C2 mean pull -0.042; frozen 0/1000; flagged groups 100% {'disagree': 1, 'short': 125}; width 1.023, rms error/scatter 1.012, trusted 100%
+  record K pore29 beta 2.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pore29 beta 2.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pore29 beta 2.0 4000 tau_E index: 0 of 256 groups certified
+  record K pore29 beta 2.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pore29 beta 2.0 4000 tau_E specific heat: A2 z -0.47; B2 0.679/0.953 (p 0.364); C2 mean pull -0.095; frozen 0/2048; flagged groups 100% {'short': 256}; width 1.054, rms error/scatter 1.008, trusted 100%
+  record K pore29 beta 2.0 16000 tau_E energy: 0 of 125 groups certified
+  record K pore29 beta 2.0 16000 tau_E flippable: 0 of 125 groups certified
+  record K pore29 beta 2.0 16000 tau_E index: 0 of 125 groups certified
+  record K pore29 beta 2.0 16000 tau_E c: 0 of 125 groups certified
+[pass] S pore29 beta 2.0 16000 tau_E specific heat: A2 z +0.60; B2 0.695/0.964 (p 0.802); C2 mean pull -0.029; frozen 0/1000; flagged groups 100% {'short': 125}; width 1.009, rms error/scatter 1.037, trusted 100%
+  record K pore29 beta 3.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pore29 beta 3.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pore29 beta 3.0 4000 tau_E index: 0 of 256 groups certified
+  record K pore29 beta 3.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pore29 beta 3.0 4000 tau_E specific heat: A2 z -0.14; B2 0.678/0.946 (p 0.0455); C2 mean pull -0.139; frozen 0/2048; flagged groups 100% {'disagree': 6, 'no plateau': 2, 'rare': 28, 'short': 256}; width 1.106, rms error/scatter 1.004, trusted 100%
+  record K pore29 beta 3.0 16000 tau_E energy: 0 of 125 groups certified
+  record K pore29 beta 3.0 16000 tau_E flippable: 0 of 125 groups certified
+  record K pore29 beta 3.0 16000 tau_E index: 0 of 125 groups certified
+  record K pore29 beta 3.0 16000 tau_E c: 0 of 125 groups certified
+[pass] S pore29 beta 3.0 16000 tau_E specific heat: A2 z +0.02; B2 0.688/0.949 (p 0.245); C2 mean pull -0.065; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 1.042, rms error/scatter 0.994, trusted 100%
+  record K pin29 beta 1.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pin29 beta 1.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pin29 beta 1.0 4000 tau_E index: 0 of 256 groups certified
+  record K pin29 beta 1.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pin29 beta 1.0 4000 tau_E specific heat: A2 z +0.86; B2 0.693/0.954 (p 0.481); C2 mean pull -0.072; frozen 0/2048; flagged groups 100% {'disagree': 3, 'no plateau': 1, 'rare': 2, 'short': 256}; width 1.049, rms error/scatter 1.017, trusted 100%
+  record K pin29 beta 1.0 16000 tau_E energy: 125 of 125 groups certified; 125 groups: within 1 error 0.728, 2 errors 0.976 (p 0.882); mean pull x sqrt(n) -0.32; mean pull -0.028; interval of Sec. 12: 0.728, 0.984
+  record K pin29 beta 1.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.984 (p 0.98); mean pull x sqrt(n) +0.39; mean pull +0.035; interval of Sec. 12: 0.768, 0.984
+  record K pin29 beta 1.0 16000 tau_E index: 125 of 125 groups certified; 125 groups: within 1 error 0.744, 2 errors 0.968 (p 0.832); mean pull x sqrt(n) -1.05; mean pull -0.094; interval of Sec. 12: 0.744, 0.976
+  record K pin29 beta 1.0 16000 tau_E c: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.992 (p 0.986); mean pull x sqrt(n) -1.56; mean pull -0.139; interval of Sec. 12: 0.768, 0.992
+[pass] S pin29 beta 1.0 16000 tau_E specific heat: A2 z -1.58; B2 0.678/0.954 (p 0.378); C2 mean pull -0.091; frozen 0/1000; flagged groups 0% {}; width 1.010, rms error/scatter 1.039, trusted 100%
+  record K pin29 beta 2.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pin29 beta 2.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pin29 beta 2.0 4000 tau_E index: 0 of 256 groups certified
+  record K pin29 beta 2.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pin29 beta 2.0 4000 tau_E specific heat: A2 z +0.17; B2 0.634/0.932 (p 1.59e-06); C2 mean pull -0.211; frozen 0/2048; flagged groups 100% {'disagree': 9, 'no plateau': 83, 'rare': 52, 'short': 256}; width 1.166, rms error/scatter 0.955, trusted 100%
+  record K pin29 beta 2.0 16000 tau_E energy: 0 of 125 groups certified
+  record K pin29 beta 2.0 16000 tau_E flippable: 0 of 125 groups certified
+  record K pin29 beta 2.0 16000 tau_E index: 0 of 125 groups certified
+  record K pin29 beta 2.0 16000 tau_E c: 0 of 125 groups certified
+[pass] S pin29 beta 2.0 16000 tau_E specific heat: A2 z -1.75; B2 0.666/0.946 (p 0.13); C2 mean pull -0.187; frozen 0/1000; flagged groups 100% {'no plateau': 5, 'rare': 10, 'short': 125}; width 1.091, rms error/scatter 1.000, trusted 100%
+  record K pin29 beta 3.0 4000 tau_E energy: 0 of 256 groups certified
+  record K pin29 beta 3.0 4000 tau_E flippable: 0 of 256 groups certified
+  record K pin29 beta 3.0 4000 tau_E index: 0 of 256 groups certified
+  record K pin29 beta 3.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S pin29 beta 3.0 4000 tau_E specific heat: A2 z -0.96; B2 0.595/0.904 (p 1.16e-21); C2 mean pull -0.469; frozen 0/2048; flagged groups 100% {'disagree': 28, 'no plateau': 1, 'short': 256}; width 1.272, rms error/scatter 0.911, trusted 100%
+  record K pin29 beta 3.0 16000 tau_E energy: 0 of 125 groups certified
+  record K pin29 beta 3.0 16000 tau_E flippable: 0 of 125 groups certified
+  record K pin29 beta 3.0 16000 tau_E index: 0 of 125 groups certified
+  record K pin29 beta 3.0 16000 tau_E c: 0 of 125 groups certified
+[pass] S pin29 beta 3.0 16000 tau_E specific heat: A2 z +1.63; B2 0.578/0.898 (p 1.48e-13); C2 mean pull -0.540; frozen 0/1000; flagged groups 100% {'disagree': 22, 'no plateau': 2, 'rare': 8, 'short': 125}; width 1.317, rms error/scatter 0.947, trusted 100%
+  record K cell29 beta 4.0 4000 tau_E energy: 0 of 256 groups certified
+[pass] K cell29 beta 4.0 4000 tau_E flippable: 256 of 256 groups certified; 256 groups: within 1 error 0.730, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -2.34; mean pull -0.147; interval of Sec. 12: 0.730, 0.980
+  record K cell29 beta 4.0 4000 tau_E index: 0 of 256 groups certified
+  record K cell29 beta 4.0 4000 tau_E c: 0 of 256 groups certified
+[pass] S cell29 beta 4.0 4000 tau_E specific heat: A2 z -0.46; B2 0.646/0.895 (p 1.13e-28); C2 mean pull -0.385; frozen 0/2048; flagged groups 100% {'disagree': 32, 'no plateau': 8, 'rare': 256}; width 1.435, rms error/scatter 0.996, trusted 100%
+  record K cell29 beta 4.0 16000 tau_E energy: 89 of 125 groups certified; 89 groups: within 1 error 0.742, 2 errors 1.000 (p 0.905); mean pull x sqrt(n) -1.33; mean pull -0.141; interval of Sec. 12: 0.742, 1.000
+  record K cell29 beta 4.0 16000 tau_E flippable: 125 of 125 groups certified; 125 groups: within 1 error 0.768, 2 errors 0.992 (p 0.986); mean pull x sqrt(n) +0.40; mean pull +0.036; interval of Sec. 12: 0.768, 0.992
+  record K cell29 beta 4.0 16000 tau_E index: 0 of 125 groups certified
+  record K cell29 beta 4.0 16000 tau_E c: 84 of 125 groups certified; 84 groups: within 1 error 0.690, 2 errors 0.988 (p 0.599); mean pull x sqrt(n) -1.39; mean pull -0.152; interval of Sec. 12: 0.690, 1.000
+[pass] S cell29 beta 4.0 16000 tau_E specific heat: A2 z -0.49; B2 0.691/0.940 (p 0.0241); C2 mean pull -0.172; frozen 0/1000; flagged groups 33% {'disagree': 5, 'rare': 39}; width 1.099, rms error/scatter 1.036, trusted 100%
+  record K pin29 beta 2.0 2L* energy: 50 of 50 groups certified; 50 groups: within 1 error 0.720, 2 errors 0.920 (p 0.197); mean pull x sqrt(n) +0.35; mean pull +0.049; interval of Sec. 12: 0.720, 0.920
+  record K pin29 beta 2.0 2L* flippable: 50 of 50 groups certified; 50 groups: within 1 error 0.700, 2 errors 0.980 (p 0.653); mean pull x sqrt(n) -1.54; mean pull -0.218; interval of Sec. 12: 0.700, 0.980
+  record K pin29 beta 2.0 2L* index: 50 of 50 groups certified; 50 groups: within 1 error 0.820, 2 errors 0.980 (p 0.905); mean pull x sqrt(n) -1.69; mean pull -0.239; interval of Sec. 12: 0.820, 0.980
+  record K pin29 beta 2.0 2L* c: 50 of 50 groups certified; 50 groups: within 1 error 0.700, 2 errors 0.960 (p 0.653); mean pull x sqrt(n) -0.12; mean pull -0.017; interval of Sec. 12: 0.700, 0.960
+[pass] S pin29 beta 2.0 2L* specific heat: A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%
+[pass] U pin29 beta 2.0 2L* specific heat: A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%
+  record K pore29 beta 2.0 2L* energy: 50 of 50 groups certified; 50 groups: within 1 error 0.740, 2 errors 0.980 (p 0.846); mean pull x sqrt(n) +0.45; mean pull +0.063; interval of Sec. 12: 0.740, 0.980
+  record K pore29 beta 2.0 2L* flippable: 50 of 50 groups certified; 50 groups: within 1 error 0.700, 2 errors 0.940 (p 0.406); mean pull x sqrt(n) +0.81; mean pull +0.114; interval of Sec. 12: 0.700, 0.940
+  record K pore29 beta 2.0 2L* index: 48 of 50 groups certified; 48 groups: within 1 error 0.667, 2 errors 0.938 (p 0.381); mean pull x sqrt(n) -0.59; mean pull -0.086; interval of Sec. 12: 0.667, 0.938
+  record K pore29 beta 2.0 2L* c: 50 of 50 groups certified; 50 groups: within 1 error 0.700, 2 errors 0.960 (p 0.653); mean pull x sqrt(n) +0.37; mean pull +0.052; interval of Sec. 12: 0.700, 0.960
+[pass] S pore29 beta 2.0 2L* specific heat: A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%
+[pass] U pore29 beta 2.0 2L* specific heat: A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%
+G24b_certified PASSED: 86 of 86 lines, 0 findings, 6603.2 s

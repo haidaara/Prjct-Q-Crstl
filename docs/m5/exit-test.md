@@ -336,6 +336,13 @@ tiling's) removes the scatter of 3.7: the three longest waves now agree with eac
 the size at every low temperature (at beta = 3: 0.42, 0.31, 0.25, 0.21, 0.18 from 76 to 3,571
 tiles) and has not converged; Fig. 22 corresponds to 0.145.
 
+**Corrected by the addendum** (`docs/m5/addendum-9349.md`, a 9,349-tile cell run under its
+own protocol): the levelling at 0.93 to 0.95 is made by the small cells. The three largest
+cells give 0.994(11), 1.130(9), 1.150(17) at beta = 2.5, 3, 3.5: still rising, as in
+Fig. 22. The addendum also shows that the infinite-size energies of 3.3 at beta of 2.5 and
+more were too low (the energy is not monotonic in the size there); the new cell lies within
+0.00015 of Eq. 6.11.
+
 **The line of the exit test stays failed as committed.** What failed was our reading of
 "zero-temperature value", fixed in the protocol before the runs, not the sampler and not the
 paper. This is the second outcome of that line, obtained after the result and after a
@@ -382,3 +389,63 @@ done after a result had been seen:
    15% of them and reads 1 to 3% high on average; error bars of the mean stay right.
 7. The first exit-test run of parts 1 to 3 was made before the scan had finished; the log in
    the record is from one run of all seven parts on the finished scan.
+8. **After the acceptance gates (23 December 2026).** The gates revised the error tool
+   (`gates/protocols/error-tool-revision.md`), remade every chain of this record from its
+   seed, and recomputed every number (`gates/records/REQUOTE.md`, 1,052 rows with M4's).
+   (Chi-squares below are those of the table remade on 23 December with the new combination
+   rule in the replay too, after ChatGPT's review R4: they moved in the second digit at most,
+   no value and no verdict moved.)
+   - *The record repeats.* On the remade chains the unchanged exit test gives the committed
+     logs line for line (33 of 33 lines of parts 3 to 7 to the digit; the addendum 12 of 16
+     as recorded). With the revised tool no mean moves and no line changes its verdict. Six
+     error bars grow by more than 10%, at most by 22% (widths of 199 tiles at beta 3 and 3.5;
+     wave powers of 199 and 521 tiles at beta 3.5; mean index of 76 tiles at beta 3.5).
+   - *Degrees of freedom.* Every point is a mean of eight chains. Where the scatter of the
+     eight sets the error it has seven degrees of freedom: a 68.27% interval is then 1.08
+     quoted errors and a 95.45% interval 2.43, not 1 and 2. The interval to use is the larger
+     of that and the plain one from the chains' own errors. With the factor on every point no
+     line changes either.
+   - *Points whose error bar is not certified* (they stay, with the mark): "rare" (few
+     excursions: the error and the value are correlated, coverage of two errors 0.89 to 0.92
+     in the test) for the energy and specific heat of 76 tiles at beta 4, and for wave 2 of
+     521 tiles at beta 3, whose chains also disagree; "c short" (fewer than 4,000 energy
+     times per chain) for the specific heat of 76 tiles at beta 4 and of 1,364 and 3,571
+     tiles at beta 3.5 (shortest 2,907); "no plateau" for the waves of 1,364 and 3,571 tiles
+     at beta 3.5 and wave 2 of 9,349 tiles at beta 2.5. The mean index of 76 tiles at beta 3,
+     3.5, 4 was already named as short in Section 3.5 (97, 39 and 15 of its slow times); on
+     new chains of 1,000 slow times it is 2.49972(21), 2.49997(24), 2.49950(26) (starts: the
+     ideal tiling and its half turn in equal numbers, so this tests the error bar).
+   - *Fits whose error is only formal.* 87 of the 130 fits behind this record have a
+     chi-square probability below 0.05; for those the table gives the error times
+     sqrt(chi-square / dof). Section 3.3 says this for the energy from beta 1.75 on. New here:
+     (a) it starts at beta 1.5 (chi-square 9.1 on 2); (b) a term in 1/N^2 through five cells
+     repairs the fit at beta 1.5 and 1.75 only (chi-square 0.5 and 5.0 on 2) and moves the
+     infinite-size energy from 0.09286 to 0.09298 and from 0.06867 to 0.06883; from beta 2 to
+     4 neither form describes the cells (chi-square 19 to 880 on 2 with the extra term, 15 on
+     1 at beta 4) and the two forms differ by 0.0002 at beta 2 to 3, 0.0001 at 3.5 and
+     0.00005 at 4 (beta 2: 0.04970 and 0.04991; 2.25: 0.03523 and 0.03547; 2.5: 0.02433 and
+     0.02458; 3: 0.01087 and 0.01105; 3.5: 0.00438 and 0.00448; 4: 0.00153 and 0.00157).
+     **The error to quote for the infinite-size energy from beta 1.5 on is that difference
+     between the two forms (0.0001 to 0.0003; 0.00005 at beta 4),** not the printed 0.00002
+     to 0.00003. No criterion is touched (allowed 0.0015). The coefficient of 1/N changes sign near beta 2.5 and tends to
+     +2 (1.85 at beta 4): at low temperature the size dependence is the lowest energy of the
+     cell, 2, shared among N tiles.
+   - *K at infinite temperature.* The line of Section 3.4, slope 0.2062(5), has chi-square 49
+     on 3, so its error is formal (0.0019 when scaled). Three fits side by side: ideal width
+     subtracted, five cells, 0.2062(19), K = 0.772; zero-temperature width W0 subtracted,
+     0.2082(10), K = 0.765 (chi-square 13.7 on 3, error scaled); nothing subtracted,
+     0.2094(5), K = 0.760 (chi-square 4.9 on 3, a good fit); three largest cells, 0.2094(11),
+     K = 0.760. **To quote: K = 0.76 to 0.77 at beta 0.** The line passes with each (target
+     0.2151(93)). With W0 subtracted the straight line in ln N is a good fit only from beta
+     0.25 to 1; with the ideal width it is good nowhere, as Section 3.4 says.
+   - *Fig. 22 with W0* (Section 3.8) is now a judged line of `zero_temperature.py` (13 of 13
+     temperatures): gate G23 showed that no line of the exit test guarded that statement.
+   - *Supercells.* The lowest energy of a k x k supercell is 2 k^2, not 2: 8, 18 and 8 on the
+     304-, 684- and 796-tile cells (each closed ribbon keeps its own net mismatch). Where
+     this record says "the lowest energy is 2" it speaks of the 76-tile cell; that holds for
+     the seven cells with coprime (P, Q). No number of part 4 depends on it. Flips do not reach every tiling of the
+     11-tile cell's supercells (a ribbon order is conserved where two ribbon families never
+     cross); the supercells of this record have every orientation and are not affected.
+   - *Two addendum lines* (six-cell against five-cell slope at beta 3 and 3.5) would turn
+     from fail to pass with the scaled errors, only because those fits are poor (chi-square
+     287 and 78 on 4). They stay as recorded: failed.

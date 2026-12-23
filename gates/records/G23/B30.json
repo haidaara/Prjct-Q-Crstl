@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m6/test_annealing.py::test_kaplan_meier_keeps_unfinished_runs",
+  "message": "assert [np.float64(1....float64(5.0)] == [1, 3, 5]\n  \n  At index 1 diff: np.float64(2.0) != 3\n  Left contains 2 more items, first extra item: np.float64(4.0)\n  Use -v to get more diff",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 27
+ }
+}

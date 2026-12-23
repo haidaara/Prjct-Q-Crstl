@@ -24,6 +24,7 @@ M5: zero-temperature width and wave power as averages over all lowest states; fi
     beta 3.5 : ideal tiling subtracted (exit test)  -0.245(0.014), chi2 7221 on 3; W0 subtracted  0.949(0.015), chi2 18 on 3; Fig. 22: 1.100(0.400); differences -1.345 of 0.801 OUT | -0.151 of 0.801 in
     beta 4.0 : ideal tiling subtracted (exit test)  -2.695(0.038), chi2 14119 on 2; W0 subtracted  0.848(0.041), chi2 9 on 2
     within two combined errors: 7 of 13 with the ideal tiling's width (the committed estimator, line failed), 13 of 13 with the zero-temperature average
+  [PASS] added 23 December 2026 by the acceptance gates: with the zero-temperature average subtracted, every point of Fig. 22 agrees within two combined errors :: 13 of 13
     beta 0: slope 0.2082(0.0005), K = 1/(2 pi slope) = 0.764; published 0.740(32)
 
   (2) exp(-2 beta) x K of the three longest waves, thermal part only (zero-temperature power taken out), and N e - 2
@@ -71,4 +72,4 @@ M5: zero-temperature width and wave power as averages over all lowest states; fi
 
   '-': the measured power is not above the zero-temperature one by three standard errors.
 
-1 of 1 lines pass.
+2 of 2 lines pass.

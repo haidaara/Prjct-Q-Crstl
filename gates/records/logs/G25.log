@@ -1,0 +1,358 @@
+entries repeated with four times the sets: ['m2', 'odd', 'rates', 'survival', 'tools']
+[pass] A m2 K: 1000 sets: mean pull -0.020 (z -0.64), pull width 2.079; covers 0.472 of 0.683 (p 2.45e-43)
+[FAIL] B m2 K: 1000 sets: mean pull -0.020 (z -0.64), pull width 2.079; covers 0.472 of 0.683 (p 2.45e-43); REPEAT 4000 sets: mean pull -0.013 (z -0.82), pull width 1.967; covers 0.468 of 0.683 (p 2.51e-174)
+  finding S1: G25 B m2 K: 4000 sets: mean pull -0.013 (z -0.82), pull width 1.967; covers 0.468 of 0.683 (p 2.51e-174) (for the gates thread to weigh)
+[pass] A m2 K of one wave: 1000 sets: mean pull -0.054 (z -1.72), pull width 1.725; covers 0.637 of 0.683 (p 0.00111)
+[pass] B m2 K of one wave: 1000 sets: mean pull -0.054 (z -1.72), pull width 1.725; covers 0.637 of 0.683 (p 0.00111)
+[pass] A m2 slope: 1000 sets: mean pull +0.009 (z +0.29), pull width 2.081; covers 0.472 of 0.683 (p 2.45e-43)
+[FAIL] B m2 slope: 1000 sets: mean pull +0.009 (z +0.29), pull width 2.081; covers 0.472 of 0.683 (p 2.45e-43); REPEAT 4000 sets: mean pull +0.002 (z +0.15), pull width 1.967; covers 0.467 of 0.683 (p 1.69e-175)
+  finding S1: G25 B m2 slope: 4000 sets: mean pull +0.002 (z +0.15), pull width 1.967; covers 0.467 of 0.683 (p 1.69e-175) (for the gates thread to weigh)
+[pass] A m5 K thermal beta 2.0: 1000 sets: mean pull +0.006 (z +0.18), pull width 1.019; covers 0.663 of 0.683 (p 0.093)
+[pass] B m5 K thermal beta 2.0: 1000 sets: mean pull +0.006 (z +0.18), pull width 1.019; covers 0.663 of 0.683 (p 0.093)
+[pass] A m5 K thermal beta 3.0: 1000 sets: mean pull -0.011 (z -0.35), pull width 0.961; covers 0.699 of 0.683 (p 0.869)
+[pass] B m5 K thermal beta 3.0: 1000 sets: mean pull -0.011 (z -0.35), pull width 0.961; covers 0.699 of 0.683 (p 0.869)
+[pass] A m5 K thermal beta 3.5: 1000 sets: mean pull +0.002 (z +0.06), pull width 0.989; covers 0.677 of 0.683 (p 0.353)
+[pass] B m5 K thermal beta 3.5: 1000 sets: mean pull +0.002 (z +0.06), pull width 0.989; covers 0.677 of 0.683 (p 0.353)
+[pass] A m5 entropy 29: 1000 sets: mean pull -0.026 (z -0.83), pull width 0.987; covers 0.682 of 0.683 (p 0.485)
+[pass] B m5 entropy 29: 1000 sets: mean pull -0.026 (z -0.83), pull width 0.987; covers 0.682 of 0.683 (p 0.485)
+[pass] A m5 inner rings: 1000 sets: mean pull +0.040 (z +1.27), pull width 1.006; covers 0.679 of 0.683 (p 0.404)
+[pass] B m5 inner rings: 1000 sets: mean pull +0.040 (z +1.27), pull width 1.006; covers 0.679 of 0.683 (p 0.404)
+[pass] A m5 slope W0 beta 0.0: 1000 sets: mean pull +0.042 (z +1.31), pull width 0.997; covers 0.695 of 0.683 (p 0.802)
+[pass] B m5 slope W0 beta 0.0: 1000 sets: mean pull +0.042 (z +1.31), pull width 0.997; covers 0.695 of 0.683 (p 0.802)
+[pass] A m5 slope W0 beta 0.25: 1000 sets: mean pull +0.009 (z +0.29), pull width 1.001; covers 0.680 of 0.683 (p 0.431)
+[pass] B m5 slope W0 beta 0.25: 1000 sets: mean pull +0.009 (z +0.29), pull width 1.001; covers 0.680 of 0.683 (p 0.431)
+[pass] A m5 slope W0 beta 0.5: 1000 sets: mean pull -0.025 (z -0.80), pull width 0.987; covers 0.686 of 0.683 (p 0.592)
+[pass] B m5 slope W0 beta 0.5: 1000 sets: mean pull -0.025 (z -0.80), pull width 0.987; covers 0.686 of 0.683 (p 0.592)
+[pass] A m5 slope W0 beta 0.75: 1000 sets: mean pull +0.040 (z +1.27), pull width 1.010; covers 0.692 of 0.683 (p 0.74)
+[pass] B m5 slope W0 beta 0.75: 1000 sets: mean pull +0.040 (z +1.27), pull width 1.010; covers 0.692 of 0.683 (p 0.74)
+[pass] A m5 slope W0 beta 1.0: 1000 sets: mean pull -0.005 (z -0.17), pull width 1.015; covers 0.677 of 0.683 (p 0.353)
+[pass] B m5 slope W0 beta 1.0: 1000 sets: mean pull -0.005 (z -0.17), pull width 1.015; covers 0.677 of 0.683 (p 0.353)
+[pass] A m5 slope W0 beta 1.25: 1000 sets: mean pull +0.027 (z +0.84), pull width 0.992; covers 0.688 of 0.683 (p 0.644)
+[pass] B m5 slope W0 beta 1.25: 1000 sets: mean pull +0.027 (z +0.84), pull width 0.992; covers 0.688 of 0.683 (p 0.644)
+[pass] A m5 slope W0 beta 1.5: 1000 sets: mean pull -0.058 (z -1.84), pull width 0.976; covers 0.708 of 0.683 (p 0.959)
+[pass] B m5 slope W0 beta 1.5: 1000 sets: mean pull -0.058 (z -1.84), pull width 0.976; covers 0.708 of 0.683 (p 0.959)
+[pass] A m5 slope W0 beta 1.75: 1000 sets: mean pull -0.015 (z -0.49), pull width 1.036; covers 0.665 of 0.683 (p 0.117)
+[pass] B m5 slope W0 beta 1.75: 1000 sets: mean pull -0.015 (z -0.49), pull width 1.036; covers 0.665 of 0.683 (p 0.117)
+[pass] A m5 slope W0 beta 2.0: 1000 sets: mean pull -0.037 (z -1.16), pull width 0.967; covers 0.710 of 0.683 (p 0.97)
+[pass] B m5 slope W0 beta 2.0: 1000 sets: mean pull -0.037 (z -1.16), pull width 0.967; covers 0.710 of 0.683 (p 0.97)
+[pass] A m5 slope W0 beta 2.25: 1000 sets: mean pull +0.012 (z +0.37), pull width 0.978; covers 0.698 of 0.683 (p 0.854)
+[pass] B m5 slope W0 beta 2.25: 1000 sets: mean pull +0.012 (z +0.37), pull width 0.978; covers 0.698 of 0.683 (p 0.854)
+[pass] A m5 slope W0 beta 2.5: 1000 sets: mean pull +0.019 (z +0.59), pull width 1.022; covers 0.676 of 0.683 (p 0.328)
+[pass] B m5 slope W0 beta 2.5: 1000 sets: mean pull +0.019 (z +0.59), pull width 1.022; covers 0.676 of 0.683 (p 0.328)
+[pass] A m5 slope W0 beta 3.0: 1000 sets: mean pull -0.005 (z -0.17), pull width 0.961; covers 0.706 of 0.683 (p 0.946)
+[pass] B m5 slope W0 beta 3.0: 1000 sets: mean pull -0.005 (z -0.17), pull width 0.961; covers 0.706 of 0.683 (p 0.946)
+[pass] A m5 slope W0 beta 3.5: 1000 sets: mean pull -0.021 (z -0.65), pull width 0.980; covers 0.702 of 0.683 (p 0.908)
+[pass] B m5 slope W0 beta 3.5: 1000 sets: mean pull -0.021 (z -0.65), pull width 0.980; covers 0.702 of 0.683 (p 0.908)
+[pass] A m5 slope W0 three largest beta 2.5: 1000 sets: mean pull -0.002 (z -0.08), pull width 0.967; covers 0.713 of 0.683 (p 0.982)
+[pass] B m5 slope W0 three largest beta 2.5: 1000 sets: mean pull -0.002 (z -0.08), pull width 0.967; covers 0.713 of 0.683 (p 0.982)
+[pass] A m5 slope W0 three largest beta 3.0: 1000 sets: mean pull -0.064 (z -2.02), pull width 1.007; covers 0.676 of 0.683 (p 0.328)
+[pass] B m5 slope W0 three largest beta 3.0: 1000 sets: mean pull -0.064 (z -2.02), pull width 1.007; covers 0.676 of 0.683 (p 0.328)
+[pass] A m5 slope W0 three largest beta 3.5: 1000 sets: mean pull +0.018 (z +0.56), pull width 1.019; covers 0.664 of 0.683 (p 0.105)
+[pass] B m5 slope W0 three largest beta 3.5: 1000 sets: mean pull +0.018 (z +0.56), pull width 1.019; covers 0.664 of 0.683 (p 0.105)
+[pass] A m5 point K of a wave: 1000 sets: mean pull -0.002 (z -0.06), pull width 0.924; covers 0.725 of 0.683 (p 0.998)
+[pass] B m5 point K of a wave: 1000 sets: mean pull -0.002 (z -0.06), pull width 0.924; covers 0.725 of 0.683 (p 0.998)
+[pass] A m5 point W2: 1000 sets: mean pull -0.038 (z -1.20), pull width 0.942; covers 0.723 of 0.683 (p 0.997)
+[pass] B m5 point W2: 1000 sets: mean pull -0.038 (z -1.20), pull width 0.942; covers 0.723 of 0.683 (p 0.997)
+[pass] A m5 point c: 1000 sets: mean pull -0.055 (z -1.75), pull width 0.979; covers 0.706 of 0.683 (p 0.946)
+[pass] B m5 point c: 1000 sets: mean pull -0.055 (z -1.75), pull width 0.979; covers 0.706 of 0.683 (p 0.946)
+[pass] A m5 point e: 1000 sets: mean pull +0.021 (z +0.67), pull width 0.925; covers 0.729 of 0.683 (p 0.999)
+[pass] B m5 point e: 1000 sets: mean pull +0.021 (z +0.67), pull width 0.925; covers 0.729 of 0.683 (p 0.999)
+[pass] A m5 point index: 948 sets: mean pull -0.059 (z -1.81), pull width 0.946; covers 0.694 of 0.683 (p 0.779)
+[pass] B m5 point index: 948 sets: mean pull -0.059 (z -1.81), pull width 0.946; covers 0.694 of 0.683 (p 0.779)
+[pass] A m5 K at beta 0: 1000 sets: mean pull +0.011 (z +0.35), pull width 0.972; covers 0.690 of 0.683 (p 0.694)
+[pass] B m5 K at beta 0: 1000 sets: mean pull +0.011 (z +0.35), pull width 0.972; covers 0.690 of 0.683 (p 0.694)
+[pass] A m5 common slope: 1000 sets: mean pull +0.039 (z +1.24), pull width 1.029; covers 0.663 of 0.683 (p 0.093)
+[pass] B m5 common slope: 1000 sets: mean pull +0.039 (z +1.24), pull width 1.029; covers 0.663 of 0.683 (p 0.093)
+[pass] A m5 e(inf) beta 0.0: 1000 sets: mean pull +0.048 (z +1.53), pull width 1.067; covers 0.645 of 0.683 (p 0.00574)
+[pass] B m5 e(inf) beta 0.0: 1000 sets: mean pull +0.048 (z +1.53), pull width 1.067; covers 0.645 of 0.683 (p 0.00574)
+[pass] A m5 e(inf) beta 0.25: 1000 sets: mean pull +0.012 (z +0.39), pull width 1.031; covers 0.648 of 0.683 (p 0.00997)
+[pass] B m5 e(inf) beta 0.25: 1000 sets: mean pull +0.012 (z +0.39), pull width 1.031; covers 0.648 of 0.683 (p 0.00997)
+[pass] A m5 e(inf) beta 0.5: 1000 sets: mean pull -0.021 (z -0.67), pull width 0.962; covers 0.696 of 0.683 (p 0.82)
+[pass] B m5 e(inf) beta 0.5: 1000 sets: mean pull -0.021 (z -0.67), pull width 0.962; covers 0.696 of 0.683 (p 0.82)
+[pass] A m5 e(inf) beta 0.75: 1000 sets: mean pull +0.027 (z +0.85), pull width 0.977; covers 0.710 of 0.683 (p 0.97)
+[pass] B m5 e(inf) beta 0.75: 1000 sets: mean pull +0.027 (z +0.85), pull width 0.977; covers 0.710 of 0.683 (p 0.97)
+[pass] A m5 e(inf) beta 1.0: 1000 sets: mean pull +0.027 (z +0.86), pull width 1.027; covers 0.672 of 0.683 (p 0.237)
+[pass] B m5 e(inf) beta 1.0: 1000 sets: mean pull +0.027 (z +0.86), pull width 1.027; covers 0.672 of 0.683 (p 0.237)
+[pass] A m5 e(inf) beta 1.25: 1000 sets: mean pull -0.026 (z -0.81), pull width 0.965; covers 0.705 of 0.683 (p 0.938)
+[pass] B m5 e(inf) beta 1.25: 1000 sets: mean pull -0.026 (z -0.81), pull width 0.965; covers 0.705 of 0.683 (p 0.938)
+[pass] A m5 e(inf) beta 1.5: 1000 sets: mean pull +0.036 (z +1.13), pull width 0.999; covers 0.682 of 0.683 (p 0.485)
+[pass] B m5 e(inf) beta 1.5: 1000 sets: mean pull +0.036 (z +1.13), pull width 0.999; covers 0.682 of 0.683 (p 0.485)
+[pass] A m5 e(inf) beta 1.75: 1000 sets: mean pull -0.005 (z -0.15), pull width 0.988; covers 0.685 of 0.683 (p 0.566)
+[pass] B m5 e(inf) beta 1.75: 1000 sets: mean pull -0.005 (z -0.15), pull width 0.988; covers 0.685 of 0.683 (p 0.566)
+[pass] A m5 e(inf) beta 2.0: 1000 sets: mean pull +0.058 (z +1.83), pull width 1.002; covers 0.701 of 0.683 (p 0.896)
+[pass] B m5 e(inf) beta 2.0: 1000 sets: mean pull +0.058 (z +1.83), pull width 1.002; covers 0.701 of 0.683 (p 0.896)
+[pass] A m5 e(inf) beta 2.25: 1000 sets: mean pull -0.032 (z -1.02), pull width 0.995; covers 0.683 of 0.683 (p 0.512)
+[pass] B m5 e(inf) beta 2.25: 1000 sets: mean pull -0.032 (z -1.02), pull width 0.995; covers 0.683 of 0.683 (p 0.512)
+[pass] A m5 e(inf) beta 2.5: 1000 sets: mean pull +0.011 (z +0.34), pull width 1.017; covers 0.673 of 0.683 (p 0.258)
+[pass] B m5 e(inf) beta 2.5: 1000 sets: mean pull +0.011 (z +0.34), pull width 1.017; covers 0.673 of 0.683 (p 0.258)
+[pass] A m5 e(inf) beta 3.0: 1000 sets: mean pull -0.027 (z -0.84), pull width 1.033; covers 0.674 of 0.683 (p 0.281)
+[pass] B m5 e(inf) beta 3.0: 1000 sets: mean pull -0.027 (z -0.84), pull width 1.033; covers 0.674 of 0.683 (p 0.281)
+[pass] A m5 e(inf) beta 3.5: 1000 sets: mean pull -0.044 (z -1.38), pull width 0.967; covers 0.706 of 0.683 (p 0.946)
+[pass] B m5 e(inf) beta 3.5: 1000 sets: mean pull -0.044 (z -1.38), pull width 0.967; covers 0.706 of 0.683 (p 0.946)
+[pass] A m5 e(inf) beta 4.0: 1000 sets: mean pull -0.016 (z -0.51), pull width 1.021; covers 0.667 of 0.683 (p 0.146)
+[pass] B m5 e(inf) beta 4.0: 1000 sets: mean pull -0.016 (z -0.51), pull width 1.021; covers 0.667 of 0.683 (p 0.146)
+[pass] A m5 entropy: 1000 sets: mean pull -0.005 (z -0.14), pull width 0.988; covers 0.693 of 0.683 (p 0.762)
+[pass] B m5 entropy: 1000 sets: mean pull -0.005 (z -0.14), pull width 0.988; covers 0.693 of 0.683 (p 0.762)
+[pass] A m5 slope ideal beta 0.0: 1000 sets: mean pull -0.013 (z -0.41), pull width 0.972; covers 0.690 of 0.683 (p 0.694)
+[pass] B m5 slope ideal beta 0.0: 1000 sets: mean pull -0.013 (z -0.41), pull width 0.972; covers 0.690 of 0.683 (p 0.694)
+[pass] A m5 slope ideal beta 0.25: 1000 sets: mean pull -0.053 (z -1.67), pull width 0.998; covers 0.699 of 0.683 (p 0.869)
+[pass] B m5 slope ideal beta 0.25: 1000 sets: mean pull -0.053 (z -1.67), pull width 0.998; covers 0.699 of 0.683 (p 0.869)
+[pass] A m5 slope ideal beta 0.5: 1000 sets: mean pull -0.034 (z -1.09), pull width 1.030; covers 0.668 of 0.683 (p 0.162)
+[pass] B m5 slope ideal beta 0.5: 1000 sets: mean pull -0.034 (z -1.09), pull width 1.030; covers 0.668 of 0.683 (p 0.162)
+[pass] A m5 slope ideal beta 0.75: 1000 sets: mean pull -0.006 (z -0.20), pull width 0.997; covers 0.668 of 0.683 (p 0.162)
+[pass] B m5 slope ideal beta 0.75: 1000 sets: mean pull -0.006 (z -0.20), pull width 0.997; covers 0.668 of 0.683 (p 0.162)
+[pass] A m5 slope ideal beta 1.0: 1000 sets: mean pull -0.024 (z -0.77), pull width 0.995; covers 0.689 of 0.683 (p 0.669)
+[pass] B m5 slope ideal beta 1.0: 1000 sets: mean pull -0.024 (z -0.77), pull width 0.995; covers 0.689 of 0.683 (p 0.669)
+[pass] A m5 slope ideal beta 1.25: 1000 sets: mean pull -0.015 (z -0.47), pull width 1.003; covers 0.675 of 0.683 (p 0.304)
+[pass] B m5 slope ideal beta 1.25: 1000 sets: mean pull -0.015 (z -0.47), pull width 1.003; covers 0.675 of 0.683 (p 0.304)
+[pass] A m5 slope ideal beta 1.5: 1000 sets: mean pull +0.062 (z +1.95), pull width 0.988; covers 0.704 of 0.683 (p 0.929)
+[pass] B m5 slope ideal beta 1.5: 1000 sets: mean pull +0.062 (z +1.95), pull width 0.988; covers 0.704 of 0.683 (p 0.929)
+[pass] A m5 slope ideal beta 1.75: 1000 sets: mean pull -0.056 (z -1.76), pull width 1.001; covers 0.657 of 0.683 (p 0.0422)
+[pass] B m5 slope ideal beta 1.75: 1000 sets: mean pull -0.056 (z -1.76), pull width 1.001; covers 0.657 of 0.683 (p 0.0422)
+[pass] A m5 slope ideal beta 2.0: 1000 sets: mean pull +0.007 (z +0.22), pull width 0.979; covers 0.694 of 0.683 (p 0.782)
+[pass] B m5 slope ideal beta 2.0: 1000 sets: mean pull +0.007 (z +0.22), pull width 0.979; covers 0.694 of 0.683 (p 0.782)
+[pass] A m5 slope ideal beta 2.25: 1000 sets: mean pull +0.012 (z +0.39), pull width 1.005; covers 0.667 of 0.683 (p 0.146)
+[pass] B m5 slope ideal beta 2.25: 1000 sets: mean pull +0.012 (z +0.39), pull width 1.005; covers 0.667 of 0.683 (p 0.146)
+[pass] A m5 slope ideal beta 2.5: 1000 sets: mean pull +0.024 (z +0.76), pull width 1.019; covers 0.684 of 0.683 (p 0.539)
+[pass] B m5 slope ideal beta 2.5: 1000 sets: mean pull +0.024 (z +0.76), pull width 1.019; covers 0.684 of 0.683 (p 0.539)
+[pass] A m5 slope ideal beta 3.0: 1000 sets: mean pull -0.071 (z -2.26), pull width 1.006; covers 0.685 of 0.683 (p 0.566)
+[pass] B m5 slope ideal beta 3.0: 1000 sets: mean pull -0.071 (z -2.26), pull width 1.006; covers 0.685 of 0.683 (p 0.566)
+[pass] A m5 slope ideal beta 3.5: 1000 sets: mean pull -0.074 (z -2.33), pull width 0.998; covers 0.688 of 0.683 (p 0.644)
+[pass] B m5 slope ideal beta 3.5: 1000 sets: mean pull -0.074 (z -2.33), pull width 0.998; covers 0.688 of 0.683 (p 0.644)
+[pass] A m5 slope ideal beta 4.0: 1000 sets: mean pull +0.026 (z +0.83), pull width 0.980; covers 0.685 of 0.683 (p 0.566)
+[pass] B m5 slope ideal beta 4.0: 1000 sets: mean pull +0.026 (z +0.83), pull width 0.980; covers 0.685 of 0.683 (p 0.566)
+[pass] A m5 three cells: 1000 sets: mean pull +0.011 (z +0.34), pull width 1.022; covers 0.678 of 0.683 (p 0.378)
+[pass] B m5 three cells: 1000 sets: mean pull +0.011 (z +0.34), pull width 1.022; covers 0.678 of 0.683 (p 0.378)
+[pass] A m5 zero strain: 1000 sets: mean pull -0.021 (z -0.67), pull width 1.092; covers 0.656 of 0.683 (p 0.0366)
+[pass] B m5 zero strain: 1000 sets: mean pull -0.021 (z -0.67), pull width 1.092; covers 0.656 of 0.683 (p 0.0366)
+[pass] A m6 exponent of moves: 1000 sets: mean pull -0.088 (z -2.79), pull width 0.948; covers 0.722 of 0.683 (p 0.997)
+[pass] B m6 exponent of moves: 1000 sets: mean pull -0.088 (z -2.79), pull width 0.948; covers 0.722 of 0.683 (p 0.997)
+[pass] A m6 exponent of sweeps: 1000 sets: mean pull +0.034 (z +1.07), pull width 1.017; covers 0.680 of 0.683 (p 0.431)
+[pass] B m6 exponent of sweeps: 1000 sets: mean pull +0.034 (z +1.07), pull width 1.017; covers 0.680 of 0.683 (p 0.431)
+[pass] A m6 slope of ln(odd time): 1000 sets: mean pull -0.042 (z -1.32), pull width 0.977; covers 0.683 of 0.683 (p 0.512)
+[pass] B m6 slope of ln(odd time): 1000 sets: mean pull -0.042 (z -1.32), pull width 0.977; covers 0.683 of 0.683 (p 0.512)
+[FAIL] A m6 odd time beta 3.0: 1000 sets: mean pull +0.160 (z +5.07), pull width 1.074; covers 0.655 of 0.683 (p 0.0315); REPEAT 4000 sets: mean pull +0.179 (z +11.34), pull width 1.054; covers 0.661 of 0.683 (p 0.00192)
+  finding S1: G25 A m6 odd time beta 3.0: 4000 sets: mean pull +0.179 (z +11.34), pull width 1.054; covers 0.661 of 0.683 (p 0.00192) (for the gates thread to weigh)
+[pass] B m6 odd time beta 3.0: 1000 sets: mean pull +0.160 (z +5.07), pull width 1.074; covers 0.655 of 0.683 (p 0.0315)
+[FAIL] A m6 odd time beta 3.5: 1000 sets: mean pull +0.181 (z +5.73), pull width 1.034; covers 0.676 of 0.683 (p 0.328); REPEAT 4000 sets: mean pull +0.155 (z +9.77), pull width 1.048; covers 0.666 of 0.683 (p 0.0112)
+  finding S1: G25 A m6 odd time beta 3.5: 4000 sets: mean pull +0.155 (z +9.77), pull width 1.048; covers 0.666 of 0.683 (p 0.0112) (for the gates thread to weigh)
+[pass] B m6 odd time beta 3.5: 1000 sets: mean pull +0.181 (z +5.73), pull width 1.034; covers 0.676 of 0.683 (p 0.328)
+[FAIL] A m6 odd time beta 4.0: 1000 sets: mean pull +0.240 (z +7.60), pull width 1.036; covers 0.649 of 0.683 (p 0.0119); REPEAT 4000 sets: mean pull +0.213 (z +13.50), pull width 1.046; covers 0.649 of 0.683 (p 2.92e-06)
+  finding S1: G25 A m6 odd time beta 4.0: 4000 sets: mean pull +0.213 (z +13.50), pull width 1.046; covers 0.649 of 0.683 (p 2.92e-06) (for the gates thread to weigh)
+[pass] B m6 odd time beta 4.0: 1000 sets: mean pull +0.240 (z +7.60), pull width 1.036; covers 0.649 of 0.683 (p 0.0119)
+[pass] A m7 like for like pin_m beta 2.0: 1000 sets: mean pull -0.047 (z -1.49), pull width 1.032; covers 0.675 of 0.683 (p 0.304)
+[pass] B m7 like for like pin_m beta 2.0: 1000 sets: mean pull -0.047 (z -1.49), pull width 1.032; covers 0.675 of 0.683 (p 0.304)
+[pass] A m7 like for like pin_m beta 3.0: 1000 sets: mean pull +0.019 (z +0.61), pull width 0.990; covers 0.696 of 0.683 (p 0.82)
+[pass] B m7 like for like pin_m beta 3.0: 1000 sets: mean pull +0.019 (z +0.61), pull width 0.990; covers 0.696 of 0.683 (p 0.82)
+[pass] A m7 like for like pin_m beta 4.0: 1000 sets: mean pull -0.064 (z -2.01), pull width 1.014; covers 0.659 of 0.683 (p 0.0558)
+[pass] B m7 like for like pin_m beta 4.0: 1000 sets: mean pull -0.064 (z -2.01), pull width 1.014; covers 0.659 of 0.683 (p 0.0558)
+[pass] A m7 like for like pore_m beta 2.0: 1000 sets: mean pull -0.002 (z -0.05), pull width 0.988; covers 0.684 of 0.683 (p 0.539)
+[pass] B m7 like for like pore_m beta 2.0: 1000 sets: mean pull -0.002 (z -0.05), pull width 0.988; covers 0.684 of 0.683 (p 0.539)
+[pass] A m7 like for like pore_m beta 3.0: 1000 sets: mean pull -0.021 (z -0.67), pull width 1.006; covers 0.677 of 0.683 (p 0.353)
+[pass] B m7 like for like pore_m beta 3.0: 1000 sets: mean pull -0.021 (z -0.67), pull width 1.006; covers 0.677 of 0.683 (p 0.353)
+[FAIL] A m7 like for like pore_m beta 4.0: 1000 sets: mean pull +0.114 (z +3.62), pull width 1.021; covers 0.674 of 0.683 (p 0.281); REPEAT 4000 sets: mean pull +0.163 (z +10.31), pull width 1.009; covers 0.681 of 0.683 (p 0.412)
+  finding S1: G25 A m7 like for like pore_m beta 4.0: 4000 sets: mean pull +0.163 (z +10.31), pull width 1.009; covers 0.681 of 0.683 (p 0.412) (for the gates thread to weigh)
+[pass] B m7 like for like pore_m beta 4.0: 1000 sets: mean pull +0.114 (z +3.62), pull width 1.021; covers 0.674 of 0.683 (p 0.281)
+[pass] A run mean, healing sweeps of 76 tiles: 1000 sets: mean pull -0.057 (z -1.81), pull width 1.037; covers 0.666 of 0.683 (p 0.131)
+[pass] B run mean, healing sweeps of 76 tiles: 1000 sets: mean pull -0.057 (z -1.81), pull width 1.037; covers 0.666 of 0.683 (p 0.131)
+[FAIL] A run mean, mismatches left 199 tiles fast cooling: 1000 sets: mean pull -0.182 (z -5.76), pull width 1.155; covers 0.674 of 0.683 (p 0.281); REPEAT 4000 sets: mean pull -0.229 (z -14.49), pull width 1.218; covers 0.683 of 0.683 (p 0.533)
+  finding S1: G25 A run mean, mismatches left 199 tiles fast cooling: 4000 sets: mean pull -0.229 (z -14.49), pull width 1.218; covers 0.683 of 0.683 (p 0.533) (for the gates thread to weigh)
+[pass] B run mean, mismatches left 199 tiles fast cooling: 1000 sets: mean pull -0.182 (z -5.76), pull width 1.155; covers 0.674 of 0.683 (p 0.281)
+[pass] A run mean, mismatches left 521 tiles fast cooling: 1000 sets: mean pull -0.053 (z -1.67), pull width 1.011; covers 0.674 of 0.683 (p 0.281)
+[pass] B run mean, mismatches left 521 tiles fast cooling: 1000 sets: mean pull -0.053 (z -1.67), pull width 1.011; covers 0.674 of 0.683 (p 0.281)
+[FAIL] A run mean, mismatches left M7 damage pin_m: 1000 sets: mean pull -0.269 (z -8.42), pull width 1.177; covers 0.636 of 0.683 (p 0.000885); REPEAT 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06)
+  finding S1: G25 A run mean, mismatches left M7 damage pin_m: 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06) (for the gates thread to weigh)
+[FAIL] B run mean, mismatches left M7 damage pin_m: 1000 sets: mean pull -0.269 (z -8.42), pull width 1.177; covers 0.636 of 0.683 (p 0.000885); REPEAT 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06)
+  finding S1: G25 B run mean, mismatches left M7 damage pin_m: 4000 sets: mean pull -0.257 (z -16.11), pull width 1.138; covers 0.649 of 0.683 (p 2.13e-06) (for the gates thread to weigh)
+[pass] A wilson 199 tiles stuck: 1000 sets: mean pull +0.004 (z +0.11), pull width 0.977; covers 0.954 of 0.95 (p 0.739)
+[pass] B wilson 199 tiles stuck: 1000 sets: mean pull +0.004 (z +0.11), pull width 0.977; covers 0.954 of 0.95 (p 0.739)
+[FAIL] A wilson 3,571 tiles fast cooling: 1000 sets: mean pull -0.249 (z -7.88), pull width 1.083; covers 0.941 of 0.95 (p 0.111); REPEAT 4000 sets: mean pull -0.237 (z -14.99), pull width 1.116; covers 0.933 of 0.95 (p 1.05e-06)
+  finding S1: G25 A wilson 3,571 tiles fast cooling: 4000 sets: mean pull -0.237 (z -14.99), pull width 1.116; covers 0.933 of 0.95 (p 1.05e-06) (for the gates thread to weigh)
+[pass] B wilson 3,571 tiles fast cooling: 1000 sets: mean pull -0.249 (z -7.88), pull width 1.083; covers 0.941 of 0.95 (p 0.111)
+[pass] A wilson 521 tiles fast cooling: 1000 sets: mean pull -0.008 (z -0.26), pull width 0.979; covers 0.952 of 0.95 (p 0.634)
+[pass] B wilson 521 tiles fast cooling: 1000 sets: mean pull -0.008 (z -0.26), pull width 0.979; covers 0.952 of 0.95 (p 0.634)
+[FAIL] A wilson 76 tiles beta 4: 1000 sets: mean pull +0.139 (z +4.39), pull width 1.012; covers 0.956 of 0.95 (p 0.827); REPEAT 4000 sets: mean pull +0.117 (z +7.42), pull width 1.057; covers 0.947 of 0.95 (p 0.201)
+  finding S1: G25 A wilson 76 tiles beta 4: 4000 sets: mean pull +0.117 (z +7.42), pull width 1.057; covers 0.947 of 0.95 (p 0.201) (for the gates thread to weigh)
+[pass] B wilson 76 tiles beta 4: 1000 sets: mean pull +0.139 (z +4.39), pull width 1.012; covers 0.956 of 0.95 (p 0.827)
+[FAIL] A wilson M7 damage pore_m: 1000 sets: mean pull +0.166 (z +5.25), pull width 1.070; covers 0.946 of 0.95 (p 0.3); REPEAT 4000 sets: mean pull +0.219 (z +13.83), pull width 1.064; covers 0.952 of 0.95 (p 0.729)
+  finding S1: G25 A wilson M7 damage pore_m: 4000 sets: mean pull +0.219 (z +13.83), pull width 1.064; covers 0.952 of 0.95 (p 0.729) (for the gates thread to weigh)
+[pass] B wilson M7 damage pore_m: 1000 sets: mean pull +0.166 (z +5.25), pull width 1.070; covers 0.946 of 0.95 (p 0.3)
+[pass] A kaplan_meier at the median: 1000 sets: mean pull +0.058 (z +1.84), pull width 1.016
+[FAIL] A m6 trap time 199 tiles beta 4.0: 1000 sets: mean pull -0.161 (z -5.08), pull width 1.040; covers 0.683 of 0.683 (p 0.512); REPEAT 4000 sets: mean pull -0.173 (z -10.94), pull width 1.071; covers 0.680 of 0.683 (p 0.335)
+  finding S1: G25 A m6 trap time 199 tiles beta 4.0: 4000 sets: mean pull -0.173 (z -10.94), pull width 1.071; covers 0.680 of 0.683 (p 0.335) (for the gates thread to weigh)
+[pass] B m6 trap time 199 tiles beta 4.0: 1000 sets: mean pull -0.161 (z -5.08), pull width 1.040; covers 0.683 of 0.683 (p 0.512)
+[FAIL] A m6 trap time 199 tiles beta 5.0: 1000 sets: mean pull -0.200 (z -6.31), pull width 1.093; covers 0.707 of 0.683 (p 0.953); REPEAT 4000 sets: mean pull -0.211 (z -13.36), pull width 1.081; covers 0.695 of 0.683 (p 0.947)
+  finding S1: G25 A m6 trap time 199 tiles beta 5.0: 4000 sets: mean pull -0.211 (z -13.36), pull width 1.081; covers 0.695 of 0.683 (p 0.947) (for the gates thread to weigh)
+[pass] B m6 trap time 199 tiles beta 5.0: 1000 sets: mean pull -0.200 (z -6.31), pull width 1.093; covers 0.707 of 0.683 (p 0.953)
+[pass] A m6 trap time 76 tiles beta 4.0: 1000 sets: mean pull -0.093 (z -2.94), pull width 1.019; covers 0.702 of 0.683 (p 0.908)
+[pass] B m6 trap time 76 tiles beta 4.0: 1000 sets: mean pull -0.093 (z -2.94), pull width 1.019; covers 0.702 of 0.683 (p 0.908)
+[FAIL] A quantile M6 3571 tiles beta 3.5, q 0.5: 1000 sets: mean pull -0.146 (z -4.63), pull width 1.111; covers 0.941 of 0.95 (p 0.111); REPEAT 4000 sets: mean pull -0.135 (z -8.51), pull width 1.075; covers 0.944 of 0.95 (p 0.0531)
+  finding S1: G25 A quantile M6 3571 tiles beta 3.5, q 0.5: 4000 sets: mean pull -0.135 (z -8.51), pull width 1.075; covers 0.944 of 0.95 (p 0.0531) (for the gates thread to weigh)
+[pass] B quantile M6 3571 tiles beta 3.5, q 0.5: 1000 sets: mean pull -0.146 (z -4.63), pull width 1.111; covers 0.941 of 0.95 (p 0.111)
+[FAIL] A quantile M6 3571 tiles beta 4.0, q 0.5: 1000 sets: mean pull -0.151 (z -4.79), pull width 1.102; covers 0.947 of 0.95 (p 0.351); REPEAT 4000 sets: mean pull -0.123 (z -7.80), pull width 1.075; covers 0.948 of 0.95 (p 0.267)
+  finding S1: G25 A quantile M6 3571 tiles beta 4.0, q 0.5: 4000 sets: mean pull -0.123 (z -7.80), pull width 1.075; covers 0.948 of 0.95 (p 0.267) (for the gates thread to weigh)
+[pass] B quantile M6 3571 tiles beta 4.0, q 0.5: 1000 sets: mean pull -0.151 (z -4.79), pull width 1.102; covers 0.947 of 0.95 (p 0.351)
+[FAIL] A quantile M6 3571 tiles beta 4.0, q 0.9: 1000 sets: mean pull -0.314 (z -9.92), pull width 1.152; covers 0.928 of 0.95 (p 0.00154); REPEAT 4000 sets: mean pull -0.289 (z -18.30), pull width 1.134; covers 0.928 of 0.95 (p 1.08e-09)
+  finding S1: G25 A quantile M6 3571 tiles beta 4.0, q 0.9: 4000 sets: mean pull -0.289 (z -18.30), pull width 1.134; covers 0.928 of 0.95 (p 1.08e-09) (for the gates thread to weigh)
+[pass] B quantile M6 3571 tiles beta 4.0, q 0.9: 1000 sets: mean pull -0.314 (z -9.92), pull width 1.152; covers 0.928 of 0.95 (p 0.00154)
+[pass] A quantile M6 521 tiles beta 3.5, q 0.5: 1000 sets: mean pull -0.103 (z -3.24), pull width 1.015; covers 0.961 of 0.95 (p 0.957)
+[pass] B quantile M6 521 tiles beta 3.5, q 0.5: 1000 sets: mean pull -0.103 (z -3.24), pull width 1.015; covers 0.961 of 0.95 (p 0.957)
+[FAIL] A quantile M6 521 tiles beta 3.5, q 0.9: 1000 sets: mean pull -0.248 (z -7.84), pull width 1.106; covers 0.942 of 0.95 (p 0.139); REPEAT 4000 sets: mean pull -0.208 (z -13.17), pull width 1.103; covers 0.934 of 0.95 (p 6.93e-06)
+  finding S1: G25 A quantile M6 521 tiles beta 3.5, q 0.9: 4000 sets: mean pull -0.208 (z -13.17), pull width 1.103; covers 0.934 of 0.95 (p 6.93e-06) (for the gates thread to weigh)
+[pass] B quantile M6 521 tiles beta 3.5, q 0.9: 1000 sets: mean pull -0.248 (z -7.84), pull width 1.106; covers 0.942 of 0.95 (p 0.139)
+[pass] A quantile M6 76 tiles beta 3.0, q 0.5: 1000 sets: mean pull -0.035 (z -1.11), pull width 1.043; covers 0.951 of 0.95 (p 0.578)
+[pass] B quantile M6 76 tiles beta 3.0, q 0.5: 1000 sets: mean pull -0.035 (z -1.11), pull width 1.043; covers 0.951 of 0.95 (p 0.578)
+[FAIL] A quantile M6 76 tiles beta 3.0, q 0.9: 1000 sets: mean pull -0.234 (z -7.40), pull width 1.059; covers 0.939 of 0.95 (p 0.0671); REPEAT 4000 sets: mean pull -0.205 (z -12.99), pull width 1.107; covers 0.935 of 0.95 (p 3.01e-05)
+  finding S1: G25 A quantile M6 76 tiles beta 3.0, q 0.9: 4000 sets: mean pull -0.205 (z -12.99), pull width 1.107; covers 0.935 of 0.95 (p 3.01e-05) (for the gates thread to weigh)
+[pass] B quantile M6 76 tiles beta 3.0, q 0.9: 1000 sets: mean pull -0.234 (z -7.40), pull width 1.059; covers 0.939 of 0.95 (p 0.0671)
+[pass] A quantile M7 clean, q 0.5: 1000 sets: mean pull -0.095 (z -3.00), pull width 1.091; covers 0.945 of 0.95 (p 0.253)
+[pass] B quantile M7 clean, q 0.5: 1000 sets: mean pull -0.095 (z -3.00), pull width 1.091; covers 0.945 of 0.95 (p 0.253)
+[FAIL] A quantile, runs cut at 1.5 medians, q 0.5: 1000 sets: mean pull -0.320 (z -9.39), pull width 1.015; covers 0.943 of 0.95 (p 0.172); REPEAT 4000 sets: mean pull -0.324 (z -19.09), pull width 1.004; covers 0.950 of 0.95 (p 0.481)
+  finding S1: G25 A quantile, runs cut at 1.5 medians, q 0.5: 4000 sets: mean pull -0.324 (z -19.09), pull width 1.004; covers 0.950 of 0.95 (p 0.481) (for the gates thread to weigh)
+[pass] B quantile, runs cut at 1.5 medians, q 0.5: 1000 sets: mean pull -0.320 (z -9.39), pull width 1.015; covers 0.943 of 0.95 (p 0.172)
+[pass] A blocking, tau 20: 612 sets: mean pull -0.045 (z -1.12), pull width 1.069; covers 0.675 of 0.683 (p 0.346)
+[pass] B blocking, tau 20: 612 sets: mean pull -0.045 (z -1.12), pull width 1.069; covers 0.675 of 0.683 (p 0.346)
+[pass] A blocking, tau 4: 967 sets: mean pull +0.001 (z +0.02), pull width 0.974; covers 0.693 of 0.683 (p 0.755)
+[pass] B blocking, tau 4: 967 sets: mean pull +0.001 (z +0.02), pull width 0.974; covers 0.693 of 0.683 (p 0.755)
+[FAIL] A tau_int, tau 20: 1000 sets: mean pull -0.107 (z -3.40), pull width 0.913; covers 0.743 of 0.683 (p 1); REPEAT 4000 sets: mean pull -0.081 (z -5.10), pull width 0.897; covers 0.746 of 0.683 (p 1)
+  finding S1: G25 A tau_int, tau 20: 4000 sets: mean pull -0.081 (z -5.10), pull width 0.897; covers 0.746 of 0.683 (p 1) (for the gates thread to weigh)
+[pass] B tau_int, tau 20: 1000 sets: mean pull -0.107 (z -3.40), pull width 0.913; covers 0.743 of 0.683 (p 1)
+[pass] A tau_int, tau 4: 1000 sets: mean pull -0.092 (z -2.90), pull width 0.902; covers 0.738 of 0.683 (p 1)
+[pass] B tau_int, tau 4: 1000 sets: mean pull -0.092 (z -2.90), pull width 0.902; covers 0.738 of 0.683 (p 1)
+
+C (record only): bias in units of the quoted error when the model is broken
+  C-large        m2 K: -100357.53 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m2 slope: -5166.22 (unbroken +0.01); covers 0.000 of 0.683
+  C-small        m2 K: +0.76 (unbroken -0.02); covers 0.446 of 0.683
+  C-small        m2 slope: -0.78 (unbroken +0.01); covers 0.445 of 0.683
+  C-large        m5 slope W0 beta 0.0: -2135.19 (unbroken +0.04); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 0.25: -2357.09 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 0.5: -1428.05 (unbroken -0.03); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 0.75: -1788.59 (unbroken +0.04); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 1.0: -1249.95 (unbroken -0.01); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 1.25: -1673.34 (unbroken +0.03); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 1.5: -1004.99 (unbroken -0.06); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 1.75: -1404.91 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 2.0: -1361.26 (unbroken -0.04); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 2.25: -1207.64 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 2.5: -646.05 (unbroken +0.02); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 3.0: -561.55 (unbroken -0.01); covers 0.000 of 0.683
+  C-large        m5 slope W0 beta 3.5: -511.62 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m5 slope W0 three largest beta 2.5: -32.22 (unbroken -0.00); covers 0.000 of 0.683
+  C-large        m5 slope W0 three largest beta 3.0: -14.21 (unbroken -0.06); covers 0.000 of 0.683
+  C-large        m5 slope W0 three largest beta 3.5: -17.86 (unbroken +0.02); covers 0.000 of 0.683
+  C-small        m5 slope W0 beta 0.0: -0.69 (unbroken +0.04); covers 0.583 of 0.683
+  C-small        m5 slope W0 beta 0.25: -0.64 (unbroken +0.01); covers 0.585 of 0.683
+  C-small        m5 slope W0 beta 0.5: -0.62 (unbroken -0.03); covers 0.614 of 0.683
+  C-small        m5 slope W0 beta 0.75: -0.71 (unbroken +0.04); covers 0.596 of 0.683
+  C-small        m5 slope W0 beta 1.0: -0.73 (unbroken -0.01); covers 0.567 of 0.683
+  C-small        m5 slope W0 beta 1.25: -0.73 (unbroken +0.03); covers 0.547 of 0.683
+  C-small        m5 slope W0 beta 1.5: -0.70 (unbroken -0.06); covers 0.568 of 0.683
+  C-small        m5 slope W0 beta 1.75: -0.80 (unbroken -0.02); covers 0.556 of 0.683
+  C-small        m5 slope W0 beta 2.0: -0.72 (unbroken -0.04); covers 0.550 of 0.683
+  C-small        m5 slope W0 beta 2.25: -0.72 (unbroken +0.01); covers 0.562 of 0.683
+  C-small        m5 slope W0 beta 2.5: -0.62 (unbroken +0.02); covers 0.598 of 0.683
+  C-small        m5 slope W0 beta 3.0: -0.64 (unbroken -0.01); covers 0.588 of 0.683
+  C-small        m5 slope W0 beta 3.5: -0.68 (unbroken -0.02); covers 0.575 of 0.683
+  C-small        m5 slope W0 three largest beta 2.5: -0.07 (unbroken -0.00); covers 0.684 of 0.683
+  C-small        m5 slope W0 three largest beta 3.0: +0.01 (unbroken -0.06); covers 0.684 of 0.683
+  C-small        m5 slope W0 three largest beta 3.5: -0.03 (unbroken +0.02); covers 0.685 of 0.683
+  C-large        m5 K at beta 0: -7470.17 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 0.0: -24.30 (unbroken +0.05); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 0.25: -26.30 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 0.5: -17.90 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 0.75: -18.37 (unbroken +0.03); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 1.0: -18.71 (unbroken +0.03); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 1.25: -17.91 (unbroken -0.03); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 1.5: -18.19 (unbroken +0.04); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 1.75: -17.55 (unbroken -0.00); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 2.0: -20.63 (unbroken +0.06); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 2.25: -20.72 (unbroken -0.03); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 2.5: -26.02 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 3.0: -25.42 (unbroken -0.03); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 3.5: -36.07 (unbroken -0.04); covers 0.000 of 0.683
+  C-large        m5 e(inf) beta 4.0: -6.78 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m5 entropy: -73.20 (unbroken -0.00); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 0.0: -2135.46 (unbroken -0.01); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 0.25: -2357.69 (unbroken -0.05); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 0.5: -1428.31 (unbroken -0.03); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 0.75: -1789.29 (unbroken -0.01); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 1.0: -1250.99 (unbroken -0.02); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 1.25: -1676.64 (unbroken -0.01); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 1.5: -1006.70 (unbroken +0.06); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 1.75: -1412.14 (unbroken -0.06); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 2.0: -1374.32 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 2.25: -1225.52 (unbroken +0.01); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 2.5: -652.99 (unbroken +0.02); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 3.0: -581.78 (unbroken -0.07); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 3.5: -535.53 (unbroken -0.07); covers 0.000 of 0.683
+  C-large        m5 slope ideal beta 4.0: -71.69 (unbroken +0.03); covers 0.000 of 0.683
+  C-large        m5 three cells: -5.20 (unbroken +0.01); covers 0.000 of 0.683
+  C-small        m5 K at beta 0: +0.63 (unbroken +0.01); covers 0.606 of 0.683
+  C-small        m5 e(inf) beta 0.0: -0.37 (unbroken +0.05); covers 0.636 of 0.683
+  C-small        m5 e(inf) beta 0.25: -0.36 (unbroken +0.01); covers 0.643 of 0.683
+  C-small        m5 e(inf) beta 0.5: -0.32 (unbroken -0.02); covers 0.648 of 0.683
+  C-small        m5 e(inf) beta 0.75: -0.31 (unbroken +0.03); covers 0.670 of 0.683
+  C-small        m5 e(inf) beta 1.0: -0.45 (unbroken +0.03); covers 0.633 of 0.683
+  C-small        m5 e(inf) beta 1.25: -0.33 (unbroken -0.03); covers 0.660 of 0.683
+  C-small        m5 e(inf) beta 1.5: -0.48 (unbroken +0.04); covers 0.621 of 0.683
+  C-small        m5 e(inf) beta 1.75: -0.33 (unbroken -0.00); covers 0.672 of 0.683
+  C-small        m5 e(inf) beta 2.0: -0.28 (unbroken +0.06); covers 0.637 of 0.683
+  C-small        m5 e(inf) beta 2.25: -0.33 (unbroken -0.03); covers 0.657 of 0.683
+  C-small        m5 e(inf) beta 2.5: -0.22 (unbroken +0.01); covers 0.656 of 0.683
+  C-small        m5 e(inf) beta 3.0: -0.34 (unbroken -0.03); covers 0.652 of 0.683
+  C-small        m5 e(inf) beta 3.5: -0.24 (unbroken -0.04); covers 0.680 of 0.683
+  C-small        m5 e(inf) beta 4.0: -0.25 (unbroken -0.02); covers 0.655 of 0.683
+  C-small        m5 entropy: -1.12 (unbroken -0.00); covers 0.441 of 0.683
+  C-small        m5 slope ideal beta 0.0: -0.64 (unbroken -0.01); covers 0.606 of 0.683
+  C-small        m5 slope ideal beta 0.25: -0.65 (unbroken -0.05); covers 0.592 of 0.683
+  C-small        m5 slope ideal beta 0.5: -0.63 (unbroken -0.03); covers 0.597 of 0.683
+  C-small        m5 slope ideal beta 0.75: -0.66 (unbroken -0.01); covers 0.588 of 0.683
+  C-small        m5 slope ideal beta 1.0: -0.66 (unbroken -0.02); covers 0.559 of 0.683
+  C-small        m5 slope ideal beta 1.25: -0.72 (unbroken -0.01); covers 0.579 of 0.683
+  C-small        m5 slope ideal beta 1.5: -0.69 (unbroken +0.06); covers 0.557 of 0.683
+  C-small        m5 slope ideal beta 1.75: -0.74 (unbroken -0.06); covers 0.553 of 0.683
+  C-small        m5 slope ideal beta 2.0: -0.72 (unbroken +0.01); covers 0.558 of 0.683
+  C-small        m5 slope ideal beta 2.25: -0.69 (unbroken +0.01); covers 0.592 of 0.683
+  C-small        m5 slope ideal beta 2.5: -0.56 (unbroken +0.02); covers 0.595 of 0.683
+  C-small        m5 slope ideal beta 3.0: -0.69 (unbroken -0.07); covers 0.592 of 0.683
+  C-small        m5 slope ideal beta 3.5: -0.65 (unbroken -0.07); covers 0.570 of 0.683
+  C-small        m5 slope ideal beta 4.0: -0.77 (unbroken +0.03); covers 0.543 of 0.683
+  C-small        m5 three cells: -0.15 (unbroken +0.01); covers 0.680 of 0.683
+  C-large        m6 exponent of moves: -121398.90 (unbroken -0.09); covers 0.000 of 0.683
+  C-large        m6 exponent of sweeps: -38328.35 (unbroken +0.03); covers 0.000 of 0.683
+  C-small        m6 exponent of moves: -0.65 (unbroken -0.09); covers 0.579 of 0.683
+  C-small        m6 exponent of sweeps: -0.59 (unbroken +0.03); covers 0.588 of 0.683
+  C-0.7          kaplan_meier at the median: -0.02 (unbroken +0.06)
+  C-0.7          m6 trap time 199 tiles beta 4.0: +1.04 (unbroken -0.16); covers 0.400 of 0.683
+  C-0.7          m6 trap time 199 tiles beta 5.0: -1.30 (unbroken -0.20); covers 0.484 of 0.683
+  C-0.7          m6 trap time 76 tiles beta 4.0: -0.60 (unbroken -0.09); covers 0.623 of 0.683
+  C-0.7          quantile M6 3571 tiles beta 3.5, q 0.5: -0.19 (unbroken -0.15); covers 0.947 of 0.95
+  C-0.7          quantile M6 3571 tiles beta 4.0, q 0.5: -0.15 (unbroken -0.15); covers 0.955 of 0.95
+  C-0.7          quantile M6 3571 tiles beta 4.0, q 0.9: -0.30 (unbroken -0.31); covers 0.922 of 0.95
+  C-0.7          quantile M6 521 tiles beta 3.5, q 0.5: -0.09 (unbroken -0.10); covers 0.941 of 0.95
+  C-0.7          quantile M6 521 tiles beta 3.5, q 0.9: -0.32 (unbroken -0.25); covers 0.925 of 0.95
+  C-0.7          quantile M6 76 tiles beta 3.0, q 0.5: -0.12 (unbroken -0.04); covers 0.944 of 0.95
+  C-0.7          quantile M6 76 tiles beta 3.0, q 0.9: -0.26 (unbroken -0.23); covers 0.926 of 0.95
+  C-0.7          quantile M7 clean, q 0.5: -0.17 (unbroken -0.09); covers 0.949 of 0.95
+  C-0.7          quantile, runs cut at 1.5 medians, q 0.5: -0.71 (unbroken -0.32); covers 0.946 of 0.95
+  C-1.5          kaplan_meier at the median: +0.02 (unbroken +0.06)
+  C-1.5          m6 trap time 199 tiles beta 4.0: -1.55 (unbroken -0.16); covers 0.277 of 0.683
+  C-1.5          m6 trap time 199 tiles beta 5.0: +0.78 (unbroken -0.20); covers 0.540 of 0.683
+  C-1.5          m6 trap time 76 tiles beta 4.0: +0.25 (unbroken -0.09); covers 0.739 of 0.683
+  C-1.5          quantile M6 3571 tiles beta 3.5, q 0.5: -0.12 (unbroken -0.15); covers 0.943 of 0.95
+  C-1.5          quantile M6 3571 tiles beta 4.0, q 0.5: -0.14 (unbroken -0.15); covers 0.953 of 0.95
+  C-1.5          quantile M6 3571 tiles beta 4.0, q 0.9: -0.33 (unbroken -0.31); covers 0.925 of 0.95
+  C-1.5          quantile M6 521 tiles beta 3.5, q 0.5: -0.13 (unbroken -0.10); covers 0.953 of 0.95
+  C-1.5          quantile M6 521 tiles beta 3.5, q 0.9: -0.24 (unbroken -0.25); covers 0.946 of 0.95
+  C-1.5          quantile M6 76 tiles beta 3.0, q 0.5: -0.06 (unbroken -0.04); covers 0.951 of 0.95
+  C-1.5          quantile M6 76 tiles beta 3.0, q 0.9: -0.22 (unbroken -0.23); covers 0.944 of 0.95
+  C-1.5          quantile M7 clean, q 0.5: -0.12 (unbroken -0.09); covers 0.939 of 0.95
+  C-1.5          quantile, runs cut at 1.5 medians, q 0.5: -0.15 (unbroken -0.32); covers 0.944 of 0.95
+  C-second mode  blocking, tau 20: -0.01 (unbroken -0.05); covers 0.554 of 0.683
+  C-second mode  blocking, tau 4: +0.07 (unbroken +0.00); covers 0.642 of 0.683
+  C-second mode  tau_int, tau 20: -1.23 (unbroken -0.11); covers 0.447 of 0.683
+  C-second mode  tau_int, tau 4: -1.23 (unbroken -0.09); covers 0.451 of 0.683
+  C-second mode  windowed error, tau 20: -0.05; covers 0.613 of 0.683
+  C-second mode  windowed error, tau 4: +0.07; covers 0.665 of 0.683
+G25 FAILED: 178 of 199 lines, 21 findings, 7436.8 s

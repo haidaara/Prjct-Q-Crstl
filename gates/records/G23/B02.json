@@ -1,0 +1,13 @@
+{
+ "unit": {
+  "caught": "tests/m1/test_lattice_core.py::test_edge_kinds_and_flips_beside_a_pore",
+  "message": "vertex table differs",
+  "other": [
+   "tests/m1/test_lattice_core.py::test_four_level_rule_and_hook (RuntimeError)",
+   "tests/m1/test_lattice_core.py::test_files_with_index_outside_four_levels (RuntimeError)"
+  ],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 126
+ }
+}
