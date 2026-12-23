@@ -1,0 +1,96 @@
+{
+ "caught": false,
+ "exit_test": {
+  "failed_only_here": [],
+  "differ": []
+ },
+ "zero_temperature": {
+  "failed_only_here": [],
+  "differ": [
+   [
+    "       76 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.82259; W0 = 0.83088(0.00002), chains 0.83087, 0.83089, 0.83084, 0.83090; W0 - ideal +0.00829",
+    "       76 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.82259; W0 = 0.82259(0.00002), chains 0.83087, 0.83089, 0.83084, 0.83090; W0 - ideal +0.00000"
+   ],
+   [
+    "      199 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83343; W0 = 0.83422(0.00001), chains 0.83422, 0.83426, 0.83422, 0.83420; W0 - ideal +0.00080",
+    "      199 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83343; W0 = 0.83343(0.00001), chains 0.83422, 0.83426, 0.83422, 0.83420; W0 - ideal +0.00000"
+   ],
+   [
+    "      521 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83335; W0 = 0.83509(0.00001), chains 0.83508, 0.83508, 0.83509, 0.83509; W0 - ideal +0.00174",
+    "      521 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83335; W0 = 0.83335(0.00001), chains 0.83508, 0.83508, 0.83509, 0.83509; W0 - ideal +0.00000"
+   ],
+   [
+    "     1364 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83479; W0 = 0.83531(0.00001), chains 0.83532, 0.83532, 0.83533, 0.83529; W0 - ideal +0.00052",
+    "     1364 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83479; W0 = 0.83479(0.00001), chains 0.83532, 0.83532, 0.83533, 0.83529; W0 - ideal +0.00000"
+   ],
+   [
+    "     3571 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83537; W0 = 0.83538(0.00000), chains 0.83538, 0.83538, 0.83538, 0.83540; W0 - ideal +0.00001",
+    "     3571 tiles: energy 2.000 (lowest level 2, highest seen 2.000); width of the ideal tiling 0.83537; W0 = 0.83537(0.00000), chains 0.83538, 0.83538, 0.83538, 0.83540; W0 - ideal +0.00000"
+   ],
+   [
+    "    beta 0.0 : ideal tiling subtracted (exit test)   0.206(0.000), chi2 49 on 3; W0 subtracted  0.208(0.000), chi2 14 on 3; Fig. 22: 0.220(0.015); differences -0.014 of 0.036 in | -0.012 of 0.036 in",
+    "    beta 0.0 : ideal tiling subtracted (exit test)   0.206(0.000), chi2 49 on 3; W0 subtracted  0.206(0.000), chi2 49 on 3; Fig. 22: 0.220(0.015); differences -0.014 of 0.036 in | -0.014 of 0.036 in"
+   ],
+   [
+    "    beta 0.25: ideal tiling subtracted (exit test)   0.262(0.001), chi2 47 on 3; W0 subtracted  0.265(0.001), chi2 6 on 3; Fig. 22: 0.279(0.015); differences -0.017 of 0.036 in | -0.014 of 0.036 in",
+    "    beta 0.25: ideal tiling subtracted (exit test)   0.262(0.001), chi2 47 on 3; W0 subtracted  0.262(0.001), chi2 47 on 3; Fig. 22: 0.279(0.015); differences -0.017 of 0.036 in | -0.017 of 0.036 in"
+   ],
+   [
+    "    beta 0.5 : ideal tiling subtracted (exit test)   0.322(0.001), chi2 29 on 3; W0 subtracted  0.327(0.001), chi2 0 on 3; Fig. 22: 0.330(0.015); differences -0.008 of 0.036 in | -0.003 of 0.036 in",
+    "    beta 0.5 : ideal tiling subtracted (exit test)   0.322(0.001), chi2 29 on 3; W0 subtracted  0.322(0.001), chi2 29 on 3; Fig. 22: 0.330(0.015); differences -0.008 of 0.036 in | -0.008 of 0.036 in"
+   ],
+   [
+    "    beta 0.75: ideal tiling subtracted (exit test)   0.385(0.001), chi2 45 on 3; W0 subtracted  0.393(0.001), chi2 0 on 3; Fig. 22: 0.400(0.015); differences -0.015 of 0.036 in | -0.007 of 0.036 in",
+    "    beta 0.75: ideal tiling subtracted (exit test)   0.385(0.001), chi2 45 on 3; W0 subtracted  0.385(0.001), chi2 45 on 3; Fig. 22: 0.400(0.015); differences -0.015 of 0.036 in | -0.015 of 0.036 in"
+   ],
+   [
+    "    beta 1.0 : ideal tiling subtracted (exit test)   0.456(0.001), chi2 96 on 3; W0 subtracted  0.468(0.001), chi2 6 on 3; Fig. 22: 0.476(0.015); differences -0.020 of 0.036 in | -0.008 of 0.036 in",
+    "    beta 1.0 : ideal tiling subtracted (exit test)   0.456(0.001), chi2 96 on 3; W0 subtracted  0.456(0.001), chi2 96 on 3; Fig. 22: 0.476(0.015); differences -0.020 of 0.036 in | -0.020 of 0.036 in"
+   ],
+   [
+    "    beta 1.25: ideal tiling subtracted (exit test)   0.520(0.001), chi2 186 on 3; W0 subtracted  0.545(0.001), chi2 11 on 3; Fig. 22: 0.562(0.020); differences -0.042 of 0.045 in | -0.017 of 0.045 in",
+    "    beta 1.25: ideal tiling subtracted (exit test)   0.520(0.001), chi2 186 on 3; W0 subtracted  0.520(0.001), chi2 186 on 3; Fig. 22: 0.562(0.020); differences -0.042 of 0.045 in | -0.042 of 0.045 in"
+   ],
+   [
+    "    beta 1.5 : ideal tiling subtracted (exit test)   0.604(0.002), chi2 344 on 3; W0 subtracted  0.633(0.002), chi2 24 on 3; Fig. 22: 0.647(0.025); differences -0.043 of 0.054 in | -0.014 of 0.054 in",
+    "    beta 1.5 : ideal tiling subtracted (exit test)   0.604(0.002), chi2 344 on 3; W0 subtracted  0.604(0.002), chi2 344 on 3; Fig. 22: 0.647(0.025); differences -0.043 of 0.054 in | -0.043 of 0.054 in"
+   ],
+   [
+    "    beta 1.75: ideal tiling subtracted (exit test)   0.642(0.002), chi2 568 on 3; W0 subtracted  0.707(0.002), chi2 55 on 3; Fig. 22: 0.737(0.035); differences -0.095 of 0.073 OUT | -0.030 of 0.073 in",
+    "    beta 1.75: ideal tiling subtracted (exit test)   0.642(0.002), chi2 568 on 3; W0 subtracted  0.642(0.002), chi2 567 on 3; Fig. 22: 0.737(0.035); differences -0.095 of 0.073 OUT | -0.095 of 0.073 OUT"
+   ],
+   [
+    "    beta 2.0 : ideal tiling subtracted (exit test)   0.688(0.002), chi2 1605 on 3; W0 subtracted  0.784(0.002), chi2 126 on 3; Fig. 22: 0.802(0.050); differences -0.114 of 0.102 OUT | -0.018 of 0.102 in",
+    "    beta 2.0 : ideal tiling subtracted (exit test)   0.688(0.002), chi2 1605 on 3; W0 subtracted  0.689(0.002), chi2 1590 on 3; Fig. 22: 0.802(0.050); differences -0.114 of 0.102 OUT | -0.113 of 0.102 OUT"
+   ],
+   [
+    "    beta 2.25: ideal tiling subtracted (exit test)   0.692(0.003), chi2 2400 on 3; W0 subtracted  0.848(0.003), chi2 254 on 3; Fig. 22: 0.930(0.070); differences -0.238 of 0.142 OUT | -0.082 of 0.142 in",
+    "    beta 2.25: ideal tiling subtracted (exit test)   0.692(0.003), chi2 2400 on 3; W0 subtracted  0.693(0.003), chi2 2371 on 3; Fig. 22: 0.930(0.070); differences -0.238 of 0.142 OUT | -0.237 of 0.142 OUT"
+   ],
+   [
+    "    beta 2.5 : ideal tiling subtracted (exit test)   0.774(0.004), chi2 2851 on 3; W0 subtracted  0.928(0.004), chi2 179 on 3; Fig. 22: 1.002(0.090); differences -0.228 of 0.181 OUT | -0.074 of 0.181 in",
+    "    beta 2.5 : ideal tiling subtracted (exit test)   0.774(0.004), chi2 2851 on 3; W0 subtracted  0.774(0.004), chi2 2795 on 3; Fig. 22: 1.002(0.090); differences -0.228 of 0.181 OUT | -0.228 of 0.181 OUT"
+   ],
+   [
+    "    beta 3.0 : ideal tiling subtracted (exit test)   0.450(0.007), chi2 5494 on 3; W0 subtracted  0.950(0.007), chi2 122 on 3; Fig. 22: 1.100(0.300); differences -0.650 of 0.600 OUT | -0.150 of 0.600 in",
+    "    beta 3.0 : ideal tiling subtracted (exit test)   0.450(0.007), chi2 5494 on 3; W0 subtracted  0.453(0.007), chi2 5249 on 3; Fig. 22: 1.100(0.300); differences -0.650 of 0.600 OUT | -0.647 of 0.600 OUT"
+   ],
+   [
+    "    beta 3.5 : ideal tiling subtracted (exit test)  -0.245(0.014), chi2 7221 on 3; W0 subtracted  0.949(0.015), chi2 18 on 3; Fig. 22: 1.100(0.400); differences -1.345 of 0.801 OUT | -0.151 of 0.801 in",
+    "    beta 3.5 : ideal tiling subtracted (exit test)  -0.245(0.014), chi2 7221 on 3; W0 subtracted -0.247(0.015), chi2 6732 on 3; Fig. 22: 1.100(0.400); differences -1.345 of 0.801 OUT | -1.347 of 0.801 OUT"
+   ],
+   [
+    "    beta 4.0 : ideal tiling subtracted (exit test)  -2.695(0.038), chi2 14119 on 2; W0 subtracted  0.848(0.041), chi2 9 on 2",
+    "    beta 4.0 : ideal tiling subtracted (exit test)  -2.695(0.038), chi2 14119 on 2; W0 subtracted -2.864(0.041), chi2 12113 on 2"
+   ],
+   [
+    "    within two combined errors: 7 of 13 with the ideal tiling's width (the committed estimator, line failed), 13 of 13 with the zero-temperature average",
+    "    within two combined errors: 7 of 13 with the ideal tiling's width (the committed estimator, line failed), 7 of 13 with the zero-temperature average"
+   ],
+   [
+    "    beta 0: slope 0.2082(0.0005), K = 1/(2 pi slope) = 0.764; published 0.740(32)",
+    "    beta 0: slope 0.2062(0.0005), K = 1/(2 pi slope) = 0.772; published 0.740(32)"
+   ]
+  ]
+ }
+}
