@@ -14,13 +14,13 @@ None.
 
 | Line | Published | Revised tool | Revised tool, Student's factor | Detail with Student's factor |
 | --- | --- | --- | --- | --- |
-| energy per tile agrees with the exact one at all sixteen temperatures: rms z below 1.5, largest below 3.5 | pass | pass | pass | rms 0.90, largest 2.19 |
-| specific heat agrees with the exact one: rms z below 1.5, largest below 3.5 | pass | pass | pass | rms 0.67, largest 1.32 |
+| energy per tile agrees with the exact one at all sixteen temperatures: rms z below 1.5, largest below 3.5 | pass | pass | pass | rms 0.89, largest 2.19 |
+| specific heat agrees with the exact one: rms z below 1.5, largest below 3.5 | pass | pass | pass | rms 0.66, largest 1.25 |
 | the two exact targets of the plan at beta = 1: 0.146506 and 0.11989, each within 3 standard errors | pass | pass | pass | e = 0.146526(0.000059), c = 0.11989(0.00017) |
 | every energy of this part comes from chains with a plateau (at least six of eight) | pass | pass | pass | 16 of 16 points |
 | entropy difference between infinite and zero temperature from the integral of the measured energy above the lowest level: within 3 standard errors of the same sum over the exact energies | pass | pass | pass | 0.20946(0.00004) against 0.20943 |
 | the sum itself (Simpson's rule on the grid of Tang and Jaric, tail from the gap of 2) gives ln(13888/32)/29 = 0.2094 to 0.001 | pass | pass | pass | 0.20943 against 0.20942 |
-| 76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00229; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2 |
+| 76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00230; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2 |
 | 199 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10 |
 | 304 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.16039(0.00018) against 0.1600: +0.00039, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22 |
 | 521 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.15760(0.00013) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46 |
@@ -28,15 +28,15 @@ None.
 | 796 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.15905(0.00011) against 0.1596: -0.00055, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84 |
 | 1364 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152 |
 | 3571 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | pass | 0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474 |
-| the two lines of equal strain are parallel within 3 standard errors (their p. 4540) | pass | pass | pass | difference +0.010(0.062) |
+| the two lines of equal strain are parallel within 3 standard errors (their p. 4540) | pass | pass | pass | difference +0.010(0.063) |
 | the intercept is larger at larger strain (76 family above 199 family) | pass | pass | pass | +0.00407 |
 | infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12) | pass | pass | pass | 0.16016(0.00002); spread between the three estimates 0.00012 |
 | energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3 | pass | pass | pass | largest difference -0.00062 at beta 3.0 |
-| specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours) | pass | pass | pass | 0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0119; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0252; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0248; 3.0: +0.0085 of 0.0267; 3.5: -0.0124 of 0.0249; 4.0: -0.0115 of 0.0117 |
+| specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours) | pass | pass | pass | 0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0119; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0252; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0249; 3.0: +0.0085 of 0.0268; 3.5: -0.0124 of 0.0249; 4.0: -0.0115 of 0.0117 |
 | entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14) | pass | pass | pass | 0.3914(0.0000) |
 | every energy used here comes from chains with a plateau | pass | pass | pass | 72 of 72 points |
 | infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I) | pass | pass | pass | 0.2061(0.0005) against 0.2151(0.0093); K = 0.772 |
-| slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours) | FAIL | FAIL | FAIL | 0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.016 of 0.036; 1.0: -0.019 of 0.036; 1.25: -0.043 of 0.045; 1.5: -0.042 of 0.054; 1.75: -0.092 of 0.073; 2.0: -0.120 of 0.102; 2.25: -0.250 of 0.142; 2.5: -0.215 of 0.181; 3.0: -0.712 of 0.600; 3.5: -1.154 of 0.801 |
+| slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours) | FAIL | FAIL | FAIL | 0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.016 of 0.036; 1.0: -0.019 of 0.036; 1.25: -0.043 of 0.045; 1.5: -0.042 of 0.054; 1.75: -0.098 of 0.073; 2.0: -0.117 of 0.102; 2.25: -0.244 of 0.142; 2.5: -0.216 of 0.181; 3.0: -0.689 of 0.600; 3.5: -1.240 of 0.801 |
 | every width used here comes from chains with a plateau | pass | pass | pass | 14 of 14 temperatures |
 | energy: chains started from the lowest energy (heating) and from a random tiling (cooling) agree at every point: rms z below 1.3, largest below 4 | pass | pass | pass | 72 points, rms 0.99, largest 2.62 (at (796, 1.0)) |
 | width: chains started from the lowest energy (heating) and from a random tiling (cooling) agree at every point: rms z below 1.3, largest below 4 | pass | pass | pass | 72 points, rms 1.06, largest 3.01 (at (796, 1.0)) |
@@ -54,140 +54,140 @@ None.
 
 | Fit | Parameters (formal errors) | chi2 | dof | p | Factor | Errors times the factor |
 | --- | --- | --- | --- | --- | --- | --- |
-| energy at beta 1, common slope of the 76 and 199 families | 0.164873 (9.4e-05), 0.160807 (9.1e-05), -1.39991 (0.021) | 0.9 | 2 | 0.64 | 1.00 | as they are |
-| energy at beta 1, 76-tile family in 1/N | 0.164868 (9.7e-05), -1.39815 (0.023) | 0.9 | 1 | 0.35 | 1.00 | as they are |
-| energy at beta 1 to zero strain, quadratic | 0.160158 (2.3e-05), 1.42516 (0.11) | 5.7 | 3 | 0.13 | 1.00 | as they are |
-| energy at beta 1 to zero strain, linear | 0.160037 (2.7e-05), 0.0643005 (0.0054) | 25.1 | 3 | 1.5e-05 | 2.89 | 7.7e-05, 0.016 |
-| energy at beta 1 in 1/N, three largest cells | 0.160103 (3.6e-05), -1.25569 (0.061) | 3.0 | 1 | 0.086 | 1.00 | as they are |
-| energy at beta 0.0 in 1/N, from 199 tiles on (exit test) | 0.383934 (4e-05), -0.995076 (0.041) | 1.2 | 2 | 0.55 | 1.00 | as they are |
-| energy at beta 0.0 in 1/N, with 76 tiles | 0.383925 (3.6e-05), -0.977825 (0.026) | 1.5 | 3 | 0.68 | 1.00 | as they are |
-| energy at beta 0.25 in 1/N, from 199 tiles on (exit test) | 0.317481 (4.3e-05), -1.16005 (0.038) | 0.3 | 2 | 0.85 | 1.00 | as they are |
-| energy at beta 0.25 in 1/N, with 76 tiles | 0.317474 (3.8e-05), -1.14965 (0.025) | 0.5 | 3 | 0.93 | 1.00 | as they are |
-| energy at beta 0.5 in 1/N, from 199 tiles on (exit test) | 0.257437 (3.2e-05), -1.22598 (0.034) | 1.1 | 2 | 0.59 | 1.00 | as they are |
-| energy at beta 0.5 in 1/N, with 76 tiles | 0.257424 (2.9e-05), -1.19929 (0.023) | 2.2 | 3 | 0.54 | 1.00 | as they are |
-| energy at beta 0.75 in 1/N, from 199 tiles on (exit test) | 0.204742 (3.1e-05), -1.26128 (0.035) | 0.9 | 2 | 0.65 | 1.00 | as they are |
-| energy at beta 0.75 in 1/N, with 76 tiles | 0.204708 (2.8e-05), -1.19392 (0.023) | 7.5 | 3 | 0.058 | 1.00 | as they are |
-| energy at beta 1.0 in 1/N, from 199 tiles on (exit test) | 0.160106 (2.9e-05), -1.26338 (0.034) | 3.0 | 2 | 0.23 | 1.00 | as they are |
-| energy at beta 1.0 in 1/N, with 76 tiles | 0.160022 (2.5e-05), -1.09257 (0.018) | 36.9 | 3 | 4.8e-08 | 3.51 | 8.8e-05, 0.062 |
-| energy at beta 1.25 in 1/N, from 199 tiles on (exit test) | 0.123079 (2.7e-05), -1.2887 (0.032) | 1.8 | 2 | 0.4 | 1.00 | as they are |
-| energy at beta 1.25 in 1/N, with 76 tiles | 0.122915 (2.4e-05), -0.956197 (0.016) | 145.8 | 3 | 2.1e-31 | 6.97 | 0.00017, 0.11 |
-| energy at beta 1.5 in 1/N, from 199 tiles on (exit test) | 0.0928636 (2.6e-05), -1.25381 (0.034) | 9.2 | 2 | 0.01 | 2.14 | 5.6e-05, 0.073 |
-| energy at beta 1.5 in 1/N, with 76 tiles | 0.0926529 (2.3e-05), -0.779015 (0.018) | 279.0 | 3 | 3.5e-60 | 9.64 | 0.00022, 0.17 |
-| energy at beta 1.75 in 1/N, from 199 tiles on (exit test) | 0.0686705 (2.4e-05), -1.11834 (0.027) | 62.7 | 2 | 2.4e-14 | 5.60 | 0.00013, 0.15 |
-| energy at beta 1.75 in 1/N, with 76 tiles | 0.0683464 (2.1e-05), -0.432001 (0.013) | 893.4 | 3 | 2.4e-193 | 17.26 | 0.00036, 0.23 |
-| energy at beta 2.0 in 1/N, from 199 tiles on (exit test) | 0.0496966 (2.2e-05), -0.849696 (0.022) | 126.0 | 2 | 4.4e-28 | 7.94 | 0.00018, 0.17 |
-| energy at beta 2.0 in 1/N, with 76 tiles | 0.0492869 (2e-05), -0.0280543 (0.0099) | 1959.7 | 3 | 0 | 25.56 | 0.00051, 0.25 |
-| energy at beta 2.25 in 1/N, from 199 tiles on (exit test) | 0.0352278 (2e-05), -0.557896 (0.018) | 481.0 | 2 | 3.6e-105 | 15.51 | 0.00031, 0.29 |
-| energy at beta 2.25 in 1/N, with 76 tiles | 0.0347156 (1.8e-05), 0.371111 (0.0081) | 3647.6 | 3 | 0 | 34.87 | 0.00063, 0.28 |
-| energy at beta 2.5 in 1/N, from 199 tiles on (exit test) | 0.0243312 (1.8e-05), 0.00957299 (0.011) | 1116.6 | 2 | 3.4e-243 | 23.63 | 0.00041, 0.25 |
-| energy at beta 2.5 in 1/N, with 76 tiles | 0.0239256 (1.6e-05), 0.52316 (0.0073) | 5459.8 | 3 | 0 | 42.66 | 0.0007, 0.31 |
-| energy at beta 3.0 in 1/N, from 199 tiles on (exit test) | 0.0108715 (1.3e-05), 0.855473 (0.011) | 1539.9 | 2 | 0 | 27.75 | 0.00035, 0.29 |
-| energy at beta 3.0 in 1/N, with 76 tiles | 0.0105898 (1.1e-05), 1.31324 (0.0056) | 4154.8 | 3 | 0 | 37.21 | 0.00042, 0.21 |
-| energy at beta 3.5 in 1/N, from 199 tiles on (exit test) | 0.00437976 (1.5e-05), 1.51089 (0.009) | 473.1 | 2 | 1.8e-103 | 15.38 | 0.00023, 0.14 |
-| energy at beta 3.5 in 1/N, with 76 tiles | 0.00417615 (1.3e-05), 1.74774 (0.0037) | 1315.9 | 3 | 5.1e-285 | 20.94 | 0.00027, 0.078 |
-| energy at beta 4.0 in 1/N, from 199 tiles on (exit test) | 0.00152747 (1.2e-05), 1.84834 (0.0049) | 32.9 | 1 | 9.7e-09 | 5.74 | 6.7e-05, 0.028 |
-| energy at beta 4.0 in 1/N, with 76 tiles | 0.00142775 (9.7e-06), 1.9151 (0.0025) | 280.1 | 2 | 1.5e-61 | 11.83 | 0.00012, 0.029 |
-| width at beta 0.0 against ln N, ideal width subtracted (exit test) | -0.477398 (0.0028), 0.206189 (0.00046) | 49.1 | 3 | 1.2e-10 | 4.05 | 0.011, 0.0019 |
-| width at beta 0.0 against ln N, nothing subtracted | 0.33458 (0.0028), 0.209395 (0.00046) | 5.0 | 3 | 0.18 | 1.00 | as they are |
-| width at beta 0.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.499461 (0.008), 0.20936 (0.0011) | 1.6 | 1 | 0.2 | 1.00 | as they are |
-| width at beta 0.25 against ln N, ideal width subtracted (exit test) | -0.384573 (0.0021), 0.15875 (0.00035) | 47.1 | 3 | 3.4e-10 | 3.96 | 0.0083, 0.0014 |
-| width at beta 0.25 against ln N, nothing subtracted | 0.426353 (0.0021), 0.162097 (0.00035) | 2.3 | 3 | 0.51 | 1.00 | as they are |
+| energy at beta 1, common slope of the 76 and 199 families | 0.164873 (9.4e-05), 0.160807 (9.1e-05), -1.39987 (0.021) | 0.9 | 2 | 0.64 | 1.00 | as they are |
+| energy at beta 1, 76-tile family in 1/N | 0.164868 (9.7e-05), -1.39813 (0.023) | 0.9 | 1 | 0.35 | 1.00 | as they are |
+| energy at beta 1 to zero strain, quadratic | 0.160158 (2.4e-05), 1.42503 (0.11) | 5.6 | 3 | 0.13 | 1.00 | as they are |
+| energy at beta 1 to zero strain, linear | 0.160037 (2.7e-05), 0.0643622 (0.0055) | 24.9 | 3 | 1.6e-05 | 2.88 | 7.7e-05, 0.016 |
+| energy at beta 1 in 1/N, three largest cells | 0.160103 (3.6e-05), -1.256 (0.061) | 2.9 | 1 | 0.087 | 1.00 | as they are |
+| energy at beta 0.0 in 1/N, from 199 tiles on (exit test) | 0.383934 (4e-05), -0.99508 (0.041) | 1.2 | 2 | 0.55 | 1.00 | as they are |
+| energy at beta 0.0 in 1/N, with 76 tiles | 0.383925 (3.6e-05), -0.977826 (0.026) | 1.5 | 3 | 0.68 | 1.00 | as they are |
+| energy at beta 0.25 in 1/N, from 199 tiles on (exit test) | 0.317481 (4.3e-05), -1.16004 (0.038) | 0.3 | 2 | 0.85 | 1.00 | as they are |
+| energy at beta 0.25 in 1/N, with 76 tiles | 0.317474 (3.8e-05), -1.14963 (0.025) | 0.5 | 3 | 0.93 | 1.00 | as they are |
+| energy at beta 0.5 in 1/N, from 199 tiles on (exit test) | 0.257438 (3.2e-05), -1.22604 (0.034) | 1.1 | 2 | 0.59 | 1.00 | as they are |
+| energy at beta 0.5 in 1/N, with 76 tiles | 0.257424 (2.9e-05), -1.19924 (0.023) | 2.2 | 3 | 0.54 | 1.00 | as they are |
+| energy at beta 0.75 in 1/N, from 199 tiles on (exit test) | 0.204742 (3.1e-05), -1.26122 (0.035) | 0.9 | 2 | 0.65 | 1.00 | as they are |
+| energy at beta 0.75 in 1/N, with 76 tiles | 0.204708 (2.8e-05), -1.19425 (0.024) | 7.4 | 3 | 0.06 | 1.00 | as they are |
+| energy at beta 1.0 in 1/N, from 199 tiles on (exit test) | 0.160106 (2.9e-05), -1.26345 (0.034) | 3.0 | 2 | 0.23 | 1.00 | as they are |
+| energy at beta 1.0 in 1/N, with 76 tiles | 0.160021 (2.5e-05), -1.09218 (0.018) | 36.6 | 3 | 5.7e-08 | 3.49 | 8.8e-05, 0.062 |
+| energy at beta 1.25 in 1/N, from 199 tiles on (exit test) | 0.123079 (2.8e-05), -1.2894 (0.033) | 1.8 | 2 | 0.41 | 1.00 | as they are |
+| energy at beta 1.25 in 1/N, with 76 tiles | 0.122914 (2.4e-05), -0.953488 (0.017) | 142.7 | 3 | 1e-30 | 6.90 | 0.00017, 0.11 |
+| energy at beta 1.5 in 1/N, from 199 tiles on (exit test) | 0.0928636 (2.6e-05), -1.2536 (0.034) | 9.1 | 2 | 0.01 | 2.14 | 5.6e-05, 0.073 |
+| energy at beta 1.5 in 1/N, with 76 tiles | 0.0926542 (2.3e-05), -0.781385 (0.018) | 277.1 | 3 | 9.1e-60 | 9.61 | 0.00022, 0.17 |
+| energy at beta 1.75 in 1/N, from 199 tiles on (exit test) | 0.0686714 (2.4e-05), -1.12121 (0.028) | 62.1 | 2 | 3.2e-14 | 5.57 | 0.00013, 0.15 |
+| energy at beta 1.75 in 1/N, with 76 tiles | 0.0683451 (2.1e-05), -0.42913 (0.013) | 884.2 | 3 | 2.4e-191 | 17.17 | 0.00036, 0.23 |
+| energy at beta 2.0 in 1/N, from 199 tiles on (exit test) | 0.0496949 (2.2e-05), -0.849496 (0.022) | 125.6 | 2 | 5.4e-28 | 7.92 | 0.00018, 0.17 |
+| energy at beta 2.0 in 1/N, with 76 tiles | 0.0492819 (2e-05), -0.0285483 (0.01) | 1947.2 | 3 | 0 | 25.48 | 0.00051, 0.25 |
+| energy at beta 2.25 in 1/N, from 199 tiles on (exit test) | 0.0352237 (2.1e-05), -0.555777 (0.018) | 477.6 | 2 | 1.9e-104 | 15.45 | 0.00032, 0.29 |
+| energy at beta 2.25 in 1/N, with 76 tiles | 0.0347057 (1.8e-05), 0.372434 (0.0081) | 3624.2 | 3 | 0 | 34.76 | 0.00064, 0.28 |
+| energy at beta 2.5 in 1/N, from 199 tiles on (exit test) | 0.0243299 (1.8e-05), 0.00994105 (0.011) | 1111.1 | 2 | 5.4e-242 | 23.57 | 0.00041, 0.25 |
+| energy at beta 2.5 in 1/N, with 76 tiles | 0.0239253 (1.6e-05), 0.520958 (0.0073) | 5409.1 | 3 | 0 | 42.46 | 0.0007, 0.31 |
+| energy at beta 3.0 in 1/N, from 199 tiles on (exit test) | 0.0108688 (1.3e-05), 0.851176 (0.011) | 1512.8 | 2 | 0 | 27.50 | 0.00035, 0.3 |
+| energy at beta 3.0 in 1/N, with 76 tiles | 0.0105873 (1.1e-05), 1.30688 (0.0058) | 4030.0 | 3 | 0 | 36.65 | 0.00042, 0.21 |
+| energy at beta 3.5 in 1/N, from 199 tiles on (exit test) | 0.00438506 (1.5e-05), 1.50327 (0.0094) | 465.3 | 2 | 9.2e-102 | 15.25 | 0.00023, 0.14 |
+| energy at beta 3.5 in 1/N, with 76 tiles | 0.00418051 (1.3e-05), 1.74904 (0.0038) | 1273.9 | 3 | 6.7e-276 | 20.61 | 0.00027, 0.078 |
+| energy at beta 4.0 in 1/N, from 199 tiles on (exit test) | 0.00152763 (1.2e-05), 1.84813 (0.005) | 32.8 | 1 | 1e-08 | 5.73 | 6.7e-05, 0.029 |
+| energy at beta 4.0 in 1/N, with 76 tiles | 0.00142954 (9.8e-06), 1.91445 (0.0026) | 272.0 | 2 | 8.6e-60 | 11.66 | 0.00011, 0.03 |
+| width at beta 0.0 against ln N, ideal width subtracted (exit test) | -0.47741 (0.0028), 0.206192 (0.00046) | 49.1 | 3 | 1.3e-10 | 4.04 | 0.011, 0.0019 |
+| width at beta 0.0 against ln N, nothing subtracted | 0.334564 (0.0028), 0.209399 (0.00046) | 4.9 | 3 | 0.18 | 1.00 | as they are |
+| width at beta 0.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.499484 (0.008), 0.209365 (0.0011) | 1.6 | 1 | 0.21 | 1.00 | as they are |
+| width at beta 0.25 against ln N, ideal width subtracted (exit test) | -0.384577 (0.0021), 0.158751 (0.00035) | 46.8 | 3 | 3.7e-10 | 3.95 | 0.0083, 0.0014 |
+| width at beta 0.25 against ln N, nothing subtracted | 0.426357 (0.0021), 0.162096 (0.00035) | 2.3 | 3 | 0.51 | 1.00 | as they are |
 | width at beta 0.25 against ln N, three largest of 5 cells, ideal width subtracted | -0.3922 (0.0068), 0.159922 (0.00095) | 0.0 | 1 | 0.84 | 1.00 | as they are |
-| width at beta 0.5 against ln N, ideal width subtracted (exit test) | -0.297409 (0.0018), 0.11847 (0.00029) | 28.7 | 3 | 2.5e-06 | 3.10 | 0.0056, 0.00088 |
-| width at beta 0.5 against ln N, nothing subtracted | 0.517451 (0.0018), 0.12122 (0.00029) | 5.8 | 3 | 0.12 | 1.00 | as they are |
-| width at beta 0.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.302555 (0.0041), 0.119223 (0.00057) | 0.1 | 1 | 0.75 | 1.00 | as they are |
-| width at beta 0.75 against ln N, ideal width subtracted (exit test) | -0.222811 (0.0016), 0.085927 (0.00025) | 44.8 | 3 | 1e-09 | 3.86 | 0.006, 0.00097 |
-| width at beta 0.75 against ln N, nothing subtracted | 0.592559 (0.0016), 0.0886693 (0.00025) | 8.0 | 3 | 0.045 | 1.64 | 0.0025, 0.00041 |
-| width at beta 0.75 against ln N, three largest of 5 cells, ideal width subtracted | -0.227756 (0.0039), 0.0866784 (0.00055) | 0.0 | 1 | 0.84 | 1.00 | as they are |
-| width at beta 1.0 against ln N, ideal width subtracted (exit test) | -0.16511 (0.001), 0.0616472 (0.00015) | 96.4 | 3 | 9.4e-21 | 5.67 | 0.0057, 0.00086 |
-| width at beta 1.0 against ln N, nothing subtracted | 0.649932 (0.001), 0.0643251 (0.00015) | 15.4 | 3 | 0.0015 | 2.26 | 0.0023, 0.00034 |
-| width at beta 1.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.17132 (0.0023), 0.0625121 (0.00032) | 1.7 | 1 | 0.19 | 1.00 | as they are |
-| width at beta 1.25 against ln N, ideal width subtracted (exit test) | -0.114625 (0.00068), 0.0427027 (0.00011) | 186.3 | 3 | 3.9e-40 | 7.88 | 0.0054, 0.00083 |
-| width at beta 1.25 against ln N, nothing subtracted | 0.696765 (0.00068), 0.0458565 (0.00011) | 24.5 | 3 | 1.9e-05 | 2.86 | 0.002, 0.0003 |
-| width at beta 1.25 against ln N, three largest of 5 cells, ideal width subtracted | -0.121713 (0.0019), 0.043685 (0.00026) | 0.0 | 1 | 0.96 | 1.00 | as they are |
-| width at beta 1.5 against ln N, ideal width subtracted (exit test) | -0.0854201 (0.00064), 0.0300756 (9.4e-05) | 344.4 | 3 | 2.5e-74 | 10.71 | 0.0069, 0.001 |
-| width at beta 1.5 against ln N, nothing subtracted | 0.731958 (0.00064), 0.0324134 (9.4e-05) | 8.6 | 3 | 0.035 | 1.69 | 0.0011, 0.00016 |
-| width at beta 1.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.0912646 (0.0018), 0.0308816 (0.00024) | 0.0 | 1 | 0.88 | 1.00 | as they are |
-| width at beta 1.75 against ln N, ideal width subtracted (exit test) | -0.0513115 (0.00042), 0.0193723 (6.2e-05) | 568.3 | 3 | 7.6e-123 | 13.76 | 0.0057, 0.00086 |
-| width at beta 1.75 against ln N, nothing subtracted | 0.760386 (0.00042), 0.0224401 (6.2e-05) | 3.5 | 3 | 0.32 | 1.00 | as they are |
-| width at beta 1.75 against ln N, three largest of 5 cells, ideal width subtracted | -0.0651899 (0.0011), 0.0212151 (0.00015) | 1.2 | 1 | 0.27 | 1.00 | as they are |
-| width at beta 2.0 against ln N, ideal width subtracted (exit test) | -0.0331107 (0.00029), 0.0126051 (4.5e-05) | 1604.2 | 3 | 0 | 23.12 | 0.0068, 0.001 |
-| width at beta 2.0 against ln N, nothing subtracted | 0.781024 (0.00029), 0.0153821 (4.5e-05) | 9.9 | 3 | 0.019 | 1.82 | 0.00054, 8.2e-05 |
-| width at beta 2.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.0452249 (0.00095), 0.0142422 (0.00013) | 0.0 | 1 | 0.94 | 1.00 | as they are |
-| width at beta 2.25 against ln N, ideal width subtracted (exit test) | -0.0181062 (0.00024), 0.00768841 (3.6e-05) | 2399.7 | 3 | 0 | 28.28 | 0.0068, 0.001 |
-| width at beta 2.25 against ln N, nothing subtracted | 0.796379 (0.00024), 0.0104179 (3.6e-05) | 5.9 | 3 | 0.11 | 1.00 | as they are |
-| width at beta 2.25 against ln N, three largest of 5 cells, ideal width subtracted | -0.0306792 (0.00058), 0.0093849 (7.8e-05) | 3.4 | 1 | 0.066 | 1.00 | as they are |
-| width at beta 2.5 against ln N, ideal width subtracted (exit test) | -0.0140528 (0.00019), 0.00521336 (2.8e-05) | 2850.6 | 3 | 0 | 30.83 | 0.0058, 0.00086 |
-| width at beta 2.5 against ln N, nothing subtracted | 0.80805 (0.00019), 0.00693278 (2.8e-05) | 80.6 | 3 | 2.3e-17 | 5.18 | 0.00097, 0.00015 |
-| width at beta 2.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.018 (0.00035), 0.00576948 (4.8e-05) | 27.0 | 1 | 2e-07 | 5.20 | 0.0018, 0.00025 |
-| width at beta 3.0 against ln N, ideal width subtracted (exit test) | 0.00146708 (0.00012), 0.00111536 (1.7e-05) | 5493.3 | 3 | 0 | 42.79 | 0.0051, 0.00071 |
-| width at beta 3.0 against ln N, nothing subtracted | 0.821211 (0.00012), 0.00310701 (1.7e-05) | 551.3 | 3 | 3.7e-119 | 13.56 | 0.0016, 0.00022 |
-| width at beta 3.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.00444785 (0.00026), 0.00189001 (3.4e-05) | 104.7 | 1 | 1.4e-24 | 10.23 | 0.0027, 0.00035 |
-| width at beta 3.5 against ln N, ideal width subtracted (exit test) | 0.00552714 (9.5e-05), -0.000223964 (1.3e-05) | 7220.2 | 3 | 0 | 49.06 | 0.0046, 0.00065 |
-| width at beta 3.5 against ln N, nothing subtracted | 0.827029 (9.5e-05), 0.0015503 (1.3e-05) | 1369.7 | 3 | 1.1e-296 | 21.37 | 0.002, 0.00028 |
-| width at beta 3.5 against ln N, three largest of 5 cells, ideal width subtracted | 0.00273107 (0.00019), 0.000152687 (2.5e-05) | 117.4 | 1 | 2.4e-27 | 10.83 | 0.0021, 0.00027 |
-| width at beta 4.0 against ln N, ideal width subtracted (exit test) | 0.00800204 (8.3e-05), -0.000904 (1.3e-05) | 14116.8 | 2 | 0 | 84.01 | 0.007, 0.0011 |
-| width at beta 4.0 against ln N, nothing subtracted | 0.82788 (8.3e-05), 0.00121317 (1.3e-05) | 2092.1 | 2 | 0 | 32.34 | 0.0027, 0.00041 |
-| width at beta 4.0 against ln N, three largest of 4 cells, ideal width subtracted | 0.00151565 (0.0001), 4.24323e-05 (1.5e-05) | 1381.0 | 1 | 2.8e-302 | 37.16 | 0.0038, 0.00057 |
-| width at beta 0.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.477398 (0.0028), 0.206189 (0.00046) | 49.1 | 3 | 1.2e-10 | 4.05 | 0.011, 0.0019 |
-| width at beta 0.0 against ln N, W0 subtracted (zero_temperature.py) | -0.492125 (0.0028), 0.208192 (0.00046) | 13.7 | 3 | 0.0033 | 2.14 | 0.006, 0.00099 |
-| width at beta 0.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.384573 (0.0021), 0.15875 (0.00035) | 47.1 | 3 | 3.4e-10 | 3.96 | 0.0083, 0.0014 |
+| width at beta 0.5 against ln N, ideal width subtracted (exit test) | -0.297402 (0.0018), 0.118468 (0.00029) | 28.7 | 3 | 2.5e-06 | 3.09 | 0.0056, 0.00088 |
+| width at beta 0.5 against ln N, nothing subtracted | 0.517444 (0.0018), 0.121221 (0.00029) | 5.8 | 3 | 0.12 | 1.00 | as they are |
+| width at beta 0.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.302556 (0.0041), 0.119223 (0.00057) | 0.1 | 1 | 0.75 | 1.00 | as they are |
+| width at beta 0.75 against ln N, ideal width subtracted (exit test) | -0.222936 (0.0016), 0.0859442 (0.00025) | 44.2 | 3 | 1.4e-09 | 3.84 | 0.006, 0.00097 |
+| width at beta 0.75 against ln N, nothing subtracted | 0.592621 (0.0016), 0.0886595 (0.00025) | 7.9 | 3 | 0.048 | 1.62 | 0.0026, 0.00041 |
+| width at beta 0.75 against ln N, three largest of 5 cells, ideal width subtracted | -0.22775 (0.0039), 0.0866774 (0.00056) | 0.0 | 1 | 0.84 | 1.00 | as they are |
+| width at beta 1.0 against ln N, ideal width subtracted (exit test) | -0.165074 (0.001), 0.0616423 (0.00015) | 95.8 | 3 | 1.2e-20 | 5.65 | 0.0057, 0.00086 |
+| width at beta 1.0 against ln N, nothing subtracted | 0.649921 (0.001), 0.0643268 (0.00015) | 15.3 | 3 | 0.0016 | 2.26 | 0.0023, 0.00034 |
+| width at beta 1.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.171327 (0.0023), 0.062513 (0.00032) | 1.7 | 1 | 0.19 | 1.00 | as they are |
+| width at beta 1.25 against ln N, ideal width subtracted (exit test) | -0.114648 (0.00069), 0.0427055 (0.00011) | 185.6 | 3 | 5.4e-40 | 7.87 | 0.0054, 0.00084 |
+| width at beta 1.25 against ln N, nothing subtracted | 0.696767 (0.00069), 0.0458559 (0.00011) | 24.2 | 3 | 2.3e-05 | 2.84 | 0.002, 0.0003 |
+| width at beta 1.25 against ln N, three largest of 5 cells, ideal width subtracted | -0.121713 (0.002), 0.043685 (0.00026) | 0.0 | 1 | 0.96 | 1.00 | as they are |
+| width at beta 1.5 against ln N, ideal width subtracted (exit test) | -0.0854021 (0.00064), 0.0300723 (9.5e-05) | 344.2 | 3 | 2.7e-74 | 10.71 | 0.0069, 0.001 |
+| width at beta 1.5 against ln N, nothing subtracted | 0.731953 (0.00064), 0.032414 (9.5e-05) | 8.4 | 3 | 0.038 | 1.68 | 0.0011, 0.00016 |
+| width at beta 1.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.0912616 (0.0019), 0.0308812 (0.00024) | 0.0 | 1 | 0.88 | 1.00 | as they are |
+| width at beta 1.75 against ln N, ideal width subtracted (exit test) | -0.051301 (0.00042), 0.0193683 (6.3e-05) | 565.5 | 3 | 3e-122 | 13.73 | 0.0058, 0.00086 |
+| width at beta 1.75 against ln N, nothing subtracted | 0.760382 (0.00042), 0.0224409 (6.3e-05) | 3.4 | 3 | 0.33 | 1.00 | as they are |
+| width at beta 1.75 against ln N, three largest of 5 cells, ideal width subtracted | -0.065183 (0.0011), 0.021214 (0.00015) | 1.2 | 1 | 0.27 | 1.00 | as they are |
+| width at beta 2.0 against ln N, ideal width subtracted (exit test) | -0.0334891 (0.0003), 0.0126567 (4.6e-05) | 1556.2 | 3 | 0 | 22.78 | 0.0069, 0.001 |
+| width at beta 2.0 against ln N, nothing subtracted | 0.781049 (0.0003), 0.0153782 (4.6e-05) | 9.6 | 3 | 0.023 | 1.79 | 0.00054, 8.2e-05 |
+| width at beta 2.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.0452242 (0.00095), 0.0142421 (0.00013) | 0.0 | 1 | 0.94 | 1.00 | as they are |
+| width at beta 2.25 against ln N, ideal width subtracted (exit test) | -0.0186794 (0.00025), 0.00776644 (3.7e-05) | 2269.8 | 3 | 0 | 27.51 | 0.0068, 0.001 |
+| width at beta 2.25 against ln N, nothing subtracted | 0.796403 (0.00025), 0.0104148 (3.7e-05) | 5.7 | 3 | 0.13 | 1.00 | as they are |
+| width at beta 2.25 against ln N, three largest of 5 cells, ideal width subtracted | -0.0306942 (0.00059), 0.00938685 (8e-05) | 3.3 | 1 | 0.071 | 1.00 | as they are |
+| width at beta 2.5 against ln N, ideal width subtracted (exit test) | -0.0140184 (0.00019), 0.00520737 (2.8e-05) | 2847.1 | 3 | 0 | 30.81 | 0.0058, 0.00087 |
+| width at beta 2.5 against ln N, nothing subtracted | 0.808045 (0.00019), 0.00693356 (2.8e-05) | 80.5 | 3 | 2.3e-17 | 5.18 | 0.00098, 0.00015 |
+| width at beta 2.5 against ln N, three largest of 5 cells, ideal width subtracted | -0.0179925 (0.00035), 0.00576826 (4.8e-05) | 27.0 | 1 | 2.1e-07 | 5.19 | 0.0018, 0.00025 |
+| width at beta 3.0 against ln N, ideal width subtracted (exit test) | 0.00210247 (0.00013), 0.00103502 (1.7e-05) | 4886.6 | 3 | 0 | 40.36 | 0.0051, 0.0007 |
+| width at beta 3.0 against ln N, nothing subtracted | 0.82105 (0.00013), 0.0031273 (1.7e-05) | 503.8 | 3 | 7e-109 | 12.96 | 0.0016, 0.00022 |
+| width at beta 3.0 against ln N, three largest of 5 cells, ideal width subtracted | -0.0044408 (0.00026), 0.00188899 (3.4e-05) | 104.5 | 1 | 1.6e-24 | 10.22 | 0.0027, 0.00035 |
+| width at beta 3.5 against ln N, ideal width subtracted (exit test) | 0.00616184 (9.9e-05), -0.000306193 (1.4e-05) | 6705.8 | 3 | 0 | 47.28 | 0.0047, 0.00065 |
+| width at beta 3.5 against ln N, nothing subtracted | 0.826861 (9.9e-05), 0.00157254 (1.4e-05) | 1334.7 | 3 | 4.3e-289 | 21.09 | 0.0021, 0.00029 |
+| width at beta 3.5 against ln N, three largest of 5 cells, ideal width subtracted | 0.00274586 (0.00019), 0.000150531 (2.5e-05) | 116.9 | 1 | 3e-27 | 10.81 | 0.0021, 0.00028 |
+| width at beta 4.0 against ln N, ideal width subtracted (exit test) | 0.00805613 (8.4e-05), -0.000911151 (1.3e-05) | 13845.9 | 2 | 0 | 83.20 | 0.007, 0.0011 |
+| width at beta 4.0 against ln N, nothing subtracted | 0.827876 (8.4e-05), 0.00121359 (1.3e-05) | 2065.2 | 2 | 0 | 32.13 | 0.0027, 0.00041 |
+| width at beta 4.0 against ln N, three largest of 4 cells, ideal width subtracted | 0.00155407 (0.0001), 3.69897e-05 (1.5e-05) | 1373.6 | 1 | 1.2e-300 | 37.06 | 0.0038, 0.00057 |
+| width at beta 0.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.47741 (0.0028), 0.206192 (0.00046) | 49.1 | 3 | 1.3e-10 | 4.04 | 0.011, 0.0019 |
+| width at beta 0.0 against ln N, W0 subtracted (zero_temperature.py) | -0.49214 (0.0028), 0.208196 (0.00046) | 13.7 | 3 | 0.0034 | 2.14 | 0.006, 0.00099 |
+| width at beta 0.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.384577 (0.0021), 0.158751 (0.00035) | 46.8 | 3 | 3.7e-10 | 3.95 | 0.0083, 0.0014 |
 | width at beta 0.25 against ln N, W0 subtracted (zero_temperature.py) | -0.400017 (0.0021), 0.160853 (0.00035) | 6.1 | 3 | 0.11 | 1.00 | as they are |
-| width at beta 0.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.297409 (0.0018), 0.11847 (0.00029) | 28.7 | 3 | 2.5e-06 | 3.10 | 0.0056, 0.00088 |
+| width at beta 0.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.297402 (0.0018), 0.118468 (0.00029) | 28.7 | 3 | 2.5e-06 | 3.09 | 0.0056, 0.00088 |
 | width at beta 0.5 against ln N, W0 subtracted (zero_temperature.py) | -0.310347 (0.0018), 0.120187 (0.00029) | 0.1 | 3 | 0.99 | 1.00 | as they are |
-| width at beta 0.75 against ln N, ideal width subtracted (zero_temperature.py) | -0.222811 (0.0016), 0.085927 (0.00025) | 44.8 | 3 | 1e-09 | 3.86 | 0.006, 0.00097 |
-| width at beta 0.75 against ln N, W0 subtracted (zero_temperature.py) | -0.235153 (0.0016), 0.0876002 (0.00025) | 0.4 | 3 | 0.93 | 1.00 | as they are |
-| width at beta 1.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.16511 (0.001), 0.0616472 (0.00015) | 96.4 | 3 | 9.4e-21 | 5.67 | 0.0057, 0.00086 |
-| width at beta 1.0 against ln N, W0 subtracted (zero_temperature.py) | -0.178011 (0.001), 0.0633323 (0.00015) | 5.8 | 3 | 0.12 | 1.00 | as they are |
-| width at beta 1.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.114625 (0.00068), 0.0427027 (0.00011) | 186.3 | 3 | 3.9e-40 | 7.88 | 0.0054, 0.00083 |
-| width at beta 1.25 against ln N, W0 subtracted (zero_temperature.py) | -0.129981 (0.00068), 0.0447092 (0.00011) | 10.9 | 3 | 0.012 | 1.91 | 0.0013, 0.0002 |
-| width at beta 1.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.0854201 (0.00064), 0.0300756 (9.4e-05) | 344.4 | 3 | 2.5e-74 | 10.71 | 0.0069, 0.001 |
-| width at beta 1.5 against ln N, W0 subtracted (zero_temperature.py) | -0.0965764 (0.00064), 0.0315176 (9.5e-05) | 24.5 | 3 | 2e-05 | 2.86 | 0.0018, 0.00027 |
-| width at beta 1.75 against ln N, ideal width subtracted (zero_temperature.py) | -0.0513115 (0.00042), 0.0193723 (6.2e-05) | 568.3 | 3 | 7.6e-123 | 13.76 | 0.0057, 0.00086 |
-| width at beta 1.75 against ln N, W0 subtracted (zero_temperature.py) | -0.0665681 (0.00042), 0.0213377 (6.2e-05) | 55.5 | 3 | 5.5e-12 | 4.30 | 0.0018, 0.00027 |
-| width at beta 2.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.0331107 (0.00029), 0.0126051 (4.5e-05) | 1604.2 | 3 | 0 | 23.12 | 0.0068, 0.001 |
-| width at beta 2.0 against ln N, W0 subtracted (zero_temperature.py) | -0.0465169 (0.0003), 0.0143515 (4.5e-05) | 125.8 | 3 | 4.3e-27 | 6.48 | 0.0019, 0.00029 |
-| width at beta 2.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.0181062 (0.00024), 0.00768841 (3.6e-05) | 2399.7 | 3 | 0 | 28.28 | 0.0068, 0.001 |
-| width at beta 2.25 against ln N, W0 subtracted (zero_temperature.py) | -0.0314438 (0.00024), 0.00941917 (3.6e-05) | 254.1 | 3 | 8.6e-55 | 9.20 | 0.0022, 0.00033 |
-| width at beta 2.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.0140528 (0.00019), 0.00521336 (2.8e-05) | 2850.6 | 3 | 0 | 30.83 | 0.0058, 0.00086 |
-| width at beta 2.5 against ln N, W0 subtracted (zero_temperature.py) | -0.0222019 (0.00019), 0.00625356 (2.8e-05) | 179.3 | 3 | 1.3e-38 | 7.73 | 0.0015, 0.00022 |
-| width at beta 3.0 against ln N, ideal width subtracted (zero_temperature.py) | 0.00146708 (0.00012), 0.00111536 (1.7e-05) | 5493.3 | 3 | 0 | 42.79 | 0.0051, 0.00071 |
-| width at beta 3.0 against ln N, W0 subtracted (zero_temperature.py) | -0.00833204 (0.00012), 0.0023558 (1.7e-05) | 122.3 | 3 | 2.5e-26 | 6.38 | 0.00078, 0.00011 |
-| width at beta 3.5 against ln N, ideal width subtracted (zero_temperature.py) | 0.00552714 (9.5e-05), -0.000223964 (1.3e-05) | 7220.2 | 3 | 0 | 49.06 | 0.0046, 0.00065 |
-| width at beta 3.5 against ln N, W0 subtracted (zero_temperature.py) | -0.00306635 (9.8e-05), 0.000864931 (1.4e-05) | 17.7 | 3 | 0.00052 | 2.43 | 0.00024, 3.3e-05 |
-| width at beta 4.0 against ln N, ideal width subtracted (zero_temperature.py) | 0.00800204 (8.3e-05), -0.000904 (1.3e-05) | 14116.8 | 2 | 0 | 84.01 | 0.007, 0.0011 |
-| width at beta 4.0 against ln N, W0 subtracted (zero_temperature.py) | -0.000923685 (9e-05), 0.000284623 (1.4e-05) | 8.8 | 2 | 0.012 | 2.10 | 0.00019, 2.9e-05 |
-| width at beta 0 against ln N, W0 subtracted, for K (zero_temperature.py) | -0.492125 (0.0028), 0.208192 (0.00046) | 13.7 | 3 | 0.0033 | 2.14 | 0.006, 0.00099 |
-| width at beta 2.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.0222051 (0.00019), 0.00625448 (2.8e-05) | 178.3 | 3 | 2.1e-38 | 7.71 | 0.0015, 0.00022 |
-| width at beta 2.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.022627 (0.00016), 0.00632496 (2.3e-05) | 198.5 | 4 | 7.8e-42 | 7.05 | 0.0012, 0.00016 |
-| width at beta 2.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0255665 (0.00059), 0.0066965 (7.2e-05) | 3.2 | 1 | 0.073 | 1.00 | as they are |
-| energy at beta 2.5 in 1/N, from 199 tiles on (addendum.py) | 0.0243312 (1.8e-05), 0.00957299 (0.011) | 1116.6 | 2 | 3.4e-243 | 23.63 | 0.00041, 0.25 |
-| width at beta 3.0 against ln N, five cells, W0 subtracted (addendum.py) | -0.00833747 (0.00012), 0.00235721 (1.7e-05) | 119.3 | 3 | 1.1e-25 | 6.31 | 0.00077, 0.00011 |
-| width at beta 3.0 against ln N, six cells, W0 subtracted (addendum.py) | -0.00931387 (9.7e-05), 0.00250785 (1.2e-05) | 286.9 | 4 | 7.2e-61 | 8.47 | 0.00082, 0.0001 |
-| width at beta 3.0 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0117907 (0.00019), 0.00280084 (2.3e-05) | 1.7 | 1 | 0.19 | 1.00 | as they are |
-| energy at beta 3.0 in 1/N, from 199 tiles on (addendum.py) | 0.0108715 (1.3e-05), 0.855473 (0.011) | 1539.9 | 2 | 0 | 27.75 | 0.00035, 0.29 |
-| width at beta 3.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.00306938 (9.8e-05), 0.000865854 (1.4e-05) | 17.0 | 3 | 0.00071 | 2.38 | 0.00023, 3.2e-05 |
-| width at beta 3.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.00361012 (6.9e-05), 0.000949796 (8.2e-06) | 77.8 | 4 | 5.1e-16 | 4.41 | 0.0003, 3.6e-05 |
-| width at beta 3.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.00447174 (0.00013), 0.00104825 (1.5e-05) | 4.0 | 1 | 0.044 | 2.01 | 0.00027, 3.1e-05 |
-| energy at beta 3.5 in 1/N, from 199 tiles on (addendum.py) | 0.00437976 (1.5e-05), 1.51089 (0.009) | 473.1 | 2 | 1.8e-103 | 15.38 | 0.00023, 0.14 |
-| energy at beta 0.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.383933 (4.6e-05), -0.995412 (0.064), 1.76135 (5.8) | 1.4 | 2 | 0.49 | 1.00 | as they are |
-| energy at beta 0.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.317487 (4.8e-05), -1.17243 (0.056), 2.31784 (5.2) | 0.3 | 2 | 0.88 | 1.00 | as they are |
-| energy at beta 0.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.257449 (3.5e-05), -1.25603 (0.051), 6.01976 (4.8) | 0.6 | 2 | 0.75 | 1.00 | as they are |
-| energy at beta 0.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.204764 (3.4e-05), -1.31945 (0.052), 13.2459 (4.9) | 0.1 | 2 | 0.95 | 1.00 | as they are |
-| energy at beta 1.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.160138 (3.3e-05), -1.35586 (0.05), 23.5269 (4.2) | 5.5 | 2 | 0.065 | 1.00 | as they are |
-| energy at beta 1.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.123148 (3.1e-05), -1.48356 (0.047), 47.0749 (3.9) | 1.3 | 2 | 0.53 | 1.00 | as they are |
-| energy at beta 1.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0929772 (3e-05), -1.58535 (0.052), 72.5601 (4.3) | 0.5 | 2 | 0.79 | 1.00 | as they are |
-| energy at beta 1.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0688252 (2.6e-05), -1.56826 (0.04), 99.2879 (3.3) | 5.1 | 2 | 0.078 | 1.00 | as they are |
-| energy at beta 2.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.049907 (2.4e-05), -1.45568 (0.034), 120.812 (2.7) | 18.7 | 2 | 8.6e-05 | 3.06 | 7.5e-05, 0.1, 8.4 |
-| energy at beta 2.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0354715 (2.2e-05), -1.2163 (0.028), 132.818 (2.2) | 140.8 | 2 | 2.7e-31 | 8.39 | 0.00019, 0.23, 19 |
-| energy at beta 2.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0245833 (1.9e-05), -0.590891 (0.017), 113.845 (1.6) | 442.4 | 2 | 8.7e-97 | 14.87 | 0.00028, 0.26, 24 |
-| energy at beta 3.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.011051 (1.4e-05), 0.4304 (0.016), 78.2031 (1.4) | 899.9 | 2 | 3.9e-196 | 21.21 | 0.00029, 0.35, 29 |
-| energy at beta 3.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.00448138 (1.6e-05), 1.31309 (0.014), 34.8269 (1.1) | 305.5 | 2 | 4.7e-67 | 12.36 | 0.0002, 0.18, 14 |
-| energy at beta 4.0 in 1/N and 1/N^2, 4 cells from 76 tiles on (added) | 0.00157422 (1.3e-05), 1.78758 (0.0082), 10.3161 (0.63) | 15.4 | 1 | 8.7e-05 | 3.92 | 5.2e-05, 0.032, 2.5 |
+| width at beta 0.75 against ln N, ideal width subtracted (zero_temperature.py) | -0.222936 (0.0016), 0.0859442 (0.00025) | 44.2 | 3 | 1.4e-09 | 3.84 | 0.006, 0.00097 |
+| width at beta 0.75 against ln N, W0 subtracted (zero_temperature.py) | -0.235149 (0.0016), 0.0875992 (0.00025) | 0.4 | 3 | 0.93 | 1.00 | as they are |
+| width at beta 1.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.165074 (0.001), 0.0616423 (0.00015) | 95.8 | 3 | 1.2e-20 | 5.65 | 0.0057, 0.00086 |
+| width at beta 1.0 against ln N, W0 subtracted (zero_temperature.py) | -0.178008 (0.001), 0.0633319 (0.00015) | 5.7 | 3 | 0.13 | 1.00 | as they are |
+| width at beta 1.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.114648 (0.00069), 0.0427055 (0.00011) | 185.6 | 3 | 5.4e-40 | 7.87 | 0.0054, 0.00084 |
+| width at beta 1.25 against ln N, W0 subtracted (zero_temperature.py) | -0.129986 (0.00069), 0.0447095 (0.00011) | 10.9 | 3 | 0.012 | 1.90 | 0.0013, 0.0002 |
+| width at beta 1.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.0854021 (0.00064), 0.0300723 (9.5e-05) | 344.2 | 3 | 2.7e-74 | 10.71 | 0.0069, 0.001 |
+| width at beta 1.5 against ln N, W0 subtracted (zero_temperature.py) | -0.0965724 (0.00064), 0.0315167 (9.5e-05) | 24.5 | 3 | 2e-05 | 2.85 | 0.0018, 0.00027 |
+| width at beta 1.75 against ln N, ideal width subtracted (zero_temperature.py) | -0.051301 (0.00042), 0.0193683 (6.3e-05) | 565.5 | 3 | 3e-122 | 13.73 | 0.0058, 0.00086 |
+| width at beta 1.75 against ln N, W0 subtracted (zero_temperature.py) | -0.0665636 (0.00042), 0.0213362 (6.3e-05) | 55.2 | 3 | 6.3e-12 | 4.29 | 0.0018, 0.00027 |
+| width at beta 2.0 against ln N, ideal width subtracted (zero_temperature.py) | -0.0334891 (0.0003), 0.0126567 (4.6e-05) | 1556.2 | 3 | 0 | 22.78 | 0.0069, 0.001 |
+| width at beta 2.0 against ln N, W0 subtracted (zero_temperature.py) | -0.0466199 (0.0003), 0.0143654 (4.6e-05) | 122.3 | 3 | 2.4e-26 | 6.39 | 0.0019, 0.00029 |
+| width at beta 2.25 against ln N, ideal width subtracted (zero_temperature.py) | -0.0186794 (0.00025), 0.00776644 (3.7e-05) | 2269.8 | 3 | 0 | 27.51 | 0.0068, 0.001 |
+| width at beta 2.25 against ln N, W0 subtracted (zero_temperature.py) | -0.0316052 (0.00025), 0.00944168 (3.7e-05) | 237.5 | 3 | 3.3e-51 | 8.90 | 0.0022, 0.00033 |
+| width at beta 2.5 against ln N, ideal width subtracted (zero_temperature.py) | -0.0140184 (0.00019), 0.00520737 (2.8e-05) | 2847.1 | 3 | 0 | 30.81 | 0.0058, 0.00087 |
+| width at beta 2.5 against ln N, W0 subtracted (zero_temperature.py) | -0.0221845 (0.00019), 0.00625061 (2.8e-05) | 178.2 | 3 | 2.1e-38 | 7.71 | 0.0015, 0.00022 |
+| width at beta 3.0 against ln N, ideal width subtracted (zero_temperature.py) | 0.00210247 (0.00013), 0.00103502 (1.7e-05) | 4886.6 | 3 | 0 | 40.36 | 0.0051, 0.0007 |
+| width at beta 3.0 against ln N, W0 subtracted (zero_temperature.py) | -0.00833692 (0.00013), 0.0023563 (1.8e-05) | 120.1 | 3 | 7.4e-26 | 6.33 | 0.00082, 0.00011 |
+| width at beta 3.5 against ln N, ideal width subtracted (zero_temperature.py) | 0.00616184 (9.9e-05), -0.000306193 (1.4e-05) | 6705.8 | 3 | 0 | 47.28 | 0.0047, 0.00065 |
+| width at beta 3.5 against ln N, W0 subtracted (zero_temperature.py) | -0.00306272 (0.0001), 0.000864334 (1.4e-05) | 17.5 | 3 | 0.00055 | 2.42 | 0.00025, 3.4e-05 |
+| width at beta 4.0 against ln N, ideal width subtracted (zero_temperature.py) | 0.00805613 (8.4e-05), -0.000911151 (1.3e-05) | 13845.9 | 2 | 0 | 83.20 | 0.007, 0.0011 |
+| width at beta 4.0 against ln N, W0 subtracted (zero_temperature.py) | -0.000922917 (9.1e-05), 0.000284526 (1.4e-05) | 8.7 | 2 | 0.013 | 2.08 | 0.00019, 2.9e-05 |
+| width at beta 0 against ln N, W0 subtracted, for K (zero_temperature.py) | -0.49214 (0.0028), 0.208196 (0.00046) | 13.7 | 3 | 0.0034 | 2.14 | 0.006, 0.00099 |
+| width at beta 2.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.0221878 (0.00019), 0.00625156 (2.8e-05) | 177.3 | 3 | 3.4e-38 | 7.69 | 0.0015, 0.00022 |
+| width at beta 2.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.0226204 (0.00016), 0.00632391 (2.3e-05) | 198.0 | 4 | 1e-41 | 7.04 | 0.0012, 0.00017 |
+| width at beta 2.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.025567 (0.00059), 0.00669642 (7.2e-05) | 3.2 | 1 | 0.075 | 1.00 | as they are |
+| energy at beta 2.5 in 1/N, from 199 tiles on (addendum.py) | 0.0243299 (1.8e-05), 0.00994105 (0.011) | 1111.1 | 2 | 5.4e-242 | 23.57 | 0.00041, 0.25 |
+| width at beta 3.0 against ln N, five cells, W0 subtracted (addendum.py) | -0.00834216 (0.00013), 0.00235768 (1.8e-05) | 117.2 | 3 | 3.1e-25 | 6.25 | 0.00081, 0.00011 |
+| width at beta 3.0 against ln N, six cells, W0 subtracted (addendum.py) | -0.00937258 (0.0001), 0.00251486 (1.3e-05) | 280.7 | 4 | 1.6e-59 | 8.38 | 0.00085, 0.00011 |
+| width at beta 3.0 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0117902 (0.00019), 0.0028008 (2.3e-05) | 1.7 | 1 | 0.2 | 1.00 | as they are |
+| energy at beta 3.0 in 1/N, from 199 tiles on (addendum.py) | 0.0108688 (1.3e-05), 0.851176 (0.011) | 1512.8 | 2 | 0 | 27.50 | 0.00035, 0.3 |
+| width at beta 3.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.00306649 (0.0001), 0.000865356 (1.4e-05) | 16.9 | 3 | 0.00075 | 2.37 | 0.00024, 3.3e-05 |
+| width at beta 3.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.00362557 (7.1e-05), 0.000951536 (8.5e-06) | 76.0 | 4 | 1.2e-15 | 4.36 | 0.00031, 3.7e-05 |
+| width at beta 3.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0044686 (0.00013), 0.00104791 (1.5e-05) | 3.9 | 1 | 0.047 | 1.98 | 0.00027, 3.1e-05 |
+| energy at beta 3.5 in 1/N, from 199 tiles on (addendum.py) | 0.00438506 (1.5e-05), 1.50327 (0.0094) | 465.3 | 2 | 9.2e-102 | 15.25 | 0.00023, 0.14 |
+| energy at beta 0.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.383933 (4.6e-05), -0.995428 (0.064), 1.76286 (5.8) | 1.4 | 2 | 0.49 | 1.00 | as they are |
+| energy at beta 0.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.317487 (4.8e-05), -1.17241 (0.056), 2.31558 (5.2) | 0.3 | 2 | 0.88 | 1.00 | as they are |
+| energy at beta 0.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.257449 (3.5e-05), -1.25609 (0.051), 6.02284 (4.8) | 0.6 | 2 | 0.75 | 1.00 | as they are |
+| energy at beta 0.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.204764 (3.5e-05), -1.31943 (0.052), 13.246 (4.9) | 0.1 | 2 | 0.95 | 1.00 | as they are |
+| energy at beta 1.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.160138 (3.3e-05), -1.35559 (0.05), 23.5081 (4.2) | 5.4 | 2 | 0.066 | 1.00 | as they are |
+| energy at beta 1.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.123147 (3.1e-05), -1.48264 (0.047), 47.012 (4) | 1.2 | 2 | 0.54 | 1.00 | as they are |
+| energy at beta 1.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0929772 (3e-05), -1.58552 (0.052), 72.5729 (4.4) | 0.5 | 2 | 0.79 | 1.00 | as they are |
+| energy at beta 1.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0688256 (2.6e-05), -1.56954 (0.041), 99.3797 (3.4) | 5.0 | 2 | 0.081 | 1.00 | as they are |
+| energy at beta 2.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0499065 (2.5e-05), -1.45568 (0.034), 120.817 (2.8) | 18.7 | 2 | 8.8e-05 | 3.06 | 7.5e-05, 0.1, 8.4 |
+| energy at beta 2.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0354693 (2.2e-05), -1.21454 (0.028), 132.695 (2.2) | 140.0 | 2 | 4e-31 | 8.37 | 0.00019, 0.24, 19 |
+| energy at beta 2.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0245825 (1.9e-05), -0.590704 (0.017), 113.855 (1.6) | 440.3 | 2 | 2.5e-96 | 14.84 | 0.00028, 0.26, 24 |
+| energy at beta 3.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0110505 (1.4e-05), 0.423773 (0.017), 78.7884 (1.4) | 880.1 | 2 | 7.6e-192 | 20.98 | 0.0003, 0.35, 29 |
+| energy at beta 3.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.00448821 (1.6e-05), 1.30158 (0.015), 35.6614 (1.1) | 297.4 | 2 | 2.7e-65 | 12.19 | 0.0002, 0.18, 14 |
+| energy at beta 4.0 in 1/N and 1/N^2, 4 cells from 76 tiles on (added) | 0.00157449 (1.3e-05), 1.78723 (0.0083), 10.343 (0.65) | 15.3 | 1 | 9e-05 | 3.92 | 5.2e-05, 0.033, 2.5 |
 
 | Script | Line | Formal errors | Widened errors | Detail with widened errors |
 | --- | --- | --- | --- | --- |
-| exit_test | 76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | 0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00229; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2 |
+| exit_test | 76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | 0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00230; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2 |
 | exit_test | 199 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | 0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10 |
 | exit_test | 304 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | 0.16039(0.00015) against 0.1600: +0.00039, allowed 0.00226; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22 |
 | exit_test | 521 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours) | pass | pass | 0.15760(0.00011) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46 |
@@ -199,11 +199,11 @@ None.
 | exit_test | the intercept is larger at larger strain (76 family above 199 family) | pass | pass | +0.00407 |
 | exit_test | infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12) | pass | pass | 0.16016(0.00002); spread between the three estimates 0.00012 |
 | exit_test | energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3 | pass | pass | largest difference -0.00062 at beta 3.0 |
-| exit_test | specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours) | pass | pass | 0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0248; 3.0: +0.0085 of 0.0267; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117 |
+| exit_test | specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours) | pass | pass | 0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0249; 3.0: +0.0085 of 0.0268; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117 |
 | exit_test | entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14) | pass | pass | 0.3914(0.0003) |
 | exit_test | every energy used here comes from chains with a plateau | pass | pass | 72 of 72 points |
 | exit_test | infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I) | pass | pass | 0.2062(0.0019) against 0.2151(0.0093); K = 0.772 |
-| exit_test | slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours) | FAIL | FAIL | 0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.037; 1.0: -0.020 of 0.038; 1.25: -0.042 of 0.049; 1.5: -0.043 of 0.067; 1.75: -0.095 of 0.092; 2.0: -0.114 of 0.153; 2.25: -0.238 of 0.230; 2.5: -0.228 of 0.314; 3.0: -0.650 of 0.828; 3.5: -1.346 of 1.628 |
+| exit_test | slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours) | FAIL | FAIL | 0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.037; 1.0: -0.021 of 0.038; 1.25: -0.042 of 0.049; 1.5: -0.043 of 0.068; 1.75: -0.096 of 0.092; 2.0: -0.111 of 0.153; 2.25: -0.231 of 0.231; 2.5: -0.229 of 0.315; 3.0: -0.682 of 0.824; 3.5: -1.436 of 1.631 |
 | exit_test | every width used here comes from chains with a plateau | pass | pass | 14 of 14 temperatures |
 | zero_temperature | every cold chain stayed in the lowest level | pass | pass |  |
 | zero_temperature | added 23 December 2026 by the acceptance gates: with the zero-temperature average subtracted, every point of Fig. 22 agrees within two combined errors | pass | pass | 13 of 13 |
@@ -211,17 +211,17 @@ None.
 | addendum | beta 2.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 8, 8 of 8 |
 | addendum | beta 2.5: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy -0.31, width -2.12 |
 | addendum | beta 2.5: every chain is at least 2,000 integrated times of its own longest wave | FAIL | FAIL | shortest 1300; integrated times 150 to 215 sweeps |
-| addendum | beta 2.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | pass | pass | +0.010 |
+| addendum | beta 2.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | pass | pass | +0.011 |
 | addendum | beta 2.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | -0.036 of 0.185 |
 | addendum | beta 3.0: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 8, 7 of 8 |
 | addendum | beta 3.0: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy -0.33, width -0.92 |
 | addendum | beta 3.0: every chain is at least 2,000 integrated times of its own longest wave | pass | pass | shortest 2192; integrated times 164 to 237 sweeps |
-| addendum | beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.061 |
+| addendum | beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.063 |
 | addendum | beta 3.0: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | +0.049 of 0.601 |
 | addendum | beta 3.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 7, 7 of 8 |
 | addendum | beta 3.5: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy +1.14, width +0.02 |
 | addendum | beta 3.5: every chain is at least 2,000 integrated times of its own longest wave | FAIL | FAIL | shortest 1474; integrated times 181 to 342 sweeps |
-| addendum | beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.092 |
+| addendum | beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.095 |
 | addendum | beta 3.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | +0.106 of 0.803 |
 
 ## Rows for the gates thread
