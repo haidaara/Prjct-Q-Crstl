@@ -413,3 +413,30 @@ Known weak points, for the reviewers:
   with either.
 * The trap listing is complete only on 76 tiles; on 199 two runs and on 521 twenty-one of
   forty are undecided.
+
+**23 December 2026, after the acceptance gates.** No line and no value of this record
+changes. Gate G25 tested every analysis of this record on synthetic data drawn from the model
+the analysis assumes (`gates/records/G25_systematics.md`); the remade runs repeat the logs.
+Notes for whoever quotes these numbers:
+
+* Small biases of the estimators, all below 0.4 of the quoted error: the odd-mode times of
+  part 2 read 0.9, 0.8 and 1.5% high at beta 3, 3.5, 4; the mean escape time from a trap
+  reads 7 to 8% high where few escapes are seen (199 tiles at beta 5, 76 tiles at beta 4),
+  its median is right; a 90% time reads about 1% low and its 95% interval holds the truth in
+  93% of the sets.
+* Four 90% times of part 3 come from runs shorter than twice the value, where a quantile
+  reads low (measured: -4.4% for a median with runs of 1.5 times its length): 76 tiles at
+  beta 4 (425 sweeps, runs of 608, upper end of the interval not reached), 199 tiles at beta
+  4.5 (1,043, runs of 1,592, upper end not reached), 521 tiles at beta 4.5 (2,529, runs of
+  4,168), 1,364 tiles at beta 5 (7,866, runs of 10,912).
+* Means over few events. 84 of the 137 published means of M6 and M7 ("mismatches left" and
+  the like) rest on fewer than 20 events, and 13 on none, printed as 0 with error 0. For
+  those the standard error is not an interval: table 3 of the G25 record gives the exact
+  68.27% and 95.45% intervals and, for no event in n runs, the upper limits. Example: 1 event
+  in 400 runs is printed 0.0050(50); the exact 95.45% interval is 0.0001 to 0.0284.
+* Slope of ln(odd time) against beta, 1.85(7) over beta 3 to 4: a barrier of 2 gives slope 2
+  only in the limit of low temperature; at beta 3 to 4 on 76 tiles the correction is of the
+  size seen (the share of the first excited level is 0.15 at beta 3). Gate G36 records the
+  local slopes at lower temperature.
+* Shares of stuck and healed runs: the Wilson intervals hold the truth in 93 to 96% of the
+  sets where they claim 95%.
