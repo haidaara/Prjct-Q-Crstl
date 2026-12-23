@@ -43,12 +43,13 @@ interval apart that the chain is expected to spend 250 sweeps above the lowest l
 over lowest counts of G18, G20 and G32); the share of time in the lowest level is averaged in the same way.
 Runner, 23 December 2026, 15:55 UTC, first run stopped before a chain was finished: the loops over the readings run in C
 (`chain_loop.py`); the numbers of a chain are the same (checked against the loop in Python, `same_chain`).
-Runner, same day, 16:20 UTC, before any result (rule U3 after G24c: at least five of the slowest times are dropped, from
+Runner, same day, 16:00 UTC, before any result (rule U3 after G24c: at least five of the slowest times are dropped, from
 every start): on 76 and 199 tiles from beta 3.5 up the chains drop 5 exp(2 beta) sweeps where that is more than M5's rule
 gives. A random start is a quench to beta, and some of them end in one of M6's traps, a tiling above the lowest level with
 no way out that costs less than 2; one way out opens once in exp(2 beta) sweeps. Measured on 200 quenches a point: after
-M5's 2,000 sweeps 10% (76 tiles) and 14% (199) had not yet seen the lowest level at beta 5, and 17% and 20% at beta 6;
-after 2 exp(2 beta) sweeps none. The cells of 11 to 29 tiles have no such trap (0 of 400 later than 18 sweeps).
+M5's 2,000 sweeps 20 (76 tiles) and 28 (199) had not yet seen the lowest level at beta 5, and 33 and 40 at beta 6; after
+exp(2 beta) sweeps 1 on each cell at beta 6 and none at beta 5; after 2 exp(2 beta) sweeps none of the 800. The cells of
+11 to 29 tiles have no such trap (0 of 400 later than 18 sweeps).
 
   python gates/g31_entropy_sum_rule.py
 """
