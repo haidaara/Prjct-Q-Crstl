@@ -41,6 +41,8 @@ the time on 76 tiles at beta 6) that single readings would find chains without a
 chain holds 10,000 readings on every cell, and each reading is the average over so many sub-readings one
 interval apart that the chain is expected to spend 250 sweeps above the lowest level (first-level counts
 over lowest counts of G18, G20 and G32); the share of time in the lowest level is averaged in the same way.
+Runner, 23 December 2026, 15:55 UTC, first run stopped before a chain was finished: the loops over the readings run in C
+(`chain_loop.py`); the numbers of a chain are the same (checked against the loop in Python, `same_chain`).
 
   python gates/g31_entropy_sum_rule.py
 """
@@ -51,6 +53,7 @@ from stage4_tools import Sum, add_to_record, m5_times, mean_of, rejected, run_jo
 
 import numpy as np
 
+import chain_loop as loop
 import g18_exact_counts as G
 import g20_supercells as S
 from common import P_LINE, Gate
@@ -80,22 +83,35 @@ def settings(cell, beta):
     return slow, every, discard, hot, 10_000 if isinstance(cell, int) else 40_000, 1
 
 
-def chain(cell, beta, seed, every, discard, hot, samples, sub):
+def chain(cell, beta, seed, every, discard, hot, samples, sub, in_python=False):
     s = (OpenSampler if beta >= TURN else FastSampler)(first_state(cell), 0.0, seed=f"G31/{cell}/{beta}/{seed}")
     if seed % 2:
         s.run(hot)
     s.set_beta(beta)
     s.run(discard)
-    e, low = np.empty(samples), 0
-    for k in range(samples):
-        total = 0
-        for _ in range(sub):
-            s.run(every)
-            total += s.energy
-            low += s.energy == 2
-        e[k] = total / sub
+    if in_python:
+        e, low = np.empty(samples), 0
+        for k in range(samples):
+            total = 0
+            for _ in range(sub):
+                s.run(every)
+                total += s.energy
+                low += s.energy == 2
+            e[k] = total / sub
+    elif beta >= TURN:
+        above, lowest = loop.free_bins(s, every * s.n, sub, samples, 2)
+        e, low = (above + 2 * sub) / sub, int(lowest.sum())
+    else:                                                            # one sub-reading only
+        e = loop.plain_series(s, every, samples)[0]
+        low = int((e == 2).sum())
     s.verify()
     return {"E": e, "p0": low / (samples * sub), "min": e.min()}
+
+
+def same_chain(cell, beta, sub):
+    """Do the loops in C and in Python give one chain?"""
+    a, b = (chain(cell, beta, 1, 2, 100, 50, 300, sub, in_python=p) for p in (False, True))
+    return np.array_equal(a["E"], b["E"]) and a["p0"] == b["p0"]
 
 
 def simpson(n, h):
@@ -172,6 +188,8 @@ def exact(cell):
 
 
 if __name__ == "__main__":
+    if not all(same_chain(c, b, sub) for c in SMALL + LARGE for b, sub in ((0.0, 1), (2.0, 1), (3.5, 7), (5.0, 20))):
+        raise SystemExit("The loop in C does not give the chain of the loop in Python.")
     gate = Gate("G31", "Entropy sum rule: the integral of the energy counts the states")
 
     def measure(pool, cells, first, chains):

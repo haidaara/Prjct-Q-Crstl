@@ -39,22 +39,31 @@ def chain(fixture, beta, seed, samples, every, discard):
     plain = fixture in G.PERIODIC_CLEAN
     s = (FastSampler if plain else OpenSampler)(S.start(fixture), beta, seed=seed)
     s.run(discard) if plain else s.run_plain(discard * s.n)
-    e, f, m = (np.empty(samples) for _ in range(3))
-    long, tail = ctypes.c_longlong, (ctypes.c_longlong(every), ctypes.c_longlong(samples), _at(e), _at(f), _at(m))
     if plain:
-        s.energy = library().loop_plain(
-            ctypes.cast(s._lib.qc_run, ctypes.c_void_p), ctypes.cast(s._lib.qc_flippable, ctypes.c_void_p), s.n, _at(s.nb),
-            _at(s.idx), _at(s.coord), _at(s._pacc), _at(s.pick), _at(s.accept), _at(s._counts), long(s.energy), *tail)
-        s.attempts += samples * every * s.n
+        e, f, m = plain_series(s, every, samples)
     else:
+        e, f, m = (np.empty(samples) for _ in range(3))
+        long = ctypes.c_longlong
         s.energy = library().loop_open(
             ctypes.cast(s._lib.qc7_run_plain, ctypes.c_void_p), ctypes.cast(s._lib.qc7_build, ctypes.c_void_p), s.n, _at(s.nb),
             _at(s.sect), _at(s.idx), _at(s.coord), _at(s.frozen), _at(s.zone), s.zones, _at(s._table), _at(s._cls), _at(s._pos),
             _at(s._members), _at(s._count), len(s._count), _at(s.streams["pick"]), _at(s.streams["accept"]), _at(s._counts),
-            long(s.energy), *tail)
+            long(s.energy), long(every), long(samples), _at(e), _at(f), _at(m))
         s.time += samples * every * s.n
     s.verify()
     return {"energy": e, "flippable": f, "index": m}
+
+
+def plain_series(s, every, samples):
+    """(energy, flippable places, mean index) after each ``s.run(every)``; ``s`` is a `FastSampler`."""
+    e, f, m = (np.empty(samples) for _ in range(3))
+    long = ctypes.c_longlong
+    s.energy = library().loop_plain(
+        ctypes.cast(s._lib.qc_run, ctypes.c_void_p), ctypes.cast(s._lib.qc_flippable, ctypes.c_void_p), s.n, _at(s.nb), _at(s.idx),
+        _at(s.coord), _at(s._pacc), _at(s.pick), _at(s.accept), _at(s._counts), long(s.energy), long(every), long(samples), _at(e),
+        _at(f), _at(m))
+    s.attempts += samples * every * s.n
+    return e, f, m
 
 
 def free_bins(s, step, per, bins, ground):
