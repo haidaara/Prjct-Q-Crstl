@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 22 December 2026, 21:55 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 04:35 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -16,7 +16,8 @@ records updated.
 | G21 | finding 2 identified; F2 on M7 layouts decides S1 or S3 | Opus runner, verdict Fable |
 | G38 | M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); three M4 lines wait for the requote | Fable after G24 |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
-| G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b running | Opus runner, verdicts Fable |
+| G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b PASSES, see next row | Opus runner, verdicts Fable |
+| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain | done |
 | G25, G26 | running (G25 on the revised tool) | Opus runner |
 | G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
 | G23 | unit tests run on all 38 broken copies: 32 caught by a test, 1 stopped by the code's own check, 5 pass every unit test (B05 half turn with an index offset, B08 arrows turned in pairs, B33 to B35 in the M5 analysis script). S2: five gaps in the tests. Closed when each has its test and B33 to B35 have gone through the full M5 exit test at the requote | Opus runner, verdict Fable |

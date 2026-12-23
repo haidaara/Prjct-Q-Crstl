@@ -244,3 +244,19 @@ else stops for it. The result goes into G24b's record as line A3.
   chains of 1,000 odd-mode times each, through `combine_series`; expected 2.5 by the half turn.
 - The M5 production chains are made again as soon as G24b's own runs are through; they do not
   depend on the tool. The requote itself waits for the verdict on G24b.
+
+## 11. Verdict on G24b (23 December, 04:35 UTC)
+
+G24b PASSES, 214 of 214 lines, read line by line by the gates thread
+(`gates/records/logs/G24b.log`, table `gates/records/G24b_table.json`). The revised tool is
+accepted and the requote is released.
+- S: 156 of 156 rows. Error bars are too small only where every group is flagged.
+- U: 54 of 54 rows; one condition (36-tile patch, beta 2, 4,000 tau_E) passed on its repeat
+  with 4,000 fresh chains (p 0.74 for the energy, 0.054 for the specific heat).
+- G: 6,300 groups of eight, 0.742 and 0.973 within 1 and 2 errors.
+- F: 198 of 200 chains at beta 6 constant, exactly those frozen, every group flagged.
+- A3: z +0.78 (29 tiles, 16,000 chains) and +0.16 (patch, 6,000 chains): no bias of the sampler.
+Limits, stated and not failures: at the edge of the rare regime (14 to 30% of groups flagged)
+the two-error coverage is 0.94; rule U5 is 4,000 tau_E per chain for the specific heat, and
+its pulls still lean there (mean pull -0.13 to -0.18 on the patch at beta 2); the mean index
+on the clean cells passes only by its flags.
