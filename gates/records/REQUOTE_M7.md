@@ -114,6 +114,19 @@ Made by `gates/requote_m7.py` from the chains of F2 (32 chains of 96,000 kept sw
 | patch_pore, beta 4.0: rim density | 0.002162 (2.8e-05) | 0.002211 (6.5e-06) | +1.72 |
 | patch_pore, beta 4.0: bulk density | 0.0018255 (2.9e-05) | 0.0017902 (4.9e-06) | -1.19 |
 
+## Like for like, with the measured and with the pooled clean value
+
+Clean cell, wall over bulk, pooled over beta 2 and 3: 0.99734 (0.00138).
+
+| Layout | M7 (error) | Long runs, clean value of the same beta (error) | Clean value of the same beta | Long runs, pooled clean value (error) |
+| --- | --- | --- | --- | --- |
+| pin_m, beta 2.0 | 0.5300 (0.0057) | 0.5241 (0.0012) | 0.9975 (0.0014) | 0.5242 (0.0012) |
+| pin_m, beta 3.0 | 0.5006 (0.014) | 0.4769 (0.003) | 0.9959 (0.0045) | 0.4762 (0.0022) |
+| pin_m, beta 4.0 | 0.4033 (0.027) | 0.4830 (0.0094) | 0.9397 (0.014) | 0.4551 (0.0059) |
+| pore_m, beta 2.0 | 0.8919 (0.0072) | 0.8949 (0.0022) | 0.9975 (0.0014) | 0.8951 (0.0022) |
+| pore_m, beta 3.0 | 1.0450 (0.025) | 1.0013 (0.0057) | 0.9959 (0.0045) | 0.9999 (0.0037) |
+| pore_m, beta 4.0 | 1.0977 (0.059) | 1.2509 (0.022) | 0.9397 (0.014) | 1.1786 (0.012) |
+
 ## Changeable edges next to the pins, like for like
 
 Edges of pin_m by class: {'frozen': 257, 'wall': 54, 'near': 205, 'bulk': 2212}.

@@ -24,6 +24,10 @@ their seeds and reads the zones too; every E and wall density must equal F2's st
    two classes) it is shared equally among them, so that rounding decides nothing. Beside it, the same with "wall" (pinned-free) and "near" (free-free) edges alone.
    Error: M7's rule for its like-for-like ratio (mean over chains of the ratio in each cell, errors in quadrature).
 
+4. Added on request (gates thread, 23 December, after the first table): the like-for-like ratios again with
+   the clean cell's ratio pooled over beta 2 and 3 (weights 1/error^2) in the denominator. In the clean
+   cell the ratio cannot depend on beta, and its beta 4 chains hold only 10 times of x.
+
   python gates/requote_m7.py chains <F2 store> | table <F2 store>
 """
 import json
@@ -238,9 +242,17 @@ def table(folder):
                 if old[lay][str(b)]["density"][k]:
                     (v, e), (w, f) = old[lay][str(b)]["density"][k], new[lay][str(b)]["density"][k]
                     ratios.append({"name": f"{lay}, beta {b}: {zone}", "old": v, "old_error": e, "new": w, "new_error": f, "z": (w - v) / math.hypot(e, f)})
+    clean = [new["clean"][str(b)]["wall_over_bulk"] for b in (2.0, 3.0)]
+    weights = [1 / e ** 2 for _, e in clean]
+    pooled = [sum(w * v for w, (v, _) in zip(weights, clean)) / sum(weights), 1 / math.sqrt(sum(weights))]
+    against_pooled = {}
+    for lay in ("pin_m", "pore_m"):
+        for b in P.EQ_BETAS:
+            (m, e), (m0, e0) = new[lay][str(b)]["wall_over_bulk"], pooled
+            against_pooled[f"{lay}, beta {b}"] = [m / m0, m / m0 * math.hypot(e / m, e0 / m0)]
     zone, edges = changeable(data)
     out = RECORDS / "requote" / "m7.json"
-    out.write_text(json.dumps({"direct": rows, "derived": ratios, "verdicts": verdicts, "changeable": zone, "edges_of_pin_m": edges, "part4": new}, indent=1))
+    out.write_text(json.dumps({"direct": rows, "derived": ratios, "verdicts": verdicts, "clean_pooled": pooled, "like_for_like_pooled": against_pooled, "changeable": zone, "edges_of_pin_m": edges, "part4": new}, indent=1))
     changed = [v["name"] for v in verdicts if v["old"][1] != v["new"][1]]
     print(f"{len(rows)} direct and {len(ratios)} derived numbers; {len(verdicts)} criteria, changed: {changed or 'none'}")
 
@@ -254,6 +266,13 @@ def table(folder):
            f"{', '.join(r['flags'])} |" for r in rows]
     md += ["", "## Derived numbers of part 4, by M7's own code", "", "| Quantity | M7 (error) | Long runs (error) | z |", "| --- | --- | --- | --- |"]
     md += [f"| {r['name']} | {r['old']:.5g} ({r['old_error']:.2g}) | {r['new']:.5g} ({r['new_error']:.2g}) | {r['z']:+.2f} |" for r in ratios]
+    md += ["", "## Like for like, with the measured and with the pooled clean value", "",
+           f"Clean cell, wall over bulk, pooled over beta 2 and 3: {pooled[0]:.5f} ({pooled[1]:.5f}).", "",
+           "| Layout | M7 (error) | Long runs, clean value of the same beta (error) | Clean value of the same beta | Long runs, pooled clean value (error) |", "| --- | --- | --- | --- | --- |"]
+    for name, (v, e) in against_pooled.items():
+        lay, b = name.split(", beta ")
+        (a, ea), (c, ec), (d, ed) = old[lay][b]["like_for_like"], new[lay][b]["like_for_like"], new["clean"][b]["wall_over_bulk"]
+        md.append(f"| {name} | {a:.4f} ({ea:.2g}) | {c:.4f} ({ec:.2g}) | {d:.4f} ({ed:.2g}) | {v:.4f} ({e:.2g}) |")
     md += ["", "## Changeable edges next to the pins, like for like", "", f"Edges of pin_m by class: {edges}.", "",
            "| beta | Edges | pin_m over clean (error) |", "| --- | --- | --- |"]
     md += [f"| {r['beta']} | {r['edges']} | {r['ratio']:.3f} ({r['error']:.3f}) |" for r in zone]
