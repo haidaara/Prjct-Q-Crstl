@@ -121,7 +121,8 @@ def readings(tool, series, x, beta):
         data = series[name] / tiles if name == "energy" else series[name]
         r = tool.mean_with_error(list(data))
         out[name] = (r["mean"], r["error"], bool(r["trusted"]))
-    out["c"] = (*tool.specific_heat(list(series["energy"]), beta, tiles), True)
+    value, error = tool.specific_heat(list(series["energy"]), beta, tiles)
+    out["c"] = (value, error or 0.0, True)
     return out
 
 

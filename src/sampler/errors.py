@@ -28,7 +28,8 @@ Rules of use (revision of 22 December 2026, gates/protocols/error-tool-revision.
   run", not "exact".
 * No tool sees from one series a slow mode the series did not cross. The length is judged
   against the slowest time known from elsewhere (``slow_time``, ``L_STAR``).
-* A point made of several chains goes through ``combine_series``.
+* A point made of several chains goes through ``combine_series``, its specific heat through
+  ``combine_specific_heat``.
 
 NaN and infinite input is refused with a ValueError by every function (acceptance gates,
 December 2026), as are columns or weights of unequal length.
@@ -329,8 +330,9 @@ def specific_heat(energies, beta, n_tiles, n_blocks=32, weights=None):
     """c = beta**2 (<E**2> - <E>**2) / N per tile with a jackknife error (Newman and Barkema
     Eq. 1.37; Tang and Jaric Eq. 6.13 with the factor N restored). ``energies`` are total
     energies. With ``weights`` the averages are weighted (rejection-free runs). Returns
-    (value, error). An error of 0.0 means that the energy never changed in this run, not that
-    the value is exact.
+    (value, error). The error is None if all leave-one-out values agree: the energy never changed,
+    or it repeats itself in every block (0, 1, 0, 1, ...), and the run says nothing about its own
+    error. At beta 0 the value is 0 by its factor and the error 0.0.
 
     The error has n_blocks - 1 degrees of freedom (31), so an interval is the error times
     ``student_factor(n_blocks - 1, coverage)``. Each block should hold at least 100 integrated
@@ -348,7 +350,7 @@ def specific_heat(energies, beta, n_tiles, n_blocks=32, weights=None):
         return beta * beta * (m2 - m1 * m1) / n_tiles
 
     value, error, _ = jackknife(block_sums(cols, n_blocks), estimator)
-    return value, error
+    return value, error if error > 0 or beta == 0 else None
 
 
 def weighted_mean(values, weights, n_blocks=32):
@@ -437,6 +439,11 @@ def student_factor(dof, coverage):
     return math.sqrt(dof) * math.tan((low + high) / 2)
 
 
+def median(values):
+    v = sorted(values)
+    return (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
+
+
 def combine_series(series_list, slow_time=None):
     """One published point from several independent chains of the same quantity: the plain mean
     of the chain means over ALL chains, its error, and what speaks against it.
@@ -474,7 +481,7 @@ def combine_series(series_list, slow_time=None):
     skews = sorted(abs(c["skew_of_mean"]) for c in chains if c["skew_of_mean"] is not None)
     if not skews:
         flags.append("skew unknown")
-    elif (skews[(len(skews) - 1) // 2] + skews[len(skews) // 2]) / 2 > 0.25:
+    elif median(skews) > 0.25:
         flags.append("rare")
     if slow_time is None:
         flags.append("slow time not given")
@@ -487,6 +494,42 @@ def combine_series(series_list, slow_time=None):
     return {"value": value, "error": max(scatter, internal), "error_scatter": scatter,
             "error_internal": internal, "dof": r - 1, "runs": r, "Q": q, "flags": flags,
             "certified": not flags, "chains": chains}
+
+
+def combine_specific_heat(series_list, beta, n_tiles, slow_time=None):
+    """The specific heat of one published point from several independent chains of the total
+    energy, by the rules of ``combine_series``: plain mean of the chains' jackknife values, the
+    larger of the scatter error and sqrt(sum of the squared jackknife errors) / R.
+
+    Flags: those of the energy itself except "disagree"; "rare" also if the median over the
+    chains of |skew_of_mean| of (E - mean of the chain)**2 is above 0.25 (few excursions can carry
+    the variance where they do not yet carry the mean); "frozen" if a chain has no error of its own
+    (then ``error`` is the scatter error); "disagree" from the chains' specific heats. The length
+    rule of a specific heat, 4,000 integrated times of the energy per chain, is not checked here."""
+    energy = combine_series(series_list, slow_time)
+    pairs = [specific_heat(s, beta, n_tiles) for s in series_list]
+    runs = combine_runs([v for v, _ in pairs])
+    flags = [f for f in energy["flags"] if f != "disagree"]
+    skews = []
+    for s, c in zip(series_list, energy["chains"]):
+        skew = skew_of_mean([(e - c["mean"]) ** 2 for e in s])
+        if skew is not None:
+            skews.append(abs(skew))
+    if skews and median(skews) > 0.25 and "rare" not in flags:
+        flags.append("rare")
+    own, internal, q = [e for _, e in pairs], None, None
+    if any(e is None for e in own):
+        if "frozen" not in flags:
+            flags.append("frozen")
+    else:
+        internal = math.sqrt(math.fsum(e * e for e in own)) / len(own)
+        if min(own) > 0:
+            q = chi2_probability(math.fsum(((v - runs["mean"]) / e) ** 2 for v, e in pairs), len(pairs) - 1)
+            if q < 0.001:
+                flags.append("disagree")
+    return {"value": runs["mean"], "error": max(runs["error"], internal or 0.0), "error_scatter": runs["error"],
+            "error_internal": internal, "dof": runs["dof"], "runs": len(pairs), "Q": q, "flags": flags,
+            "certified": not flags, "chains": pairs}
 
 
 def combine_runs(means, errors=None):
@@ -591,5 +634,5 @@ def grouped_chi2(groups, min_expected=5.0):
 
 
 __all__ = ["L_STAR", "autocovariance", "block_sums", "blocking", "blocking_table", "chi2_probability",
-           "combine_runs", "combine_series", "gamma_q", "grouped_chi2", "jackknife", "mean_with_error", "pooled_chi2",
+           "combine_runs", "combine_series", "combine_specific_heat", "gamma_q", "grouped_chi2", "jackknife", "mean_with_error", "pooled_chi2",
            "skew_of_mean", "specific_heat", "student_factor", "tau_int", "weighted_mean"]

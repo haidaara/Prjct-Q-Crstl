@@ -178,7 +178,7 @@ def group(job):
         for q in ("energy", "flippable", "index"):
             c = errors.combine_series([list(s[q] / x["tiles"] if q == "energy" else s[q]) for s in series], slow_time=slow[q])
             out[q] = {"chains": [(r["mean"], r["error"], r["trusted"], r["frozen"]) for r in c["chains"]], "group": {k: c[k] for k in keep}}
-        pairs = [errors.specific_heat(list(s["energy"]), beta, x["tiles"]) for s in series]
+        pairs = [(v, e or 0.0) for v, e in (errors.specific_heat(list(s["energy"]), beta, x["tiles"]) for s in series)]
         out["c"] = {"chains": [(v, e, True, e == 0.0) for v, e in pairs], "group": group_of_c(pairs, out["energy"]["group"])}
     STORE.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")

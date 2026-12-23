@@ -107,11 +107,12 @@ def m5_point(job):
                         None if time is None else length / time, scale, in_tau_e))
         return new
 
-    energy = add("energy per tile", [c["E"] for c in chains], slow, 1 / tiles)
-    pairs = [errors.specific_heat(list(c["E"]), beta, tiles) for c in chains]
+    add("energy per tile", [c["E"] for c in chains], slow, 1 / tiles)
+    new_c = errors.combine_specific_heat([list(c["E"]) for c in chains], beta, tiles, None if slow is None else slow / every)
+    pairs = [(v, e or 0.0) for v, e in new_c["chains"]]
     c = OLD_TOOL.combine_runs([v for v, _ in pairs], [max(e, 1e-12) for _, e in pairs])
     entry = row(f"M5 {kind}, {tiles} tiles, beta {beta}: specific heat", (c["mean"], max(c["error"], c["error_internal"])),
-                g24b.group_of_c(pairs, energy), length / slow, tau_e=in_tau_e)
+                new_c, length / slow, tau_e=in_tau_e)
     if beta == 0:
         entry.update(new_error=None, ratio=None, flags=["exact by its factor, no error bar"])
     elif in_tau_e < U5:

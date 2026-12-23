@@ -30,7 +30,7 @@ def combine(series_list):
     if min(errors) <= 0:                     # a quantity that never changed (frozen run)
         spread = max(means) - min(means)
         return {"mean": float(np.mean(means)), "error": spread, "Q": 1.0 if spread == 0 else 0.0,
-                "trusted": spread == 0, "n_trusted": len(parts), "tau": 0.5, "n_eff": 0.0,
+                "trusted": False, "n_trusted": sum(p["trusted"] for p in parts), "tau": 0.5, "n_eff": 0.0,
                 "chain_means": means, "chain_errors": errors, "scatter_error": spread, "internal_error": 0.0}
     c = combine_runs(means, errors)
     trusted = sum(p["trusted"] for p in parts)
@@ -54,9 +54,10 @@ def point(settings_list):
            "accept": float(np.mean([c["counts"][0] / c["counts"].sum() for c in chains]))}
     out["e"] = scaled(combine([c["E"] for c in chains]), 1.0 / tiles)
     cs = [specific_heat(list(c["E"]), beta, tiles) for c in chains]
-    cc = combine_runs([v for v, _ in cs], [max(e, 1e-12) for _, e in cs])
+    cc = combine_runs([v for v, _ in cs], [max(e or 0.0, 1e-12) for _, e in cs])    # exact zeros at beta 0; None: frozen
     out["c"] = {"mean": cc["mean"], "error": max(cc["error"], cc["error_internal"]), "Q": cc["Q"],
-                "scatter_error": cc["error"], "internal_error": cc["error_internal"]}
+                "scatter_error": cc["error"], "internal_error": cc["error_internal"],
+                "trusted": all(e is not None for _, e in cs)}
     if settings_list[0].get("phason", True):
         out["W2"] = combine([c["W2"] for c in chains])
         out["index"] = combine([c["index"] for c in chains])
