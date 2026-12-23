@@ -1,0 +1,12 @@
+B32: the width is taken about the origin (FastSampler)
+
+--- a/src/sampler/fast/__init__.py
++++ b/src/sampler/fast/__init__.py
+@@ -346,7 +346,6 @@
+     def width(self):
+         """W2 = (1/N) sum |h~ - mean|^2 (Tang and Jaric Eq. 2.30)."""
+         h = self.perp()
+-        h = h - h.mean(axis=0)
+         return float((h * h).sum() / self.n)
+ 
+     def wavevectors(self, max_index=2):

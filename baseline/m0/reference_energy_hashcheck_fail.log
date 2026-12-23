@@ -1,0 +1,4 @@
+input: /tmp/tampered.json
+input sha256 (bytes as checked out): a1f6470ef7a242b651fddc02366df27f66b560456ca0795404af5829293987d2
+input sha256 (LF line endings):      a1f6470ef7a242b651fddc02366df27f66b560456ca0795404af5829293987d2
+FAIL: input hash differs from the expected 149327ef97f5cb1d05114293869c34a7adda325073fe0ac2012893737e460256

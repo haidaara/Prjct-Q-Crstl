@@ -1,0 +1,84 @@
+M3 exit test: matching-rule energy (src/energy/matching_rules.py)
+model: four-level (Tang and Jaric 1990, Sec. III A); weights {'single': 1, 'double': inf, 'mixed': inf}; counted: shared edges only; open edges (rim, pore) cost nothing
+
+1-2. Perfect tiling with a fixed outline (4,406 tiles, data/sample_example)
+  counted: shared edges only; open edges (rim, pore) cost nothing; shared edges 8637, open 350
+  [PASS] energy of the perfect tiling is 0 (lowest possible: the energy is a count)
+  [PASS] every possible single flip raises the energy (all flips tried, pins off): 2258 flips, cost {1: 53, 2: 2205}
+  [PASS] the same with the pins of the stored file: 2142 flips, cost {2: 2142}
+  Not asked by the plan, counted here: states of energy 0 or 1 that can be reached from the
+  perfect tiling without ever passing energy 2 (pins off).
+    pore of 0 tiles: 524 states, by energy {0: 2, 1: 522}; other states of energy 0 differ from the perfect tiling by [24] tiles
+    pore of 245 tiles: 1258 states, by energy {0: 4, 1: 1254}; other states of energy 0 differ from the perfect tiling by [3, 24, 27] tiles
+
+3-4. Energy against the M2 weighted count, the arrow-free count (M1) and arrows drawn on
+     every tile (scripts/m3/common.py), edge by edge
+  periodic cell of 11 tiles: 1500 states, energies 2 to 6
+  periodic cell of 29 tiles: 2500 states, energies 2 to 20
+  periodic cell of 76 tiles: 3000 states, energies 12 to 44
+  periodic cell of 199 tiles: 2000 states, energies 28 to 94
+  periodic cell of 521 tiles: 700 states, energies 72 to 236
+  [PASS] index arrows on periodic cells, across the seam: 9700 disordered states, 2159400 shared edges compared, 0 disagreements
+  fixed outline: 60 states, last energy 1608, open edges 350
+  outline and a round pore: 60 states, last energy 1531, open edges 402
+  stored pore file: 60 states, last energy 1381, open edges 572
+  [PASS] index arrows at open edges (rim and pore): 180 states, 0 disagreements
+  [PASS] stored arrows with three weights (1, 2.5, 0.75) against the M2 count: 1800 states with random arrow bits, 0 disagreements
+  [PASS] at least 10,000 random states compared in all: 11680
+
+5. Local energy change of a flip against the difference of two full recounts
+  four-level, 11 tiles: 6336 flips, steps {-2: 2006, 0: 2324, 2: 2006}, 0 wrong
+  four-level, 29 tiles: 5935 flips, steps {-2: 1794, 0: 2343, 2: 1798}, 0 wrong
+  four-level, 76 tiles: 5733 flips, steps {-2: 1644, 0: 2435, 2: 1654}, 0 wrong
+  four-level, 199 tiles: 2322 flips, steps {-2: 652, 0: 982, 2: 688}, 0 wrong
+  four-level, 521 tiles: 951 flips, steps {-2: 267, 0: 326, 2: 358}, 0 wrong
+  [PASS] four-level model on periodic cells: 21277 flips
+  [PASS] four-level model, fixed outline with a pore: 596 flips, steps {-2: 59, -1: 1, 0: 86, 1: 22, 2: 428}
+  [PASS] transported arrows with three weights, 76 tiles: 5792 flips, 46 different step values
+  [PASS] turning the arrows of one tile (move of the full model): 5000 turns
+
+7-8. Periodic cells of Tang and Jaric: start at 2, even, never below 2, steps -2/0/+2 on
+     the two predicted edges of one family
+  (1,1) 11 tiles: start 2, parity by family (0, 0, 1, 0, 1); 18568 flips, steps {-2: 6022, 0: 6524, 2: 6022}, energy 2 to 6, wrong 0 (2 s)
+  (2,1) 29 tiles: start 2, parity by family (0, 0, 1, 0, 1); 17525 flips, steps {-2: 5314, 0: 6892, 2: 5319}, energy 2 to 20, wrong 0 (2 s)
+  (3,2) 76 tiles: start 2, parity by family (0, 0, 1, 0, 1); 16775 flips, steps {-2: 4847, 0: 7067, 2: 4861}, energy 2 to 44, wrong 0 (2 s)
+  (5,3) 199 tiles: start 2, parity by family (0, 0, 1, 0, 1); 16908 flips, steps {-2: 4834, 0: 7199, 2: 4875}, energy 2 to 100, wrong 0 (1 s)
+  (8,5) 521 tiles: start 2, parity by family (0, 0, 1, 0, 1); 16698 flips, steps {-2: 4774, 0: 7058, 2: 4866}, energy 2 to 232, wrong 0 (1 s)
+  (13,8) 1364 tiles: start 2, parity by family (0, 0, 1, 0, 1); 11594 flips, steps {-2: 3290, 0: 4749, 2: 3555}, energy 2 to 566, wrong 0 (1 s)
+  (21,13) 3571 tiles: start 2, parity by family (0, 0, 1, 0, 1); 12133 flips, steps {-2: 3456, 0: 4574, 2: 4103}, energy 2 to 1314, wrong 0 (1 s)
+  [PASS] each generated cell starts at energy 2 with parities (0,0,1,0,1)
+  [PASS] energy even and at least 2; every step -2, 0 or +2 on the two predicted edges; running total equals a recount at the end
+  [PASS] 76-tile cell with 30 random grid shifts starts at 2
+  [PASS] 11-tile cell, all states: lowest energy 2: 20 states {2: 8, 4: 10, 6: 2}; 68 flips followed, steps {2: 22, 0: 24, -2: 22}
+
+9. Refusals: the counter gives no number outside the model, a forbidden move is not repaired
+  message: 1 vertices have an index outside 1..4: not a state of the four-level model, no energy is returned.
+  [PASS] a state with an index outside 1..4 gets no energy
+  [PASS] a flip that would leave the four levels costs infinity (with the core's rule on or off): 168 forbidden flips met
+  transported arrows, first flip from the perfect tiling (hexagon, cost, single, double, mixed): number
+    ('long', 5, 0, 2, 3): 18
+    ('long', 6, 0, 2, 4): 32
+    ('long', 7, 0, 2, 5): 35
+    ('long', 8, 0, 2, 6): 1549
+    ('short', 5, 2, 0, 3): 4
+    ('short', 6, 2, 0, 4): 11
+    ('short', 7, 2, 0, 5): 16
+    ('short', 8, 2, 0, 6): 593
+  [PASS] transported arrows: first flip costs 5 to 8 (9 December counts), and with infinite double and mixed weights every such flip is refused: {5: 22, 6: 43, 7: 51, 8: 2142}
+
+10. The retired energy through the same interface
+  [PASS] legacy energy of the reference reproduces the M0 record 705.18727857: 705.187278569; new energy of the same state: 0
+  12 random single flips from the perfect tiling: the legacy energy falls in 9, the new energy rises in all ({2: 12})
+
+11. Pores: open edges cost nothing (convention stated with every count)
+  round pore, radius 2.0: 15 tiles removed, energy 0, pore edges single/double 10/8; flips with an edge on the pore wall, by cost: {1: 5}
+  round pore, radius 4.0: 62 tiles removed, energy 0, pore edges single/double 22/8; flips with an edge on the pore wall, by cost: {1: 8}
+  round pore, radius 8.0: 245 tiles removed, energy 0, pore edges single/double 34/38; flips with an edge on the pore wall, by cost: {0: 1, 1: 13}
+  round pore, radius 12.0: 558 tiles removed, energy 0, pore edges single/double 52/52; flips with an edge on the pore wall, by cost: {1: 24}
+  stored pore file: 481 tiles removed, energy 0, pore edges single/double 106/116; flips with an edge on the pore wall, by cost: {1: 39}
+  [PASS] a pore cut from the perfect tiling leaves energy 0, and a flip costs the number of its two edges that are shared
+
+Speed (pure Python, one core)
+  twelve-edge change: 61 microseconds; two-edge rule (with its flip plan): 7 microseconds; full recount of 521 tiles: 0.9 ms
+
+20 of 20 lines pass (142 s)

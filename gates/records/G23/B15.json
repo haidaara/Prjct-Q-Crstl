@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m6/test_annealing.py::test_heat_bath_samples_the_boltzmann_weights_of_the_11_tile_cell",
+  "message": "assert 239.27039549351665 < 13.8",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 174
+ }
+}

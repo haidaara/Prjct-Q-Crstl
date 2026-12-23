@@ -1,0 +1,231 @@
+{
+ "gate": "G05",
+ "title": "Samplers refuse states outside the model",
+ "commit": "96286f53e737ab9b3ebf0c2f66f077794e08c177",
+ "passed": true,
+ "lines_passed": 44,
+ "lines": [
+  {
+   "name": "overlapping cell (P < Q)",
+   "passed": true,
+   "detail": "refused by the core: The period vectors (1, 0, -1, -2, 2), (0, 1, 2, -2, -1) give no tiling"
+  },
+  {
+   "name": "overlapping cell (Q < 0)",
+   "passed": true,
+   "detail": "refused by the core: The period vectors (5, 0, -5, 2, -2), (0, 5, -2, 2, -5) give no tiling"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "empty periodic state -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty periodic state -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty periodic state -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty periodic state -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty periodic state -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty open state -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty open state -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty open state -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "empty open state -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler knows periodic cells only."
+  },
+  {
+   "name": "empty open state -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state has no tiles."
+  },
+  {
+   "name": "one face used twice",
+   "passed": true,
+   "detail": "refused by the core: Face ((1, 1, 0, 0, 0), 0, 1) is used twice (tiles 0 and 76)."
+  },
+  {
+   "name": "one tile on another lift -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: open edge ((0, 1, 2, "
+  },
+  {
+   "name": "one tile on another lift -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: open edge ((0, 1, 2, "
+  },
+  {
+   "name": "one tile on another lift -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: open edge ((0, 1, 2, "
+  },
+  {
+   "name": "one tile on another lift -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: open edge ((0, 1, 2, "
+  },
+  {
+   "name": "one tile on another lift -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: open edge ((0, 1, 2, "
+  },
+  {
+   "name": "one tile displaced by a step -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2"
+  },
+  {
+   "name": "one tile displaced by a step -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2"
+  },
+  {
+   "name": "one tile displaced by a step -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2"
+  },
+  {
+   "name": "one tile displaced by a step -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2"
+  },
+  {
+   "name": "one tile displaced by a step -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: tiles [0, 1] lie on t"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: tiles [0, 1] lie on t"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: tiles [0, 1] lie on t"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler knows periodic cells only."
+  },
+  {
+   "name": "two tiles overlapping at a corner -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is not a valid tiling: tiles [0, 1] lie on t"
+  },
+  {
+   "name": "faces of one cell with the periods of another",
+   "passed": true,
+   "detail": "refused by the core: Face ((0, 0, 0, 1, 1), 0, 4) is used twice (tiles 25 and 26)."
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> MetropolisSampler",
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> FlippablePickSampler",
+   "passed": true,
+   "detail": "accepted (valid state), energy 2, recount 2 (amendment 1)"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler is the four-level model: index range (1"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler is the four-level model: index range (1"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.2
+}

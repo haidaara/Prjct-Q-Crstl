@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m5/test_fast.py::test_run_agrees_with_core_energy_and_measures[pq0]",
+  "message": "assert False\n +  where False = <built-in function isclose>(0.8631343611118882, 15.964972009821675, rel_tol=1e-10)\n +    where <built-in function isclose> = math.isclose\n +    and   15.964972009821675 ",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 131
+ }
+}

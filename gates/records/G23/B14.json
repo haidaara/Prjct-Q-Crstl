@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m4/test_sampler.py::test_metropolis_follows_the_exact_table",
+  "message": "assert (68 > 60 and 2.6919475528005653e-36 > 0.0001)",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 32
+ }
+}

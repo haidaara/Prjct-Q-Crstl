@@ -1,0 +1,14 @@
+{
+ "unit": {
+  "caught": null,
+  "message": "",
+  "other": [],
+  "tests_run": 426,
+  "exit": 0,
+  "seconds": 1146
+ },
+ "since": {
+  "caught_by": "tests/doors/test_surviving_copies.py::test_the_size_extrapolation_is_a_line_in_one_over_n",
+  "note": "It passes every line of the full M5 exit test (gates/records/logs/G23_m5_step_b.log); there the chi-squares of the size fits rise, 5.7 to 542 on 3 degrees of freedom at beta 1 and 1.2 to 53 on 2 at beta 0, and no line judges them."
+ }
+}

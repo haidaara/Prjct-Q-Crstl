@@ -1,0 +1,38 @@
+B18: compiled rejection-free: the wait is drawn with the rate of the state arrived at
+
+--- a/src/sampler/fast/kernel_open.c
++++ b/src/sampler/fast/kernel_open.c
+@@ -315,14 +315,6 @@
+         for (int c = 0; c < nc; c++)
+             if (count[c]) w += count[c] * table[c];
+         if (w <= 0.0) { now = t_end; result = 2; break; }
+-        double q = w / n;
+-        double wait = 1.0;
+-        if (q < 1.0) {
+-            double u = 1.0 - uniform(clock);                     /* in (0, 1] */
+-            wait = 1.0 + floor(log(u) / log1p(-q));
+-        }
+-        if (wait > (double)(t_end - now)) { now = t_end; break; }
+-        now += (long long)wait;
+         double r = uniform(choice) * w;
+         int chosen = -1;
+         for (int c = 0; c < nc; c++) {
+@@ -340,6 +332,18 @@
+         counts[6 + DMAX + clamp(delta)]++;
+         refresh(&t, &k, v);
+         for (int m = 0; m < 3; m++) { refresh(&t, &k, h.a[m]); refresh(&t, &k, h.b[m]); }
++        w = 0.0;
++        for (int c = 0; c < nc; c++)
++            if (count[c]) w += count[c] * table[c];
++        if (w <= 0.0) { now = t_end; result = 2; break; }
++        double q = w / n;
++        double wait = 1.0;
++        if (q < 1.0) {
++            double u = 1.0 - uniform(clock);                     /* in (0, 1] */
++            wait = 1.0 + floor(log(u) / log1p(-q));
++        }
++        if (wait > (double)(t_end - now)) { now = t_end; break; }
++        now += (long long)wait;
+     }
+     *time = now;
+     *energy = e;

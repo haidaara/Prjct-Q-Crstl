@@ -1,0 +1,3 @@
+M7 after the fact: time to energy 2 when holding at beta 3.5, M6's sampler against M7's
+  521 tiles, 1000 runs each: median M6's sampler 114 [109, 119] (healed 1000), M7's sampler 114 [109, 119] (healed 1000); means 180.4(5.5) and 177.3(5.4); rank test p = 0.517
+  1364 tiles, 1000 runs each: median M6's sampler 379 [361, 391] (healed 1000), M7's sampler 376 [361, 395] (healed 1000); means 438.2(7.6) and 438.5(7.4); rank test p = 0.787

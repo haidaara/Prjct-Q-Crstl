@@ -1,0 +1,13 @@
+B27: specific heat with beta
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -287,7 +287,7 @@
+ 
+     def estimator(t):
+         m1, m2 = t[1] / t[0], t[2] / t[0]
+-        return beta * beta * (m2 - m1 * m1) / n_tiles
++        return beta * (m2 - m1 * m1) / n_tiles
+ 
+     value, error, _ = jackknife(block_sums(cols, n_blocks), estimator)
+     return value, error
