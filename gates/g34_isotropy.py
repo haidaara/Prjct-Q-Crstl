@@ -30,6 +30,9 @@ intercept of B by Student's law (Welch). a(N) is the ratio of the ensemble means
 chains. The fit of B is a line of its own (p from resampled chains, chi-square p beside it); if it fails, the
 intercept is UNJUDGED. C is a record of W2 and of W2 minus the width at zero temperature (M5's W0, the
 average over the lowest tilings), five and three sizes. No 1 / N law is assumed from symmetry.
+Start-up (gates thread, 23 December 2026, 15:55 UTC, before the run; rule U3 after G24c): at least 5 times of
+the slowest coordinate are dropped. M5's rule drops 30 of its slowest times or more; where the pilot's time of the
+off-diagonal element asks for more than that rule gives, the chains drop 5 times of it.
 
   python gates/g34_isotropy.py
 """
@@ -61,14 +64,14 @@ def axes(columns):
     return turn
 
 
-def chain(tiles, beta, seed, samples, part=""):
+def chain(tiles, beta, seed, samples, part="", drop=None):
     _, every, discard, hot = m5_times(tiles, beta)
     s = FastSampler(start_state(tiles), 0.0, seed=f"G34/{part}{tiles}/{beta}/{seed}")
     turn = axes(s._columns)
     if seed % 2:
         s.run(hot)
     s.set_beta(beta)
-    s.run(discard)
+    s.run(drop or discard)
     qs = [q for _, q in s.wavevectors(2)[:MODES]]
     m, power = np.empty((samples, 3)), np.empty((samples, MODES))
     for k in range(samples):
@@ -128,8 +131,15 @@ if __name__ == "__main__":
             print(f"  pilot {n} tiles, beta {b}: time of the off-diagonal element {off * every:.1f} sweeps (window found in "
                   f"{sum(bool(t['ok']) for t in taus)} of 8), M5's slowest {slow:.1f}; readings {times[(n, b)][2]}", flush=True)
 
+        def more_drop(n, b):
+            _, every, discard, _ = m5_times(n, b)
+            asked = math.ceil(5 * times[(n, b)][1] * every)
+            return {"drop": asked} if asked > discard else {}
+
+        print("  longer start-up than M5's rule:", {k: more_drop(*k) for k in keys if more_drop(*k)}, flush=True)
+
         def measure(wanted, first, chains):
-            jobs = [dict(tiles=n, beta=b, seed=s, samples=times[(n, b)][2]) for n, b in wanted for s in range(first, first + chains)]
+            jobs = [dict(tiles=n, beta=b, seed=s, samples=times[(n, b)][2], **more_drop(n, b)) for n, b in wanted for s in range(first, first + chains)]
             got = run_jobs(pool, "g34", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1] * j["samples"])
             return {w: point(got[i * chains:(i + 1) * chains], str(w), *times[w][:2]) for i, w in enumerate(wanted)}
 
