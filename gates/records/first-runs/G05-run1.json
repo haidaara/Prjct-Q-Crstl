@@ -1,0 +1,352 @@
+{
+ "gate": "G05",
+ "title": "Samplers refuse states outside the model",
+ "commit": "84cd392e60c35f8014d2a740e9e9a9acf36f361a",
+ "passed": false,
+ "lines_passed": 32,
+ "lines": [
+  {
+   "name": "overlapping cell (P < Q) -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 10"
+  },
+  {
+   "name": "overlapping cell (P < Q) -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 10"
+  },
+  {
+   "name": "overlapping cell (P < Q) -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 10"
+  },
+  {
+   "name": "overlapping cell (P < Q) -> FastSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 10"
+  },
+  {
+   "name": "overlapping cell (P < Q) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: Two tiles in one corner sector."
+  },
+  {
+   "name": "overlapping cell (Q < 0) -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 62"
+  },
+  {
+   "name": "overlapping cell (Q < 0) -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 62"
+  },
+  {
+   "name": "overlapping cell (Q < 0) -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 62"
+  },
+  {
+   "name": "overlapping cell (Q < 0) -> FastSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 59"
+  },
+  {
+   "name": "overlapping cell (Q < 0) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: Two tiles in one corner sector."
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 10 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset +1 (levels 2..5) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 11 vertices have an index outside 1..4: not a state of the f"
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "index offset -1 (levels 0..3) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "empty periodic state -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty periodic state -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty periodic state -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty periodic state -> FastSampler",
+   "passed": true,
+   "detail": "refused: axis 1 is out of bounds for array of dimension 1"
+  },
+  {
+   "name": "empty periodic state -> OpenSampler",
+   "passed": true,
+   "detail": "refused: axis 1 is out of bounds for array of dimension 1"
+  },
+  {
+   "name": "empty open state -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty open state -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty open state -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 0"
+  },
+  {
+   "name": "empty open state -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler knows periodic cells only."
+  },
+  {
+   "name": "empty open state -> OpenSampler",
+   "passed": true,
+   "detail": "refused: axis 1 is out of bounds for array of dimension 1"
+  },
+  {
+   "name": "one face used twice",
+   "passed": true,
+   "detail": "refused by the core: Face ((1, 1, 0, 0, 0), 0, 1) is used twice (tiles 0 and 76)."
+  },
+  {
+   "name": "one tile on another lift -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 4 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile on another lift -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 4 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile on another lift -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 4 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile on another lift -> FastSampler",
+   "passed": true,
+   "detail": "refused: Every edge of a periodic cell must have two tiles."
+  },
+  {
+   "name": "one tile on another lift -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The start state is outside the four index levels."
+  },
+  {
+   "name": "one tile displaced by a step -> MetropolisSampler",
+   "passed": true,
+   "detail": "refused: 1 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile displaced by a step -> RejectionFreeSampler",
+   "passed": true,
+   "detail": "refused: 1 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile displaced by a step -> FlippablePickSampler",
+   "passed": true,
+   "detail": "refused: 1 vertices have an index outside 1..4: not a state of the fo"
+  },
+  {
+   "name": "one tile displaced by a step -> FastSampler",
+   "passed": true,
+   "detail": "refused: Every edge of a periodic cell must have two tiles."
+  },
+  {
+   "name": "one tile displaced by a step -> OpenSampler",
+   "passed": true,
+   "detail": "refused: Two tiles in one corner sector."
+  },
+  {
+   "name": "two tiles overlapping at a corner -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 1"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 1"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 1"
+  },
+  {
+   "name": "two tiles overlapping at a corner -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler knows periodic cells only."
+  },
+  {
+   "name": "two tiles overlapping at a corner -> OpenSampler",
+   "passed": true,
+   "detail": "refused: Two tiles in one corner sector."
+  },
+  {
+   "name": "faces of one cell with the periods of another",
+   "passed": true,
+   "detail": "refused by the core: Face ((0, 0, 0, 1, 1), 0, 4) is used twice (tiles 25 and 26)."
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> MetropolisSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 2"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> RejectionFreeSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 2"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> FlippablePickSampler",
+   "passed": false,
+   "detail": "ACCEPTED, energy 2"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> FastSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler is the four-level model: index range (1"
+  },
+  {
+   "name": "no index rule (unrestricted tiling) -> OpenSampler",
+   "passed": true,
+   "detail": "refused: The compiled sampler is the four-level model: index range (1"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'overlapping cell (P < Q)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'overlapping cell (P < Q)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'overlapping cell (P < Q)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler accepts 'overlapping cell (P < Q)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'overlapping cell (Q < 0)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'overlapping cell (Q < 0)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'overlapping cell (Q < 0)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FastSampler accepts 'overlapping cell (Q < 0)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'empty periodic state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'empty periodic state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'empty periodic state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'empty open state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'empty open state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'empty open state' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'two tiles overlapping at a corner' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'two tiles overlapping at a corner' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'two tiles overlapping at a corner' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "MetropolisSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "RejectionFreeSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
+  },
+  {
+   "severity": "S2",
+   "text": "FlippablePickSampler accepts 'no index rule (unrestricted tiling)' and would run on it."
+  }
+ ],
+ "seconds": 0.0
+}

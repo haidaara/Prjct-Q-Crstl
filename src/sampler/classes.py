@@ -22,6 +22,7 @@ from __future__ import annotations
 import math
 
 from ..energy.matching_rules import four_level_delta
+from ..lattice.arguments import need
 from ..lattice.state import FlipStatus
 
 DONE = FlipStatus.DONE
@@ -147,6 +148,29 @@ class FlipClasses:
             for position, v in enumerate(members):
                 assert self.where[v] == (delta, position), "position table is wrong"
         assert sum(len(m) for m in self.members.values()) == len(self.where)
+
+    # The lists alone do not fix the path of a run. ``flip`` meets the vertices to re-examine in
+    # an order that follows from the order of the tiles in the state's vertex and edge tables,
+    # and that order (which depends on the flips made so far) decides where a vertex enters its
+    # list. A state rebuilt from a file has the tables in serial order, so a restored run drew
+    # other members after a while (acceptance gate G15). Both orders are therefore stored.
+    def save_order(self):
+        state = self.state
+        return {"vertices": [list(state.vert_tiles[v]) for v in state.slot_vert],
+                "edges": [[list(low), family, list(tiles)] for (low, family), tiles in state.edge_tiles.items()
+                          if len(tiles) == 2]}
+
+    def load_order(self, data):
+        state = self.state
+        need(data, ("vertices", "edges"), "The table order of the checkpoint")
+        if len(data["vertices"]) != len(state.slot_vert):
+            raise ValueError("The table order of the checkpoint does not belong to its state.")
+        pairs = [(state.vert_tiles[v], tiles) for v, tiles in zip(state.slot_vert, data["vertices"])]
+        pairs += [(state.edge_tiles.get((tuple(low), family), []), tiles) for low, family, tiles in data["edges"]]
+        for present, stored in pairs:
+            if sorted(present) != sorted(stored):
+                raise ValueError("The table order of the checkpoint does not belong to its state.")
+            present[:] = stored
 
     def save(self):
         return [[delta, [list(v) for v in members]] for delta, members in sorted(self.members.items())]

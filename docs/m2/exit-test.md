@@ -188,3 +188,24 @@ changes.
 9. New from the review: a listing of the 11- and 29-tile cells made without flips gives exactly the same 20 and
    13,888 states, and "excess < 0 means grid tiling" holds on every level of the 29-tile cell. On the 11-tile cell
    all 12 higher tilings have excess exactly 0.
+
+## Corrections after the acceptance gates (23 December 2026)
+
+From gate G25 (closure of the published errors: 4,000 synthetic data sets drawn from the model
+that each analysis assumes; `gates/records/G25_systematics.md`, table 1). No value of M2 changes.
+Two error bars do.
+
+10. Error of the slope of W2 against ln N, and of K (Section 4: slope 0.2079 +- 0.0010,
+    K = 0.766 +- 0.004; the refit of item 7 above: 0.2076 +- 0.0012, K = 0.767 +- 0.004). The
+    fit weights each cell with the error from its four chain means, and an error from four
+    values is itself uncertain by about 40%, which the fit ignores. In the closure test the
+    stated interval holds the true slope in 46.7% of the sets where it claims 68.3%, the pulls
+    are 1.97 times too wide, and the value has no bias (-0.03%). The error is two times too
+    small. To quote: **slope 0.2079 +- 0.0020, K = 0.766 +- 0.008** (statistical). This agrees
+    with M5's independent values at infinite temperature, 0.760 to 0.772 by three ways of
+    fitting (M5 exit test, Section 4, item 8), and stays inside Tang and Jaric's 0.740(32).
+    The statement of item 7 holds: the spread of the three estimators, 0.73 to 0.77, is the
+    honest uncertainty of M2's K.
+11. K of one wave is the mean of four chains, so its error has three degrees of freedom: a
+    68.27% interval is 1.20 quoted errors wide on each side and a 95.45% interval 3.31, not
+    1 and 2. Measured coverage of one quoted error: 0.620.

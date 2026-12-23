@@ -1,0 +1,2900 @@
+{
+ "gate": "G24",
+ "title": "Do the error bars cover the truth as often as they say?",
+ "commit": "4ffd1ecc5ab3785c10e46ffda782416472e688f4",
+ "passed": false,
+ "lines_passed": 383,
+ "lines": [
+  {
+   "name": "A cell11 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.415"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.305"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.515"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.102"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.645"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0327"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00905"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0411"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.433"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0953"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.163"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0245"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.518"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.943"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.952"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.735"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.785"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0416"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0667"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.55"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.534"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.248"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.0925"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.746"
+  },
+  {
+   "name": "A cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.284"
+  },
+  {
+   "name": "B cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.774"
+  },
+  {
+   "name": "C cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.664"
+  },
+  {
+   "name": "E cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.75"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0.000105"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.636"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.703"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.531"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.859"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.821"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.446"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.994"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 1.47e-05"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.117"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.384"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.75"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.891"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.88"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.64"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 1"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.948"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.338"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.147"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.365"
+  },
+  {
+   "name": "A cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.946"
+  },
+  {
+   "name": "B cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.66"
+  },
+  {
+   "name": "C cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.225"
+  },
+  {
+   "name": "E cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.75"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 3.62e-11"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 1.17e-08"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.981"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.363"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.141"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.88"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.42e-10"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 7.6e-07"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 7.31e-07"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 1.03e-09"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0156"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.688"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.659"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.396"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.287"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.735"
+  },
+  {
+   "name": "A cell11 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 8.86e-08"
+  },
+  {
+   "name": "B cell11 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 1.59e-12"
+  },
+  {
+   "name": "C cell11 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0195"
+  },
+  {
+   "name": "E cell11 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.122"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.221"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0743"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.107"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.535"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.263"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.324"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.303"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.493"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.5"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.879"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.687"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.985"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.231"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0277"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0296"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.122"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.764"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.512"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.515"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.365"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.714"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.632"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.45"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.365"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.584"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.446"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.284"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.72"
+  },
+  {
+   "name": "A cell29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.242"
+  },
+  {
+   "name": "B cell29 fast beta 1.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 1.4e-05"
+  },
+  {
+   "name": "C cell29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00103"
+  },
+  {
+   "name": "E cell29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00935"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0263"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00502"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0112"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.223"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.441"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.548"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.542"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.329"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0838"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 9.33e-05"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00168"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.122"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.101"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0336"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0618"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0187"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.242"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.477"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.237"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.347"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.69"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.00118"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.0237"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.0216"
+  },
+  {
+   "name": "A cell29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0985"
+  },
+  {
+   "name": "B cell29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00599"
+  },
+  {
+   "name": "C cell29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0195"
+  },
+  {
+   "name": "E cell29 fast beta 2.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 0.000285"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 1.11e-05"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 4.98e-08"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0335"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.206"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.313"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.44"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.305"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.31"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.4e-05"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.75e-13"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0.000518"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00322"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00345"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.187"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.183"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.2"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.858"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.745"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.487"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.735"
+  },
+  {
+   "name": "A cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00571"
+  },
+  {
+   "name": "B cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0212"
+  },
+  {
+   "name": "C cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.032"
+  },
+  {
+   "name": "E cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0579"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 8.01e-09"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00169"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00657"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.341"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 2.48e-07"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00216"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0041"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.193"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.453"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.3"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.259"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.535"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 6.77e-07"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 3.64e-09"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0.000518"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00322"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.294"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.765"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.668"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 1"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.501"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.899"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.901"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 1"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.159"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.927"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.856"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.994"
+  },
+  {
+   "name": "A patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0448"
+  },
+  {
+   "name": "B patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0052"
+  },
+  {
+   "name": "C patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0374"
+  },
+  {
+   "name": "E patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0579"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 9.55e-07"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00107"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00151"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0556"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 7.35e-05"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0304"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0556"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0731"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.271"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.494"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.526"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.132"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 4.28e-05"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.3e-08"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0.000254"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00935"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.46"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.559"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.487"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.88"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.427"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.323"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.417"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.2"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.262"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.175"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.185"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.215"
+  },
+  {
+   "name": "A patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.598"
+  },
+  {
+   "name": "B patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0512"
+  },
+  {
+   "name": "C patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.149"
+  },
+  {
+   "name": "E patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.23"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00381"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 3.97e-05"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0.000515"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0702"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00384"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00614"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0249"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.352"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 400 tau_E index",
+   "passed": false,
+   "detail": "p 0.000106"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.025"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.072"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 400 tau_E index",
+   "passed": true,
+   "detail": "p 0.266"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 4.88e-05"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.22e-08"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 1.97e-06"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00322"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.266"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.166"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.284"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.2"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0744"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.126"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.099"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00681"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.559"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.204"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.0895"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.102"
+  },
+  {
+   "name": "A patch36 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0231"
+  },
+  {
+   "name": "B patch36 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 0.0001"
+  },
+  {
+   "name": "C patch36 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0012"
+  },
+  {
+   "name": "E patch36 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.122"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00422"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0248"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0225"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0552"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0586"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.41"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.163"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.818"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 3.2e-06"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 3.32e-07"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00595"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0245"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.5"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.709"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.611"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.72"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.665"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.246"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0934"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.2"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.214"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 4000 tau_E index",
+   "passed": false,
+   "detail": "p 1.92e-05"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.00107"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 4000 tau_E index",
+   "passed": false,
+   "detail": "p 5.92e-06"
+  },
+  {
+   "name": "A pore29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00145"
+  },
+  {
+   "name": "B pore29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0011"
+  },
+  {
+   "name": "C pore29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00197"
+  },
+  {
+   "name": "E pore29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.384"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0.000405"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0223"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0272"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.535"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00162"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 2.9e-11"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 2.03e-05"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 1.23e-07"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 3.29e-06"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.53e-07"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 5.62e-05"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00935"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.582"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.522"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.592"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.96"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0618"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00542"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0127"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0417"
+  },
+  {
+   "name": "A pore29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.909"
+  },
+  {
+   "name": "B pore29 fast beta 2.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 0.000815"
+  },
+  {
+   "name": "C pore29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00366"
+  },
+  {
+   "name": "E pore29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0579"
+  },
+  {
+   "name": "A pore29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0133"
+  },
+  {
+   "name": "B pore29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 3.5e-06"
+  },
+  {
+   "name": "C pore29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00312"
+  },
+  {
+   "name": "E pore29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00117"
+  },
+  {
+   "name": "A pore29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 4.69e-62"
+  },
+  {
+   "name": "B pore29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 4.38e-246"
+  },
+  {
+   "name": "C pore29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 2.15e-55"
+  },
+  {
+   "name": "E pore29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 9.12e-06"
+  },
+  {
+   "name": "A pore29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0.000283"
+  },
+  {
+   "name": "B pore29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0.000878"
+  },
+  {
+   "name": "C pore29 fast beta 3.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.087"
+  },
+  {
+   "name": "E pore29 fast beta 3.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0579"
+  },
+  {
+   "name": "A pore29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.012"
+  },
+  {
+   "name": "B pore29 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 2.13e-08"
+  },
+  {
+   "name": "C pore29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00116"
+  },
+  {
+   "name": "E pore29 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 0.000422"
+  },
+  {
+   "name": "A pore29 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 0.000758"
+  },
+  {
+   "name": "B pore29 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 2.92e-07"
+  },
+  {
+   "name": "C pore29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00366"
+  },
+  {
+   "name": "E pore29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00935"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 4.82e-07"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0062"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.111"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.134"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.891"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00531"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.00588"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.08"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.0167"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.00836"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.032"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.384"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.676"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.586"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.225"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.512"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.986"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.3"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.496"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.704"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.346"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.0591"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.172"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.23"
+  },
+  {
+   "name": "A pin29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.205"
+  },
+  {
+   "name": "B pin29 fast beta 1.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 2.02e-05"
+  },
+  {
+   "name": "C pin29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00366"
+  },
+  {
+   "name": "E pin29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.122"
+  },
+  {
+   "name": "A pin29 fast beta 2.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 4.03e-10"
+  },
+  {
+   "name": "B pin29 fast beta 2.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 3.57e-06"
+  },
+  {
+   "name": "C pin29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0041"
+  },
+  {
+   "name": "E pin29 fast beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0119"
+  },
+  {
+   "name": "A pin29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 7.98e-06"
+  },
+  {
+   "name": "B pin29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.11e-09"
+  },
+  {
+   "name": "C pin29 fast beta 2.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.53e-05"
+  },
+  {
+   "name": "E pin29 fast beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.001"
+  },
+  {
+   "name": "A pin29 fast beta 2.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 1.35e-08"
+  },
+  {
+   "name": "B pin29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00147"
+  },
+  {
+   "name": "C pin29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0164"
+  },
+  {
+   "name": "E pin29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.119"
+  },
+  {
+   "name": "A pin29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0144"
+  },
+  {
+   "name": "B pin29 fast beta 2.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 5.81e-05"
+  },
+  {
+   "name": "C pin29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.00661"
+  },
+  {
+   "name": "E pin29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0245"
+  },
+  {
+   "name": "A pin29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 7.23e-19"
+  },
+  {
+   "name": "B pin29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 2.56e-22"
+  },
+  {
+   "name": "C pin29 fast beta 3.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 1.64e-07"
+  },
+  {
+   "name": "E pin29 fast beta 3.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0411"
+  },
+  {
+   "name": "A pin29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "B pin29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C pin29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 1.23e-83"
+  },
+  {
+   "name": "E pin29 fast beta 3.0 400 tau_E flippable",
+   "passed": false,
+   "detail": "p 0.000177"
+  },
+  {
+   "name": "A pin29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 5.97e-21"
+  },
+  {
+   "name": "B pin29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 5.39e-35"
+  },
+  {
+   "name": "C pin29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.42e-10"
+  },
+  {
+   "name": "E pin29 fast beta 3.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 7.38e-05"
+  },
+  {
+   "name": "A pin29 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 2.52e-17"
+  },
+  {
+   "name": "B pin29 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 2.98e-05"
+  },
+  {
+   "name": "C pin29 fast beta 3.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 1.29e-05"
+  },
+  {
+   "name": "E pin29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.704"
+  },
+  {
+   "name": "A pin29 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 8.3e-17"
+  },
+  {
+   "name": "B pin29 fast beta 3.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 1.7e-07"
+  },
+  {
+   "name": "C pin29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0012"
+  },
+  {
+   "name": "E pin29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.384"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 1.67e-21"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 400 tau_E energy",
+   "passed": false,
+   "detail": "p 4.98e-06"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.584"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.592"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.47"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.862"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 400 tau_E index",
+   "passed": false,
+   "detail": "p 1.54e-22"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 400 tau_E index",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 400 tau_E index",
+   "passed": false,
+   "detail": "p 2.59e-201"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 400 tau_E index",
+   "passed": false,
+   "detail": "p 1e-18"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 0"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 3.65e-19"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 400 tau_E c",
+   "passed": false,
+   "detail": "p 2.37e-08"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 1.25e-09"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 6.38e-23"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 4000 tau_E energy",
+   "passed": false,
+   "detail": "p 8.73e-06"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.00404"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.437"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.901"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.916"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.963"
+  },
+  {
+   "name": "A cell29 fast beta 4.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 4.32e-11"
+  },
+  {
+   "name": "B cell29 fast beta 4.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 6.45e-32"
+  },
+  {
+   "name": "C cell29 fast beta 4.0 4000 tau_E c",
+   "passed": false,
+   "detail": "p 4.57e-08"
+  },
+  {
+   "name": "E cell29 fast beta 4.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.001"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.271"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.349"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0648"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.686"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.757"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.764"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.12"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.399"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.054"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.017"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.111"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.121"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.181"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.304"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.111"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.055"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.338"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.0829"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell11 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.155"
+  },
+  {
+   "name": "B cell11 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0394"
+  },
+  {
+   "name": "C cell11 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.0901"
+  },
+  {
+   "name": "E cell11 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.111"
+  },
+  {
+   "name": "A cell11 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.784"
+  },
+  {
+   "name": "B cell11 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.344"
+  },
+  {
+   "name": "C cell11 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.313"
+  },
+  {
+   "name": "E cell11 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.341"
+  },
+  {
+   "name": "A cell11 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.922"
+  },
+  {
+   "name": "B cell11 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.535"
+  },
+  {
+   "name": "C cell11 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.489"
+  },
+  {
+   "name": "E cell11 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.767"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.549"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.553"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.264"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.295"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.619"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.324"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 400 tau_E flippable",
+   "passed": true,
+   "detail": "p 1"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.448"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.127"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.489"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 400 tau_E c",
+   "passed": true,
+   "detail": "p 0.341"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.383"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.736"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.628"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.976"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.715"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 0.798"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "p 1"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.14"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.22"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.365"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "p 0.57"
+  },
+  {
+   "name": "A cell29 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.202"
+  },
+  {
+   "name": "B cell29 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.586"
+  },
+  {
+   "name": "C cell29 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.512"
+  },
+  {
+   "name": "E cell29 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell29 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0822"
+  },
+  {
+   "name": "B cell29 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.144"
+  },
+  {
+   "name": "C cell29 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.0411"
+  },
+  {
+   "name": "E cell29 py_rf beta 2.0 400 tau_E energy",
+   "passed": true,
+   "detail": "p 0.718"
+  },
+  {
+   "name": "A cell29 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.207"
+  },
+  {
+   "name": "B cell29 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.6"
+  },
+  {
+   "name": "C cell29 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.313"
+  },
+  {
+   "name": "E cell29 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "p 0.718"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 2.0 400 tau_E energy: trusted 387/400; mean pull -0.197 (z -3.88); pull width 0.987 (p 0.636); |pull|<1 0.724, <2 0.959 (p 0.703); Q<0.1 in 5/48 groups (p 0.531); error/scatter 1.068; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.217 (z -4.33); pull width 1.042 (p 0.117); |pull|<1 0.710, <2 0.950 (p 0.384); Q<0.1 in 4/50 groups (p 0.75); error/scatter 1.048; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 3.0 4000 tau_E energy: trusted 375/400; mean pull -0.256 (z -4.95); pull width 1.225 (p 1.03e-09); |pull|<1 0.693, <2 0.928 (p 0.0156); Q<0.1 in 4/46 groups (p 0.688); error/scatter 1.020; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell11 fast beta 3.0 4000 tau_E energy: trusted 375/400; mean pull -0.256 (z -4.95); pull width 1.225 (p 1.03e-09); |pull|<1 0.693, <2 0.928 (p 0.0156); Q<0.1 in 4/46 groups (p 0.688); error/scatter 1.020; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell11 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.267 (z -5.35); pull width 1.255 (p 1.59e-12); |pull|<1 0.650, <2 0.930 (p 0.0195); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.999; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell11 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.267 (z -5.35); pull width 1.255 (p 1.59e-12); |pull|<1 0.650, <2 0.930 (p 0.0195); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.999; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 1.0 4000 tau_E c: trusted 400/400; mean pull -0.058 (z -1.17); pull width 1.151 (p 1.4e-05); |pull|<1 0.623, <2 0.917 (p 0.00103); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.900; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.086 (z -1.73); pull width 1.134 (p 9.33e-05); |pull|<1 0.613, <2 0.925 (p 0.00168); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.919; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull -0.083 (z -1.65); pull width 1.089 (p 0.00599); |pull|<1 0.647, <2 0.930 (p 0.0195); Q<0.1 in 14/50 groups (p 0.000285); error/scatter 0.930; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 3.0 400 tau_E energy: trusted 322/400; mean pull -0.245 (z -4.39); pull width 1.216 (p 4.98e-08); |pull|<1 0.634, <2 0.935 (p 0.0335); Q<0.1 in 6/40 groups (p 0.206); error/scatter 0.919; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 3.0 400 tau_E energy: trusted 322/400; mean pull -0.245 (z -4.39); pull width 1.216 (p 4.98e-08); |pull|<1 0.634, <2 0.935 (p 0.0335); Q<0.1 in 6/40 groups (p 0.206); error/scatter 0.919; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 1.0 400 tau_E energy: trusted 100/400; mean pull -0.577 (z -5.77); pull width 1.211 (p 0.00169); |pull|<1 0.560, <2 0.930 (p 0.00657); Q<0.1 in 2/12 groups (p 0.341); error/scatter 0.903; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 1.0 400 tau_E flippable: trusted 190/400; mean pull +0.374 (z +5.16); pull width 1.148 (p 0.00216); |pull|<1 0.589, <2 0.921 (p 0.0041); Q<0.1 in 4/23 groups (p 0.193); error/scatter 0.925; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 2.0 400 tau_E energy: trusted 122/400; mean pull -0.444 (z -4.90); pull width 1.200 (p 0.00107); |pull|<1 0.615, <2 0.885 (p 0.00151); Q<0.1 in 4/15 groups (p 0.0556); error/scatter 0.903; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 2.0 400 tau_E flippable: trusted 187/400; mean pull +0.290 (z +3.96); pull width 1.097 (p 0.0304); |pull|<1 0.626, <2 0.930 (p 0.0556); Q<0.1 in 5/23 groups (p 0.0731); error/scatter 0.958; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B patch36 fast beta 3.0 400 tau_E energy: trusted 85/400; mean pull -0.314 (z -2.89); pull width 1.312 (p 3.97e-05); |pull|<1 0.576, <2 0.859 (p 0.000515); Q<0.1 in 3/10 groups (p 0.0702); error/scatter 0.784; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C patch36 fast beta 3.0 400 tau_E energy: trusted 85/400; mean pull -0.314 (z -2.89); pull width 1.312 (p 3.97e-05); |pull|<1 0.576, <2 0.859 (p 0.000515); Q<0.1 in 3/10 groups (p 0.0702); error/scatter 0.784; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 3.0 400 tau_E index: trusted 145/400; mean pull -0.322 (z -3.88); pull width 1.115 (p 0.025); |pull|<1 0.648, <2 0.924 (p 0.072); Q<0.1 in 3/18 groups (p 0.266); error/scatter 0.925; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B patch36 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.114 (z -2.27); pull width 1.133 (p 0.0001); |pull|<1 0.610, <2 0.932 (p 0.0012); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.897; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.66); pull width 1.180 (p 3.32e-07); |pull|<1 0.623, <2 0.935 (p 0.00595); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.886; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.66); pull width 1.180 (p 3.32e-07); |pull|<1 0.623, <2 0.935 (p 0.00595); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.886; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 1.0 4000 tau_E index: trusted 131/400; mean pull -0.109 (z -1.24); pull width 1.262 (p 1.92e-05); |pull|<1 0.618, <2 0.885 (p 0.00107); Q<0.1 in 9/16 groups (p 5.92e-06); error/scatter 0.814; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pore29 fast beta 1.0 4000 tau_E index: trusted 131/400; mean pull -0.109 (z -1.24); pull width 1.262 (p 1.92e-05); |pull|<1 0.618, <2 0.885 (p 0.00107); Q<0.1 in 9/16 groups (p 5.92e-06); error/scatter 0.814; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 2.0 400 tau_E energy: trusted 306/400; mean pull -0.202 (z -3.54); pull width 1.081 (p 0.0223); |pull|<1 0.699, <2 0.928 (p 0.0272); Q<0.1 in 4/38 groups (p 0.535); error/scatter 0.961; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull +0.006 (z +0.11); pull width 1.113 (p 0.000815); |pull|<1 0.630, <2 0.922 (p 0.00366); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.913; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 3.0 400 tau_E energy: trusted 317/400; mean pull -0.139 (z -2.47); pull width 1.182 (p 3.5e-06); |pull|<1 0.609, <2 0.921 (p 0.00312); Q<0.1 in 11/39 groups (p 0.00117); error/scatter 0.860; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.182 (z -3.63); pull width 1.112 (p 0.000878); |pull|<1 0.650, <2 0.943 (p 0.087); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.951; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.182 (z -3.63); pull width 1.112 (p 0.000878); |pull|<1 0.650, <2 0.943 (p 0.087); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.951; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 3.0 4000 tau_E energy: trusted 371/400; mean pull -0.131 (z -2.51); pull width 1.207 (p 2.13e-08); |pull|<1 0.644, <2 0.916 (p 0.00116); Q<0.1 in 13/46 groups (p 0.000422); error/scatter 0.885; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pore29 fast beta 3.0 4000 tau_E energy: trusted 371/400; mean pull -0.131 (z -2.51); pull width 1.207 (p 2.13e-08); |pull|<1 0.644, <2 0.916 (p 0.00116); Q<0.1 in 13/46 groups (p 0.000422); error/scatter 0.885; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pore29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.168 (z -3.37); pull width 1.181 (p 2.92e-07); |pull|<1 0.672, <2 0.922 (p 0.00366); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.933; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pore29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.168 (z -3.37); pull width 1.181 (p 2.92e-07); |pull|<1 0.672, <2 0.922 (p 0.00366); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.933; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 1.0 400 tau_E energy: trusted 109/400; mean pull -0.482 (z -5.03); pull width 1.171 (p 0.0062); |pull|<1 0.624, <2 0.927 (p 0.111); Q<0.1 in 3/13 groups (p 0.134); error/scatter 0.944; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 1.0 4000 tau_E c: trusted 400/400; mean pull -0.063 (z -1.27); pull width 1.148 (p 2.02e-05); |pull|<1 0.637, <2 0.922 (p 0.00366); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.892; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 2.0 400 tau_E energy: trusted 210/400; mean pull -0.431 (z -6.25); pull width 1.225 (p 3.57e-06); |pull|<1 0.629, <2 0.910 (p 0.0041); Q<0.1 in 7/26 groups (p 0.0119); error/scatter 0.901; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 2.0 400 tau_E energy: trusted 210/400; mean pull -0.431 (z -6.25); pull width 1.225 (p 3.57e-06); |pull|<1 0.629, <2 0.910 (p 0.0041); Q<0.1 in 7/26 groups (p 0.0119); error/scatter 0.901; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 2.0 4000 tau_E energy: trusted 274/400; mean pull -0.343 (z -5.68); pull width 1.128 (p 0.00147); |pull|<1 0.620, <2 0.931 (p 0.0164); Q<0.1 in 6/34 groups (p 0.119); error/scatter 0.887; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull -0.122 (z -2.45); pull width 1.138 (p 5.81e-05); |pull|<1 0.625, <2 0.925 (p 0.00661); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.855; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A pin29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.416 (z -8.33); pull width 1.185 (p 1.7e-07); |pull|<1 0.610, <2 0.927 (p 0.0012); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.384; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B pin29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.416 (z -8.33); pull width 1.185 (p 1.7e-07); |pull|<1 0.610, <2 0.927 (p 0.0012); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.384; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 E cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 A cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 B cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "G24 C cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)"
+  }
+ ],
+ "seconds": 0.9,
+ "not_judged": [
+  "cell11 fast beta 1.0 400 tau_E index: 36/400 trusted",
+  "cell11 fast beta 2.0 400 tau_E index: 0/400 trusted",
+  "cell11 fast beta 2.0 4000 tau_E index: 0/400 trusted",
+  "cell11 fast beta 3.0 400 tau_E index: 4/400 trusted",
+  "cell11 fast beta 3.0 4000 tau_E index: 0/400 trusted",
+  "cell29 fast beta 2.0 400 tau_E index: 27/400 trusted",
+  "cell29 fast beta 3.0 400 tau_E index: 5/400 trusted",
+  "cell29 fast beta 3.0 4000 tau_E index: 0/400 trusted",
+  "pore29 fast beta 1.0 400 tau_E index: 13/400 trusted",
+  "pore29 fast beta 2.0 400 tau_E index: 1/400 trusted",
+  "pore29 fast beta 2.0 4000 tau_E index: 0/400 trusted",
+  "pore29 fast beta 3.0 400 tau_E index: 31/400 trusted",
+  "pore29 fast beta 3.0 4000 tau_E flippable: 20/400 trusted",
+  "pore29 fast beta 3.0 4000 tau_E index: 4/400 trusted",
+  "pin29 fast beta 1.0 400 tau_E index: 12/400 trusted",
+  "pin29 fast beta 2.0 400 tau_E flippable: 48/400 trusted",
+  "pin29 fast beta 2.0 400 tau_E index: 1/400 trusted",
+  "pin29 fast beta 2.0 4000 tau_E flippable: 0/400 trusted",
+  "pin29 fast beta 2.0 4000 tau_E index: 0/400 trusted",
+  "pin29 fast beta 3.0 400 tau_E index: 37/400 trusted",
+  "pin29 fast beta 3.0 4000 tau_E flippable: 0/400 trusted",
+  "pin29 fast beta 3.0 4000 tau_E index: 0/400 trusted",
+  "cell29 fast beta 4.0 4000 tau_E index: 28/400 trusted",
+  "cell11 py_metropolis beta 2.0 400 tau_E index: 0/100 trusted",
+  "cell11 py_metropolis beta 2.0 4000 tau_E index: 0/100 trusted",
+  "cell29 py_metropolis beta 2.0 400 tau_E index: 4/100 trusted"
+ ]
+}

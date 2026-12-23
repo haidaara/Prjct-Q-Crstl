@@ -1,0 +1,13 @@
+B37: the first passage waits for an energy below the target
+
+--- a/src/sampler/fast/kernel.c
++++ b/src/sampler/fast/kernel.c
+@@ -254,7 +254,7 @@
+     const uint64_t limit = (UINT64_MAX / un) * un;
+     Hexagon h;
+     long long e = *energy, t = 0;
+-    while (t < attempts && e > target) {
++    while (t < attempts && e >= target) {
+         t++;
+         int c = (int)below(pick, un, limit);
+         int status = hexagon_at(nb, idx, c, &h);

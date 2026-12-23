@@ -1,0 +1,13 @@
+B08: the single arrow of edge family 0 points the other way
+
+--- a/src/energy/matching_rules.py
++++ b/src/energy/matching_rules.py
+@@ -107,7 +107,7 @@
+     # The edge touches the corner opposite the apex, at its low end when the apex is the top.
+     # A thick tile is acute there, so its single arrow points away; a thin tile is obtuse there.
+     toward_corner = -1 if at_base else 1
+-    return "S", (-toward_corner if is_thick(tile.i, tile.j) else toward_corner)
++    return "S", (-toward_corner if is_thick(tile.i, tile.j) != (family == 0) else toward_corner)
+ 
+ 
+ def pair_kind(first, second, edge):

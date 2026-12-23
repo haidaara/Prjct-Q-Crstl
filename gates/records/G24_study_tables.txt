@@ -1,0 +1,168 @@
+cell11_3.0_4000_1 readings 2825 tauE 0.71 slow 202.0
+  energy tool, trusted: kept  939 | bias of estimate z all +2.4 kept +2.7 | mean pull -44127376778.908 width 1352199923497.242 inf 0 in1 0.666 in2 0.914 | rms e/s 1.022 med 0.958
+  energy tool, all    : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -41435606795.420 width 1310308937039.843 inf 0 in1 0.667 in2 0.917 | rms e/s 1.029 med 0.966
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -0.220 width 1.296 inf 1 in1 0.635 in2 0.922 | rms e/s 1.001 med 0.929
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -160763198507.020 width 5083778712152.728 inf 0 in1 0.663 in2 0.917 | rms e/s 0.997 med 0.920
+  energy trusted & |skew of mean|<0.1: kept 0 of 1000
+  energy trusted & |skew of mean|<0.2: kept 4 of 1000
+     median tau_int est 0.62, n/tau 4588, median |skew of mean| 0.393, plateau 0.94 window 1.00
+  flippable tool, trusted: kept  987 | bias of estimate z all -2.4 kept -2.5 | mean pull -0.083 width 1.000 inf 0 in1 0.676 in2 0.955 | rms e/s 1.009 med 1.002
+  flippable tool, all    : kept 1000 | bias of estimate z all -2.4 kept -2.4 | mean pull -0.080 width 0.997 inf 0 in1 0.677 in2 0.956 | rms e/s 1.010 med 1.002
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all -2.4 kept -2.4 | mean pull -0.092 width 1.037 inf 0 in1 0.666 in2 0.958 | rms e/s 0.994 med 0.987
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all -2.4 kept -2.4 | mean pull -0.087 width 1.025 inf 0 in1 0.671 in2 0.958 | rms e/s 0.990 med 0.986
+  flippable trusted & |skew of mean|<0.1: kept  972 | bias of estimate z all -2.4 kept -2.3 | mean pull -0.079 width 0.999 inf 0 in1 0.679 in2 0.955 | rms e/s 1.008 med 1.002
+  flippable trusted & |skew of mean|<0.2: kept  987 | bias of estimate z all -2.4 kept -2.5 | mean pull -0.083 width 1.000 inf 0 in1 0.676 in2 0.955 | rms e/s 1.009 med 1.002
+     median tau_int est 0.62, n/tau 4554, median |skew of mean| 0.025, plateau 0.99 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.221 width 1.299 inf 1 in1 0.626 in2 0.920 | rms e/s 0.996 med 0.925
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.221 width 1.299 inf 1 in1 0.633 in2 0.922 | rms e/s 0.996 med 0.925
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.220 width 1.289 inf 1 in1 0.663 in2 0.917 | rms e/s 0.992 med 0.916
+     tau of (E-m)^2 median 0.62; block length / tau_y (32 blocks) 143; median skew of mean 0.379
+  c 32 t31 & skew of mean<0.15: kept 12 of 1000
+  c 32 t31 & skew of mean<0.25: kept  128 | bias of estimate z all +2.3 kept +7.0 | mean pull +0.508 width 1.038 inf 1 in1 0.609 in2 0.984 | rms e/s 0.877 med 0.867
+cell29_1.0_4000_1 readings 5095 tauE 1.27 slow 3.2
+  energy tool, trusted: kept  973 | bias of estimate z all +0.3 kept +0.1 | mean pull -0.018 width 1.003 inf 0 in1 0.672 in2 0.947 | rms e/s 1.013 med 1.001
+  energy tool, all    : kept 1000 | bias of estimate z all +0.3 kept +0.3 | mean pull -0.012 width 0.996 inf 0 in1 0.676 in2 0.948 | rms e/s 1.017 med 1.003
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all +0.3 kept +0.3 | mean pull -0.013 width 1.052 inf 0 in1 0.670 in2 0.952 | rms e/s 0.986 med 0.972
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all +0.3 kept +0.3 | mean pull -0.009 width 1.034 inf 0 in1 0.663 in2 0.945 | rms e/s 0.986 med 0.979
+  energy trusted & |skew of mean|<0.1: kept  934 | bias of estimate z all +0.3 kept -0.1 | mean pull -0.024 width 1.002 inf 0 in1 0.676 in2 0.945 | rms e/s 1.011 med 1.001
+  energy trusted & |skew of mean|<0.2: kept  972 | bias of estimate z all +0.3 kept +0.1 | mean pull -0.017 width 1.004 inf 0 in1 0.672 in2 0.947 | rms e/s 1.012 med 1.001
+     median tau_int est 1.26, n/tau 4054, median |skew of mean| 0.035, plateau 0.97 window 1.00
+  flippable tool, trusted: kept  984 | bias of estimate z all +1.2 kept +1.0 | mean pull +0.040 width 0.984 inf 0 in1 0.695 in2 0.959 | rms e/s 1.025 med 1.014
+  flippable tool, all    : kept 1000 | bias of estimate z all +1.2 kept +1.2 | mean pull +0.045 width 0.981 inf 0 in1 0.696 in2 0.960 | rms e/s 1.029 med 1.015
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all +1.2 kept +1.2 | mean pull +0.054 width 1.033 inf 0 in1 0.680 in2 0.956 | rms e/s 1.003 med 0.990
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all +1.2 kept +1.2 | mean pull +0.047 width 1.010 inf 0 in1 0.683 in2 0.957 | rms e/s 1.003 med 1.002
+  flippable trusted & |skew of mean|<0.1: kept  961 | bias of estimate z all +1.2 kept +1.3 | mean pull +0.050 width 0.985 inf 0 in1 0.697 in2 0.958 | rms e/s 1.024 med 1.013
+  flippable trusted & |skew of mean|<0.2: kept  984 | bias of estimate z all +1.2 kept +1.0 | mean pull +0.040 width 0.984 inf 0 in1 0.695 in2 0.959 | rms e/s 1.025 med 1.014
+     median tau_int est 0.87, n/tau 5846, median |skew of mean| 0.025, plateau 0.98 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all +0.6 kept +0.6 | mean pull -0.058 width 1.065 inf 0 in1 0.658 in2 0.937 | rms e/s 0.984 med 0.944
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all +0.6 kept +0.6 | mean pull -0.058 width 1.065 inf 0 in1 0.668 in2 0.951 | rms e/s 0.984 med 0.944
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all +0.6 kept +0.6 | mean pull -0.056 width 1.069 inf 0 in1 0.655 in2 0.950 | rms e/s 0.969 med 0.936
+     tau of (E-m)^2 median 0.94; block length / tau_y (32 blocks) 169; median skew of mean 0.118
+  c 32 t31 & skew of mean<0.15: kept  639 | bias of estimate z all +0.6 kept -2.2 | mean pull -0.164 width 1.125 inf 0 in1 0.648 in2 0.942 | rms e/s 0.920 med 0.902
+  c 32 t31 & skew of mean<0.25: kept  896 | bias of estimate z all +0.6 kept -0.5 | mean pull -0.091 width 1.088 inf 0 in1 0.661 in2 0.946 | rms e/s 0.952 med 0.934
+cell29_2.0_4000_1 readings 5369 tauE 1.34 slow 17.4
+  energy tool, trusted: kept  970 | bias of estimate z all -0.0 kept +0.1 | mean pull -0.042 width 1.018 inf 0 in1 0.679 in2 0.946 | rms e/s 0.997 med 0.983
+  energy tool, all    : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull -0.046 width 1.012 inf 0 in1 0.682 in2 0.948 | rms e/s 1.004 med 0.986
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull -0.051 width 1.068 inf 0 in1 0.672 in2 0.944 | rms e/s 0.973 med 0.966
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull -0.048 width 1.045 inf 0 in1 0.674 in2 0.947 | rms e/s 0.976 med 0.968
+  energy trusted & |skew of mean|<0.1: kept  731 | bias of estimate z all -0.0 kept +0.3 | mean pull -0.035 width 1.029 inf 0 in1 0.673 in2 0.948 | rms e/s 0.990 med 0.977
+  energy trusted & |skew of mean|<0.2: kept  961 | bias of estimate z all -0.0 kept +0.1 | mean pull -0.041 width 1.018 inf 0 in1 0.680 in2 0.946 | rms e/s 0.996 med 0.983
+     median tau_int est 1.32, n/tau 4081, median |skew of mean| 0.069, plateau 0.97 window 1.00
+  flippable tool, trusted: kept  983 | bias of estimate z all +0.1 kept -0.1 | mean pull +0.005 width 1.018 inf 0 in1 0.673 in2 0.958 | rms e/s 0.988 med 0.979
+  flippable tool, all    : kept 1000 | bias of estimate z all +0.1 kept +0.1 | mean pull +0.008 width 1.016 inf 0 in1 0.674 in2 0.959 | rms e/s 0.992 med 0.980
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all +0.1 kept +0.1 | mean pull +0.007 width 1.080 inf 0 in1 0.654 in2 0.941 | rms e/s 0.960 med 0.950
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all +0.1 kept +0.1 | mean pull +0.004 width 1.050 inf 0 in1 0.662 in2 0.949 | rms e/s 0.969 med 0.960
+  flippable trusted & |skew of mean|<0.1: kept  970 | bias of estimate z all +0.1 kept -0.2 | mean pull +0.001 width 1.018 inf 0 in1 0.673 in2 0.959 | rms e/s 0.988 med 0.979
+  flippable trusted & |skew of mean|<0.2: kept  982 | bias of estimate z all +0.1 kept -0.1 | mean pull +0.002 width 1.016 inf 0 in1 0.674 in2 0.959 | rms e/s 0.988 med 0.979
+     median tau_int est 0.87, n/tau 6152, median |skew of mean| 0.027, plateau 0.98 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all -0.5 kept -0.5 | mean pull -0.092 width 1.097 inf 0 in1 0.670 in2 0.931 | rms e/s 0.969 med 0.946
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all -0.5 kept -0.5 | mean pull -0.092 width 1.097 inf 0 in1 0.675 in2 0.938 | rms e/s 0.969 med 0.946
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all -0.7 kept -0.7 | mean pull -0.095 width 1.074 inf 0 in1 0.678 in2 0.942 | rms e/s 0.971 med 0.951
+     tau of (E-m)^2 median 1.17; block length / tau_y (32 blocks) 143; median skew of mean 0.118
+  c 32 t31 & skew of mean<0.15: kept  649 | bias of estimate z all -0.5 kept -1.8 | mean pull -0.152 width 1.165 inf 0 in1 0.627 in2 0.931 | rms e/s 0.914 med 0.894
+  c 32 t31 & skew of mean<0.25: kept  906 | bias of estimate z all -0.5 kept -0.9 | mean pull -0.104 width 1.116 inf 0 in1 0.660 in2 0.936 | rms e/s 0.950 med 0.932
+cell29_3.0_4000_1 readings 5487 tauE 1.37 slow 124.6
+  energy tool, trusted: kept  962 | bias of estimate z all +2.4 kept +2.6 | mean pull -0.021 width 0.983 inf 0 in1 0.702 in2 0.955 | rms e/s 1.068 med 1.046
+  energy tool, all    : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -0.029 width 0.973 inf 0 in1 0.706 in2 0.957 | rms e/s 1.076 med 1.050
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -0.033 width 1.034 inf 0 in1 0.694 in2 0.954 | rms e/s 1.040 med 1.011
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all +2.4 kept +2.4 | mean pull -0.030 width 1.013 inf 0 in1 0.692 in2 0.955 | rms e/s 1.039 med 1.020
+  energy trusted & |skew of mean|<0.1: kept   63 | bias of estimate z all +2.4 kept +0.2 | mean pull -0.098 width 1.160 inf 0 in1 0.667 in2 0.937 | rms e/s 0.953 med 0.935
+  energy trusted & |skew of mean|<0.2: kept  635 | bias of estimate z all +2.4 kept +1.2 | mean pull -0.061 width 1.027 inf 0 in1 0.683 in2 0.942 | rms e/s 1.026 med 1.007
+     median tau_int est 1.33, n/tau 4133, median |skew of mean| 0.177, plateau 0.96 window 1.00
+  flippable tool, trusted: kept  984 | bias of estimate z all -0.1 kept -0.3 | mean pull -0.009 width 0.972 inf 0 in1 0.696 in2 0.954 | rms e/s 1.027 med 1.018
+  flippable tool, all    : kept 1000 | bias of estimate z all -0.1 kept -0.1 | mean pull -0.005 width 0.973 inf 0 in1 0.695 in2 0.955 | rms e/s 1.029 med 1.019
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all -0.1 kept -0.1 | mean pull -0.008 width 1.023 inf 0 in1 0.686 in2 0.952 | rms e/s 1.001 med 0.993
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all -0.1 kept -0.1 | mean pull -0.008 width 1.006 inf 0 in1 0.683 in2 0.951 | rms e/s 1.006 med 0.999
+  flippable trusted & |skew of mean|<0.1: kept  970 | bias of estimate z all -0.1 kept -0.2 | mean pull -0.007 width 0.971 inf 0 in1 0.697 in2 0.955 | rms e/s 1.027 med 1.018
+  flippable trusted & |skew of mean|<0.2: kept  984 | bias of estimate z all -0.1 kept -0.3 | mean pull -0.009 width 0.972 inf 0 in1 0.696 in2 0.954 | rms e/s 1.027 med 1.018
+     median tau_int est 0.85, n/tau 6447, median |skew of mean| 0.022, plateau 0.98 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.044 width 1.045 inf 0 in1 0.679 in2 0.949 | rms e/s 1.037 med 0.999
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.044 width 1.045 inf 0 in1 0.685 in2 0.954 | rms e/s 1.037 med 0.999
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all +2.3 kept +2.3 | mean pull -0.041 width 1.024 inf 0 in1 0.681 in2 0.957 | rms e/s 1.037 med 1.006
+     tau of (E-m)^2 median 1.30; block length / tau_y (32 blocks) 132; median skew of mean 0.176
+  c 32 t31 & skew of mean<0.15: kept  390 | bias of estimate z all +2.3 kept -0.5 | mean pull -0.147 width 1.158 inf 0 in1 0.646 in2 0.926 | rms e/s 0.911 med 0.895
+  c 32 t31 & skew of mean<0.25: kept  756 | bias of estimate z all +2.3 kept +0.6 | mean pull -0.094 width 1.097 inf 0 in1 0.664 in2 0.942 | rms e/s 0.980 med 0.954
+cell29_4.0_4000_1 readings 5506 tauE 1.38 slow 917.1
+  energy tool, trusted: kept  938 | bias of estimate z all -0.2 kept -1.1 | mean pull -0.401 width 1.397 inf 0 in1 0.655 in2 0.883 | rms e/s 0.967 med 0.864
+  energy tool, all    : kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.372 width 1.376 inf 0 in1 0.664 in2 0.888 | rms e/s 0.995 med 0.877
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.381 width 1.413 inf 0 in1 0.652 in2 0.891 | rms e/s 0.971 med 0.855
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.380 width 1.403 inf 0 in1 0.650 in2 0.891 | rms e/s 0.966 med 0.850
+  energy trusted & |skew of mean|<0.1: kept 0 of 1000
+  energy trusted & |skew of mean|<0.2: kept 2 of 1000
+     median tau_int est 1.16, n/tau 4754, median |skew of mean| 0.413, plateau 0.94 window 1.00
+  flippable tool, trusted: kept  986 | bias of estimate z all +0.7 kept +0.8 | mean pull +0.022 width 0.995 inf 0 in1 0.682 in2 0.954 | rms e/s 1.013 med 1.004
+  flippable tool, all    : kept 1000 | bias of estimate z all +0.7 kept +0.7 | mean pull +0.018 width 0.993 inf 0 in1 0.684 in2 0.955 | rms e/s 1.016 med 1.005
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all +0.7 kept +0.7 | mean pull +0.023 width 1.047 inf 0 in1 0.674 in2 0.950 | rms e/s 0.984 med 0.978
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all +0.7 kept +0.7 | mean pull +0.021 width 1.031 inf 0 in1 0.669 in2 0.949 | rms e/s 0.986 med 0.982
+  flippable trusted & |skew of mean|<0.1: kept  975 | bias of estimate z all +0.7 kept +0.6 | mean pull +0.016 width 0.993 inf 0 in1 0.685 in2 0.954 | rms e/s 1.013 med 1.004
+  flippable trusted & |skew of mean|<0.2: kept  986 | bias of estimate z all +0.7 kept +0.8 | mean pull +0.022 width 0.995 inf 0 in1 0.682 in2 0.954 | rms e/s 1.013 med 1.004
+     median tau_int est 0.85, n/tau 6511, median |skew of mean| 0.025, plateau 0.99 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.382 width 1.416 inf 0 in1 0.644 in2 0.880 | rms e/s 0.973 med 0.857
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.382 width 1.416 inf 0 in1 0.654 in2 0.891 | rms e/s 0.973 med 0.857
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all -0.2 kept -0.2 | mean pull -0.381 width 1.406 inf 0 in1 0.649 in2 0.891 | rms e/s 0.968 med 0.853
+     tau of (E-m)^2 median 1.15; block length / tau_y (32 blocks) 150; median skew of mean 0.395
+  c 32 t31 & skew of mean<0.15: kept 2 of 1000
+  c 32 t31 & skew of mean<0.25: kept   94 | bias of estimate z all -0.2 kept +2.0 | mean pull -0.104 width 1.366 inf 0 in1 0.617 in2 0.862 | rms e/s 0.777 med 0.701
+patch36_1.0_4000_1 readings 8307 tauE 2.08 slow 7.6
+  energy tool, trusted: kept  960 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.053 width 1.025 inf 0 in1 0.696 in2 0.945 | rms e/s 0.995 med 0.975
+  energy tool, all    : kept 1000 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.051 width 1.020 inf 0 in1 0.698 in2 0.945 | rms e/s 1.003 med 0.979
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.050 width 1.081 inf 0 in1 0.670 in2 0.942 | rms e/s 0.962 med 0.946
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.052 width 1.070 inf 0 in1 0.679 in2 0.941 | rms e/s 0.955 med 0.943
+  energy trusted & |skew of mean|<0.1: kept  707 | bias of estimate z all -0.3 kept -2.1 | mean pull -0.118 width 1.038 inf 0 in1 0.699 in2 0.939 | rms e/s 0.979 med 0.963
+  energy trusted & |skew of mean|<0.2: kept  945 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.053 width 1.026 inf 0 in1 0.696 in2 0.944 | rms e/s 0.994 med 0.975
+     median tau_int est 2.03, n/tau 4095, median |skew of mean| 0.069, plateau 0.96 window 1.00
+  flippable tool, trusted: kept  965 | bias of estimate z all -0.0 kept -0.1 | mean pull +0.026 width 1.029 inf 0 in1 0.685 in2 0.951 | rms e/s 0.988 med 0.970
+  flippable tool, all    : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull +0.028 width 1.024 inf 0 in1 0.689 in2 0.951 | rms e/s 0.995 med 0.975
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull +0.030 width 1.083 inf 0 in1 0.670 in2 0.945 | rms e/s 0.958 med 0.949
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all -0.0 kept -0.0 | mean pull +0.029 width 1.067 inf 0 in1 0.670 in2 0.945 | rms e/s 0.955 med 0.948
+  flippable trusted & |skew of mean|<0.1: kept  870 | bias of estimate z all -0.0 kept +0.4 | mean pull +0.046 width 1.034 inf 0 in1 0.680 in2 0.951 | rms e/s 0.984 med 0.969
+  flippable trusted & |skew of mean|<0.2: kept  962 | bias of estimate z all -0.0 kept -0.1 | mean pull +0.026 width 1.028 inf 0 in1 0.686 in2 0.951 | rms e/s 0.988 med 0.970
+     median tau_int est 1.46, n/tau 5699, median |skew of mean| 0.042, plateau 0.96 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all -0.1 kept -0.1 | mean pull -0.085 width 1.052 inf 0 in1 0.679 in2 0.942 | rms e/s 1.001 med 0.978
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all -0.1 kept -0.1 | mean pull -0.085 width 1.052 inf 0 in1 0.686 in2 0.953 | rms e/s 1.001 med 0.978
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all -0.3 kept -0.3 | mean pull -0.086 width 1.049 inf 0 in1 0.687 in2 0.950 | rms e/s 0.995 med 0.980
+     tau of (E-m)^2 median 1.18; block length / tau_y (32 blocks) 219; median skew of mean 0.134
+  c 32 t31 & skew of mean<0.15: kept  582 | bias of estimate z all -0.1 kept -2.4 | mean pull -0.189 width 1.135 inf 0 in1 0.646 in2 0.938 | rms e/s 0.935 med 0.927
+  c 32 t31 & skew of mean<0.25: kept  865 | bias of estimate z all -0.1 kept -1.5 | mean pull -0.126 width 1.077 inf 0 in1 0.671 in2 0.950 | rms e/s 0.972 med 0.961
+patch36_1.0_400_1 readings 2000 tauE 2.08 slow 7.6
+  energy tool, trusted: kept  214 | bias of estimate z all +0.8 kept -6.4 | mean pull -0.513 width 1.238 inf 0 in1 0.575 in2 0.888 | rms e/s 0.798 med 0.791
+  energy tool, all    : kept 1000 | bias of estimate z all +0.8 kept +0.8 | mean pull -0.057 width 1.070 inf 0 in1 0.655 in2 0.934 | rms e/s 0.969 med 0.920
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all +0.8 kept +0.8 | mean pull -0.059 width 1.124 inf 0 in1 0.651 in2 0.939 | rms e/s 0.927 med 0.900
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all +0.8 kept +0.8 | mean pull -0.045 width 1.151 inf 0 in1 0.626 in2 0.926 | rms e/s 0.886 med 0.870
+  energy trusted & |skew of mean|<0.1: kept  169 | bias of estimate z all +0.8 kept -5.8 | mean pull -0.533 width 1.251 inf 0 in1 0.562 in2 0.876 | rms e/s 0.788 med 0.784
+  energy trusted & |skew of mean|<0.2: kept  212 | bias of estimate z all +0.8 kept -6.3 | mean pull -0.514 width 1.243 inf 0 in1 0.571 in2 0.887 | rms e/s 0.798 med 0.791
+     median tau_int est 1.82, n/tau 1099, median |skew of mean| 0.098, plateau 0.21 window 1.00
+  flippable tool, trusted: kept  421 | bias of estimate z all -0.8 kept +3.7 | mean pull +0.230 width 1.137 inf 0 in1 0.641 in2 0.917 | rms e/s 0.855 med 0.852
+  flippable tool, all    : kept 1000 | bias of estimate z all -0.8 kept -0.8 | mean pull +0.025 width 1.081 inf 0 in1 0.659 in2 0.933 | rms e/s 0.953 med 0.907
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all -0.8 kept -0.8 | mean pull +0.026 width 1.114 inf 0 in1 0.651 in2 0.935 | rms e/s 0.929 med 0.908
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all -0.8 kept -0.8 | mean pull +0.018 width 1.137 inf 0 in1 0.632 in2 0.922 | rms e/s 0.897 med 0.885
+  flippable trusted & |skew of mean|<0.1: kept  360 | bias of estimate z all -0.8 kept +3.6 | mean pull +0.241 width 1.144 inf 0 in1 0.636 in2 0.914 | rms e/s 0.850 med 0.846
+  flippable trusted & |skew of mean|<0.2: kept  420 | bias of estimate z all -0.8 kept +3.6 | mean pull +0.228 width 1.137 inf 0 in1 0.643 in2 0.917 | rms e/s 0.855 med 0.851
+     median tau_int est 1.28, n/tau 1561, median |skew of mean| 0.063, plateau 0.42 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all +0.1 kept +0.1 | mean pull -0.159 width 1.132 inf 0 in1 0.648 in2 0.922 | rms e/s 0.952 med 0.886
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all +0.1 kept +0.1 | mean pull -0.159 width 1.132 inf 0 in1 0.658 in2 0.934 | rms e/s 0.952 med 0.886
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all +0.0 kept +0.0 | mean pull -0.152 width 1.137 inf 0 in1 0.640 in2 0.926 | rms e/s 0.919 med 0.868
+     tau of (E-m)^2 median 0.97; block length / tau_y (32 blocks) 64; median skew of mean 0.202
+  c 32 t31 & skew of mean<0.15: kept  347 | bias of estimate z all +0.1 kept -7.8 | mean pull -0.578 width 1.303 inf 0 in1 0.576 in2 0.882 | rms e/s 0.766 med 0.753
+  c 32 t31 & skew of mean<0.25: kept  619 | bias of estimate z all +0.1 kept -5.7 | mean pull -0.395 width 1.244 inf 0 in1 0.604 in2 0.908 | rms e/s 0.826 med 0.804
+patch36_3.0_4000_1 readings 10684 tauE 2.67 slow 5.6
+  energy tool, trusted: kept  973 | bias of estimate z all +2.0 kept +2.1 | mean pull +0.032 width 0.966 inf 0 in1 0.705 in2 0.959 | rms e/s 1.047 med 1.028
+  energy tool, all    : kept 1000 | bias of estimate z all +2.0 kept +2.0 | mean pull +0.029 width 0.962 inf 0 in1 0.707 in2 0.960 | rms e/s 1.052 med 1.030
+  energy 32 blocks t31 : kept 1000 | bias of estimate z all +2.0 kept +2.0 | mean pull +0.034 width 1.032 inf 0 in1 0.692 in2 0.953 | rms e/s 1.014 med 1.003
+  energy 64 blocks t63 : kept 1000 | bias of estimate z all +2.0 kept +2.0 | mean pull +0.029 width 1.009 inf 0 in1 0.684 in2 0.955 | rms e/s 1.010 med 1.000
+  energy trusted & |skew of mean|<0.1: kept  835 | bias of estimate z all +2.0 kept +1.8 | mean pull +0.031 width 0.980 inf 0 in1 0.691 in2 0.956 | rms e/s 1.037 med 1.023
+  energy trusted & |skew of mean|<0.2: kept  966 | bias of estimate z all +2.0 kept +2.1 | mean pull +0.032 width 0.967 inf 0 in1 0.704 in2 0.959 | rms e/s 1.045 med 1.028
+     median tau_int est 2.63, n/tau 4064, median |skew of mean| 0.055, plateau 0.97 window 1.00
+  flippable tool, trusted: kept  971 | bias of estimate z all -1.1 kept -1.2 | mean pull +0.000 width 0.963 inf 0 in1 0.706 in2 0.963 | rms e/s 1.062 med 1.041
+  flippable tool, all    : kept 1000 | bias of estimate z all -1.1 kept -1.1 | mean pull +0.003 width 0.958 inf 0 in1 0.710 in2 0.964 | rms e/s 1.069 med 1.043
+  flippable 32 blocks t31 : kept 1000 | bias of estimate z all -1.1 kept -1.1 | mean pull -0.000 width 1.021 inf 0 in1 0.708 in2 0.954 | rms e/s 1.030 med 1.010
+  flippable 64 blocks t63 : kept 1000 | bias of estimate z all -1.1 kept -1.1 | mean pull -0.000 width 1.003 inf 0 in1 0.700 in2 0.959 | rms e/s 1.028 med 1.017
+  flippable trusted & |skew of mean|<0.1: kept  788 | bias of estimate z all -1.1 kept -0.7 | mean pull +0.009 width 0.971 inf 0 in1 0.709 in2 0.961 | rms e/s 1.048 med 1.031
+  flippable trusted & |skew of mean|<0.2: kept  957 | bias of estimate z all -1.1 kept -1.0 | mean pull +0.005 width 0.966 inf 0 in1 0.704 in2 0.962 | rms e/s 1.059 med 1.040
+     median tau_int est 1.86, n/tau 5752, median |skew of mean| 0.060, plateau 0.97 window 1.00
+  c 32 blocks, normal: kept 1000 | bias of estimate z all +2.2 kept +2.2 | mean pull -0.031 width 1.088 inf 0 in1 0.668 in2 0.930 | rms e/s 0.990 med 0.938
+  c 32 blocks, t31   : kept 1000 | bias of estimate z all +2.2 kept +2.2 | mean pull -0.031 width 1.088 inf 0 in1 0.676 in2 0.942 | rms e/s 0.990 med 0.938
+  c 64 blocks, t63   : kept 1000 | bias of estimate z all +2.2 kept +2.2 | mean pull -0.027 width 1.063 inf 0 in1 0.671 in2 0.945 | rms e/s 0.983 med 0.938
+     tau of (E-m)^2 median 1.70; block length / tau_y (32 blocks) 196; median skew of mean 0.135
+  c 32 t31 & skew of mean<0.15: kept  563 | bias of estimate z all +2.2 kept -2.2 | mean pull -0.185 width 1.195 inf 0 in1 0.634 in2 0.918 | rms e/s 0.882 med 0.868
+  c 32 t31 & skew of mean<0.25: kept  842 | bias of estimate z all +2.2 kept -0.0 | mean pull -0.087 width 1.123 inf 0 in1 0.660 in2 0.936 | rms e/s 0.929 med 0.911

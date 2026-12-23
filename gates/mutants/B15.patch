@@ -1,0 +1,26 @@
+B15: the vertex is picked among the flippable ones (compiled runs)
+
+--- a/src/sampler/fast/kernel.c
++++ b/src/sampler/fast/kernel.c
+@@ -167,8 +167,8 @@
+     const uint64_t limit = (UINT64_MAX / un) * un;
+     Hexagon h;
+     for (long long t = 0; t < attempts; t++) {
+-        int c = (int)below(pick, un, limit);
+-        int status = hexagon_at(nb, idx, c, &h);
++        int c, status;
++        do { c = (int)below(pick, un, limit); status = hexagon_at(nb, idx, c, &h); } while (status);
+         if (status) { counts[status]++; continue; }
+         int delta = flip_and_cost(nb, idx, coord, c, &h);
+         int go = 1;
+@@ -256,8 +256,8 @@
+     long long e = *energy, t = 0;
+     while (t < attempts && e > target) {
+         t++;
+-        int c = (int)below(pick, un, limit);
+-        int status = hexagon_at(nb, idx, c, &h);
++        int c, status;
++        do { c = (int)below(pick, un, limit); status = hexagon_at(nb, idx, c, &h); } while (status);
+         if (status) { counts[status]++; continue; }
+         int delta = flip_and_cost(nb, idx, coord, c, &h);
+         int d = delta < -12 ? -12 : (delta > 12 ? 12 : delta);

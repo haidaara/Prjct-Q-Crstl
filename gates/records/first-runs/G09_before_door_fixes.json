@@ -1,0 +1,73 @@
+{
+ "gate": "G09",
+ "title": "Damaged files are refused or load to a valid state",
+ "commit": "6eca318fbedfc4b7b8e2bb8f696074bd484e928d",
+ "passed": false,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "native, 76-tile cell: 1000 damaged copies",
+   "passed": false,
+   "detail": "{'refused (ValueError)': 661, 'loaded, valid': 231, 'refused (KeyError)': 2}; invalid states handed out: 106 ['index offset changed: AssertionError indices outside 1..4 with the four-level rule on', 'index offset changed: AssertionError indices outside 1..4 with the four-level rule on', 'index offset changed: AssertionError indices outside 1..4 with the four-level rule on']"
+  },
+  {
+   "name": "native, 199-tile cell with pore and pins: 1000 damaged copies",
+   "passed": false,
+   "detail": "{'refused (ValueError)': 662, 'loaded, valid': 231, 'refused (KeyError)': 5}; invalid states handed out: 102 ['index offset changed: AssertionError indices outside 1..4 with the four-level rule on', 'index offset changed: AssertionError indices outside 1..4 with the four-level rule on', 'index offset changed: AssertionError indices outside 1..4 with the four-level rule on']"
+  },
+  {
+   "name": "Metropolis checkpoint: 1000 damaged copies",
+   "passed": false,
+   "detail": "{'loaded, valid': 326, 'refused (ValueError)': 654, 'refused (KeyError)': 18}; invalid states handed out: 2 [\"field counts/THERMAL dropped: KeyError 'THERMAL'\", \"field counts/THERMAL dropped: KeyError 'THERMAL'\"]"
+  },
+  {
+   "name": "rejection-free checkpoint: 1000 damaged copies",
+   "passed": true,
+   "detail": "{'refused (ValueError)': 726, 'loaded, valid': 251, 'refused (KeyError)': 23}; invalid states handed out: 0 []"
+  },
+  {
+   "name": "legacy reference file: 150 damaged copies",
+   "passed": true,
+   "detail": "{'loaded, valid': 126, 'refused (ValueError)': 24}; invalid states handed out: 0 []"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "native, 76-tile cell: 2 damaged copies refused by an unnamed exception {'refused (KeyError)': 2}"
+  },
+  {
+   "severity": "S2",
+   "text": "native, 76-tile cell: a copy with 'index offset changed' loads to an invalid state"
+  },
+  {
+   "severity": "S2",
+   "text": "native, 76-tile cell: a copy with 'one number changed' loads to an invalid state"
+  },
+  {
+   "severity": "S3",
+   "text": "native, 199-tile cell with pore and pins: 5 damaged copies refused by an unnamed exception {'refused (KeyError)': 5}"
+  },
+  {
+   "severity": "S2",
+   "text": "native, 199-tile cell with pore and pins: a copy with 'index offset changed' loads to an invalid state"
+  },
+  {
+   "severity": "S2",
+   "text": "native, 199-tile cell with pore and pins: a copy with 'one number changed' loads to an invalid state"
+  },
+  {
+   "severity": "S3",
+   "text": "Metropolis checkpoint: 18 damaged copies refused by an unnamed exception {'refused (KeyError)': 18}"
+  },
+  {
+   "severity": "S2",
+   "text": "Metropolis checkpoint: a copy with 'field counts/THERMAL dropped' loads to an invalid state"
+  },
+  {
+   "severity": "S3",
+   "text": "rejection-free checkpoint: 23 damaged copies refused by an unnamed exception {'refused (KeyError)': 23}"
+  }
+ ],
+ "seconds": 154.7
+}
