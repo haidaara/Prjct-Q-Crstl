@@ -392,6 +392,9 @@ done after a result had been seen:
 8. **After the acceptance gates (23 December 2026).** The gates revised the error tool
    (`gates/protocols/error-tool-revision.md`), remade every chain of this record from its
    seed, and recomputed every number (`gates/records/REQUOTE.md`, 1,052 rows with M4's).
+   (Chi-squares below are those of the table remade on 23 December with the new combination
+   rule in the replay too, after ChatGPT's review R4: they moved in the second digit at most,
+   no value and no verdict moved.)
    - *The record repeats.* On the remade chains the unchanged exit test gives the committed
      logs line for line (33 of 33 lines of parts 3 to 7 to the digit; the addendum 12 of 16
      as recorded). With the revised tool no mean moves and no line changes its verdict. Six
@@ -415,10 +418,10 @@ done after a result had been seen:
    - *Fits whose error is only formal.* 87 of the 130 fits behind this record have a
      chi-square probability below 0.05; for those the table gives the error times
      sqrt(chi-square / dof). Section 3.3 says this for the energy from beta 1.75 on. New here:
-     (a) it starts at beta 1.5 (chi-square 9.2 on 2); (b) a term in 1/N^2 through five cells
-     repairs the fit at beta 1.5 and 1.75 only (chi-square 0.5 and 5.1 on 2) and moves the
+     (a) it starts at beta 1.5 (chi-square 9.1 on 2); (b) a term in 1/N^2 through five cells
+     repairs the fit at beta 1.5 and 1.75 only (chi-square 0.5 and 5.0 on 2) and moves the
      infinite-size energy from 0.09286 to 0.09298 and from 0.06867 to 0.06883; from beta 2 to
-     4 neither form describes the cells (chi-square 19 to 900 on 2 with the extra term, 15 on
+     4 neither form describes the cells (chi-square 19 to 880 on 2 with the extra term, 15 on
      1 at beta 4) and the two forms differ by 0.0002 at beta 2 to 3, 0.0001 at 3.5 and
      0.00005 at 4 (beta 2: 0.04970 and 0.04991; 2.25: 0.03523 and 0.03547; 2.5: 0.02433 and
      0.02458; 3: 0.01087 and 0.01105; 3.5: 0.00438 and 0.00448; 4: 0.00153 and 0.00157).
@@ -431,7 +434,7 @@ done after a result had been seen:
      on 3, so its error is formal (0.0019 when scaled). Three fits side by side: ideal width
      subtracted, five cells, 0.2062(19), K = 0.772; zero-temperature width W0 subtracted,
      0.2082(10), K = 0.765 (chi-square 13.7 on 3, error scaled); nothing subtracted,
-     0.2094(5), K = 0.760 (chi-square 5.0 on 3, a good fit); three largest cells, 0.2094(11),
+     0.2094(5), K = 0.760 (chi-square 4.9 on 3, a good fit); three largest cells, 0.2094(11),
      K = 0.760. **To quote: K = 0.76 to 0.77 at beta 0.** The line passes with each (target
      0.2151(93)). With W0 subtracted the straight line in ln N is a good fit only from beta
      0.25 to 1; with the ideal width it is good nowhere, as Section 3.4 says.
