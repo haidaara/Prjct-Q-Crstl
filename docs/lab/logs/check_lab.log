@@ -6,28 +6,28 @@ PASS cell-199: 199 of 199 vertices found at their own position
 PASS cell-199: two Undos after two flips restore the starting tiling, one flip at a time
 PASS cell-199: two Redos make the two flips again
 PASS cell-199: a new flip clears Redo; undoing back restores the start
-PASS cell-199: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 19 (checksum 9f1326b2))
+PASS cell-199: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 26 (checksum 9f1326b2))
 PASS cell-199: after undo and redo: faces on screen = engine (199 tiles)
 PASS cell-199: after undo and redo: checksum on screen 9f1326b2 = engine 9f1326b2
 PASS cell-199: after undo and redo: 199 vertex statuses on screen = engine
 PASS cell-199: after undo and redo: 2 red edges and energy 2 on screen = engine
 PASS cell-199: 25 flips by hand, then 10000 Monte Carlo flips at T = 2
-PASS cell-199: live indicator says "Screen = engine, last checked at move 39,925 (checksum 34be73ad)"
+PASS cell-199: live indicator says "Screen = engine, last checked at move 39,148 (checksum d1571a44)"
 PASS cell-199: after 10025 flips: faces on screen = engine (199 tiles)
-PASS cell-199: after 10025 flips: checksum on screen 34be73ad = engine 34be73ad
+PASS cell-199: after 10025 flips: checksum on screen d1571a44 = engine d1571a44
 PASS cell-199: after 10025 flips: 199 vertex statuses on screen = engine
-PASS cell-199: after 10025 flips: 48 red edges and energy 48 on screen = engine
-PASS cell-199: after 10025 flips: painted pixels: 48 of 48 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 under a red line not judged), 74 of 74 flippable vertices yellow
-PASS cell-199: zoomed in 2.7x: painted pixels: 19 of 19 red-edge midpoints red, 77 of 77 tile centres in their tile's colour (0 under a red line not judged), 29 of 29 flippable vertices yellow
+PASS cell-199: after 10025 flips: 44 red edges and energy 44 on screen = engine
+PASS cell-199: after 10025 flips: painted pixels: 44 of 44 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 65 of 65 flippable vertices yellow
+PASS cell-199: zoomed in 2.7x: painted pixels: 21 of 21 red-edge midpoints red, 92 of 92 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 29 of 29 flippable vertices yellow
 PASS cell-199 (after the flips): 199 of 199 tiles found at their centres
 PASS cell-199 (after the flips): 199 of 199 tiles found at the centre of a repeat
 PASS cell-199 (after the flips): 796 of 796 points just inside an edge pick their own tile
 PASS cell-199 (after the flips): 796 of 796 edge midpoints pick the lowest serial of the tiles that hold them
 PASS cell-199 (after the flips): 199 of 199 vertices found at their own position
 PASS cell-199: page opened from disk has no engine
-PASS cell-199: saved run of 39925 events replays to the recorded final state (34be73ad)
-PASS cell-199: replay indicator says "End of run: screen = recorded final state (checksum 34be73ad)"
-PASS cell-199: stepping back and forth at move 19962 gives the same screen state
+PASS cell-199: saved run of 39148 events replays to the recorded final state (d1571a44)
+PASS cell-199: replay indicator says "End of run: screen = recorded final state (checksum d1571a44)"
+PASS cell-199: stepping back and forth at move 19574 gives the same screen state
 PASS cell-1364: 1364 of 1364 tiles found at their centres
 PASS cell-1364: 1364 of 1364 tiles found at the centre of a repeat
 PASS cell-1364: 5456 of 5456 points just inside an edge pick their own tile
@@ -36,28 +36,28 @@ PASS cell-1364: 1364 of 1364 vertices found at their own position
 PASS cell-1364: two Undos after two flips restore the starting tiling, one flip at a time
 PASS cell-1364: two Redos make the two flips again
 PASS cell-1364: a new flip clears Redo; undoing back restores the start
-PASS cell-1364: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 21 (checksum 58258da7))
+PASS cell-1364: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 31 (checksum 58258da7))
 PASS cell-1364: after undo and redo: faces on screen = engine (1364 tiles)
 PASS cell-1364: after undo and redo: checksum on screen 58258da7 = engine 58258da7
 PASS cell-1364: after undo and redo: 1364 vertex statuses on screen = engine
 PASS cell-1364: after undo and redo: 2 red edges and energy 2 on screen = engine
 PASS cell-1364: 25 flips by hand, then 10000 Monte Carlo flips at T = 1.5
-PASS cell-1364: live indicator says "Screen = engine, last checked at move 43,182 (checksum a97920dd)"
+PASS cell-1364: live indicator says "Screen = engine, last checked at move 43,319 (checksum 6b800b21)"
 PASS cell-1364: after 10025 flips: faces on screen = engine (1364 tiles)
-PASS cell-1364: after 10025 flips: checksum on screen a97920dd = engine a97920dd
+PASS cell-1364: after 10025 flips: checksum on screen 6b800b21 = engine 6b800b21
 PASS cell-1364: after 10025 flips: 1364 vertex statuses on screen = engine
-PASS cell-1364: after 10025 flips: 286 red edges and energy 286 on screen = engine
-PASS cell-1364: after 10025 flips: painted pixels: 286 of 286 red-edge midpoints red, 1364 of 1364 tile centres in their tile's colour (0 under a red line not judged), 512 of 512 flippable vertices yellow
-PASS cell-1364: zoomed in 2.7x: painted pixels: 112 of 112 red-edge midpoints red, 544 of 544 tile centres in their tile's colour (0 under a red line not judged), 196 of 196 flippable vertices yellow
+PASS cell-1364: after 10025 flips: 276 red edges and energy 276 on screen = engine
+PASS cell-1364: after 10025 flips: painted pixels: 276 of 276 red-edge midpoints red, 1364 of 1364 tile centres in their tile's colour (17 not judged: under a red line, a thin tile's own outline or the cell outline), 506 of 506 flippable vertices yellow
+PASS cell-1364: zoomed in 2.7x: painted pixels: 138 of 138 red-edge midpoints red, 636 of 636 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 241 of 241 flippable vertices yellow
 PASS cell-1364 (after the flips): 1364 of 1364 tiles found at their centres
 PASS cell-1364 (after the flips): 1364 of 1364 tiles found at the centre of a repeat
 PASS cell-1364 (after the flips): 5456 of 5456 points just inside an edge pick their own tile
 PASS cell-1364 (after the flips): 5456 of 5456 edge midpoints pick the lowest serial of the tiles that hold them
 PASS cell-1364 (after the flips): 1364 of 1364 vertices found at their own position
 PASS cell-1364: page opened from disk has no engine
-PASS cell-1364: saved run of 43182 events replays to the recorded final state (a97920dd)
-PASS cell-1364: replay indicator says "End of run: screen = recorded final state (checksum a97920dd)"
-PASS cell-1364: stepping back and forth at move 21591 gives the same screen state
+PASS cell-1364: saved run of 43319 events replays to the recorded final state (6b800b21)
+PASS cell-1364: replay indicator says "End of run: screen = recorded final state (checksum 6b800b21)"
+PASS cell-1364: stepping back and forth at move 21659 gives the same screen state
 PASS reference-4406: 4406 of 4406 tiles found at their centres
 PASS reference-4406: 17624 of 17624 points just inside an edge pick their own tile
 PASS reference-4406: 17624 of 17624 edge midpoints pick the lowest serial of the tiles that hold them
@@ -66,41 +66,41 @@ PASS reference-4406: 4582 of 4582 vertices found at their own position
 PASS reference-4406: two Undos after two flips restore the starting tiling, one flip at a time
 PASS reference-4406: two Redos make the two flips again
 PASS reference-4406: a new flip clears Redo; undoing back restores the start
-PASS reference-4406: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 20 (checksum 4190fa6b))
+PASS reference-4406: 3 Monte Carlo flips are taken back by Undo too (Screen = engine, last checked at move 21 (checksum 4190fa6b))
 PASS reference-4406: after undo and redo: faces on screen = engine (4406 tiles)
 PASS reference-4406: after undo and redo: checksum on screen 4190fa6b = engine 4190fa6b
 PASS reference-4406: after undo and redo: 4582 vertex statuses on screen = engine
 PASS reference-4406: after undo and redo: 0 red edges and energy 0 on screen = engine
 PASS reference-4406: 25 flips by hand, then 10000 Monte Carlo flips at T = 1
-PASS reference-4406: live indicator says "Screen = engine, last checked at move 64,296 (checksum b101cbb2)"
+PASS reference-4406: live indicator says "Screen = engine, last checked at move 65,106 (checksum cfe67816)"
 PASS reference-4406: after 10025 flips: faces on screen = engine (4406 tiles)
-PASS reference-4406: after 10025 flips: checksum on screen b101cbb2 = engine b101cbb2
+PASS reference-4406: after 10025 flips: checksum on screen cfe67816 = engine cfe67816
 PASS reference-4406: after 10025 flips: 4582 vertex statuses on screen = engine
-PASS reference-4406: after 10025 flips: 612 red edges and energy 612 on screen = engine
-PASS reference-4406: after 10025 flips: painted pixels: 612 of 612 red-edge midpoints red, 3980 of 3980 tile centres in their tile's colour (426 under a red line not judged), 0 of 0 flippable vertices yellow
-PASS reference-4406: zoomed in 2.7x: painted pixels: 150 of 150 red-edge midpoints red, 1046 of 1046 tile centres in their tile's colour (0 under a red line not judged), 432 of 432 flippable vertices yellow
+PASS reference-4406: after 10025 flips: 560 red edges and energy 560 on screen = engine
+PASS reference-4406: after 10025 flips: painted pixels: 560 of 560 red-edge midpoints red, 2718 of 2718 tile centres in their tile's colour (1688 not judged: under a red line, a thin tile's own outline or the cell outline), 0 of 0 flippable vertices yellow
+PASS reference-4406: zoomed in 2.7x: painted pixels: 163 of 163 red-edge midpoints red, 1229 of 1229 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 537 of 537 flippable vertices yellow
 PASS reference-4406 (after the flips): 4406 of 4406 tiles found at their centres
 PASS reference-4406 (after the flips): 17624 of 17624 points just inside an edge pick their own tile
 PASS reference-4406 (after the flips): 17624 of 17624 edge midpoints pick the lowest serial of the tiles that hold them
 PASS reference-4406 (after the flips): a point outside the patch picks nothing
 PASS reference-4406 (after the flips): 4582 of 4582 vertices found at their own position
 PASS reference-4406: page opened from disk has no engine
-PASS reference-4406: saved run of 64296 events replays to the recorded final state (b101cbb2)
-PASS reference-4406: replay indicator says "End of run: screen = recorded final state (checksum b101cbb2)"
-PASS reference-4406: stepping back and forth at move 32148 gives the same screen state
+PASS reference-4406: saved run of 65106 events replays to the recorded final state (cfe67816)
+PASS reference-4406: replay indicator says "End of run: screen = recorded final state (checksum cfe67816)"
+PASS reference-4406: stepping back and forth at move 32553 gives the same screen state
 PASS 1366x768: tiling 928 px wide on the left, controls 400 px on the right
 PASS cell-199 at 1366x768: 199 of 199 tiles found at their centres
 PASS cell-199 at 1366x768: 199 of 199 tiles found at the centre of a repeat
 PASS cell-199 at 1366x768: 796 of 796 points just inside an edge pick their own tile
 PASS cell-199 at 1366x768: 796 of 796 edge midpoints pick the lowest serial of the tiles that hold them
 PASS cell-199 at 1366x768: 199 of 199 vertices found at their own position
-PASS cell-199 at 1366x768: after 2,000 flips: painted pixels: 46 of 46 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 under a red line not judged), 71 of 71 flippable vertices yellow
+PASS cell-199 at 1366x768: after 2,000 flips: painted pixels: 54 of 54 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 60 of 60 flippable vertices yellow
 PASS 1280x720: tiling 842 px wide on the left, controls 400 px on the right
 PASS cell-199 at 1280x720: 199 of 199 tiles found at their centres
 PASS cell-199 at 1280x720: 199 of 199 tiles found at the centre of a repeat
 PASS cell-199 at 1280x720: 796 of 796 points just inside an edge pick their own tile
 PASS cell-199 at 1280x720: 796 of 796 edge midpoints pick the lowest serial of the tiles that hold them
 PASS cell-199 at 1280x720: 199 of 199 vertices found at their own position
-PASS cell-199 at 1280x720: after 2,000 flips: painted pixels: 46 of 46 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 under a red line not judged), 71 of 71 flippable vertices yellow
+PASS cell-199 at 1280x720: after 2,000 flips: painted pixels: 54 of 54 red-edge midpoints red, 199 of 199 tile centres in their tile's colour (0 not judged: under a red line, a thin tile's own outline or the cell outline), 60 of 60 flippable vertices yellow
 PASS no page errors (0)
 All L1 acceptance checks passed.

@@ -113,7 +113,7 @@ def test_panel_numbers_are_the_m2_numbers(name):
     assert p["outside"] == rep["outside"] > 0
     assert p["excess"] == rep["excess"]
     assert p["W2"] == perp_width(st)["W2"]
-    for label, index, x, y, e in p["points"]:
+    for label, index, x, y, e, _run in p["points"]:
         assert index == st.index(tuple(label))
         assert e == pytest.approx(rep["excess_by_vertex"][tuple(label)], abs=1e-9)
     m = measure_all(st, clusters=False)
@@ -136,8 +136,8 @@ def test_points_are_unchanged_by_a_shift_of_the_whole_cell():
              for s in range(len(st.tile_base))]
     moved = TilingState(faces, periods=st.periods, index_offset=st.index_offset)
     a, b = perp_panel(st), perp_panel(moved)
-    pa = sorted((round(x, 5), round(y, 5), i) for _, i, x, y, _ in a["points"])
-    pb = sorted((round(x, 5), round(y, 5), i) for _, i, x, y, _ in b["points"])
+    pa = sorted((round(x, 5), round(y, 5), i) for _, i, x, y, *_ in a["points"])
+    pb = sorted((round(x, 5), round(y, 5), i) for _, i, x, y, *_ in b["points"])
     assert pa == pb
 
 
@@ -159,7 +159,7 @@ def test_run_with_panel_keyframes_replays_and_checks_its_panels():
     lab.click(next(v for v in lab.state.slot_vert if lab.state.flip_plan(v)[0] == 0))
     lab.trials_batch(600)
     run = json.loads(json.dumps(lab.run_record(keyframes=6)))
-    assert run["format"] == "qlab-run/2"
+    assert run["format"] == "qlab-run/3"
     numbers = [p["n"] for p in run["panels"]]
     assert numbers[0] == -1 and numbers[-1] == run["events"][-1]["n"] and len(numbers) <= 6
     last = run["panels"][-1]
