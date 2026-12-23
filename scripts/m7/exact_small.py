@@ -12,6 +12,7 @@ of the energy. Also: number of states, lowest energy, number of lowest states an
 that free flips (cost 0) make of them, and the ribbon bound.
 
 Run:  python scripts/m7/exact_small.py     (log: docs/m7/logs/exact_small.log; about one minute)
+      python scripts/m7/exact_small.py NAME.log     (another log in the same folder; the first one stays)
 """
 import sys
 import time
@@ -161,7 +162,8 @@ def main():
             log(f"   beta {beta}: slowest modes (sweeps, |correlation with energy|): "
                 + ", ".join(f"{tau:.2f} ({corr:.4f})" for tau, corr in m)
                 + f"; tau_int of the energy {tau_int:.2f} sweeps; mean energy {listing.mean_energy(beta):.5f}")
-    (ROOT / "docs" / "m7" / "logs" / "exact_small.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    name = sys.argv[1] if len(sys.argv) > 1 else "exact_small.log"
+    (ROOT / "docs" / "m7" / "logs" / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

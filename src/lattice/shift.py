@@ -16,7 +16,8 @@ that use only three of the four values.)
 
 The earlier helpers (``scripts/model_choice/small_cells.key_of`` and
 ``scripts/m3/common.shift_class_key``) try every vertex as anchor. They name the same classes;
-this one does a quarter of the work. Pins and stored arrows are not part of the name.
+this one does a quarter of the work. Pins and stored arrows are not part of the name, so with
+a pinned or a missing tile ``state_key`` uses the absolute faces instead.
 """
 
 import math
@@ -46,9 +47,12 @@ def shift_class_key(state):
 
 
 def state_key(state):
-    """A hashable name of the state: the shift class on a periodic cell, the sorted faces of
-    the tiles that are present otherwise (a fixed outline cannot be shifted)."""
-    if state.periods is not None:
+    """A hashable name of the state: the shift class on a clean periodic cell, otherwise the
+    sorted faces of the tiles that are present. A fixed outline cannot be shifted, and a pinned
+    or a missing tile fixes the frame of a periodic cell: its tilings that are shifted copies of
+    each other are different states (door fix 13, 23 December 2026; before, the listing of the
+    pinned 29-tile cell merged them)."""
+    if state.periods is not None and all(state.tile_present) and not any(state.tile_pinned):
         return shift_class_key(state)
     return tuple(sorted(state.faces))
 
