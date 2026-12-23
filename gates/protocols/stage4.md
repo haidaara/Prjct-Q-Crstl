@@ -381,7 +381,7 @@ Per gate:
   A random start is a quench, and a share of quenches ends in one of M6's traps, whose way
   out costs 2 and opens once in about exp(2 beta) sweeps. Measured on 200 quenches a point:
   after M5's 2,000 sweeps 20 (76 tiles) and 28 (199 tiles) had not yet seen the lowest level
-  at beta 5, 33 and 40 at beta 6; after 2 exp(2 beta) sweeps at most one. Line B ends at
+  at beta 5, 33 and 40 at beta 6; after exp(2 beta) sweeps one on each cell at beta 6; after 2 exp(2 beta) sweeps none. Line B ends at
   beta 4 and would hardly feel it; the entropy of line C integrates the energy to the
   lowest temperatures and would. The cells of 11 to 29 tiles have no such trap (0 of 400
   later than 18 sweeps). The time that matters here is that of the energy (an even
