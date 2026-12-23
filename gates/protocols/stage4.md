@@ -509,3 +509,19 @@ Per gate:
   with the cell, and is still resolved at 0.00014 on the largest cell; no law of approach
   is claimed. Class S3, closed: a wrong assumption of this protocol, not a fault of the code
   or of a recorded number. Line C (stiffness by two routes) is judged separately below.
+- G34 line C (records in G34.log), weighed at 23:25 UTC. K from the slope of W2 against ln N:
+  beta 1: 2.489(4) on five sizes (chi-square 36.8 on 3), 2.539(10) on three; with W0 taken
+  out 2.534(4) and 2.545(10). Beta 2: 10.31(2) and 10.40(5); with W0 taken out 11.05(3)
+  (chi-square 288 on 3) and 10.50(5). K from single waves on 3,571 tiles rises towards long
+  waves: 2.54 to 2.60 at beta 1 and 10.34 to 11.27 at beta 2 for q-squared from 0.054 to
+  0.014. Two things are in that rise. (i) The same wave is stiffer when it is the longest
+  wave of its cell than on the next larger cell: at beta 2 by 12% (q-squared 0.257: 7.84 on
+  199 tiles, 7.02 on 521), 4% (0.098: 10.01 and 9.61) and 3% (0.0375: 10.96 and 10.68); at
+  beta 1 by under 1%. So the longest wave of a cell reads high. (ii) Beyond that K still
+  grows with the wavelength on one cell (beta 2, 3,571 tiles: 10.33, 10.68, 11.12 at
+  q-squared 0.054, 0.0375, 0.020). The two routes do not contradict each other; neither is
+  yet the long-wave K at beta 2. To quote: K(beta 1) = 2.54 to 2.60, K(beta 2) = 10.4 to
+  11.3, the range being the systematic error. Fig. 22 of Tang and Jaric at beta 2, 0.80(5),
+  stands for K = 10.9 (10.2 to 11.6): every value above lies inside. Class S3 (record): M5
+  already puts a systematic error of about 20% on its low-temperature stiffness; entry
+  added to docs/m5/exit-test.md.

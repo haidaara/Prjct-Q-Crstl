@@ -462,3 +462,14 @@ done after a result had been seen:
      cells is too small by up to about 10% and that of a slope too large by about 4%. The fit
      errors of this record are already replaced by larger ones above; no value and no
      verdict is touched. From M8 on a seed name holds the layout and the temperature.
+   - *Stiffness at low temperature depends on the route* (gate G34, line C, new chains on the
+     same five cells). From the slope of the width against ln N on the three largest cells:
+     K = 2.54 at beta 1 and 10.4 to 10.5 at beta 2. From single waves of the 3,571-tile cell:
+     2.54 to 2.60 and 10.3 to 11.3, rising towards long waves. A wave reads stiffer when it
+     is the longest wave of its cell than the same wave on the next larger cell (by 3% to
+     12% at beta 2, under 1% at beta 1), and beyond that K still grows with the wavelength.
+     **To quote: K = 2.54 to 2.60 at beta 1 and 10.4 to 11.3 at beta 2;** the range is the
+     systematic error and neither route has reached the long-wave limit at beta 2. Fig. 22
+     at beta 2 (0.80(5), that is K = 10.2 to 11.6) holds every one of these values. The
+     perpendicular fluctuations are isotropic to 0.1% from 521 tiles on at beta 1 and 2;
+     the small remainder alternates in sign from one cell to the next.
