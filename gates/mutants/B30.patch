@@ -1,0 +1,13 @@
+B30: a run cut off by the cap counts as finished at the cap
+
+--- a/src/annealing/survival.py
++++ b/src/annealing/survival.py
+@@ -63,7 +63,7 @@
+ 
+ def _curve(times, finished):
+     order = np.argsort(times, kind="stable")
+-    times, finished = times[order], finished[order]
++    times, finished = times[order], np.ones(len(order), dtype=bool)
+     n = len(times)
+     t_out, s_out, s = [], [], 1.0
+     i = 0

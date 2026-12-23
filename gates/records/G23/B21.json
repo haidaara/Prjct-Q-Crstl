@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m7/test_obstacles.py::test_plain_run_without_obstacle_repeats_the_m6_sampler[1.0]",
+  "message": "assert 4 == 2\n +  where 4 = <src.sampler.fast.FastSampler object at 0x7f826c953680>.energy\n +  and   2 = <src.sampler.fast.open.OpenSampler object at 0x7f826c857bb0>.energy",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 1255
+ }
+}

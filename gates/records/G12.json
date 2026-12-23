@@ -1,0 +1,81 @@
+{
+ "gate": "G12",
+ "title": "Error and survival tools on degenerate input",
+ "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "passed": true,
+ "lines_passed": 14,
+ "lines": [
+  {
+   "name": "1. NaN in the input is refused by every tool",
+   "passed": true,
+   "detail": "11 of 11 refuse; not: []"
+  },
+  {
+   "name": "1. +inf in the input is refused by every tool",
+   "passed": true,
+   "detail": "11 of 11 refuse; not: []"
+  },
+  {
+   "name": "1. -inf in the input is refused by every tool",
+   "passed": true,
+   "detail": "11 of 11 refuse; not: []"
+  },
+  {
+   "name": "2. constant series: finite numbers, error 0",
+   "passed": true,
+   "detail": "{'blocking': 'ok', 'tau_int': 'ok', 'mean_with_error': 'ok', 'specific_heat': 'ok', 'weighted_mean': 'ok'}"
+  },
+  {
+   "name": "3. trend or step: never trusted",
+   "passed": true,
+   "detail": "trusted in 0 (ramp), 0 (step at the middle), 0 (step in the last eighth) of 100 series each"
+  },
+  {
+   "name": "4. alternating series: finite, error not above naive",
+   "passed": true,
+   "detail": "ok: error 0.0004941058844013092, naive 0.015626907697949846"
+  },
+  {
+   "name": "5. series of 1 to 64 values",
+   "passed": true,
+   "detail": "0 bad results (e.g. []); trusted 0 times"
+  },
+  {
+   "name": "6. heavy tails: finite or refused",
+   "passed": true,
+   "detail": "0 bad results; e.g. []"
+  },
+  {
+   "name": "7. independent values",
+   "passed": true,
+   "detail": "error / (sigma/sqrt n): mean 1.015, from 0.981 to 1.232; trusted 199 of 200"
+  },
+  {
+   "name": "8. AR(1), tau_int 9.5",
+   "passed": true,
+   "detail": "mean error / exact = 1.024 (spread 0.071)"
+  },
+  {
+   "name": "9. wilson",
+   "passed": true,
+   "detail": "not refused: []; bounds in order (tolerance 1e-12): True"
+  },
+  {
+   "name": "10. survival tools",
+   "passed": true,
+   "detail": "none finished -> inf: ok; all tied -> 4: ok; one run: ok; unequal lengths refused: ok; no runs refused: ok; negative time refused: ok; early-censored runs kept: ok"
+  },
+  {
+   "name": "11. combine_runs with a zero error is refused",
+   "passed": true,
+   "detail": "refused: An error is zero or negative: such a run has no weight."
+  },
+  {
+   "name": "12. a count in a cell of zero expectation gives probability 0",
+   "passed": true,
+   "detail": "pooled_chi2, 5 counts where 0 expected: p = 0; pooled_chi2, totals equal: p = 0; grouped_chi2, 5 counts where 0 expected: p = 0"
+  }
+ ],
+ "findings": [],
+ "seconds": 1123.2
+}

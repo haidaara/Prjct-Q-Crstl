@@ -23,11 +23,28 @@ from __future__ import annotations
 import hashlib
 import random
 
+from ..lattice.arguments import need
+
 BLOCK = 2048
 GENERATORS = ("mt19937", "pcg64")
 
 
+def check_seed(seed):
+    """Refuse a seed whose ``repr`` is not the same on every machine (the streams are hashed
+    from it). Allowed: a text, an int, and tuples built from text, int and float. Refused:
+    bool, a bare float (1, 1.0 and True are equal but would give three different runs), and
+    NumPy scalars anywhere, whose repr changed between NumPy 1 and 2. Returns the seed."""
+    def plain(x):
+        return type(x) in (str, int, float) or (type(x) is tuple and all(plain(y) for y in x))
+
+    if type(seed) is float or not plain(seed):
+        raise TypeError(f"A seed is a text, an int, or a tuple of text, int and float, not {seed!r} "
+                        f"({type(seed).__name__}). Convert NumPy numbers with int() or float().")
+    return seed
+
+
 def _seed_integer(seed, label):
+    check_seed(seed)
     digest = hashlib.sha256(f"{seed!r}/{label}".encode()).digest()
     return int.from_bytes(digest[:16], "big")
 
@@ -98,6 +115,9 @@ class Stream:
 
     @classmethod
     def load(cls, data):
+        need(data, ("seed", "label", "generator", "state", "unused", "drawn"), "A stored random stream")
+        if data["generator"] not in GENERATORS:
+            raise ValueError(f"Unknown generator {data['generator']!r}; choose one of {GENERATORS}.")
         stream = cls.__new__(cls)
         stream.seed, stream.label, stream.generator = data["seed"], data["label"], data["generator"]
         stream._make(0)
@@ -112,4 +132,4 @@ class Stream:
         return stream
 
 
-__all__ = ["BLOCK", "GENERATORS", "Stream"]
+__all__ = ["BLOCK", "GENERATORS", "Stream", "check_seed"]

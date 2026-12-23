@@ -1,4 +1,4 @@
-# Open items from the studio's own audits (M0 research step, 10 December 2026)
+# Open items from the studio's own audits (M0 research step, 10 December 2026; corrected at M0 closure)
 
 Read in full: `learning-studio/library/simulation-audit.html` (24 Nov), `learning-studio/library/healing-study-2400/index.html`
 (28 Nov), `learning-studio/library/lesson-audit.html` (23 Nov), and under `learning-studio/library/evidence/reports/`:
@@ -21,6 +21,7 @@ Status words: **fixed on Desktop** = the 24 Nov repair says so and a test in the
 | A6 | Proposals are not symmetric: candidate pool changes (2,142 to 2,140; 2,141 to 2,139; 1,185 to 1,184), energy-only Metropolis rule is not Metropolis-Hastings; 1,299 acceptance probabilities in the 2,400-step study would change (max 0.308 points) | Open; plan M4 (sampler with exact transition-matrix test) |
 | A7 | Run summaries need explicit pass/fail fields for drift and geometry; distinct counters for empty pool, invalid geometry, boundary rejection, thermal rejection | Open; plan M4 |
 | A8 | Monte Carlo iteration counts are computational effort, not time | Plan M4/M6 (time axis rule) |
+| A9 | `src/simulation/mc_engine.py` line 30 creates the energy-verification stream as `random.Random()` with no seed: with proposals seeded (e.g. 123 in `validate_energy.py`) the trajectory repeats, but which steps get verified differs from run to run (found by the ChatGPT M0 review, checked 10 Dec) | Open; plan M4 (every random stream seeded). Not repaired in M0 |
 
 ## B. Energy and phason term
 
@@ -41,11 +42,12 @@ Status words: **fixed on Desktop** = the 24 Nov repair says so and a test in the
 | C2 | Three different "defect" counts in the code (absolute local energy, bulk excess over baseline, HIGH_ENERGY class) | Open; plan M2 (order measures) |
 | C3 | Recovery fraction `(D_pre - D_end)/max(D_pre, 1)` even when there was no damage | Open |
 | C4 | Fixed-defect selection on a clean input falls back to the pinned rim (422 measured sites with zero pins); generator adds one pin at density zero and divides by zero on an empty pool | Open; plan M7 |
-| C5 | Pore validator succeeds when its directory is missing; counts pore centers as removed tiles | Partly fixed on Desktop (`run_all.py` now passes explicit inputs and fails on missing ones); validator logic open |
+| C5 | Pore validator succeeded when its directory was missing and counted pore centers as removed tiles (Nov audits) | Fixed on Desktop: checked on the committed `scripts/validation/validate_obstacles.py` (10 Dec, closure): it counts tiles flagged `removed`, checks them against the metadata, and a missing file gives FAIL and exit 1. Geometric validation of pores is item C10 |
 | C6 | Pores remove tiles by center (faceted rim; 128 retained polygons reach into a disk); pins are one deterministic every-k-th arrangement | Plan M7 |
 | C7 | Default obstacle config disables damage, so the production run is a stability run (consistent with Zenodo run 001) | Recorded (baseline section 6) |
 | C8 | Run folder overwrite by default | Recorded; reruns use a new `run_name` |
 | C9 | Pilots: every arm ended with more flags than before cooling; no evidence of recovery; one layout, three seeds | Plan M6/M7 (controls, independent layouts) |
+| C10 | No geometric validation of pores (polygon overlap with the nominal disks, exposed edge length, connected components) | Open; plan M7 |
 
 ## D. Growth
 
@@ -70,3 +72,5 @@ Status words: **fixed on Desktop** = the 24 Nov repair says so and a test in the
 | E5 | Studio replays record the engine before the lift repair; first decisions change after it | Labelled (`learning-studio/data/REPLAYS-NOTE.md`) |
 | E6 | Studio evidence links resolve to a local verification tree; hosting needs portable links | Open (studio track L1) |
 | E7 | Release needs pinned environment, licence and citation files | Open; plan M10 |
+
+Count: 39 rows (A 9, B 6, C 10, D 7, E 7). The first version of this list had 37 rows (it was wrongly announced as 39); A9 and C10 were added at closure and C5 was corrected.

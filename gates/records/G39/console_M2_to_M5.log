@@ -1,0 +1,8 @@
+[pass] M2: scripts/m2/exit_test.py runs and every line passes: exit 0; 0 FAIL marks; 137 s
+[pass] M2: reproduces the committed log digit for digit (times masked): 110 lines vs 110 committed; differing 0; first []
+[pass] M3: scripts/m3/exit_test.py runs and every line passes: exit 0; 20 of 20; 224 s
+[pass] M3: reproduces the committed log digit for digit (times masked): 75 lines vs 75 committed; differing 0; first []
+[pass] pilot: scripts/model_choice/small_cells.py runs and every line passes: exit 0; 0 FAIL marks; 593 s
+[pass] M4: scripts/m4/exit_test.py --quick runs and every line passes: exit 0; 96 of 96; 4151 s
+[pass] M5: scripts/m5/exit_test.py 1 2 runs and every line passes: exit 0; 7 of 7; 3589 s
+[pass] M5: reproduces the committed log digit for digit (times masked): 25 of 25 lines found verbatim in the committed full log; e.g. missing []

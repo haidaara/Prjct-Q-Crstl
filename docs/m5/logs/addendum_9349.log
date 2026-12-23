@@ -1,0 +1,43 @@
+M5 addendum: the 9,349-tile cell at beta = 2.5, 3, 3.5 (protocol docs/m5/addendum-9349.md)
+  zero-temperature width of 9,349 tiles (beta = 40, four chains): 0.83540(0.00000), chains 0.83540, 0.83540, 0.83540, 0.83539
+  [PASS] the cold chains stay at energy 2
+
+  beta 2.5: readings 35 sweeps apart (pilot's slowest time 140 sweeps, P0); e = 0.024842(0.000011); W2 = 0.87096(0.00010); thermal mismatches N e - 2 = 230; lowest energy seen 148
+  [PASS] beta 2.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) :: 8, 8, 8 of 8
+  [PASS] beta 2.5: chains from the lowest energy and from a random tiling agree (z below 4) :: energy -0.31, width -2.12
+  [FAIL] beta 2.5: every chain is at least 2,000 integrated times of its own longest wave :: shortest 1300; integrated times 150 to 215 sweeps
+    W2 - W0: 76: 0.00619, 199: 0.01083, 521: 0.01645, 1364: 0.02268, 3571: 0.02929, 9349: 0.03556
+    slope x exp(2 beta): five cells 0.928(0.004) [chi2 178 on 3]; six cells 0.939(0.003) [chi2 199 on 4]; 1,364 to 9,349 0.994(0.011) [chi2 3.2 on 1]; local 1,364-3,571 1.019(0.018); local 3,571-9,349 0.966(0.019); Fig. 22 1.002(0.090)
+  [PASS] beta 2.5: six-cell slope within 0.03 plus two combined errors of the five-cell one :: +0.010
+  [PASS] beta 2.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 :: -0.036 of 0.185
+    K exp(-2 beta), thermal part, three longest waves: 0.182(0.002) 0.180(0.002) 0.181(0.002); zero-temperature share of the power 4%
+    energy: the scan's line in 1/N predicts 0.024332 for this cell, infinite size 0.024331
+
+  beta 3.0: readings 65 sweeps apart (pilot's slowest time 259 sweeps, P1); e = 0.011618(0.000009); W2 = 0.84923(0.00003); thermal mismatches N e - 2 = 107; lowest energy seen 60
+  [PASS] beta 3.0: plateau and closed window in at least six of eight chains (energy, width, longest wave) :: 8, 8, 7 of 8
+  [PASS] beta 3.0: chains from the lowest energy and from a random tiling agree (z below 4) :: energy -0.33, width -0.92
+  [PASS] beta 3.0: every chain is at least 2,000 integrated times of its own longest wave :: shortest 2192; integrated times 164 to 237 sweeps
+    W2 - W0: 76: 0.00239, 199: 0.00410, 521: 0.00615, 1364: 0.00845, 3571: 0.01109, 9349: 0.01383
+    slope x exp(2 beta): five cells 0.951(0.007) [chi2 119 on 3]; six cells 1.012(0.005) [chi2 287 on 4]; 1,364 to 9,349 1.130(0.009) [chi2 1.7 on 1]; local 1,364-3,571 1.108(0.019); local 3,571-9,349 1.149(0.017); Fig. 22 1.100(0.300)
+  [FAIL] beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one :: +0.061
+  [PASS] beta 3.0: local slope 3,571 to 9,349 within two combined errors of Fig. 22 :: +0.049 of 0.601
+    K exp(-2 beta), thermal part, three longest waves: 0.168(0.001) 0.167(0.001) 0.167(0.001); zero-temperature share of the power 9%
+    energy: the scan's line in 1/N predicts 0.010963 for this cell, infinite size 0.010872
+
+  beta 3.5: readings 63 sweeps apart (pilot's slowest time 251 sweeps, P0); e = 0.005159(0.000006); W2 = 0.84052(0.00001); thermal mismatches N e - 2 = 46; lowest energy seen 14
+  [PASS] beta 3.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) :: 8, 7, 7 of 8
+  [PASS] beta 3.5: chains from the lowest energy and from a random tiling agree (z below 4) :: energy +1.14, width +0.02
+  [FAIL] beta 3.5: every chain is at least 2,000 integrated times of its own longest wave :: shortest 1474; integrated times 181 to 342 sweeps
+    W2 - W0: 76: 0.00086, 199: 0.00151, 521: 0.00227, 1364: 0.00312, 3571: 0.00406, 9349: 0.00512
+    slope x exp(2 beta): five cells 0.950(0.015) [chi2 17 on 3]; six cells 1.042(0.009) [chi2 78 on 4]; 1,364 to 9,349 1.150(0.017) [chi2 4.0 on 1]; local 1,364-3,571 1.071(0.043); local 3,571-9,349 1.206(0.033); Fig. 22 1.100(0.400)
+  [FAIL] beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one :: +0.092
+  [PASS] beta 3.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 :: +0.106 of 0.803
+    K exp(-2 beta), thermal part, three longest waves: 0.162(0.002) 0.165(0.002) 0.168(0.001); zero-temperature share of the power 20%
+    energy: the scan's line in 1/N predicts 0.004541 for this cell, infinite size 0.004380
+
+  decision rule, three largest cells: beta 3.0 minus beta 2.5 = +0.136, band 0.089: higher
+
+  decision rule, three largest cells: beta 3.5 minus beta 2.5 = +0.156, band 0.100: higher
+  answer by the rule of the protocol: still rising, as in Fig. 22
+
+12 of 16 lines pass.

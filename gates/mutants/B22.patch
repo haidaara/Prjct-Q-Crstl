@@ -1,0 +1,16 @@
+B22: OpenSampler: a pinned tile does not hold a hexagon in which it is the middle (unlike) tile
+
+--- a/src/sampler/fast/open.py
++++ b/src/sampler/fast/open.py
+@@ -107,7 +107,10 @@
+                     raise ValueError("Two tiles in one corner sector.")
+                 self.sect[v] |= 1 << start
+                 if state.tile_pinned[serial]:
+-                    self.frozen[v] = 1
++                    around = state.vert_tiles[vertex]
++                    thick = [(state.tile_j[s] - state.tile_i[s]) % 5 in (1, 4) for s in around]
++                    if len(around) != 3 or thick.count((j - i) % 5 in (1, 4)) != 1:
++                        self.frozen[v] = 1
+         self.coord = np.array(vertices, dtype=np.int32)
+         self.idx = (self.coord.sum(axis=1) + state.index_offset).astype(np.int32)
+         if self.idx.min() < 1 or self.idx.max() > 4:

@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m6/test_annealing.py::test_schedules",
+  "message": "assert [0.0, 0.5, 1....2.0, 2.5, ...] == [0.0, 0.5, 1....2.0, 2.5, ...]\n  \n  Right contains one more item: 4.0\n  Use -v to get more diff",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 29
+ }
+}

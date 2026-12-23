@@ -1,0 +1,36 @@
+{
+ "gate": "G10",
+ "title": "Kill and resume; concurrent kernel builds",
+ "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "passed": true,
+ "lines_passed": 4,
+ "lines": [
+  {
+   "name": "A. eight simultaneous builds, 20 rounds",
+   "passed": true,
+   "detail": "160 of 160 processes fine; energies seen {'12 12'}; problems 0: []"
+  },
+  {
+   "name": "B. M6 store killed 50 times, then finished",
+   "passed": true,
+   "detail": "160 of 160 seeds stored, 0 differ, 0 broken lines kept in the file"
+  },
+  {
+   "name": "C. M5 chain store killed 30 times, then finished",
+   "passed": true,
+   "detail": "8 chains compared, problems []; temporary files left []"
+  },
+  {
+   "name": "D. four forked workers build at once, 20 rounds, both kernels",
+   "passed": true,
+   "detail": "src.sampler.fast: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing; src.sampler.fast.open: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError for a seed holding '/', because the seed goes into the file name; no M5 seed has one."
+  }
+ ],
+ "seconds": 452.2
+}

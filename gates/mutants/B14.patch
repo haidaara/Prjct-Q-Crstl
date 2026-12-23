@@ -1,0 +1,13 @@
+B14: the last vertex slot is never picked (Python Metropolis)
+
+--- a/src/sampler/metropolis.py
++++ b/src/sampler/metropolis.py
+@@ -104,7 +104,7 @@
+         accepts.mark()
+         try:
+             slots = state.slot_vert
+-            c = slots[picks.below(len(slots))]
++            c = slots[picks.below(len(slots) - 1)]
+             status, plan = state.flip_plan(c)
+             if status is not DONE:
+                 outcome, delta, u, new_centre = status.name, None, None, None

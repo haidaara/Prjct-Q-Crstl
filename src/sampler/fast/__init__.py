@@ -22,13 +22,18 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import math
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
+from ...lattice.arguments import temperature, whole
+from ...lattice.checks import check_start
 from ...lattice.state import E_PAR, TilingState
 from ...measures.perp import cell_matrix, perp_map, strain_from_periods
+from ..streams import check_seed
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "kernel.c"
@@ -36,21 +41,31 @@ _LIB = None
 MAX_DELTA = 12
 
 
-def _build():
-    code = SOURCE.read_bytes()
-    target = HERE / "_build" / f"kernel-{hashlib.sha256(code).hexdigest()[:16]}.so"
+def build_library(source, stem, *libraries):
+    """Compile ``source`` into ``_build`` beside it, once per version of the source; returns the
+    path. The temporary file has a name of its own in every process and call, and the finished
+    file is moved into place in one step, so workers that build at once do not disturb each
+    other (until 22 December 2026 forked workers shared one temporary name)."""
+    code = source.read_bytes()
+    target = source.parent / "_build" / f"{stem}-{hashlib.sha256(code).hexdigest()[:16]}.so"
     if not target.exists():
         target.parent.mkdir(exist_ok=True)
-        temp = target.with_suffix(f".{id(code)}.tmp")
-        subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", str(temp), str(SOURCE)], check=True)
-        temp.replace(target)
+        handle, temp = tempfile.mkstemp(prefix=f"{stem}-", suffix=".tmp", dir=target.parent)
+        os.close(handle)
+        try:
+            subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", temp, str(source), *libraries], check=True)
+            os.chmod(temp, 0o755)
+            os.replace(temp, target)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
     return target
 
 
 def library():
     global _LIB
     if _LIB is None:
-        lib = ctypes.CDLL(str(_build()))
+        lib = ctypes.CDLL(str(build_library(SOURCE, "kernel")))
         i32 = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
         u64 = np.ctypeslib.ndpointer(np.uint64, flags="C_CONTIGUOUS")
         i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
@@ -91,15 +106,15 @@ def direction(family, sign):
 
 
 def stream_seed(seed, name):
-    """A 64-bit seed for one named stream of one run, from a hash (as M4's streams do)."""
+    """A 64-bit seed for one named stream of one run, from a hash (as M4's streams do).
+    Which seeds are allowed: ``streams.check_seed``."""
+    check_seed(seed)
     return int.from_bytes(hashlib.sha256(f"{seed!r}/{name}".encode()).digest()[:8], "little")
 
 
 def acceptance_table(beta, rule="metropolis"):
     """Probability of accepting a move of energy change -12 .. 12 (25 numbers)."""
-    beta = float(beta)
-    if beta != beta or beta < 0:
-        raise ValueError(f"beta = {beta} is not a temperature.")
+    beta = temperature(beta)
     out = []
     for d in range(-MAX_DELTA, MAX_DELTA + 1):
         if rule == "metropolis":
@@ -113,6 +128,17 @@ def acceptance_table(beta, rule="metropolis"):
         else:
             raise ValueError(f"Unknown acceptance rule {rule!r}.")
     return out
+
+
+def zone_array(zone, n):
+    """A zone number per vertex slot as the kernels take it. Numbers that are not integers are
+    refused, not cut."""
+    zone = np.asarray(zone)
+    if zone.dtype.kind not in "iu":
+        raise TypeError(f"zone must hold integers, not {zone.dtype}.")
+    if zone.shape != (n,) or zone.min() < 0 or zone.max() >= 1 << 31:
+        raise ValueError(f"zone needs one small non-negative integer for each of the {n} vertices.")
+    return np.ascontiguousarray(zone, dtype=np.int32)
 
 
 class FastSampler:
@@ -131,6 +157,7 @@ class FastSampler:
             raise ValueError("The compiled sampler knows no pins and no pores.")
         if state.index_range != (1, 4):
             raise ValueError("The compiled sampler is the four-level model: index range (1, 4).")
+        check_start(state)
         self.periods = state.periods
         self.index_offset = state.index_offset
         vertices = list(state.slot_vert)
@@ -174,21 +201,24 @@ class FastSampler:
 
     # -- temperature and time
     def set_beta(self, beta):
-        beta = float(beta)
-        if beta != beta or beta < 0:
-            raise ValueError(f"beta = {beta} is not a temperature.")
-        self.beta = beta
+        beta = self.beta = temperature(beta)
         self._pacc = np.array([1.0] + [0.0 if beta == math.inf else math.exp(-beta * k)
                                        for k in range(1, MAX_DELTA + 1)])
 
+    def _attempts(self, attempts):
+        attempts = whole(attempts, "attempts")
+        whole(self.attempts + attempts, "the clock after this run")
+        return attempts
+
     def run_attempts(self, attempts):
+        attempts = self._attempts(attempts)
         self.energy = int(self._lib.qc_run(self.n, self.nb, self.idx, self.coord, self._pacc,
-                                           int(attempts), self.pick, self.accept, self._counts,
+                                           attempts, self.pick, self.accept, self._counts,
                                            self.energy))
-        self.attempts += int(attempts)
+        self.attempts += attempts
 
     def run(self, sweeps):
-        self.run_attempts(int(sweeps) * self.n)
+        self.run_attempts(whole(sweeps, "sweeps") * self.n)
 
     # -- M6: stop at a target energy, other acceptance rules, zones of different temperature
     def run_general(self, attempts, betas=None, rule="metropolis", zone=None, target=None):
@@ -205,14 +235,15 @@ class FastSampler:
         if zone is None:
             zone = self._zone0
             betas = [self.beta] if betas is None else betas
-        zone = np.ascontiguousarray(zone, dtype=np.int32)
-        if zone.shape != (self.n,) or zone.min() < 0 or zone.max() >= len(betas):
+        zone = zone_array(zone, self.n)
+        if zone.max() >= len(betas):
             raise ValueError("zone needs one entry per vertex, each below the number of betas.")
+        attempts = self._attempts(attempts)
         table = np.ascontiguousarray([acceptance_table(b, rule) for b in betas])
         e = ctypes.c_longlong(self.energy)
-        floor = -(1 << 62) if target is None else int(target)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
         done = int(self._lib.qc_run_general(self.n, self.nb, self.idx, self.coord, zone, table,
-                                            int(attempts), self.pick, self.accept, self._counts,
+                                            attempts, self.pick, self.accept, self._counts,
                                             ctypes.byref(e), floor))
         self.energy = int(e.value)
         self.attempts += done
@@ -234,9 +265,10 @@ class FastSampler:
         return self._flip(slot, 1)
 
     def _flip(self, slot, apply):
+        slot = whole(slot, "slot", low=None)
         if not 0 <= slot < self.n:
             raise IndexError(slot)
-        out = int(self._lib.qc_flip(self.nb, self.idx, self.coord, int(slot), apply))
+        out = int(self._lib.qc_flip(self.nb, self.idx, self.coord, slot, apply))
         if out >= 1000:
             return {1002: "NOT_THREEFOLD", 1003: "FORBIDDEN"}[out]
         if apply:
@@ -344,4 +376,5 @@ class FastSampler:
         return [surface_power(arrays, q) for q in qs]
 
 
-__all__ = ["FastSampler", "acceptance_table", "available", "direction", "library", "stream_seed"]
+__all__ = ["FastSampler", "acceptance_table", "available", "build_library", "direction", "library", "stream_seed",
+           "zone_array"]

@@ -28,7 +28,7 @@ import math
 from collections import Counter, deque
 from fractions import Fraction
 
-from ..lattice.shift import state_key
+from ..lattice.shift import has_finer_lattice, self_shifts, state_key
 from ..lattice.state import FlipStatus, TilingState
 from .classes import delta_function
 
@@ -38,6 +38,8 @@ INF = math.inf
 
 class Listing:
     """All states reached by flips from a start state. Index 0 is the start state."""
+
+    _shifts = None             # filled by ``shifts`` when first asked for
 
     def __init__(self, start):
         self._periods = start.periods
@@ -82,14 +84,26 @@ class Listing:
         return out
 
     # -- Boltzmann distribution
+    def shifts(self):
+        """Per state, the number k of shifts that carry the tiling onto itself
+        (``self_shifts``). A state stands for all its shifted copies, and one with k > 1 has k
+        times fewer of them, so its weight carries 1/k. All are 1 except on supercells."""
+        if self._shifts is None:
+            if self._periods is None or not has_finer_lattice(self._periods):
+                self._shifts = [1] * len(self)
+            else:
+                self._shifts = [self_shifts(self.state(i)) for i in range(len(self))]
+        return self._shifts
+
     def weights(self, x):
-        """Unnormalised weights x**E (x = exp(-beta); a Fraction gives exact weights)."""
+        """Unnormalised weights x**E / k (x = exp(-beta); a Fraction gives exact weights; k: see
+        ``shifts``)."""
         e0 = min(self.energies)
-        return [x ** (e - e0) for e in self.energies]
+        return [x ** (e - e0) if k == 1 else x ** (e - e0) / k for e, k in zip(self.energies, self.shifts())]
 
     def probabilities(self, beta):
         e0 = min(self.energies)
-        w = [math.exp(-beta * (e - e0)) for e in self.energies]
+        w = [math.exp(-beta * (e - e0)) / k for e, k in zip(self.energies, self.shifts())]
         z = math.fsum(w)
         return [v / z for v in w]
 

@@ -1,0 +1,12 @@
+B06: validate_import accepts a vertex with two lifts
+
+--- a/src/lattice/checks.py
++++ b/src/lattice/checks.py
+@@ -248,7 +248,6 @@
+     without overlap at every edge and vertex, and, for a tiling with an open rim, no overlap
+     in the plane between tiles that share no vertex. A file that fails is refused, not repaired.
+     """
+-    check_single_lift(state)
+     try:
+         check_edge_to_edge(state)
+         if state.periods is None:

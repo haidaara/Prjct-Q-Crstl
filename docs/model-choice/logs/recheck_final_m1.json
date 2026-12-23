@@ -1,0 +1,42 @@
+[
+ {
+  "cell": "cell_76",
+  "seed": 1,
+  "sweeps": 8192,
+  "e": 0.14725,
+  "error": 0.00092,
+  "plateau": true,
+  "identical_to_stored_series": true,
+  "energy_equals_recount": true
+ },
+ {
+  "cell": "cell_76",
+  "seed": 2,
+  "sweeps": 8192,
+  "e": 0.14578,
+  "error": 0.00088,
+  "plateau": true,
+  "identical_to_stored_series": true,
+  "energy_equals_recount": true
+ },
+ {
+  "cell": "cell_199",
+  "seed": 1,
+  "sweeps": 8192,
+  "e": 0.1536,
+  "error": 0.00075,
+  "plateau": true,
+  "identical_to_stored_series": true,
+  "energy_equals_recount": true
+ },
+ {
+  "cell": "cell_199",
+  "seed": 2,
+  "sweeps": 8192,
+  "e": 0.15353,
+  "error": 0.00073,
+  "plateau": true,
+  "identical_to_stored_series": true,
+  "energy_equals_recount": true
+ }
+]

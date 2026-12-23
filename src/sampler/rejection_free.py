@@ -35,7 +35,10 @@ move in the geometric clock, none in the mean clock), so both clocks visit the s
 from __future__ import annotations
 
 import math
+import warnings
 
+from ..lattice.arguments import whole
+from ..lattice.checks import check_start
 from ..lattice.json_io import from_native, to_native
 from .classes import FlipClasses
 from .metropolis import (CHECKPOINT_FORMAT, CHECKPOINT_VERSION, acceptance, check_checkpoint,
@@ -54,6 +57,7 @@ class RejectionFreeSampler:
     def __init__(self, state, energy, beta, seed=0, generator="mt19937", clock="geometric"):
         if clock not in CLOCKS:
             raise ValueError(f"Unknown clock {clock!r}; choose one of {CLOCKS}.")
+        check_start(state)
         self.state = state
         self.model = energy
         self.energy = energy.total(state)
@@ -159,7 +163,7 @@ class RejectionFreeSampler:
         """
         if self.clock != "geometric":
             raise ValueError("Only the geometric clock has a state at a given attempt number.")
-        target = self.time + int(attempts)
+        target = whole(self.time + whole(attempts, "attempts"), "the clock after this run")
         made = 0
         while True:
             if self._next is None:
@@ -179,6 +183,8 @@ class RejectionFreeSampler:
         """Geometric clock: the series of ``measure(self)`` (default: the energy) after every
         ``every``-th sweep, on the same time grid as ``MetropolisSampler.run``."""
         n = len(self.state.slot_vert)
+        sweeps, every = whole(sweeps, "sweeps"), whole(every, "every", low=1)
+        whole(sweeps * n, "the number of attempts")
         out = []
         for k in range(1, sweeps + 1):
             self.advance(n)
@@ -191,7 +197,7 @@ class RejectionFreeSampler:
         (default: the energy) of every state left, and the weight of that state. The time
         average of the quantity is sum(v * w) / sum(w). Stops early in a frozen state."""
         values, weights = [], []
-        for _ in range(moves):
+        for _ in range(whole(moves, "moves")):
             value = self.energy if measure is None else measure(self)
             result = self.step()
             if result is None:
@@ -221,13 +227,14 @@ class RejectionFreeSampler:
             "moves_by_delta": [[d, n] for d, n in sorted(self.moves_by_delta.items())],
             "seed": repr(self.seed), "generator": self.generator,
             "streams": {"choice": self.choice_stream.save(), "clock": self.clock_stream.save()},
-            "classes": self.classes.save(),
+            "classes": self.classes.save(), "table_order": self.classes.save_order(),
             "state": to_native(self.state),
         }
 
     @classmethod
     def restore(cls, data, energy):
-        check_checkpoint(data, "rejection_free", energy)
+        check_checkpoint(data, "rejection_free", energy, ("clock", "time", "arrived", "next", "moves", "moves_by_delta", "classes"),
+                         ("choice", "clock"))
         state, _ = from_native(data["state"])
         sampler = cls.__new__(cls)
         sampler.state, sampler.model = state, energy
@@ -237,6 +244,12 @@ class RejectionFreeSampler:
         sampler.clock = data["clock"]
         sampler.classes = FlipClasses(state, energy)
         fresh = {v: d for v, (d, _) in sampler.classes.where.items()}
+        if "table_order" in data:
+            sampler.classes.load_order(data["table_order"])
+        else:
+            warnings.warn("This checkpoint was written before 22 December 2026 and lacks the order of the "
+                          "tables: the run continues correctly, but not on the path of the uncut run.",
+                          stacklevel=2)
         sampler.classes.load(data["classes"])     # the stored order decides which member is drawn
         if {v: d for v, (d, _) in sampler.classes.where.items()} != fresh:
             raise ValueError("The stored class lists do not belong to the stored state.")
