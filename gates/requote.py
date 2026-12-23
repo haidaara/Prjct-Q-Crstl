@@ -12,6 +12,10 @@ Parts:
   heat: the group rule of gate G24b; exact by its factor at beta 0 (no error bar).
   Every row carries the chain length in tau_E (pilot value; exact table for 29 tiles); a specific heat
   from chains below U5 = 4,000 tau_E has the mark "c short" (gates thread, 23 December).
+- m5more: the other means of M5's record: the two points run again with longer chains, the 9,349-tile
+  cell, and the widths at zero temperature (cold chains; their slowest time was never measured, so
+  their rows carry "slow time not given"). Chains: scripts/m5/rerun_untrusted.py, addendum.py,
+  zero_temperature.py.
 - verdicts: parts 3 to 7 of M5's exit test, analysis only, on the same chains, three times: with the old
   tool (must repeat the committed verdicts), with the revised tool, and with the revised tool where the
   error of a point is widened by student_factor(7, 0.9545) / 2 if its scatter error is the larger one.
@@ -26,7 +30,7 @@ Parts:
 - table: writes gates/records/REQUOTE.md from the parts, rows for the gates thread first: error changed
   by more than 10%, a flag, or a changed verdict.
 
-  python gates/requote.py m5 | verdicts | index | m4 <folder> | m67 | table
+  python gates/requote.py m5 | m5more | verdicts | index | m4 <folder> | m67 | table
 """
 import json
 import math
@@ -121,6 +125,31 @@ def m5():
     with Pool(4) as pool:
         rows = [r for part in pool.imap(m5_point, jobs, chunksize=1) for r in part]
     save("m5", rows)
+
+
+def cold_point(settings):
+    chains = [run_chain(**s) for s in settings]
+    tiles, beta = settings[0]["tiles"], settings[0]["beta"]
+    if any(c["E"].min() != c["E"].max() for c in chains):
+        raise SystemExit(f"{tiles} tiles at beta {beta}: a cold chain left the lowest level.")
+    rows = []
+    for label, get in [("width W2", lambda c: c["W2"])] + [(f"power of wave {k + 1}", lambda c, k=k: c["power"][:, k]) for k in range(3)]:
+        series = [get(c) for c in chains]
+        rows.append(row(f"M5 zero temperature (beta {beta}), {tiles} tiles: {label}", old_point(series), errors.combine_series(series), None))
+    return rows
+
+
+def m5more():
+    from scripts.m5 import addendum, rerun_untrusted, zero_temperature
+    times, late = load_times(), addendum.load_times()
+    jobs = [("longer chains", n, b, [rerun_untrusted.settings(n, b, s, times) for s in range(8, 16)], times[(n, b)]["slowest"],
+             times[(n, b)]["taus"]["E"]["tau"]) for n, b in rerun_untrusted.POINTS]
+    jobs += [("addendum", addendum.N, b, [addendum.settings(b, s, late) for s in range(8)], late[b]["slowest"], late[b]["taus"]["E"]) for b in addendum.BETAS]
+    cold = [[zero_temperature.cold_settings(n, s) for s in range(4)] for n in zero_temperature.BASIC] + [[addendum.cold_settings(s) for s in range(4)]]
+    with Pool(4) as pool:
+        rows = [r for part in pool.imap(m5_point, jobs, chunksize=1) for r in part]
+        rows += [r for part in pool.imap(cold_point, cold, chunksize=1) for r in part]
+    save("m5more", rows)
 
 
 def exit_lines(tool):
@@ -266,7 +295,7 @@ def number(v):
 
 def table():
     parts = {p.stem: json.loads(p.read_text()) for p in sorted(OUT.glob("*.json"))}
-    rows = [r for name in ("m4", "m5") for r in parts.get(name, {"rows": []})["rows"]]
+    rows = [r for name in ("m4", "m5", "m5more") for r in parts.get(name, {"rows": []})["rows"]]
     first = [r for r in rows if r["flags"] or (r["ratio"] and abs(r["ratio"] - 1) > 0.1)]
     head = ["| Quantity | Old value (error) | New value (error) | New/old error | dof | Length in slow times | Length in tau_E | Flags |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 
@@ -314,4 +343,4 @@ def save(part, rows, **extra):
 
 
 if __name__ == "__main__":
-    {"m5": m5, "verdicts": verdicts, "index": index, "m4": m4, "m67": m67, "table": table}[sys.argv[1]](*sys.argv[2:])
+    {"m5": m5, "m5more": m5more, "verdicts": verdicts, "index": index, "m4": m4, "m67": m67, "table": table}[sys.argv[1]](*sys.argv[2:])
