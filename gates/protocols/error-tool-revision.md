@@ -324,3 +324,11 @@ Corrections to this text:
 Not taken: Johnson's skewness correction (R4 itself finds it insufficient); a stored tool
 version in every group record (noted for M8). The tail step stays (R4 proves it can only raise
 the error).
+
+Outcome of R4-1 and R4-2 (23 December, 15:30 UTC). R4-1: the replay and the point table
+hold the same mean and error in 787 rows by assertion; no verdict of M5's 33 lines moves; 87
+of 130 fits have p below 0.05, as before; the chi-squares move in the second digit at most
+(the M5 amendment is corrected). The requote is closed. R4-2: changes E9 to E11 read and
+committed with tests; M5's exit lines repeat on the changed code (33 of 33); no published
+specific heat takes the new "rare" flag (88 rows: 79 without a flag, 6 exact at beta 0, 2
+"c short", 1 "rare, c short" as before, its "rare" from the energy). R4-3 and G24c follow.
