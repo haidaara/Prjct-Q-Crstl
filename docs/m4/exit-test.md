@@ -183,3 +183,12 @@ revision (G24b, 214 of 214 lines) and recomputed every mean of this record with 
    exact 2.5: -1.35, -0.14 and -1.91 errors.
 4. **Samplers.** No bias of the sampler at the level tested: 16,000 chains on 29 tiles and
    6,000 on the 36-tile patch at beta 3 give the exact mean energy at z = +0.78 and +0.16.
+5. **The three runs of gate G38** (stored series of this record, recomputed;
+   `gates/records/G38_m4_revised.txt`). Mean, specific heat and its error, attempts, moves
+   and half means equal the log to the last digit in all three, and the kernel job in every
+   field. The error of the mean differs: +0.1% and +0.2% on the two cells (76 and 199 tiles,
+   rejection-free, beta 1; the corrected variance of change E1), and a factor 0.55 on the
+   reference tiling (Metropolis, 1,200 readings: 0.00105 logged, 0.00058 now). That run has
+   no plateau and holds 8 of its slow times; its two halves differ by 0.0027, which fits the
+   larger error better. Neither error is certified, as Section 4 says of these runs, and no
+   line leans on it.
