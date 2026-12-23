@@ -1,0 +1,30 @@
+{
+ "gate": "G42",
+ "title": "Pores, pins, rims, zones: invariants, class lists, energies after every move",
+ "commit": "c5a900bae066ff5f5eef8546811050065eff80a5",
+ "passed": true,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "0 violations after every move",
+   "passed": true,
+   "detail": "200 layouts, 59400 checked moves; tiles 16..521; layouts by kind {'cell pin': 46, 'patch pore': 21, 'cell pore pin': 39, 'patch pin': 23, 'patch pore pin': 37, 'cell pore': 34}; short walks 0 []; walks on layouts with no allowed flip [64, 101]; walks with violations 0, violations 0; e.g. []"
+  },
+  {
+   "name": "harness: every walk made its moves",
+   "passed": true,
+   "detail": "0 short walks"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "OpenSampler.to_state() on a periodic cell with pores drops the removed tiles, so the state it hands out is refused by the core's full_check ('open edge in a periodic cell') and loses the 'pores counted' orientation rule. M7's measures (ribbons, window) take open rungs and are not affected; a caller who saves that state and checks it on reload would be refused. First run: 35 walks flagged for this alone (first-runs/G42-run1.*)."
+  },
+  {
+   "severity": "note",
+   "text": "amendment 1 applied (see the script docstring); walks 64 and 101 lie on layouts with no allowed flip (cell 76 with three obstacles)"
+  }
+ ],
+ "seconds": 0.0
+}

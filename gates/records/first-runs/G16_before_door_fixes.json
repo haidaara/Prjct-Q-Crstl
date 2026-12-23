@@ -1,0 +1,48 @@
+{
+ "gate": "G16",
+ "title": "Symmetries: turn, mirror, half turn, shift, stored image, numbering",
+ "commit": "9902bf23b1bdcfaad922cf5602fa010a6c270095",
+ "passed": false,
+ "lines_passed": 3,
+ "lines": [
+  {
+   "name": "1. integer measures equal under every transformation",
+   "passed": true,
+   "detail": "1416 transformed states; differ 0: []"
+  },
+  {
+   "name": "2. real measures equal to 1e-9 (drift and peak heights excluded)",
+   "passed": false,
+   "detail": "differ 88: [\"(3, 2) shift: {'window_outside_minimax': (0.21052631578947367, 0.10526315789473684)}\", \"(3, 2) rot72: {'window_outside_minimax': (0.15789473684210525, 0.2236842105263158)}\", \"(3, 2) mirror: {'window_outside_minimax': (0.15789473684210525, 0.2236842105263158)}\", \"(3, 2) rot72: {'window_outside_minimax': (0.07894736842105263, 0.19736842105263158)}\"]"
+  },
+  {
+   "name": "3a. exact mean index 2.5 on the 11- and 29-tile tables",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "3b. sampled mean index 2.5 on 76 and 199 tiles at beta 0, 1, 2, 3 (rule 4)",
+   "passed": true,
+   "detail": "(3, 2) b0.0: 2.49928(0.00047) p 0.123 trusted True; (3, 2) b1.0: 2.49974(0.00021) p 0.226 trusted True; (3, 2) b2.0: 2.50006(0.00020) p 0.78 trusted True; (3, 2) b3.0: 2.50015(0.00044) p 0.735 trusted True; (5, 3) b0.0: 2.50029(0.00029) p 0.301 trusted True; (5, 3) b1.0: 2.49989(0.00013) p 0.397 trusted True; (5, 3) b2.0: 2.50019(0.00010) p 0.0586 trusted True; (5, 3) b3.0: 2.49970(0.00016) p 0.0546 trusted True"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "(3, 2) shift: {'window_outside_minimax': (0.21052631578947367, 0.10526315789473684)}"
+  },
+  {
+   "severity": "S2",
+   "text": "(3, 2) rot72: {'window_outside_minimax': (0.15789473684210525, 0.2236842105263158)}"
+  },
+  {
+   "severity": "S2",
+   "text": "(3, 2) mirror: {'window_outside_minimax': (0.15789473684210525, 0.2236842105263158)}"
+  },
+  {
+   "severity": "S2",
+   "text": "(3, 2) rot72: {'window_outside_minimax': (0.07894736842105263, 0.19736842105263158)}"
+  }
+ ],
+ "seconds": 96.6
+}

@@ -1,0 +1,13 @@
+B29: wilson at one standard deviation
+
+--- a/src/annealing/survival.py
++++ b/src/annealing/survival.py
+@@ -23,7 +23,7 @@
+ 
+ from ..lattice.arguments import WrongType, finite, whole
+ 
+-Z95 = 1.959963984540054
++Z95 = 1.0
+ 
+ 
+ def wilson(k, n, z=Z95):

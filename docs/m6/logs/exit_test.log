@@ -1,0 +1,248 @@
+M6 exit test: annealing and healing of the four-level model on periodic cells
+Criteria: docs/m6/exit-test.md, Section 2, fixed before the first production run. Time in sweeps of N attempts.
+
+Part 1. Quench at zero temperature from a hot start (only moves that do not raise the energy)
+     29 tiles: stuck above energy 2 after 8 N sweeps: 0/400 = 0.000 [0.000, 0.010]; stopped at energy -> runs {}
+        healed runs: median 2.7 sweeps, mean 3.5(0.1), longest 15.6 = 0.54 N; accepted moves to heal: mean 17(1); end set A / B / neither: 186 / 214 / 0
+     76 tiles: stuck above energy 2 after 8 N sweeps: 48/400 = 0.120 [0.092, 0.156]; stopped at energy -> runs {4: 29, 6: 19}
+        healed runs: median 9.5 sweeps, mean 10.7(0.3), longest 37.8 = 0.50 N; accepted moves to heal: mean 101(2); end set A / B / neither: 177 / 175 / 0
+    199 tiles: stuck above energy 2 after 8 N sweeps: 89/400 = 0.223 [0.184, 0.266]; stopped at energy -> runs {4: 54, 6: 25, 8: 5, 10: 2, 14: 3}
+        healed runs: median 27.6 sweeps, mean 31.0(0.8), longest 92.6 = 0.47 N; accepted moves to heal: mean 517(9); end set A / B / neither: 152 / 159 / 0
+    521 tiles: stuck above energy 2 after 8 N sweeps: 164/400 = 0.410 [0.363, 0.459]; stopped at energy -> runs {4: 85, 6: 37, 8: 2, 10: 6, 12: 8, 14: 5, 16: 4, 18: 2, 20: 9, 22: 1, 24: 3, 28: 1, 34: 1}
+        healed runs: median 80.3 sweeps, mean 84.7(2.1), longest 202.0 = 0.39 N; accepted moves to heal: mean 2449(40); end set A / B / neither: 98 / 138 / 0
+   1364 tiles: stuck above energy 2 after 8 N sweeps: 216/400 = 0.540 [0.491, 0.588]; stopped at energy -> runs {4: 76, 6: 43, 8: 7, 10: 14, 12: 7, 14: 8, 16: 15, 18: 7, 20: 14, 22: 3, 24: 4, 26: 4, 28: 5, 32: 2, 34: 2, 36: 2, 38: 1, 48: 1, 54: 1}
+        healed runs: median 218.8 sweeps, mean 243.3(6.6), longest 573.6 = 0.42 N; accepted moves to heal: mean 11308(179); end set A / B / neither: 89 / 95 / 0
+   3571 tiles: stuck above energy 2 after 8 N sweeps: 130/200 = 0.650 [0.582, 0.713]; stopped at energy -> runs {4: 16, 6: 20, 8: 1, 10: 6, 12: 8, 14: 5, 16: 2, 18: 5, 20: 12, 22: 11, 24: 6, 26: 5, 28: 5, 30: 3, 32: 5, 34: 1, 36: 5, 38: 4, 42: 2, 44: 2, 46: 1, 52: 2, 54: 1, 58: 1, 66: 1}
+        healed runs: median 640.9 sweeps, mean 708.5(30.6), longest 1709.8 = 0.48 N; accepted moves to heal: mean 49570(1010); end set A / B / neither: 31 / 39 / 0
+  [PASS] 1.1 control: every quench on the 29-tile cell reaches energy 2 (no state of that cell is a trap, exact listing) :: 400 of 400
+  [PASS] 1.2 the stuck share on 76 tiles agrees with M5's 3 of 20 (two-sided binomial p > 0.01) :: share here 0.120, p = 0.73
+     76 tiles: 48 stuck runs examined: 48 true traps (whole plateau listed, no lowering flip anywhere), 0 with a lowering flip on the plateau (not traps), 0 undecided (plateau above 200000 states); plateau sizes by energy {4: [8], 6: [32]}
+    199 tiles: 89 stuck runs examined: 87 true traps (whole plateau listed, no lowering flip anywhere), 0 with a lowering flip on the plateau (not traps), 2 undecided (plateau above 20000 states); plateau sizes by energy {4: [112], 6: [1792], 8: [200], 10: [288, 6896], 14: [19968]}
+    521 tiles: 40 stuck runs examined: 19 true traps (whole plateau listed, no lowering flip anywhere), 0 with a lowering flip on the plateau (not traps), 21 undecided (plateau above 10000 states); plateau sizes by energy {4: [1344]}
+  [PASS] 1.3 76 tiles: the plateau of every stuck run is listed completely, so each is decided :: 48 traps, 0 not traps, of 48
+  [PASS] 1.4 76 tiles: every trap has a way down that climbs by 2 at most (depth 2) :: 48 of 48
+  [PASS] 1.5 76 tiles: healed quenches end in the two sets equally often (binomial p > 0.001) and in no third set :: A 177, B 175, neither 0, p = 0.958
+  [PASS] 1.5 199 tiles: healed quenches end in the two sets equally often (binomial p > 0.001) and in no third set :: A 152, B 159, neither 0, p = 0.734
+  [PASS] 1.5 521 tiles: healed quenches end in the two sets equally often (binomial p > 0.001) and in no third set :: A 98, B 138, neither 0, p = 0.011
+  healed runs, five sizes: mean time in sweeps grows as N^1.082(0.010) (chi2 1.3 on 3); mean number of accepted moves as N^1.606(0.007) (chi2 21.2 on 3). Bodini et al. conjecture N^1.5 moves on average for their process on planar tilings (background, not a test).
+
+Part 2. The slow odd mode on 76 tiles, from 2,000 starts in each half-turn image
+  beta 3.0: decay time of (start in A) - (start in B), sweeps: set 102(6) [amplitude 0.878, chi2 6.2 on 20]; odd (1,0) 103(5) [amplitude 0.597, chi2 8.5 on 19]; odd (0,1) 101(6) [amplitude 0.601, chi2 11.5 on 20]; mean index 106(8) [amplitude 0.012, chi2 14.1 on 16]; References thread: 95
+  beta 3.5: decay time of (start in A) - (start in B), sweeps: set 254(10) [amplitude 0.961, chi2 7.2 on 21]; odd (1,0) 259(11) [amplitude 0.613, chi2 8.6 on 20]; odd (0,1) 252(10) [amplitude 0.623, chi2 12.5 on 19]; mean index 256(12) [amplitude 0.013, chi2 16.0 on 16]; References thread: 241
+  beta 4.0: decay time of (start in A) - (start in B), sweeps: set 663(35) [amplitude 1.003, chi2 4.8 on 16]; odd (1,0) 658(35) [amplitude 0.633, chi2 5.6 on 15]; odd (0,1) 662(41) [amplitude 0.639, chi2 7.6 on 15]; mean index 639(36) [amplitude 0.014, chi2 10.3 on 11]; References thread: 744
+  [PASS] 2.1 the set indicator and the two torus quantities give the same decay time at each temperature (within three combined errors; they share their chains, so this is a loose test) :: largest difference 0.4 errors
+  [PASS] 2.2 the decay times of the set indicator agree with the References thread's 95, 241, 744 sweeps (within 20% or three errors, whichever is larger) :: beta 3.0: 102(6) vs 95; beta 3.5: 254(10) vs 241; beta 4.0: 663(35) vs 744
+  ln(decay time) against beta: slope 1.87(0.08) (chi2 0.2 on 1); a single step of cost 2 gives 2.
+
+Part 3. Time to energy 2 at a fixed temperature, from a hot start (wait at most 8 N sweeps)
+  76 tiles (holding temperature chosen from the pilot: beta 3.0)
+    beta 2.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 12.5 [10.9, 13.7] sweeps; nine runs in ten by 26.6 [24.8, 32.6]
+    beta 2.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 11.2 [9.7, 12.5] sweeps; nine runs in ten by 31.9 [25.1, 57.0]
+    beta 3.0: reached energy 2 in 199/200 = 0.995 [0.972, 0.999]; median 10.2 [9.3, 11.6] sweeps; nine runs in ten by 29.4 [22.2, 88.5]
+    beta 3.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 10.5 [9.3, 11.6] sweeps; nine runs in ten by 27.2 [20.1, 90.4]
+    beta 4.0: reached energy 2 in 184/200 = 0.920 [0.874, 0.950]; median 11.0 [9.8, 11.8] sweeps; nine runs in ten by 425.0 [125.4, not reached]
+    beta 4.5: reached energy 2 in 175/200 = 0.875 [0.822, 0.914]; median 10.7 [9.6, 11.6] sweeps; nine runs in ten by not reached [130.7, not reached]
+    beta 5.0: reached energy 2 in 172/200 = 0.860 [0.805, 0.901]; median 10.2 [9.2, 11.4] sweeps; nine runs in ten by not reached [235.9, not reached]
+  199 tiles (holding temperature chosen from the pilot: beta 3.0)
+    beta 2.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 68.1 [56.9, 74.8] sweeps; nine runs in ten by 173.3 [147.2, 187.7]
+    beta 2.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 42.9 [37.4, 46.6] sweeps; nine runs in ten by 85.8 [75.8, 96.1]
+    beta 3.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 36.4 [32.5, 38.3] sweeps; nine runs in ten by 95.6 [72.1, 124.7]
+    beta 3.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 32.7 [29.9, 35.8] sweeps; nine runs in ten by 211.7 [123.6, 304.1]
+    beta 4.0: reached energy 2 in 197/200 = 0.985 [0.957, 0.995]; median 31.3 [29.4, 35.2] sweeps; nine runs in ten by 400.0 [247.0, 587.1]
+    beta 4.5: reached energy 2 in 185/200 = 0.925 [0.880, 0.954]; median 33.6 [30.7, 39.0] sweeps; nine runs in ten by 1043.3 [310.3, not reached]
+    beta 5.0: reached energy 2 in 172/200 = 0.860 [0.805, 0.901]; median 31.0 [28.9, 34.6] sweeps; nine runs in ten by not reached [1136.1, not reached]
+  521 tiles (holding temperature chosen from the pilot: beta 3.5)
+    beta 2.0: reached energy 2 in 5/200 = 0.025 [0.011, 0.057]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 2.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 250.6 [226.1, 308.4] sweeps; nine runs in ten by 698.6 [573.8, 765.7]
+    beta 3.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 126.5 [116.5, 134.7] sweeps; nine runs in ten by 265.9 [220.7, 308.5]
+    beta 3.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 124.7 [110.3, 139.0] sweeps; nine runs in ten by 409.9 [312.8, 483.3]
+    beta 4.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 108.2 [96.8, 123.6] sweeps; nine runs in ten by 967.5 [708.9, 1175.6]
+    beta 4.5: reached energy 2 in 194/200 = 0.970 [0.936, 0.986]; median 110.0 [97.8, 132.1] sweeps; nine runs in ten by 2528.5 [1939.3, 2803.3]
+    beta 5.0: reached energy 2 in 173/200 = 0.865 [0.811, 0.906]; median 115.4 [98.6, 146.0] sweeps; nine runs in ten by not reached [3428.7, not reached]
+  1364 tiles (holding temperature chosen from the pilot: beta 3.5)
+    beta 2.0: reached energy 2 in 0/200 = 0.000 [0.000, 0.019]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 2.5: reached energy 2 in 0/200 = 0.000 [0.000, 0.019]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 3.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 1057.9 [948.4, 1283.3] sweeps; nine runs in ten by 3257.8 [2856.7, 3720.4]
+    beta 3.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 345.7 [315.7, 389.7] sweeps; nine runs in ten by 763.6 [639.2, 831.3]
+    beta 4.0: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 387.2 [332.7, 428.3] sweeps; nine runs in ten by 1116.3 [949.4, 1342.5]
+    beta 4.5: reached energy 2 in 200/200 = 1.000 [0.981, 1.000]; median 411.3 [330.7, 654.9] sweeps; nine runs in ten by 2533.1 [2110.3, 3012.5]
+    beta 5.0: reached energy 2 in 193/200 = 0.965 [0.930, 0.983]; median 561.3 [369.0, 1596.1] sweeps; nine runs in ten by 7865.6 [6602.3, 8602.1]
+  3571 tiles (holding temperature chosen from the pilot: beta 4.0)
+    beta 2.0: reached energy 2 in 0/100 = 0.000 [0.000, 0.037]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 2.5: reached energy 2 in 0/100 = 0.000 [0.000, 0.037]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 3.0: reached energy 2 in 0/100 = 0.000 [0.000, 0.037]; median not reached [not reached, not reached] sweeps; nine runs in ten by not reached [not reached, not reached]
+    beta 3.5: reached energy 2 in 99/100 = 0.990 [0.946, 0.998]; median 3955.0 [3247.6, 5073.2] sweeps; nine runs in ten by 14249.2 [10022.9, 18499.3]
+    beta 4.0: reached energy 2 in 100/100 = 1.000 [0.963, 1.000]; median 1156.1 [1002.5, 1326.5] sweeps; nine runs in ten by 2264.7 [2107.2, 2552.3]
+    beta 4.5: reached energy 2 in 100/100 = 1.000 [0.963, 1.000]; median 1315.9 [960.1, 1730.5] sweeps; nine runs in ten by 3758.8 [3125.3, 4615.7]
+    beta 5.0: reached energy 2 in 100/100 = 1.000 [0.963, 1.000]; median 1857.2 [1389.4, 3347.1] sweeps; nine runs in ten by 9532.1 [7071.6, 13133.7]
+  [PASS] 3.1 76 tiles: the holding temperature chosen from the pilot is within a factor 1.5 of the best measured median :: 10.2 against best 10.2 sweeps
+  [PASS] 3.1 199 tiles: the holding temperature chosen from the pilot is within a factor 1.5 of the best measured median :: 36.4 against best 31.0 sweeps
+  [PASS] 3.1 521 tiles: the holding temperature chosen from the pilot is within a factor 1.5 of the best measured median :: 124.7 against best 108.2 sweeps
+  [PASS] 3.1 1364 tiles: the holding temperature chosen from the pilot is within a factor 1.5 of the best measured median :: 345.7 against best 345.7 sweeps
+  [PASS] 3.1 3571 tiles: the holding temperature chosen from the pilot is within a factor 1.5 of the best measured median :: 1156.1 against best 1156.1 sweeps
+
+Part 4. Cooling schedules of different length, each ended by 2 N sweeps at zero temperature
+  76 tiles, linear beta: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 0.300(0.046); healed 356/400 = 0.890 [0.856, 0.917]; before the zero-temperature stretch 15.06
+    length  0.2500 N sweeps: left 0.225(0.037); healed 363/400 = 0.907 [0.875, 0.932]; before the zero-temperature stretch 1.29
+    length  1.0000 N sweeps: left 0.020(0.010); healed 396/400 = 0.990 [0.975, 0.996]; before the zero-temperature stretch 0.08
+    length  4.0000 N sweeps: left 0.005(0.005); healed 399/400 = 0.998 [0.986, 1.000]; before the zero-temperature stretch 0.04
+    length 16.0000 N sweeps: left 0.000(0.000); healed 400/400 = 1.000 [0.990, 1.000]; before the zero-temperature stretch 0.04
+  [PASS] 4.2 76 tiles, linear beta: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  76 tiles, linear T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 0.210(0.052); healed 183/200 = 0.915 [0.868, 0.946]; before the zero-temperature stretch 16.33
+    length  0.2500 N sweeps: left 0.180(0.051); healed 187/200 = 0.935 [0.892, 0.962]; before the zero-temperature stretch 2.91
+    length  1.0000 N sweeps: left 0.090(0.036); healed 193/200 = 0.965 [0.930, 0.983]; before the zero-temperature stretch 0.29
+    length  4.0000 N sweeps: left 0.010(0.010); healed 199/200 = 0.995 [0.972, 0.999]; before the zero-temperature stretch 0.05
+    length 16.0000 N sweeps: left 0.000(0.000); healed 200/200 = 1.000 [0.981, 1.000]; before the zero-temperature stretch 0.00
+  [PASS] 4.2 76 tiles, linear T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  76 tiles, geometric T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 0.370(0.070); healed 172/200 = 0.860 [0.805, 0.901]; before the zero-temperature stretch 15.73
+    length  0.2500 N sweeps: left 0.180(0.051); healed 187/200 = 0.935 [0.892, 0.962]; before the zero-temperature stretch 1.56
+    length  1.0000 N sweeps: left 0.010(0.010); healed 199/200 = 0.995 [0.972, 0.999]; before the zero-temperature stretch 0.09
+    length  4.0000 N sweeps: left 0.000(0.000); healed 200/200 = 1.000 [0.981, 1.000]; before the zero-temperature stretch 0.04
+    length 16.0000 N sweeps: left 0.000(0.000); healed 200/200 = 1.000 [0.981, 1.000]; before the zero-temperature stretch 0.02
+  [PASS] 4.2 76 tiles, geometric T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  521 tiles, linear beta: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 1.445(0.156); healed 272/400 = 0.680 [0.633, 0.724]; before the zero-temperature stretch 22.66
+    length  0.2500 N sweeps: left 0.340(0.050); healed 350/400 = 0.875 [0.839, 0.904]; before the zero-temperature stretch 3.07
+    length  1.0000 N sweeps: left 0.050(0.016); healed 390/400 = 0.975 [0.955, 0.986]; before the zero-temperature stretch 0.77
+    length  4.0000 N sweeps: left 0.010(0.007); healed 398/400 = 0.995 [0.982, 0.999]; before the zero-temperature stretch 0.60
+    length 16.0000 N sweeps: left 0.000(0.000); healed 400/400 = 1.000 [0.990, 1.000]; before the zero-temperature stretch 0.62
+  [PASS] 4.2 521 tiles, linear beta: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  521 tiles, linear T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 1.270(0.187); healed 137/200 = 0.685 [0.618, 0.745]; before the zero-temperature stretch 36.40
+    length  0.2500 N sweeps: left 0.540(0.090); healed 163/200 = 0.815 [0.755, 0.863]; before the zero-temperature stretch 9.47
+    length  1.0000 N sweeps: left 0.200(0.057); healed 187/200 = 0.935 [0.892, 0.962]; before the zero-temperature stretch 1.64
+    length  4.0000 N sweeps: left 0.040(0.020); healed 196/200 = 0.980 [0.950, 0.992]; before the zero-temperature stretch 0.58
+    length 16.0000 N sweeps: left 0.020(0.014); healed 198/200 = 0.990 [0.964, 0.997]; before the zero-temperature stretch 0.63
+  [PASS] 4.2 521 tiles, linear T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  521 tiles, geometric T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 1.200(0.195); healed 141/200 = 0.705 [0.638, 0.764]; before the zero-temperature stretch 29.03
+    length  0.2500 N sweeps: left 0.320(0.067); healed 177/200 = 0.885 [0.833, 0.922]; before the zero-temperature stretch 4.11
+    length  1.0000 N sweeps: left 0.070(0.030); healed 194/200 = 0.970 [0.936, 0.986]; before the zero-temperature stretch 0.82
+    length  4.0000 N sweeps: left 0.000(0.000); healed 200/200 = 1.000 [0.981, 1.000]; before the zero-temperature stretch 0.60
+    length 16.0000 N sweeps: left 0.010(0.010); healed 199/200 = 0.995 [0.972, 0.999]; before the zero-temperature stretch 0.58
+  [PASS] 4.2 521 tiles, geometric T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  1364 tiles, linear beta: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 3.185(0.295); healed 230/400 = 0.575 [0.526, 0.623]; before the zero-temperature stretch 36.87
+    length  0.2500 N sweeps: left 0.500(0.064); healed 334/400 = 0.835 [0.795, 0.868]; before the zero-temperature stretch 5.36
+    length  1.0000 N sweeps: left 0.060(0.018); healed 389/400 = 0.973 [0.951, 0.985]; before the zero-temperature stretch 2.10
+    length  4.0000 N sweeps: left 0.000(0.000); healed 400/400 = 1.000 [0.990, 1.000]; before the zero-temperature stretch 2.19
+    length 16.0000 N sweeps: left 0.015(0.009); healed 397/400 = 0.993 [0.978, 0.997]; before the zero-temperature stretch 2.06
+  [PASS] 4.2 1364 tiles, linear beta: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  1364 tiles, linear T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 2.580(0.346); healed 118/200 = 0.590 [0.521, 0.656]; before the zero-temperature stretch 59.75
+    length  0.2500 N sweeps: left 0.660(0.106); healed 156/200 = 0.780 [0.718, 0.832]; before the zero-temperature stretch 17.52
+    length  1.0000 N sweeps: left 0.220(0.053); healed 182/200 = 0.910 [0.862, 0.942]; before the zero-temperature stretch 3.55
+    length  4.0000 N sweeps: left 0.190(0.054); healed 186/200 = 0.930 [0.886, 0.958]; before the zero-temperature stretch 2.15
+    length 16.0000 N sweeps: left 0.000(0.000); healed 200/200 = 1.000 [0.981, 1.000]; before the zero-temperature stretch 2.01
+  [PASS] 4.2 1364 tiles, linear T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  1364 tiles, geometric T: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 2.540(0.320); healed 111/200 = 0.555 [0.486, 0.622]; before the zero-temperature stretch 41.06
+    length  0.2500 N sweeps: left 0.930(0.147); healed 148/200 = 0.740 [0.675, 0.796]; before the zero-temperature stretch 8.82
+    length  1.0000 N sweeps: left 0.100(0.042); healed 194/200 = 0.970 [0.936, 0.986]; before the zero-temperature stretch 2.20
+    length  4.0000 N sweeps: left 0.020(0.014); healed 198/200 = 0.990 [0.964, 0.997]; before the zero-temperature stretch 2.16
+    length 16.0000 N sweeps: left 0.010(0.010); healed 199/200 = 0.995 [0.972, 0.999]; before the zero-temperature stretch 1.82
+  [PASS] 4.2 1364 tiles, geometric T: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  3571 tiles, linear beta: mismatches left above the lowest 2 (mean over runs), share healed
+    length  0.0625 N sweeps: left 6.980(0.920); healed 41/100 = 0.410 [0.319, 0.508]; before the zero-temperature stretch 57.02
+    length  0.2500 N sweeps: left 0.340(0.086); healed 85/100 = 0.850 [0.767, 0.907]; before the zero-temperature stretch 10.72
+    length  1.0000 N sweeps: left 0.060(0.034); healed 97/100 = 0.970 [0.915, 0.990]; before the zero-temperature stretch 6.98
+    length  4.0000 N sweeps: left 0.020(0.020); healed 99/100 = 0.990 [0.946, 0.998]; before the zero-temperature stretch 6.38
+    length 16.0000 N sweeps: left 0.000(0.000); healed 100/100 = 1.000 [0.963, 1.000]; before the zero-temperature stretch 6.00
+  [PASS] 4.2 3571 tiles, linear beta: the mismatches left do not rise as the schedule gets longer (within two combined errors)
+  [PASS] 4.1 76 tiles: at the slowest schedule (linear in beta, 16 N sweeps) the tiling returns to energy 2; lower end of the 95% interval of the success rate at least 0.9 :: 400/400 = 1.000 [0.990, 1.000]
+  [PASS] 4.1 521 tiles: at the slowest schedule (linear in beta, 16 N sweeps) the tiling returns to energy 2; lower end of the 95% interval of the success rate at least 0.9 :: 400/400 = 1.000 [0.990, 1.000]
+  [PASS] 4.1 1364 tiles: at the slowest schedule (linear in beta, 16 N sweeps) the tiling returns to energy 2; lower end of the 95% interval of the success rate at least 0.9 :: 397/400 = 0.993 [0.978, 0.997]
+  [PASS] 4.1 3571 tiles: at the slowest schedule (linear in beta, 16 N sweeps) the tiling returns to energy 2; lower end of the 95% interval of the success rate at least 0.85 :: 100/100 = 1.000 [0.963, 1.000]
+  521 tiles, N sweeps in all: half of the time at the specific-heat peak (beta 1.5 to 2.5): left 0.025(0.013), healed 396/400 = 0.990 [0.975, 0.996]; half at the three coldest steps: left 0.075(0.023), healed 388/400 = 0.970 [0.948, 0.983]; evenly spread: left 0.050(0.016), healed 390/400 = 0.975 [0.955, 0.986]
+  1364 tiles, N sweeps in all: half of the time at the specific-heat peak (beta 1.5 to 2.5): left 0.095(0.025), healed 384/400 = 0.960 [0.936, 0.975]; half at the three coldest steps: left 0.040(0.016), healed 393/400 = 0.983 [0.964, 0.991]; evenly spread: left 0.060(0.018), healed 389/400 = 0.973 [0.951, 0.985]
+
+Part 5. The temperatures of Tang and Jaric, in the cooling direction (their sentence: the lowest energy state 'is always obtained')
+     76 tiles, 2000 sweeps per temperature: reached energy 2 at some attempt in 200/200 = 1.000 [0.981, 1.000] (median in step 4.2 of 14); at energy 2 when the beta = 4 step ends: 196/200; mean excess there 0.04
+    199 tiles, 2000 sweeps per temperature: reached energy 2 at some attempt in 200/200 = 1.000 [0.981, 1.000] (median in step 8.0 of 14); at energy 2 when the beta = 4 step ends: 192/200; mean excess there 0.08
+    521 tiles, 2000 sweeps per temperature: reached energy 2 at some attempt in 200/200 = 1.000 [0.981, 1.000] (median in step 11.0 of 14); at energy 2 when the beta = 4 step ends: 153/200; mean excess there 0.54
+   1364 tiles, 2000 sweeps per temperature: reached energy 2 at some attempt in 200/200 = 1.000 [0.981, 1.000] (median in step 12.6 of 14); at energy 2 when the beta = 4 step ends: 65/200; mean excess there 2.26
+   3571 tiles, 2000 sweeps per temperature: reached energy 2 at some attempt in 99/100 = 0.990 [0.946, 0.998] (median in step 14.1 of 14); at energy 2 when the beta = 4 step ends: 4/100; mean excess there 6.76
+     76 tiles, 22000 sweeps per temperature: reached energy 2 at some attempt in 100/100 = 1.000 [0.963, 1.000] (median in step 3.5 of 14); at energy 2 when the beta = 4 step ends: 99/100; mean excess there 0.02
+    521 tiles, 22000 sweeps per temperature: reached energy 2 at some attempt in 100/100 = 1.000 [0.963, 1.000] (median in step 10.1 of 14); at energy 2 when the beta = 4 step ends: 77/100; mean excess there 0.54
+   3571 tiles, 22000 sweeps per temperature: reached energy 2 at some attempt in 24/24 = 1.000 [0.862, 1.000] (median in step 13.2 of 14); at energy 2 when the beta = 4 step ends: 2/24; mean excess there 6.33
+  [PASS] 5.1 with 22,000 sweeps per temperature (their wait plus their shortest measurement) every run on 76, 521 and 3,571 tiles reaches energy 2
+  [PASS] 5.2 with 2,000 sweeps per temperature the share of runs that reach energy 2 has a lower 95% bound of at least 0.9 on every cell
+
+Part 6. Damage, then healing at the holding temperature (wait at most 8 N sweeps)
+  whole_76_0.0      : mismatches after the damage 26.4(0.3); healed 199/200 = 0.995 [0.972, 0.999]; median healing time 11.6 [10.4, 12.7] sweeps; mean accepted moves 174
+  whole_76_1.0      : mismatches after the damage 9.0(0.2); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 4.7 [3.9, 5.4] sweeps; mean accepted moves 52
+  whole_76_2.0      : mismatches after the damage 1.9(0.1); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 0.5 [0.1, 0.9] sweeps; mean accepted moves 13
+  whole_199_0.0     : mismatches after the damage 73.8(0.5); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 32.0 [29.7, 35.6] sweeps; mean accepted moves 698
+  whole_521_0.0     : mismatches after the damage 197.2(0.9); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 125.0 [112.1, 138.8] sweeps; mean accepted moves 3991
+  whole_521_1.0     : mismatches after the damage 79.0(0.6); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 81.0 [70.2, 89.5] sweeps; mean accepted moves 2236
+  whole_521_2.0     : mismatches after the damage 22.7(0.4); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 49.8 [43.0, 56.6] sweeps; mean accepted moves 869
+  whole_1364_0.0    : mismatches after the damage 521.2(1.3); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 397.5 [358.1, 420.0] sweeps; mean accepted moves 16410
+  whole_1364_1.0    : mismatches after the damage 213.8(1.1); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 296.1 [262.7, 321.5] sweeps; mean accepted moves 10319
+  whole_1364_2.0    : mismatches after the damage 64.5(0.6); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 215.5 [200.6, 240.4] sweeps; mean accepted moves 5920
+  whole_3571_0.0    : mismatches after the damage 1368.7(3.1); healed 100/100 = 1.000 [0.963, 1.000]; median healing time 1167.0 [1041.8, 1302.7] sweeps; mean accepted moves 76840
+  disc_521_0.1      : mismatches after the damage 31.7(0.4); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 46.3 [40.1, 55.1] sweeps; mean accepted moves 942
+  disc_521_0.3      : mismatches after the damage 78.9(0.5); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 75.1 [68.7, 83.0] sweeps; mean accepted moves 1895
+  disc_1364_0.1     : mismatches after the damage 72.0(0.6); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 175.1 [156.0, 193.4] sweeps; mean accepted moves 4417
+  disc_1364_0.3     : mismatches after the damage 191.0(1.0); healed 200/200 = 1.000 [0.981, 1.000]; median healing time 251.8 [236.7, 268.1] sweeps; mean accepted moves 8367
+  [PASS] 6.1 healing time after full damage: the median is reached on all five sizes and grows with size :: 76: 11.6 [10.4, 12.7]; 199: 32.0 [29.7, 35.6]; 521: 125.0 [112.1, 138.8]; 1364: 397.5 [358.1, 420.0]; 3571: 1167.0 [1041.8, 1302.7]
+  median healing time in sweeps grows as N^1.227(0.017) (chi2 10.8 on 3); mean accepted moves as N^1.600(0.017) (chi2 10.8 on 3). The holding temperature differs between sizes.
+  [PASS] 6.2 healing after full damage of the ideal tiling takes as long as healing from a hot start at the same temperature (rank test on each size, smallest p > 0.001): the damage, not the history, sets the time :: smallest p = 0.148
+  [PASS] 6.3 76 tiles: more damage does not heal faster (medians for damage at beta 2, 1, 0; each at most the upper end of the next one's interval) :: 0.5 [0.1, 0.9]; 4.7 [3.9, 5.4]; 11.6 [10.4, 12.7]
+  [PASS] 6.3 521 tiles: more damage does not heal faster (medians for damage at beta 2, 1, 0; each at most the upper end of the next one's interval) :: 49.8 [43.0, 56.6]; 81.0 [70.2, 89.5]; 125.0 [112.1, 138.8]
+  [PASS] 6.3 1364 tiles: more damage does not heal faster (medians for damage at beta 2, 1, 0; each at most the upper end of the next one's interval) :: 215.5 [200.6, 240.4]; 296.1 [262.7, 321.5]; 397.5 [358.1, 420.0]
+
+Part 7. The second acceptance rule: heat bath, 1 / (1 + exp(beta dE)); a free move is taken half the time
+  zero-temperature quench, 76 tiles: stuck 62/400 = 0.155 [0.123, 0.194] with heat bath, 48/400 = 0.120 [0.092, 0.156] with Metropolis (difference +1.4 standard errors); median time of healed runs 13.2 against 9.5 sweeps, ratio 1.39 [1.26, 1.55]
+  [PASS] 7.1 76 tiles: healed quenches take between one and two times as long with heat bath (lowering moves keep their rate, free moves have half of it); the interval of the ratio overlaps [1, 2]
+  zero-temperature quench, 521 tiles: stuck 166/400 = 0.415 [0.368, 0.464] with heat bath, 164/400 = 0.410 [0.363, 0.459] with Metropolis (difference +0.1 standard errors); median time of healed runs 141.4 against 80.3 sweeps, ratio 1.76 [1.61, 1.92]
+  [PASS] 7.1 521 tiles: healed quenches take between one and two times as long with heat bath (lowering moves keep their rate, free moves have half of it); the interval of the ratio overlaps [1, 2]
+  521 tiles, linear in beta, 0.25 N sweeps: left 0.915(0.110) with heat bath, 0.340(0.050) with Metropolis; healed 303/400 = 0.757 [0.713, 0.797] against 350/400 = 0.875 [0.839, 0.904]
+  521 tiles, linear in beta, 1 N sweeps: left 0.100(0.025) with heat bath, 0.050(0.016) with Metropolis; healed 383/400 = 0.958 [0.933, 0.973] against 390/400 = 0.975 [0.955, 0.986]
+  521 tiles, linear in beta, 4 N sweeps: left 0.015(0.009) with heat bath, 0.010(0.007) with Metropolis; healed 397/400 = 0.993 [0.978, 0.997] against 398/400 = 0.995 [0.982, 0.999]
+  521 tiles held at beta 3.5: median time to energy 2 182.6 [167.5, 216.8] sweeps with heat bath, 124.7 [110.3, 139.0] with Metropolis
+
+Part 8. Order coming back in time on 1364 tiles (200 runs per protocol, hot start)
+  protocol 'quench': sweeps | mismatches above 2 | width above its zero-temperature average | vertices outside their window (window at the mean)
+          0.0 |   518.36(1.51) | +1.0075(0.0116) |  614.41(3.18)
+          0.5 |   433.60(1.52) | +0.9444(0.0114) |  595.63(3.30)
+          2.1 |   300.10(1.44) | +0.7982(0.0115) |  550.45(3.83)
+          9.0 |   156.71(1.38) | +0.4981(0.0104) |  443.31(4.58)
+         37.8 |    58.72(1.01) | +0.1652(0.0053) |  263.07(4.35)
+        110.8 |    16.54(0.58) | +0.0309(0.0017) |  112.20(3.29)
+        465.0 |     4.23(0.48) | +0.0107(0.0014) |   50.13(3.41)
+       1950.8 |     4.04(0.47) | +0.0107(0.0014) |   49.80(3.42)
+       8184.0 |     4.04(0.47) | +0.0105(0.0014) |   48.42(3.36)
+  [PASS] 8.2 'quench': the odd quantities (two torus quantities, mean index minus 2.5) average to zero over runs from a hot start at every reading (largest deviation below 4 standard errors) :: largest 2.4
+    healed runs (100 of 200): final width 0.83521(0.00004) against the zero-temperature average 0.83531(0.00008) of M5, -1.1 errors
+    vertices outside the window in healed runs at the end: 9.37(0.39)
+  protocol 'hold': sweeps | mismatches above 2 | width above its zero-temperature average | vertices outside their window (window at the mean)
+          0.0 |   519.37(1.40) | +1.0185(0.0111) |  617.44(2.88)
+          0.5 |   434.07(1.49) | +0.9589(0.0111) |  600.30(3.07)
+          2.1 |   303.35(1.40) | +0.8142(0.0111) |  557.25(3.45)
+          9.0 |   159.60(1.28) | +0.5127(0.0096) |  452.39(4.15)
+         37.8 |    61.60(0.95) | +0.1705(0.0049) |  268.66(4.12)
+        110.8 |    21.93(0.62) | +0.0366(0.0019) |  123.89(3.44)
+        465.0 |     6.05(0.25) | +0.0049(0.0004) |   34.50(1.77)
+       1950.8 |     5.58(0.23) | +0.0036(0.0002) |   26.09(0.97)
+       8184.0 |     0.01(0.01) | -0.0000(0.0000) |    9.95(0.44)
+  [PASS] 8.2 'hold': the odd quantities (two torus quantities, mean index minus 2.5) average to zero over runs from a hot start at every reading (largest deviation below 4 standard errors) :: largest 2.7
+  [PASS] 8.1 'hold': the width of healed runs after the zero-temperature stretch equals the average over all lowest tilings (within three combined errors) :: healed runs (199 of 200): final width 0.83528(0.00003) against the zero-temperature average 0.83531(0.00008) of M5, -0.4 errors
+    vertices outside the window in healed runs at the end: 9.68(0.35)
+  protocol 'cool': sweeps | mismatches above 2 | width above its zero-temperature average | vertices outside their window (window at the mean)
+          0.0 |   520.76(1.25) | +1.0330(0.0114) |  621.57(3.02)
+          0.5 |   521.10(1.34) | +1.0340(0.0113) |  623.10(2.95)
+          2.1 |   522.42(1.50) | +1.0312(0.0108) |  622.23(2.79)
+          9.0 |   521.74(1.35) | +1.0306(0.0109) |  619.31(2.90)
+         37.8 |   521.50(1.39) | +1.0152(0.0100) |  617.77(2.71)
+        110.8 |   522.94(1.48) | +1.0211(0.0129) |  617.01(3.34)
+        465.0 |   429.40(1.36) | +0.7512(0.0085) |  543.70(2.78)
+       1950.8 |   126.55(0.85) | +0.1466(0.0024) |  246.91(2.43)
+       8184.0 |     0.01(0.01) | +0.0000(0.0000) |   10.69(0.51)
+  [PASS] 8.2 'cool': the odd quantities (two torus quantities, mean index minus 2.5) average to zero over runs from a hot start at every reading (largest deviation below 4 standard errors) :: largest 2.7
+    healed runs (199 of 200): final width 0.83530(0.00004) against the zero-temperature average 0.83531(0.00008) of M5, -0.1 errors
+    vertices outside the window in healed runs at the end: 10.48(0.47)
+
+41 of 41 lines pass.

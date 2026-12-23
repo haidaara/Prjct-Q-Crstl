@@ -1,0 +1,5367 @@
+{
+ "A": [
+  {
+   "milestone": "m4",
+   "token": "179",
+   "context": "es as committed before the full run, 92 of 92 as amended**; 179 unit tests pass. Two amendments are lis",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.14621",
+   "context": "exact relaxation times apart.  **Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.1535",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.1462",
+   "context": " apart.  **Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.154",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "199",
+   "context": "**Numbers.** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pil",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.15354",
+   "context": "** T = 1: 76 tiles 0.14621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.1542",
+   "context": "4621(21) (Fig. 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.15361",
+   "context": " 17: 0.1462), 199 tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value is 4 to 6 stan",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "199",
+   "context": "tiles 0.15354(15) (Fig. 17: 0.1542; pilot 0.15361(10)). The 199-tile value is 4 to 6 standard errors be",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.001",
+   "context": "e reading, inside the accuracy of reading the figure (about 0.001), and is not agreement at statistical p",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "4.049",
+   "context": "ent at statistical precision. Old rule on the 29-tile cell: 4.049(8), predicted 4.053, Boltzmann 4.249.  ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "4.053",
+   "context": "recision. Old rule on the 29-tile cell: 4.049(8), predicted 4.053, Boltzmann 4.249.  **Findings for the p",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "4.249",
+   "context": "e on the 29-tile cell: 4.049(8), predicted 4.053, Boltzmann 4.249.  **Findings for the plan.** 1. Half tu",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "2.5",
+   "context": "n (index k to 5 - k) is an exact symmetry; exact mean index 2.5. At low temperature the slowest    mode",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.30",
+   "context": "larger cells. The mean index follows the mode only in part (0.30 on the 29-tile cell). 2. Flips reach ev",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "2.4",
+   "context": "d tiles (flip-free census). 3. Rejection-free gain: at most 2.4 on the periodic 199-tile cell (beta 4);",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "199",
+   "context": "ensus). 3. Rejection-free gain: at most 2.4 on the periodic 199-tile cell (beta 4); 22 at beta 4 and ab",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "3,000",
+   "context": "the periodic 199-tile cell (beta 4); 22 at beta 4 and about 3,000 at    beta 6 on the fixed outline. 4. E",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "1,000",
+   "context": " Error tools: plateau found only for runs longer than about 1,000 correlation times, missed in about 2 of",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "100",
+   "context": "than about 1,000 correlation times, missed in about 2 of    100 long runs; the \"window found\" flag (our",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "199",
+   "context": "plete? - Conclusions: is the amendment acceptable? Does the 199-tile value (0.0007 below the figure) ne",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m4",
+   "token": "0.0007",
+   "context": "ions: is the amendment acceptable? Does the 199-tile value (0.0007 below the figure) need more   than the ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "4524",
+   "context": "ose model on periodic cells against Tang and Jari\u0107, PRB 41, 4524 (1990). Branch `claude/project-thread-2",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "576",
+   "context": ": `python scripts/m5/production.py times`, `small`, `scan` (576 chains, under 3 hours on 4 cores), then",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "9,349",
+   "context": "e stays failed. * Addendum asked by the Master plan thread (9,349 tiles at beta 2.5, 3, 3.5; protocol fir",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "2.5",
+   "context": "dendum asked by the Master plan thread (9,349 tiles at beta 2.5, 3, 3.5; protocol first):   12 of 16 li",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "sked by the Master plan thread (9,349 tiles at beta 2.5, 3, 3.5; protocol first):   12 of 16 lines, fou",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0006",
+   "context": " | |---|---|---| | e at beta = 1, eight cells | each within 0.0006 of Fig. 17 | bar 0.001 | | e at beta = ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.001",
+   "context": "beta = 1, eight cells | each within 0.0006 of Fig. 17 | bar 0.001 | | e at beta = 1, infinite size, zero ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.1601",
+   "context": "| bar 0.001 | | e at beta = 1, infinite size, zero strain | 0.1601(1) | 0.1600 | | e(beta), infinite size,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.1600",
+   "context": "| | e at beta = 1, infinite size, zero strain | 0.1601(1) | 0.1600 | | e(beta), infinite size, beta 0 to 3",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0006",
+   "context": ") | 0.1600 | | e(beta), infinite size, beta 0 to 3 | within 0.0006 of Eqs. 6.11/6.12 | | | specific heat, ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "6.12",
+   "context": "a), infinite size, beta 0 to 3 | within 0.0006 of Eqs. 6.11/6.12 | | | specific heat, 13 points | all wi",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.3914",
+   "context": "d errors of Fig. 19 | | | entropy at infinite temperature | 0.3914 | 0.393(2) | | K at beta = 0 (longest w",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.393",
+   "context": "of Fig. 19 | | | entropy at infinite temperature | 0.3914 | 0.393(2) | | K at beta = 0 (longest wave, 3,5",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3,571",
+   "context": "rature | 0.3914 | 0.393(2) | | K at beta = 0 (longest wave, 3,571 tiles) | 0.739(5) | 0.740(32) | | 29-ti",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.739",
+   "context": " | 0.393(2) | | K at beta = 0 (longest wave, 3,571 tiles) | 0.739(5) | 0.740(32) | | 29-tile cell, beta =",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.740",
+   "context": " | | K at beta = 0 (longest wave, 3,571 tiles) | 0.739(5) | 0.740(32) | | 29-tile cell, beta = 1: e, c | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.146526",
+   "context": ") | 0.739(5) | 0.740(32) | | 29-tile cell, beta = 1: e, c | 0.146526(48), 0.11989(14) | exact 0.146506, 0.11",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.11989",
+   "context": " 0.740(32) | | 29-tile cell, beta = 1: e, c | 0.146526(48), 0.11989(14) | exact 0.146506, 0.11989 | | 29-ti",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.146506",
+   "context": "le cell, beta = 1: e, c | 0.146526(48), 0.11989(14) | exact 0.146506, 0.11989 | | 29-tile entropy difference",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.11989",
+   "context": "eta = 1: e, c | 0.146526(48), 0.11989(14) | exact 0.146506, 0.11989 | | 29-tile entropy difference | 0.2094",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.20946",
+   "context": " | exact 0.146506, 0.11989 | | 29-tile entropy difference | 0.20946(4) | exact 0.20942 |  ## 1. Physics  1.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.20942",
+   "context": "0.11989 | | 29-tile entropy difference | 0.20946(4) | exact 0.20942 |  ## 1. Physics  1. The model of M3/M4",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.75",
+   "context": "e cells, times exp(2 beta), is below the figure from beta = 1.75 on. Cause, found by both    cross-check",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.707",
+   "context": "ns under the same criterion agree at 13 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 a",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.784",
+   "context": "r the same criterion agree at 13 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.848",
+   "context": "ame criterion agree at 13 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.928",
+   "context": "ion agree at 13 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 aga",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.950",
+   "context": "ee at 13 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.949",
+   "context": "3 of 13 temperatures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.75",
+   "context": "ures (0.707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "707, 0.784, 0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.737",
+   "context": "0.848,    0.928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.802",
+   "context": ".928, 0.950, 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30),",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.930",
+   "context": ", 0.949 at beta = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30), 1.10(40)).",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.002",
+   "context": "a = 1.75 to 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30), 1.10(40)). The line stay",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.10",
+   "context": " 3.5 against 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30), 1.10(40)). The line stays failed a",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.10",
+   "context": "st 0.737(35), 0.802(50), 0.930(70),    1.002(90), 1.10(30), 1.10(40)). The line stays failed as committe",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "9,349",
+   "context": "mperature (with the addendum, `docs/m5/addendum-9349.md`, a 9,349-tile cell under    its own protocol): t",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "e width grows with the size on all six cells down to beta = 3.5. From    the three largest cells slope ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.994",
+   "context": ". From    the three largest cells slope times exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.130",
+   "context": "he three largest cells slope times exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2.5, 3, 3.5,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.150",
+   "context": "argest cells slope times exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2.5, 3, 3.5, against F",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "2.5",
+   "context": "s exp(2 beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "beta) = 0.994(11), 1.130(9), 1.150(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1.10. The",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.00",
+   "context": "30(9), 1.150(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1.10. The levelling near 0.94 se",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.10",
+   "context": " 1.150(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1.10. The levelling near 0.94 seen ove",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.10",
+   "context": "(17) at    beta = 2.5, 3, 3.5, against Fig. 22: 1.00, 1.10, 1.10. The levelling near 0.94 seen over    f",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.94",
+   "context": " 3.5, against Fig. 22: 1.00, 1.10, 1.10. The levelling near 0.94 seen over    five cells was made by the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.87",
+   "context": "(x - x0/2)) follows the exact slowest mode with correlation 0.87 to    0.90 (single) and 0.95 to 0.96 (t",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.90",
+   "context": " follows the exact slowest mode with correlation 0.87 to    0.90 (single) and 0.95 to 0.96 (three combin",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.95",
+   "context": " slowest mode with correlation 0.87 to    0.90 (single) and 0.95 to 0.96 (three combined) on 29 tiles, w",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.96",
+   "context": " mode with correlation 0.87 to    0.90 (single) and 0.95 to 0.96 (three combined) on 29 tiles, where the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.30",
+   "context": ".96 (three combined) on 29 tiles, where the mean index gave 0.30.    Tested on 11 and 29 tiles only. 5. ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "4,406",
+   "context": "  Tested on 11 and 29 tiles only. 5. Fixed-outline patch of 4,406 tiles at beta = 1: 0.14681(11) as a who",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.14681",
+   "context": "es only. 5. Fixed-outline patch of 4,406 tiles at beta = 1: 0.14681(11) as a whole, 0.1045 in the outer    ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.1045",
+   "context": "e patch of 4,406 tiles at beta = 1: 0.14681(11) as a whole, 0.1045 in the outer    three edge lengths, 0.1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.161",
+   "context": "(11) as a whole, 0.1045 in the outer    three edge lengths, 0.161 beyond nine. The deficit of the pilot i",
+   "auto": "JSON number 0.16080665757449233"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0006",
+   "context": " exit test's infinite-size values were below Eq. 6.11 by    0.0006 and 0.0007 at beta = 3 and 3.5. The add",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0007",
+   "context": "s infinite-size values were below Eq. 6.11 by    0.0006 and 0.0007 at beta = 3 and 3.5. The addendum shows",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "were below Eq. 6.11 by    0.0006 and 0.0007 at beta = 3 and 3.5. The addendum shows this was our extrap",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "9,349",
+   "context": "apolation (the    energy is not monotonic in the size); the 9,349-tile cell lies within 0.00015 of Eq. 6.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.00015",
+   "context": "not monotonic in the size); the 9,349-tile cell lies within 0.00015 of Eq. 6.11. The size extrapolation is ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.3",
+   "context": "of Eq. 6.11. The size extrapolation is not clean there (see 3.3 of the record).  ## 2. Computation  1. ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "13,888",
+   "context": " with the M3 energy:    identical moves from all 20 and all 13,888 states of the small cells (116,656 move",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "116,656",
+   "context": "moves from all 20 and all 13,888 states of the small cells (116,656 moves);    60,000 attempts on 76 tiles ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "60,000",
+   "context": "nd all 13,888 states of the small cells (116,656 moves);    60,000 attempts on 76 tiles mirrored one by on",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.068",
+   "context": "rams of visited states    against exact weights (smallest p 0.068). 2. `src/sampler/errors.py` changed: `",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.91",
+   "context": " exact 29-tile numbers are the precision test (energy rms z 0.91    over sixteen temperatures). 2. Heati",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.99",
+   "context": "tures). 2. Heating against cooling: 72 points, energy rms z 0.99, width rms z 1.06, largest 3.0. 3. **Fa",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.06",
+   "context": " against cooling: 72 points, energy rms z 0.99, width rms z 1.06, largest 3.0. 3. **Failed line 2:** the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.0",
+   "context": "ng: 72 points, energy rms z 0.99, width rms z 1.06, largest 3.0. 3. **Failed line 2:** the longest wave",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1,364",
+   "context": "plateau in fewer than six of eight chains at two    points (1,364 and 3,571 tiles at beta = 3.5, the redu",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3,571",
+   "context": " fewer than six of eight chains at two    points (1,364 and 3,571 tiles at beta = 3.5, the reduced runs).",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "3.5",
+   "context": "ht chains at two    points (1,364 and 3,571 tiles at beta = 3.5, the reduced runs). Second outcome with",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.2",
+   "context": " plateau    in 8 and 7 of 8 chains, values unchanged within 1.2 combined errors. The first chains were ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0059",
+   "context": "rong; the line stays failed as committed. 4. The mean index 0.0059(13) above 2.5 on 76 tiles at beta = 4 (",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "2.5",
+   "context": "ays failed as committed. 4. The mean index 0.0059(13) above 2.5 on 76 tiles at beta = 4 (two chains fro",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "744",
+   "context": "plained by References (note 19, C3): the odd mode decays in 744 sweeps there,    the chains were 13 suc",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.0036",
+   "context": "the chains were 13 such times long, the true error is about 0.0036. Flag closed. 5. The printed statistica",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.75",
+   "context": "d statistical errors of the infinite-size energy at beta of 1.75 and more and of    the entropy are not ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "2.01",
+   "context": "test, 2 in the calibration (windowed time of    one fixture 2.01% high against 2%; rms z where a plateau",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.81",
+   "context": "xture 2.01% high against 2%; rms z where a plateau is found 0.81 to 1.25 against 0.85    to 1.2). 3. Fig",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.25",
+   "context": "01% high against 2%; rms z where a plateau is found 0.81 to 1.25 against 0.85    to 1.2). 3. Figures 17,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "0.85",
+   "context": "nst 2%; rms z where a plateau is found 0.81 to 1.25 against 0.85    to 1.2). 3. Figures 17, 19 and 22 we",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "1.2",
+   "context": " z where a plateau is found 0.81 to 1.25 against 0.85    to 1.2). 3. Figures 17, 19 and 22 were read at",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m5",
+   "token": "500",
+   "context": "inst 0.85    to 1.2). 3. Figures 17, 19 and 22 were read at 500 dpi from the page; Figs. 20 to 22 subtr",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "266",
+   "context": "e cross-checks  Milestone M6 of the master plan (rev 264 to 266): annealing and healing of the four-lev",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "41,424",
+   "context": " `python scripts/m6/production.py p1 p2 p3 p6 p7 p8 p4 p5` (41,424 runs, 8.3 core-hours), then `python scr",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "8.3",
+   "context": "pts/m6/production.py p1 p2 p3 p6 p7 p8 p4 p5` (41,424 runs, 8.3 core-hours), then `python scripts/m6/ex",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "217",
+   "context": " production; no amendment after it. 24 new unit tests pass (217 in all with M1 to M5). * The plan's thr",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "s: (1) at the slow schedule the clean tiling returns in 400/400,   400/400, 397/400, 100/100 runs on 76",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "he slow schedule the clean tiling returns in 400/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,36",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "chedule the clean tiling returns in 400/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,364, 3,571 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "100",
+   "context": "he clean tiling returns in 400/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,364, 3,571 tiles (lo",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "521",
+   "context": "returns in 400/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,364, 3,571 tiles (lower 95% bounds 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": "ns in 400/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,  ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": "00/400,   400/400, 397/400, 100/100 runs on 76, 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.990",
+   "context": "0/100 runs on 76, 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990, 0.978, 0.963); (2) remaining ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.990",
+   "context": "s on 76, 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990, 0.978, 0.963); (2) remaining mismatche",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.978",
+   "context": ", 521, 1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990, 0.978, 0.963); (2) remaining mismatches again",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.963",
+   "context": "1,364, 3,571 tiles (lower 95% bounds 0.990,   0.990, 0.978, 0.963); (2) remaining mismatches against cool",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "11.6",
+   "context": "(3) healing time against size on five sizes with intervals: 11.6, 32.0, 125, 398,   1,167 sweeps.  | Qua",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "32.0",
+   "context": "aling time against size on five sizes with intervals: 11.6, 32.0, 125, 398,   1,167 sweeps.  | Quantity ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "125",
+   "context": "time against size on five sizes with intervals: 11.6, 32.0, 125, 398,   1,167 sweeps.  | Quantity | Thi",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "398",
+   "context": "against size on five sizes with intervals: 11.6, 32.0, 125, 398,   1,167 sweeps.  | Quantity | This wor",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,167",
+   "context": " size on five sizes with intervals: 11.6, 32.0, 125, 398,   1,167 sweeps.  | Quantity | This work | Refer",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "| | stuck share of zero-temperature quenches, 76 tiles | 48/400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.120",
+   "context": "uck share of zero-temperature quenches, 76 tiles | 48/400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | | the sa",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.092",
+   "context": "re of zero-temperature quenches, 76 tiles | 48/400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | | the same, 29 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.156",
+   "context": "ero-temperature quenches, 76 tiles | 48/400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | | the same, 29 / 199 /",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "199",
+   "context": "400 = 0.120 [0.092, 0.156] | M5: 3 of 20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "521",
+   "context": "0.120 [0.092, 0.156] | M5: 3 of 20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.4",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": "[0.092, 0.156] | M5: 3 of 20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.5",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": "0.156] | M5: 3 of 20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.6",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.223",
+   "context": "20 | | the same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.650 | | | stuck run",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.410",
+   "context": "he same, 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.650 | | | stuck runs on 76 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.540",
+   "context": " 29 / 199 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.650 | | | stuck runs on 76 tiles th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.650",
+   "context": "9 / 521 / 1,364 / 3,571 tiles | 0 / 0.223 / 0.410 / 0.540 / 0.650 | | | stuck runs on 76 tiles that are t",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3.5",
+   "context": " 48, all of depth 2 | | | odd-mode time, 76 tiles, beta 3 / 3.5 / 4 (sweeps) | 102(6) / 254(10) / 663(3",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "102",
+   "context": " | | | odd-mode time, 76 tiles, beta 3 / 3.5 / 4 (sweeps) | 102(6) / 254(10) / 663(35) | References not",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "254",
+   "context": "d-mode time, 76 tiles, beta 3 / 3.5 / 4 (sweeps) | 102(6) / 254(10) / 663(35) | References note 19: 95 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "663",
+   "context": "e, 76 tiles, beta 3 / 3.5 / 4 (sweeps) | 102(6) / 254(10) / 663(35) | References note 19: 95 / 241 / 74",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "241",
+   "context": "ps) | 102(6) / 254(10) / 663(35) | References note 19: 95 / 241 / 744 | | best holding beta, 76 to 3,57",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "744",
+   "context": "102(6) / 254(10) / 663(35) | References note 19: 95 / 241 / 744 | | best holding beta, 76 to 3,571 tile",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": "rences note 19: 95 / 241 / 744 | | best holding beta, 76 to 3,571 tiles | 3, 3, 3.5 to 4, 3.5, 4 | pilot ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3.5",
+   "context": " 241 / 744 | | best holding beta, 76 to 3,571 tiles | 3, 3, 3.5 to 4, 3.5, 4 | pilot choice within 1.17",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3.5",
+   "context": " | | best holding beta, 76 to 3,571 tiles | 3, 3, 3.5 to 4, 3.5, 4 | pilot choice within 1.17 of best |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.17",
+   "context": " 3,571 tiles | 3, 3, 3.5 to 4, 3.5, 4 | pilot choice within 1.17 of best | | published schedule, 22,000 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "22,000",
+   "context": " | pilot choice within 1.17 of best | | published schedule, 22,000 sweeps per step: reach energy 2 | 100/1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "100",
+   "context": "shed schedule, 22,000 sweeps per step: reach energy 2 | 100/100, 100/100, 24/24 | Tang and Jari\u0107: \"alwa",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "100",
+   "context": "dule, 22,000 sweeps per step: reach energy 2 | 100/100, 100/100, 24/24 | Tang and Jari\u0107: \"always obtain",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": "ang and Jari\u0107: \"always obtained\" | | width of healed cells, 1,364 tiles | 0.83528(3) | M5 W0: 0.83531(8) ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.83528",
+   "context": " \"always obtained\" | | width of healed cells, 1,364 tiles | 0.83528(3) | M5 W0: 0.83531(8) |  ## 1. Physics",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.83531",
+   "context": " | width of healed cells, 1,364 tiles | 0.83528(3) | M5 W0: 0.83531(8) |  ## 1. Physics  1. **Zero temperat",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3.5",
+   "context": "he same order with the same growth,    exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "152",
+   "context": "me order with the same growth,    exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of l",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "254",
+   "context": "e same growth,    exp(2 beta) (at beta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8).",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.87",
+   "context": "eta 3.5: 152(38) against 254(10) sweeps): slope of ln(time) 1.87(8). The Independent    review's equilib",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "98.4",
+   "context": "dependent    review's equilibrium values confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95",
+   "auto": null
+  },
+  {
+   "milestone": "m6",
+   "token": "3.8",
+   "context": "dent    review's equilibrium values confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;   ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "253",
+   "context": "  review's equilibrium values confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;    1.87 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "688",
+   "context": "'s equilibrium values confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;    1.87 against ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.95",
+   "context": " confirm the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;    1.87 against 2 is within the spread",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.87",
+   "context": "the times: 98.4(3.8), 253(3), 688(7) sweeps, slope 1.95;    1.87 against 2 is within the spread between ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.38",
+   "context": "Tang and Jari\u0107's    Eq. 6.11 has the leading term (2 beta - 1.38) exp(-2 beta) per tile, so the factor i",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "200",
+   "context": "   exp(-excess/2) on every cell). Too hot never heals: 0 of 200 on 1,364 tiles at    beta 2.5. 5. **Slo",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": "-excess/2) on every cell). Too hot never heals: 0 of 200 on 1,364 tiles at    beta 2.5. 5. **Slow cooling",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "2.5",
+   "context": "l). Too hot never heals: 0 of 200 on 1,364 tiles at    beta 2.5. 5. **Slow cooling heals; the kind of s",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": " on,    97% or more heal on every size (linear in T: 91% on 1,364 tiles at N sweeps). Weighting the speci",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "t peak or the cold end makes no    measurable difference at 400 runs each. 6. **Healing has no memory.*",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.15",
+   "context": "ll heals as fast as a hot start (rank test,    smallest p = 0.15). Less damage and smaller damaged regio",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,364",
+   "context": "    width equals M5's W0 under three protocols; about 10 of 1,364 vertices stay outside the    window. Ev",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "144",
+   "context": " run ends in one of the two sets, sizes (F - 1)^2 = 16, 49, 144,    400, 1,089, 2,916. 8. **The traps b",
+   "auto": "JSON number 1.445 x100"
+  },
+  {
+   "milestone": "m6",
+   "token": "400",
+   "context": "s in one of the two sets, sizes (F - 1)^2 = 16, 49, 144,    400, 1,089, 2,916. 8. **The traps belong to",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,089",
+   "context": "one of the two sets, sizes (F - 1)^2 = 16, 49, 144,    400, 1,089, 2,916. 8. **The traps belong to the en",
+   "auto": null
+  },
+  {
+   "milestone": "m6",
+   "token": "2,916",
+   "context": "the two sets, sizes (F - 1)^2 = 16, 49, 144,    400, 1,089, 2,916. 8. **The traps belong to the energy, n",
+   "auto": null
+  },
+  {
+   "milestone": "m6",
+   "token": "1.4",
+   "context": " rule**: heat bath gives the same    stuck shares and times 1.4 to 1.8 times longer.  ## 2. Computation",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.8",
+   "context": ": heat bath gives the same    stuck shares and times 1.4 to 1.8 times longer.  ## 2. Computation  1. Th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "4,030",
+   "context": " at    a time. 3. Runs are fixed by their seed. By accident 4,030 production runs were made twice by two ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "200",
+   "context": "t test). The plateau listings rest on it. 5. Hot start: max(200, N) sweeps at beta = 0 from the ideal c",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "199",
+   "context": "  1. \"Traps of depth 2\" is shown on 76 tiles completely, on 199 for 87 of 89 runs, on 521 for    19 of ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "521",
+   "context": " shown on 76 tiles completely, on 199 for 87 of 89 runs, on 521 for    19 of 40. Depth was computed on ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": ", not by listing. 2. \"Stuck share rises with size\" holds to 3,571 tiles; whether it tends to one is open.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.08",
+   "context": "iles; whether it tends to one is open. 3. Exponents (time N^1.08, moves N^1.61, healing N^1.23) are desc",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.61",
+   "context": "it tends to one is open. 3. Exponents (time N^1.08, moves N^1.61, healing N^1.23) are descriptions over ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.23",
+   "context": "is open. 3. Exponents (time N^1.08, moves N^1.61, healing N^1.23) are descriptions over five sizes.    T",
+   "auto": "JSON number 0.012279151506371707 x100"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.83",
+   "context": "i-square, and the move count's local exponent falls    from 1.83 to 1.54. No claim about the conjecture ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.54",
+   "context": ", and the move count's local exponent falls    from 1.83 to 1.54. No claim about the conjecture of Bodin",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "5.1",
+   "context": "es; it says only    that neither rule matters much here. 5. 5.1 and 5.2 show that the published schedul",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "5.2",
+   "context": "ays only    that neither rule matters much here. 5. 5.1 and 5.2 show that the published schedule *reach",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": "the published schedule *reaches* energy 2. At beta = 4 a    3,571-tile cell stands at energy 2 only 4% of",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "521",
+   "context": "f the time. 6. **Was open, now closed:** healed quenches on 521 tiles end in the two sets    98 / 138 (",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "138",
+   "context": "** healed quenches on 521 tiles end in the two sets    98 / 138 (p = 0.011, passes the committed bound)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.011",
+   "context": " quenches on 521 tiles end in the two sets    98 / 138 (p = 0.011, passes the committed bound). With 2,40",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "2,400",
+   "context": "s    98 / 138 (p = 0.011, passes the committed bound). With 2,400 more runs from both start    images the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "716",
+   "context": "e runs from both start    images the sets are even overall (716 / 735), but runs end in the image *oppo",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "735",
+   "context": " from both start    images the sets are even overall (716 / 735), but runs end in the image *opposite* ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "906",
+   "context": "ut runs end in the image *opposite* to    the one scrambled 906 times against 781 (three standard error",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "781",
+   "context": " image *opposite* to    the one scrambled 906 times against 781 (three standard errors, counted after t",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3.9",
+   "context": " the odd quantities after N/4 sweeps at    beta = 0. Record 3.9 item 5. **Closed as chance** by the Ref",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "10,000",
+   "context": "as chance** by the References cross-check (note    20, C1): 10,000 new quenches give 3,163 same against 3,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,163",
+   "context": "nces cross-check (note    20, C1): 10,000 new quenches give 3,163 same against 3,032 opposite, and by the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,032",
+   "context": "ote    20, C1): 10,000 new quenches give 3,163 same against 3,032 opposite, and by the Independent    rev",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "12,000",
+   "context": "e against 3,032 opposite, and by the Independent    review (12,000 more: 1,881 against 1,875); References'",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,881",
+   "context": "32 opposite, and by the Independent    review (12,000 more: 1,881 against 1,875); References' and M6's ru",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1,875",
+   "context": "nd by the Independent    review (12,000 more: 1,881 against 1,875); References' and M6's runs together   ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,944",
+   "context": "1,881 against 1,875); References' and M6's runs together    3,944 against 3,938.  ## 4. Method  1. Resear",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,938",
+   "context": "1,875); References' and M6's runs together    3,944 against 3,938.  ## 4. Method  1. Research step before",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "4540",
+   "context": " Research step before the build: Tang and Jari\u0107 pp. 4539 to 4540 and Bodini, Fernique and    Regnault re",
+   "auto": null
+  },
+  {
+   "milestone": "m6",
+   "token": "4.1",
+   "context": "ds came before the commit; it    informed the thresholds of 4.1 (lowered from 0.95 / 0.90 to 0.90 / 0.8",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.95",
+   "context": " commit; it    informed the thresholds of 4.1 (lowered from 0.95 / 0.90 to 0.90 / 0.85; production    pa",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.90",
+   "context": "; it    informed the thresholds of 4.1 (lowered from 0.95 / 0.90 to 0.90 / 0.85; production    passes th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.90",
+   "context": "informed the thresholds of 4.1 (lowered from 0.95 / 0.90 to 0.90 / 0.85; production    passes the first ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "0.85",
+   "context": "d the thresholds of 4.1 (lowered from 0.95 / 0.90 to 0.90 / 0.85; production    passes the first ones to",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "8.1",
+   "context": "ro-temperature references are averages over lowest tilings (8.1);    the constant from a paper was test",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "8.2",
+   "context": " odd indicator recorded from both half-turn images (part 2, 8.2); odd-mode times    remeasured before u",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "1.3",
+   "context": " use (part 2); stuck quenches decided by free-flip closure (1.3); time    in attempts with preset tempe",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m6",
+   "token": "3,571",
+   "context": "d for M7); fixed outlines, pores, pins (M7); cells    above 3,571 tiles. ",
+   "auto": "verbatim in a log"
+  }
+ ],
+ "B": [
+  {
+   "milestone": "m1",
+   "token": "3.13",
+   "context": "lt (10 December 2026)  Environment: Linux container, Python 3.13.18, numpy 2.5.5. Branch `claude/project",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "2.5",
+   "context": " 2026)  Environment: Linux container, Python 3.13.18, numpy 2.5.5. Branch `claude/project-thread-82reqd",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "4,406",
+   "context": " exactly; corners within a stated tolerance | **Pass.** All 4,406 tiles: labels, strips, metadata and eve",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "3,000",
+   "context": "give identical tilings as sets of integer faces | **Pass.** 3,000 flips chosen at random among the cluste",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "2,142",
+   "context": " flip; the two lists of flippable places compared 12 times (2,142 at the start, 1,421 at the end); larges",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "1,421",
+   "context": " of flippable places compared 12 times (2,142 at the start, 1,421 at the end); largest corner difference ",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "199",
+   "context": "e reference and on every flippable vertex of the 29, 76 and 199 cells | unit tests | | Tile counts by t",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "60,000",
+   "context": "rea, outline edges, vertex and edge numbers unchanged after 60,000 picks (reference) and 30,000 (76 cell);",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "30,000",
+   "context": "d edge numbers unchanged after 60,000 picks (reference) and 30,000 (76 cell); angle sum 360 degrees at eve",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "360",
+   "context": "er 60,000 picks (reference) and 30,000 (76 cell); angle sum 360 degrees at every closed vertex | unit t",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "1,000",
+   "context": "60 degrees at every closed vertex | unit tests | | At least 1,000 times faster per real flip proposal tha",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "6,500",
+   "context": "inst geometry, measured in one script on one machine: about 6,500 times (old `apply_flip` without energy ",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "135",
+   "context": "machine: about 6,500 times (old `apply_flip` without energy 135 ms, new flip 21 microseconds; the compa",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "2,100",
+   "context": "e comparison run, timed call by call under load, gave about 2,100). Second line, not like for like: again",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "0.54",
+   "context": "ne, not like for like: against the old run with its energy (0.54 to 0.64 s recorded on 9 December) 22,00",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "0.64",
+   "context": "like for like: against the old run with its energy (0.54 to 0.64 s recorded on 9 December) 22,000 to 31,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "22,000",
+   "context": "run with its energy (0.54 to 0.64 s recorded on 9 December) 22,000 to 31,000 times | `benchmark.log`, `com",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "31,000",
+   "context": "ts energy (0.54 to 0.64 s recorded on 9 December) 22,000 to 31,000 times | `benchmark.log`, `compare_with_",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "20,000",
+   "context": "nd the random-generator state | **Pass.** A run saved after 20,000 picks and reloaded continues to the sam",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "199",
+   "context": "he uninterrupted run | unit tests | | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "521",
+   "context": "interrupted run | unit tests | | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two u",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "1,364",
+   "context": "rupted run | unit tests | | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two unavoida",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "3,571",
+   "context": " | unit tests | | Periodic cells of 76, 199, 521, 1,364 and 3,571 tiles, each with two unavoidable revers",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "4,000",
+   "context": "n the middle | **Pass.** Also the 11 and 29 cells. The same 4,000 picks on six copies with the seam moved",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "80,000",
+   "context": "cember. It now holds without exception on scrambled states (80,000 picks, every three-fold    vertex class",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "3,000",
+   "context": "e four index levels: 87 vertices had index 0 or 5 after the 3,000 random    flips. The new core refuses t",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "199",
+   "context": "fts, one tile belongs to no hexagon in the cells of 29, 76, 199 and 521 tiles.    Other shifts give 0, ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "521",
+   "context": " tile belongs to no hexagon in the cells of 29, 76, 199 and 521 tiles.    Other shifts give 0, 1 or 2 s",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "199",
+   "context": " of the model choice step (energy at beta = 1 on the 76 and 199 cells). The cells and the   flip are re",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "1,063",
+   "context": "k.md`), with the cells rebuilt by an independent script and 1,063 random shift sets. Corrections folded i",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "3,000",
+   "context": "teger faces | Met. `scripts/m1/compare_with_old_engine.py`, 3,000 flips. | | 7 | Periodic cells and seam ",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "256",
+   "context": "dex rule were stored; `json_io.provenance` adds commit, SHA-256 of inputs, seeds and model name. `test_",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "400",
+   "context": "ffset_is_not_guessed`: tiles 1, 0, 5 alone and a cut-out of 400 tiles keep the indices they have in the",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "3.6",
+   "context": " three-tile fan open). Argument added to the research note, 3.6. | | D1, D2 | Public calls reduce their",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "500",
+   "context": "e saved. `test_saved_state_carries_its_conventions`. |  The 500-flip comparison with the old engine was",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m1",
+   "token": "3,000",
+   "context": "identical (`compare_with_old_engine_after_review.log`). The 3,000-flip run was not repeated.  ## Fixes fr",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "360",
+   "context": "corner without a shared edge were accepted (angle sum below 360 degrees was the only test at an open ve",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "780",
+   "context": "mal pair) and `test_every_pair_of_tiles_at_one_corner` (all 780 pairs at one corner, against a separate",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "180",
+   "context": " reviewer's own script now reports 0 accepted overlaps, was 180 (`overlap_minimal_after_fix.log`). | | ",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "0.05",
+   "context": "g-axis test. It runs in `validate_import` and `full_check` (0.05 s on the reference). Periodic cells are",
+   "auto": null
+  },
+  {
+   "milestone": "m1",
+   "token": "250",
+   "context": " cells). |  The comparison with the old engine was rerun on 250 flips after the F1 change: identical. ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "4,406",
+   "context": "ar-space width predicted by the reading\"  Reference tiling, 4,406 tiles, fixed outline:  | Measure | Valu",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "8,637",
+   "context": "- | --- | | Violations (single, double, mixed) | 0, 0, 0 on 8,637 shared edges | 0 | | Index values | 4 (",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.142",
+   "context": "0, 0 on 8,637 shared edges | 0 | | Index values | 4 (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas",
+   "auto": "JSON number 0.0014191767759486069 x100"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.362",
+   "context": " 8,637 shared edges | 0 | | Index values | 4 (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.363",
+   "context": "shared edges | 0 | | Index values | 4 (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.134",
+   "context": "edges | 0 | | Index values | 4 (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.138",
+   "context": " (shares 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0.362, 0.138 | | Strain, plane ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.362",
+   "context": "s 0.142, 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0.362, 0.138 | | Strain, plane fit | n",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.362",
+   "context": ", 0.362, 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0.362, 0.138 | | Strain, plane fit | norm 0.0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.138",
+   "context": ", 0.363, 0.134) | 4; window areas give 0.138, 0.362, 0.362, 0.138 | | Strain, plane fit | norm 0.00013 | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.00013",
+   "context": "ive 0.138, 0.362, 0.362, 0.138 | | Strain, plane fit | norm 0.00013 | 0; a patch of 60 edges with h bounded",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1.6",
+   "context": "t | norm 0.00013 | 0; a patch of 60 edges with h bounded by 1.6 cannot show less than about 1e-4 | | St",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.010",
+   "context": "t show less than about 1e-4 | | Strain, tile average | norm 0.010 | 0 up to the rim (77 rim tiles of 4,40",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "4,406",
+   "context": "ile average | norm 0.010 | 0 up to the rim (77 rim tiles of 4,406) | | Width W2 | 0.8322 | 0.8354 for uni",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8322",
+   "context": "10 | 0 up to the rim (77 rim tiles of 4,406) | | Width W2 | 0.8322 | 0.8354 for uniformly filled windows |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8354",
+   "context": " to the rim (77 rim tiles of 4,406) | | Width W2 | 0.8322 | 0.8354 for uniformly filled windows | | Vertic",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.009",
+   "context": " window | 0 (stored shifts), 0 (mean), 0 (minimax); excess -0.009 | 0; 629 without the shifts | | Foreign",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "629",
+   "context": " (stored shifts), 0 (mean), 0 (minimax); excess -0.009 | 0; 629 without the shifts | | Foreign stars | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "4,232",
+   "context": "-0.009 | 0; 629 without the shifts | | Foreign stars | 0 of 4,232 closed vertices; eight rings | 0; eight",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.148",
+   "context": " closed vertices; eight rings | 0; eight | | Peak heights | 0.148, 0.216, 0.578, 0.815 | window transform",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.216",
+   "context": " vertices; eight rings | 0; eight | | Peak heights | 0.148, 0.216, 0.578, 0.815 | window transform 0.146,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.578",
+   "context": "es; eight rings | 0; eight | | Peak heights | 0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.815",
+   "context": "ht rings | 0; eight | | Peak heights | 0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.146",
+   "context": "eak heights | 0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0",
+   "auto": "JSON number 0.0014629282437427932 x100"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.214",
+   "context": "ghts | 0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0.091 by",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.577",
+   "context": "0.148, 0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0.091 by 0.091 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.814",
+   "context": "0.216, 0.578, 0.815 | window transform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0.091 by 0.091 | patch",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.091",
+   "context": "indow transform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0.091 by 0.091 | patch size: 0.093 | | C clus",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.091",
+   "context": "nsform 0.146, 0.214, 0.577, 0.814 | | Peak width | 0.091 by 0.091 | patch size: 0.093 | | C clusters | 93",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.093",
+   "context": " 0.577, 0.814 | | Peak width | 0.091 by 0.091 | patch size: 0.093 | | C clusters | 938 for 995 J vertices",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "938",
+   "context": "width | 0.091 by 0.091 | patch size: 0.093 | | C clusters | 938 for 995 J vertices, ratio 0.902 | at mo",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "995",
+   "context": "0.091 by 0.091 | patch size: 0.093 | | C clusters | 938 for 995 J vertices, ratio 0.902 | at most 1; th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.902",
+   "context": " size: 0.093 | | C clusters | 938 for 995 J vertices, ratio 0.902 | at most 1; the rim cuts 57 |  ## 2. \"",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.7422",
+   "context": " --- | --- | --- | --- | --- | --- | --- | --- | | 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0 (",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8499",
+   "context": "- | --- | --- | --- | --- | --- | --- | | 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0 (was 0.38,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.221",
+   "context": "--- | --- | --- | | 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0 (was 0.38, see Corrections 4) |",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.38",
+   "context": " 11 | 2 | 0.7422 | 0.8499 | 0 / 0 / 0 | -0.221 | 3 | 0 (was 0.38, see Corrections 4) | | 29 | 2 | 0.8179",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8179",
+   "context": "| -0.221 | 3 | 0 (was 0.38, see Corrections 4) | | 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.5",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8376",
+   "context": "| 3 | 0 (was 0.38, see Corrections 4) | | 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 | | 76 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.038",
+   "context": " Corrections 4) | | 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 | | 76 | 2 | 0.8226 | 0.8357",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.58",
+   "context": " 4) | | 29 | 2 | 0.8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 | | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8226",
+   "context": ".8179 | 0.8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 | | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.7",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8357",
+   "context": ".8376 | 0 / 0 / 1 | -0.038 | 4 | 0.58 | | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.018",
+   "context": ".038 | 4 | 0.58 | | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.835",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.78",
+   "context": ".58 | | 76 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 /",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": "6 | 2 | 0.8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8334",
+   "context": "8226 | 0.8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.9",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8355",
+   "context": "8357 | 0 / 0 / 1 | -0.018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.011",
+   "context": "018 | 4 | 0.78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.835",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.92",
+   "context": "78 | | 199 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 /",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "521",
+   "context": "9 | 2 | 0.8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8333",
+   "context": "8334 | 0.8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8354",
+   "context": "8355 | 0 / 0 / 4 | -0.011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0015",
+   "context": "011 | 4 | 0.92 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.97",
+   "context": "2 | | 521 | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": " | 2 | 0.8333 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8348",
+   "context": "3 | 0.8354 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8354",
+   "context": "4 | 0 / 0 / 1 | -0.0015 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0033",
+   "context": "5 | 4 | 0.97 | | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.994",
+   "context": "| | 1,364 | 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "3,571",
+   "context": "| 2 | 0.8348 | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0",
+   "auto": "JSON number 3571.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8354",
+   "context": " | 0.8354 | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0.0011 | 4 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.8354",
+   "context": " | 0 / 0 / 5 | -0.0033 | 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0.0011 | 4 | 0.996 |  T",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0011",
+   "context": "| 4 | 0.994 | | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0.0011 | 4 | 0.996 |  The lowest states are a ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.996",
+   "context": " | 3,571 | 2 | 0.8354 | 0.8354 | 0 / 0 / 14 | -0.0011 | 4 | 0.996 |  The lowest states are a set, so the ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "200",
+   "context": " states are a set, so the reference values are ranges. Over 200 shift sets of the 76-tile cell: violati",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.820",
+   "context": "200 shift sets of the 76-tile cell: violations 2 always; W2 0.820 to 0.837; excess -0.059 to -0.006; outs",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.837",
+   "context": " sets of the 76-tile cell: violations 2 always; W2 0.820 to 0.837; excess -0.059 to -0.006; outside at th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.059",
+   "context": "-tile cell: violations 2 always; W2 0.820 to 0.837; excess -0.059 to -0.006; outside at the mean 0 to 3 v",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.006",
+   "context": ": violations 2 always; W2 0.820 to 0.837; excess -0.059 to -0.006; outside at the mean 0 to 3 vertices; f",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.67",
+   "context": " vertices; foreign stars 3 to 4; hexagons 38 to 41; C ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.89",
+   "context": "s; foreign stars 3 to 4; hexagons 38 to 41; C ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.589.  Al",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.569",
+   "context": "hexagons 38 to 41; C ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.589.  All 13,888 tilings of the 29",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.589",
+   "context": "38 to 41; C ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.589.  All 13,888 tilings of the 29-tile cel",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "13,888",
+   "context": "ratio 0.67 to 0.89; peak (2,1,-1,-2,0) 0.569 to 0.589.  All 13,888 tilings of the 29-tile cell (listed her",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.816",
+   "context": "- | --- | --- | --- | --- | --- | --- | | 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.13",
+   "context": "| --- | --- | --- | --- | --- | | 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "3.63",
+   "context": " --- | --- | --- | --- | | 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 |",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.586",
+   "context": "--- | --- | --- | | 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "356",
+   "context": "- | | 2 | 32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "184",
+   "context": "32 | 24 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.853",
+   "context": "4 | 4 | 0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.26",
+   "context": "0.816 | 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 ",
+   "auto": "JSON number 0.25678717009810886"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.66",
+   "context": " 0.13 | 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.571",
+   "context": " 3.63 | 0.586 | | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 ",
+   "auto": "JSON number 0.005713893013667234 x100"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,478",
+   "context": "| | 4 | 356 | 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "458",
+   "context": "| 0 | 184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.897",
+   "context": "184 | 0.853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.37",
+   "context": "853 | 0.26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.67",
+   "context": ".26 | 1.66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.553",
+   "context": ".66 | 0.571 | | 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,038",
+   "context": "| 6 | 1,478 | 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "480",
+   "context": "| 0 | 458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.951",
+   "context": "458 | 0.897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.45",
+   "context": "897 | 0.37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.28",
+   "context": ".37 | 0.67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.01",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.534",
+   "context": ".67 | 0.553 | | 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,706",
+   "context": " 8 | 3,038 | 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "142",
+   "context": " 0 | 480 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.016",
+   "context": "80 | 0.951 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.52",
+   "context": "51 | 0.45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.13",
+   "context": "45 | 0.28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.513",
+   "context": "28 | 0.534 | | 10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "2,916",
+   "context": "10 | 3,706 | 0 | 142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1.094",
+   "context": "142 | 1.016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.57",
+   "context": "016 | 0.52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.02",
+   "context": ".52 | 0.13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.489",
+   "context": ".13 | 0.513 | | 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,626",
+   "context": " 12 | 2,916 | 0 | 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1.187",
+   "context": "| 20 | 1.094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.61",
+   "context": ".094 | 0.57 | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.30",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.458",
+   "context": " | 0.02 | 0.489 | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "618",
+   "context": " | | 14 | 1,626 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.302",
+   "context": "6 | 0 | 0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.64",
+   "context": "0 | 1.187 | 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.38",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.410",
+   "context": " 0.61 | 0 | 0.458 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "110",
+   "context": "58 | | 16 | 618 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.384",
+   "context": "8 | 0 | 0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.66",
+   "context": "0 | 1.302 | 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 | 1.458 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.373",
+   "context": " 0.64 | 0 | 0.410 | | 18 | 110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 | 1.458 | 0.71 | 0 |",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1.458",
+   "context": "110 | 0 | 0 | 1.384 | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 | 1.458 | 0.71 | 0 | 0.355 |  Every reference-f",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.71",
+   "context": "| 0 | 1.384 | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 | 1.458 | 0.71 | 0 | 0.355 |  Every reference-free mea",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.355",
+   "context": " | 0.66 | 0 | 0.373 | | 20 | 8 | 0 | 0 | 1.458 | 0.71 | 0 | 0.355 |  Every reference-free measure is mono",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.036562",
+   "context": " W2 with equal weights (infinite temperature) on this cell: 1.036562, a fixture for M4.  ## 3. \"A scrambled ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "100",
+   "context": "he index spread where the four-level rule is switched off\"  100 sweeps with every allowed flip accepted",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "300",
+   "context": "switched off\"  100 sweeps with every allowed flip accepted (300 on the cells):  | Measure | Reference, ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": "rence, perfect | Reference, rule on | Reference, rule off | 1,364 cell, lowest | 1,364 cell, hot | | --- ",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": "rence, rule on | Reference, rule off | 1,364 cell, lowest | 1,364 cell, hot | | --- | --- | --- | --- | -",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,564",
+   "context": "--- | --- | --- | --- | --- | | Reversed single pairs | 0 | 1,564 | 1,136 (+3,476 edges without decoratio",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1,136",
+   "context": "- | --- | --- | --- | | Reversed single pairs | 0 | 1,564 | 1,136 (+3,476 edges without decoration) | 2 |",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "3,476",
+   "context": "| --- | --- | | Reversed single pairs | 0 | 1,564 | 1,136 (+3,476 edges without decoration) | 2 | 534 | |",
+   "auto": "JSON number 3476.2538730570454"
+  },
+  {
+   "milestone": "m2",
+   "token": "534",
+   "context": "| 0 | 1,564 | 1,136 (+3,476 edges without decoration) | 2 | 534 | | Index values | 4 | 4 | 10 (462 vert",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "462",
+   "context": "ithout decoration) | 2 | 534 | | Index values | 4 | 4 | 10 (462 vertices outside 1..4) | 4 | 4 | | W2 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.832",
+   "context": "s | 4 | 4 | 10 (462 vertices outside 1..4) | 4 | 4 | | W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 | | Out",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.557",
+   "context": "4 | 10 (462 vertices outside 1..4) | 4 | 4 | | W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 | | Outside the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.605",
+   "context": "462 vertices outside 1..4) | 4 | 4 | | W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 | | Outside the window ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.835",
+   "context": "ices outside 1..4) | 4 | 4 | | W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 | | Outside the window (mean) |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.900",
+   "context": "side 1..4) | 4 | 4 | | W2 | 0.832 | 1.557 | 1.605 | 0.835 | 1.900 | | Outside the window (mean) | 0 | 0.3",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.36",
+   "context": "| 1.605 | 0.835 | 1.900 | | Outside the window (mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.47",
+   "context": " | 0.835 | 1.900 | | Outside the window (mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess | -0.0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.004",
+   "context": "5 | 1.900 | | Outside the window (mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess | -0.009 | 1.8",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.45",
+   "context": "0 | | Outside the window (mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess | -0.009 | 1.89 | 2.0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.009",
+   "context": "mean) | 0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Forei",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.89",
+   "context": "0 | 0.36 | 0.47 | 0.004 | 0.45 | | Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Foreign star",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "2.05",
+   "context": "6 | 0.47 | 0.004 | 0.45 | | Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Foreign stars | 0 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.003",
+   "context": " | 0.004 | 0.45 | | Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.81",
+   "context": " | 0.45 | | Window excess | -0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0.78 | 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.51",
+   "context": "0.009 | 1.89 | 2.05 | -0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable sha",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.78",
+   "context": " 1.89 | 2.05 | -0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable share | 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.003",
+   "context": " 2.05 | -0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable share | 0.493 | 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.54",
+   "context": "-0.003 | 1.81 | | Foreign stars | 0 | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable share | 0.493 | 0.308 | 0",
+   "auto": "JSON number 0.5442826958302394"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.493",
+   "context": "tars | 0 | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 | | Pea",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.308",
+   "context": " | 0.51 | 0.78 | 0.003 | 0.54 | | Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.302",
+   "context": "| 0.78 | 0.003 | 0.54 | | Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.528",
+   "context": " 0.003 | 0.54 | | Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.308",
+   "context": " 0.54 | | Flippable share | 0.493 | 0.308 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.578",
+   "context": "93 | 0.308 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C r",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.374",
+   "context": "08 | 0.302 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.363",
+   "context": "02 | 0.528 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.576",
+   "context": "28 | 0.308 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.289",
+   "context": "08 | | Peak (2,1,-1,-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.902",
+   "context": "-2,0) | 0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |  The ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.017",
+   "context": "0.578 | 0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |  The index sp",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.006",
+   "context": "0.374 | 0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |  The index spread mov",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.994",
+   "context": "0.363 | 0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |  The index spread moves only ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.009",
+   "context": "0.576 | 0.289 | | C ratio | 0.902 | 0.017 | 0.006 | 0.994 | 0.009 |  The index spread moves only with the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.31",
+   "context": "he other rows. The flippable share at infinite temperature, 0.31, is Henley's 0.32 +/- 0.03 for the rand",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.32",
+   "context": " flippable share at infinite temperature, 0.31, is Henley's 0.32 +/- 0.03 for the random tiling (brain-m",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.03",
+   "context": "e share at infinite temperature, 0.31, is Henley's 0.32 +/- 0.03 for the random tiling (brain-map/11, it",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.528",
+   "context": "0.32 +/- 0.03 for the random tiling (brain-map/11, item 7); 0.528 is the ideal value tau^-2 + tau^-4.  ##",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "20,000",
+   "context": "ons 8) | | --- | --- | --- | --- | --- | --- | --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | ",
+   "auto": "JSON number 20000.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.2407",
+   "context": "| --- | --- | --- | --- | --- | --- | --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0015",
+   "context": "- | --- | --- | --- | --- | --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.2408",
+   "context": " --- | --- | --- | --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.2407",
+   "context": "- | --- | --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3705",
+   "context": " --- | | 76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3204",
+   "context": "76 | 20,000 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.695",
+   "context": "00 | 1.2407 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.006",
+   "context": "07 +- 0.0015 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": "15 | 1.2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "20,000",
+   "context": ".2408 / 1.2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | ",
+   "auto": "JSON number 20000.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.4397",
+   "context": ".2407 | 0.3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0006",
+   "context": "3705 | 0.3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.4394",
+   "context": "3204 | 0.695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.4400",
+   "context": "695 +- 0.006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3792",
+   "context": "006 | | 199 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3164",
+   "context": "99 | 20,000 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.730",
+   "context": "00 | 1.4397 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.004",
+   "context": "97 +- 0.0006 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "521",
+   "context": "06 | 1.4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "31,260",
+   "context": ".4394 / 1.4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | ",
+   "auto": "JSON number 31260.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.6377",
+   "context": ".4400 | 0.3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0037",
+   "context": "3792 | 0.3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.6401",
+   "context": "3164 | 0.730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.6352",
+   "context": "730 +- 0.004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3817",
+   "context": "004 | | 521 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 8",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3150",
+   "context": "21 | 31,260 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.751",
+   "context": "60 | 1.6377 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +-",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.012",
+   "context": "77 +- 0.0037 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 |",
+   "auto": "JSON number 0.011947434045961871"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": "37 | 1.6401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / ",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "81,840",
+   "context": "401 / 1.6352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | ",
+   "auto": "JSON number 81840.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.8419",
+   "context": "352 | 0.3817 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0043",
+   "context": "17 | 0.3150 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.8387",
+   "context": "50 | 0.751 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.8452",
+   "context": "1 +- 0.012 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3833",
+   "context": "2 | | 1,364 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3144",
+   "context": "64 | 81,840 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.757",
+   "context": "40 | 1.8419 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.012",
+   "context": "19 +- 0.0043 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 ",
+   "auto": "JSON number 0.011947434045961871"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,571",
+   "context": "43 | 1.8387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 /",
+   "auto": "JSON number 3571.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "107,130",
+   "context": "387 / 1.8452 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | ",
+   "auto": "JSON number 107130.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "2.0428",
+   "context": "52 | 0.3833 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0048",
+   "context": "3 | 0.3144 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "2.0321",
+   "context": "4 | 0.757 +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "2.0534",
+   "context": " +- 0.012 | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |  -",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3837",
+   "context": " | | 3,571 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |  - Straight",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3142",
+   "context": "1 | 107,130 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |  - Straight line thr",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.745",
+   "context": "30 | 2.0428 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |  - Straight line through the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.008",
+   "context": "28 +- 0.0048 | 2.0321 / 2.0534 | 0.3837 | 0.3142 | 0.745 +- 0.008 |  - Straight line through the five cel",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2079",
+   "context": "traight line through the five cells, W2 against ln N: slope 0.2079 +- 0.0010, so K = 0.766 +- 0.004   (sta",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0010",
+   "context": "ne through the five cells, W2 against ln N: slope 0.2079 +- 0.0010, so K = 0.766 +- 0.004   (statistical e",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.766",
+   "context": "five cells, W2 against ln N: slope 0.2079 +- 0.0010, so K = 0.766 +- 0.004   (statistical error only). Th",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.004",
+   "context": "s, W2 against ln N: slope 0.2079 +- 0.0010, so K = 0.766 +- 0.004   (statistical error only). Through the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2105",
+   "context": "istical error only). Through the three largest cells: slope 0.2105, K = 0.756. - Published for this ensemb",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.756",
+   "context": "r only). Through the three largest cells: slope 0.2105, K = 0.756. - Published for this ensemble: K = 0.7",
+   "auto": "JSON number 0.7556167761214468"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.740",
+   "context": "slope 0.2105, K = 0.756. - Published for this ensemble: K = 0.740 +- 0.032 (Tang and Jaric, Table I), slo",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.032",
+   "context": "105, K = 0.756. - Published for this ensemble: K = 0.740 +- 0.032 (Tang and Jaric, Table I), slope 0.2151",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2151",
+   "context": "semble: K = 0.740 +- 0.032 (Tang and Jaric, Table I), slope 0.2151 (0.206 to 0.225). Both   routes of M2, ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.206",
+   "context": "K = 0.740 +- 0.032 (Tang and Jaric, Table I), slope 0.2151 (0.206 to 0.225). Both   routes of M2, the siz",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.225",
+   "context": " +- 0.032 (Tang and Jaric, Table I), slope 0.2151 (0.206 to 0.225). Both   routes of M2, the size law and",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3837",
+   "context": "ished error bar. - Energy per tile at infinite temperature: 0.3837 on 3,571 tiles. Tang and Jaric's Eq. 6.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,571",
+   "context": "r bar. - Energy per tile at infinite temperature: 0.3837 on 3,571 tiles. Tang and Jaric's Eq. 6.12 gives ",
+   "auto": "JSON number 3571.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3841",
+   "context": "ure: 0.3837 on 3,571 tiles. Tang and Jaric's Eq. 6.12 gives 0.3841 for   the infinite system at beta = 0. ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3705",
+   "context": "e system at beta = 0. The values rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837). - The",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3792",
+   "context": " at beta = 0. The values rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837). - The two hal",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3817",
+   "context": " = 0. The values rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837). - The two halves of e",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3833",
+   "context": "e values rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837). - The two halves of each run ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.3837",
+   "context": " rise with size towards it (0.3705, 0.3792, 0.3817, 0.3833, 0.3837). - The two halves of each run agree wi",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": " - The two halves of each run agree within the errors up to 1,364 tiles. On 3,571 tiles the second half i",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,571",
+   "context": "s of each run agree within the errors up to 1,364 tiles. On 3,571 tiles the second half is   higher by 0.",
+   "auto": "JSON number 3571.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.02",
+   "context": " 1,364 tiles. On 3,571 tiles the second half is   higher by 0.02, about three standard errors: that run ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": " raise the slope a little. Without that cell the slope from 199 to 1,364 tiles is 0.2089   (K = 0.762).",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": "the slope a little. Without that cell the slope from 199 to 1,364 tiles is 0.2089   (K = 0.762). This is ",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2089",
+   "context": "tle. Without that cell the slope from 199 to 1,364 tiles is 0.2089   (K = 0.762). This is a check of the m",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.762",
+   "context": "hat cell the slope from 199 to 1,364 tiles is 0.2089   (K = 0.762). This is a check of the measures, not ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0048",
+   "context": "e added 10 Dec 2026 (Master plan thread's check): the error 0.0048 quoted for the 3,571-tile cell is too s",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "3,571",
+   "context": "aster plan thread's check): the error 0.0048 quoted for the 3,571-tile cell is too small. Its two halves ",
+   "auto": "JSON number 3571.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.021",
+   "context": " the 3,571-tile cell is too small. Its two halves differ by 0.021, about four times that error, so the ru",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2106",
+   "context": "5 runs this cell longer. Refit without relying on it: slope 0.2106 +- 0.0031 on the three largest cells, 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0031",
+   "context": "s cell longer. Refit without relying on it: slope 0.2106 +- 0.0031 on the three largest cells, 0.2079 +- 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2079",
+   "context": "g on it: slope 0.2106 +- 0.0031 on the three largest cells, 0.2079 +- 0.0010 on all five; both inside the ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0010",
+   "context": "lope 0.2106 +- 0.0031 on the three largest cells, 0.2079 +- 0.0010 on all five; both inside the published ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.036562",
+   "context": "h inside the published range. - The 29-tile cell gives W2 = 1.036562 exactly (table above); it lies on the s",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1,364",
+   "context": "ed range.  Stiffness against wave vector, three estimators, 1,364-tile cell:  | Wave vector | Modes | Ver",
+   "auto": "JSON number 1364.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.20",
+   "context": "ernel of radius 2 | | --- | --- | --- | --- | --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.729",
+   "context": "dius 2 | | --- | --- | --- | --- | --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.013",
+   "context": "| --- | --- | --- | --- | --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.731",
+   "context": "--- | --- | --- | --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.013",
+   "context": " | --- | --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.749",
+   "context": " --- | | below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.013",
+   "context": "below 0.20 | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.20",
+   "context": " | 2 | 0.729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +-",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.35",
+   "context": ".729 +- 0.013 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.730",
+   "context": "13 | 0.731 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.010",
+   "context": "1 +- 0.013 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.734",
+   "context": "13 | 0.749 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.010",
+   "context": "9 +- 0.013 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.772",
+   "context": "13 | | 0.20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.011",
+   "context": "20 to 0.35 | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.35",
+   "context": " | 2 | 0.730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +-",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.50",
+   "context": ".730 +- 0.010 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 |",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.730",
+   "context": "10 | 0.734 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": "4 +- 0.010 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.741",
+   "context": "10 | 0.772 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": "2 +- 0.011 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.836",
+   "context": "11 | | 0.35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": "35 to 0.50 | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.50",
+   "context": " | 7 | 0.730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.75",
+   "context": ".730 +- 0.002 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.721",
+   "context": "2 | 0.741 +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": " +- 0.002 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.746",
+   "context": "2 | 0.836 +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": " +- 0.002 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.978",
+   "context": "2 | | 0.50 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.003",
+   "context": "0 to 0.75 | 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.75",
+   "context": "| 12 | 0.721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.00",
+   "context": ".721 +- 0.002 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.695",
+   "context": "2 | 0.746 +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.001",
+   "context": " +- 0.002 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.744",
+   "context": "2 | 0.978 +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.001",
+   "context": " +- 0.003 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.263",
+   "context": "3 | | 0.75 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.002",
+   "context": "5 to 1.00 | 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.00",
+   "context": "| 22 | 0.695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.50",
+   "context": ".695 +- 0.001 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.645",
+   "context": "1 | 0.744 +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.001",
+   "context": " +- 0.001 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (5",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.744",
+   "context": "1 | 1.263 +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (54,560 sw",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.001",
+   "context": " +- 0.002 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (54,560 sweeps in e",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "2.064",
+   "context": "2 | | 1.00 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (54,560 sweeps in each of f",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.003",
+   "context": "0 to 1.50 | 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (54,560 sweeps in each of four chain",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "54,560",
+   "context": "| 33 | 0.645 +- 0.001 | 0.744 +- 0.001 | 2.064 +- 0.003 |  (54,560 sweeps in each of four chains, 1,616 sa",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1,616",
+   "context": " | 2.064 +- 0.003 |  (54,560 sweeps in each of four chains, 1,616 samples each; errors from the spread of",
+   "auto": "JSON number 1616.0"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.73",
+   "context": "he chains.)  - The interpolated surface gives one constant, 0.73 to 0.75, at every wave vector up to 1.5",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.75",
+   "context": "s.)  - The interpolated surface gives one constant, 0.73 to 0.75, at every wave vector up to 1.5. Publis",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.5",
+   "context": "ives one constant, 0.73 to 0.75, at every wave vector up to 1.5. Published:   0.740 +- 0.032. - The ver",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.740",
+   "context": " 0.73 to 0.75, at every wave vector up to 1.5. Published:   0.740 +- 0.032. - The vertex sum agrees with ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.032",
+   "context": "0.75, at every wave vector up to 1.5. Published:   0.740 +- 0.032. - The vertex sum agrees with it below ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.5",
+   "context": "ed:   0.740 +- 0.032. - The vertex sum agrees with it below 0.5 and falls beyond, which is what Jeong a",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.5",
+   "context": "t report for the   plain sum (\"recovered for only |p| below 0.5\"). - With their kernel applied and not ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.5",
+   "context": "stimate rises with the wave vector. The flat   result up to 1.5 that they report is reached here by the",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "1.5",
+   "context": "n_spectrum(state, method=\"surface\")`, all modes up to |q| = 1.5, which is 81   modes on this cell again",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.6282",
+   "context": "|e_a + e_(a+1)| = 2 cos 72 = 1/tau: W2 = (5 + 5/tau^2)/11 = 0.6282, mean 0. Five-fold symmetry: strain 0 b",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "6.5",
+   "context": "re: ideal W2 (pentagon moments), strain of a cell (Eqs. 6.4-6.5 of Tang and Jaric against the integers)",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": "_not_change_under_a_shift_of_the_whole_tiling`: a scrambled 199-tile cell moved by (0,0,1,0,-1), not a ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.7236",
+   "context": "ay (test `test_single_arrow_points_to_the_obtuse_end`). 2. \"0.7236 vertices per unit area\" is per area of ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "1.2311",
+   "context": "r area of one thin rhombus; per unit area with edge 1 it is 1.2311. 3. Jeong-Steinhardt 1993 Eq. 14: the p",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.38",
+   "context": " 11 distinct tiles and was counted as one    cluster (ratio 0.38). A cluster now needs 13 different tile",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0006",
+   "context": "rors of the infinite-temperature run (review F5). The error 0.0006 of the 199-tile W2 is about five times ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": "finite-temperature run (review F5). The error 0.0006 of the 199-tile W2 is about five times too    smal",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0057",
+   "context": "hain means; ten independent chains of the review scatter by 0.0057 each, so about 0.0029 for four).    Ref",
+   "auto": "JSON number 0.005713893013667234"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0029",
+   "context": "ndent chains of the review scatter by 0.0057 each, so about 0.0029 for four).    Refit of the five W2 valu",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.2076",
+   "context": "   Refit of the five W2 values with realistic errors: slope 0.2076 +- 0.0012, K = 0.767 +- 0.004. That err",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.0012",
+   "context": "f the five W2 values with realistic errors: slope 0.2076 +- 0.0012, K = 0.767 +- 0.004. That error is    s",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.767",
+   "context": "2 values with realistic errors: slope 0.2076 +- 0.0012, K = 0.767 +- 0.004. That error is    statistical ",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "0.004",
+   "context": "with realistic errors: slope 0.2076 +- 0.0012, K = 0.767 +- 0.004. That error is    statistical only. The",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.73",
+   "context": "ror is    statistical only. The three estimators of M2 span 0.73 to 0.77, and that spread is the honest ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.77",
+   "context": "  statistical only. The three estimators of M2 span 0.73 to 0.77, and that spread is the honest uncertai",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.5",
+   "context": "(review F6) was the vertex sum, which reads low above |q| = 0.5, so    its rise from 0.695 to 0.757 wit",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.695",
+   "context": "x sum, which reads low above |q| = 0.5, so    its rise from 0.695 to 0.757 with cell size is mostly estim",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.757",
+   "context": "ich reads low above |q| = 0.5, so    its rise from 0.695 to 0.757 with cell size is mostly estimator bias",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.744",
+   "context": "tor bias. With the interpolated surface the review    finds 0.744, 0.734 and 0.748 on 76, 199 and 521 til",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.734",
+   "context": "s. With the interpolated surface the review    finds 0.744, 0.734 and 0.748 on 76, 199 and 521 tiles: fla",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "0.748",
+   "context": "e interpolated surface the review    finds 0.744, 0.734 and 0.748 on 76, 199 and 521 tiles: flat. No reru",
+   "auto": null
+  },
+  {
+   "milestone": "m2",
+   "token": "199",
+   "context": "d surface the review    finds 0.744, 0.734 and 0.748 on 76, 199 and 521 tiles: flat. No rerun; M5 uses ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "521",
+   "context": "e the review    finds 0.744, 0.734 and 0.748 on 76, 199 and 521 tiles: flat. No rerun; M5 uses the surf",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m2",
+   "token": "13,888",
+   "context": "e cells made without flips gives exactly the same 20 and    13,888 states, and \"excess < 0 means grid tili",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "8,637",
+   "context": "with a fixed outline has energy 0 | **Met.** 0 bad edges on 8,637 shared edges (350 open). A count cannot",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "350",
+   "context": " has energy 0 | **Met.** 0 bad edges on 8,637 shared edges (350 open). A count cannot go below 0. | log",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "2,258",
+   "context": "gle flip from it raises the energy, exhaustively | **Met.** 2,258 flips: 2,205 cost 2, 53 (one worm edge ",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "2,205",
+   "context": " it raises the energy, exhaustively | **Met.** 2,258 flips: 2,205 cost 2, 53 (one worm edge on the rim) c",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "2,142",
+   "context": "53 (one worm edge on the rim) cost 1. With the file's pins: 2,142, all cost 2. | log 1-2 | | Energy equal",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "10,000",
+   "context": "1-2 | | Energy equals the weighted violation count of M2 on 10,000 random states | **Met.** 11,680 states:",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "11,680",
+   "context": "ed violation count of M2 on 10,000 random states | **Met.** 11,680 states: 9,700 on periodic cells of 11 t",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "9,700",
+   "context": "unt of M2 on 10,000 random states | **Met.** 11,680 states: 9,700 on periodic cells of 11 to 521 tiles, 1",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "521",
+   "context": " | **Met.** 11,680 states: 9,700 on periodic cells of 11 to 521 tiles, 180 with rim and pores, 1,800 wi",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "180",
+   "context": " 11,680 states: 9,700 on periodic cells of 11 to 521 tiles, 180 with rim and pores, 1,800 with stored a",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "1,800",
+   "context": " periodic cells of 11 to 521 tiles, 180 with rim and pores, 1,800 with stored arrows and weights (1, 2.5,",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "2.5",
+   "context": "ith rim and pores, 1,800 with stored arrows and weights (1, 2.5, 0.75). No disagreement. | log 3-4 | | ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "0.75",
+   "context": "im and pores, 1,800 with stored arrows and weights (1, 2.5, 0.75). No disagreement. | log 3-4 | | Arrow-",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "9,880",
+   "context": " from the papers' words) give the same list of bad edges on 9,880 states; 2.2 million shared edges compar",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "2.2",
+   "context": "rs' words) give the same list of bad edges on 9,880 states; 2.2 million shared edges compared on the ce",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "21,277",
+   "context": "f two full recounts for every flip of a test run | **Met.** 21,277 flips on five cells, 596 next to a rim ",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "596",
+   "context": "y flip of a test run | **Met.** 21,277 flips on five cells, 596 next to a rim and a pore, 5,792 with tr",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "5,792",
+   "context": "* 21,277 flips on five cells, 596 next to a rim and a pore, 5,792 with transported arrows and three weigh",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "5,000",
+   "context": "nd a pore, 5,792 with transported arrows and three weights, 5,000 tile turns. 0 wrong. | log 5 | | The no",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "3,571",
+   "context": "ere | **Met with its scope stated.** All seven cells (11 to 3,571 tiles) start at 2; 30 random grid shift",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "13,888",
+   "context": " shown by full listing on the 11- and 29-tile cells (20 and 13,888 states). | log 7-8, listing | | Energy ",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "110,201",
+   "context": "w proven** (research-note.md Section 4, the two-edge rule). 110,201 flips on the seven cells: totals even a",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "116,656",
+   "context": "s (0,0,1,0,1) at the end, running total equal to a recount. 116,656 flips between all states of the 29-tile",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "168",
+   "context": "** `OutsideModel` for a state with one vertex outside 1..4; 168 forbidden flips all cost +infinity; tra",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "705.187278569",
+   "context": "cy energy is callable through the same interface | **Met.** 705.187278569 on the reference (M0 record 705.1872785",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "558",
+   "context": "pen edges cost nothing by default | **Met.** Pores of 15 to 558 tiles cut from the reference: energy 0;",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "1,172",
+   "context": "e tiles passes. 2. It explains the 9 December puzzle of the 1,172 against 730 long-short pairs (`logs/sec",
+   "auto": null
+  },
+  {
+   "milestone": "m3",
+   "token": "730",
+   "context": ". 2. It explains the 9 December puzzle of the 1,172 against 730 long-short pairs (`logs/second_flip_tab",
+   "auto": "verbatim in a log"
+  },
+  {
+   "milestone": "m3",
+   "token": "245",
+   "context": "east 2 states for the free-rim reference, at least 4 with a 245-tile pore, reached    through energy 1 ",
+   "auto": "verbatim in a log"
+  }
+ ],
+ "C": {
+  "m4": [
+   "Part 5 was repeated on other seeds under the amended rules (Section 3a): 48 of 49 lines; every comparison with exact values passes and all 20 runs have a plateau; the failing line is the windowed correlation time on the patch (5% low, an estimator bias), left as failed.",
+   "Part 11, added after the reviews (the law at set attempt numbers across temperature changes), passes: the log reads 96 of 96."
+  ],
+  "m5": [
+   "Exit test: **38 of 40 lines pass as committed; 2 failed and stay failed.**",
+   "With the zero-temperature value (average over all lowest tilings) the same chains agree with Fig.",
+   "* Error-tool calibration (a condition of the plan, not part of the exit test): 6 of 8 lines with the final tool; the M4 line that had failed (windowed time 5% low on the patch) passes.",
+   "The model of M3/M4 on the cells of Tang and Jari\u0107 reproduces their thermodynamics at every temperature where the comparison has power.",
+   "Cause, found by both cross-checks (Independent review; References note 19) and reproduced here (`zero_temperature.py`, record 3.8): the committed estimator subtracts the width of one ideal tiling, where the zero-temperature value is the average over all lowest states (joined by cost-0 flips).",
+   "Where a published number has an error bar of 1% we agree to 1%; we cannot claim more than that against figures."
+  ],
+  "m6": [
+   "Exit test: **41 of 41 lines pass as committed.** Protocol commit `55b1ba2` before production; no amendment after it.",
+   "The conserved net side per ribbon is proved for every periodic cell in the master plan (rev 273; `/mnt/project-files/m6-review-checks/ribbon_sign_check.py`).",
+   "`quick_key` names a tiling up to shifts 14 times faster than M4's `state_key`; the two agree on the 11-, 29- and 76-tile cells (unit test)."
+  ]
+ },
+ "D": {
+  "src/annealing/runner.py": {
+   "missing": 2,
+   "statements": 87,
+   "functions": {
+    "disc_zone:39": {
+     "missing": 1,
+     "lines": 21
+    },
+    "anneal:82": {
+     "missing": 1,
+     "lines": 60
+    }
+   }
+  },
+  "src/annealing/schedules.py": {
+   "missing": 8,
+   "statements": 69,
+   "functions": {
+    "describe:60": {
+     "missing": 3,
+     "lines": 5
+    },
+    "b:61": {
+     "missing": 2,
+     "lines": 2
+    },
+    "_split:67": {
+     "missing": 1,
+     "lines": 7
+    },
+    "linear_beta:92": {
+     "missing": 1,
+     "lines": 6
+    },
+    "linear_temperature:100": {
+     "missing": 1,
+     "lines": 6
+    },
+    "geometric_temperature:108": {
+     "missing": 1,
+     "lines": 8
+    },
+    "damage:130": {
+     "missing": 1,
+     "lines": 7
+    }
+   }
+  },
+  "src/annealing/survival.py": {
+   "missing": 2,
+   "statements": 54,
+   "functions": {
+    "wilson:23": {
+     "missing": 1,
+     "lines": 9
+    },
+    "mean_with_error:81": {
+     "missing": 1,
+     "lines": 6
+    }
+   }
+  },
+  "src/energy/combinatorial_classifier.py": {
+   "missing": 15,
+   "statements": 135,
+   "functions": {
+    "_get_immediate_neighbors:65": {
+     "missing": 4,
+     "lines": 32
+    },
+    "_sort_neighbors_by_angle:111": {
+     "missing": 1,
+     "lines": 20
+    },
+    "_compute_relative_angles:132": {
+     "missing": 1,
+     "lines": 19
+    },
+    "_check_impossible_configuration:166": {
+     "missing": 5,
+     "lines": 18
+    },
+    "_assess_coordination_quality:201": {
+     "missing": 4,
+     "lines": 20
+    }
+   }
+  },
+  "src/energy/legacy_adapter.py": {
+   "missing": 5,
+   "statements": 16,
+   "functions": {
+    "flip_delta:29": {
+     "missing": 5,
+     "lines": 10
+    }
+   }
+  },
+  "src/energy/matching_rules.py": {
+   "missing": 10,
+   "statements": 248,
+   "functions": {
+    "arrow:93": {
+     "missing": 1,
+     "lines": 18
+    },
+    "check_state:161": {
+     "missing": 1,
+     "lines": 18
+    },
+    "flip_cost:229": {
+     "missing": 2,
+     "lines": 70
+    },
+    "turn_delta:305": {
+     "missing": 4,
+     "lines": 35
+    },
+    "worm_family:343": {
+     "missing": 1,
+     "lines": 15
+    },
+    "open_edge_census:405": {
+     "missing": 1,
+     "lines": 16
+    }
+   }
+  },
+  "src/energy/phason_strain.py": {
+   "missing": 56,
+   "statements": 237,
+   "functions": {
+    "__init__:32": {
+     "missing": 7,
+     "lines": 48
+    },
+    "clear_cache:93": {
+     "missing": 6,
+     "lines": 7
+    },
+    "get_perp_coordinate:141": {
+     "missing": 1,
+     "lines": 19
+    },
+    "compute_energy_for_tile:161": {
+     "missing": 4,
+     "lines": 32
+    },
+    "diagnostics_for_tile:194": {
+     "missing": 5,
+     "lines": 18
+    },
+    "_enforce_sum_gauge:234": {
+     "missing": 1,
+     "lines": 3
+    },
+    "_get_active_neighbors:239": {
+     "missing": 9,
+     "lines": 38
+    },
+    "_pair_key_hint:279": {
+     "missing": 3,
+     "lines": 9
+    },
+    "_best_state_for_center:289": {
+     "missing": 3,
+     "lines": 32
+    },
+    "_force_target_sum:324": {
+     "missing": 8,
+     "lines": 10
+    },
+    "_best_pair_key_by_projection:378": {
+     "missing": 9,
+     "lines": 30
+    }
+   }
+  },
+  "src/energy/widom_inspired_energy.py": {
+   "missing": 48,
+   "statements": 179,
+   "functions": {
+    "from_config:57": {
+     "missing": 3,
+     "lines": 6
+    },
+    "__init__:64": {
+     "missing": 1,
+     "lines": 28
+    },
+    "_compute_surface_energy:95": {
+     "missing": 6,
+     "lines": 40
+    },
+    "compute_local_energy:138": {
+     "missing": 25,
+     "lines": 104
+    },
+    "clear_cache:243": {
+     "missing": 6,
+     "lines": 9
+    },
+    "_compute_continuous_neighbor_interaction:265": {
+     "missing": 2,
+     "lines": 28
+    },
+    "compute_total_energy:320": {
+     "missing": 1,
+     "lines": 17
+    },
+    "update_tiling_energy:338": {
+     "missing": 4,
+     "lines": 11
+    }
+   }
+  },
+  "src/lattice/approximant.py": {
+   "missing": 2,
+   "statements": 63,
+   "functions": {
+    "approximant_faces:58": {
+     "missing": 1,
+     "lines": 39
+    },
+    "make_approximant:99": {
+     "missing": 1,
+     "lines": 10
+    }
+   }
+  },
+  "src/lattice/checks.py": {
+   "missing": 1,
+   "statements": 242,
+   "functions": {
+    "check_edge_to_edge:192": {
+     "missing": 1,
+     "lines": 50
+    }
+   }
+  },
+  "src/lattice/json_io.py": {
+   "missing": 12,
+   "statements": 150,
+   "functions": {
+    "legacy_face:23": {
+     "missing": 2,
+     "lines": 19
+    },
+    "legacy_index_offset:44": {
+     "missing": 2,
+     "lines": 17
+    },
+    "to_legacy:136": {
+     "missing": 1,
+     "lines": 71
+    },
+    "provenance:215": {
+     "missing": 2,
+     "lines": 16
+    },
+    "from_native:263": {
+     "missing": 1,
+     "lines": 23
+    },
+    "save_native:288": {
+     "missing": 2,
+     "lines": 3
+    },
+    "load_native:293": {
+     "missing": 2,
+     "lines": 3
+    }
+   }
+  },
+  "src/lattice/obstacles.py": {
+   "missing": 19,
+   "statements": 142,
+   "functions": {
+    "wrap:33": {
+     "missing": 1,
+     "lines": 18
+    },
+    "inside:64": {
+     "missing": 6,
+     "lines": 11
+    },
+    "rim:106": {
+     "missing": 3,
+     "lines": 5
+    },
+    "round_patch:113": {
+     "missing": 2,
+     "lines": 32
+    },
+    "check_layout:147": {
+     "missing": 4,
+     "lines": 37
+    },
+    "tidy_tiles:186": {
+     "missing": 3,
+     "lines": 28
+    }
+   }
+  },
+  "src/lattice/shift.py": {
+   "missing": 1,
+   "statements": 45,
+   "functions": {
+    "state_from_key:54": {
+     "missing": 1,
+     "lines": 9
+    }
+   }
+  },
+  "src/lattice/state.py": {
+   "missing": 7,
+   "statements": 315,
+   "functions": {
+    "__init__:78": {
+     "missing": 2,
+     "lines": 18
+    },
+    "_extended_gcd:108": {
+     "missing": 1,
+     "lines": 11
+    },
+    "__init__:124": {
+     "missing": 2,
+     "lines": 44
+    },
+    "_insert:211": {
+     "missing": 1,
+     "lines": 18
+    },
+    "_apply_plan:321": {
+     "missing": 1,
+     "lines": 53
+    }
+   }
+  },
+  "src/measures/clusters.py": {
+   "missing": 2,
+   "statements": 93,
+   "functions": {
+    "hexagon_fillings:65": {
+     "missing": 2,
+     "lines": 25
+    }
+   }
+  },
+  "src/measures/fourier.py": {
+   "missing": 4,
+   "statements": 153,
+   "functions": {
+    "reciprocal_basis:47": {
+     "missing": 1,
+     "lines": 5
+    },
+    "phason_spectrum:137": {
+     "missing": 1,
+     "lines": 37
+    },
+    "stiffness_from_surface_power:176": {
+     "missing": 1,
+     "lines": 3
+    },
+    "ideal_peak_height:229": {
+     "missing": 1,
+     "lines": 24
+    }
+   }
+  },
+  "src/measures/local_order.py": {
+   "missing": 19,
+   "statements": 46,
+   "functions": {
+    "bright_peaks:35": {
+     "missing": 19,
+     "lines": 23
+    }
+   }
+  },
+  "src/measures/perp.py": {
+   "missing": 17,
+   "statements": 267,
+   "functions": {
+    "_inverse:39": {
+     "missing": 1,
+     "lines": 6
+    },
+    "mean_tile_strain:85": {
+     "missing": 1,
+     "lines": 21
+    },
+    "fitted_strain:108": {
+     "missing": 1,
+     "lines": 26
+    },
+    "resolve_strain:141": {
+     "missing": 5,
+     "lines": 10
+    },
+    "strain_field:243": {
+     "missing": 5,
+     "lines": 17
+    },
+    "stored_phase:335": {
+     "missing": 1,
+     "lines": 18
+    },
+    "_minimax_origin:370": {
+     "missing": 1,
+     "lines": 46
+    },
+    "window_report:418": {
+     "missing": 2,
+     "lines": 62
+    }
+   }
+  },
+  "src/measures/ribbons.py": {
+   "missing": 14,
+   "statements": 141,
+   "functions": {
+    "ribbons:96": {
+     "missing": 3,
+     "lines": 64
+    },
+    "_measure:162": {
+     "missing": 3,
+     "lines": 44
+    },
+    "summary:219": {
+     "missing": 6,
+     "lines": 13
+    },
+    "state_ribbons:255": {
+     "missing": 2,
+     "lines": 3
+    }
+   }
+  },
+  "src/measures/stars.py": {
+   "missing": 2,
+   "statements": 54,
+   "functions": {
+    "ring:47": {
+     "missing": 2,
+     "lines": 26
+    }
+   }
+  },
+  "src/measures/summary.py": {
+   "missing": 2,
+   "statements": 48,
+   "functions": {
+    "measure_all:31": {
+     "missing": 2,
+     "lines": 43
+    }
+   }
+  },
+  "src/measures/torus.py": {
+   "missing": 2,
+   "statements": 45,
+   "functions": {
+    "shift_lattice:27": {
+     "missing": 1,
+     "lines": 34
+    },
+    "candidates:86": {
+     "missing": 1,
+     "lines": 3
+    }
+   }
+  },
+  "src/measures/violations.py": {
+   "missing": 2,
+   "statements": 68,
+   "functions": {
+    "tile_bit:39": {
+     "missing": 1,
+     "lines": 9
+    },
+    "arrow_on_edge:61": {
+     "missing": 1,
+     "lines": 20
+    }
+   }
+  },
+  "src/obstacle_healing/__init__.py": {
+   "missing": 1,
+   "statements": 1,
+   "functions": {}
+  },
+  "src/obstacle_healing/damage.py": {
+   "missing": 32,
+   "statements": 32,
+   "functions": {
+    "count_defects_fast:7": {
+     "missing": 13,
+     "lines": 14
+    },
+    "damage_by_heating:23": {
+     "missing": 17,
+     "lines": 46
+    }
+   }
+  },
+  "src/obstacle_healing/experiment.py": {
+   "missing": 288,
+   "statements": 288,
+   "functions": {
+    "_ensure_dir:25": {
+     "missing": 2,
+     "lines": 2
+    },
+    "_clear_run_dir_outputs:29": {
+     "missing": 15,
+     "lines": 23
+    },
+    "parse_anneal_schedule:55": {
+     "missing": 17,
+     "lines": 19
+    },
+    "_apply_flippable_mask:76": {
+     "missing": 6,
+     "lines": 7
+    },
+    "run:98": {
+     "missing": 222,
+     "lines": 460
+    },
+    "_p:245": {
+     "missing": 2,
+     "lines": 2
+    },
+    "_dbg_before_defect_count:249": {
+     "missing": 26,
+     "lines": 37
+    },
+    "log_cb:341": {
+     "missing": 7,
+     "lines": 8
+    }
+   }
+  },
+  "src/obstacle_healing/metrics.py": {
+   "missing": 31,
+   "statements": 31,
+   "functions": {
+    "add_stage_transition:23": {
+     "missing": 2,
+     "lines": 7
+    },
+    "record:31": {
+     "missing": 8,
+     "lines": 13
+    },
+    "finalize_summary:45": {
+     "missing": 5,
+     "lines": 26
+    },
+    "to_dict:72": {
+     "missing": 2,
+     "lines": 14
+    }
+   }
+  },
+  "src/obstacle_healing/regions.py": {
+   "missing": 104,
+   "statements": 104,
+   "functions": {
+    "_distance:8": {
+     "missing": 2,
+     "lines": 2
+    },
+    "_get_obstacle_centers_and_radii:12": {
+     "missing": 7,
+     "lines": 7
+    },
+    "select_measurement_tiles:21": {
+     "missing": 46,
+     "lines": 76
+    },
+    "neigh:75": {
+     "missing": 2,
+     "lines": 2
+    },
+    "select_active_tiles:99": {
+     "missing": 46,
+     "lines": 68
+    },
+    "neigh:145": {
+     "missing": 2,
+     "lines": 2
+    }
+   }
+  },
+  "src/obstacle_healing/snapshotter.py": {
+   "missing": 33,
+   "statements": 33,
+   "functions": {
+    "__post_init__:24": {
+     "missing": 3,
+     "lines": 3
+    },
+    "save_snapshot:28": {
+     "missing": 8,
+     "lines": 32
+    },
+    "write_index:61": {
+     "missing": 6,
+     "lines": 6
+    }
+   }
+  },
+  "src/sampler/classes.py": {
+   "missing": 4,
+   "statements": 108,
+   "functions": {
+    "_discard:77": {
+     "missing": 1,
+     "lines": 10
+    },
+    "flip:89": {
+     "missing": 2,
+     "lines": 38
+    },
+    "counts:134": {
+     "missing": 1,
+     "lines": 2
+    }
+   }
+  },
+  "src/sampler/errors.py": {
+   "missing": 18,
+   "statements": 226,
+   "functions": {
+    "blocking:49": {
+     "missing": 1,
+     "lines": 38
+    },
+    "autocovariance:90": {
+     "missing": 4,
+     "lines": 14
+    },
+    "tau_int:106": {
+     "missing": 7,
+     "lines": 100
+    },
+    "block_sums:222": {
+     "missing": 1,
+     "lines": 8
+    },
+    "gamma_q:274": {
+     "missing": 1,
+     "lines": 35
+    },
+    "combine_runs:318": {
+     "missing": 1,
+     "lines": 21
+    },
+    "pooled_chi2:355": {
+     "missing": 1,
+     "lines": 11
+    },
+    "grouped_chi2:368": {
+     "missing": 2,
+     "lines": 19
+    }
+   }
+  },
+  "src/sampler/exact.py": {
+   "missing": 11,
+   "statements": 198,
+   "functions": {
+    "targets:74": {
+     "missing": 1,
+     "lines": 9
+    },
+    "list_states:116": {
+     "missing": 5,
+     "lines": 52
+    },
+    "_power:171": {
+     "missing": 1,
+     "lines": 6
+    },
+    "metropolis_table:179": {
+     "missing": 1,
+     "lines": 14
+    },
+    "flippable_table:195": {
+     "missing": 1,
+     "lines": 18
+    },
+    "detailed_balance_violations:215": {
+     "missing": 1,
+     "lines": 16
+    },
+    "exact_tau_int:247": {
+     "missing": 1,
+     "lines": 43
+    }
+   }
+  },
+  "src/sampler/fast/__init__.py": {
+   "missing": 16,
+   "statements": 226,
+   "functions": {
+    "_build:39": {
+     "missing": 4,
+     "lines": 9
+    },
+    "available:80": {
+     "missing": 2,
+     "lines": 6
+    },
+    "acceptance_table:98": {
+     "missing": 1,
+     "lines": 18
+    },
+    "__init__:127": {
+     "missing": 4,
+     "lines": 47
+    },
+    "_flip:236": {
+     "missing": 1,
+     "lines": 9
+    },
+    "sweeps:247": {
+     "missing": 1,
+     "lines": 2
+    },
+    "verify:261": {
+     "missing": 1,
+     "lines": 5
+    },
+    "tiles:268": {
+     "missing": 1,
+     "lines": 7
+    },
+    "index_counts:306": {
+     "missing": 1,
+     "lines": 2
+    }
+   }
+  },
+  "src/sampler/fast/open.py": {
+   "missing": 38,
+   "statements": 226,
+   "functions": {
+    "library:34": {
+     "missing": 4,
+     "lines": 39
+    },
+    "__init__:81": {
+     "missing": 4,
+     "lines": 51
+    },
+    "set_zones:134": {
+     "missing": 1,
+     "lines": 14
+    },
+    "set_beta:149": {
+     "missing": 1,
+     "lines": 9
+    },
+    "beta:160": {
+     "missing": 1,
+     "lines": 2
+    },
+    "run:180": {
+     "missing": 1,
+     "lines": 2
+    },
+    "_flip:213": {
+     "missing": 1,
+     "lines": 10
+    },
+    "sweeps:225": {
+     "missing": 1,
+     "lines": 2
+    },
+    "moves:229": {
+     "missing": 1,
+     "lines": 2
+    },
+    "moves_by_delta:233": {
+     "missing": 1,
+     "lines": 3
+    },
+    "verify:250": {
+     "missing": 2,
+     "lines": 10
+    },
+    "tiles:262": {
+     "missing": 1,
+     "lines": 6
+    },
+    "bad_edges:277": {
+     "missing": 7,
+     "lines": 10
+    },
+    "bad_edge_points:288": {
+     "missing": 4,
+     "lines": 6
+    },
+    "snapshot:298": {
+     "missing": 1,
+     "lines": 5
+    },
+    "restore:304": {
+     "missing": 7,
+     "lines": 10
+    }
+   }
+  },
+  "src/sampler/metropolis.py": {
+   "missing": 11,
+   "statements": 144,
+   "functions": {
+    "__init__:80": {
+     "missing": 1,
+     "lines": 15
+    },
+    "step:102": {
+     "missing": 2,
+     "lines": 43
+    },
+    "sweep:146": {
+     "missing": 3,
+     "lines": 4
+    },
+    "sweeps:165": {
+     "missing": 1,
+     "lines": 2
+    },
+    "acceptance_rate:168": {
+     "missing": 1,
+     "lines": 2
+    },
+    "verify:171": {
+     "missing": 1,
+     "lines": 6
+    },
+    "restore:194": {
+     "missing": 1,
+     "lines": 19
+    },
+    "check_checkpoint:215": {
+     "missing": 1,
+     "lines": 8
+    }
+   }
+  },
+  "src/sampler/rejection_free.py": {
+   "missing": 6,
+   "statements": 164,
+   "functions": {
+    "__init__:54": {
+     "missing": 1,
+     "lines": 19
+    },
+    "run_moves:189": {
+     "missing": 1,
+     "lines": 13
+    },
+    "sweeps:204": {
+     "missing": 1,
+     "lines": 2
+    },
+    "verify:207": {
+     "missing": 1,
+     "lines": 6
+    },
+    "restore:229": {
+     "missing": 2,
+     "lines": 23
+    }
+   }
+  },
+  "src/sampler/variants.py": {
+   "missing": 3,
+   "statements": 48,
+   "functions": {
+    "__init__:35": {
+     "missing": 1,
+     "lines": 11
+    },
+    "_pick:47": {
+     "missing": 1,
+     "lines": 8
+    },
+    "step:56": {
+     "missing": 1,
+     "lines": 25
+    }
+   }
+  },
+  "src/tilings/penrose_lift.py": {
+   "missing": 99,
+   "statements": 113,
+   "functions": {
+    "vertex_key:15": {
+     "missing": 1,
+     "lines": 2
+    },
+    "lattice_corners:19": {
+     "missing": 4,
+     "lines": 5
+    },
+    "lift_face:26": {
+     "missing": 9,
+     "lines": 11
+    },
+    "_edge_steps:39": {
+     "missing": 5,
+     "lines": 7
+    },
+    "_walk_edges:48": {
+     "missing": 21,
+     "lines": 24
+    },
+    "_stored_corners:74": {
+     "missing": 20,
+     "lines": 23
+    },
+    "_anchor_offset:99": {
+     "missing": 19,
+     "lines": 27
+    },
+    "lift_hexagon:128": {
+     "missing": 20,
+     "lines": 25
+    }
+   }
+  },
+  "src/utils/archive_obstacles.py": {
+   "missing": 21,
+   "statements": 21,
+   "functions": {
+    "main:10": {
+     "missing": 16,
+     "lines": 28
+    }
+   }
+  },
+  "src/utils/config.py": {
+   "missing": 26,
+   "statements": 48,
+   "functions": {
+    "__init__:8": {
+     "missing": 2,
+     "lines": 3
+    },
+    "_load_config:12": {
+     "missing": 16,
+     "lines": 25
+    },
+    "tiling:39": {
+     "missing": 1,
+     "lines": 2
+    },
+    "visualization:43": {
+     "missing": 1,
+     "lines": 2
+    },
+    "exports:47": {
+     "missing": 1,
+     "lines": 2
+    },
+    "obstacles:51": {
+     "missing": 1,
+     "lines": 2
+    },
+    "energy:57": {
+     "missing": 1,
+     "lines": 3
+    },
+    "monte_carlo:62": {
+     "missing": 1,
+     "lines": 4
+    },
+    "growth:68": {
+     "missing": 1,
+     "lines": 3
+    },
+    "analysis:73": {
+     "missing": 1,
+     "lines": 3
+    }
+   }
+  },
+  "src/utils/energy_utils.py": {
+   "missing": 82,
+   "statements": 82,
+   "functions": {
+    "wipe_all_energy_fields:9": {
+     "missing": 5,
+     "lines": 19
+    },
+    "clear_all_caches:30": {
+     "missing": 23,
+     "lines": 30
+    },
+    "get_k_ring_neighborhood:62": {
+     "missing": 25,
+     "lines": 36
+    },
+    "compute_total_energy_fresh:99": {
+     "missing": 4,
+     "lines": 8
+    },
+    "verify_energy_convention:109": {
+     "missing": 22,
+     "lines": 43
+    }
+   }
+  },
+  "src/utils/script_utils.py": {
+   "missing": 43,
+   "statements": 43,
+   "functions": {
+    "load_tiling:18": {
+     "missing": 8,
+     "lines": 9
+    },
+    "setup_simulation_components:28": {
+     "missing": 9,
+     "lines": 13
+    },
+    "initialize_seed_region:42": {
+     "missing": 14,
+     "lines": 23
+    }
+   }
+  },
+  "src/viz/__init__.py": {
+   "missing": 9,
+   "statements": 9,
+   "functions": {}
+  },
+  "src/viz/compare_plots.py": {
+   "missing": 330,
+   "statements": 330,
+   "functions": {
+    "changed_tile_ids:23": {
+     "missing": 26,
+     "lines": 55
+    },
+    "plot_triptych:80": {
+     "missing": 112,
+     "lines": 184
+    },
+    "_safe_percentiles:119": {
+     "missing": 12,
+     "lines": 12
+    },
+    "plot_pair:266": {
+     "missing": 112,
+     "lines": 184
+    },
+    "_safe_percentiles:304": {
+     "missing": 12,
+     "lines": 12
+    },
+    "plot_change_panel:452": {
+     "missing": 12,
+     "lines": 30
+    },
+    "_draw_change_map:484": {
+     "missing": 24,
+     "lines": 46
+    },
+    "compute_phason_drift_percent:532": {
+     "missing": 8,
+     "lines": 15
+    },
+    "plot_phason_drift_series:549": {
+     "missing": 25,
+     "lines": 46
+    }
+   }
+  },
+  "src/viz/config.py": {
+   "missing": 54,
+   "statements": 54,
+   "functions": {
+    "_toml_loads:84": {
+     "missing": 10,
+     "lines": 13
+    },
+    "_deep_merge:99": {
+     "missing": 6,
+     "lines": 7
+    },
+    "project_root_from_here:108": {
+     "missing": 2,
+     "lines": 3
+    },
+    "default_config_path:113": {
+     "missing": 9,
+     "lines": 10
+    },
+    "load_publication_config:125": {
+     "missing": 16,
+     "lines": 23
+    },
+    "get_viz_jobs:150": {
+     "missing": 6,
+     "lines": 7
+    }
+   }
+  },
+  "src/viz/dashboards.py": {
+   "missing": 189,
+   "statements": 189,
+   "functions": {
+    "_stage_backgrounds:22": {
+     "missing": 22,
+     "lines": 31
+    },
+    "plot_healing_dashboard:55": {
+     "missing": 74,
+     "lines": 115
+    },
+    "plot_spatial_dashboard:172": {
+     "missing": 84,
+     "lines": 119
+    }
+   }
+  },
+  "src/viz/healing_plots.py": {
+   "missing": 179,
+   "statements": 179,
+   "functions": {
+    "_add_stage_backgrounds:22": {
+     "missing": 19,
+     "lines": 26
+    },
+    "plot_energy_evolution:50": {
+     "missing": 24,
+     "lines": 32
+    },
+    "plot_defect_timeline:84": {
+     "missing": 23,
+     "lines": 31
+    },
+    "plot_acceptance_rate:117": {
+     "missing": 35,
+     "lines": 46
+    },
+    "plot_healing_efficiency:165": {
+     "missing": 27,
+     "lines": 36
+    },
+    "plot_annealing_hysteresis:203": {
+     "missing": 42,
+     "lines": 55
+    }
+   }
+  },
+  "src/viz/io.py": {
+   "missing": 120,
+   "statements": 120,
+   "functions": {
+    "load_json:12": {
+     "missing": 4,
+     "lines": 4
+    },
+    "load_tiling_state:18": {
+     "missing": 15,
+     "lines": 28
+    },
+    "iter_tiles:49": {
+     "missing": 8,
+     "lines": 8
+    },
+    "extract_tile_positions:59": {
+     "missing": 9,
+     "lines": 10
+    },
+    "extract_vertices:71": {
+     "missing": 11,
+     "lines": 12
+    },
+    "bounds_from_vertices:85": {
+     "missing": 6,
+     "lines": 6
+    },
+    "short_path:93": {
+     "missing": 15,
+     "lines": 17
+    },
+    "step_from_snapshot_path:115": {
+     "missing": 8,
+     "lines": 10
+    },
+    "step_from_snapshot_data:127": {
+     "missing": 15,
+     "lines": 16
+    },
+    "parse_step:146": {
+     "missing": 5,
+     "lines": 12
+    },
+    "list_snapshots:159": {
+     "missing": 5,
+     "lines": 5
+    },
+    "sort_snapshot_paths:166": {
+     "missing": 5,
+     "lines": 5
+    },
+    "key:167": {
+     "missing": 3,
+     "lines": 3
+    },
+    "load_snapshots:173": {
+     "missing": 7,
+     "lines": 7
+    }
+   }
+  },
+  "src/viz/movie.py": {
+   "missing": 284,
+   "statements": 284,
+   "functions": {
+    "_iter_tiles:29": {
+     "missing": 11,
+     "lines": 12
+    },
+    "_safe_float:43": {
+     "missing": 7,
+     "lines": 7
+    },
+    "_frame_metrics_title:52": {
+     "missing": 40,
+     "lines": 50
+    },
+    "_frame_title:104": {
+     "missing": 26,
+     "lines": 35
+    },
+    "_draw_view:141": {
+     "missing": 27,
+     "lines": 42
+    },
+    "_log_forced_scale:185": {
+     "missing": 18,
+     "lines": 26
+    },
+    "render_frames:214": {
+     "missing": 44,
+     "lines": 83
+    },
+    "make_storyboard:299": {
+     "missing": 32,
+     "lines": 54
+    },
+    "make_storyboard_from_frames:355": {
+     "missing": 30,
+     "lines": 50
+    },
+    "make_movie:408": {
+     "missing": 37,
+     "lines": 63
+    }
+   }
+  },
+  "src/viz/panels.py": {
+   "missing": 476,
+   "statements": 476,
+   "functions": {
+    "build_patch_cache:23": {
+     "missing": 9,
+     "lines": 10
+    },
+    "get_obstacle_mask:35": {
+     "missing": 15,
+     "lines": 23
+    },
+    "get_energy_map:60": {
+     "missing": 8,
+     "lines": 8
+    },
+    "get_class_map:70": {
+     "missing": 9,
+     "lines": 10
+    },
+    "get_growth_map:82": {
+     "missing": 5,
+     "lines": 5
+    },
+    "get_phason_energy_map:89": {
+     "missing": 8,
+     "lines": 8
+    },
+    "_add_legend:99": {
+     "missing": 3,
+     "lines": 4
+    },
+    "_finalize_ax:105": {
+     "missing": 5,
+     "lines": 5
+    },
+    "draw_geometry:112": {
+     "missing": 29,
+     "lines": 48
+    },
+    "draw_energy:162": {
+     "missing": 64,
+     "lines": 108
+    },
+    "draw_defects:272": {
+     "missing": 28,
+     "lines": 46
+    },
+    "draw_class:320": {
+     "missing": 28,
+     "lines": 46
+    },
+    "draw_growth:368": {
+     "missing": 28,
+     "lines": 42
+    },
+    "draw_strain:412": {
+     "missing": 56,
+     "lines": 91
+    },
+    "draw_fft_panel:511": {
+     "missing": 44,
+     "lines": 57
+    },
+    "draw_vertex_dist_panel:570": {
+     "missing": 20,
+     "lines": 23
+    },
+    "draw_energy_hist_panel:595": {
+     "missing": 13,
+     "lines": 13
+    },
+    "draw_strain_hist_panel:610": {
+     "missing": 13,
+     "lines": 13
+    },
+    "draw_energy_cdf_panel:625": {
+     "missing": 15,
+     "lines": 15
+    },
+    "draw_energy_quantiles_panel:642": {
+     "missing": 17,
+     "lines": 17
+    },
+    "draw_named_panel:672": {
+     "missing": 43,
+     "lines": 95
+    }
+   }
+  },
+  "src/viz/plotters.py": {
+   "missing": 40,
+   "statements": 40,
+   "functions": {
+    "__init__:7": {
+     "missing": 3,
+     "lines": 3
+    },
+    "plot_tiling:11": {
+     "missing": 26,
+     "lines": 50
+    },
+    "_format_plot:62": {
+     "missing": 8,
+     "lines": 14
+    }
+   }
+  },
+  "src/viz/progress.py": {
+   "missing": 37,
+   "statements": 37,
+   "functions": {
+    "progress:11": {
+     "missing": 31,
+     "lines": 53
+    },
+    "_gen:37": {
+     "missing": 18,
+     "lines": 25
+    }
+   }
+  },
+  "src/viz/spatial_plots.py": {
+   "missing": 137,
+   "statements": 137,
+   "functions": {
+    "_as_float_or_nan:27": {
+     "missing": 7,
+     "lines": 12
+    },
+    "_nanmean_or_nan:41": {
+     "missing": 5,
+     "lines": 6
+    },
+    "extract_obstacle_centers:49": {
+     "missing": 11,
+     "lines": 16
+    },
+    "compute_distance_to_nearest_obstacle:67": {
+     "missing": 35,
+     "lines": 61
+    },
+    "compute_spatial_bin_stats:131": {
+     "missing": 39,
+     "lines": 112
+    },
+    "plot_defect_density_by_distance:245": {
+     "missing": 30,
+     "lines": 47
+    }
+   }
+  },
+  "src/viz/static_plots.py": {
+   "missing": 440,
+   "statements": 440,
+   "functions": {
+    "_state_stats:30": {
+     "missing": 29,
+     "lines": 45
+    },
+    "draw_matrix_2x2:79": {
+     "missing": 65,
+     "lines": 172
+    },
+    "_class_title:129": {
+     "missing": 6,
+     "lines": 6
+    },
+    "_growth_title:136": {
+     "missing": 3,
+     "lines": 7
+    },
+    "plot_physics_matrix:253": {
+     "missing": 62,
+     "lines": 140
+    },
+    "_format_class_title:402": {
+     "missing": 6,
+     "lines": 6
+    },
+    "plot_publication_grid_3x3:409": {
+     "missing": 58,
+     "lines": 132
+    },
+    "plot_diffraction_pattern:543": {
+     "missing": 10,
+     "lines": 16
+    },
+    "plot_vertex_distribution:561": {
+     "missing": 29,
+     "lines": 39
+    },
+    "plot_radial_defect_density:602": {
+     "missing": 47,
+     "lines": 75
+    },
+    "_draw_fft_panel:681": {
+     "missing": 44,
+     "lines": 58
+    },
+    "_draw_energy_cdf_panel:743": {
+     "missing": 15,
+     "lines": 15
+    },
+    "_draw_energy_quantiles_panel:760": {
+     "missing": 17,
+     "lines": 17
+    },
+    "_draw_vertex_dist_panel:778": {
+     "missing": 20,
+     "lines": 21
+    },
+    "_draw_energy_hist_panel:801": {
+     "missing": 13,
+     "lines": 13
+    },
+    "_draw_strain_hist_panel:816": {
+     "missing": 13,
+     "lines": 13
+    }
+   }
+  },
+  "src/viz/strain_plots.py": {
+   "missing": 173,
+   "statements": 173,
+   "functions": {
+    "extract_phason_energy:28": {
+     "missing": 5,
+     "lines": 5
+    },
+    "compute_strain_series_from_states:35": {
+     "missing": 10,
+     "lines": 17
+    },
+    "compute_strain_series_from_snapshots:54": {
+     "missing": 17,
+     "lines": 30
+    },
+    "plot_strain_energy_map:86": {
+     "missing": 15,
+     "lines": 26
+    },
+    "plot_strain_series:114": {
+     "missing": 23,
+     "lines": 36
+    },
+    "plot_strain_vs_defects:152": {
+     "missing": 20,
+     "lines": 34
+    },
+    "plot_strain_histogram:188": {
+     "missing": 30,
+     "lines": 48
+    },
+    "plot_strain_vs_distance:238": {
+     "missing": 43,
+     "lines": 64
+    }
+   }
+  },
+  "src/viz/style.py": {
+   "missing": 40,
+   "statements": 40,
+   "functions": {
+    "mpl_style:14": {
+     "missing": 7,
+     "lines": 20
+    },
+    "ensure_suffix:36": {
+     "missing": 4,
+     "lines": 4
+    },
+    "save_figure:42": {
+     "missing": 16,
+     "lines": 19
+    },
+    "default_output_dir:63": {
+     "missing": 3,
+     "lines": 3
+    },
+    "resolve_output_path:68": {
+     "missing": 3,
+     "lines": 8
+    }
+   }
+  },
+  "src/viz/utils.py": {
+   "missing": 58,
+   "statements": 58,
+   "functions": {
+    "load_tiling_state:7": {
+     "missing": 9,
+     "lines": 17
+    },
+    "extract_topology:25": {
+     "missing": 13,
+     "lines": 22
+    },
+    "extract_physics_fields:50": {
+     "missing": 14,
+     "lines": 35
+    },
+    "get_growth_mask:86": {
+     "missing": 6,
+     "lines": 6
+    },
+    "get_obstacle_mask:93": {
+     "missing": 12,
+     "lines": 22
+    }
+   }
+  }
+ }
+}

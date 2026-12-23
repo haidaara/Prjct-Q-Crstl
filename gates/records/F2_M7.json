@@ -1,0 +1,3400 @@
+{
+ "gate": "F2_M7",
+ "title": "M7's equilibrium numbers against the tiling's position x",
+ "commit": "e097340cd2f1df6ed1a0952966d4cfcc5861e427",
+ "passed": false,
+ "lines_passed": 130,
+ "lines": [
+  {
+   "name": "B clean beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 66.5949 +- 0.031, M7 66.7181 +- 0.17, z -0.72"
+  },
+  {
+   "name": "B clean beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0243588 +- 2.9e-05, M7 0.0242733 +- 0.00012, z +0.67"
+  },
+  {
+   "name": "B clean beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 15.0148 +- 0.018, M7 15.0331 +- 0.098, z -0.18"
+  },
+  {
+   "name": "B clean beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00548406 +- 2.1e-05, M7 0.00534116 +- 7.8e-05, z +1.77"
+  },
+  {
+   "name": "B clean beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 3.95404 +- 0.0085, M7 3.89313 +- 0.036, z +1.65"
+  },
+  {
+   "name": "B clean beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00137304 +- 1.8e-05, M7 0.00145022 +- 5e-05, z -1.45"
+  },
+  {
+   "name": "D pore_s beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.716 (x1), 0.716 (x2)"
+  },
+  {
+   "name": "B pore_s beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 64.976 +- 0.031, M7 64.9152 +- 0.18, z +0.34"
+  },
+  {
+   "name": "B pore_s beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0240378 +- 4.3e-05, M7 0.0240953 +- 0.00036, z -0.16"
+  },
+  {
+   "name": "C pore_s beta 2.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.5879 +- 0.37, z -1.59"
+  },
+  {
+   "name": "C pore_s beta 2.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.3762 +- 0.4, z +0.94"
+  },
+  {
+   "name": "C pore_s beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -1.868 +- 3.1, z -0.60"
+  },
+  {
+   "name": "C pore_s beta 2.0: wall density does not depend on x1",
+   "passed": false,
+   "detail": "slope -0.002662 +- 0.0005, z -5.34"
+  },
+  {
+   "name": "C pore_s beta 2.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope 0.005107 +- 0.00062, z +8.28"
+  },
+  {
+   "name": "C pore_s beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -0.009453 +- 0.0045, z -2.12"
+  },
+  {
+   "name": "D pore_s beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 1 (x1), 0.716 (x2)"
+  },
+  {
+   "name": "B pore_s beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 15.1268 +- 0.03, M7 15.3073 +- 0.12, z -1.49"
+  },
+  {
+   "name": "B pore_s beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00709006 +- 4.8e-05, M7 0.00720588 +- 0.00015, z -0.74"
+  },
+  {
+   "name": "C pore_s beta 3.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.2419 +- 0.24, z +1.01"
+  },
+  {
+   "name": "C pore_s beta 3.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.05857 +- 0.2, z +0.29"
+  },
+  {
+   "name": "C pore_s beta 3.0: energy does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 9.54 +- 2.5, z +3.82"
+  },
+  {
+   "name": "C pore_s beta 3.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.0004548 +- 0.00052, z -0.87"
+  },
+  {
+   "name": "C pore_s beta 3.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope 0.002886 +- 0.00039, z +7.41"
+  },
+  {
+   "name": "C pore_s beta 3.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.007913 +- 0.0045, z +1.74"
+  },
+  {
+   "name": "D pore_s beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.426 (x1), 0.035 (x2)"
+  },
+  {
+   "name": "B pore_s beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 3.57964 +- 0.047, M7 4.16031 +- 0.34, z -1.67"
+  },
+  {
+   "name": "B pore_s beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00236487 +- 0.00012, M7 0.00448661 +- 0.0015, z -1.43"
+  },
+  {
+   "name": "C pore_s beta 4.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.457 +- 0.62, z +0.74"
+  },
+  {
+   "name": "C pore_s beta 4.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -1.15 +- 0.34, z -3.39"
+  },
+  {
+   "name": "C pore_s beta 4.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 8.772 +- 3.5, z +2.49"
+  },
+  {
+   "name": "C pore_s beta 4.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 3.56e-05 +- 0.0027, z +0.01"
+  },
+  {
+   "name": "C pore_s beta 4.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -7.466e-05 +- 0.0008, z -0.09"
+  },
+  {
+   "name": "C pore_s beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.01835 +- 0.0099, z +1.85"
+  },
+  {
+   "name": "D pore_m beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.035 (x1), 0.426 (x2)"
+  },
+  {
+   "name": "B pore_m beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 58.8937 +- 0.034, M7 58.6581 +- 0.12, z +1.86"
+  },
+  {
+   "name": "B pore_m beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0219512 +- 4.7e-05, M7 0.0216677 +- 0.00014, z +1.97"
+  },
+  {
+   "name": "C pore_m beta 2.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.4508 +- 0.64, z +0.71"
+  },
+  {
+   "name": "C pore_m beta 2.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.7335 +- 0.97, z +0.76"
+  },
+  {
+   "name": "C pore_m beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 2.663 +- 9.3, z +0.29"
+  },
+  {
+   "name": "C pore_m beta 2.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.002746 +- 0.00099, z +2.77"
+  },
+  {
+   "name": "C pore_m beta 2.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.006164 +- 0.00099, z -6.21"
+  },
+  {
+   "name": "C pore_m beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.01569 +- 0.013, z +1.16"
+  },
+  {
+   "name": "D pore_m beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 1 (x1), 0.215 (x2)"
+  },
+  {
+   "name": "B pore_m beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 14.228 +- 0.027, M7 14.1572 +- 0.092, z +0.74"
+  },
+  {
+   "name": "B pore_m beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00587182 +- 2.4e-05, M7 0.00590701 +- 9.7e-05, z -0.35"
+  },
+  {
+   "name": "C pore_m beta 3.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope -4.28 +- 0.94, z -4.58"
+  },
+  {
+   "name": "C pore_m beta 3.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope 8.738 +- 1.1, z +7.84"
+  },
+  {
+   "name": "C pore_m beta 3.0: energy does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 99.29 +- 19, z +5.19"
+  },
+  {
+   "name": "C pore_m beta 3.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.00104 +- 0.0013, z -0.82"
+  },
+  {
+   "name": "C pore_m beta 3.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.004288 +- 0.0017, z +2.60"
+  },
+  {
+   "name": "C pore_m beta 3.0: wall density does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 0.1674 +- 0.032, z +5.28"
+  },
+  {
+   "name": "D pore_m beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.215 (x1), 0.426 (x2)"
+  },
+  {
+   "name": "B pore_m beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 3.95085 +- 0.025, M7 3.89203 +- 0.085, z +0.67"
+  },
+  {
+   "name": "B pore_m beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00189231 +- 1.9e-05, M7 0.00178887 +- 7.2e-05, z +1.38"
+  },
+  {
+   "name": "C pore_m beta 4.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope -9.784 +- 0.67, z -14.57"
+  },
+  {
+   "name": "C pore_m beta 4.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope 11.16 +- 1.2, z +9.45"
+  },
+  {
+   "name": "C pore_m beta 4.0: energy does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 104.6 +- 26, z +4.04"
+  },
+  {
+   "name": "C pore_m beta 4.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.002674 +- 0.0016, z -1.65"
+  },
+  {
+   "name": "C pore_m beta 4.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope 0.0156 +- 0.00097, z +16.15"
+  },
+  {
+   "name": "C pore_m beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.2046 +- 0.064, z +3.17"
+  },
+  {
+   "name": "D pore_l beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.215 (x1), 0.426 (x2)"
+  },
+  {
+   "name": "B pore_l beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 46.1722 +- 0.019, M7 46.1583 +- 0.11, z +0.12"
+  },
+  {
+   "name": "B pore_l beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0243292 +- 2.3e-05, M7 0.0245044 +- 0.00013, z -1.36"
+  },
+  {
+   "name": "C pore_l beta 2.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 2.058 +- 1.1, z +1.80"
+  },
+  {
+   "name": "C pore_l beta 2.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -5.885 +- 0.94, z -6.25"
+  },
+  {
+   "name": "C pore_l beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 1.198 +- 17, z +0.07"
+  },
+  {
+   "name": "C pore_l beta 2.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.002502 +- 0.0011, z +2.27"
+  },
+  {
+   "name": "C pore_l beta 2.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -0.003604 +- 0.0013, z -2.85"
+  },
+  {
+   "name": "C pore_l beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -0.05625 +- 0.02, z -2.86"
+  },
+  {
+   "name": "D pore_l beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.952 (x1), 0.716 (x2)"
+  },
+  {
+   "name": "B pore_l beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 11.4036 +- 0.021, M7 11.4219 +- 0.074, z -0.24"
+  },
+  {
+   "name": "B pore_l beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00658606 +- 1.8e-05, M7 0.00659863 +- 5e-05, z -0.23"
+  },
+  {
+   "name": "C pore_l beta 3.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 2.053 +- 1.3, z +1.57"
+  },
+  {
+   "name": "C pore_l beta 3.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -8.683 +- 0.9, z -9.65"
+  },
+  {
+   "name": "C pore_l beta 3.0: energy does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 97.72 +- 20, z +4.79"
+  },
+  {
+   "name": "C pore_l beta 3.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.002333 +- 0.00091, z +2.55"
+  },
+  {
+   "name": "C pore_l beta 3.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.004742 +- 0.0009, z -5.27"
+  },
+  {
+   "name": "C pore_l beta 3.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.05906 +- 0.018, z +3.20"
+  },
+  {
+   "name": "D pore_l beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.426 (x1), 0.952 (x2)"
+  },
+  {
+   "name": "B pore_l beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 2.88539 +- 0.014, M7 2.94937 +- 0.078, z -0.81"
+  },
+  {
+   "name": "B pore_l beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00185984 +- 1.2e-05, M7 0.00197949 +- 6.9e-05, z -1.70"
+  },
+  {
+   "name": "C pore_l beta 4.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 3.977 +- 2.5, z +1.58"
+  },
+  {
+   "name": "C pore_l beta 4.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope -1.222 +- 1.5, z -0.82"
+  },
+  {
+   "name": "C pore_l beta 4.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 48.68 +- 39, z +1.26"
+  },
+  {
+   "name": "C pore_l beta 4.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.004031 +- 0.0019, z +2.11"
+  },
+  {
+   "name": "C pore_l beta 4.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -0.0005683 +- 0.0011, z -0.50"
+  },
+  {
+   "name": "C pore_l beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.07301 +- 0.026, z +2.76"
+  },
+  {
+   "name": "D pin_m beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.716 (x1), 0.215 (x2)"
+  },
+  {
+   "name": "B pin_m beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 58.017 +- 0.024, M7 57.7144 +- 0.15, z +1.97"
+  },
+  {
+   "name": "B pin_m beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0119503 +- 2.2e-05, M7 0.011941 +- 0.00012, z +0.08"
+  },
+  {
+   "name": "C pin_m beta 2.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.5604 +- 1.1, z -0.52"
+  },
+  {
+   "name": "C pin_m beta 2.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope -1.413 +- 1.5, z -0.95"
+  },
+  {
+   "name": "C pin_m beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -9.025 +- 19, z -0.48"
+  },
+  {
+   "name": "C pin_m beta 2.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.0006744 +- 0.00053, z -1.28"
+  },
+  {
+   "name": "C pin_m beta 2.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -0.001619 +- 0.00097, z -1.67"
+  },
+  {
+   "name": "C pin_m beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.0141 +- 0.011, z +1.26"
+  },
+  {
+   "name": "D pin_m beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.0933 (x1), 0.0933 (x2)"
+  },
+  {
+   "name": "B pin_m beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 12.8957 +- 0.028, M7 12.7481 +- 0.11, z +1.31"
+  },
+  {
+   "name": "B pin_m beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00243143 +- 1.3e-05, M7 0.00244661 +- 5.8e-05, z -0.25"
+  },
+  {
+   "name": "C pin_m beta 3.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 6.075 +- 1.6, z +3.77"
+  },
+  {
+   "name": "C pin_m beta 3.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.6248 +- 3.4, z +0.18"
+  },
+  {
+   "name": "C pin_m beta 3.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 95.05 +- 88, z +1.08"
+  },
+  {
+   "name": "C pin_m beta 3.0: wall density does not depend on x1",
+   "passed": false,
+   "detail": "slope 0.003736 +- 0.0011, z +3.49"
+  },
+  {
+   "name": "C pin_m beta 3.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.003136 +- 0.0017, z +1.80"
+  },
+  {
+   "name": "C pin_m beta 3.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.1429 +- 0.057, z +2.50"
+  },
+  {
+   "name": "D pin_m beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.952 (x1), 0.215 (x2)"
+  },
+  {
+   "name": "B pin_m beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 3.57954 +- 0.0087, M7 3.56062 +- 0.039, z +0.47"
+  },
+  {
+   "name": "B pin_m beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.000647083 +- 8.5e-06, M7 0.000589667 +- 3.1e-05, z +1.77"
+  },
+  {
+   "name": "C pin_m beta 4.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope -1.899 +- 1.3, z -1.46"
+  },
+  {
+   "name": "C pin_m beta 4.0: energy does not depend on x2",
+   "passed": true,
+   "detail": "slope -9.304 +- 5.5, z -1.68"
+  },
+  {
+   "name": "C pin_m beta 4.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 360.9 +- 1.5e+02, z +2.36"
+  },
+  {
+   "name": "C pin_m beta 4.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.002833 +- 0.0011, z +2.67"
+  },
+  {
+   "name": "C pin_m beta 4.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope 0.001174 +- 0.004, z +0.29"
+  },
+  {
+   "name": "C pin_m beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.2213 +- 0.12, z +1.80"
+  },
+  {
+   "name": "D patch beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.952 (x1), 0.716 (x2)"
+  },
+  {
+   "name": "B patch beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 72.6508 +- 0.023, M7 72.7891 +- 0.14, z -0.98"
+  },
+  {
+   "name": "B patch beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0245178 +- 2.7e-05, M7 0.0245182 +- 0.00011, z -0.00"
+  },
+  {
+   "name": "C patch beta 2.0: energy does not depend on x1",
+   "passed": true,
+   "detail": "slope 4.081 +- 1.5, z +2.80"
+  },
+  {
+   "name": "C patch beta 2.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -7.847 +- 1.6, z -4.81"
+  },
+  {
+   "name": "C patch beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -60.9 +- 40, z -1.52"
+  },
+  {
+   "name": "C patch beta 2.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.002363 +- 0.0013, z -1.86"
+  },
+  {
+   "name": "C patch beta 2.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -0.00389 +- 0.0014, z -2.75"
+  },
+  {
+   "name": "C patch beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.04455 +- 0.031, z +1.43"
+  },
+  {
+   "name": "D patch beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.716 (x1), 0.215 (x2)"
+  },
+  {
+   "name": "B patch beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 18.8795 +- 0.022, M7 18.9486 +- 0.1, z -0.65"
+  },
+  {
+   "name": "B patch beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00550866 +- 1.5e-05, M7 0.00552327 +- 7.2e-05, z -0.20"
+  },
+  {
+   "name": "C patch beta 3.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 21.86 +- 1.9, z +11.29"
+  },
+  {
+   "name": "C patch beta 3.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -17.57 +- 1.4, z -12.46"
+  },
+  {
+   "name": "C patch beta 3.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 69.05 +- 48, z +1.45"
+  },
+  {
+   "name": "C patch beta 3.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope 0.004013 +- 0.0014, z +2.95"
+  },
+  {
+   "name": "C patch beta 3.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.006868 +- 0.00076, z -8.98"
+  },
+  {
+   "name": "C patch beta 3.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.08848 +- 0.03, z +2.96"
+  },
+  {
+   "name": "D patch beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.716 (x1), 0.0933 (x2)"
+  },
+  {
+   "name": "B patch beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 5.11912 +- 0.013, M7 5.12969 +- 0.077, z -0.14"
+  },
+  {
+   "name": "B patch beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00120851 +- 7.1e-06, M7 0.00118042 +- 3.7e-05, z +0.75"
+  },
+  {
+   "name": "C patch beta 4.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 18.76 +- 2.4, z +7.88"
+  },
+  {
+   "name": "C patch beta 4.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -22.96 +- 1.5, z -15.36"
+  },
+  {
+   "name": "C patch beta 4.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -68.09 +- 44, z -1.54"
+  },
+  {
+   "name": "C patch beta 4.0: wall density does not depend on x1",
+   "passed": false,
+   "detail": "slope 0.01094 +- 0.0014, z +7.63"
+  },
+  {
+   "name": "C patch beta 4.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.006419 +- 0.00097, z -6.64"
+  },
+  {
+   "name": "C patch beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.01569 +- 0.027, z +0.59"
+  },
+  {
+   "name": "D patch_pore beta 2.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.035 (x1), 0.952 (x2)"
+  },
+  {
+   "name": "B patch_pore beta 2.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 63.8628 +- 0.029, M7 63.8072 +- 0.13, z +0.41"
+  },
+  {
+   "name": "B patch_pore beta 2.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.0220821 +- 3e-05, M7 0.0221307 +- 0.00015, z -0.31"
+  },
+  {
+   "name": "C patch_pore beta 2.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 12.64 +- 2.4, z +5.28"
+  },
+  {
+   "name": "C patch_pore beta 2.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -17.02 +- 2.6, z -6.42"
+  },
+  {
+   "name": "C patch_pore beta 2.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope -99.92 +- 89, z -1.12"
+  },
+  {
+   "name": "C patch_pore beta 2.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.001307 +- 0.0032, z -0.41"
+  },
+  {
+   "name": "C patch_pore beta 2.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.01504 +- 0.0036, z -4.21"
+  },
+  {
+   "name": "C patch_pore beta 2.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.03708 +- 0.095, z +0.39"
+  },
+  {
+   "name": "D patch_pore beta 3.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.952 (x1), 0.716 (x2)"
+  },
+  {
+   "name": "B patch_pore beta 3.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 17.3022 +- 0.02, M7 17.2339 +- 0.098, z +0.68"
+  },
+  {
+   "name": "B patch_pore beta 3.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00563391 +- 1.7e-05, M7 0.00560843 +- 6.9e-05, z +0.36"
+  },
+  {
+   "name": "C patch_pore beta 3.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 26.89 +- 1.7, z +15.80"
+  },
+  {
+   "name": "C patch_pore beta 3.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -29.32 +- 2.2, z -13.46"
+  },
+  {
+   "name": "C patch_pore beta 3.0: energy does not depend on x1 x2",
+   "passed": false,
+   "detail": "slope 392.9 +- 85, z +4.60"
+  },
+  {
+   "name": "C patch_pore beta 3.0: wall density does not depend on x1",
+   "passed": false,
+   "detail": "slope -0.006377 +- 0.0018, z -3.54"
+  },
+  {
+   "name": "C patch_pore beta 3.0: wall density does not depend on x2",
+   "passed": false,
+   "detail": "slope -0.007882 +- 0.0022, z -3.60"
+  },
+  {
+   "name": "C patch_pore beta 3.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.1561 +- 0.076, z +2.06"
+  },
+  {
+   "name": "D patch_pore beta 4.0: hot and ideal starts give the same x",
+   "passed": true,
+   "detail": "p 0.952 (x1), 1 (x2)"
+  },
+  {
+   "name": "B patch_pore beta 4.0: energy equals M7's",
+   "passed": true,
+   "detail": "long runs 5.04143 +- 0.012, M7 5.08047 +- 0.066, z -0.59"
+  },
+  {
+   "name": "B patch_pore beta 4.0: wall density equals M7's",
+   "passed": true,
+   "detail": "long runs 0.00165697 +- 7.6e-06, M7 0.00163116 +- 3.6e-05, z +0.70"
+  },
+  {
+   "name": "C patch_pore beta 4.0: energy does not depend on x1",
+   "passed": false,
+   "detail": "slope 15.32 +- 2.4, z +6.43"
+  },
+  {
+   "name": "C patch_pore beta 4.0: energy does not depend on x2",
+   "passed": false,
+   "detail": "slope -28.12 +- 1.8, z -15.64"
+  },
+  {
+   "name": "C patch_pore beta 4.0: energy does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 56.58 +- 79, z +0.71"
+  },
+  {
+   "name": "C patch_pore beta 4.0: wall density does not depend on x1",
+   "passed": true,
+   "detail": "slope -0.00396 +- 0.0013, z -3.08"
+  },
+  {
+   "name": "C patch_pore beta 4.0: wall density does not depend on x2",
+   "passed": true,
+   "detail": "slope -0.001026 +- 0.0012, z -0.87"
+  },
+  {
+   "name": "C patch_pore beta 4.0: wall density does not depend on x1 x2",
+   "passed": true,
+   "detail": "slope 0.0005972 +- 0.041, z +0.01"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S1",
+   "text": "F2 C pore_s beta 2.0: wall density does not depend on x1: slope -0.002662 +- 0.0005, z -5.34 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_s beta 2.0: wall density does not depend on x2: slope 0.005107 +- 0.00062, z +8.28 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_s beta 3.0: energy does not depend on x1 x2: slope 9.54 +- 2.5, z +3.82 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_s beta 3.0: wall density does not depend on x2: slope 0.002886 +- 0.00039, z +7.41 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_s beta 4.0: energy does not depend on x2: slope -1.15 +- 0.34, z -3.39 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 2.0: wall density does not depend on x2: slope -0.006164 +- 0.00099, z -6.21 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 3.0: energy does not depend on x1: slope -4.28 +- 0.94, z -4.58 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 3.0: energy does not depend on x2: slope 8.738 +- 1.1, z +7.84 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 3.0: energy does not depend on x1 x2: slope 99.29 +- 19, z +5.19 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 3.0: wall density does not depend on x1 x2: slope 0.1674 +- 0.032, z +5.28 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 4.0: energy does not depend on x1: slope -9.784 +- 0.67, z -14.57 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 4.0: energy does not depend on x2: slope 11.16 +- 1.2, z +9.45 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 4.0: energy does not depend on x1 x2: slope 104.6 +- 26, z +4.04 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_m beta 4.0: wall density does not depend on x2: slope 0.0156 +- 0.00097, z +16.15 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_l beta 2.0: energy does not depend on x2: slope -5.885 +- 0.94, z -6.25 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_l beta 3.0: energy does not depend on x2: slope -8.683 +- 0.9, z -9.65 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_l beta 3.0: energy does not depend on x1 x2: slope 97.72 +- 20, z +4.79 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pore_l beta 3.0: wall density does not depend on x2: slope -0.004742 +- 0.0009, z -5.27 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pin_m beta 3.0: energy does not depend on x1: slope 6.075 +- 1.6, z +3.77 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C pin_m beta 3.0: wall density does not depend on x1: slope 0.003736 +- 0.0011, z +3.49 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 2.0: energy does not depend on x2: slope -7.847 +- 1.6, z -4.81 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 3.0: energy does not depend on x1: slope 21.86 +- 1.9, z +11.29 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 3.0: energy does not depend on x2: slope -17.57 +- 1.4, z -12.46 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 3.0: wall density does not depend on x2: slope -0.006868 +- 0.00076, z -8.98 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 4.0: energy does not depend on x1: slope 18.76 +- 2.4, z +7.88 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 4.0: energy does not depend on x2: slope -22.96 +- 1.5, z -15.36 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 4.0: wall density does not depend on x1: slope 0.01094 +- 0.0014, z +7.63 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch beta 4.0: wall density does not depend on x2: slope -0.006419 +- 0.00097, z -6.64 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 2.0: energy does not depend on x1: slope 12.64 +- 2.4, z +5.28 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 2.0: energy does not depend on x2: slope -17.02 +- 2.6, z -6.42 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 2.0: wall density does not depend on x2: slope -0.01504 +- 0.0036, z -4.21 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 3.0: energy does not depend on x1: slope 26.89 +- 1.7, z +15.80 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 3.0: energy does not depend on x2: slope -29.32 +- 2.2, z -13.46 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 3.0: energy does not depend on x1 x2: slope 392.9 +- 85, z +4.60 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 3.0: wall density does not depend on x1: slope -0.006377 +- 0.0018, z -3.54 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 3.0: wall density does not depend on x2: slope -0.007882 +- 0.0022, z -3.60 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 4.0: energy does not depend on x1: slope 15.32 +- 2.4, z +6.43 (for the gates thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "F2 C patch_pore beta 4.0: energy does not depend on x2: slope -28.12 +- 1.8, z -15.64 (for the gates thread to weigh)"
+  }
+ ],
+ "seconds": 14352.7,
+ "table": [
+  {
+   "layout": "clean",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 10014.161635095592,
+    "largest": 10996.95967494545,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 8763.69054540581,
+    "largest": 11004.038261044889,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 9173.341281721085,
+    "largest": 10995.0919908926,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 15.262438485609891,
+    "largest": 16.73787798063457,
+    "trusted": 32
+   },
+   "tau_wall": {
+    "median": 12.2462215708634,
+    "largest": 14.67363512998585,
+    "trusted": 31
+   },
+   "x_hot": [
+    [
+     1.089208482808967,
+     -1.1627562003614829
+    ],
+    [
+     0.6094084634105473,
+     0.456601529419912
+    ]
+   ],
+   "x_ideal": [
+    [
+     -0.02920742332639672,
+     -1.4355768360597077
+    ],
+    [
+     0.5526849794354645,
+     0.5512804700036257
+    ]
+   ],
+   "p_D": [
+    0.21453463154903454,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": -0.8123024830924137,
+    "wall density": 0.22293268350316775
+   },
+   "B": {
+    "energy": {
+     "long": [
+      66.59494791666667,
+      0.03119416915668896
+     ],
+     "m7": [
+      66.718125,
+      0.1673501739741153
+     ],
+     "z": -0.7235808143957182
+    },
+    "wall density": {
+     "long": [
+      0.024358805747487437,
+      2.8795172988281544e-05
+     ],
+     "m7": [
+      0.02427331972361809,
+      0.00012445005728458996
+     ],
+     "z": 0.669229757433518
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.008789052877798926,
+     "error": 0.014707046163474003,
+     "z": 0.5976083014974934
+    },
+    "energy on x2": {
+     "slope": -0.006636578240904389,
+     "error": 0.015139584082443666,
+     "z": -0.4383593502149357
+    },
+    "energy on x1 x2": {
+     "slope": 0.009737967894058395,
+     "error": 0.007868825433607451,
+     "z": 1.2375376701671266
+    },
+    "wall density on x1": {
+     "slope": 4.02874897796402e-06,
+     "error": 1.051304001508804e-05,
+     "z": 0.3832144624373221
+    },
+    "wall density on x2": {
+     "slope": 4.058234969790392e-05,
+     "error": 1.8472538429302807e-05,
+     "z": 2.196901625254087
+    },
+    "wall density on x1 x2": {
+     "slope": 7.953518943534146e-06,
+     "error": 5.9827753126229e-06,
+     "z": 1.3294029155253793
+    }
+   }
+  },
+  {
+   "layout": "clean",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 9222.100383968982,
+    "largest": 10980.747747347114,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 9542.886708046135,
+    "largest": 10869.949767317612,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 8976.480534596378,
+    "largest": 10921.436158820969,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 22.013246986179425,
+    "largest": 39.56178894740516,
+    "trusted": 32
+   },
+   "tau_wall": {
+    "median": 15.21034393007157,
+    "largest": 25.289285767278557,
+    "trusted": 27
+   },
+   "x_hot": [
+    [
+     0.2539796994263813,
+     -1.134158948975928
+    ],
+    [
+     0.3607449544517767,
+     0.48613302899404603
+    ]
+   ],
+   "x_ideal": [
+    [
+     -0.27669879342811216,
+     -0.6992983321833885
+    ],
+    [
+     0.17306364703352037,
+     0.25299837936945924
+    ]
+   ],
+   "p_D": [
+    0.42629346134549484,
+    0.42629346134549484
+   ],
+   "E": {
+    "energy": 0.1239285322319914,
+    "wall density": 0.23511225944101252
+   },
+   "B": {
+    "energy": {
+     "long": [
+      15.014778645833333,
+      0.018154030872971842
+     ],
+     "m7": [
+      15.033125,
+      0.0983609159761471
+     ],
+     "z": -0.18342283888981878
+    },
+    "wall density": {
+     "long": [
+      0.005484060929648241,
+      2.0686501750616002e-05
+     ],
+     "m7": [
+      0.00534115891959799,
+      7.793002187607516e-05
+     ],
+     "z": 1.772342279403785
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.002015797949409061,
+     "error": 0.019400209573715282,
+     "z": 0.10390598832190971
+    },
+    "energy on x2": {
+     "slope": -0.019383589365362684,
+     "error": 0.014859926110312656,
+     "z": -1.3044203060949708
+    },
+    "energy on x1 x2": {
+     "slope": 0.007337903291047003,
+     "error": 0.012552787318956402,
+     "z": 0.5845636594165647
+    },
+    "wall density on x1": {
+     "slope": -1.0173671608494147e-05,
+     "error": 1.411977953321679e-05,
+     "z": -0.7205262365861009
+    },
+    "wall density on x2": {
+     "slope": -7.239787181294074e-06,
+     "error": 1.4545407021655762e-05,
+     "z": -0.49773699495072227
+    },
+    "wall density on x1 x2": {
+     "slope": -1.3452606357290244e-05,
+     "error": 7.711810962717433e-06,
+     "z": -1.7444159902682457
+    }
+   }
+  },
+  {
+   "layout": "clean",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 9244.970872181353,
+    "largest": 10989.984724789967,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 9188.20964723434,
+    "largest": 10996.154341129783,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 7744.242181080467,
+    "largest": 10932.229524492157,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 23.113271363754862,
+    "largest": 29.04637930611007,
+    "trusted": 32
+   },
+   "tau_wall": {
+    "median": 31.468433047168013,
+    "largest": 206.23877572241764,
+    "trusted": 11
+   },
+   "x_hot": [
+    [
+     0.1378016978153683,
+     -0.9626291179777161
+    ],
+    [
+     0.2502568162865505,
+     0.19832619145557706
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1500405400799159,
+     -0.663265666717916
+    ],
+    [
+     0.07504626751476305,
+     0.07081215124806237
+    ]
+   ],
+   "p_D": [
+    0.42629346134549484,
+    0.21453463154903454
+   ],
+   "E": {
+    "energy": -0.5982616715105576,
+    "wall density": 1.3344383998598979
+   },
+   "B": {
+    "energy": {
+     "long": [
+      3.9540364583333334,
+      0.00849707737670622
+     ],
+     "m7": [
+      3.8931250000000004,
+      0.0358939047170036
+     ],
+     "z": 1.6513461490617332
+    },
+    "wall density": {
+     "long": [
+      0.001373043603433836,
+      1.7623847202299417e-05
+     ],
+     "m7": [
+      0.001450219849246231,
+      5.014647010352956e-05
+     ],
+     "z": -1.4519571129448334
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.01165613842700473,
+     "error": 0.016528325794281946,
+     "z": 0.705221966948233
+    },
+    "energy on x2": {
+     "slope": 0.00681497237226245,
+     "error": 0.022416428182492336,
+     "z": 0.3040168717684058
+    },
+    "energy on x1 x2": {
+     "slope": -0.007290874705178755,
+     "error": 0.032045092074602835,
+     "z": -0.227519230970071
+    },
+    "wall density on x1": {
+     "slope": 3.7890989293344184e-06,
+     "error": 2.5336152173321713e-05,
+     "z": 0.14955305381076128
+    },
+    "wall density on x2": {
+     "slope": -2.900831661946471e-05,
+     "error": 2.5527014570341493e-05,
+     "z": -1.1363771717029518
+    },
+    "wall density on x1 x2": {
+     "slope": 1.3031771222721715e-05,
+     "error": 2.7324516522814786e-05,
+     "z": 0.47692595811679783
+    }
+   }
+  },
+  {
+   "layout": "pore_s",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 897.0611514414011,
+    "largest": 1653.358519665479,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 847.7106816233872,
+    "largest": 1682.9507441693827,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 444.17665785171585,
+    "largest": 1571.9166938669352,
+    "trusted": 2
+   },
+   "tau_E": {
+    "median": 15.47475793111471,
+    "largest": 17.89638079734029,
+    "trusted": 30
+   },
+   "tau_wall": {
+    "median": 12.327537226021164,
+    "largest": 25.514573623268348,
+    "trusted": 23
+   },
+   "x_hot": [
+    [
+     0.2388255587133298,
+     -0.7176163544117593
+    ],
+    [
+     0.006655255482661426,
+     0.006799856480588624
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.2241342831313802,
+     -0.7368418164372242
+    ],
+    [
+     0.006314692326671219,
+     0.007282759310518865
+    ]
+   ],
+   "p_D": [
+    0.7164116566837258,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": -1.2591457617323216,
+    "wall density": -0.471333229065893
+   },
+   "B": {
+    "energy": {
+     "long": [
+      64.97600260416667,
+      0.03125794511105499
+     ],
+     "m7": [
+      64.91515625,
+      0.17806848061648223
+     ],
+     "z": 0.336556028164175
+    },
+    "wall density": {
+     "long": [
+      0.024037771358543417,
+      4.344830501096013e-05
+     ],
+     "m7": [
+      0.0240953256302521,
+      0.0003556046974684199
+     ],
+     "z": -0.16065431314214473
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": -0.5879104986149165,
+     "error": 0.3697302382790691,
+     "z": -1.590106617601471
+    },
+    "energy on x2": {
+     "slope": 0.3761933211929947,
+     "error": 0.39912289745448465,
+     "z": 0.9425500856810531
+    },
+    "energy on x1 x2": {
+     "slope": -1.8676635187410255,
+     "error": 3.1148126177244513,
+     "z": -0.5996070223015407
+    },
+    "wall density on x1": {
+     "slope": -0.0026615324811922222,
+     "error": 0.0004982622266735129,
+     "z": -5.341630046815078
+    },
+    "wall density on x2": {
+     "slope": 0.005107089847652086,
+     "error": 0.0006165937443877633,
+     "z": 8.282746774739156
+    },
+    "wall density on x1 x2": {
+     "slope": -0.009453436050519726,
+     "error": 0.004450688310563866,
+     "z": -2.124039112800072
+    }
+   }
+  },
+  {
+   "layout": "pore_s",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 2539.371616030275,
+    "largest": 4940.420094645535,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 3057.3175260089924,
+    "largest": 6978.258442737041,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 1289.8814370038208,
+    "largest": 2386.7425021614968,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 28.444165362790862,
+    "largest": 83.76984647156397,
+    "trusted": 23
+   },
+   "tau_wall": {
+    "median": 14.449181322178733,
+    "largest": 118.44879919703857,
+    "trusted": 12
+   },
+   "x_hot": [
+    [
+     0.2348325159444239,
+     -0.7158984344081001
+    ],
+    [
+     0.0065063007900296,
+     0.013838969719951832
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.2425190974470876,
+     -0.732984101291756
+    ],
+    [
+     0.008027862531272302,
+     0.01598320364107652
+    ]
+   ],
+   "p_D": [
+    0.9998909696588173,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": -0.9701616937615716,
+    "wall density": -0.4210472822735948
+   },
+   "B": {
+    "energy": {
+     "long": [
+      15.126829427083333,
+      0.029589592749373103
+     ],
+     "m7": [
+      15.30734375,
+      0.11768886500137768
+     ],
+     "z": -1.487531354444141
+    },
+    "wall density": {
+     "long": [
+      0.007090062587535014,
+      4.804796976480206e-05
+     ],
+     "m7": [
+      0.0072058823529411765,
+      0.00014929275633983083
+     ],
+     "z": -0.7384858676498518
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.24187039607749883,
+     "error": 0.2400772589882312,
+     "z": 1.0074690001744626
+    },
+    "energy on x2": {
+     "slope": 0.058571404318562725,
+     "error": 0.2012430579316149,
+     "z": 0.291048073511515
+    },
+    "energy on x1 x2": {
+     "slope": 9.539614835869287,
+     "error": 2.4965007556232974,
+     "z": 3.8211944516265715
+    },
+    "wall density on x1": {
+     "slope": -0.00045482624913009326,
+     "error": 0.0005243487405429256,
+     "z": -0.867411731854554
+    },
+    "wall density on x2": {
+     "slope": 0.002886135804481731,
+     "error": 0.00038945730907669545,
+     "z": 7.410660262928502
+    },
+    "wall density on x1 x2": {
+     "slope": 0.007912694175457343,
+     "error": 0.004544380336265722,
+     "z": 1.7412042104643652
+    }
+   }
+  },
+  {
+   "layout": "pore_s",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 6559.200276611043,
+    "largest": 10809.047812541487,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 6047.016639106943,
+    "largest": 10865.98443250311,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 5249.824184246603,
+    "largest": 10470.717999294182,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 228.7456076848217,
+    "largest": 1079.6929263213656,
+    "trusted": 0
+   },
+   "tau_wall": {
+    "median": 14.913127994789637,
+    "largest": 1077.6668076267943,
+    "trusted": 4
+   },
+   "x_hot": [
+    [
+     0.23458354070352003,
+     -0.7488884114016724
+    ],
+    [
+     0.026710888674980223,
+     0.03150621643406068
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.20302492351437781,
+     -0.6544099650987122
+    ],
+    [
+     0.011703592723492567,
+     0.02264810748729027
+    ]
+   ],
+   "p_D": [
+    0.42629346134549484,
+    0.03499797755837617
+   ],
+   "E": {
+    "energy": 0.972886637582811,
+    "wall density": 0.30257818667892666
+   },
+   "B": {
+    "energy": {
+     "long": [
+      3.5796419270833333,
+      0.047008407860658574
+     ],
+     "m7": [
+      4.1603125,
+      0.34418820081188867
+     ],
+     "z": -1.6715547636804449
+    },
+    "wall density": {
+     "long": [
+      0.0023648678221288516,
+      0.000119746239534724
+     ],
+     "m7": [
+      0.004486607142857143,
+      0.0014752577744179202
+     ],
+     "z": -1.43350141570628
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.4570178037082012,
+     "error": 0.6210805423296373,
+     "z": 0.7358430550632834
+    },
+    "energy on x2": {
+     "slope": -1.1498145462715972,
+     "error": 0.3387655776447922,
+     "z": -3.3941304021072023
+    },
+    "energy on x1 x2": {
+     "slope": 8.77171380293481,
+     "error": 3.520491360058516,
+     "z": 2.4916163415293853
+    },
+    "wall density on x1": {
+     "slope": 3.560162314551703e-05,
+     "error": 0.002744001760707083,
+     "z": 0.012974344133198768
+    },
+    "wall density on x2": {
+     "slope": -7.465927438736936e-05,
+     "error": 0.0008013690587102608,
+     "z": -0.09316465812584213
+    },
+    "wall density on x1 x2": {
+     "slope": 0.01835058779879112,
+     "error": 0.009939619558495186,
+     "z": 1.8462062547562252
+    }
+   }
+  },
+  {
+   "layout": "pore_m",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 325.981540419712,
+    "largest": 1185.500109532943,
+    "trusted": 10
+   },
+   "tau_x2": {
+    "median": 289.08749412788563,
+    "largest": 494.7052115711585,
+    "trusted": 5
+   },
+   "tau_x1x2": {
+    "median": 162.67030499287438,
+    "largest": 400.68884881273505,
+    "trusted": 24
+   },
+   "tau_E": {
+    "median": 15.419244129727968,
+    "largest": 29.82517798263007,
+    "trusted": 30
+   },
+   "tau_wall": {
+    "median": 14.62947236185936,
+    "largest": 28.902467392066136,
+    "trusted": 29
+   },
+   "x_hot": [
+    [
+     0.15837742287936662,
+     -0.7268835803655825
+    ],
+    [
+     0.002425564265104429,
+     0.0017705852619798444
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.15658356806504084,
+     -0.7312949692519055
+    ],
+    [
+     0.0019978751519858983,
+     0.0016689530371077667
+    ]
+   ],
+   "p_D": [
+    0.03499797755837617,
+    0.42629346134549484
+   ],
+   "E": {
+    "energy": -0.7092908032850136,
+    "wall density": 0.19506493900250255
+   },
+   "B": {
+    "energy": {
+     "long": [
+      58.8937109375,
+      0.034331871105914964
+     ],
+     "m7": [
+      58.658125,
+      0.1217005161246245
+     ],
+     "z": 1.8630705481468912
+    },
+    "wall density": {
+     "long": [
+      0.021951187754065044,
+      4.6975543911960125e-05
+     ],
+     "m7": [
+      0.021667682926829267,
+      0.00013605391259944948
+     ],
+     "z": 1.9696685875517852
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 0.4507713703969548,
+     "error": 0.6365427643125767,
+     "z": 0.7081556741655174
+    },
+    "energy on x2": {
+     "slope": 0.7335309444165531,
+     "error": 0.9694793072281251,
+     "z": 0.756623621512685
+    },
+    "energy on x1 x2": {
+     "slope": 2.662627813732329,
+     "error": 9.280135382549414,
+     "z": 0.28691691489104754
+    },
+    "wall density on x1": {
+     "slope": 0.0027459235234805167,
+     "error": 0.000990489106857255,
+     "z": 2.7722904820156162
+    },
+    "wall density on x2": {
+     "slope": -0.006164433288129865,
+     "error": 0.0009923722267225204,
+     "z": -6.211815609238647
+    },
+    "wall density on x1 x2": {
+     "slope": 0.015694264112720725,
+     "error": 0.013474711858862108,
+     "z": 1.1647198305319495
+    }
+   }
+  },
+  {
+   "layout": "pore_m",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 559.3033592005563,
+    "largest": 1977.3836355700248,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 339.35059344851715,
+    "largest": 795.2323451525228,
+    "trusted": 4
+   },
+   "tau_x1x2": {
+    "median": 288.90363563432464,
+    "largest": 439.52468538340617,
+    "trusted": 5
+   },
+   "tau_E": {
+    "median": 30.669947604599056,
+    "largest": 47.91487797438449,
+    "trusted": 27
+   },
+   "tau_wall": {
+    "median": 15.118938248149611,
+    "largest": 78.12746631400191,
+    "trusted": 23
+   },
+   "x_hot": [
+    [
+     0.16405753286987093,
+     -0.7362588502255885
+    ],
+    [
+     0.001640466055327706,
+     0.0009370219339237476
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1670359854441802,
+     -0.7359059141083408
+    ],
+    [
+     0.0015798106027340004,
+     0.001355547048931212
+    ]
+   ],
+   "p_D": [
+    0.9998909696588173,
+    0.21453463154903454
+   ],
+   "E": {
+    "energy": 0.06295217552433005,
+    "wall density": -1.0065068743631391
+   },
+   "B": {
+    "energy": {
+     "long": [
+      14.22802734375,
+      0.02678994343034768
+     ],
+     "m7": [
+      14.1571875,
+      0.09166383755103935
+     ],
+     "z": 0.7417902547052279
+    },
+    "wall density": {
+     "long": [
+      0.005871824186991869,
+      2.363041702738284e-05
+     ],
+     "m7": [
+      0.005907012195121951,
+      9.720651025053127e-05
+     ],
+     "z": -0.3517481610125571
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": -4.280010637997469,
+     "error": 0.9353605197859486,
+     "z": -4.575787140317749
+    },
+    "energy on x2": {
+     "slope": 8.73810487052984,
+     "error": 1.1142045799813176,
+     "z": 7.842460018138102
+    },
+    "energy on x1 x2": {
+     "slope": 99.28998948691587,
+     "error": 19.141249210673053,
+     "z": 5.187226204209929
+    },
+    "wall density on x1": {
+     "slope": -0.0010400884315713709,
+     "error": 0.0012682345303793709,
+     "z": -0.8201073276724661
+    },
+    "wall density on x2": {
+     "slope": 0.004287549489372461,
+     "error": 0.0016501757334762518,
+     "z": 2.598238116337059
+    },
+    "wall density on x1 x2": {
+     "slope": 0.16742648198473464,
+     "error": 0.031725767971124946,
+     "z": 5.277302731871362
+    }
+   }
+  },
+  {
+   "layout": "pore_m",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 2649.480168617502,
+    "largest": 5396.4815431963525,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 813.5492438866322,
+    "largest": 2291.521138785407,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 1001.7402258041147,
+    "largest": 2771.030989167042,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 123.22771805199551,
+    "largest": 651.9109394046895,
+    "trusted": 1
+   },
+   "tau_wall": {
+    "median": 13.947665616651133,
+    "largest": 119.11607631336084,
+    "trusted": 20
+   },
+   "x_hot": [
+    [
+     0.1802947801642951,
+     -0.7469104586991095
+    ],
+    [
+     0.002914796086032418,
+     0.0008071633789017433
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1828118995695066,
+     -0.748653522528923
+    ],
+    [
+     0.0033245223349475336,
+     0.0012396809650590595
+    ]
+   ],
+   "p_D": [
+    0.21453463154903454,
+    0.42629346134549484
+   ],
+   "E": {
+    "energy": 1.5597698338833472,
+    "wall density": 0.2725960708010464
+   },
+   "B": {
+    "energy": {
+     "long": [
+      3.950852864583333,
+      0.025324966991060634
+     ],
+     "m7": [
+      3.8920312500000005,
+      0.08462539043176798
+     ],
+     "z": 0.6659036676910092
+    },
+    "wall density": {
+     "long": [
+      0.0018923081808943092,
+      1.9471176141792098e-05
+     ],
+     "m7": [
+      0.0017888719512195123,
+      7.247579591825119e-05
+     ],
+     "z": 1.3783085810388267
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": -9.783970456107335,
+     "error": 0.6712886483990853,
+     "z": -14.574908244673166
+    },
+    "energy on x2": {
+     "slope": 11.158620448287955,
+     "error": 1.1807676766293609,
+     "z": 9.45030988665064
+    },
+    "energy on x1 x2": {
+     "slope": 104.5706003441727,
+     "error": 25.877501667090293,
+     "z": 4.040985165007654
+    },
+    "wall density on x1": {
+     "slope": -0.0026737909466414377,
+     "error": 0.0016205331934743246,
+     "z": -1.6499451892799508
+    },
+    "wall density on x2": {
+     "slope": 0.015600333329300128,
+     "error": 0.000966206936285822,
+     "z": 16.14595460188795
+    },
+    "wall density on x1 x2": {
+     "slope": 0.2046161236822956,
+     "error": 0.06446825935831142,
+     "z": 3.1739048908556566
+    }
+   }
+  },
+  {
+   "layout": "pore_l",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 153.9800740718797,
+    "largest": 202.60887660148015,
+    "trusted": 23
+   },
+   "tau_x2": {
+    "median": 155.822257074217,
+    "largest": 333.4210135166742,
+    "trusted": 23
+   },
+   "tau_x1x2": {
+    "median": 70.88545806609774,
+    "largest": 85.96657472314332,
+    "trusted": 31
+   },
+   "tau_E": {
+    "median": 14.497780088198049,
+    "largest": 16.177663505397042,
+    "trusted": 32
+   },
+   "tau_wall": {
+    "median": 12.335809136760993,
+    "largest": 13.977274413494191,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.12249854862152572,
+     -0.7758929223681303
+    ],
+    [
+     0.0016322570371150348,
+     0.0012699931333715227
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1233315254641674,
+     -0.7757861604278815
+    ],
+    [
+     0.0010879506283184301,
+     0.0010219824090481092
+    ]
+   ],
+   "p_D": [
+    0.21453463154903454,
+    0.42629346134549484
+   ],
+   "E": {
+    "energy": -1.2987845069775668,
+    "wall density": -0.5888370491993558
+   },
+   "B": {
+    "energy": {
+     "long": [
+      46.172213541666665,
+      0.019024808934644304
+     ],
+     "m7": [
+      46.15828125,
+      0.11279829521604406
+     ],
+     "z": 0.12179489260868415
+    },
+    "wall density": {
+     "long": [
+      0.024329243977864585,
+      2.2978955751548314e-05
+     ],
+     "m7": [
+      0.02450439453125,
+      0.00012664545607531355
+     ],
+     "z": -1.3607809322691775
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 2.05782000663475,
+     "error": 1.1419656779838177,
+     "z": 1.801998121579194
+    },
+    "energy on x2": {
+     "slope": -5.884500078661182,
+     "error": 0.9413738330816529,
+     "z": -6.250970519753944
+    },
+    "energy on x1 x2": {
+     "slope": 1.1980194857647104,
+     "error": 16.561365378125213,
+     "z": 0.07233820753372745
+    },
+    "wall density on x1": {
+     "slope": 0.0025021320347123057,
+     "error": 0.0011013843213354111,
+     "z": 2.2718064768513413
+    },
+    "wall density on x2": {
+     "slope": -0.0036042477016341515,
+     "error": 0.0012639274636799722,
+     "z": -2.8516254335832287
+    },
+    "wall density on x1 x2": {
+     "slope": -0.05625019367838561,
+     "error": 0.019661333961464106,
+     "z": -2.8609551004339315
+    }
+   }
+  },
+  {
+   "layout": "pore_l",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 355.77746963123394,
+    "largest": 753.8496649768151,
+    "trusted": 2
+   },
+   "tau_x2": {
+    "median": 316.0452211673195,
+    "largest": 812.8460102373907,
+    "trusted": 4
+   },
+   "tau_x1x2": {
+    "median": 182.5148055989328,
+    "largest": 416.74514787795096,
+    "trusted": 11
+   },
+   "tau_E": {
+    "median": 23.501203688484043,
+    "largest": 58.8780055743476,
+    "trusted": 28
+   },
+   "tau_wall": {
+    "median": 12.769295223416007,
+    "largest": 14.991831519930987,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.11577767210767223,
+     -0.7404367545880702
+    ],
+    [
+     0.0008395460374203977,
+     0.0010920273334959734
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.11688302643364241,
+     -0.7414833940966995
+    ],
+    [
+     0.0013222868995145702,
+     0.0014666042894560267
+    ]
+   ],
+   "p_D": [
+    0.9522562797299043,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": -0.2525373526771443,
+    "wall density": 0.5075249228231724
+   },
+   "B": {
+    "energy": {
+     "long": [
+      11.403606770833335,
+      0.0209301920069847
+     ],
+     "m7": [
+      11.421875,
+      0.07399904982498084
+     ],
+     "z": -0.23755177302718328
+    },
+    "wall density": {
+     "long": [
+      0.0065860595703125,
+      1.8436789167831006e-05
+     ],
+     "m7": [
+      0.0065986328125,
+      5.047225654997851e-05
+     ],
+     "z": -0.23398958207021767
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 2.053083155099059,
+     "error": 1.3074831382794219,
+     "z": 1.570255932937542
+    },
+    "energy on x2": {
+     "slope": -8.683334048752588,
+     "error": 0.8994940168605647,
+     "z": -9.653576217281984
+    },
+    "energy on x1 x2": {
+     "slope": 97.71927987308094,
+     "error": 20.40415318133818,
+     "z": 4.789185760595831
+    },
+    "wall density on x1": {
+     "slope": 0.0023331116552467667,
+     "error": 0.0009146112396360608,
+     "z": 2.5509326303218742
+    },
+    "wall density on x2": {
+     "slope": -0.004741663268713951,
+     "error": 0.0008992953569389318,
+     "z": -5.272642888821166
+    },
+    "wall density on x1 x2": {
+     "slope": 0.059057916043334414,
+     "error": 0.018462077433995153,
+     "z": 3.1988770632381867
+    }
+   }
+  },
+  {
+   "layout": "pore_l",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 880.1804657497844,
+    "largest": 5144.236872796017,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 931.5989477202197,
+    "largest": 3836.8510455761434,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 792.0257751077255,
+    "largest": 4536.513810433528,
+    "trusted": 0
+   },
+   "tau_E": {
+    "median": 55.16550800278367,
+    "largest": 633.7194662336115,
+    "trusted": 11
+   },
+   "tau_wall": {
+    "median": 12.369393347788291,
+    "largest": 14.252916176965782,
+    "trusted": 17
+   },
+   "x_hot": [
+    [
+     0.1124931704459287,
+     -0.7264642524786431
+    ],
+    [
+     0.001547977047011212,
+     0.0018159788840325332
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.11519051056440352,
+     -0.7272234189107302
+    ],
+    [
+     0.001448001834788516,
+     0.0013014820989183272
+    ]
+   ],
+   "p_D": [
+    0.42629346134549484,
+    0.9522562797299043
+   ],
+   "E": {
+    "energy": 0.029537256438924322,
+    "wall density": -0.0537821863117756
+   },
+   "B": {
+    "energy": {
+     "long": [
+      2.885390625,
+      0.013821596035266165
+     ],
+     "m7": [
+      2.949375,
+      0.07818004310963891
+     ],
+     "z": -0.805925534603204
+    },
+    "wall density": {
+     "long": [
+      0.0018598429361979167,
+      1.1893308263133982e-05
+     ],
+     "m7": [
+      0.0019794921875,
+      6.920981472618123e-05
+     ],
+     "z": -1.703816038052335
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 3.976722248168109,
+     "error": 2.5165091805907496,
+     "z": 1.5802534236074492
+    },
+    "energy on x2": {
+     "slope": -1.2223928729907805,
+     "error": 1.4997990720749723,
+     "z": -0.8150377578908617
+    },
+    "energy on x1 x2": {
+     "slope": 48.676372686655604,
+     "error": 38.689720008772966,
+     "z": 1.2581216063496492
+    },
+    "wall density on x1": {
+     "slope": 0.004031144593242385,
+     "error": 0.001914515712446014,
+     "z": 2.1055688219409463
+    },
+    "wall density on x2": {
+     "slope": -0.0005683159005203515,
+     "error": 0.0011399743450720393,
+     "z": -0.49853393892336895
+    },
+    "wall density on x1 x2": {
+     "slope": 0.073010119872495,
+     "error": 0.0264393838248461,
+     "z": 2.7614153323756585
+    }
+   }
+  },
+  {
+   "layout": "pin_m",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 213.3067275443433,
+    "largest": 445.7257073801741,
+    "trusted": 17
+   },
+   "tau_x2": {
+    "median": 186.52656065796458,
+    "largest": 336.9419386447072,
+    "trusted": 23
+   },
+   "tau_x1x2": {
+    "median": 122.20891308739078,
+    "largest": 287.7807673318679,
+    "trusted": 25
+   },
+   "tau_E": {
+    "median": 16.54290659664865,
+    "largest": 20.21004919246795,
+    "trusted": 30
+   },
+   "tau_wall": {
+    "median": 14.995165621415296,
+    "largest": 20.262022069051685,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.18652728223232193,
+     -0.7614801774255382
+    ],
+    [
+     0.0012396502571732702,
+     0.0012763108343072519
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.18639688165455992,
+     -0.7599347201773661
+    ],
+    [
+     0.001325399377464201,
+     0.0008897899250559082
+    ]
+   ],
+   "p_D": [
+    0.7164116566837258,
+    0.21453463154903454
+   ],
+   "E": {
+    "energy": -0.007156647488902639,
+    "wall density": 1.223642608643122
+   },
+   "B": {
+    "energy": {
+     "long": [
+      58.016979166666665,
+      0.024189011904809293
+     ],
+     "m7": [
+      57.714375000000004,
+      0.15205377852095622
+     ],
+     "z": 1.9653989124709006
+    },
+    "wall density": {
+     "long": [
+      0.011950262379606363,
+      2.2131976619234795e-05
+     ],
+     "m7": [
+      0.011940954773869347,
+      0.00011507513134387953
+     ],
+     "z": 0.07942721555768628
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": -0.560373616497386,
+     "error": 1.0721623164573455,
+     "z": -0.522657444582627
+    },
+    "energy on x2": {
+     "slope": -1.4125963216723014,
+     "error": 1.4912144493192143,
+     "z": -0.947279126967416
+    },
+    "energy on x1 x2": {
+     "slope": -9.02451298376999,
+     "error": 18.950575727577778,
+     "z": -0.47621313006533567
+    },
+    "wall density on x1": {
+     "slope": -0.0006744253034454606,
+     "error": 0.0005287054347914976,
+     "z": -1.2756163622782308
+    },
+    "wall density on x2": {
+     "slope": -0.001618858986956149,
+     "error": 0.000971874387942716,
+     "z": -1.6657080452371869
+    },
+    "wall density on x1 x2": {
+     "slope": 0.014097169399661998,
+     "error": 0.011165720107301227,
+     "z": 1.2625401016853275
+    }
+   }
+  },
+  {
+   "layout": "pin_m",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 325.5878826404328,
+    "largest": 950.747685384685,
+    "trusted": 4
+   },
+   "tau_x2": {
+    "median": 200.76553382710244,
+    "largest": 333.22301530818675,
+    "trusted": 17
+   },
+   "tau_x1x2": {
+    "median": 179.17783447462082,
+    "largest": 798.1801078558459,
+    "trusted": 16
+   },
+   "tau_E": {
+    "median": 24.480573464513387,
+    "largest": 92.91007896913874,
+    "trusted": 26
+   },
+   "tau_wall": {
+    "median": 21.335945559424594,
+    "largest": 78.61712798692598,
+    "trusted": 27
+   },
+   "x_hot": [
+    [
+     0.17911482372745052,
+     -0.7552015005588104
+    ],
+    [
+     0.0012227524180879643,
+     0.0005462785390618315
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.17746728630769992,
+     -0.7563215214064385
+    ],
+    [
+     0.000955406044802258,
+     0.0007441824590165451
+    ]
+   ],
+   "p_D": [
+    0.09332629866697198,
+    0.09332629866697198
+   ],
+   "E": {
+    "energy": 0.24132822536415374,
+    "wall density": 1.0970421777594035
+   },
+   "B": {
+    "energy": {
+     "long": [
+      12.895742187500002,
+      0.027502855616890826
+     ],
+     "m7": [
+      12.748125,
+      0.10893363327427089
+     ],
+     "z": 1.3138827384873115
+    },
+    "wall density": {
+     "long": [
+      0.00243142797319933,
+      1.3384195016206137e-05
+     ],
+     "m7": [
+      0.002446608040201005,
+      5.837414778846981e-05
+     ],
+     "z": -0.2534705491384391
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 6.074976653551866,
+     "error": 1.613223588808382,
+     "z": 3.7657375553497747
+    },
+    "energy on x2": {
+     "slope": 0.624840330590663,
+     "error": 3.420386031064247,
+     "z": 0.18268123098264585
+    },
+    "energy on x1 x2": {
+     "slope": 95.04961295600407,
+     "error": 88.01225760617862,
+     "z": 1.079958809616212
+    },
+    "wall density on x1": {
+     "slope": 0.0037363113858185568,
+     "error": 0.0010698418741539669,
+     "z": 3.4923959101649853
+    },
+    "wall density on x2": {
+     "slope": 0.0031364301442410657,
+     "error": 0.0017403928240618519,
+     "z": 1.8021392072400317
+    },
+    "wall density on x1 x2": {
+     "slope": 0.1429317366251665,
+     "error": 0.05707243932442899,
+     "z": 2.5043915822954275
+    }
+   }
+  },
+  {
+   "layout": "pin_m",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 1612.603485879259,
+    "largest": 5676.466231711245,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 543.5054102189347,
+    "largest": 1695.0372863409252,
+    "trusted": 3
+   },
+   "tau_x1x2": {
+    "median": 975.6729987144947,
+    "largest": 2243.6996820805734,
+    "trusted": 1
+   },
+   "tau_E": {
+    "median": 20.46240476504186,
+    "largest": 110.41254280698105,
+    "trusted": 28
+   },
+   "tau_wall": {
+    "median": 20.028551742101047,
+    "largest": 181.00547960128696,
+    "trusted": 10
+   },
+   "x_hot": [
+    [
+     0.17312198516651356,
+     -0.7547670039771144
+    ],
+    [
+     0.0019665365749151815,
+     0.00045927218750338087
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1728449571959964,
+     -0.7558608124868154
+    ],
+    [
+     0.00201211494323869,
+     0.00048361508588476643
+    ]
+   ],
+   "p_D": [
+    0.9522562797299043,
+    0.21453463154903454
+   ],
+   "E": {
+    "energy": -0.14786300476228542,
+    "wall density": 0.7581220729552579
+   },
+   "B": {
+    "energy": {
+     "long": [
+      3.5795442708333334,
+      0.00865478305438744
+     ],
+     "m7": [
+      3.560625,
+      0.039236694931743005
+     ],
+     "z": 0.47086418588620876
+    },
+    "wall density": {
+     "long": [
+      0.0006470830716080401,
+      8.462037474135838e-06
+     ],
+     "m7": [
+      0.0005896670854271357,
+      3.13915177868311e-05
+     ],
+     "z": 1.7659908934137443
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": -1.8992069334506745,
+     "error": 1.297030063404624,
+     "z": -1.4642736410175208
+    },
+    "energy on x2": {
+     "slope": -9.304223386546404,
+     "error": 5.525275994054555,
+     "z": -1.6839382135042966
+    },
+    "energy on x1 x2": {
+     "slope": 360.86569012865846,
+     "error": 153.0731228895381,
+     "z": 2.357472581186374
+    },
+    "wall density on x1": {
+     "slope": 0.002832976081623157,
+     "error": 0.00106009630470833,
+     "z": 2.6723761502051544
+    },
+    "wall density on x2": {
+     "slope": 0.0011740108655548002,
+     "error": 0.00399433695882045,
+     "z": 0.29391883500522
+    },
+    "wall density on x1 x2": {
+     "slope": 0.22126398275952522,
+     "error": 0.12310318453954615,
+     "z": 1.7973863437175788
+    }
+   }
+  },
+  {
+   "layout": "patch",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 164.80249800503037,
+    "largest": 208.52216761227947,
+    "trusted": 25
+   },
+   "tau_x2": {
+    "median": 174.26697692134204,
+    "largest": 497.70678867370464,
+    "trusted": 19
+   },
+   "tau_x1x2": {
+    "median": 85.57923204097463,
+    "largest": 303.286800145734,
+    "trusted": 26
+   },
+   "tau_E": {
+    "median": 15.165750733835647,
+    "largest": 17.063414223795085,
+    "trusted": 31
+   },
+   "tau_wall": {
+    "median": 12.19913073944279,
+    "largest": 13.654510727605121,
+    "trusted": 31
+   },
+   "x_hot": [
+    [
+     0.19745454304044094,
+     -0.8200041330058787
+    ],
+    [
+     0.0009991131363395966,
+     0.001177923453107428
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.19729762054777739,
+     -0.8181560667543125
+    ],
+    [
+     0.0009795177996571327,
+     0.0011463993584872457
+    ]
+   ],
+   "p_D": [
+    0.9522562797299043,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": 0.7621055810125164,
+    "wall density": 0.48217452306625175
+   },
+   "B": {
+    "energy": {
+     "long": [
+      72.65081380208333,
+      0.02341223503728929
+     ],
+     "m7": [
+      72.7890625,
+      0.1390782294474946
+     ],
+     "z": -0.9802435160936951
+    },
+    "wall density": {
+     "long": [
+      0.024517839219835066,
+      2.667411352355817e-05
+     ],
+     "m7": [
+      0.024518229166666662,
+      0.00010951747882360036
+     ],
+     "z": -0.0034594578006447193
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 4.080912912198293,
+     "error": 1.4570761541661268,
+     "z": 2.8007547172671754
+    },
+    "energy on x2": {
+     "slope": -7.847338693377466,
+     "error": 1.6322323044328817,
+     "z": -4.807733967809209
+    },
+    "energy on x1 x2": {
+     "slope": -60.89809535827272,
+     "error": 39.9790757317992,
+     "z": -1.523249205829804
+    },
+    "wall density on x1": {
+     "slope": -0.002363248455866991,
+     "error": 0.0012725022040631687,
+     "z": -1.8571664931667782
+    },
+    "wall density on x2": {
+     "slope": -0.0038900259488078375,
+     "error": 0.001414007320646764,
+     "z": -2.7510649287363997
+    },
+    "wall density on x1 x2": {
+     "slope": 0.044550533376465404,
+     "error": 0.031049907749853695,
+     "z": 1.4348040495120415
+    }
+   }
+  },
+  {
+   "layout": "patch",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 214.33970112029144,
+    "largest": 316.3017839533008,
+    "trusted": 14
+   },
+   "tau_x2": {
+    "median": 278.79188843490294,
+    "largest": 560.4523821154966,
+    "trusted": 7
+   },
+   "tau_x1x2": {
+    "median": 131.22562490608908,
+    "largest": 210.60959821870355,
+    "trusted": 22
+   },
+   "tau_E": {
+    "median": 27.212699900797944,
+    "largest": 48.13610432091175,
+    "trusted": 31
+   },
+   "tau_wall": {
+    "median": 16.47374049460459,
+    "largest": 24.10809877176125,
+    "trusted": 31
+   },
+   "x_hot": [
+    [
+     0.17671322739468776,
+     -0.794908852023813
+    ],
+    [
+     0.000741435484185829,
+     0.0006484083244383553
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1762744596966317,
+     -0.7946914270380605
+    ],
+    [
+     0.0005905944956940291,
+     0.0005486164103309227
+    ]
+   ],
+   "p_D": [
+    0.7164116566837258,
+    0.21453463154903454
+   ],
+   "E": {
+    "energy": 0.47579392139431986,
+    "wall density": 1.2391590906332697
+   },
+   "B": {
+    "energy": {
+     "long": [
+      18.87953125,
+      0.022432886171878268
+     ],
+     "m7": [
+      18.94859375,
+      0.10404293954050496
+     ],
+     "z": -0.6488771210583386
+    },
+    "wall density": {
+     "long": [
+      0.005508660210503472,
+      1.4617290016665125e-05
+     ],
+     "m7": [
+      0.005523274739583334,
+      7.2316212728362e-05
+     ],
+     "z": -0.19808596195243927
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 21.86306385192767,
+     "error": 1.9369000721512437,
+     "z": 11.287657100268042
+    },
+    "energy on x2": {
+     "slope": -17.568537057818222,
+     "error": 1.410268147158863,
+     "z": -12.45758623508014
+    },
+    "energy on x1 x2": {
+     "slope": 69.04960109675118,
+     "error": 47.77276086294813,
+     "z": 1.4453759809872126
+    },
+    "wall density on x1": {
+     "slope": 0.004013380770279559,
+     "error": 0.0013624222302147926,
+     "z": 2.945768706113104
+    },
+    "wall density on x2": {
+     "slope": -0.006868490610809233,
+     "error": 0.000764982637609865,
+     "z": -8.978622877336607
+    },
+    "wall density on x1 x2": {
+     "slope": 0.08848417023885849,
+     "error": 0.029915058923876064,
+     "z": 2.9578470984804492
+    }
+   }
+  },
+  {
+   "layout": "patch",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 464.94495907900466,
+    "largest": 1059.268141742323,
+    "trusted": 0
+   },
+   "tau_x2": {
+    "median": 727.4504649225336,
+    "largest": 1449.8896731845275,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 447.4648334749116,
+    "largest": 1128.1222429406027,
+    "trusted": 4
+   },
+   "tau_E": {
+    "median": 46.05987287995785,
+    "largest": 84.81839056957384,
+    "trusted": 21
+   },
+   "tau_wall": {
+    "median": 25.04019086111802,
+    "largest": 39.52174390252924,
+    "trusted": 29
+   },
+   "x_hot": [
+    [
+     0.17394939305945384,
+     -0.7775356438815095
+    ],
+    [
+     0.0006154973184266004,
+     0.0012401046431392774
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.17275983186835084,
+     -0.7796357359936291
+    ],
+    [
+     0.0005391813004444567,
+     0.0009555222171696353
+    ]
+   ],
+   "p_D": [
+    0.7164116566837258,
+    0.09332629866697198
+   ],
+   "E": {
+    "energy": -1.2818956212395587,
+    "wall density": -0.13838331496444764
+   },
+   "B": {
+    "energy": {
+     "long": [
+      5.11912109375,
+      0.012650796199728283
+     ],
+     "m7": [
+      5.1296875,
+      0.07693844773312841
+     ],
+     "z": -0.1355161222364696
+    },
+    "wall density": {
+     "long": [
+      0.0012085130479600695,
+      7.071353385112813e-06
+     ],
+     "m7": [
+      0.001180419921875,
+      3.669183204495501e-05
+     ],
+     "z": 0.7518159629310892
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 18.75585302076013,
+     "error": 2.3807584608296004,
+     "z": 7.878099912002185
+    },
+    "energy on x2": {
+     "slope": -22.958486528833973,
+     "error": 1.494239112544868,
+     "z": -15.364667097846826
+    },
+    "energy on x1 x2": {
+     "slope": -68.08735983165589,
+     "error": 44.251315988386615,
+     "z": -1.5386516380558002
+    },
+    "wall density on x1": {
+     "slope": 0.010936503996409074,
+     "error": 0.0014332511946570578,
+     "z": 7.630556344330076
+    },
+    "wall density on x2": {
+     "slope": -0.00641924466863436,
+     "error": 0.0009669516800281667,
+     "z": -6.638640586929196
+    },
+    "wall density on x1 x2": {
+     "slope": 0.01568725967434233,
+     "error": 0.026733212147068336,
+     "z": 0.5868078848153926
+    }
+   }
+  },
+  {
+   "layout": "patch_pore",
+   "beta": 2.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 81.57196671234958,
+    "largest": 186.2235951914691,
+    "trusted": 28
+   },
+   "tau_x2": {
+    "median": 71.37094038575623,
+    "largest": 98.44826292890554,
+    "trusted": 30
+   },
+   "tau_x1x2": {
+    "median": 37.02676575437937,
+    "largest": 48.774218021688746,
+    "trusted": 32
+   },
+   "tau_E": {
+    "median": 13.396245577358336,
+    "largest": 15.128667828811494,
+    "trusted": 31
+   },
+   "tau_wall": {
+    "median": 12.248272062759714,
+    "largest": 12.843701082763506,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.21332017229802894,
+     -0.8092848635474226
+    ],
+    [
+     0.0005153526461302107,
+     0.00037544859352640827
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.21216213259755,
+     -0.8095585883287295
+    ],
+    [
+     0.0004978553635300398,
+     0.00047136722369607814
+    ]
+   ],
+   "p_D": [
+    0.03499797755837617,
+    0.9522562797299043
+   ],
+   "E": {
+    "energy": 0.6070031567773319,
+    "wall density": 0.026613270236572124
+   },
+   "B": {
+    "energy": {
+     "long": [
+      63.86279296875,
+      0.028898642894005046
+     ],
+     "m7": [
+      63.8071875,
+      0.13351797924343356
+     ],
+     "z": 0.40703925236511884
+    },
+    "wall density": {
+     "long": [
+      0.022082116740319867,
+      3.038739368471035e-05
+     ],
+     "m7": [
+      0.02213068181818182,
+      0.00015217451666617277
+     ],
+     "z": -0.3129619540112885
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 12.640850397829562,
+     "error": 2.3939621914939404,
+     "z": 5.280304944975384
+    },
+    "energy on x2": {
+     "slope": -17.020537178771402,
+     "error": 2.6491206695336653,
+     "z": -6.424976172100002
+    },
+    "energy on x1 x2": {
+     "slope": -99.92259120868387,
+     "error": 89.1164098344322,
+     "z": -1.1212591642137322
+    },
+    "wall density on x1": {
+     "slope": -0.0013071989167175871,
+     "error": 0.003172035161288571,
+     "z": -0.41210101724930615
+    },
+    "wall density on x2": {
+     "slope": -0.015037632075009232,
+     "error": 0.0035697523627359518,
+     "z": -4.212514075761826
+    },
+    "wall density on x1 x2": {
+     "slope": 0.03707730517493904,
+     "error": 0.09483073413646985,
+     "z": 0.3909840571473538
+    }
+   }
+  },
+  {
+   "layout": "patch_pore",
+   "beta": 3.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 167.1849239015869,
+    "largest": 338.4643791468328,
+    "trusted": 20
+   },
+   "tau_x2": {
+    "median": 162.85025769659376,
+    "largest": 227.53075278863602,
+    "trusted": 19
+   },
+   "tau_x1x2": {
+    "median": 75.11299855274643,
+    "largest": 124.56231466469907,
+    "trusted": 27
+   },
+   "tau_E": {
+    "median": 20.40181263137756,
+    "largest": 34.584374370334935,
+    "trusted": 31
+   },
+   "tau_wall": {
+    "median": 11.512428159368678,
+    "largest": 12.814295299588224,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.1914436178820072,
+     -0.7847361752609173
+    ],
+    [
+     0.0004530922114423411,
+     0.0006647517476241911
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.1917517766671634,
+     -0.7850022588011493
+    ],
+    [
+     0.0005251738143822284,
+     0.0004807472852900172
+    ]
+   ],
+   "p_D": [
+    0.9522562797299043,
+    0.7164116566837258
+   ],
+   "E": {
+    "energy": -1.5437284902935848,
+    "wall density": -0.3471421818988297
+   },
+   "B": {
+    "energy": {
+     "long": [
+      17.30215494791667,
+      0.020455676061671292
+     ],
+     "m7": [
+      17.233906250000004,
+      0.0978935616578664
+     ],
+     "z": 0.6824329293023647
+    },
+    "wall density": {
+     "long": [
+      0.005633910721801348,
+      1.710687243700635e-05
+     ],
+     "m7": [
+      0.00560842803030303,
+      6.869391533390297e-05
+     ],
+     "z": 0.3599659888679162
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 26.89213525564582,
+     "error": 1.7022927393194507,
+     "z": 15.797597342979248
+    },
+    "energy on x2": {
+     "slope": -29.31515865348689,
+     "error": 2.1784561688527853,
+     "z": -13.456850347796893
+    },
+    "energy on x1 x2": {
+     "slope": 392.94524414325207,
+     "error": 85.34639188773455,
+     "z": 4.60412251123792
+    },
+    "wall density on x1": {
+     "slope": -0.0063769400819637945,
+     "error": 0.001801251004318647,
+     "z": -3.540283984116904
+    },
+    "wall density on x2": {
+     "slope": -0.007882430843134832,
+     "error": 0.002191701833683556,
+     "z": -3.5964886838128725
+    },
+    "wall density on x1 x2": {
+     "slope": 0.15614914107217528,
+     "error": 0.07572297138390649,
+     "z": 2.0621105883512896
+    }
+   }
+  },
+  {
+   "layout": "patch_pore",
+   "beta": 4.0,
+   "chains": 32,
+   "tau_x1": {
+    "median": 409.39803167624143,
+    "largest": 1184.3714396405194,
+    "trusted": 1
+   },
+   "tau_x2": {
+    "median": 460.58711345670514,
+    "largest": 1403.9913970330829,
+    "trusted": 0
+   },
+   "tau_x1x2": {
+    "median": 274.88348054660736,
+    "largest": 736.2223288337852,
+    "trusted": 9
+   },
+   "tau_E": {
+    "median": 36.90226979407944,
+    "largest": 69.17583845086942,
+    "trusted": 21
+   },
+   "tau_wall": {
+    "median": 10.966524400757635,
+    "largest": 13.144292809029592,
+    "trusted": 32
+   },
+   "x_hot": [
+    [
+     0.1863222035636232,
+     -0.7726617935840735
+    ],
+    [
+     0.000608138727167893,
+     0.0006012390148336299
+    ]
+   ],
+   "x_ideal": [
+    [
+     0.18805997992276846,
+     -0.7712211758449675
+    ],
+    [
+     0.0005988339843007317,
+     0.0006460982326322209
+    ]
+   ],
+   "p_D": [
+    0.9522562797299043,
+    0.9998909696588173
+   ],
+   "E": {
+    "energy": 1.089302094406515,
+    "wall density": 1.2014712453430154
+   },
+   "B": {
+    "energy": {
+     "long": [
+      5.041432291666666,
+      0.011864099167797777
+     ],
+     "m7": [
+      5.08046875,
+      0.06554676636363663
+     ],
+     "z": -0.5860289438659564
+    },
+    "wall density": {
+     "long": [
+      0.0016569668034511786,
+      7.612951080994078e-06
+     ],
+     "m7": [
+      0.0016311553030303031,
+      3.583572134432825e-05
+     ],
+     "z": 0.7045499047558095
+    }
+   },
+   "C": {
+    "energy on x1": {
+     "slope": 15.320045293491587,
+     "error": 2.3838840501291525,
+     "z": 6.426506059580199
+    },
+    "energy on x2": {
+     "slope": -28.1211609847849,
+     "error": 1.7981722724125635,
+     "z": -15.638746863255449
+    },
+    "energy on x1 x2": {
+     "slope": 56.58298492553141,
+     "error": 79.34466298963902,
+     "z": 0.7131290598955613
+    },
+    "wall density on x1": {
+     "slope": -0.003959830136223877,
+     "error": 0.0012866936624752168,
+     "z": -3.077523618641549
+    },
+    "wall density on x2": {
+     "slope": -0.0010255253363404219,
+     "error": 0.0011846784498931238,
+     "z": -0.8656571210803573
+    },
+    "wall density on x1 x2": {
+     "slope": 0.0005971914425253241,
+     "error": 0.04054211366789642,
+     "z": 0.014730150663018209
+    }
+   }
+  }
+ ]
+}

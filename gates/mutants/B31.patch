@@ -1,0 +1,13 @@
+B31: the third perpendicular vector has the angle of the physical one
+
+--- a/src/lattice/state.py
++++ b/src/lattice/state.py
+@@ -38,7 +38,7 @@
+ E_PAR = tuple((cos(2 * pi * a / 5), -sin(2 * pi * a / 5)) for a in range(5))
+ # Perpendicular space: Tang and Jaric Eq. 2.9 (unit vectors, no prefactor), mirrored in y in
+ # the same way as E_PAR so that the pair has the handedness of their Eqs. 2.5-2.7.
+-E_PERP = tuple((cos(4 * pi * a / 5), -sin(4 * pi * a / 5)) for a in range(5))
++E_PERP = tuple((cos((2 if a == 2 else 4) * pi * a / 5), -sin((2 if a == 2 else 4) * pi * a / 5)) for a in range(5))
+ 
+ 
+ class FlipStatus(IntEnum):
