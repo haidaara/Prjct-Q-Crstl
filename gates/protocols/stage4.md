@@ -436,3 +436,31 @@ Per gate:
   starts on nine points: signed sum of z over root 9 is -0.01 (M5_starts.txt).
   **G30 is PASSED: 39 of 40 lines in the first run, the fortieth judged and passed in the
   extension, the starts line passed.**
+- G35, outcome (bb029d5, log G35.log): PASSED 54 of 54, no repeat, no unjudged line. Weighed
+  by the gates thread at 20:19 UTC:
+  (1) Smallest p of the gate, 0.0022 (s_b on 199 tiles at beta 2, chi-square 17.2 on 7): one
+  such value among 30 lines A is expected 6% of the time, Fisher's sum over the 30 gives
+  0.72, and no single sampler is more than 2.3 errors from the exact mean 0. Chance.
+  (2) s_b on 199 tiles at beta 3 is judged although its chains hold 387 to 680 of its own
+  times: the length of 800 slowest times is the rule for the error of ONE chain; here the
+  error comes from the scatter of 16 chains after a burn-in of more than 20 of s_b's times
+  (rule U3 as amended), so the line stands as printed.
+  (3) The energy time of the compiled plain sampler on 521 tiles lies below the other three
+  at beta 2 and 3 (7.50(16) against 7.91 to 8.39; 9.85(22) against 10.35 to 10.54), about two
+  errors of the plain group each time; the three comparisons at one temperature share that
+  group. All six cells and temperatures: sum of z-squared 9.9 on 6, p 0.13. Not a finding.
+  Because two temperatures lean the same way it gets a direct test, fixed here before it is
+  run ("G35x"): 521 tiles, beta 2 and 3, compiled plain against compiled general, 64 chains
+  each, fresh seed names, same reading interval and duration as G35; tau_E compared by Welch
+  and Student, p > 0.001 each. Prediction: equal (the first run's lean of 6% would stand at
+  about four errors). A failure is a finding for the gates thread to class; the equilibrium
+  lines of G35 are not touched by it.
+- G36, outcome (6d4a695, log G36.log): PASSED 7 of 7. A: exact local slopes on 29 tiles
+  1.999477, 1.999929, 1.999990, 1.999999 between beta 4 and 8. B (record): times of the odd
+  quantity on 76 tiles 99.3(5.1), 272(13), 686(42), 1,844(75), 4,859(338) sweeps at beta 3 to
+  5 (M6: 103(5), 259(11), 658(35)) and on 199 tiles 83.7(4.2), 217(11), 554(16), 1,420(84) at
+  beta 3 to 4.5; local slopes 1.85 to 2.02 with errors 0.12 to 0.16, every 99.9% interval
+  holds 2; lines through all temperatures 1.938(35) and 1.887(46). The runs cannot show the
+  slopes rising to 2; they do not contradict a barrier of 2. C: final energies agree among the
+  four samplers (p 0.27 to 0.82), stuck share 1,034 of 8,000 against M6's 48 of 400 (p 0.65),
+  zero temperature against beta 40 in the time of the last lowering move p 0.032.
