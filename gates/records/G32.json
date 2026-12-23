@@ -527,5 +527,16 @@
     1.5488105222320137e-09
    ]
   }
+ },
+ "held_chains": {
+  "cell": 76,
+  "beta": 5.0,
+  "chains": {
+   "22": 216.8,
+   "5": 257.2
+  },
+  "median of 32": 115.9,
+  "quantity": "(<E> - E0) / x",
+  "note": "At least one bin of 4,096 sweeps wholly on energy 4: first-level tilings left only through energy 6 (class S3, gates thread, 23 December 2026)"
  }
 }
