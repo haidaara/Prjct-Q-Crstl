@@ -402,3 +402,25 @@ Per gate:
   docs/m5/exit-test.md, Section 4 item 8); rule for M8 on: a seed name holds layout and
   temperature (already Rule 4 for the gates). No change of the core.
 
+- G30, first run (23 December, ended 17:00 UTC): INCOMPLETE, 39 pass, 0 fail, 1 unjudged of
+  40 (log G30.log). Slopes 12 of 12 (largest |z| 2.08), fits 11 of 11 judged (smallest p
+  0.055), line B 12 of 12 (smallest p 0.153), the planted temperature error is seen in all
+  four pairs (z -20.4 to -6.5). Unjudged: the fit on 199 tiles at beta 4.0 and 4.2, where
+  only two levels reach 100 counts in both histograms (the third level, energy 6, is
+  expected about 60 times in 40,000 states at beta 4.2). Record line of the starts (random
+  minus ideal, four chains each): five of six differences negative, -0.0079(58) and
+  -0.0070(52) on 199 tiles, sum of z-squared 7.4 on 6; sum of the six z over root 6 is -2.4.
+  That is the opposite sign of a slow start-up from traps (+0.0015 at most) and is not
+  resolved; it gets a judged line below.
+- G30 extension, fixed at 17:10 UTC before it is run; the first run stays as it is. Cell of
+  199 tiles, pair (4.0, 4.2), fresh seed names, the same layout of chains (half from the
+  ideal tiling, half from a random one), four times the states (160,000 per temperature),
+  the same spacing rule, and 5 exp(2 beta) sweeps dropped from every start (rule U3, as
+  G31). Judged: (1) "A fit": at least three levels with 100 counts in both histograms,
+  chi-square at p > 0.001; if there are still only two levels the line is waived on line B
+  of the same pair, which reweights all levels (written here in advance). (2) "starts":
+  random minus ideal mean energy at beta 4.0 and at 4.2, Student's law with Welch's degrees
+  of freedom, p > 0.001 each; prediction: no difference (the first run's -0.007 would stand
+  at about 3.5 errors of the extension). A failure of (2) is a finding for the gates thread
+  to class. Slope and line B of the extension are records. G30 is PASSED when (1) is judged
+  and passes or is waived as written, and (2) passes.
