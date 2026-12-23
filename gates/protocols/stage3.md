@@ -139,3 +139,14 @@ mean is low by 2 tau_int / n of itself).
   build the kernel into an empty build folder, 20 rounds, for both kernels. Expected to FAIL
   before the door fix (temporary name from `id(code)`, equal in every fork) and pass after.
 - G20 line P: beta 1 instead of beta 0.
+
+## Amendment of 23 December 2026, 16:50 UTC (gates thread; G26 has not run)
+
+- G26 line B. The two groups of 16 chains are compared by errors taken from the scatter of the
+  chains, so the difference over the combined error follows Student's law, not the normal law.
+  As in stage 4 (Rule 4 as amended on 23 December) the line is judged by the two-sided p of
+  Student's law with Welch's degrees of freedom: pass at p > 0.001, one repeat with fresh
+  seeds and four times the data at p > 0.01. The limit "|z| < 3.29" is withdrawn (at 30
+  degrees of freedom it stands for p = 0.0026). Proposed by the runner before the gate ran,
+  tried on 4,000 made-up comparisons (4.8% below 0.05, 0.7% below 0.01). Lines A, C and P are
+  unchanged.
