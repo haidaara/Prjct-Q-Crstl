@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 17:55 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 18:15 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -70,7 +70,10 @@ resuming: `/mnt/project-files/chatgpt-review/gates-dec22/R2_findings.md`.
 ## Order of the remaining work
 
 Done: stages 0 to 3, door fixes 1 to 13, G23, G38, error tool revision (E1 to E11) and
-requote, burn-in rule (G24c), amendments of M2, M4, M5, M6, M7. Pull request of the gates
-branch opened 23 December. Left, in order: G32 sampling lines; G24b lines Z and K; G37 E2;
+requote, burn-in rule (G24c), amendments of M2, M4, M5, M6, M7, G32, G33. On haidar's word
+of 23 December the whole milestone stack was merged into main (pull requests 15, 12, 11,
+10, 9, 8, 5, 3, 2; main at 564bebd, equal in content to the gates tree at 7bd3356). The
+lab pull requests 6, 7, 13, 14 are not merged (not part of the tested tree). What follows
+goes to main as a follow-up pull request. Left, in order: G32 sampling lines; G24b lines Z and K; G37 E2;
 the nine stage 4 gates as amended; G26; G39 for M6 and M7; G46 on the final tree; final
 report and plan document.
