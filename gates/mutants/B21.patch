@@ -1,0 +1,20 @@
+B21: compiled runs: one extra number of the accept stream per attempt
+
+--- a/src/sampler/fast/kernel.c
++++ b/src/sampler/fast/kernel.c
+@@ -168,6 +168,7 @@
+     Hexagon h;
+     for (long long t = 0; t < attempts; t++) {
+         int c = (int)below(pick, un, limit);
++        next(acc);
+         int status = hexagon_at(nb, idx, c, &h);
+         if (status) { counts[status]++; continue; }
+         int delta = flip_and_cost(nb, idx, coord, c, &h);
+@@ -257,6 +258,7 @@
+     while (t < attempts && e > target) {
+         t++;
+         int c = (int)below(pick, un, limit);
++        next(acc);
+         int status = hexagon_at(nb, idx, c, &h);
+         if (status) { counts[status]++; continue; }
+         int delta = flip_and_cost(nb, idx, coord, c, &h);

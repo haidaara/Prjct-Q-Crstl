@@ -1,0 +1,18 @@
+{
+ "unit": {
+  "caught": "tests/m1/test_lattice_core.py::test_period_reducer",
+  "message": "assert (2, 35, 17, -32, 15) == (2, 14, 3, -18, 36)\n  \n  At index 1 diff: 35 != 14\n  Use -v to get more diff",
+  "other": [
+   "tests/m1/test_lattice_core.py::test_corrupted_lift_is_refused (ValueError)",
+   "tests/m1/test_lattice_core.py::test_flippable_count_before_and_after (ValueError)",
+   "tests/m1/test_lattice_core.py::test_saved_state_carries_its_conventions (ValueError)",
+   "tests/m1/test_lattice_core.py::test_index_offset_is_not_guessed (ValueError)",
+   "tests/m1/test_lattice_core.py::test_public_calls_accept_any_periodic_image (ValueError)",
+   "tests/m1/test_lattice_core.py::test_copy_does_not_share_metadata (ValueError)",
+   "tests/m1/test_lattice_core.py::test_doubled_periodic_cell_is_refused (ValueError)"
+  ],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 160
+ }
+}

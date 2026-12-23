@@ -1,0 +1,468 @@
+{
+ "rows": [
+  {
+   "name": "energy per tile agrees with the exact one at all sixteen temperatures: rms z below 1.5, largest below 3.5",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "rms 0.91, largest 2.19",
+    "revised": "rms 0.91, largest 2.19",
+    "student": "rms 0.89, largest 2.19"
+   }
+  },
+  {
+   "name": "specific heat agrees with the exact one: rms z below 1.5, largest below 3.5",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "rms 0.74, largest 1.32",
+    "revised": "rms 0.73, largest 1.30",
+    "student": "rms 0.66, largest 1.25"
+   }
+  },
+  {
+   "name": "the two exact targets of the plan at beta = 1: 0.146506 and 0.11989, each within 3 standard errors",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "e = 0.146526(0.000048), c = 0.11989(0.00014)",
+    "revised": "e = 0.146526(0.000048), c = 0.11989(0.00014)",
+    "student": "e = 0.146526(0.000059), c = 0.11989(0.00017)"
+   }
+  },
+  {
+   "name": "every energy of this part comes from chains with a plateau (at least six of eight)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "16 of 16 points",
+    "revised": "16 of 16 points",
+    "student": "16 of 16 points"
+   }
+  },
+  {
+   "name": "entropy difference between infinite and zero temperature from the integral of the measured energy above the lowest level: within 3 standard errors of the same sum over the exact energies",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.20946(0.00004) against 0.20943",
+    "revised": "0.20946(0.00004) against 0.20943",
+    "student": "0.20946(0.00004) against 0.20943"
+   }
+  },
+  {
+   "name": "the sum itself (Simpson's rule on the grid of Tang and Jaric, tail from the gap of 2) gives ln(13888/32)/29 = 0.2094 to 0.001",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.20943 against 0.20942",
+    "revised": "0.20943 against 0.20942",
+    "student": "0.20943 against 0.20942"
+   }
+  },
+  {
+   "name": "76 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00229; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2",
+    "revised": "0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00230; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2",
+    "student": "0.14642(0.00026) against 0.1462: +0.00022, allowed 0.00230; plateau in 8 of 8 chains, Q = 0.48, lowest energy seen 2"
+   }
+  },
+  {
+   "name": "199 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10",
+    "revised": "0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10",
+    "student": "0.15374(0.00019) against 0.1542: -0.00046, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.72, lowest energy seen 10"
+   }
+  },
+  {
+   "name": "304 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.16039(0.00015) against 0.1600: +0.00039, allowed 0.00226; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22",
+    "revised": "0.16039(0.00015) against 0.1600: +0.00039, allowed 0.00226; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22",
+    "student": "0.16039(0.00018) against 0.1600: +0.00039, allowed 0.00227; plateau in 8 of 8 chains, Q = 0.24, lowest energy seen 22"
+   }
+  },
+  {
+   "name": "521 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.15760(0.00011) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.20, lowest energy seen 46",
+    "revised": "0.15760(0.00011) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46",
+    "student": "0.15760(0.00013) against 0.1574: +0.00020, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.21, lowest energy seen 46"
+   }
+  },
+  {
+   "name": "684 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.16279(0.00009) against 0.1630: -0.00021, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.30, lowest energy seen 72",
+    "revised": "0.16279(0.00009) against 0.1630: -0.00021, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.30, lowest energy seen 72",
+    "student": "0.16279(0.00011) against 0.1630: -0.00021, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.30, lowest energy seen 72"
+   }
+  },
+  {
+   "name": "796 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.15905(0.00009) against 0.1596: -0.00055, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84",
+    "revised": "0.15905(0.00009) against 0.1596: -0.00055, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84",
+    "student": "0.15905(0.00011) against 0.1596: -0.00055, allowed 0.00225; plateau in 8 of 8 chains, Q = 0.14, lowest energy seen 84"
+   }
+  },
+  {
+   "name": "1364 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152",
+    "revised": "0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152",
+    "student": "0.15925(0.00005) against 0.1590: +0.00025, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.70, lowest energy seen 152"
+   }
+  },
+  {
+   "name": "3571 tiles: within two combined errors of the figure (their bar 0.001, reading 0.0005, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474",
+    "revised": "0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474",
+    "student": "0.15974(0.00003) against 0.1597: +0.00004, allowed 0.00224; plateau in 8 of 8 chains, Q = 0.83, lowest energy seen 474"
+   }
+  },
+  {
+   "name": "the two lines of equal strain are parallel within 3 standard errors (their p. 4540)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "difference +0.012(0.060)",
+    "revised": "difference +0.012(0.060)",
+    "student": "difference +0.010(0.063)"
+   }
+  },
+  {
+   "name": "the intercept is larger at larger strain (76 family above 199 family)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "+0.00407",
+    "revised": "+0.00407",
+    "student": "+0.00407"
+   }
+  },
+  {
+   "name": "infinite size and zero strain (quadratic form, fixed beforehand): within 0.001 plus two of our standard errors of 0.1600 (Eqs. 6.11 and 6.12)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.16016(0.00002); spread between the three estimates 0.00012",
+    "revised": "0.16016(0.00002); spread between the three estimates 0.00012",
+    "student": "0.16016(0.00002); spread between the three estimates 0.00012"
+   }
+  },
+  {
+   "name": "energy per tile at infinite size agrees with Eq. 6.12 (beta < 1) and Eq. 6.11 (beta >= 1) to 0.0015 at each of the twelve temperatures from beta = 0 to 3",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "largest difference -0.00062 at beta 3.0",
+    "revised": "largest difference -0.00062 at beta 3.0",
+    "student": "largest difference -0.00062 at beta 3.0"
+   }
+  },
+  {
+   "name": "specific heat of the largest cell agrees with every point of Fig. 19 within two combined errors (their bar, reading 0.003, ours)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0248; 3.0: +0.0085 of 0.0267; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117",
+    "revised": "0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0118; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0250; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0249; 3.0: +0.0085 of 0.0268; 3.5: -0.0124 of 0.0248; 4.0: -0.0115 of 0.0117",
+    "student": "0.25: +0.0009 of 0.0117; 0.5: +0.0017 of 0.0117; 0.75: +0.0001 of 0.0117; 1.0: +0.0012 of 0.0119; 1.25: +0.0004 of 0.0172; 1.5: -0.0004 of 0.0210; 1.75: +0.0023 of 0.0252; 2.0: -0.0071 of 0.0327; 2.25: -0.0113 of 0.0405; 2.5: -0.0103 of 0.0249; 3.0: +0.0085 of 0.0268; 3.5: -0.0124 of 0.0249; 4.0: -0.0115 of 0.0117"
+   }
+  },
+  {
+   "name": "entropy per tile at infinite temperature, the integral of the energy at infinite size: within two combined errors of 0.393(2) (Eq. 6.14)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.3914(0.0000)",
+    "revised": "0.3914(0.0000)",
+    "student": "0.3914(0.0000)"
+   }
+  },
+  {
+   "name": "every energy used here comes from chains with a plateau",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "72 of 72 points",
+    "revised": "72 of 72 points",
+    "student": "72 of 72 points"
+   }
+  },
+  {
+   "name": "infinite temperature: slope within two combined errors of 1/(2 pi K), K = 0.740(32) (Table I)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0.2062(0.0005) against 0.2151(0.0093); K = 0.772",
+    "revised": "0.2062(0.0005) against 0.2151(0.0093); K = 0.772",
+    "student": "0.2061(0.0005) against 0.2151(0.0093); K = 0.772"
+   }
+  },
+  {
+   "name": "slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours)",
+   "committed": false,
+   "same_as_committed": true,
+   "old": false,
+   "revised": false,
+   "student": false,
+   "flags": [],
+   "details": {
+    "old": "0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.036; 1.0: -0.020 of 0.036; 1.25: -0.042 of 0.045; 1.5: -0.043 of 0.054; 1.75: -0.095 of 0.073; 2.0: -0.114 of 0.102; 2.25: -0.238 of 0.142; 2.5: -0.228 of 0.181; 3.0: -0.650 of 0.600; 3.5: -1.345 of 0.801",
+    "revised": "0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.036; 1.0: -0.021 of 0.036; 1.25: -0.042 of 0.045; 1.5: -0.043 of 0.054; 1.75: -0.096 of 0.073; 2.0: -0.111 of 0.102; 2.25: -0.231 of 0.142; 2.5: -0.229 of 0.181; 3.0: -0.682 of 0.600; 3.5: -1.436 of 0.801",
+    "student": "0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.016 of 0.036; 1.0: -0.019 of 0.036; 1.25: -0.043 of 0.045; 1.5: -0.042 of 0.054; 1.75: -0.098 of 0.073; 2.0: -0.117 of 0.102; 2.25: -0.244 of 0.142; 2.5: -0.216 of 0.181; 3.0: -0.689 of 0.600; 3.5: -1.240 of 0.801"
+   }
+  },
+  {
+   "name": "every width used here comes from chains with a plateau",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "14 of 14 temperatures",
+    "revised": "14 of 14 temperatures",
+    "student": "14 of 14 temperatures"
+   }
+  },
+  {
+   "name": "energy: chains started from the lowest energy (heating) and from a random tiling (cooling) agree at every point: rms z below 1.3, largest below 4",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "72 points, rms 0.99, largest 2.62 (at (796, 1.0))",
+    "revised": "72 points, rms 0.99, largest 2.62 (at (796, 1.0))",
+    "student": "72 points, rms 0.99, largest 2.62 (at (796, 1.0))"
+   }
+  },
+  {
+   "name": "width: chains started from the lowest energy (heating) and from a random tiling (cooling) agree at every point: rms z below 1.3, largest below 4",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "72 points, rms 1.06, largest 3.01 (at (796, 1.0))",
+    "revised": "72 points, rms 1.06, largest 3.01 (at (796, 1.0))",
+    "student": "72 points, rms 1.06, largest 3.01 (at (796, 1.0))"
+   }
+  },
+  {
+   "name": "e: plateau and closed window in at least six of the eight chains at every point",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "72 of 72 points",
+    "revised": "72 of 72 points",
+    "student": "72 of 72 points"
+   }
+  },
+  {
+   "name": "e: the eight chains agree within their own errors (Q below 0.01 at no more than 3 points of 72)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "1 points; smallest Q 0.0094",
+    "revised": "1 points; smallest Q 0.0094",
+    "student": "1 points; smallest Q 0.0094"
+   }
+  },
+  {
+   "name": "W2: plateau and closed window in at least six of the eight chains at every point",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "72 of 72 points",
+    "revised": "72 of 72 points",
+    "student": "72 of 72 points"
+   }
+  },
+  {
+   "name": "W2: the eight chains agree within their own errors (Q below 0.01 at no more than 3 points of 72)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "2 points; smallest Q 0.0079",
+    "revised": "2 points; smallest Q 0.0079",
+    "student": "2 points; smallest Q 0.0079"
+   }
+  },
+  {
+   "name": "longest wave: plateau and closed window in at least six of the eight chains at every point",
+   "committed": false,
+   "same_as_committed": true,
+   "old": false,
+   "revised": false,
+   "student": false,
+   "flags": [],
+   "details": {
+    "old": "70 of 72 points; not trusted: [(1364, 3.5), (3571, 3.5)]",
+    "revised": "70 of 72 points; not trusted: [(1364, 3.5), (3571, 3.5)]",
+    "student": "70 of 72 points; not trusted: [(1364, 3.5), (3571, 3.5)]"
+   }
+  },
+  {
+   "name": "longest wave: the eight chains agree within their own errors (Q below 0.01 at no more than 3 points of 72)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "0 points; smallest Q 0.0293",
+    "revised": "0 points; smallest Q 0.0293",
+    "student": "0 points; smallest Q 0.0293"
+   }
+  },
+  {
+   "name": "independent readings (n / 2 tau_int, summed over the chains) of the energy and of the longest wave: at least 5,000 at every point (2,000 where the run is the reduced one)",
+   "committed": true,
+   "same_as_committed": true,
+   "old": true,
+   "revised": true,
+   "student": true,
+   "flags": [],
+   "details": {
+    "old": "smallest relative to the floor: 8950 at (521, 3.5)",
+    "revised": "smallest relative to the floor: 8950 at (521, 3.5)",
+    "student": "smallest relative to the floor: 8950 at (521, 3.5)"
+   }
+  }
+ ],
+ "repeats_committed": 33,
+ "changed": []
+}

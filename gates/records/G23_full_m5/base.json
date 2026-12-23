@@ -1,0 +1,17 @@
+{
+ "exit_test": {
+  "lines": 142,
+  "differ": 0,
+  "first": [],
+  "failed": [
+   "[FAIL] longest wave: plateau and closed window in at least six of the eight chains at every point :: 70 of 72 points; not trusted: [(1364, 3.5), (3571, 3.5)]",
+   "[FAIL] slope times exp(2 beta) agrees with every point of Fig. 22 within two combined errors (their bar, reading 0.01, ours) :: 0.0: -0.014 of 0.036; 0.25: -0.017 of 0.036; 0.5: -0.008 of 0.036; 0.75: -0.015 of 0.036; 1.0: -0.020 of 0.036; 1.25: -0.042 of 0.045; 1.5: -0.043 of 0.054; 1.75: -0.095 of 0.073; 2.0: -0.114 of 0.102; 2.25: -0.238 of 0.142; 2.5: -0.228 of 0.181; 3.0: -0.650 of 0.600; 3.5: -1.345 of 0.801"
+  ]
+ },
+ "zero_temperature": {
+  "lines": 74,
+  "differ": 0,
+  "first": [],
+  "failed": []
+ }
+}

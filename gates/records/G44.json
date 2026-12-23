@@ -1,0 +1,21 @@
+{
+ "gate": "G44",
+ "title": "Broken copies of the open kernel and obstacle code; 5% rerun of M7 production",
+ "commit": "7e7493e024eea2d9f2d346fb8a509d429f99dfb2",
+ "passed": true,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "A every broken copy caught",
+   "passed": true,
+   "detail": "K1: caught (tests/m7 (1 failed, 1 passed in 1.99s)); K2: caught (tests/m7 (1 failed, 9 passed in 1.62s)); K3: caught (tests/m7 (1 failed, 6 passed in 1.73s)); K4: caught (tests/m7 (1 failed in 2.32s)); K5: caught (tests/m7 (1 failed, 26 passed in 10.18s)); K6: caught (tests/m7 (1 failed, 15 passed in 3.30s)); O1: caught (tests/m7 (1 failed, 6 passed in 2.11s)); O2: caught (tests/m7 (1 failed, 27 passed in 6.97s)); O3: caught (tests/m7 (1 failed, 28 passed in 9.21s)); O4: caught (tests/m7 (1 failed, 22 passed in 6.26s))"
+  },
+  {
+   "name": "B 5% rerun equals the M7 exit-test numbers",
+   "passed": true,
+   "detail": "layouts ['patch_pin', 'pin_4s', 'pin_m', 'pore_ell', 'pore_m'], 500 runs; differing: none"
+  }
+ ],
+ "findings": [],
+ "seconds": 368.2
+}

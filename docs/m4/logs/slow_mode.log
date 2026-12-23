@@ -1,0 +1,14 @@
+cell (1,1): 11 tiles, 20 states; lowest energy 2 has 8 states in 2 sets joined by free flips, sizes [4, 4]
+  the half turn sends set k to set: {0: [1], 1: [0]}
+  beta 1.0: slowest mode      4.16 sweeps, times exp(-2 beta): 0.562; signs of the mode on the sets [[(1, 4)], [(-1, 4)]]; largest/smallest size of the mode inside a set 1.353; correlation of the mode with the mean index +0.842, with the set indicator +0.958
+  beta 2.0: slowest mode     27.64 sweeps, times exp(-2 beta): 0.506; signs of the mode on the sets [[(1, 4)], [(-1, 4)]]; largest/smallest size of the mode inside a set 1.038; correlation of the mode with the mean index +0.889, with the set indicator +0.997
+  beta 3.0: slowest mode    202.05 sweeps, times exp(-2 beta): 0.501; signs of the mode on the sets [[(1, 4)], [(-1, 4)]]; largest/smallest size of the mode inside a set 1.005; correlation of the mode with the mean index +0.902, with the set indicator +1.000
+  beta 4.0: slowest mode   1490.81 sweeps, times exp(-2 beta): 0.500; signs of the mode on the sets [[(1, 4)], [(-1, 4)]]; largest/smallest size of the mode inside a set 1.001; correlation of the mode with the mean index +0.904, with the set indicator +1.000
+  mean index of the lowest states, by set: [[(2.5455, 1), (2.6364, 2), (2.7273, 1)], [(2.2727, 1), (2.3636, 2), (2.4545, 1)]]
+cell (2,1): 29 tiles, 13888 states; lowest energy 2 has 32 states in 2 sets joined by free flips, sizes [16, 16]
+  the half turn sends set k to set: {0: [1], 1: [0]}
+  beta 1.0: slowest mode      3.17 sweeps, times exp(-2 beta): 0.430; signs of the mode on the sets [[(-1, 16)], [(1, 16)]]; largest/smallest size of the mode inside a set 3.468; correlation of the mode with the mean index +0.322, with the set indicator +0.579
+  beta 2.0: slowest mode     17.37 sweeps, times exp(-2 beta): 0.318; signs of the mode on the sets [[(-1, 16)], [(1, 16)]]; largest/smallest size of the mode inside a set 1.108; correlation of the mode with the mean index +0.308, with the set indicator +0.949
+  beta 3.0: slowest mode    124.60 sweeps, times exp(-2 beta): 0.309; signs of the mode on the sets [[(-1, 16)], [(1, 16)]]; largest/smallest size of the mode inside a set 1.013; correlation of the mode with the mean index +0.302, with the set indicator +0.993
+  beta 4.0: slowest mode    917.13 sweeps, times exp(-2 beta): 0.308; signs of the mode on the sets [[(-1, 16)], [(1, 16)]]; largest/smallest size of the mode inside a set 1.002; correlation of the mode with the mean index +0.302, with the set indicator +0.999
+  mean index of the lowest states, by set: [[(2.3793, 1), (2.4138, 2), (2.4483, 3), (2.4828, 4), (2.5172, 3), (2.5517, 2), (2.5862, 1)], [(2.4138, 1), (2.4483, 2), (2.4828, 3), (2.5172, 4), (2.5517, 3), (2.5862, 2), (2.6207, 1)]]
