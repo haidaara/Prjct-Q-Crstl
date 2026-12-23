@@ -1,0 +1,14 @@
+  M4 part 9, 4406 tiles (patch), beta 1.0, metropolis: 1200 sweeps = 8 slow times of 149.8
+  M4 part 9, 4406 tiles (patch), beta 1.0, rejection_free: 1200 sweeps = 8 slow times of 149.8
+  M5 scan, 76 tiles, beta 3.0: mean index (odd): 10000 sweeps = 97 slow times of 103.0
+  M5 scan, 76 tiles, beta 3.5: mean index (odd): 10000 sweeps = 39 slow times of 259.0
+  M5 scan, 76 tiles, beta 4.0: mean index (odd): 10000 sweeps = 15 slow times of 662.0
+[FAIL] H M4: every chain behind an error bar holds at least L* = 800 slow times: 41 of 43 groups certified; shortest part 9, 4406 tiles (patch), beta 1.0, metropolis: 8, part 9, 4406 tiles (patch), beta 1.0, rejection_free: 8, part 9, 199 tiles, beta 3.0, metropolis: 1684, part 9, 199 tiles, beta 3.0, rejection_free: 1684
+[FAIL] H M5: every chain behind an error bar holds at least L* = 800 slow times: 91 of 94 groups certified; shortest scan, 76 tiles, beta 4.0: mean index (odd): 15, scan, 76 tiles, beta 3.5: mean index (odd): 39, 29 tiles, beta 6.0: E, c: 80, scan, 76 tiles, beta 3.0: mean index (odd): 97
+  M6, and M7's annealing parts: errors from the scatter of independent runs; L* does not apply.
+  finding S3: G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, metropolis: series of 8 slow times (already named as not trusted in its own record)
+  finding S3: G24 H: M4 part 9, 4406 tiles (patch), beta 1.0, rejection_free: series of 8 slow times (already named as not trusted in its own record)
+  finding S3: G24 H: M5 scan, 76 tiles, beta 3.0: mean index (odd): series of 97 slow times (already named as not trusted in its own record)
+  finding S3: G24 H: M5 scan, 76 tiles, beta 3.5: mean index (odd): series of 39 slow times (already named as not trusted in its own record)
+  finding S3: G24 H: M5 scan, 76 tiles, beta 4.0: mean index (odd): series of 15 slow times (already named as not trusted in its own record)
+G24H FAILED: 0 of 2 lines, 5 findings, 0.8 s

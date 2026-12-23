@@ -1,0 +1,10 @@
+{
+ "unit": {
+  "caught": "tests/m3/test_matching_energy.py::test_a_flip_turns_over_exactly_the_two_predicted_edges[1-1]",
+  "message": "assert {((0, 0, 1, 1...1, 2, -1), 1)} == {((0, 0, 0, 1... 0, 2, 1), 0)}\n  \n  Extra items in the left set:\n  ((0, 0, 1, 2, -1), 1)\n  ((0, 0, 1, 1, 0), 1)\n  Extra items in the right set:\n  ((0, 0, 0, 2,",
+  "other": [],
+  "tests_run": 426,
+  "exit": 2,
+  "seconds": 49
+ }
+}

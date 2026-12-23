@@ -1,0 +1,12 @@
+B38: at zero temperature a move of cost 0 is refused
+
+--- a/src/sampler/fast/__init__.py
++++ b/src/sampler/fast/__init__.py
+@@ -240,6 +240,7 @@
+             raise ValueError("zone needs one entry per vertex, each below the number of betas.")
+         attempts = self._attempts(attempts)
+         table = np.ascontiguousarray([acceptance_table(b, rule) for b in betas])
++        table[[b == math.inf for b in betas], MAX_DELTA] = 0.0
+         e = ctypes.c_longlong(self.energy)
+         floor = -(1 << 62) if target is None else whole(target, "target", low=None)
+         done = int(self._lib.qc_run_general(self.n, self.nb, self.idx, self.coord, zone, table,

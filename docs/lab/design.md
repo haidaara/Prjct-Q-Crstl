@@ -77,3 +77,60 @@ Each tile is projected from its stored (reduced) lowest corner and moved by whol
 that its centre lies in the parallelogram spanned by the two projected periods; vertices and
 red edges likewise by their own position and midpoint. The eight neighbouring repeats are
 drawn faded. Clicking any repeat picks the same tile or vertex.
+
+# Stage L2 additions (10 December 2026)
+
+## Files
+
+| File | Role |
+|---|---|
+| `src/lab/panels.py` | arrows of every tile, the perpendicular-space (window) panel, the diffraction panel; built only from M2 functions (`violations.arrow_on_edge`, `perp.window_report`, `perp.perp_width`, `perp.window_polygons`, `fourier.structure_factor`, `fourier.peak_height`) |
+| `lab-studio/app/panels.js` | draws the two panels (pure drawing) |
+| `lab-studio/tools/check-l2.cjs` | the L2 acceptance checks |
+| `lab-studio/tools/m2_values.py` | M2's own numbers for a snapshot (no lab code), used by the checks |
+| `tests/lab/test_panels.py` | engine tests of the panel data (pytest) |
+
+## Formats, version 2
+
+Version 1 runs (stage L1) still load and replay; the page says they have no arrows and no
+panels.
+
+- Snapshot `qlab-snapshot/2` adds `arrows`: per tile four codes in the page's polygon edge
+  order (edges (0,1), (1,2), (3,2), (0,3) of the polygon base, base + e_i, base + e_i + e_j,
+  base + e_j, each written low corner to high corner). Code +-1 = double arrow, +-2 = single
+  arrow; + = head at the high end. Single heads point to the end of the edge where the tile is
+  obtuse (Tang-Jaric 1990 Fig. 1(a), Strandburg-Dressel 1990 Fig. 2(a), de Bruijn 1981 Fig. 1; References notes 01, 14, 15). The head is
+  found from the corner angles; since the M2 corrections of 10 December (commit f36c5f1) M2's
+  `arrow_on_edge` points there too, and a test checks the two agree on every arrow.
+- Event `qlab-events/2` adds `arrows`: `[serial, codes]` for the three tiles of an allowed flip,
+  after the flip (shown in the Trial flip stage, applied when the flip is kept).
+- Run `qlab-run/2` adds `panels`: panel records at keyframes (the start, evenly spaced state
+  changes, the end), computed at save time by replaying the run (`panels_along`); `replay_run`
+  computes them again and compares W2, excess, outside count and the four peak heights.
+- Panel record `qlab-panel/1`: `n` (the panel shows the state after event n; -1 = the start),
+  `perp` and `diffraction`:
+  - `perp`: `placement` (minimax), `origin`, `windows` {"1".."4": corners}, `points`
+    `[label, index, x, y, excess]` in slot order with (x, y) = h~ - origin, `W2`, `drift`,
+    `ideal_W2`, `strain`, `strain_norm`, `outside`, `on_edge`, `no_window`, `fraction`,
+    `excess`.
+  - `diffraction`: `grid` (cell: every reciprocal vector with |Q| <= qmax; open patch: Bragg
+    positions m with |Q_perp| <= 6 only), `qmax` (21, or 14 on cells above 600 vertices),
+    `computed`, `floor` (1e-5), `spots` `[qx, qy, I(, |Q_perp|)]` with I = |S|^2/N^2, one of
+    each pair Q, -Q, `tracked` (M2's four `DEFAULT_PEAKS` with `peak_height`).
+
+## Requests
+
+| Request | Answer |
+|---|---|
+| `GET /api/panels` | the panel record of the current state |
+| `POST /api/trials {..., panels: true}`, `POST /api/flip {..., panels: true}` | the answer also carries `panel`, as of its last event |
+| `GET /api/run` | now with panel keyframes (24, or 8 above 1,500 vertices) |
+
+## When the panels update
+
+The page may hold trials it has not yet shown. A panel record therefore names its event, and
+the page shows it when the screen reaches that event; the label above each panel says which
+move the numbers belong to. Live, the page asks for panels with a batch at most every 0.5 s
+(1.5 s above 600 vertices), with every single step, and with every hand flip; "Update the two
+panels while the run goes on" switches the automatic part off. In a replay the panels are the
+latest keyframe at or before the move on screen.

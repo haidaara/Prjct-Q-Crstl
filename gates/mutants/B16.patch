@@ -1,0 +1,13 @@
+B16: set_beta keeps the old acceptance table (FastSampler)
+
+--- a/src/sampler/fast/__init__.py
++++ b/src/sampler/fast/__init__.py
+@@ -202,6 +202,8 @@
+     # -- temperature and time
+     def set_beta(self, beta):
+         beta = self.beta = temperature(beta)
++        if hasattr(self, "_pacc"):
++            return
+         self._pacc = np.array([1.0] + [0.0 if beta == math.inf else math.exp(-beta * k)
+                                        for k in range(1, MAX_DELTA + 1)])
+ 

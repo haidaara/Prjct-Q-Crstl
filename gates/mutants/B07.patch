@@ -1,0 +1,13 @@
+B07: an edge whose low end has index 3 counts as a single-arrow edge too
+
+--- a/src/energy/matching_rules.py
++++ b/src/energy/matching_rules.py
+@@ -101,7 +101,7 @@
+         at_base = False
+     else:
+         raise ValueError(f"The tile does not lie on edge {edge}.")
+-    if (tile.bit == 0) == at_base:
++    if (tile.bit == 0) == at_base and not (tile.bit == 1 and not at_base):
+         # The edge touches the apex: double arrow pointing to it.
+         return "D", (-1 if at_base else 1)
+     # The edge touches the corner opposite the apex, at its low end when the apex is the top.

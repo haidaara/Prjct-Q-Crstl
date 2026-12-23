@@ -1,0 +1,10 @@
+1. M1 'about 2,100': docs/m1/logs/compare_with_old_engine.log says: time per flip, geometry only: old 157.8 ms, new 73.6 us, ratio 2144
+2. M1 '1,063 random shift sets': 300 + 300 + 300 + 120 + 40 + 3 = 1063 (parts as written in brain-map/11-m1-crosscheck.md)
+   (1, 1), 11 tiles: 300 sets; energy -> sets so far {2: 300}
+   (2, 1), 29 tiles: 300 sets; energy -> sets so far {2: 600}
+   (3, 2), 76 tiles: 300 sets; energy -> sets so far {2: 900}
+   (5, 3), 199 tiles: 120 sets; energy -> sets so far {2: 1020}
+   (8, 5), 521 tiles: 40 sets; energy -> sets so far {2: 1060}
+   (21, 13), 3571 tiles: 3 sets; energy -> sets so far {2: 1063}
+   recount with the core: 1063 regular shift sets, energy -> sets {2: 1063}; singular sets drawn again: 0
+3. M2 'patch size: 0.093': reference patch 61.30 by 61.75 edge lengths; 2 pi x 0.89 / 60 = 0.0932; with the measured sides 0.0912 and 0.0906

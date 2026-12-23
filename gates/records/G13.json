@@ -1,0 +1,21 @@
+{
+ "gate": "G13",
+ "title": "Invariants after every move of 200 random walks",
+ "commit": "47f2c6e3bcb047b5cf45874473537c8d1ba632b5",
+ "passed": true,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "0 violations after every move",
+   "passed": true,
+   "detail": "200 walks, 60000 checked moves; moves per sampler {'fast': 8700, 'fast_heat_bath': 8700, 'fast_zones': 8700, 'open_plain': 8700, 'open_rf': 8400, 'py_metropolis': 8400, 'py_rf': 8400}; tiles 11..521; cells 15 (P, Q) kinds; walks short of 300 moves: 0 []; walks with violations 0, violations 0; e.g. []"
+  },
+  {
+   "name": "harness: every walk made its moves (no sampler stuck)",
+   "passed": true,
+   "detail": "0 short walks"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}

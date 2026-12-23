@@ -1,0 +1,1081 @@
+{
+ "gate": "G24b",
+ "title": "The revised error tool: right or flagged, on every chain",
+ "commit": "254cb1f2568d9701da0d9795f768a3d5c61c9edc",
+ "passed": true,
+ "lines_passed": 214,
+ "lines": [
+  {
+   "name": "S cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.56; B2 0.688/0.958 (p 0.644); C2 mean pull -0.045; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.025, trusted 99%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.56; B2 0.688/0.958 (p 0.644); C2 mean pull -0.045; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.025, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.43; B2 0.682/0.950 (p 0.293); C2 mean pull -0.000; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.015, rms error/scatter 0.995, trusted 98%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.43; B2 0.682/0.950 (p 0.293); C2 mean pull -0.000; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.015, rms error/scatter 0.995, trusted 98%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.00; B2 0.676/0.951 (p 0.328); C2 mean pull +0.032; frozen 0/1000; flagged groups 100% {'no plateau': 42, 'short': 125}; width 1.013, rms error/scatter 1.009, trusted 75%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.14; B2 0.685/0.951 (p 0.346); C2 mean pull -0.058; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.037, rms error/scatter 1.005, trusted 100%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.14; B2 0.685/0.951 (p 0.346); C2 mean pull -0.058; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.037, rms error/scatter 1.005, trusted 100%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.53; B2 0.675/0.971 (p 0.304); C2 mean pull -0.000; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.014, trusted 99%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.53; B2 0.675/0.971 (p 0.304); C2 mean pull -0.000; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.014, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.84; B2 0.676/0.957 (p 0.328); C2 mean pull -0.019; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.014, trusted 99%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.84; B2 0.676/0.957 (p 0.328); C2 mean pull -0.019; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.014, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -1.55; B2 0.698/0.956 (p 0.64); C2 mean pull -0.046; frozen 0/1000; flagged groups 0% {}; width 0.980, rms error/scatter 1.027, trusted 96%"
+  },
+  {
+   "name": "S cell11 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%"
+  },
+  {
+   "name": "U cell11 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.02; B2 0.690/0.953 (p 0.461); C2 mean pull -0.099; frozen 0/1000; flagged groups 0% {}; width 1.012, rms error/scatter 1.018, trusted 98%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.02; B2 0.690/0.953 (p 0.461); C2 mean pull -0.099; frozen 0/1000; flagged groups 0% {}; width 1.012, rms error/scatter 1.018, trusted 98%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.16; B2 0.704/0.958 (p 0.748); C2 mean pull -0.006; frozen 0/1000; flagged groups 0% {}; width 0.960, rms error/scatter 1.048, trusted 98%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.16; B2 0.704/0.958 (p 0.748); C2 mean pull -0.006; frozen 0/1000; flagged groups 0% {}; width 0.960, rms error/scatter 1.048, trusted 98%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.30; B2 0.688/0.935 (p 0.0039); C2 mean pull +0.008; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 125, 'short': 125}; width 1.056, rms error/scatter 1.020, trusted 0%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.05; B2 0.676/0.948 (p 0.201); C2 mean pull -0.111; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.073, rms error/scatter 0.992, trusted 100%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.05; B2 0.676/0.948 (p 0.201); C2 mean pull -0.111; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.073, rms error/scatter 0.992, trusted 100%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.24; B2 0.690/0.950 (p 0.293); C2 mean pull -0.012; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 0.995, rms error/scatter 1.020, trusted 98%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.24; B2 0.690/0.950 (p 0.293); C2 mean pull -0.012; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 0.995, rms error/scatter 1.020, trusted 98%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.715/0.967 (p 0.983); C2 mean pull -0.014; frozen 0/1000; flagged groups 0% {}; width 0.943, rms error/scatter 1.066, trusted 99%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.715/0.967 (p 0.983); C2 mean pull -0.014; frozen 0/1000; flagged groups 0% {}; width 0.943, rms error/scatter 1.066, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.45; B2 0.706/0.951 (p 0.346); C2 mean pull +0.013; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 0.975, rms error/scatter 1.052, trusted 28%"
+  },
+  {
+   "name": "S cell11 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%"
+  },
+  {
+   "name": "U cell11 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.28; B2 0.675/0.920 (p 1.89e-06); C2 mean pull -0.279; frozen 2/1000; flagged groups 100% {'disagree': 10, 'frozen': 2, 'no plateau': 1, 'rare': 125}; width 1.249, rms error/scatter 1.036, trusted 94%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.49; B2 0.696/0.966 (p 0.82); C2 mean pull -0.019; frozen 0/1000; flagged groups 0% {}; width 0.975, rms error/scatter 1.029, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.74; B2 0.601/0.838 (p 1.85e-43); C2 mean pull -0.057; frozen 0/1000; flagged groups 100% {'disagree': 31, 'no plateau': 125, 'short': 125}; width 6.607, rms error/scatter 0.885, trusted 0%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.33; B2 0.637/0.923 (p 1.11e-05); C2 mean pull -0.278; frozen 2/1000; flagged groups 100% {'disagree': 11, 'frozen': 2, 'no plateau': 1, 'rare': 125}; width 1.279, rms error/scatter 1.000, trusted 100%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.58; B2 0.694/0.942 (p 0.045); C2 mean pull -0.085; frozen 0/1000; flagged groups 14% {'disagree': 2, 'rare': 16}; width 1.064, rms error/scatter 1.011, trusted 97%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.97; B2 0.673/0.953 (p 0.258); C2 mean pull +0.028; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.027, rms error/scatter 0.974, trusted 99%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -1.29; B2 0.677/0.940 (p 0.0241); C2 mean pull -0.038; frozen 0/1000; flagged groups 100% {'disagree': 5, 'no plateau': 125, 'short': 125}; width 1.104, rms error/scatter 1.032, trusted 0%"
+  },
+  {
+   "name": "S cell11 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.52; B2 0.680/0.942 (p 0.045); C2 mean pull -0.085; frozen 0/1000; flagged groups 16% {'disagree': 4, 'rare': 16}; width 1.115, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.29; B2 0.675/0.962 (p 0.304); C2 mean pull -0.005; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.014, trusted 97%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.29; B2 0.675/0.962 (p 0.304); C2 mean pull -0.005; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.014, trusted 97%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.85; B2 0.693/0.955 (p 0.581); C2 mean pull -0.017; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.028, trusted 98%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.85; B2 0.693/0.955 (p 0.581); C2 mean pull -0.017; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.028, trusted 98%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.03; B2 0.694/0.955 (p 0.581); C2 mean pull +0.033; frozen 0/1000; flagged groups 1% {'no plateau': 1}; width 0.985, rms error/scatter 1.025, trusted 97%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.12; B2 0.657/0.962 (p 0.0422); C2 mean pull -0.113; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.038, rms error/scatter 1.019, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.12; B2 0.657/0.962 (p 0.0422); C2 mean pull -0.113; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.038, rms error/scatter 1.019, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.01; B2 0.687/0.954 (p 0.521); C2 mean pull -0.010; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.024, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.01; B2 0.687/0.954 (p 0.521); C2 mean pull -0.010; frozen 0/1000; flagged groups 0% {}; width 0.981, rms error/scatter 1.024, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.30; B2 0.703/0.965 (p 0.919); C2 mean pull -0.004; frozen 0/1000; flagged groups 0% {}; width 0.975, rms error/scatter 1.026, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.30; B2 0.703/0.965 (p 0.919); C2 mean pull -0.004; frozen 0/1000; flagged groups 0% {}; width 0.975, rms error/scatter 1.026, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.12; B2 0.700/0.955 (p 0.581); C2 mean pull +0.004; frozen 0/1000; flagged groups 0% {}; width 0.985, rms error/scatter 1.019, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +2.31; B2 0.707/0.948 (p 0.201); C2 mean pull +0.034; frozen 0/1000; flagged groups 0% {}; width 0.976, rms error/scatter 1.032, trusted 97%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +2.31; B2 0.707/0.948 (p 0.201); C2 mean pull +0.034; frozen 0/1000; flagged groups 0% {}; width 0.976, rms error/scatter 1.032, trusted 97%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.57; B2 0.673/0.949 (p 0.245); C2 mean pull -0.013; frozen 0/1000; flagged groups 0% {}; width 1.026, rms error/scatter 0.983, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.57; B2 0.673/0.949 (p 0.245); C2 mean pull -0.013; frozen 0/1000; flagged groups 0% {}; width 1.026, rms error/scatter 0.983, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +2.28; B2 0.688/0.957 (p 0.644); C2 mean pull +0.078; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 85, 'short': 125}; width 1.002, rms error/scatter 1.038, trusted 61%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +2.23; B2 0.689/0.948 (p 0.201); C2 mean pull +0.008; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.036, rms error/scatter 1.006, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +2.23; B2 0.689/0.948 (p 0.201); C2 mean pull +0.008; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.036, rms error/scatter 1.006, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.28; B2 0.678/0.944 (p 0.0788); C2 mean pull -0.062; frozen 0/1000; flagged groups 0% {}; width 1.026, rms error/scatter 0.982, trusted 98%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.28; B2 0.678/0.944 (p 0.0788); C2 mean pull -0.062; frozen 0/1000; flagged groups 0% {}; width 1.026, rms error/scatter 0.982, trusted 98%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.20; B2 0.714/0.959 (p 0.795); C2 mean pull -0.002; frozen 0/1000; flagged groups 0% {}; width 0.963, rms error/scatter 1.044, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.20; B2 0.714/0.959 (p 0.795); C2 mean pull -0.002; frozen 0/1000; flagged groups 0% {}; width 0.963, rms error/scatter 1.044, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.37; B2 0.667/0.966 (p 0.146); C2 mean pull +0.018; frozen 0/1000; flagged groups 1% {'no plateau': 1}; width 1.001, rms error/scatter 1.015, trusted 95%"
+  },
+  {
+   "name": "S cell29 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +2.02; B2 0.687/0.941 (p 0.0332); C2 mean pull -0.048; frozen 0/1000; flagged groups 2% {'no plateau': 2}; width 1.016, rms error/scatter 1.020, trusted 96%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +2.02; B2 0.687/0.941 (p 0.0332); C2 mean pull -0.048; frozen 0/1000; flagged groups 2% {'no plateau': 2}; width 1.016, rms error/scatter 1.020, trusted 96%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.90; B2 0.685/0.952 (p 0.402); C2 mean pull -0.062; frozen 0/1000; flagged groups 1% {'no plateau': 1}; width 0.997, rms error/scatter 1.011, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.90; B2 0.685/0.952 (p 0.402); C2 mean pull -0.062; frozen 0/1000; flagged groups 1% {'no plateau': 1}; width 0.997, rms error/scatter 1.011, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.00; B2 0.663/0.916 (p 1.49e-07); C2 mean pull +0.033; frozen 0/1000; flagged groups 100% {'disagree': 3, 'no plateau': 125, 'short': 125}; width 1.156, rms error/scatter 0.994, trusted 0%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +2.14; B2 0.674/0.942 (p 0.045); C2 mean pull -0.055; frozen 0/1000; flagged groups 2% {'no plateau': 2}; width 1.060, rms error/scatter 0.992, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +2.14; B2 0.674/0.942 (p 0.045); C2 mean pull -0.055; frozen 0/1000; flagged groups 2% {'no plateau': 2}; width 1.060, rms error/scatter 0.992, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.14; B2 0.704/0.952 (p 0.402); C2 mean pull -0.090; frozen 0/1000; flagged groups 0% {}; width 0.980, rms error/scatter 1.043, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.14; B2 0.704/0.952 (p 0.402); C2 mean pull -0.090; frozen 0/1000; flagged groups 0% {}; width 0.980, rms error/scatter 1.043, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.78; B2 0.712/0.966 (p 0.975); C2 mean pull -0.055; frozen 0/1000; flagged groups 0% {}; width 0.938, rms error/scatter 1.069, trusted 99%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.78; B2 0.712/0.966 (p 0.975); C2 mean pull -0.055; frozen 0/1000; flagged groups 0% {}; width 0.938, rms error/scatter 1.069, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.57; B2 0.682/0.946 (p 0.13); C2 mean pull +0.029; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 125, 'short': 125}; width 1.031, rms error/scatter 1.029, trusted 1%"
+  },
+  {
+   "name": "S cell29 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%"
+  },
+  {
+   "name": "U cell29 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.38; B2 0.702/0.949 (p 0.245); C2 mean pull -0.007; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.030, trusted 96%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.38; B2 0.702/0.949 (p 0.245); C2 mean pull -0.007; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.030, trusted 96%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.693/0.954 (p 0.521); C2 mean pull +0.017; frozen 0/1000; flagged groups 0% {}; width 1.000, rms error/scatter 1.019, trusted 98%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.693/0.954 (p 0.521); C2 mean pull +0.017; frozen 0/1000; flagged groups 0% {}; width 1.000, rms error/scatter 1.019, trusted 98%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -1.01; B2 0.706/0.957 (p 0.696); C2 mean pull -0.025; frozen 0/1000; flagged groups 0% {}; width 0.968, rms error/scatter 1.043, trusted 98%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.68; B2 0.665/0.939 (p 0.0173); C2 mean pull -0.034; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.978, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.68; B2 0.665/0.939 (p 0.0173); C2 mean pull -0.034; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.978, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.62; B2 0.694/0.958 (p 0.748); C2 mean pull -0.008; frozen 0/1000; flagged groups 0% {}; width 0.984, rms error/scatter 1.026, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.62; B2 0.694/0.958 (p 0.748); C2 mean pull -0.008; frozen 0/1000; flagged groups 0% {}; width 0.984, rms error/scatter 1.026, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.86; B2 0.699/0.957 (p 0.696); C2 mean pull -0.011; frozen 0/1000; flagged groups 0% {}; width 0.994, rms error/scatter 1.016, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.86; B2 0.699/0.957 (p 0.696); C2 mean pull -0.011; frozen 0/1000; flagged groups 0% {}; width 0.994, rms error/scatter 1.016, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.37; B2 0.713/0.960 (p 0.837); C2 mean pull -0.010; frozen 0/1000; flagged groups 0% {}; width 0.955, rms error/scatter 1.051, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -2.12; B2 0.691/0.931 (p 0.000694); C2 mean pull -0.098; frozen 0/1000; flagged groups 0% {}; width 1.045, rms error/scatter 0.983, trusted 97%; REPEAT A2 z -0.95; B2 0.697/0.956 (p 0.737); C2 mean pull -0.046; frozen 0/4000; flagged groups 0% {'no plateau': 2}; width 0.979, rms error/scatter 1.037, trusted 97%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -2.12; B2 0.691/0.931 (p 0.000694); C2 mean pull -0.098; frozen 0/1000; flagged groups 0% {}; width 1.045, rms error/scatter 0.983, trusted 97%; REPEAT A2 z -0.95; B2 0.697/0.956 (p 0.737); C2 mean pull -0.046; frozen 0/4000; flagged groups 0% {'no plateau': 2}; width 0.979, rms error/scatter 1.037, trusted 97%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +2.50; B2 0.687/0.938 (p 0.0122); C2 mean pull +0.112; frozen 0/1000; flagged groups 0% {}; width 1.031, rms error/scatter 0.992, trusted 98%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +2.50; B2 0.687/0.938 (p 0.0122); C2 mean pull +0.112; frozen 0/1000; flagged groups 0% {}; width 1.031, rms error/scatter 0.992, trusted 98%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.66; B2 0.682/0.950 (p 0.293); C2 mean pull -0.030; frozen 0/1000; flagged groups 0% {}; width 1.013, rms error/scatter 0.994, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -2.08; B2 0.677/0.929 (p 0.000268); C2 mean pull -0.176; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.110, rms error/scatter 0.987, trusted 100%; REPEAT A2 z -0.99; B2 0.678/0.949 (p 0.0542); C2 mean pull -0.130; frozen 0/4000; flagged groups 1% {'disagree': 2, 'no plateau': 2}; width 1.067, rms error/scatter 1.007, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -2.08; B2 0.677/0.929 (p 0.000268); C2 mean pull -0.176; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.110, rms error/scatter 0.987, trusted 100%; REPEAT A2 z -0.99; B2 0.678/0.949 (p 0.0542); C2 mean pull -0.130; frozen 0/4000; flagged groups 1% {'disagree': 2, 'no plateau': 2}; width 1.067, rms error/scatter 1.007, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.83; B2 0.691/0.961 (p 0.717); C2 mean pull -0.037; frozen 0/1000; flagged groups 0% {}; width 0.979, rms error/scatter 1.032, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.83; B2 0.691/0.961 (p 0.717); C2 mean pull -0.037; frozen 0/1000; flagged groups 0% {}; width 0.979, rms error/scatter 1.032, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +1.71; B2 0.699/0.962 (p 0.869); C2 mean pull +0.066; frozen 0/1000; flagged groups 0% {}; width 0.961, rms error/scatter 1.049, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +1.71; B2 0.699/0.962 (p 0.869); C2 mean pull +0.066; frozen 0/1000; flagged groups 0% {}; width 0.961, rms error/scatter 1.049, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.29; B2 0.692/0.953 (p 0.461); C2 mean pull -0.014; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.015, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.93; B2 0.696/0.957 (p 0.696); C2 mean pull -0.009; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.029, trusted 96%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.93; B2 0.696/0.957 (p 0.696); C2 mean pull -0.009; frozen 0/1000; flagged groups 0% {}; width 0.993, rms error/scatter 1.029, trusted 96%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.57; B2 0.669/0.959 (p 0.179); C2 mean pull +0.026; frozen 0/1000; flagged groups 0% {}; width 1.013, rms error/scatter 1.003, trusted 97%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.57; B2 0.669/0.959 (p 0.179); C2 mean pull +0.026; frozen 0/1000; flagged groups 0% {}; width 1.013, rms error/scatter 1.003, trusted 97%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.26; B2 0.704/0.956 (p 0.64); C2 mean pull -0.022; frozen 0/1000; flagged groups 1% {'no plateau': 1}; width 0.970, rms error/scatter 1.043, trusted 96%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.39; B2 0.656/0.946 (p 0.0366); C2 mean pull -0.056; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.098, rms error/scatter 0.962, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.39; B2 0.656/0.946 (p 0.0366); C2 mean pull -0.056; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.098, rms error/scatter 0.962, trusted 100%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.11; B2 0.688/0.958 (p 0.644); C2 mean pull -0.019; frozen 0/1000; flagged groups 0% {}; width 0.982, rms error/scatter 1.022, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.11; B2 0.688/0.958 (p 0.644); C2 mean pull -0.019; frozen 0/1000; flagged groups 0% {}; width 0.982, rms error/scatter 1.022, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.68; B2 0.702/0.957 (p 0.696); C2 mean pull +0.041; frozen 0/1000; flagged groups 0% {}; width 0.984, rms error/scatter 1.022, trusted 99%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.68; B2 0.702/0.957 (p 0.696); C2 mean pull +0.041; frozen 0/1000; flagged groups 0% {}; width 0.984, rms error/scatter 1.022, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.81; B2 0.675/0.956 (p 0.304); C2 mean pull -0.040; frozen 0/1000; flagged groups 0% {}; width 0.986, rms error/scatter 1.019, trusted 99%"
+  },
+  {
+   "name": "S patch36 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%"
+  },
+  {
+   "name": "U patch36 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.20; B2 0.679/0.959 (p 0.404); C2 mean pull -0.020; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 0.995, rms error/scatter 1.015, trusted 96%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.40; B2 0.691/0.961 (p 0.717); C2 mean pull -0.002; frozen 0/1000; flagged groups 100% {'short': 125}; width 0.981, rms error/scatter 1.023, trusted 98%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.00; B2 0.659/0.933 (p 0.00169); C2 mean pull +0.000; frozen 0/1000; flagged groups 100% {'no plateau': 121, 'short': 125}; width 1.063, rms error/scatter 0.982, trusted 36%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.32; B2 0.686/0.944 (p 0.0788); C2 mean pull -0.106; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 1, 'short': 125}; width 1.060, rms error/scatter 1.006, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.31; B2 0.713/0.971 (p 0.982); C2 mean pull -0.023; frozen 0/1000; flagged groups 100% {'short': 125}; width 0.959, rms error/scatter 1.047, trusted 99%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.16; B2 0.683/0.964 (p 0.512); C2 mean pull +0.012; frozen 0/1000; flagged groups 100% {'short': 125}; width 0.981, rms error/scatter 1.025, trusted 98%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.39; B2 0.700/0.950 (p 0.293); C2 mean pull +0.016; frozen 0/1000; flagged groups 100% {'no plateau': 6, 'short': 125}; width 0.987, rms error/scatter 1.031, trusted 86%"
+  },
+  {
+   "name": "S pore29 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.66; B2 0.701/0.956 (p 0.64); C2 mean pull -0.042; frozen 0/1000; flagged groups 100% {'disagree': 1, 'short': 125}; width 1.023, rms error/scatter 1.012, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.31; B2 0.698/0.955 (p 0.581); C2 mean pull -0.060; frozen 0/1000; flagged groups 100% {'short': 125}; width 0.991, rms error/scatter 1.034, trusted 97%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.00; B2 0.651/0.917 (p 2.86e-07); C2 mean pull -0.025; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 75, 'short': 125}; width 1.114, rms error/scatter 0.936, trusted 64%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.94; B2 0.647/0.912 (p 9.56e-09); C2 mean pull +0.030; frozen 0/1000; flagged groups 100% {'disagree': 5, 'no plateau': 125, 'short': 125}; width 1.189, rms error/scatter 0.987, trusted 0%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.20; B2 0.669/0.942 (p 0.045); C2 mean pull -0.096; frozen 0/1000; flagged groups 100% {'short': 125}; width 1.086, rms error/scatter 0.999, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.69; B2 0.696/0.958 (p 0.748); C2 mean pull -0.002; frozen 0/1000; flagged groups 100% {'short': 125}; width 0.968, rms error/scatter 1.038, trusted 99%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.27; B2 0.697/0.951 (p 0.346); C2 mean pull -0.007; frozen 0/1000; flagged groups 100% {'no plateau': 6, 'short': 125}; width 0.990, rms error/scatter 1.040, trusted 88%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.55; B2 0.660/0.946 (p 0.0638); C2 mean pull -0.010; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 1.029, rms error/scatter 1.024, trusted 3%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.60; B2 0.695/0.964 (p 0.802); C2 mean pull -0.029; frozen 0/1000; flagged groups 100% {'short': 125}; width 1.009, rms error/scatter 1.037, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.66; B2 0.632/0.928 (p 0.000163); C2 mean pull -0.068; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 1, 'short': 125}; width 1.129, rms error/scatter 0.925, trusted 92%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.84; B2 0.539/0.797 (p 8.76e-71); C2 mean pull +0.357; frozen 0/1000; flagged groups 100% {'disagree': 41, 'no plateau': 125, 'short': 125}; width 1.744, rms error/scatter 0.834, trusted 8%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.64; B2 0.470/0.714 (p 2.43e-139); C2 mean pull -0.026; frozen 0/1000; flagged groups 100% {'disagree': 85, 'no plateau': 125, 'short': 125}; width 2.286, rms error/scatter 0.747, trusted 0%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.47; B2 0.677/0.947 (p 0.163); C2 mean pull -0.122; frozen 0/1000; flagged groups 100% {'disagree': 4, 'no plateau': 1, 'short': 125}; width 1.114, rms error/scatter 1.000, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.28; B2 0.649/0.935 (p 0.0039); C2 mean pull -0.029; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 1, 'short': 125}; width 1.084, rms error/scatter 0.936, trusted 94%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.13; B2 0.652/0.912 (p 9.56e-09); C2 mean pull +0.138; frozen 0/1000; flagged groups 100% {'disagree': 3, 'no plateau': 125, 'short': 125}; width 1.190, rms error/scatter 0.978, trusted 0%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.37; B2 0.594/0.861 (p 2.05e-30); C2 mean pull -0.029; frozen 0/1000; flagged groups 100% {'disagree': 13, 'no plateau': 125, 'short': 125}; width 1.354, rms error/scatter 0.896, trusted 0%"
+  },
+  {
+   "name": "S pore29 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.02; B2 0.688/0.949 (p 0.245); C2 mean pull -0.065; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 1.042, rms error/scatter 0.994, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.05; B2 0.689/0.952 (p 0.402); C2 mean pull -0.044; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 0.984, rms error/scatter 1.048, trusted 93%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.15; B2 0.676/0.937 (p 0.00846); C2 mean pull +0.005; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 1.055, rms error/scatter 0.973, trusted 95%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.17; B2 0.688/0.947 (p 0.163); C2 mean pull -0.003; frozen 0/1000; flagged groups 100% {'no plateau': 51, 'short': 125}; width 1.015, rms error/scatter 1.017, trusted 70%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.84; B2 0.689/0.958 (p 0.669); C2 mean pull -0.123; frozen 0/1000; flagged groups 100% {'disagree': 2, 'no plateau': 1, 'short': 125}; width 1.052, rms error/scatter 1.024, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.28; B2 0.703/0.964 (p 0.919); C2 mean pull -0.028; frozen 0/1000; flagged groups 0% {}; width 0.954, rms error/scatter 1.059, trusted 98%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.59; B2 0.678/0.964 (p 0.378); C2 mean pull +0.020; frozen 0/1000; flagged groups 0% {}; width 0.985, rms error/scatter 1.030, trusted 98%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -1.19; B2 0.685/0.965 (p 0.566); C2 mean pull -0.038; frozen 0/1000; flagged groups 0% {}; width 0.989, rms error/scatter 1.026, trusted 95%"
+  },
+  {
+   "name": "S pin29 fast beta 1.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.58; B2 0.678/0.954 (p 0.378); C2 mean pull -0.091; frozen 0/1000; flagged groups 0% {}; width 1.010, rms error/scatter 1.039, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.10; B2 0.676/0.925 (p 3.4e-05); C2 mean pull -0.242; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 43, 'rare': 10, 'short': 125}; width 1.085, rms error/scatter 1.045, trusted 73%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.89; B2 0.689/0.918 (p 5.44e-07); C2 mean pull +0.017; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 125, 'short': 125}; width 1.102, rms error/scatter 1.030, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.12; B2 0.692/0.938 (p 0.0122); C2 mean pull +0.030; frozen 0/1000; flagged groups 100% {'disagree': 1, 'no plateau': 125, 'short': 125}; width 1.069, rms error/scatter 1.045, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.72; B2 0.648/0.930 (p 0.000435); C2 mean pull -0.248; frozen 0/1000; flagged groups 100% {'disagree': 3, 'no plateau': 43, 'rare': 10, 'short': 125}; width 1.158, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -1.59; B2 0.679/0.940 (p 0.0241); C2 mean pull -0.181; frozen 0/1000; flagged groups 100% {'no plateau': 5, 'rare': 3, 'short': 125}; width 1.050, rms error/scatter 1.030, trusted 90%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.20; B2 0.678/0.952 (p 0.378); C2 mean pull -0.013; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 1.017, rms error/scatter 1.024, trusted 5%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.11; B2 0.681/0.940 (p 0.0241); C2 mean pull -0.004; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 1.034, rms error/scatter 1.008, trusted 3%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -1.75; B2 0.666/0.946 (p 0.13); C2 mean pull -0.187; frozen 0/1000; flagged groups 100% {'no plateau': 5, 'rare': 3, 'short': 125}; width 1.091, rms error/scatter 1.000, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.22; B2 0.602/0.914 (p 3.86e-08); C2 mean pull -0.422; frozen 0/1000; flagged groups 100% {'disagree': 13, 'no plateau': 1, 'short': 125}; width 1.199, rms error/scatter 1.028, trusted 95%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -0.12; B2 0.615/0.889 (p 3.9e-17); C2 mean pull -0.011; frozen 0/1000; flagged groups 100% {'disagree': 10, 'no plateau': 125, 'short': 125}; width 1.264, rms error/scatter 0.956, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.23; B2 0.642/0.898 (p 1.48e-13); C2 mean pull -0.008; frozen 0/1000; flagged groups 100% {'disagree': 5, 'no plateau': 125, 'short': 125}; width 1.207, rms error/scatter 0.970, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.19; B2 0.599/0.902 (p 4.39e-12); C2 mean pull -0.437; frozen 0/1000; flagged groups 100% {'disagree': 14, 'no plateau': 1, 'short': 125}; width 1.257, rms error/scatter 0.921, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.68; B2 0.581/0.885 (p 7.71e-19); C2 mean pull -0.545; frozen 0/1000; flagged groups 100% {'disagree': 22, 'no plateau': 2, 'rare': 7, 'short': 125}; width 1.303, rms error/scatter 0.995, trusted 93%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.71; B2 0.676/0.936 (p 0.00578); C2 mean pull +0.014; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 1.049, rms error/scatter 1.019, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.93; B2 0.673/0.938 (p 0.0122); C2 mean pull +0.022; frozen 0/1000; flagged groups 100% {'no plateau': 125, 'short': 125}; width 1.044, rms error/scatter 1.028, trusted 0%"
+  },
+  {
+   "name": "S pin29 fast beta 3.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +1.63; B2 0.578/0.898 (p 1.48e-13); C2 mean pull -0.540; frozen 0/1000; flagged groups 100% {'disagree': 22, 'no plateau': 2, 'rare': 7, 'short': 125}; width 1.317, rms error/scatter 0.947, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.20; B2 0.666/0.907 (p 2.37e-10); C2 mean pull -0.338; frozen 0/1000; flagged groups 100% {'disagree': 12, 'no plateau': 2, 'rare': 125}; width 1.347, rms error/scatter 1.044, trusted 95%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.51; B2 0.672/0.949 (p 0.237); C2 mean pull -0.057; frozen 0/1000; flagged groups 0% {}; width 1.023, rms error/scatter 0.980, trusted 99%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.56; B2 0.411/0.642 (p 7.4e-211); C2 mean pull +0.227; frozen 0/1000; flagged groups 100% {'disagree': 102, 'no plateau': 125, 'short': 125}; width 5.176, rms error/scatter 0.573, trusted 8%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.14; B2 0.650/0.910 (p 2.26e-09); C2 mean pull -0.352; frozen 0/1000; flagged groups 100% {'disagree': 12, 'no plateau': 2, 'rare': 125}; width 1.394, rms error/scatter 1.020, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.709/0.942 (p 0.045); C2 mean pull -0.163; frozen 0/1000; flagged groups 29% {'disagree': 2, 'rare': 35}; width 1.048, rms error/scatter 1.071, trusted 97%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.43; B2 0.700/0.955 (p 0.581); C2 mean pull +0.012; frozen 0/1000; flagged groups 0% {}; width 0.990, rms error/scatter 1.015, trusted 100%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.06; B2 0.633/0.869 (p 2.6e-26); C2 mean pull +0.021; frozen 0/1000; flagged groups 100% {'disagree': 11, 'no plateau': 125, 'short': 125}; width 1.689, rms error/scatter 0.948, trusted 0%"
+  },
+  {
+   "name": "S cell29 fast beta 4.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.49; B2 0.691/0.940 (p 0.0241); C2 mean pull -0.172; frozen 0/1000; flagged groups 30% {'disagree': 5, 'rare': 35}; width 1.099, rms error/scatter 1.036, trusted 100%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.31; B2 0.680/0.920 (p 0.0232); C2 mean pull -0.097; frozen 0/200; flagged groups 4% {'disagree': 1}; width 1.114, rms error/scatter 0.966, trusted 98%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.68; B2 0.730/0.955 (p 0.574); C2 mean pull +0.053; frozen 0/200; flagged groups 0% {}; width 0.938, rms error/scatter 1.068, trusted 98%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +0.76; B2 0.665/0.925 (p 0.0443); C2 mean pull +0.065; frozen 0/200; flagged groups 100% {'disagree': 1, 'no plateau': 25, 'short': 25}; width 1.085, rms error/scatter 1.005, trusted 0%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.35; B2 0.700/0.930 (p 0.0795); C2 mean pull -0.079; frozen 0/200; flagged groups 4% {'disagree': 1}; width 1.145, rms error/scatter 0.930, trusted 100%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.53; B2 0.695/0.965 (p 0.668); C2 mean pull -0.090; frozen 0/200; flagged groups 0% {}; width 1.014, rms error/scatter 0.984, trusted 98%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +1.91; B2 0.665/0.940 (p 0.212); C2 mean pull +0.145; frozen 0/200; flagged groups 0% {}; width 1.058, rms error/scatter 0.950, trusted 100%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z +1.57; B2 0.715/0.935 (p 0.134); C2 mean pull +0.113; frozen 0/200; flagged groups 100% {'no plateau': 25, 'short': 25}; width 0.996, rms error/scatter 1.043, trusted 34%"
+  },
+  {
+   "name": "S cell11 py_metropolis beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.64; B2 0.690/0.955 (p 0.574); C2 mean pull -0.101; frozen 0/200; flagged groups 4% {'disagree': 1}; width 1.068, rms error/scatter 0.981, trusted 100%"
+  },
+  {
+   "name": "S cell11 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.37; B2 0.720/0.940 (p 0.212); C2 mean pull +0.033; frozen 0/200; flagged groups 0% {}; width 1.053, rms error/scatter 0.998, trusted 100%"
+  },
+  {
+   "name": "S cell11 py_rf beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.00; B2 0.720/0.950 (p 0.44); C2 mean pull +0.038; frozen 0/200; flagged groups 0% {}; width 1.023, rms error/scatter 1.006, trusted 100%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z -0.37; B2 0.675/0.960 (p 0.43); C2 mean pull -0.061; frozen 0/200; flagged groups 0% {}; width 0.969, rms error/scatter 1.043, trusted 100%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z -1.54; B2 0.680/0.975 (p 0.49); C2 mean pull -0.100; frozen 0/200; flagged groups 0% {}; width 0.951, rms error/scatter 1.049, trusted 98%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.65; B2 0.710/0.955 (p 0.574); C2 mean pull -0.038; frozen 0/200; flagged groups 100% {'no plateau': 17, 'short': 25}; width 0.980, rms error/scatter 1.047, trusted 59%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.675/0.955 (p 0.43); C2 mean pull -0.100; frozen 0/200; flagged groups 0% {}; width 1.022, rms error/scatter 1.030, trusted 100%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +0.08; B2 0.735/0.970 (p 0.901); C2 mean pull -0.008; frozen 0/200; flagged groups 0% {}; width 0.918, rms error/scatter 1.099, trusted 98%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 16000 tau_E flippable",
+   "passed": true,
+   "detail": "A2 z +0.36; B2 0.680/0.970 (p 0.49); C2 mean pull +0.032; frozen 0/200; flagged groups 0% {}; width 0.956, rms error/scatter 1.042, trusted 98%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 16000 tau_E index",
+   "passed": true,
+   "detail": "A2 z -0.12; B2 0.715/0.960 (p 0.705); C2 mean pull -0.011; frozen 0/200; flagged groups 4% {'no plateau': 1}; width 0.969, rms error/scatter 1.033, trusted 93%"
+  },
+  {
+   "name": "S cell29 py_metropolis beta 2.0 16000 tau_E c",
+   "passed": true,
+   "detail": "A2 z +0.48; B2 0.745/0.955 (p 0.574); C2 mean pull -0.004; frozen 0/200; flagged groups 0% {}; width 0.994, rms error/scatter 1.067, trusted 100%"
+  },
+  {
+   "name": "S cell29 py_rf beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.63; B2 0.745/0.980 (p 0.977); C2 mean pull +0.075; frozen 0/200; flagged groups 0% {}; width 0.931, rms error/scatter 1.103, trusted 100%"
+  },
+  {
+   "name": "S cell29 py_rf beta 2.0 16000 tau_E energy",
+   "passed": true,
+   "detail": "A2 z +1.23; B2 0.685/0.965 (p 0.551); C2 mean pull +0.079; frozen 0/200; flagged groups 0% {}; width 1.081, rms error/scatter 0.961, trusted 100%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 2L* energy",
+   "passed": true,
+   "detail": "A2 z +0.66; B2 0.693/0.968 (p 0.676); C2 mean pull -0.022; frozen 0/400; flagged groups 0% {}; width 0.969, rms error/scatter 1.035, trusted 98%"
+  },
+  {
+   "name": "U pin29 fast beta 2.0 2L* energy",
+   "passed": true,
+   "detail": "A2 z +0.66; B2 0.693/0.968 (p 0.676); C2 mean pull -0.022; frozen 0/400; flagged groups 0% {}; width 0.969, rms error/scatter 1.035, trusted 98%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 2L* flippable",
+   "passed": true,
+   "detail": "A2 z -1.47; B2 0.672/0.943 (p 0.163); C2 mean pull -0.081; frozen 0/400; flagged groups 0% {}; width 1.044, rms error/scatter 0.975, trusted 95%"
+  },
+  {
+   "name": "U pin29 fast beta 2.0 2L* flippable",
+   "passed": true,
+   "detail": "A2 z -1.47; B2 0.672/0.943 (p 0.163); C2 mean pull -0.081; frozen 0/400; flagged groups 0% {}; width 1.044, rms error/scatter 0.975, trusted 95%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 2L* index",
+   "passed": true,
+   "detail": "A2 z -1.71; B2 0.650/0.943 (p 0.087); C2 mean pull -0.087; frozen 0/400; flagged groups 0% {}; width 1.058, rms error/scatter 0.962, trusted 94%"
+  },
+  {
+   "name": "S pin29 fast beta 2.0 2L* c",
+   "passed": true,
+   "detail": "A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%"
+  },
+  {
+   "name": "U pin29 fast beta 2.0 2L* c",
+   "passed": true,
+   "detail": "A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 2L* energy",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.690/0.963 (p 0.636); C2 mean pull +0.013; frozen 0/400; flagged groups 0% {}; width 0.992, rms error/scatter 1.010, trusted 99%"
+  },
+  {
+   "name": "U pore29 fast beta 2.0 2L* energy",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.690/0.963 (p 0.636); C2 mean pull +0.013; frozen 0/400; flagged groups 0% {}; width 0.992, rms error/scatter 1.010, trusted 99%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 2L* flippable",
+   "passed": true,
+   "detail": "A2 z +0.95; B2 0.708/0.973 (p 0.866); C2 mean pull +0.045; frozen 0/400; flagged groups 0% {}; width 0.945, rms error/scatter 1.059, trusted 99%"
+  },
+  {
+   "name": "U pore29 fast beta 2.0 2L* flippable",
+   "passed": true,
+   "detail": "A2 z +0.95; B2 0.708/0.973 (p 0.866); C2 mean pull +0.045; frozen 0/400; flagged groups 0% {}; width 0.945, rms error/scatter 1.059, trusted 99%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 2L* index",
+   "passed": true,
+   "detail": "A2 z -0.49; B2 0.682/0.950 (p 0.384); C2 mean pull -0.024; frozen 0/400; flagged groups 4% {'no plateau': 2}; width 1.019, rms error/scatter 0.986, trusted 94%"
+  },
+  {
+   "name": "S pore29 fast beta 2.0 2L* c",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%"
+  },
+  {
+   "name": "U pore29 fast beta 2.0 2L* c",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%"
+  },
+  {
+   "name": "G groups of eight, all conditions of U pooled",
+   "passed": true,
+   "detail": "6300 groups: within 1 error 0.742, 2 errors 0.973 (p 1); mean pull x sqrt(n) -0.41"
+  },
+  {
+   "name": "F frozen chains",
+   "passed": true,
+   "detail": "198 of 200 chains constant, 198 frozen; 25 of 25 groups flagged"
+  },
+  {
+   "name": "A3 mean energy, cell29 beta 3",
+   "passed": true,
+   "detail": "16000 chains of 5487, seeds final: mean 0.0708557, exact 0.0708541, z +0.78"
+  },
+  {
+   "name": "A3 mean energy, patch36 beta 3",
+   "passed": true,
+   "detail": "6000 chains of 10684, seeds final: mean 0.0136591, exact 0.0136582, z +0.16"
+  }
+ ],
+ "findings": [],
+ "seconds": 6009.8
+}

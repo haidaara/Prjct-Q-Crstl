@@ -1,0 +1,407 @@
+25 conditions miss a line; repeats waived by the gates thread
+[pass] cell11 fast beta 1.0 400 tau_E energy (2000 values): trusted 387/400; mean pull -0.041 (z -0.82); pull width 1.018 (p 0.305); |pull|<1 0.685, <2 0.953 (p 0.515); Q<0.1 in 8/48 groups (p 0.102); error/scatter 0.983
+[pass] cell11 fast beta 1.0 400 tau_E flippable (2000 values): trusted 381/400; mean pull +0.024 (z +0.46); pull width 1.067 (p 0.0327); |pull|<1 0.625, <2 0.927 (p 0.00905); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.938
+[ -- ] cell11 fast beta 1.0 400 tau_E index: not judged: 36 of 400 chains trusted
+[pass] cell11 fast beta 1.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.039 (z -0.78); pull width 1.046 (p 0.0953); |pull|<1 0.682, <2 0.943 (p 0.163); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.988
+[pass] cell11 fast beta 1.0 4000 tau_E energy (2706 values): trusted 397/400; mean pull -0.032 (z -0.65); pull width 0.944 (p 0.943); |pull|<1 0.720, <2 0.972 (p 0.952); Q<0.1 in 4/49 groups (p 0.735); error/scatter 1.064
+[pass] cell11 fast beta 1.0 4000 tau_E flippable (2706 values): trusted 393/400; mean pull +0.014 (z +0.27); pull width 1.062 (p 0.0416); |pull|<1 0.646, <2 0.947 (p 0.0667); Q<0.1 in 5/49 groups (p 0.55); error/scatter 0.933
+[pass] cell11 fast beta 1.0 4000 tau_E index (2706 values): trusted 305/400; mean pull -0.036 (z -0.62); pull width 1.027 (p 0.248); |pull|<1 0.646, <2 0.957 (p 0.0925); Q<0.1 in 3/38 groups (p 0.746); error/scatter 0.968
+[pass] cell11 fast beta 1.0 4000 tau_E c (2706 values): trusted 400/400; mean pull -0.054 (z -1.07); pull width 0.973 (p 0.774); |pull|<1 0.700, <2 0.958 (p 0.664); Q<0.1 in 4/50 groups (p 0.75); error/scatter 1.034
+  finding S1: G24 A cell11 fast beta 2.0 400 tau_E energy: trusted 387/400; mean pull -0.197 (z -3.88); pull width 0.987 (p 0.636); |pull|<1 0.724, <2 0.959 (p 0.703); Q<0.1 in 5/48 groups (p 0.531); error/scatter 1.068; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 2.0 400 tau_E energy (2000 values): trusted 387/400; mean pull -0.197 (z -3.88); pull width 0.987 (p 0.636); |pull|<1 0.724, <2 0.959 (p 0.703); Q<0.1 in 5/48 groups (p 0.531); error/scatter 1.068
+[pass] cell11 fast beta 2.0 400 tau_E flippable (2000 values): trusted 389/400; mean pull -0.009 (z -0.18); pull width 0.966 (p 0.821); |pull|<1 0.679, <2 0.964 (p 0.446); Q<0.1 in 1/48 groups (p 0.994); error/scatter 1.033
+[ -- ] cell11 fast beta 2.0 400 tau_E index: not judged: 0 of 400 chains trusted
+  finding S1: G24 A cell11 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.217 (z -4.33); pull width 1.042 (p 0.117); |pull|<1 0.710, <2 0.950 (p 0.384); Q<0.1 in 4/50 groups (p 0.75); error/scatter 1.048; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 2.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.217 (z -4.33); pull width 1.042 (p 0.117); |pull|<1 0.710, <2 0.950 (p 0.384); Q<0.1 in 4/50 groups (p 0.75); error/scatter 1.048
+[pass] cell11 fast beta 2.0 4000 tau_E energy (2808 values): trusted 394/400; mean pull +0.007 (z +0.14); pull width 0.958 (p 0.88); |pull|<1 0.716, <2 0.957 (p 0.64); Q<0.1 in 0/49 groups (p 1); error/scatter 1.019
+[pass] cell11 fast beta 2.0 4000 tau_E flippable (2808 values): trusted 394/400; mean pull -0.003 (z -0.06); pull width 1.014 (p 0.338); |pull|<1 0.685, <2 0.942 (p 0.147); Q<0.1 in 6/49 groups (p 0.365); error/scatter 0.980
+[ -- ] cell11 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+[pass] cell11 fast beta 2.0 4000 tau_E c (2808 values): trusted 400/400; mean pull +0.003 (z +0.07); pull width 0.985 (p 0.66); |pull|<1 0.703, <2 0.945 (p 0.225); Q<0.1 in 4/50 groups (p 0.75); error/scatter 0.997
+  finding S1: G24 A cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E cell11 fast beta 3.0 400 tau_E energy: trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 3.0 400 tau_E energy (2000 values): trusted 355/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.552, <2 0.865 (p 3.62e-11); Q<0.1 in 19/44 groups (p 1.17e-08); error/scatter 0.789
+[pass] cell11 fast beta 3.0 400 tau_E flippable (2000 values): trusted 396/400; mean pull -0.001 (z -0.02); pull width 1.012 (p 0.363); |pull|<1 0.657, <2 0.949 (p 0.141); Q<0.1 in 3/49 groups (p 0.88); error/scatter 0.987
+[ -- ] cell11 fast beta 3.0 400 tau_E index: not judged: 4 of 400 chains trusted
+  finding S1: G24 A cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E cell11 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 3.0 400 tau_E c (2000 values): trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.583, <2 0.875 (p 2.42e-10); Q<0.1 in 18/50 groups (p 7.6e-07); error/scatter 0.787
+  finding S1: G24 A cell11 fast beta 3.0 4000 tau_E energy: trusted 375/400; mean pull -0.256 (z -4.95); pull width 1.225 (p 1.03e-09); |pull|<1 0.693, <2 0.928 (p 0.0156); Q<0.1 in 4/46 groups (p 0.688); error/scatter 1.020; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell11 fast beta 3.0 4000 tau_E energy: trusted 375/400; mean pull -0.256 (z -4.95); pull width 1.225 (p 1.03e-09); |pull|<1 0.693, <2 0.928 (p 0.0156); Q<0.1 in 4/46 groups (p 0.688); error/scatter 1.020; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 3.0 4000 tau_E energy (2825 values): trusted 375/400; mean pull -0.256 (z -4.95); pull width 1.225 (p 1.03e-09); |pull|<1 0.693, <2 0.928 (p 0.0156); Q<0.1 in 4/46 groups (p 0.688); error/scatter 1.020
+[pass] cell11 fast beta 3.0 4000 tau_E flippable (2825 values): trusted 397/400; mean pull -0.022 (z -0.44); pull width 1.008 (p 0.396); |pull|<1 0.688, <2 0.947 (p 0.287); Q<0.1 in 4/49 groups (p 0.735); error/scatter 0.987
+[ -- ] cell11 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+  finding S1: G24 A cell11 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.267 (z -5.35); pull width 1.255 (p 1.59e-12); |pull|<1 0.650, <2 0.930 (p 0.0195); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.999; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell11 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.267 (z -5.35); pull width 1.255 (p 1.59e-12); |pull|<1 0.650, <2 0.930 (p 0.0195); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.999; repeat waived (for the gates thread to weigh)
+[redo] cell11 fast beta 3.0 4000 tau_E c (2825 values): trusted 400/400; mean pull -0.267 (z -5.35); pull width 1.255 (p 1.59e-12); |pull|<1 0.650, <2 0.930 (p 0.0195); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.999
+[pass] cell29 fast beta 1.0 400 tau_E energy (2000 values): trusted 310/400; mean pull +0.069 (z +1.22); pull width 1.057 (p 0.0743); |pull|<1 0.648, <2 0.948 (p 0.107); Q<0.1 in 4/38 groups (p 0.535); error/scatter 0.952
+[pass] cell29 fast beta 1.0 400 tau_E flippable (2000 values): trusted 372/400; mean pull -0.058 (z -1.12); pull width 1.016 (p 0.324); |pull|<1 0.669, <2 0.949 (p 0.303); Q<0.1 in 5/46 groups (p 0.493); error/scatter 0.988
+[pass] cell29 fast beta 1.0 400 tau_E index (2000 values): trusted 327/400; mean pull -0.037 (z -0.68); pull width 0.954 (p 0.879); |pull|<1 0.694, <2 0.972 (p 0.687); Q<0.1 in 1/40 groups (p 0.985); error/scatter 1.058
+[pass] cell29 fast beta 1.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.060 (z -1.20); pull width 1.068 (p 0.0277); |pull|<1 0.637, <2 0.958 (p 0.0296); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.944
+[pass] cell29 fast beta 1.0 4000 tau_E energy (5095 values): trusted 394/400; mean pull -0.015 (z -0.30); pull width 0.998 (p 0.512); |pull|<1 0.683, <2 0.970 (p 0.515); Q<0.1 in 6/49 groups (p 0.365); error/scatter 0.992
+[pass] cell29 fast beta 1.0 4000 tau_E flippable (5095 values): trusted 394/400; mean pull -0.018 (z -0.37); pull width 0.987 (p 0.632); |pull|<1 0.716, <2 0.952 (p 0.45); Q<0.1 in 6/49 groups (p 0.365); error/scatter 1.009
+[pass] cell29 fast beta 1.0 4000 tau_E index (5095 values): trusted 389/400; mean pull +0.028 (z +0.55); pull width 1.004 (p 0.446); |pull|<1 0.668, <2 0.954 (p 0.284); Q<0.1 in 4/48 groups (p 0.72); error/scatter 0.987
+  finding S1: G24 B cell29 fast beta 1.0 4000 tau_E c: trusted 400/400; mean pull -0.058 (z -1.17); pull width 1.151 (p 1.4e-05); |pull|<1 0.623, <2 0.917 (p 0.00103); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.900; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 1.0 4000 tau_E c (5095 values): trusted 400/400; mean pull -0.058 (z -1.17); pull width 1.151 (p 1.4e-05); |pull|<1 0.623, <2 0.917 (p 0.00103); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.900
+[pass] cell29 fast beta 2.0 400 tau_E energy (2000 values): trusted 331/400; mean pull -0.122 (z -2.22); pull width 1.101 (p 0.00502); |pull|<1 0.622, <2 0.943 (p 0.0112); Q<0.1 in 6/41 groups (p 0.223); error/scatter 0.945
+[pass] cell29 fast beta 2.0 400 tau_E flippable (2000 values): trusted 377/400; mean pull -0.040 (z -0.77); pull width 0.995 (p 0.548); |pull|<1 0.684, <2 0.955 (p 0.542); Q<0.1 in 6/47 groups (p 0.329); error/scatter 1.004
+[ -- ] cell29 fast beta 2.0 400 tau_E index: not judged: 27 of 400 chains trusted
+  finding S1: G24 B cell29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.086 (z -1.73); pull width 1.134 (p 9.33e-05); |pull|<1 0.613, <2 0.925 (p 0.00168); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.919; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 2.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.086 (z -1.73); pull width 1.134 (p 9.33e-05); |pull|<1 0.613, <2 0.925 (p 0.00168); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.919
+[pass] cell29 fast beta 2.0 4000 tau_E energy (5369 values): trusted 390/400; mean pull -0.083 (z -1.64); pull width 1.065 (p 0.0336); |pull|<1 0.672, <2 0.936 (p 0.0618); Q<0.1 in 10/48 groups (p 0.0187); error/scatter 0.947
+[pass] cell29 fast beta 2.0 4000 tau_E flippable (5369 values): trusted 391/400; mean pull +0.059 (z +1.17); pull width 1.001 (p 0.477); |pull|<1 0.665, <2 0.962 (p 0.237); Q<0.1 in 6/48 groups (p 0.347); error/scatter 0.995
+[pass] cell29 fast beta 2.0 4000 tau_E index (5369 values): trusted 237/400; mean pull -0.026 (z -0.40); pull width 1.141 (p 0.00118); |pull|<1 0.620, <2 0.928 (p 0.0237); Q<0.1 in 7/29 groups (p 0.0216); error/scatter 0.875
+  finding S1: G24 E cell29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull -0.083 (z -1.65); pull width 1.089 (p 0.00599); |pull|<1 0.647, <2 0.930 (p 0.0195); Q<0.1 in 14/50 groups (p 0.000285); error/scatter 0.930; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 2.0 4000 tau_E c (5369 values): trusted 400/400; mean pull -0.083 (z -1.65); pull width 1.089 (p 0.00599); |pull|<1 0.647, <2 0.930 (p 0.0195); Q<0.1 in 14/50 groups (p 0.000285); error/scatter 0.930
+  finding S1: G24 A cell29 fast beta 3.0 400 tau_E energy: trusted 322/400; mean pull -0.245 (z -4.39); pull width 1.216 (p 4.98e-08); |pull|<1 0.634, <2 0.935 (p 0.0335); Q<0.1 in 6/40 groups (p 0.206); error/scatter 0.919; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 3.0 400 tau_E energy: trusted 322/400; mean pull -0.245 (z -4.39); pull width 1.216 (p 4.98e-08); |pull|<1 0.634, <2 0.935 (p 0.0335); Q<0.1 in 6/40 groups (p 0.206); error/scatter 0.919; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 3.0 400 tau_E energy (2000 values): trusted 322/400; mean pull -0.245 (z -4.39); pull width 1.216 (p 4.98e-08); |pull|<1 0.634, <2 0.935 (p 0.0335); Q<0.1 in 6/40 groups (p 0.206); error/scatter 0.919
+[pass] cell29 fast beta 3.0 400 tau_E flippable (2000 values): trusted 369/400; mean pull -0.053 (z -1.01); pull width 1.005 (p 0.44); |pull|<1 0.669, <2 0.959 (p 0.305); Q<0.1 in 6/46 groups (p 0.31); error/scatter 0.999
+[ -- ] cell29 fast beta 3.0 400 tau_E index: not judged: 5 of 400 chains trusted
+  finding S1: G24 A cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 3.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.211 (z -4.22); pull width 1.264 (p 2.75e-13); |pull|<1 0.640, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.882
+[pass] cell29 fast beta 3.0 4000 tau_E energy (5487 values): trusted 387/400; mean pull -0.149 (z -2.92); pull width 1.031 (p 0.187); |pull|<1 0.695, <2 0.943 (p 0.183); Q<0.1 in 7/48 groups (p 0.2); error/scatter 0.999
+[pass] cell29 fast beta 3.0 4000 tau_E flippable (5487 values): trusted 392/400; mean pull +0.009 (z +0.18); pull width 0.976 (p 0.745); |pull|<1 0.681, <2 0.969 (p 0.487); Q<0.1 in 4/49 groups (p 0.735); error/scatter 1.019
+[ -- ] cell29 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+[pass] cell29 fast beta 3.0 4000 tau_E c (5487 values): trusted 400/400; mean pull -0.138 (z -2.76); pull width 1.072 (p 0.0212); |pull|<1 0.685, <2 0.932 (p 0.032); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.949
+  finding S1: G24 A patch36 fast beta 1.0 400 tau_E energy: trusted 100/400; mean pull -0.577 (z -5.77); pull width 1.211 (p 0.00169); |pull|<1 0.560, <2 0.930 (p 0.00657); Q<0.1 in 2/12 groups (p 0.341); error/scatter 0.903; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 1.0 400 tau_E energy (2000 values): trusted 100/400; mean pull -0.577 (z -5.77); pull width 1.211 (p 0.00169); |pull|<1 0.560, <2 0.930 (p 0.00657); Q<0.1 in 2/12 groups (p 0.341); error/scatter 0.903
+  finding S1: G24 A patch36 fast beta 1.0 400 tau_E flippable: trusted 190/400; mean pull +0.374 (z +5.16); pull width 1.148 (p 0.00216); |pull|<1 0.589, <2 0.921 (p 0.0041); Q<0.1 in 4/23 groups (p 0.193); error/scatter 0.925; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 1.0 400 tau_E flippable (2000 values): trusted 190/400; mean pull +0.374 (z +5.16); pull width 1.148 (p 0.00216); |pull|<1 0.589, <2 0.921 (p 0.0041); Q<0.1 in 4/23 groups (p 0.193); error/scatter 0.925
+[pass] patch36 fast beta 1.0 400 tau_E index (2000 values): trusted 309/400; mean pull +0.043 (z +0.75); pull width 1.020 (p 0.3); |pull|<1 0.673, <2 0.945 (p 0.259); Q<0.1 in 4/38 groups (p 0.535); error/scatter 0.985
+  finding S1: G24 A patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C patch36 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 1.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.248 (z -4.97); pull width 1.210 (p 3.64e-09); |pull|<1 0.615, <2 0.915 (p 0.000518); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.863
+[pass] patch36 fast beta 1.0 4000 tau_E energy (8307 values): trusted 378/400; mean pull -0.054 (z -1.05); pull width 0.973 (p 0.765); |pull|<1 0.722, <2 0.958 (p 0.668); Q<0.1 in 0/47 groups (p 1); error/scatter 1.016
+[pass] patch36 fast beta 1.0 4000 tau_E flippable (8307 values): trusted 384/400; mean pull +0.034 (z +0.67); pull width 0.954 (p 0.899); |pull|<1 0.714, <2 0.966 (p 0.901); Q<0.1 in 0/48 groups (p 1); error/scatter 1.047
+[pass] patch36 fast beta 1.0 4000 tau_E index (8307 values): trusted 388/400; mean pull -0.072 (z -1.41); pull width 0.948 (p 0.927); |pull|<1 0.735, <2 0.964 (p 0.856); Q<0.1 in 1/48 groups (p 0.994); error/scatter 1.049
+[pass] patch36 fast beta 1.0 4000 tau_E c (8307 values): trusted 400/400; mean pull -0.100 (z -2.01); pull width 1.091 (p 0.0052); |pull|<1 0.640, <2 0.938 (p 0.0374); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.906
+  finding S1: G24 A patch36 fast beta 2.0 400 tau_E energy: trusted 122/400; mean pull -0.444 (z -4.90); pull width 1.200 (p 0.00107); |pull|<1 0.615, <2 0.885 (p 0.00151); Q<0.1 in 4/15 groups (p 0.0556); error/scatter 0.903; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 2.0 400 tau_E energy (2000 values): trusted 122/400; mean pull -0.444 (z -4.90); pull width 1.200 (p 0.00107); |pull|<1 0.615, <2 0.885 (p 0.00151); Q<0.1 in 4/15 groups (p 0.0556); error/scatter 0.903
+  finding S1: G24 A patch36 fast beta 2.0 400 tau_E flippable: trusted 187/400; mean pull +0.290 (z +3.96); pull width 1.097 (p 0.0304); |pull|<1 0.626, <2 0.930 (p 0.0556); Q<0.1 in 5/23 groups (p 0.0731); error/scatter 0.958; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 2.0 400 tau_E flippable (2000 values): trusted 187/400; mean pull +0.290 (z +3.96); pull width 1.097 (p 0.0304); |pull|<1 0.626, <2 0.930 (p 0.0556); Q<0.1 in 5/23 groups (p 0.0731); error/scatter 0.958
+[pass] patch36 fast beta 2.0 400 tau_E index (2000 values): trusted 280/400; mean pull -0.066 (z -1.10); pull width 0.999 (p 0.494); |pull|<1 0.686, <2 0.954 (p 0.526); Q<0.1 in 6/35 groups (p 0.132); error/scatter 1.022
+  finding S1: G24 A patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C patch36 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 2.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.205 (z -4.09); pull width 1.198 (p 2.3e-08); |pull|<1 0.627, <2 0.912 (p 0.000254); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.825
+[pass] patch36 fast beta 2.0 4000 tau_E energy (8755 values): trusted 392/400; mean pull -0.037 (z -0.74); pull width 0.994 (p 0.559); |pull|<1 0.681, <2 0.967 (p 0.487); Q<0.1 in 3/49 groups (p 0.88); error/scatter 0.986
+[pass] patch36 fast beta 2.0 4000 tau_E flippable (8755 values): trusted 390/400; mean pull +0.040 (z +0.79); pull width 1.016 (p 0.323); |pull|<1 0.677, <2 0.954 (p 0.417); Q<0.1 in 7/48 groups (p 0.2); error/scatter 0.975
+[pass] patch36 fast beta 2.0 4000 tau_E index (8755 values): trusted 395/400; mean pull -0.056 (z -1.12); pull width 1.033 (p 0.175); |pull|<1 0.661, <2 0.944 (p 0.185); Q<0.1 in 7/49 groups (p 0.215); error/scatter 0.957
+[pass] patch36 fast beta 2.0 4000 tau_E c (8755 values): trusted 400/400; mean pull -0.026 (z -0.53); pull width 1.057 (p 0.0512); |pull|<1 0.657, <2 0.945 (p 0.149); Q<0.1 in 7/50 groups (p 0.23); error/scatter 0.915
+  finding S1: G24 B patch36 fast beta 3.0 400 tau_E energy: trusted 85/400; mean pull -0.314 (z -2.89); pull width 1.312 (p 3.97e-05); |pull|<1 0.576, <2 0.859 (p 0.000515); Q<0.1 in 3/10 groups (p 0.0702); error/scatter 0.784; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C patch36 fast beta 3.0 400 tau_E energy: trusted 85/400; mean pull -0.314 (z -2.89); pull width 1.312 (p 3.97e-05); |pull|<1 0.576, <2 0.859 (p 0.000515); Q<0.1 in 3/10 groups (p 0.0702); error/scatter 0.784; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 3.0 400 tau_E energy (2000 values): trusted 85/400; mean pull -0.314 (z -2.89); pull width 1.312 (p 3.97e-05); |pull|<1 0.576, <2 0.859 (p 0.000515); Q<0.1 in 3/10 groups (p 0.0702); error/scatter 0.784
+[pass] patch36 fast beta 3.0 400 tau_E flippable (2000 values): trusted 169/400; mean pull +0.222 (z +2.89); pull width 1.137 (p 0.00614); |pull|<1 0.663, <2 0.917 (p 0.0249); Q<0.1 in 3/21 groups (p 0.352); error/scatter 0.918
+  finding S1: G24 A patch36 fast beta 3.0 400 tau_E index: trusted 145/400; mean pull -0.322 (z -3.88); pull width 1.115 (p 0.025); |pull|<1 0.648, <2 0.924 (p 0.072); Q<0.1 in 3/18 groups (p 0.266); error/scatter 0.925; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 3.0 400 tau_E index (2000 values): trusted 145/400; mean pull -0.322 (z -3.88); pull width 1.115 (p 0.025); |pull|<1 0.648, <2 0.924 (p 0.072); Q<0.1 in 3/18 groups (p 0.266); error/scatter 0.925
+  finding S1: G24 A patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C patch36 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 3.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.203 (z -4.06); pull width 1.198 (p 2.22e-08); |pull|<1 0.618, <2 0.897 (p 1.97e-06); Q<0.1 in 12/50 groups (p 0.00322); error/scatter 0.840
+[pass] patch36 fast beta 3.0 4000 tau_E energy (10684 values): trusted 389/400; mean pull -0.056 (z -1.11); pull width 1.034 (p 0.166); |pull|<1 0.668, <2 0.954 (p 0.284); Q<0.1 in 7/48 groups (p 0.2); error/scatter 0.966
+[pass] patch36 fast beta 3.0 4000 tau_E flippable (10684 values): trusted 387/400; mean pull +0.091 (z +1.78); pull width 1.041 (p 0.126); |pull|<1 0.651, <2 0.953 (p 0.099); Q<0.1 in 11/48 groups (p 0.00681); error/scatter 0.970
+[pass] patch36 fast beta 3.0 4000 tau_E index (10684 values): trusted 388/400; mean pull -0.030 (z -0.58); pull width 1.029 (p 0.204); |pull|<1 0.701, <2 0.938 (p 0.0895); Q<0.1 in 8/48 groups (p 0.102); error/scatter 0.968
+  finding S1: G24 B patch36 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.114 (z -2.27); pull width 1.133 (p 0.0001); |pull|<1 0.610, <2 0.932 (p 0.0012); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.897; repeat waived (for the gates thread to weigh)
+[redo] patch36 fast beta 3.0 4000 tau_E c (10684 values): trusted 400/400; mean pull -0.114 (z -2.27); pull width 1.133 (p 0.0001); |pull|<1 0.610, <2 0.932 (p 0.0012); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.897
+[pass] pore29 fast beta 1.0 400 tau_E energy (2000 values): trusted 283/400; mean pull -0.170 (z -2.86); pull width 1.082 (p 0.0248); |pull|<1 0.664, <2 0.926 (p 0.0225); Q<0.1 in 7/35 groups (p 0.0552); error/scatter 0.945
+[pass] pore29 fast beta 1.0 400 tau_E flippable (2000 values): trusted 347/400; mean pull +0.102 (z +1.89); pull width 1.008 (p 0.41); |pull|<1 0.657, <2 0.948 (p 0.163); Q<0.1 in 3/43 groups (p 0.818); error/scatter 1.005
+[ -- ] pore29 fast beta 1.0 400 tau_E index: not judged: 13 of 400 chains trusted
+  finding S1: G24 A pore29 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.66); pull width 1.180 (p 3.32e-07); |pull|<1 0.623, <2 0.935 (p 0.00595); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.886; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pore29 fast beta 1.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.66); pull width 1.180 (p 3.32e-07); |pull|<1 0.623, <2 0.935 (p 0.00595); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.886; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 1.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.233 (z -4.66); pull width 1.180 (p 3.32e-07); |pull|<1 0.623, <2 0.935 (p 0.00595); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.886
+[pass] pore29 fast beta 1.0 4000 tau_E energy (6027 values): trusted 387/400; mean pull -0.034 (z -0.67); pull width 0.979 (p 0.709); |pull|<1 0.698, <2 0.956 (p 0.611); Q<0.1 in 4/48 groups (p 0.72); error/scatter 1.012
+[pass] pore29 fast beta 1.0 4000 tau_E flippable (6027 values): trusted 390/400; mean pull -0.022 (z -0.43); pull width 1.024 (p 0.246); |pull|<1 0.690, <2 0.938 (p 0.0934); Q<0.1 in 7/48 groups (p 0.2); error/scatter 0.967
+  finding S1: G24 B pore29 fast beta 1.0 4000 tau_E index: trusted 131/400; mean pull -0.109 (z -1.24); pull width 1.262 (p 1.92e-05); |pull|<1 0.618, <2 0.885 (p 0.00107); Q<0.1 in 9/16 groups (p 5.92e-06); error/scatter 0.814; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pore29 fast beta 1.0 4000 tau_E index: trusted 131/400; mean pull -0.109 (z -1.24); pull width 1.262 (p 1.92e-05); |pull|<1 0.618, <2 0.885 (p 0.00107); Q<0.1 in 9/16 groups (p 5.92e-06); error/scatter 0.814; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 1.0 4000 tau_E index (6027 values): trusted 131/400; mean pull -0.109 (z -1.24); pull width 1.262 (p 1.92e-05); |pull|<1 0.618, <2 0.885 (p 0.00107); Q<0.1 in 9/16 groups (p 5.92e-06); error/scatter 0.814
+[pass] pore29 fast beta 1.0 4000 tau_E c (6027 values): trusted 400/400; mean pull -0.159 (z -3.18); pull width 1.109 (p 0.0011); |pull|<1 0.640, <2 0.920 (p 0.00197); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.883
+  finding S1: G24 A pore29 fast beta 2.0 400 tau_E energy: trusted 306/400; mean pull -0.202 (z -3.54); pull width 1.081 (p 0.0223); |pull|<1 0.699, <2 0.928 (p 0.0272); Q<0.1 in 4/38 groups (p 0.535); error/scatter 0.961; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 2.0 400 tau_E energy (2000 values): trusted 306/400; mean pull -0.202 (z -3.54); pull width 1.081 (p 0.0223); |pull|<1 0.699, <2 0.928 (p 0.0272); Q<0.1 in 4/38 groups (p 0.535); error/scatter 0.961
+  finding S1: G24 B pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 2.0 400 tau_E flippable (2000 values): trusted 175/400; mean pull +0.238 (z +3.15); pull width 1.366 (p 2.9e-11); |pull|<1 0.531, <2 0.874 (p 2.03e-05); Q<0.1 in 12/21 groups (p 1.23e-07); error/scatter 0.744
+[ -- ] pore29 fast beta 2.0 400 tau_E index: not judged: 1 of 400 chains trusted
+  finding S1: G24 A pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pore29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 2.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.233 (z -4.65); pull width 1.182 (p 2.53e-07); |pull|<1 0.657, <2 0.907 (p 5.62e-05); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.892
+[pass] pore29 fast beta 2.0 4000 tau_E energy (5521 values): trusted 387/400; mean pull +0.028 (z +0.55); pull width 0.997 (p 0.522); |pull|<1 0.687, <2 0.956 (p 0.592); Q<0.1 in 2/48 groups (p 0.96); error/scatter 0.994
+[pass] pore29 fast beta 2.0 4000 tau_E flippable (5521 values): trusted 266/400; mean pull +0.115 (z +1.87); pull width 1.111 (p 0.00542); |pull|<1 0.617, <2 0.932 (p 0.0127); Q<0.1 in 7/33 groups (p 0.0417); error/scatter 0.904
+[ -- ] pore29 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+  finding S1: G24 B pore29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull +0.006 (z +0.11); pull width 1.113 (p 0.000815); |pull|<1 0.630, <2 0.922 (p 0.00366); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.913; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 2.0 4000 tau_E c (5521 values): trusted 400/400; mean pull +0.006 (z +0.11); pull width 1.113 (p 0.000815); |pull|<1 0.630, <2 0.922 (p 0.00366); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.913
+  finding S1: G24 B pore29 fast beta 3.0 400 tau_E energy: trusted 317/400; mean pull -0.139 (z -2.47); pull width 1.182 (p 3.5e-06); |pull|<1 0.609, <2 0.921 (p 0.00312); Q<0.1 in 11/39 groups (p 0.00117); error/scatter 0.860; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 3.0 400 tau_E energy (2000 values): trusted 317/400; mean pull -0.139 (z -2.47); pull width 1.182 (p 3.5e-06); |pull|<1 0.609, <2 0.921 (p 0.00312); Q<0.1 in 11/39 groups (p 0.00117); error/scatter 0.860
+  finding S1: G24 A pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 3.0 400 tau_E flippable (2000 values): trusted 81/400; mean pull +1.847 (z +16.62); pull width 4.205 (p 4.38e-246); |pull|<1 0.148, <2 0.309 (p 2.15e-55); Q<0.1 in 7/10 groups (p 9.12e-06); error/scatter 0.376
+[ -- ] pore29 fast beta 3.0 400 tau_E index: not judged: 31 of 400 chains trusted
+  finding S1: G24 A pore29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.182 (z -3.63); pull width 1.112 (p 0.000878); |pull|<1 0.650, <2 0.943 (p 0.087); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.951; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pore29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.182 (z -3.63); pull width 1.112 (p 0.000878); |pull|<1 0.650, <2 0.943 (p 0.087); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.951; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 3.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.182 (z -3.63); pull width 1.112 (p 0.000878); |pull|<1 0.650, <2 0.943 (p 0.087); Q<0.1 in 9/50 groups (p 0.0579); error/scatter 0.951
+  finding S1: G24 B pore29 fast beta 3.0 4000 tau_E energy: trusted 371/400; mean pull -0.131 (z -2.51); pull width 1.207 (p 2.13e-08); |pull|<1 0.644, <2 0.916 (p 0.00116); Q<0.1 in 13/46 groups (p 0.000422); error/scatter 0.885; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pore29 fast beta 3.0 4000 tau_E energy: trusted 371/400; mean pull -0.131 (z -2.51); pull width 1.207 (p 2.13e-08); |pull|<1 0.644, <2 0.916 (p 0.00116); Q<0.1 in 13/46 groups (p 0.000422); error/scatter 0.885; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 3.0 4000 tau_E energy (6381 values): trusted 371/400; mean pull -0.131 (z -2.51); pull width 1.207 (p 2.13e-08); |pull|<1 0.644, <2 0.916 (p 0.00116); Q<0.1 in 13/46 groups (p 0.000422); error/scatter 0.885
+[ -- ] pore29 fast beta 3.0 4000 tau_E flippable: not judged: 20 of 400 chains trusted
+[ -- ] pore29 fast beta 3.0 4000 tau_E index: not judged: 4 of 400 chains trusted
+  finding S1: G24 A pore29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.168 (z -3.37); pull width 1.181 (p 2.92e-07); |pull|<1 0.672, <2 0.922 (p 0.00366); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.933; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pore29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.168 (z -3.37); pull width 1.181 (p 2.92e-07); |pull|<1 0.672, <2 0.922 (p 0.00366); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.933; repeat waived (for the gates thread to weigh)
+[redo] pore29 fast beta 3.0 4000 tau_E c (6381 values): trusted 400/400; mean pull -0.168 (z -3.37); pull width 1.181 (p 2.92e-07); |pull|<1 0.672, <2 0.922 (p 0.00366); Q<0.1 in 11/50 groups (p 0.00935); error/scatter 0.933
+  finding S1: G24 A pin29 fast beta 1.0 400 tau_E energy: trusted 109/400; mean pull -0.482 (z -5.03); pull width 1.171 (p 0.0062); |pull|<1 0.624, <2 0.927 (p 0.111); Q<0.1 in 3/13 groups (p 0.134); error/scatter 0.944; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 1.0 400 tau_E energy (2000 values): trusted 109/400; mean pull -0.482 (z -5.03); pull width 1.171 (p 0.0062); |pull|<1 0.624, <2 0.927 (p 0.111); Q<0.1 in 3/13 groups (p 0.134); error/scatter 0.944
+[pass] pin29 fast beta 1.0 400 tau_E flippable (2000 values): trusted 308/400; mean pull +0.008 (z +0.14); pull width 1.104 (p 0.00531); |pull|<1 0.614, <2 0.935 (p 0.00588); Q<0.1 in 7/38 groups (p 0.08); error/scatter 0.904
+[ -- ] pin29 fast beta 1.0 400 tau_E index: not judged: 12 of 400 chains trusted
+[pass] pin29 fast beta 1.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.120 (z -2.39); pull width 1.085 (p 0.00836); |pull|<1 0.667, <2 0.932 (p 0.032); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.930
+[pass] pin29 fast beta 1.0 4000 tau_E energy (9609 values): trusted 380/400; mean pull -0.021 (z -0.42); pull width 0.991 (p 0.586); |pull|<1 0.668, <2 0.945 (p 0.225); Q<0.1 in 5/47 groups (p 0.512); error/scatter 0.988
+[pass] pin29 fast beta 1.0 4000 tau_E flippable (9609 values): trusted 380/400; mean pull -0.001 (z -0.02); pull width 1.018 (p 0.3); |pull|<1 0.682, <2 0.955 (p 0.496); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.976
+[pass] pin29 fast beta 1.0 4000 tau_E index (9609 values): trusted 269/400; mean pull -0.057 (z -0.94); pull width 1.067 (p 0.0591); |pull|<1 0.654, <2 0.944 (p 0.172); Q<0.1 in 5/33 groups (p 0.23); error/scatter 0.944
+  finding S1: G24 B pin29 fast beta 1.0 4000 tau_E c: trusted 400/400; mean pull -0.063 (z -1.27); pull width 1.148 (p 2.02e-05); |pull|<1 0.637, <2 0.922 (p 0.00366); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.892; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 1.0 4000 tau_E c (9609 values): trusted 400/400; mean pull -0.063 (z -1.27); pull width 1.148 (p 2.02e-05); |pull|<1 0.637, <2 0.922 (p 0.00366); Q<0.1 in 8/50 groups (p 0.122); error/scatter 0.892
+  finding S1: G24 A pin29 fast beta 2.0 400 tau_E energy: trusted 210/400; mean pull -0.431 (z -6.25); pull width 1.225 (p 3.57e-06); |pull|<1 0.629, <2 0.910 (p 0.0041); Q<0.1 in 7/26 groups (p 0.0119); error/scatter 0.901; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 2.0 400 tau_E energy: trusted 210/400; mean pull -0.431 (z -6.25); pull width 1.225 (p 3.57e-06); |pull|<1 0.629, <2 0.910 (p 0.0041); Q<0.1 in 7/26 groups (p 0.0119); error/scatter 0.901; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 2.0 400 tau_E energy (2000 values): trusted 210/400; mean pull -0.431 (z -6.25); pull width 1.225 (p 3.57e-06); |pull|<1 0.629, <2 0.910 (p 0.0041); Q<0.1 in 7/26 groups (p 0.0119); error/scatter 0.901
+[ -- ] pin29 fast beta 2.0 400 tau_E flippable: not judged: 48 of 400 chains trusted
+[ -- ] pin29 fast beta 2.0 400 tau_E index: not judged: 1 of 400 chains trusted
+  finding S1: G24 A pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pin29 fast beta 2.0 400 tau_E c: trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 2.0 400 tau_E c (2000 values): trusted 400/400; mean pull -0.223 (z -4.47); pull width 1.214 (p 2.11e-09); |pull|<1 0.613, <2 0.905 (p 2.53e-05); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.729
+  finding S1: G24 A pin29 fast beta 2.0 4000 tau_E energy: trusted 274/400; mean pull -0.343 (z -5.68); pull width 1.128 (p 0.00147); |pull|<1 0.620, <2 0.931 (p 0.0164); Q<0.1 in 6/34 groups (p 0.119); error/scatter 0.887; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 2.0 4000 tau_E energy (13974 values): trusted 274/400; mean pull -0.343 (z -5.68); pull width 1.128 (p 0.00147); |pull|<1 0.620, <2 0.931 (p 0.0164); Q<0.1 in 6/34 groups (p 0.119); error/scatter 0.887
+[ -- ] pin29 fast beta 2.0 4000 tau_E flippable: not judged: 0 of 400 chains trusted
+[ -- ] pin29 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+  finding S1: G24 B pin29 fast beta 2.0 4000 tau_E c: trusted 400/400; mean pull -0.122 (z -2.45); pull width 1.138 (p 5.81e-05); |pull|<1 0.625, <2 0.925 (p 0.00661); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.855; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 2.0 4000 tau_E c (13974 values): trusted 400/400; mean pull -0.122 (z -2.45); pull width 1.138 (p 5.81e-05); |pull|<1 0.625, <2 0.925 (p 0.00661); Q<0.1 in 10/50 groups (p 0.0245); error/scatter 0.855
+  finding S1: G24 A pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pin29 fast beta 3.0 400 tau_E energy: trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 3.0 400 tau_E energy (4420 values): trusted 377/400; mean pull -0.457 (z -8.87); pull width 1.369 (p 2.56e-22); |pull|<1 0.594, <2 0.889 (p 1.64e-07); Q<0.1 in 9/47 groups (p 0.0411); error/scatter 0.846
+  finding S1: G24 A pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 3.0 400 tau_E flippable (4420 values): trusted 62/400; mean pull +6.615 (z +52.09); pull width 10.303 (p 0); |pull|<1 0.000, <2 0.000 (p 1.23e-83); Q<0.1 in 5/7 groups (p 0.000177); error/scatter 0.132
+[ -- ] pin29 fast beta 3.0 400 tau_E index: not judged: 37 of 400 chains trusted
+  finding S1: G24 A pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E pin29 fast beta 3.0 400 tau_E c: trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 3.0 400 tau_E c (4420 values): trusted 400/400; mean pull -0.470 (z -9.39); pull width 1.461 (p 5.39e-35); |pull|<1 0.573, <2 0.875 (p 2.42e-10); Q<0.1 in 15/50 groups (p 7.38e-05); error/scatter 0.443
+  finding S1: G24 A pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 3.0 4000 tau_E energy (44193 values): trusted 380/400; mean pull -0.434 (z -8.47); pull width 1.148 (p 2.98e-05); |pull|<1 0.579, <2 0.939 (p 1.29e-05); Q<0.1 in 4/47 groups (p 0.704); error/scatter 0.902
+[ -- ] pin29 fast beta 3.0 4000 tau_E flippable: not judged: 0 of 400 chains trusted
+[ -- ] pin29 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted
+  finding S1: G24 A pin29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.416 (z -8.33); pull width 1.185 (p 1.7e-07); |pull|<1 0.610, <2 0.927 (p 0.0012); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.384; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B pin29 fast beta 3.0 4000 tau_E c: trusted 400/400; mean pull -0.416 (z -8.33); pull width 1.185 (p 1.7e-07); |pull|<1 0.610, <2 0.927 (p 0.0012); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.384; repeat waived (for the gates thread to weigh)
+[redo] pin29 fast beta 3.0 4000 tau_E c (44193 values): trusted 400/400; mean pull -0.416 (z -8.33); pull width 1.185 (p 1.7e-07); |pull|<1 0.610, <2 0.927 (p 0.0012); Q<0.1 in 6/50 groups (p 0.384); error/scatter 0.384
+  finding S1: G24 A cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E cell29 fast beta 4.0 400 tau_E energy: trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 4.0 400 tau_E energy (2000 values): trusted 333/400; mean pull -1021141451902.014 (z -18634082885291.68); pull width 6211360961759.124 (p 0); |pull|<1 0.562, <2 0.811 (p 1.67e-21); Q<0.1 in 15/41 groups (p 4.98e-06); error/scatter 0.725
+[pass] cell29 fast beta 4.0 400 tau_E flippable (2000 values): trusted 377/400; mean pull +0.028 (z +0.55); pull width 0.991 (p 0.592); |pull|<1 0.724, <2 0.952 (p 0.47); Q<0.1 in 3/47 groups (p 0.862); error/scatter 1.007
+  finding S1: G24 A cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E cell29 fast beta 4.0 400 tau_E index: trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 4.0 400 tau_E index (2000 values): trusted 150/400; mean pull -0.798 (z -9.77); pull width 9.742 (p 0); |pull|<1 0.000, <2 0.000 (p 2.59e-201); Q<0.1 in 18/18 groups (p 1e-18); error/scatter 0.103
+  finding S1: G24 A cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)
+  finding S1: G24 E cell29 fast beta 4.0 400 tau_E c: trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 4.0 400 tau_E c (2000 values): trusted 400/400; mean pull -inf (z +inf); pull width inf (p 0); |pull|<1 0.585, <2 0.835 (p 3.65e-19); Q<0.1 in 20/50 groups (p 2.37e-08); error/scatter 0.743
+  finding S1: G24 A cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 4.0 4000 tau_E energy (5506 values): trusted 367/400; mean pull -0.317 (z -6.07); pull width 1.380 (p 6.38e-23); |pull|<1 0.610, <2 0.899 (p 8.73e-06); Q<0.1 in 11/45 groups (p 0.00404); error/scatter 0.869
+[pass] cell29 fast beta 4.0 4000 tau_E flippable (5506 values): trusted 395/400; mean pull +0.039 (z +0.78); pull width 0.954 (p 0.901); |pull|<1 0.714, <2 0.967 (p 0.916); Q<0.1 in 2/49 groups (p 0.963); error/scatter 1.047
+[ -- ] cell29 fast beta 4.0 4000 tau_E index: not judged: 28 of 400 chains trusted
+  finding S1: G24 A cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)
+  finding S1: G24 B cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)
+  finding S1: G24 C cell29 fast beta 4.0 4000 tau_E c: trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832; repeat waived (for the gates thread to weigh)
+[redo] cell29 fast beta 4.0 4000 tau_E c (5506 values): trusted 400/400; mean pull -0.330 (z -6.59); pull width 1.438 (p 6.45e-32); |pull|<1 0.610, <2 0.887 (p 4.57e-08); Q<0.1 in 13/50 groups (p 0.001); error/scatter 0.832
+[pass] cell11 py_metropolis beta 2.0 400 tau_E energy (2000 values): trusted 93/100; mean pull -0.114 (z -1.10); pull width 1.025 (p 0.349); |pull|<1 0.720, <2 0.914 (p 0.0648); Q<0.1 in 1/11 groups (p 0.686); error/scatter 0.992
+[pass] cell11 py_metropolis beta 2.0 400 tau_E flippable (2000 values): trusted 98/100; mean pull +0.031 (z +0.31); pull width 0.946 (p 0.764); |pull|<1 0.622, <2 0.980 (p 0.12); Q<0.1 in 1/12 groups (p 0.718); error/scatter 1.065
+[ -- ] cell11 py_metropolis beta 2.0 400 tau_E index: not judged: 0 of 100 chains trusted
+[pass] cell11 py_metropolis beta 2.0 400 tau_E c (2000 values): trusted 100/100; mean pull -0.084 (z -0.84); pull width 1.112 (p 0.054); |pull|<1 0.670, <2 0.900 (p 0.017); Q<0.1 in 3/12 groups (p 0.111); error/scatter 0.937
+[pass] cell11 py_metropolis beta 2.0 4000 tau_E energy (2808 values): trusted 99/100; mean pull -0.156 (z -1.55); pull width 1.062 (p 0.181); |pull|<1 0.677, <2 0.939 (p 0.304); Q<0.1 in 3/12 groups (p 0.111); error/scatter 1.000
+[pass] cell11 py_metropolis beta 2.0 4000 tau_E flippable (2808 values): trusted 98/100; mean pull -0.194 (z -1.92); pull width 1.027 (p 0.338); |pull|<1 0.612, <2 0.969 (p 0.0829); Q<0.1 in 1/12 groups (p 0.718); error/scatter 0.991
+[ -- ] cell11 py_metropolis beta 2.0 4000 tau_E index: not judged: 0 of 100 chains trusted
+[pass] cell11 py_metropolis beta 2.0 4000 tau_E c (2808 values): trusted 100/100; mean pull -0.142 (z -1.42); pull width 1.123 (p 0.0394); |pull|<1 0.690, <2 0.920 (p 0.0901); Q<0.1 in 3/12 groups (p 0.111); error/scatter 1.013
+[pass] cell11 py_rf beta 2.0 400 tau_E energy (2000 values): trusted 100/100; mean pull -0.027 (z -0.27); pull width 1.025 (p 0.344); |pull|<1 0.710, <2 0.940 (p 0.313); Q<0.1 in 2/12 groups (p 0.341); error/scatter 0.998
+[pass] cell11 py_rf beta 2.0 4000 tau_E energy (5768 values): trusted 100/100; mean pull -0.010 (z -0.10); pull width 0.991 (p 0.535); |pull|<1 0.720, <2 0.950 (p 0.489); Q<0.1 in 1/12 groups (p 0.718); error/scatter 1.060
+[pass] cell29 py_metropolis beta 2.0 400 tau_E energy (2000 values): trusted 85/100; mean pull -0.032 (z -0.30); pull width 0.987 (p 0.549); |pull|<1 0.694, <2 0.953 (p 0.553); Q<0.1 in 2/10 groups (p 0.264); error/scatter 1.026
+[pass] cell29 py_metropolis beta 2.0 400 tau_E flippable (2000 values): trusted 90/100; mean pull +0.110 (z +1.05); pull width 0.974 (p 0.619); |pull|<1 0.656, <2 0.967 (p 0.324); Q<0.1 in 0/11 groups (p 1); error/scatter 1.029
+[ -- ] cell29 py_metropolis beta 2.0 400 tau_E index: not judged: 4 of 100 chains trusted
+[pass] cell29 py_metropolis beta 2.0 400 tau_E c (2000 values): trusted 100/100; mean pull -0.076 (z -0.76); pull width 1.078 (p 0.127); |pull|<1 0.680, <2 0.950 (p 0.489); Q<0.1 in 2/12 groups (p 0.341); error/scatter 0.922
+[pass] cell29 py_metropolis beta 2.0 4000 tau_E energy (5369 values): trusted 98/100; mean pull +0.088 (z +0.87); pull width 0.952 (p 0.736); |pull|<1 0.694, <2 0.969 (p 0.628); Q<0.1 in 1/12 groups (p 0.718); error/scatter 1.039
+[pass] cell29 py_metropolis beta 2.0 4000 tau_E flippable (5369 values): trusted 99/100; mean pull +0.003 (z +0.03); pull width 0.957 (p 0.715); |pull|<1 0.717, <2 0.970 (p 0.798); Q<0.1 in 0/12 groups (p 1); error/scatter 1.028
+[pass] cell29 py_metropolis beta 2.0 4000 tau_E index (5369 values): trusted 67/100; mean pull -0.180 (z -1.47); pull width 1.063 (p 0.22); |pull|<1 0.657, <2 0.955 (p 0.365); Q<0.1 in 1/8 groups (p 0.57); error/scatter 0.956
+[pass] cell29 py_metropolis beta 2.0 4000 tau_E c (5369 values): trusted 100/100; mean pull +0.128 (z +1.28); pull width 0.981 (p 0.586); |pull|<1 0.680, <2 0.970 (p 0.512); Q<0.1 in 1/12 groups (p 0.718); error/scatter 1.001
+[pass] cell29 py_rf beta 2.0 400 tau_E energy (2000 values): trusted 100/100; mean pull -0.174 (z -1.74); pull width 1.073 (p 0.144); |pull|<1 0.720, <2 0.910 (p 0.0411); Q<0.1 in 1/12 groups (p 0.718); error/scatter 0.945
+[pass] cell29 py_rf beta 2.0 4000 tau_E energy (18740 values): trusted 100/100; mean pull -0.126 (z -1.26); pull width 0.979 (p 0.6); |pull|<1 0.680, <2 0.940 (p 0.313); Q<0.1 in 1/12 groups (p 0.718); error/scatter 1.057
+
+F (record only): the same chains through M4's errors.py, lines B and C
+  cell11 fast beta 1.0 400 tau_E energy: trusted 387/400, pull width 1.019 (p 0.294), <1 0.685, <2 0.953 (p 0.515); error now / M4 1.002
+  cell11 fast beta 1.0 400 tau_E flippable: trusted 381/400, pull width 1.068 (p 0.0296), <1 0.622, <2 0.927 (p 0.00674); error now / M4 1.002
+  cell11 fast beta 1.0 400 tau_E index: not judged: 36 of 400 chains trusted; error now / M4 0.872
+  cell11 fast beta 1.0 400 tau_E c: trusted 400/400, pull width 1.046 (p 0.0953), <1 0.682, <2 0.943 (p 0.163); error now / M4 1.000
+  cell11 fast beta 1.0 4000 tau_E energy: trusted 397/400, pull width 0.945 (p 0.94), <1 0.718, <2 0.972 (p 0.94); error now / M4 1.001
+  cell11 fast beta 1.0 4000 tau_E flippable: trusted 393/400, pull width 1.063 (p 0.0391), <1 0.646, <2 0.947 (p 0.0667); error now / M4 1.001
+  cell11 fast beta 1.0 4000 tau_E index: trusted 305/400, pull width 1.035 (p 0.187), <1 0.643, <2 0.954 (p 0.074); error now / M4 1.005
+  cell11 fast beta 1.0 4000 tau_E c: trusted 400/400, pull width 0.973 (p 0.774), <1 0.700, <2 0.958 (p 0.664); error now / M4 1.000
+  cell11 fast beta 2.0 400 tau_E energy: trusted 387/400, pull width 0.988 (p 0.627), <1 0.724, <2 0.959 (p 0.703); error now / M4 1.000
+  cell11 fast beta 2.0 400 tau_E flippable: trusted 389/400, pull width 0.967 (p 0.814), <1 0.679, <2 0.964 (p 0.446); error now / M4 1.001
+  cell11 fast beta 2.0 400 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.897
+  cell11 fast beta 2.0 400 tau_E c: trusted 400/400, pull width 1.042 (p 0.117), <1 0.710, <2 0.950 (p 0.384); error now / M4 1.000
+  cell11 fast beta 2.0 4000 tau_E energy: trusted 394/400, pull width 0.959 (p 0.872), <1 0.713, <2 0.957 (p 0.64); error now / M4 1.001
+  cell11 fast beta 2.0 4000 tau_E flippable: trusted 394/400, pull width 1.015 (p 0.331), <1 0.685, <2 0.942 (p 0.147); error now / M4 1.001
+  cell11 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.884
+  cell11 fast beta 2.0 4000 tau_E c: trusted 400/400, pull width 0.985 (p 0.66), <1 0.703, <2 0.945 (p 0.225); error now / M4 1.000
+  cell11 fast beta 3.0 400 tau_E energy: trusted 355/400, pull width inf (p 0), <1 0.552, <2 0.865 (p 3.62e-11); error now / M4 1.000
+  cell11 fast beta 3.0 400 tau_E flippable: trusted 396/400, pull width 1.013 (p 0.353), <1 0.657, <2 0.949 (p 0.141); error now / M4 1.001
+  cell11 fast beta 3.0 400 tau_E index: not judged: 4 of 400 chains trusted; error now / M4 0.880
+  cell11 fast beta 3.0 400 tau_E c: trusted 400/400, pull width inf (p 0), <1 0.583, <2 0.875 (p 2.42e-10); error now / M4 1.000
+  cell11 fast beta 3.0 4000 tau_E energy: trusted 375/400, pull width 1.225 (p 1.01e-09), <1 0.693, <2 0.928 (p 0.0156); error now / M4 1.000
+  cell11 fast beta 3.0 4000 tau_E flippable: trusted 397/400, pull width 1.009 (p 0.388), <1 0.688, <2 0.947 (p 0.287); error now / M4 1.001
+  cell11 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.927
+  cell11 fast beta 3.0 4000 tau_E c: trusted 400/400, pull width 1.255 (p 1.59e-12), <1 0.650, <2 0.930 (p 0.0195); error now / M4 1.000
+  cell29 fast beta 1.0 400 tau_E energy: trusted 310/400, pull width 1.060 (p 0.0659), <1 0.645, <2 0.948 (p 0.0862); error now / M4 1.003
+  cell29 fast beta 1.0 400 tau_E flippable: trusted 372/400, pull width 1.017 (p 0.308), <1 0.669, <2 0.949 (p 0.303); error now / M4 1.002
+  cell29 fast beta 1.0 400 tau_E index: trusted 327/400, pull width 0.956 (p 0.868), <1 0.694, <2 0.972 (p 0.687); error now / M4 1.003
+  cell29 fast beta 1.0 400 tau_E c: trusted 400/400, pull width 1.068 (p 0.0277), <1 0.637, <2 0.958 (p 0.0296); error now / M4 1.000
+  cell29 fast beta 1.0 4000 tau_E energy: trusted 394/400, pull width 1.004 (p 0.443), <1 0.678, <2 0.967 (p 0.429); error now / M4 1.001
+  cell29 fast beta 1.0 4000 tau_E flippable: trusted 394/400, pull width 0.989 (p 0.614), <1 0.716, <2 0.952 (p 0.45); error now / M4 1.001
+  cell29 fast beta 1.0 4000 tau_E index: trusted 389/400, pull width 1.007 (p 0.412), <1 0.668, <2 0.954 (p 0.284); error now / M4 1.001
+  cell29 fast beta 1.0 4000 tau_E c: trusted 400/400, pull width 1.151 (p 1.4e-05), <1 0.623, <2 0.917 (p 0.00103); error now / M4 1.000
+  cell29 fast beta 2.0 400 tau_E energy: trusted 331/400, pull width 1.103 (p 0.00416), <1 0.622, <2 0.943 (p 0.0112); error now / M4 1.003
+  cell29 fast beta 2.0 400 tau_E flippable: trusted 377/400, pull width 0.996 (p 0.53), <1 0.684, <2 0.955 (p 0.542); error now / M4 1.002
+  cell29 fast beta 2.0 400 tau_E index: not judged: 27 of 400 chains trusted; error now / M4 0.824
+  cell29 fast beta 2.0 400 tau_E c: trusted 400/400, pull width 1.134 (p 9.33e-05), <1 0.613, <2 0.925 (p 0.00168); error now / M4 1.000
+  cell29 fast beta 2.0 4000 tau_E energy: trusted 390/400, pull width 1.070 (p 0.0258), <1 0.672, <2 0.936 (p 0.0618); error now / M4 1.002
+  cell29 fast beta 2.0 4000 tau_E flippable: trusted 391/400, pull width 1.003 (p 0.46), <1 0.665, <2 0.962 (p 0.237); error now / M4 1.001
+  cell29 fast beta 2.0 4000 tau_E index: trusted 237/400, pull width 1.186 (p 3.73e-05), <1 0.591, <2 0.920 (p 0.00171); error now / M4 1.000
+  cell29 fast beta 2.0 4000 tau_E c: trusted 400/400, pull width 1.089 (p 0.00599), <1 0.647, <2 0.930 (p 0.0195); error now / M4 1.000
+  cell29 fast beta 3.0 400 tau_E energy: trusted 322/400, pull width 1.218 (p 3.65e-08), <1 0.630, <2 0.935 (p 0.0257); error now / M4 1.002
+  cell29 fast beta 3.0 400 tau_E flippable: trusted 369/400, pull width 1.006 (p 0.421), <1 0.669, <2 0.957 (p 0.305); error now / M4 1.002
+  cell29 fast beta 3.0 400 tau_E index: not judged: 5 of 400 chains trusted; error now / M4 0.734
+  cell29 fast beta 3.0 400 tau_E c: trusted 400/400, pull width 1.264 (p 2.75e-13), <1 0.640, <2 0.915 (p 0.000518); error now / M4 1.000
+  cell29 fast beta 3.0 4000 tau_E energy: trusted 387/400, pull width 1.033 (p 0.174), <1 0.695, <2 0.943 (p 0.183); error now / M4 1.001
+  cell29 fast beta 3.0 4000 tau_E flippable: trusted 392/400, pull width 0.977 (p 0.737), <1 0.681, <2 0.967 (p 0.487); error now / M4 1.001
+  cell29 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.878
+  cell29 fast beta 3.0 4000 tau_E c: trusted 400/400, pull width 1.072 (p 0.0212), <1 0.685, <2 0.932 (p 0.032); error now / M4 1.000
+  patch36 fast beta 1.0 400 tau_E energy: trusted 100/400, pull width 1.221 (p 0.00107), <1 0.550, <2 0.930 (p 0.00363); error now / M4 0.949
+  patch36 fast beta 1.0 400 tau_E flippable: trusted 190/400, pull width 1.157 (p 0.00124), <1 0.584, <2 0.916 (p 0.00261); error now / M4 1.000
+  patch36 fast beta 1.0 400 tau_E index: trusted 309/400, pull width 1.024 (p 0.268), <1 0.673, <2 0.945 (p 0.259); error now / M4 1.000
+  patch36 fast beta 1.0 400 tau_E c: trusted 400/400, pull width 1.210 (p 3.64e-09), <1 0.615, <2 0.915 (p 0.000518); error now / M4 1.000
+  patch36 fast beta 1.0 4000 tau_E energy: trusted 378/400, pull width 0.990 (p 0.597), <1 0.714, <2 0.955 (p 0.572); error now / M4 1.002
+  patch36 fast beta 1.0 4000 tau_E flippable: trusted 384/400, pull width 0.970 (p 0.791), <1 0.706, <2 0.966 (p 0.844); error now / M4 1.001
+  patch36 fast beta 1.0 4000 tau_E index: trusted 388/400, pull width 0.949 (p 0.919), <1 0.735, <2 0.964 (p 0.856); error now / M4 1.000
+  patch36 fast beta 1.0 4000 tau_E c: trusted 400/400, pull width 1.091 (p 0.0052), <1 0.640, <2 0.938 (p 0.0374); error now / M4 1.000
+  patch36 fast beta 2.0 400 tau_E energy: trusted 122/400, pull width 1.206 (p 0.000783), <1 0.615, <2 0.877 (p 0.000508); error now / M4 0.974
+  patch36 fast beta 2.0 400 tau_E flippable: trusted 187/400, pull width 1.104 (p 0.0221), <1 0.620, <2 0.925 (p 0.0404); error now / M4 1.000
+  patch36 fast beta 2.0 400 tau_E index: trusted 280/400, pull width 1.002 (p 0.47), <1 0.682, <2 0.950 (p 0.413); error now / M4 1.001
+  patch36 fast beta 2.0 400 tau_E c: trusted 400/400, pull width 1.198 (p 2.3e-08), <1 0.627, <2 0.912 (p 0.000254); error now / M4 1.000
+  patch36 fast beta 2.0 4000 tau_E energy: trusted 392/400, pull width 1.003 (p 0.459), <1 0.676, <2 0.962 (p 0.402); error now / M4 1.001
+  patch36 fast beta 2.0 4000 tau_E flippable: trusted 390/400, pull width 1.026 (p 0.229), <1 0.674, <2 0.951 (p 0.375); error now / M4 1.001
+  patch36 fast beta 2.0 4000 tau_E index: trusted 395/400, pull width 1.038 (p 0.137), <1 0.656, <2 0.942 (p 0.133); error now / M4 1.001
+  patch36 fast beta 2.0 4000 tau_E c: trusted 400/400, pull width 1.057 (p 0.0512), <1 0.657, <2 0.945 (p 0.149); error now / M4 1.000
+  patch36 fast beta 3.0 400 tau_E energy: trusted 85/400, pull width 1.319 (p 2.89e-05), <1 0.576, <2 0.859 (p 0.000515); error now / M4 0.917
+  patch36 fast beta 3.0 400 tau_E flippable: trusted 169/400, pull width 1.146 (p 0.00392), <1 0.657, <2 0.911 (p 0.0117); error now / M4 1.000
+  patch36 fast beta 3.0 400 tau_E index: trusted 145/400, pull width 1.121 (p 0.0197), <1 0.641, <2 0.924 (p 0.072); error now / M4 0.961
+  patch36 fast beta 3.0 400 tau_E c: trusted 400/400, pull width 1.198 (p 2.22e-08), <1 0.618, <2 0.897 (p 1.97e-06); error now / M4 1.000
+  patch36 fast beta 3.0 4000 tau_E energy: trusted 389/400, pull width 1.039 (p 0.137), <1 0.666, <2 0.951 (p 0.249); error now / M4 1.001
+  patch36 fast beta 3.0 4000 tau_E flippable: trusted 387/400, pull width 1.049 (p 0.0825), <1 0.649, <2 0.953 (p 0.0815); error now / M4 1.001
+  patch36 fast beta 3.0 4000 tau_E index: trusted 388/400, pull width 1.034 (p 0.166), <1 0.698, <2 0.938 (p 0.0895); error now / M4 1.001
+  patch36 fast beta 3.0 4000 tau_E c: trusted 400/400, pull width 1.133 (p 0.0001), <1 0.610, <2 0.932 (p 0.0012); error now / M4 1.000
+  pore29 fast beta 1.0 400 tau_E energy: trusted 283/400, pull width 1.086 (p 0.0206), <1 0.664, <2 0.926 (p 0.0225); error now / M4 1.004
+  pore29 fast beta 1.0 400 tau_E flippable: trusted 347/400, pull width 1.010 (p 0.384), <1 0.654, <2 0.948 (p 0.137); error now / M4 1.002
+  pore29 fast beta 1.0 400 tau_E index: not judged: 13 of 400 chains trusted; error now / M4 0.802
+  pore29 fast beta 1.0 400 tau_E c: trusted 400/400, pull width 1.180 (p 3.32e-07), <1 0.623, <2 0.935 (p 0.00595); error now / M4 1.000
+  pore29 fast beta 1.0 4000 tau_E energy: trusted 387/400, pull width 0.983 (p 0.677), <1 0.695, <2 0.953 (p 0.515); error now / M4 1.001
+  pore29 fast beta 1.0 4000 tau_E flippable: trusted 390/400, pull width 1.027 (p 0.219), <1 0.690, <2 0.938 (p 0.0934); error now / M4 1.001
+  pore29 fast beta 1.0 4000 tau_E index: trusted 131/400, pull width 1.343 (p 5.06e-08), <1 0.588, <2 0.855 (p 9.61e-06); error now / M4 0.958
+  pore29 fast beta 1.0 4000 tau_E c: trusted 400/400, pull width 1.109 (p 0.0011), <1 0.640, <2 0.920 (p 0.00197); error now / M4 1.000
+  pore29 fast beta 2.0 400 tau_E energy: trusted 306/400, pull width 1.084 (p 0.0189), <1 0.699, <2 0.928 (p 0.0272); error now / M4 1.003
+  pore29 fast beta 2.0 400 tau_E flippable: trusted 175/400, pull width 1.379 (p 6.4e-12), <1 0.526, <2 0.869 (p 6.46e-06); error now / M4 0.918
+  pore29 fast beta 2.0 400 tau_E index: not judged: 1 of 400 chains trusted; error now / M4 0.872
+  pore29 fast beta 2.0 400 tau_E c: trusted 400/400, pull width 1.182 (p 2.53e-07), <1 0.657, <2 0.907 (p 5.62e-05); error now / M4 1.000
+  pore29 fast beta 2.0 4000 tau_E energy: trusted 387/400, pull width 0.999 (p 0.5), <1 0.685, <2 0.956 (p 0.549); error now / M4 1.001
+  pore29 fast beta 2.0 4000 tau_E flippable: trusted 266/400, pull width 1.143 (p 0.000563), <1 0.613, <2 0.914 (p 0.00305); error now / M4 1.000
+  pore29 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.848
+  pore29 fast beta 2.0 4000 tau_E c: trusted 400/400, pull width 1.113 (p 0.000815), <1 0.630, <2 0.922 (p 0.00366); error now / M4 1.000
+  pore29 fast beta 3.0 400 tau_E energy: trusted 317/400, pull width 1.185 (p 2.65e-06), <1 0.609, <2 0.918 (p 0.00312); error now / M4 1.002
+  pore29 fast beta 3.0 400 tau_E flippable: trusted 81/400, pull width 4.221 (p 3.09e-248), <1 0.136, <2 0.296 (p 4.55e-57); error now / M4 0.729
+  pore29 fast beta 3.0 400 tau_E index: not judged: 31 of 400 chains trusted; error now / M4 0.814
+  pore29 fast beta 3.0 400 tau_E c: trusted 400/400, pull width 1.112 (p 0.000878), <1 0.650, <2 0.943 (p 0.087); error now / M4 1.000
+  pore29 fast beta 3.0 4000 tau_E energy: trusted 371/400, pull width 1.212 (p 9.57e-09), <1 0.644, <2 0.914 (p 0.000579); error now / M4 1.001
+  pore29 fast beta 3.0 4000 tau_E flippable: not judged: 20 of 400 chains trusted; error now / M4 0.875
+  pore29 fast beta 3.0 4000 tau_E index: not judged: 4 of 400 chains trusted; error now / M4 0.928
+  pore29 fast beta 3.0 4000 tau_E c: trusted 400/400, pull width 1.181 (p 2.92e-07), <1 0.672, <2 0.922 (p 0.00366); error now / M4 1.000
+  pin29 fast beta 1.0 400 tau_E energy: trusted 109/400, pull width 1.175 (p 0.00513), <1 0.624, <2 0.927 (p 0.111); error now / M4 0.927
+  pin29 fast beta 1.0 400 tau_E flippable: trusted 308/400, pull width 1.107 (p 0.0042), <1 0.614, <2 0.935 (p 0.00588); error now / M4 1.000
+  pin29 fast beta 1.0 400 tau_E index: not judged: 12 of 400 chains trusted; error now / M4 0.783
+  pin29 fast beta 1.0 400 tau_E c: trusted 400/400, pull width 1.085 (p 0.00836), <1 0.667, <2 0.932 (p 0.032); error now / M4 1.000
+  pin29 fast beta 1.0 4000 tau_E energy: trusted 380/400, pull width 1.013 (p 0.353), <1 0.653, <2 0.937 (p 0.0751); error now / M4 1.001
+  pin29 fast beta 1.0 4000 tau_E flippable: trusted 380/400, pull width 1.025 (p 0.243), <1 0.679, <2 0.955 (p 0.452); error now / M4 1.000
+  pin29 fast beta 1.0 4000 tau_E index: trusted 269/400, pull width 1.117 (p 0.00353), <1 0.632, <2 0.926 (p 0.025); error now / M4 1.001
+  pin29 fast beta 1.0 4000 tau_E c: trusted 400/400, pull width 1.148 (p 2.02e-05), <1 0.637, <2 0.922 (p 0.00366); error now / M4 1.000
+  pin29 fast beta 2.0 400 tau_E energy: trusted 210/400, pull width 1.229 (p 2.49e-06), <1 0.629, <2 0.905 (p 0.00182); error now / M4 1.000
+  pin29 fast beta 2.0 400 tau_E flippable: not judged: 48 of 400 chains trusted; error now / M4 0.660
+  pin29 fast beta 2.0 400 tau_E index: not judged: 1 of 400 chains trusted; error now / M4 0.838
+  pin29 fast beta 2.0 400 tau_E c: trusted 400/400, pull width 1.214 (p 2.11e-09), <1 0.613, <2 0.905 (p 2.53e-05); error now / M4 1.000
+  pin29 fast beta 2.0 4000 tau_E energy: trusted 274/400, pull width 1.145 (p 0.000415), <1 0.617, <2 0.920 (p 0.00866); error now / M4 1.000
+  pin29 fast beta 2.0 4000 tau_E flippable: not judged: 0 of 400 chains trusted; error now / M4 0.879
+  pin29 fast beta 2.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.914
+  pin29 fast beta 2.0 4000 tau_E c: trusted 400/400, pull width 1.138 (p 5.81e-05), <1 0.625, <2 0.925 (p 0.00661); error now / M4 1.000
+  pin29 fast beta 3.0 400 tau_E energy: trusted 377/400, pull width 1.375 (p 5.44e-23), <1 0.589, <2 0.883 (p 2.19e-08); error now / M4 1.002
+  pin29 fast beta 3.0 400 tau_E flippable: trusted 62/400, pull width 10.502 (p 0), <1 0.000, <2 0.000 (p 1.23e-83); error now / M4 0.742
+  pin29 fast beta 3.0 400 tau_E index: not judged: 37 of 400 chains trusted; error now / M4 0.839
+  pin29 fast beta 3.0 400 tau_E c: trusted 400/400, pull width 1.461 (p 5.39e-35), <1 0.573, <2 0.875 (p 2.42e-10); error now / M4 1.000
+  pin29 fast beta 3.0 4000 tau_E energy: trusted 380/400, pull width 1.150 (p 2.32e-05), <1 0.579, <2 0.937 (p 1.29e-05); error now / M4 1.000
+  pin29 fast beta 3.0 4000 tau_E flippable: not judged: 0 of 400 chains trusted; error now / M4 0.891
+  pin29 fast beta 3.0 4000 tau_E index: not judged: 0 of 400 chains trusted; error now / M4 0.897
+  pin29 fast beta 3.0 4000 tau_E c: trusted 400/400, pull width 1.185 (p 1.7e-07), <1 0.610, <2 0.927 (p 0.0012); error now / M4 1.000
+  cell29 fast beta 4.0 400 tau_E energy: trusted 333/400, pull width 6290322109929.046 (p 0), <1 0.562, <2 0.811 (p 1.67e-21); error now / M4 1.000
+  cell29 fast beta 4.0 400 tau_E flippable: trusted 377/400, pull width 0.993 (p 0.568), <1 0.721, <2 0.952 (p 0.47); error now / M4 1.002
+  cell29 fast beta 4.0 400 tau_E index: trusted 150/400, pull width 9.779 (p 0), <1 0.000, <2 0.000 (p 2.59e-201); error now / M4 0.934
+  cell29 fast beta 4.0 400 tau_E c: trusted 400/400, pull width inf (p 0), <1 0.585, <2 0.835 (p 3.65e-19); error now / M4 1.000
+  cell29 fast beta 4.0 4000 tau_E energy: trusted 367/400, pull width 1.380 (p 5.45e-23), <1 0.610, <2 0.899 (p 8.73e-06); error now / M4 1.000
+  cell29 fast beta 4.0 4000 tau_E flippable: trusted 395/400, pull width 0.954 (p 0.898), <1 0.711, <2 0.965 (p 0.872); error now / M4 1.001
+  cell29 fast beta 4.0 4000 tau_E index: not judged: 28 of 400 chains trusted; error now / M4 0.714
+  cell29 fast beta 4.0 4000 tau_E c: trusted 400/400, pull width 1.438 (p 6.45e-32), <1 0.610, <2 0.887 (p 4.57e-08); error now / M4 1.000
+  cell11 py_metropolis beta 2.0 400 tau_E energy: trusted 93/100, pull width 1.026 (p 0.343), <1 0.720, <2 0.914 (p 0.0648); error now / M4 1.000
+  cell11 py_metropolis beta 2.0 400 tau_E flippable: trusted 98/100, pull width 0.947 (p 0.76), <1 0.622, <2 0.980 (p 0.12); error now / M4 1.001
+  cell11 py_metropolis beta 2.0 400 tau_E index: not judged: 0 of 100 chains trusted; error now / M4 0.902
+  cell11 py_metropolis beta 2.0 400 tau_E c: trusted 100/100, pull width 1.112 (p 0.054), <1 0.670, <2 0.900 (p 0.017); error now / M4 1.000
+  cell11 py_metropolis beta 2.0 4000 tau_E energy: trusted 99/100, pull width 1.063 (p 0.177), <1 0.677, <2 0.939 (p 0.304); error now / M4 1.000
+  cell11 py_metropolis beta 2.0 4000 tau_E flippable: trusted 98/100, pull width 1.027 (p 0.334), <1 0.612, <2 0.969 (p 0.0829); error now / M4 1.000
+  cell11 py_metropolis beta 2.0 4000 tau_E index: not judged: 0 of 100 chains trusted; error now / M4 0.860
+  cell11 py_metropolis beta 2.0 4000 tau_E c: trusted 100/100, pull width 1.123 (p 0.0394), <1 0.690, <2 0.920 (p 0.0901); error now / M4 1.000
+  cell11 py_rf beta 2.0 400 tau_E energy: trusted 100/100, pull width 1.025 (p 0.344), <1 0.710, <2 0.940 (p 0.313); error now / M4 1.000
+  cell11 py_rf beta 2.0 4000 tau_E energy: trusted 100/100, pull width 0.991 (p 0.535), <1 0.720, <2 0.950 (p 0.489); error now / M4 1.000
+  cell29 py_metropolis beta 2.0 400 tau_E energy: trusted 85/100, pull width 0.989 (p 0.536), <1 0.694, <2 0.953 (p 0.553); error now / M4 1.003
+  cell29 py_metropolis beta 2.0 400 tau_E flippable: trusted 90/100, pull width 0.976 (p 0.609), <1 0.656, <2 0.967 (p 0.324); error now / M4 1.002
+  cell29 py_metropolis beta 2.0 400 tau_E index: not judged: 4 of 100 chains trusted; error now / M4 0.845
+  cell29 py_metropolis beta 2.0 400 tau_E c: trusted 100/100, pull width 1.078 (p 0.127), <1 0.680, <2 0.950 (p 0.489); error now / M4 1.000
+  cell29 py_metropolis beta 2.0 4000 tau_E energy: trusted 98/100, pull width 0.954 (p 0.726), <1 0.694, <2 0.969 (p 0.628); error now / M4 1.002
+  cell29 py_metropolis beta 2.0 4000 tau_E flippable: trusted 99/100, pull width 0.958 (p 0.71), <1 0.717, <2 0.970 (p 0.798); error now / M4 1.000
+  cell29 py_metropolis beta 2.0 4000 tau_E index: trusted 67/100, pull width 1.108 (p 0.0987), <1 0.597, <2 0.940 (p 0.0854); error now / M4 1.002
+  cell29 py_metropolis beta 2.0 4000 tau_E c: trusted 100/100, pull width 0.981 (p 0.586), <1 0.680, <2 0.970 (p 0.512); error now / M4 1.000
+  cell29 py_rf beta 2.0 400 tau_E energy: trusted 100/100, pull width 1.073 (p 0.144), <1 0.720, <2 0.910 (p 0.0411); error now / M4 1.000
+  cell29 py_rf beta 2.0 4000 tau_E energy: trusted 100/100, pull width 0.979 (p 0.6), <1 0.680, <2 0.940 (p 0.313); error now / M4 1.000
+
+not judged: 26
+G24 FAILED: 383 of 488 lines, 105 findings, 0.9 s

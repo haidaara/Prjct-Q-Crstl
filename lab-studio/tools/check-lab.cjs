@@ -12,6 +12,7 @@ const {chromium} = require("playwright");
 const {spawn} = require("child_process");
 const path = require("path");
 const fs = require("fs");
+const {getJSON, postJSON} = require("./http-json.cjs");
 
 const LAB = path.resolve(__dirname, "..");
 const port = Number(process.argv[process.argv.indexOf("--port") + 1]) || 8799;
@@ -70,7 +71,7 @@ async function screenEqualsEngine(page, source, label) {
     return {faces: m.faceText(), checksum: m.checksum(), energy: m.energy, red: [...m.mis.keys()].sort(),
       verts: [...m.vertices.values()].map(v => v.v.join(",") + ":" + v.st + ":" + v.n).sort(), flips: m.flips};
   });
-  const snap = await (await fetch(base + "api/state")).json();
+  const snap = await getJSON(base + "api/state");
   const red = snap.mismatches.map(e => e[0].join(",") + "|" + e[1]).sort();
   const verts = snap.vertices.map(([v, st, n]) => v.join(",") + ":" + st + ":" + n).sort();
   ok(screen.faces === faceTextOf(snap), `${source}: ${label}: faces on screen = engine (${snap.tiles.length} tiles)`);
@@ -127,7 +128,7 @@ async function undoTests(page, source) {
     page.on("pageerror", e => errors.push(String(e)));
     page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
     for (const [source, flips, T] of [["cell-199", 10000, 2.0], ["cell-1364", 10000, 1.5], ["reference-4406", 10000, 1.0]]) {
-      await fetch(base + "api/open", {method: "POST", body: JSON.stringify({source, seed: 7, temperature: T})});
+      await postJSON(base + "api/open", {source, seed: 7, temperature: T});
       await page.goto(base);
       await page.evaluate(() => window.qlab.ready);
       await pickingTests(page, source);
@@ -151,7 +152,7 @@ async function undoTests(page, source) {
       await page.click("#fit");
       await pickingTests(page, source + " (after the flips)");
       // the saved run replays on a page with no engine (opened from disk)
-      const runData = await (await fetch(base + "api/run")).json();
+      const runData = await getJSON(base + "api/run");
       const file = path.join(LAB, "runs", `check-${source}.json`);
       fs.writeFileSync(file, JSON.stringify(runData));
       const offline = await browser.newPage();
