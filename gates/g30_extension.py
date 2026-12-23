@@ -16,7 +16,7 @@ run, each as long), not 8 chains of 20,000. The states are as many and the error
 then has about 30 degrees of freedom instead of 6 (p = 0.001 at |z| = 3.65 instead of 5.96), and a memory of the start
 shows at least as clearly in the shorter chains.
 
-  python gates/g30_extension.py        about two minutes; after gates/g30_histogram_ratio.py
+  python gates/g30_extension.py        about five minutes beside another gate; after gates/g30_histogram_ratio.py
 """
 import json
 import math

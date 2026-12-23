@@ -1,0 +1,11 @@
+  32 chains of 5000 states per temperature, a state every 54 sweeps, sweeps dropped {4.0: 14905, 4.2: 22236}
+  g30x: 1 of 64 jobs, 17 s
+  g30x: 17 of 64 jobs, 78 s
+  g30x: 34 of 64 jobs, 149 s
+  g30x: 50 of 64 jobs, 219 s
+  g30x: 64 of 64 jobs, 272 s
+[pass] A fit, 199 tiles, beta 4.0 and 4.2: chi2 0.0 on 1, p 0.884
+  record: slope -0.20075 +- 0.00703, z -0.11, p 0.915; 3 levels; line B chi2 0.0 on 2, p 0.996; counts beta 4.0: {2: 147654, 4: 11906, 6: 429, 8: 11}; beta 4.2: {2: 151612, 4: 8188, 6: 195, 8: 5}
+[pass] starts, 199 tiles, beta 4.0: random and ideal starts have one mean energy: random 2.1637(0.0021), ideal 2.1562(0.0024), difference +0.0075(0.0032), z +2.38, p 0.0242 on 30; at least 16 of 16 chains trusted
+[pass] starts, 199 tiles, beta 4.2: random and ideal starts have one mean energy: random 2.1067(0.0020), ideal 2.1082(0.0017), difference -0.0015(0.0026), z -0.56, p 0.578 on 29; at least 15 of 16 chains trusted
+G30x PASSED: 3 of 3 lines, 0 findings, 272.1 s

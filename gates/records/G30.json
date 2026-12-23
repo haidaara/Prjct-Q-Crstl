@@ -611,5 +611,104 @@
    "p": 0.32842515005953093,
    "sweeps": 750000
   }
- ]
+ ],
+ "extension": {
+  "gate": "G30x",
+  "title": "Extension of G30: 199 tiles at beta 4.0 and 4.2, four times the states",
+  "commit": "79b363543460ff08e3c7466c8f427d1971ecf24d",
+  "passed": true,
+  "lines_passed": 3,
+  "lines_unjudged": 0,
+  "status": "PASSED",
+  "lines": [
+   {
+    "name": "A fit, 199 tiles, beta 4.0 and 4.2",
+    "passed": true,
+    "detail": "chi2 0.0 on 1, p 0.884"
+   },
+   {
+    "name": "starts, 199 tiles, beta 4.0: random and ideal starts have one mean energy",
+    "passed": true,
+    "detail": "random 2.1637(0.0021), ideal 2.1562(0.0024), difference +0.0075(0.0032), z +2.38, p 0.0242 on 30; at least 16 of 16 chains trusted"
+   },
+   {
+    "name": "starts, 199 tiles, beta 4.2: random and ideal starts have one mean energy",
+    "passed": true,
+    "detail": "random 2.1067(0.0020), ideal 2.1082(0.0017), difference -0.0015(0.0026), z -0.56, p 0.578 on 29; at least 15 of 16 chains trusted"
+   }
+  ],
+  "findings": [],
+  "seconds": 272.1,
+  "pair": {
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.20075432826349285,
+   "slope_error": 0.007028340479898109,
+   "z": -0.107326653518016,
+   "p_slope": 0.914529840214752,
+   "levels": 3,
+   "chi2": 0.021272193914731265,
+   "dof": 1,
+   "p_fit": 0.8840398809648163,
+   "chi2_B": 0.007483361003109514,
+   "dof_B": 2,
+   "p_B": 0.9962653108623981,
+   "sees": 0.02312324017886478
+  },
+  "histograms": {
+   "4.0": {
+    "2": 147654,
+    "4": 11906,
+    "6": 429,
+    "8": 11
+   },
+   "4.2": {
+    "2": 151612,
+    "4": 8188,
+    "6": 195,
+    "8": 5
+   }
+  },
+  "starts": {
+   "4.0": {
+    "random": [
+     2.163725,
+     0.0021095824284528605
+    ],
+    "ideal": [
+     2.1562,
+     0.0023619201228379234
+    ],
+    "difference": [
+     0.007524999999999782,
+     0.003166860383582418
+    ],
+    "z": 2.376170430187183,
+    "p": 0.024164228397752473,
+    "dof": 29.62501479408002
+   },
+   "4.2": {
+    "random": [
+     2.106675,
+     0.0020214578072932166
+    ],
+    "ideal": [
+     2.10815,
+     0.0016671945167505394
+    ],
+    "difference": [
+     -0.001475000000000115,
+     0.0026202727383518236
+    ],
+    "z": -0.5629185002046406,
+    "p": 0.5778241147101203,
+    "dof": 28.951256754719733
+   }
+  },
+  "drop": {
+   "4.0": 14905,
+   "4.2": 22236
+  },
+  "chains": 32
+ }
 }
