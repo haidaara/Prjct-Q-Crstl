@@ -464,3 +464,8 @@ Per gate:
   slopes rising to 2; they do not contradict a barrier of 2. C: final energies agree among the
   four samplers (p 0.27 to 0.82), stuck share 1,034 of 8,000 against M6's 48 of 400 (p 0.65),
   zero temperature against beta 40 in the time of the last lowering move p 0.032.
+- G35x, outcome (script 8127cbc before the run, result 836e050, log G35_extension.log):
+  PASSED 2 of 2. Energy time on 521 tiles, general against plain, 64 chains each: 7.819(84)
+  against 7.948(122) at beta 2 (p 0.39), 10.365(171) against 10.610(221) at beta 3 (p 0.38).
+  The sign is opposite to the first run at both temperatures: the lean was chance. Closed
+  at 20:36 UTC.
