@@ -1,0 +1,31 @@
+  g33: 1 of 192 jobs, 6 s
+  g33: 32 of 192 jobs, 67 s
+  g33: 65 of 192 jobs, 129 s
+  g33: 90 of 192 jobs, 189 s
+  g33: 118 of 192 jobs, 250 s
+  g33: 147 of 192 jobs, 311 s
+  g33: 175 of 192 jobs, 371 s
+  g33: 192 of 192 jobs, 411 s
+[pass] A plain, beta 2.0: 40 differences are zero: smallest p 0.0123 at <W2 F> lag 1 (z -2.58)
+[pass] A plain, beta 2.0: the ten differences at lag 1 together: Hotelling p 0.176
+[pass] A plain, beta 2.0: the ten differences at lag 5 together: Hotelling p 0.804
+[pass] A plain, beta 2.0: the ten differences at lag 20 together: Hotelling p 0.0248
+[pass] A plain, beta 2.0: the ten differences at lag 100 together: Hotelling p 0.859
+  record: all 40 together T^2 167.3, p 0.114; plain sum of z^2 39.4
+[pass] A plain, beta 3.0: 40 differences are zero: smallest p 0.00666 at <F s_b> lag 100 (z -2.81)
+[pass] A plain, beta 3.0: the ten differences at lag 1 together: Hotelling p 0.123
+[pass] A plain, beta 3.0: the ten differences at lag 5 together: Hotelling p 0.528
+[pass] A plain, beta 3.0: the ten differences at lag 20 together: Hotelling p 0.766
+[pass] A plain, beta 3.0: the ten differences at lag 100 together: Hotelling p 0.153
+  record: all 40 together T^2 165.8, p 0.118; plain sum of z^2 58.1
+[pass] B rejection-free, beta 3.0: 40 differences are zero: smallest p 0.0126 at <E F> lag 100 (z 2.57)
+[pass] B rejection-free, beta 3.0: the ten differences at lag 1 together: Hotelling p 0.455
+[pass] B rejection-free, beta 3.0: the ten differences at lag 5 together: Hotelling p 0.333
+[pass] B rejection-free, beta 3.0: the ten differences at lag 20 together: Hotelling p 0.623
+[pass] B rejection-free, beta 3.0: the ten differences at lag 100 together: Hotelling p 0.257
+  record: all 40 together T^2 91.9, p 0.653; plain sum of z^2 47.9
+  g33: 1 of 64 jobs, 3 s
+  g33: 63 of 64 jobs, 65 s
+  g33: 64 of 64 jobs, 65 s
+[pass] P during a cooling the E, W2 difference at lag 20 is seen: z -30.7, p 1.35e-39
+G33 PASSED: 16 of 16 lines, 0 findings, 476.4 s
