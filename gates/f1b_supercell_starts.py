@@ -104,7 +104,7 @@ def descents(tiles, start_name, first, count):
 def values(runs, tiles, beta, name):
     slow, every, _, _ = m5_times(tiles, beta)
     e, w = [r["x"][:, 0] for r in runs], [r["x"][:, 1] for r in runs]
-    return {"E/N": mean_of(e, f"{name}: energy", slow / every).times(1 / tiles), "c": heat_of(e, beta, tiles, f"{name}: specific heat"),
+    return {"E/N": mean_of(e, f"{name}: energy", slow / every).times(1 / tiles), "c": heat_of(e, beta, tiles, f"{name}: specific heat", slow / every),
             "W2": mean_of(w, f"{name}: W2", slow / every)}
 
 

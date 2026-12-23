@@ -149,14 +149,16 @@ def mean_of(series_list, name="", slow=None):
     return out
 
 
-def heat_of(series_list, beta, tiles, name=""):
-    """`Mean` of the specific heat; flag "c short" if the chains hold fewer than 4,000 energy times.
-    ``trusted``: chains whose correlation time was found."""
+def heat_of(series_list, beta, tiles, name="", slow=None):
+    """`Mean` of the specific heat by `errors.combine_specific_heat`; flag "c short" if the chains hold fewer
+    than 4,000 energy times. ``trusted``: chains whose correlation time was found."""
     lists = [np.asarray(x, float).tolist() for x in series_list]
-    heat, taus = [errors.specific_heat(x, beta, tiles) for x in lists], [errors.tau_int(x) for x in lists]
+    c, taus = errors.combine_specific_heat(lists, beta, tiles, slow), [errors.tau_int(x) for x in lists]
     held = len(lists[0]) / float(np.mean([t["tau_int"] for t in taus]))
-    return combine([v for v, _ in heat], [e for _, e in heat], name, sum(bool(t["ok"]) for t in taus),
-                   ["c short"] if held < 4000 else [])
+    out = Mean(c["value"], c["error"], sum(bool(t["ok"]) for t in taus), c["runs"], c["flags"] + (["c short"] if held < 4000 else []),
+               [v for v, _ in c["chains"]], c["error_internal"] or 0.0)
+    GROUPS.append({"name": name, "trusted": out.trusted, "chains": out.chains, "flags": out.flags})
+    return out
 
 
 def p_of_z(z, dof):

@@ -123,7 +123,7 @@ def values(runs, tiles, beta, name, slow):
     """{quantity: `Mean`} of one sampler; ``slow``: its slowest time in readings."""
     out = {q: mean_of([r["x"][:, column] for r in runs], f"{name}: {q}", slow) for q, column in (("E/N", 0), ("W2", 1), ("F", 2), ("s_b", 3))}
     out["E/N"] = out["E/N"].times(1 / tiles)
-    out["c"] = heat_of([r["x"][:, 0] for r in runs], beta, tiles, f"{name}: specific heat")
+    out["c"] = heat_of([r["x"][:, 0] for r in runs], beta, tiles, f"{name}: specific heat", slow)
     return out
 
 

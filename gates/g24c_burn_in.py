@@ -23,6 +23,9 @@ Method: with S = D^(1/2) P D^(-1/2) and v = D^(1/2) (a - mean), bias and varianc
 S, taken from a Lanczos basis built on v with full reorthogonalisation. Every value at M7's setting is computed a second
 time by applying P 174,000 times to the start distributions; the two must agree within 1e-6 of the SD.
 
+Correction before the first complete run (23 December 2026): the first start stopped with 0/0 at an eigenvalue 1
+brought in by rounding; the stationary vector is now taken out of the basis.
+
   python gates/g24c_burn_in.py        (gates/records/G24c_burn_in.txt and .json)
 """
 import json
@@ -84,9 +87,11 @@ def quantities(cell, lst):
     return {"energy": energy, "wall count": count, "x1": x[:, 0], "x2": x[:, 1]}
 
 
-def lanczos(s, v, most=2500):
-    """(theta, weights in the first vector, basis times vectors) of s on the space built from v."""
-    size, basis, a, b = np.linalg.norm(v), [v / np.linalg.norm(v)], [], []
+def lanczos(s, v, root, most=2500):
+    """(theta, weights in the first vector, basis times vectors) of s on the space built from v. The stationary
+    vector ``root`` is taken out of every step: rounding would bring it back as an eigenvalue 1."""
+    v = v - root * (root @ v)
+    size, a, b = np.linalg.norm(v), [], []
     basis = np.zeros((min(most, len(v)) + 1, len(v)))
     basis[0] = v / size
     for k in range(min(most, len(v))):
@@ -94,6 +99,7 @@ def lanczos(s, v, most=2500):
         a.append(float(w @ basis[k]))
         for _ in range(2):
             w -= basis[:k + 1].T @ (basis[:k + 1] @ w)
+            w -= root * (root @ w)
         norm = float(np.linalg.norm(w))
         if norm < 1e-13:
             break
@@ -160,7 +166,7 @@ def one(job):
     out = {"cell": cell, "beta": beta, "states": size, "slowest": slowest, "quantities": {}}
     for name, a in what.items():
         mean = float(p @ a)
-        theta, first, ritz = lanczos(s, root * (a - mean))
+        theta, first, ritz = lanczos(s, root * (a - mean), root)
         rec = {"exact": mean, "sd": math.sqrt(float(p @ (a - mean) ** 2)), "basis": len(theta), "starts": {}, "disagreement": 0.0}
         rec["sd_mean"] = {str(t): deviation(theta, first, n, max(1, round(t * slowest))) for t in KEPT}
         rec["sd_mean"]["M7"] = deviation(theta, first, M7[1] * n, M7[2])
