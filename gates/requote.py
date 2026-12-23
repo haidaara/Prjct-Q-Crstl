@@ -10,6 +10,13 @@ Parts:
   `slow_time` by rule U3: the slowest pilot time for the even quantities, and for the mean index the
   odd-mode time where M6 measured it (76 tiles from beta 3 on), else "slow time not given". Specific
   heat: the group rule of gate G24b; exact by its factor at beta 0 (no error bar).
+  Every row carries the chain length in tau_E (pilot value; exact table for 29 tiles); a specific heat
+  from chains below U5 = 4,000 tau_E has the mark "c short" (gates thread, 23 December).
+- verdicts: parts 3 to 7 of M5's exit test, analysis only, on the same chains, three times: with the old
+  tool (must repeat the committed verdicts), with the revised tool, and with the revised tool where the
+  error of a point is widened by student_factor(7, 0.9545) / 2 if its scatter error is the larger one.
+  The widening goes through every fit and tolerance that uses a point's error; lines that use the
+  chains' own errors (part 7) cannot feel it. The committed lines are read from the log.
 - index: the mean index of the 76-tile cell at beta 3, 3.5 and 4 from 8 chains of 1,000 odd-mode times,
   half from each start (addition of the gates thread; record only). Exact value 2.5 by the half turn.
 - m4 <folder>: the committed numbers of docs/m4/logs/exit_test.json against those of a full rerun of M4's
@@ -19,12 +26,13 @@ Parts:
 - table: writes gates/records/REQUOTE.md from the parts, rows for the gates thread first: error changed
   by more than 10%, a flag, or a changed verdict.
 
-  python gates/requote.py m5 | index | m4 <folder> | m67 | table
+  python gates/requote.py m5 | verdicts | index | m4 <folder> | m67 | table
 """
 import json
 import math
 import subprocess
 import sys
+import tempfile
 import types
 from multiprocessing import Pool
 from pathlib import Path
@@ -41,6 +49,7 @@ from src.sampler.fast import FastSampler
 
 OLD = "f40e4e6"                                      # the last commit before the revision
 OUT = RECORDS / "requote"
+U5 = 4000                                            # shortest chain for a specific heat, in tau_E (G24b)
 
 
 def old_tool():
@@ -64,31 +73,34 @@ def old_point(series_list):
     return c["mean"], max(c["error"], c["error_internal"])
 
 
-def row(name, old, new, slow, scale=1.0):
+def row(name, old, new, slow, scale=1.0, tau_e=None):
     return {"name": name, "old": old[0] * scale, "old_error": old[1] * scale, "new": new["value"] * scale,
             "new_error": new["error"] * scale, "ratio": new["error"] / old[1] if old[1] > 0 else None, "dof": new["dof"],
-            "flags": new["flags"], "slow_times": slow}
+            "flags": list(new["flags"]), "slow_times": slow, "tau_E": tau_e}
 
 
 def m5_point(job):
-    kind, tiles, beta, settings, slow = job
+    kind, tiles, beta, settings, slow, tau_e = job
     chains = [run_chain(**s) for s in settings]
     every, rows = settings[0]["every"], []
     length = settings[0]["samples"] * every
+    in_tau_e = length / tau_e
 
     def add(label, series, time, scale=1.0):
         new = errors.combine_series(series, slow_time=None if time is None else time / every)
         rows.append(row(f"M5 {kind}, {tiles} tiles, beta {beta}: {label}", old_point(series), new,
-                        None if time is None else length / time, scale))
+                        None if time is None else length / time, scale, in_tau_e))
         return new
 
     energy = add("energy per tile", [c["E"] for c in chains], slow, 1 / tiles)
     pairs = [errors.specific_heat(list(c["E"]), beta, tiles) for c in chains]
     c = OLD_TOOL.combine_runs([v for v, _ in pairs], [max(e, 1e-12) for _, e in pairs])
     entry = row(f"M5 {kind}, {tiles} tiles, beta {beta}: specific heat", (c["mean"], max(c["error"], c["error_internal"])),
-                g24b.group_of_c(pairs, energy), length / slow)
+                g24b.group_of_c(pairs, energy), length / slow, tau_e=in_tau_e)
     if beta == 0:
         entry.update(new_error=None, ratio=None, flags=["exact by its factor, no error bar"])
+    elif in_tau_e < U5:
+        entry["flags"].append("c short")
     rows.append(entry)
     if settings[0].get("phason", True):
         add("width W2", [c["W2"] for c in chains], slow)
@@ -101,12 +113,69 @@ def m5_point(job):
 
 def m5():
     times = load_times()
-    jobs = [("scan", n, b, [chain_settings(n, b, s, times) for s in range(CHAINS)], times[(n, b)]["slowest"]) for n, b in points()]
+    jobs = [("scan", n, b, [chain_settings(n, b, s, times) for s in range(CHAINS)], times[(n, b)]["slowest"],
+             times[(n, b)]["taus"]["E"]["tau"]) for n, b in points()]
     small = small_settings()
-    jobs += [("grid", 29, b, [s for s in small if s["beta"] == b], g24b.slowest_even("cell29", b)) for b in SMALL_BETAS]
+    jobs += [("grid", 29, b, [s for s in small if s["beta"] == b], g24b.slowest_even("cell29", b),
+              g24b.S.exact_values("cell29", b)["tau"]["energy"]) for b in SMALL_BETAS]
     with Pool(4) as pool:
         rows = [r for part in pool.imap(m5_point, jobs, chunksize=1) for r in part]
     save("m5", rows)
+
+
+def exit_lines(tool):
+    """[(line, passed, detail)] of parts 3 to 7 of the M5 exit test with "old", "revised" or "student" errors."""
+    from scripts.m5 import analysis, exit_test
+    kept = {k: getattr(analysis, k) for k in ("mean_with_error", "combine_runs", "specific_heat")}
+    factor = errors.student_factor(CHAINS - 1, 0.9545) / 2
+
+    def widened(means, own=None):
+        c = errors.combine_runs(means, own)
+        if own is not None and c["error"] >= c["error_internal"]:
+            c["error"] *= factor
+        return c
+
+    if tool == "old":
+        for k in kept:
+            setattr(analysis, k, getattr(OLD_TOOL, k))
+    elif tool == "student":
+        analysis.combine_runs = widened
+    found = []
+
+    class Quiet:
+        def say(self, text=""):
+            pass
+
+        def line(self, text, ok, detail=""):
+            found.append((text, bool(ok), detail))
+
+    try:
+        with tempfile.TemporaryDirectory() as folder, Pool(4) as pool:      # forked after the change, so the workers have it
+            exit_test.CACHE, exit_test._SCAN = Path(folder), None
+            for k in (3, 4, 5, 6, 7):
+                exit_test.PARTS[k](Quiet(), pool)
+    finally:
+        for k, v in kept.items():
+            setattr(analysis, k, v)
+    return found
+
+
+def verdicts():
+    log = (ROOT / "docs/m5/logs/exit_test.log").read_text().splitlines()
+    committed = {}
+    for text in log:
+        if text.startswith("  [PASS] ") or text.startswith("  [FAIL] "):
+            name, _, detail = text[9:].partition(" :: ")
+            committed[name] = (text[3:7] == "PASS", detail)
+    sets = {tool: exit_lines(tool) for tool in ("old", "revised", "student")}
+    rows = []
+    for old, new, wide in zip(sets["old"], sets["revised"], sets["student"], strict=True):
+        assert old[0] == new[0] == wide[0]
+        rows.append({"name": old[0], "committed": committed[old[0]][0], "same_as_committed": committed[old[0]] == (old[1], old[2]),
+                     "old": old[1], "revised": new[1], "student": wide[1], "flags": [],
+                     "details": {"old": old[2], "revised": new[2], "student": wide[2]}})
+    save("verdicts", rows, repeats_committed=sum(r["same_as_committed"] for r in rows),
+         changed=[r["name"] for r in rows if len({r["committed"], r["old"], r["revised"], r["student"]}) > 1])
 
 
 def index_chain(job):
@@ -199,18 +268,26 @@ def table():
     parts = {p.stem: json.loads(p.read_text()) for p in sorted(OUT.glob("*.json"))}
     rows = [r for name in ("m4", "m5") for r in parts.get(name, {"rows": []})["rows"]]
     first = [r for r in rows if r["flags"] or (r["ratio"] and abs(r["ratio"] - 1) > 0.1)]
-    head = ["| Quantity | Old value (error) | New value (error) | New/old error | dof | Length in slow times | Flags |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    head = ["| Quantity | Old value (error) | New value (error) | New/old error | dof | Length in slow times | Length in tau_E | Flags |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 
     def line(r):
         return (f"| {r['name']} | {number(r['old'])} ({number(r['old_error'])}) | {number(r['new'])} ({number(r['new_error'])}) | "
                 f"{'' if r['ratio'] is None else format(r['ratio'], '.3f')} | {r.get('dof', '')} | "
-                f"{'' if r.get('slow_times') is None else format(r['slow_times'], '.0f')} | {', '.join(r['flags'])} |")
+                f"{'' if r.get('slow_times') is None else format(r['slow_times'], '.0f')} | "
+                f"{'' if r.get('tau_E') is None else format(r['tau_E'], '.0f')} | {', '.join(r['flags'])} |")
 
     text = ["# Requote of the error bars with the revised error tool", "",
             "Made by `gates/requote.py` (protocol: gates/protocols/error-tool-revision.md, Sec. 6).", "",
             f"{len(rows)} means of M4 and M5; {len(first)} for the gates thread (error changed by more than 10%, or a flag).", ""]
     changed = parts.get("m4", {}).get("changed", [])
     text += ["## Lines of M4's exit test whose verdict changes", "", *([f"- {c}" for c in changed] or ["None."]), ""]
+    if "verdicts" in parts:
+        v, word = parts["verdicts"], {True: "pass", False: "FAIL"}
+        text += ["## Lines of M5's exit test: as published, with the revised tool, and with Student's factor", "",
+                 f"{v['repeats_committed']} of {len(v['rows'])} lines of parts 3 to 7 repeat the committed log to the digit with the old tool. "
+                 f"Verdict changed: {'; '.join(v['changed']) or 'none'}.", "",
+                 "| Line | Published | Revised tool | Revised tool, Student's factor | Detail with Student's factor |", "| --- | --- | --- | --- | --- |"]
+        text += [f"| {r['name']} | {word[r['committed']]} | {word[r['revised']]} | {word[r['student']]} | {r['details']['student']} |" for r in v["rows"]] + [""]
     text += ["## Rows for the gates thread", "", *head, *map(line, first), ""]
     if "index" in parts:
         text += ["## Mean index of the 76-tile cell on longer chains (exact value 2.5)", "",
@@ -237,4 +314,4 @@ def save(part, rows, **extra):
 
 
 if __name__ == "__main__":
-    {"m5": m5, "index": index, "m4": m4, "m67": m67, "table": table}[sys.argv[1]](*sys.argv[2:])
+    {"m5": m5, "verdicts": verdicts, "index": index, "m4": m4, "m67": m67, "table": table}[sys.argv[1]](*sys.argv[2:])
