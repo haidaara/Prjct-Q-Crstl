@@ -1,6 +1,9 @@
 # Acceptance gates: state and road to the end
 
 Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 15:55 UTC.
+Times of day written by the gates thread inside the records of 22 and 23 December (for example
+"amendments of 23 December, 11:40 UTC" in the stage 4 protocol, committed 11:11 UTC) were not
+read from a clock and can be off by up to about two hours. The commit times in git are the record.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
