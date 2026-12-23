@@ -55,3 +55,10 @@ beta 4.0
   bulk density, second half - first half, 32 chains: +0.00001(0.00001), z +1.29
   bulk density, second half - first half, hot: +0.00000(0.00001), z +0.25
   bulk density, second half - first half, ideal: +0.00002(0.00001), z +1.87
+
+Added by gates/diagnostics/m7_clean_hot.py (protocol in its docstring)
+(b) ribbon of family 2, 546 tiles, net side -1: 273 single-arrow rungs, 36 in the wall zone, share 0.1319
+(b) ribbon of family 4, 546 tiles, net side +1: 273 single-arrow rungs, 39 in the wall zone, share 0.1429
+(b) 36 closed ribbons in the cell; the wall zone holds 398 of 2728 shared edges, share 0.1459
+(b) all of them together: 75 of 546, share 0.1374; mean of the ribbons' shares 0.1374
+(a) 48 hot starts, beta 4: wall over bulk 0.9742(0.0118) against 0.9973(0.0014): z -1.95, p 0.0566 on 48 degrees of freedom: agrees
