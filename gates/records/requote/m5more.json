@@ -1,0 +1,1016 @@
+{
+ "rows": [
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: energy per tile",
+   "old": 0.005260848148826979,
+   "old_error": 9.835498267635208e-06,
+   "new": 0.005260848148826979,
+   "new_error": 9.883540261324562e-06,
+   "ratio": 1.0048845510803903,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: specific heat",
+   "old": 0.08777268111977915,
+   "old_error": 0.0004526392615383699,
+   "new": 0.08777268111977915,
+   "new_error": 0.0004526392615383699,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: width W2",
+   "old": 0.8384303609112027,
+   "old_error": 1.4784265991280808e-05,
+   "new": 0.8384303609112027,
+   "new_error": 1.4784265991280808e-05,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: flippable places per tile",
+   "old": 0.5235290906799853,
+   "old_error": 8.60700711387841e-06,
+   "new": 0.5235290906799853,
+   "new_error": 8.695854762956792e-06,
+   "ratio": 1.0103227112401383,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: mean index",
+   "old": 2.5000344918438415,
+   "old_error": 3.667634470986577e-05,
+   "new": 2.5000344918438415,
+   "new_error": 3.667634470986577e-05,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 1",
+   "old": 855.5582550197238,
+   "old_error": 5.478459080166082,
+   "new": 855.5582550197238,
+   "new_error": 5.478459080166082,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 2",
+   "old": 848.1774594406509,
+   "old_error": 3.8986861481398205,
+   "new": 848.1774594406509,
+   "new_error": 4.1834509496865575,
+   "ratio": 1.073041222280128,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 3",
+   "old": 699.0380915161429,
+   "old_error": 2.1712751244634947,
+   "new": 699.0380915161429,
+   "new_error": 2.1712751244634947,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 4",
+   "old": 1107.104017932584,
+   "old_error": 3.3240787941187597,
+   "new": 1107.104017932584,
+   "new_error": 3.3240787941187597,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 5",
+   "old": 722.8865263114325,
+   "old_error": 0.9857231388068312,
+   "new": 722.8865263114325,
+   "new_error": 0.9937474103408532,
+   "ratio": 1.008140492211368,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 1364 tiles, beta 3.5: power of wave 6",
+   "old": 722.1741382844903,
+   "old_error": 0.9758330848509262,
+   "new": 722.1741382844903,
+   "new_error": 0.9773741429830934,
+   "ratio": 1.001579223082401,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4188.904388416468,
+   "tau_E": 14594.953715815042
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: energy per tile",
+   "old": 0.005026721331559788,
+   "old_error": 7.337334942121055e-06,
+   "new": 0.005026721331559788,
+   "new_error": 7.4094734850017e-06,
+   "ratio": 1.009831709121867,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: specific heat",
+   "old": 0.1011092242261808,
+   "old_error": 0.00046092020662103975,
+   "new": 0.1011092242261808,
+   "new_error": 0.0004707988427598885,
+   "ratio": 1.0214324214841177,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: width W2",
+   "old": 0.8394326394482192,
+   "old_error": 1.2636337075606285e-05,
+   "new": 0.8394326394482192,
+   "new_error": 1.2803766246044485e-05,
+   "ratio": 1.0132498183165288,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: flippable places per tile",
+   "old": 0.523724260973817,
+   "old_error": 6.1564212003883475e-06,
+   "new": 0.523724260973817,
+   "new_error": 6.181733046250459e-06,
+   "ratio": 1.0041114545347407,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: mean index",
+   "old": 2.5000116345211425,
+   "old_error": 2.5400067279822546e-05,
+   "new": 2.5000116345211425,
+   "new_error": 2.5400067279822546e-05,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 1",
+   "old": 3557.999234594314,
+   "old_error": 22.17462452601827,
+   "new": 3557.999234594314,
+   "new_error": 22.67000993171025,
+   "ratio": 1.0223401936348788,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 2",
+   "old": 3588.793946645061,
+   "old_error": 23.14073931341922,
+   "new": 3588.793946645061,
+   "new_error": 23.737332952909902,
+   "ratio": 1.0257810967666325,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 3",
+   "old": 2769.7919006346783,
+   "old_error": 10.87210537902676,
+   "new": 2769.7919006346783,
+   "new_error": 10.93351751403916,
+   "ratio": 1.0056485963731432,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 4",
+   "old": 2927.152745988614,
+   "old_error": 11.36314627090431,
+   "new": 2927.152745988614,
+   "new_error": 11.392276957006816,
+   "ratio": 1.0025636109408445,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 5",
+   "old": 2155.0323177408873,
+   "old_error": 5.341093585898781,
+   "new": 2155.0323177408873,
+   "new_error": 5.502876135281768,
+   "ratio": 1.0302901544002365,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 longer chains, 3571 tiles, beta 3.5: power of wave 6",
+   "old": 2154.309423204481,
+   "old_error": 5.019657067763932,
+   "new": 2154.309423204481,
+   "new_error": 5.028946789273577,
+   "ratio": 1.0018506685584765,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 4085.5243805711107,
+   "tau_E": 11627.608860590499
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: energy per tile",
+   "old": 0.02484242632901915,
+   "old_error": 1.1016379488354619e-05,
+   "new": 0.02484242632901915,
+   "new_error": 1.1078109602023134e-05,
+   "ratio": 1.0056034846778625,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: specific heat",
+   "old": 0.22609864177083716,
+   "old_error": 0.0012311833367328856,
+   "new": 0.22609864177083716,
+   "new_error": 0.0012900253803741432,
+   "ratio": 1.0477930799464872,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: width W2",
+   "old": 0.8709605798426687,
+   "old_error": 0.00010174135295419908,
+   "new": 0.8709605798426687,
+   "new_error": 0.00010174135295419908,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: flippable places per tile",
+   "old": 0.5071783579794631,
+   "old_error": 9.552335051786011e-06,
+   "new": 0.5071783579794631,
+   "new_error": 9.607593851130507e-06,
+   "ratio": 1.0057848472697954,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: mean index",
+   "old": 2.500005707495454,
+   "old_error": 1.0892839866995335e-05,
+   "new": 2.500005707495454,
+   "new_error": 1.0907341273881473e-05,
+   "ratio": 1.0013312788091264,
+   "dof": 7,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 1",
+   "old": 106800.45514507811,
+   "old_error": 1133.2007160155827,
+   "new": 106800.45514507811,
+   "new_error": 1133.2007160155827,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 2",
+   "old": 108167.94677586369,
+   "old_error": 1009.2844105361572,
+   "new": 108167.94677586369,
+   "new_error": 1021.8142044423383,
+   "ratio": 1.01241453229177,
+   "dof": 7,
+   "flags": [
+    "no plateau"
+   ],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 3",
+   "old": 78713.78607817827,
+   "old_error": 653.8853228976527,
+   "new": 78713.78607817827,
+   "new_error": 653.8853228976527,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 4",
+   "old": 42788.72698026086,
+   "old_error": 240.2898014346728,
+   "new": 42788.72698026086,
+   "new_error": 241.8061261279155,
+   "ratio": 1.006310399709806,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 5",
+   "old": 31034.801887307574,
+   "old_error": 191.49193642973842,
+   "new": 31034.801887307574,
+   "new_error": 191.49193642973842,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 2.5: power of wave 6",
+   "old": 31114.261480197518,
+   "old_error": 155.04153606967932,
+   "new": 31114.261480197518,
+   "new_error": 155.68533025662845,
+   "ratio": 1.0041523981461316,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2003.64910585422,
+   "tau_E": 9135.109618521583
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: energy per tile",
+   "old": 0.011618137635041182,
+   "old_error": 8.775517218829225e-06,
+   "new": 0.011618137635041182,
+   "new_error": 8.775517218829225e-06,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: specific heat",
+   "old": 0.16473407453616262,
+   "old_error": 0.0011557444058175285,
+   "new": 0.16473407453616262,
+   "new_error": 0.0011557444058175285,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: width W2",
+   "old": 0.8492295640482849,
+   "old_error": 2.8092164471571136e-05,
+   "new": 0.8492295640482849,
+   "new_error": 2.8092164471571136e-05,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: flippable places per tile",
+   "old": 0.5182412574205798,
+   "old_error": 6.541677391313597e-06,
+   "new": 0.5182412574205798,
+   "new_error": 6.560607569700629e-06,
+   "ratio": 1.0028937804869693,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: mean index",
+   "old": 2.500000168801476,
+   "old_error": 1.0132021588484075e-05,
+   "new": 2.500000168801476,
+   "new_error": 1.0146022091371564e-05,
+   "ratio": 1.0013818074473313,
+   "dof": 7,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 1",
+   "old": 45090.58214448175,
+   "old_error": 361.20699800725134,
+   "new": 45090.58214448175,
+   "new_error": 361.20699800725134,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 2",
+   "old": 45348.05477213783,
+   "old_error": 315.48321933808097,
+   "new": 45348.05477213783,
+   "new_error": 324.02949179457704,
+   "ratio": 1.0270894676250202,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 3",
+   "old": 33605.762635349434,
+   "old_error": 200.6690032128995,
+   "new": 33605.762635349434,
+   "new_error": 204.70723349703366,
+   "ratio": 1.0201238368630845,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 4",
+   "old": 19658.45493978641,
+   "old_error": 93.2500097926741,
+   "new": 19658.45493978641,
+   "new_error": 93.51854896918125,
+   "ratio": 1.0028797763893451,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 5",
+   "old": 14628.893348662017,
+   "old_error": 59.24184824496833,
+   "new": 14628.893348662017,
+   "new_error": 59.35022143464967,
+   "ratio": 1.0018293350543894,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.0: power of wave 6",
+   "old": 14586.288160736245,
+   "old_error": 94.46028743330834,
+   "new": 14586.288160736245,
+   "new_error": 94.46028743330834,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2009.1052575513095,
+   "tau_E": 7290.853617844249
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: energy per tile",
+   "old": 0.0051589073697721685,
+   "old_error": 5.900993817258679e-06,
+   "new": 0.0051589073697721685,
+   "new_error": 5.937630894247351e-06,
+   "ratio": 1.0062086282621616,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: specific heat",
+   "old": 0.10522044289021709,
+   "old_error": 0.0009342587592762085,
+   "new": 0.10522044289021709,
+   "new_error": 0.0009342587592762085,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: width W2",
+   "old": 0.8405176295601133,
+   "old_error": 1.40834386239511e-05,
+   "new": 0.8405176295601133,
+   "new_error": 1.4250067565444709e-05,
+   "ratio": 1.0118315523603894,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: flippable places per tile",
+   "old": 0.523622797224302,
+   "old_error": 4.9192968795765294e-06,
+   "new": 0.523622797224302,
+   "new_error": 4.942205743926871e-06,
+   "ratio": 1.00465693876811,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: mean index",
+   "old": 2.5000180132901915,
+   "old_error": 1.360552200998808e-05,
+   "new": 2.5000180132901915,
+   "new_error": 1.3648590737072405e-05,
+   "ratio": 1.0031655328661928,
+   "dof": 7,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 1",
+   "old": 19704.834789963676,
+   "old_error": 161.31684767090968,
+   "new": 19704.834789963676,
+   "new_error": 165.34041896846696,
+   "ratio": 1.0249420401876774,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 2",
+   "old": 19378.255828828133,
+   "old_error": 158.11736262899348,
+   "new": 19378.255828828133,
+   "new_error": 159.2694216788967,
+   "ratio": 1.0072861008478013,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 3",
+   "old": 14614.90136557006,
+   "old_error": 94.04008232204309,
+   "new": 14614.90136557006,
+   "new_error": 95.96058404043445,
+   "ratio": 1.0204221611781936,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 4",
+   "old": 10141.56936036751,
+   "old_error": 57.43698189143245,
+   "new": 10141.56936036751,
+   "new_error": 58.18832361884908,
+   "ratio": 1.0130811491599057,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 5",
+   "old": 7906.772719237492,
+   "old_error": 33.773469158315535,
+   "new": 7906.772719237492,
+   "new_error": 34.18024869745998,
+   "ratio": 1.0120443516547748,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 addendum, 9349 tiles, beta 3.5: power of wave 6",
+   "old": 7891.220914920685,
+   "old_error": 35.0921288724883,
+   "new": 7891.220914920685,
+   "new_error": 35.0921288724883,
+   "ratio": 1.0,
+   "dof": 7,
+   "flags": [],
+   "slow_times": 2005.60934196197,
+   "tau_E": 6058.978755165707
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 76 tiles: width W2",
+   "old": 0.8308770886374381,
+   "old_error": 1.7867195585020337e-05,
+   "new": 0.8308770886374381,
+   "new_error": 1.7868615587438336e-05,
+   "ratio": 1.0000794753945152,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 76 tiles: power of wave 1",
+   "old": 31.53818793823413,
+   "old_error": 0.021888794590702195,
+   "new": 31.53818793823413,
+   "new_error": 0.021898314473859006,
+   "ratio": 1.0004349203935083,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 76 tiles: power of wave 2",
+   "old": 31.463874203207872,
+   "old_error": 0.022074723395906475,
+   "new": 31.463874203207872,
+   "new_error": 0.02207551542184535,
+   "ratio": 1.0000358793143032,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 76 tiles: power of wave 3",
+   "old": 27.900825838157317,
+   "old_error": 0.014627898352864821,
+   "new": 27.900825838157317,
+   "new_error": 0.014627898352864821,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 199 tiles: width W2",
+   "old": 0.8342240131280225,
+   "old_error": 1.2180023936930494e-05,
+   "new": 0.8342240131280225,
+   "new_error": 1.2180023936930494e-05,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 199 tiles: power of wave 1",
+   "old": 84.29266933566194,
+   "old_error": 0.07523390697023734,
+   "new": 84.29266933566194,
+   "new_error": 0.07545778165182532,
+   "ratio": 1.0029757152141061,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 199 tiles: power of wave 2",
+   "old": 84.14116903655825,
+   "old_error": 0.0841023423543783,
+   "new": 84.14116903655825,
+   "new_error": 0.0841023423543783,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 199 tiles: power of wave 3",
+   "old": 75.86702983498797,
+   "old_error": 0.0646643377634129,
+   "new": 75.86702983498797,
+   "new_error": 0.0646643377634129,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 521 tiles: width W2",
+   "old": 0.835087429226831,
+   "old_error": 5.734668485568764e-06,
+   "new": 0.835087429226831,
+   "new_error": 5.736170319261307e-06,
+   "ratio": 1.0002618867500923,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 521 tiles: power of wave 1",
+   "old": 224.89618858683806,
+   "old_error": 0.3027968350827199,
+   "new": 224.89618858683806,
+   "new_error": 0.3031916914545866,
+   "ratio": 1.0013040307100927,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 521 tiles: power of wave 2",
+   "old": 224.38296850306105,
+   "old_error": 0.30089006352442565,
+   "new": 224.38296850306105,
+   "new_error": 0.30117607383010275,
+   "ratio": 1.0009505475266514,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 521 tiles: power of wave 3",
+   "old": 202.21062237041897,
+   "old_error": 0.26010530730884135,
+   "new": 202.21062237041897,
+   "new_error": 0.2606256822480511,
+   "ratio": 1.0020006317617804,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 1364 tiles: width W2",
+   "old": 0.8353135372628124,
+   "old_error": 7.380627757090195e-06,
+   "new": 0.8353135372628124,
+   "new_error": 7.380627757090195e-06,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 1364 tiles: power of wave 1",
+   "old": 588.6006327768995,
+   "old_error": 1.6923626081928547,
+   "new": 588.6006327768995,
+   "new_error": 1.6923626081928547,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 1364 tiles: power of wave 2",
+   "old": 589.8601095955361,
+   "old_error": 1.4139432934800051,
+   "new": 589.8601095955361,
+   "new_error": 1.4248795657340942,
+   "ratio": 1.0077345904213546,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 1364 tiles: power of wave 3",
+   "old": 531.119482234054,
+   "old_error": 1.428088467584891,
+   "new": 531.119482234054,
+   "new_error": 1.428088467584891,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 3571 tiles: width W2",
+   "old": 0.8353827097038132,
+   "old_error": 4.758128214296922e-06,
+   "new": 0.8353827097038132,
+   "new_error": 4.758128214296922e-06,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 3571 tiles: power of wave 1",
+   "old": 1546.8354800234943,
+   "old_error": 9.977594606905269,
+   "new": 1546.8354800234943,
+   "new_error": 9.977594606905269,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 3571 tiles: power of wave 2",
+   "old": 1547.5065217597983,
+   "old_error": 9.99518026256024,
+   "new": 1547.5065217597983,
+   "new_error": 9.99518026256024,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 60.0), 3571 tiles: power of wave 3",
+   "old": 1394.8615808789225,
+   "old_error": 8.792480174600797,
+   "new": 1394.8615808789225,
+   "new_error": 8.792480174600797,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 40.0), 9349 tiles: width W2",
+   "old": 0.8353982502500114,
+   "old_error": 2.273712858665477e-06,
+   "new": 0.8353982502500114,
+   "new_error": 2.320144299392217e-06,
+   "ratio": 1.0204209782030225,
+   "dof": 3,
+   "flags": [
+    "slow time not given",
+    "no plateau"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 40.0), 9349 tiles: power of wave 1",
+   "old": 4032.1192466458233,
+   "old_error": 41.21006058686571,
+   "new": 4032.1192466458233,
+   "new_error": 41.21006058686571,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given",
+    "no plateau"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 40.0), 9349 tiles: power of wave 2",
+   "old": 4009.489762223243,
+   "old_error": 35.07718135997722,
+   "new": 4009.489762223243,
+   "new_error": 35.07718135997722,
+   "ratio": 1.0,
+   "dof": 3,
+   "flags": [
+    "slow time not given",
+    "no plateau"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  },
+  {
+   "name": "M5 zero temperature (beta 40.0), 9349 tiles: power of wave 3",
+   "old": 3683.995578183823,
+   "old_error": 25.16767330139578,
+   "new": 3683.995578183823,
+   "new_error": 25.86844386426336,
+   "ratio": 1.0278440742008803,
+   "dof": 3,
+   "flags": [
+    "slow time not given",
+    "no plateau"
+   ],
+   "slow_times": null,
+   "tau_E": null
+  }
+ ]
+}

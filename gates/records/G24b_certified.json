@@ -1,0 +1,443 @@
+{
+ "gate": "G24b_certified",
+ "title": "The certified groups, and the specific heat with its own rule",
+ "commit": "ef550bcf249e1ab25b3f35b6bdb39b322636013b",
+ "passed": true,
+ "lines_passed": 86,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "R the energy groups of G24b come back the same",
+   "passed": true,
+   "detail": "4100 groups compared, 0 differ"
+  },
+  {
+   "name": "Z certified exactly if no flag",
+   "passed": true,
+   "detail": "24784 groups, 12898 certified, 0 wrong"
+  },
+  {
+   "name": "Z a short group, energy",
+   "passed": true,
+   "detail": "100 slow times: flags ['skew unknown', 'short', 'no plateau'], certified False"
+  },
+  {
+   "name": "Z a short group, specific heat",
+   "passed": true,
+   "detail": "100 slow times: flags ['skew unknown', 'short', 'no plateau', 'disagree'], certified False"
+  },
+  {
+   "name": "K cell11 beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.730, 2 errors 0.965 (p 0.836); mean pull x sqrt(n) +0.45; mean pull +0.028; interval of Sec. 12: 0.730, 0.969"
+  },
+  {
+   "name": "K cell11 beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "254 of 256 groups certified; 254 groups: within 1 error 0.693, 2 errors 0.976 (p 0.655); mean pull x sqrt(n) -0.85; mean pull -0.053; interval of Sec. 12: 0.697, 0.984"
+  },
+  {
+   "name": "K cell11 beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "254 of 256 groups certified; 254 groups: within 1 error 0.748, 2 errors 0.953 (p 0.504); mean pull x sqrt(n) +0.58; mean pull +0.036; interval of Sec. 12: 0.752, 0.957"
+  },
+  {
+   "name": "S cell11 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.680/0.956 (p 0.4); C2 mean pull -0.032; frozen 0/2048; flagged groups 1% {'disagree': 2}; width 1.035, rms error/scatter 1.003, trusted 100%"
+  },
+  {
+   "name": "U cell11 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.680/0.956 (p 0.4); C2 mean pull -0.032; frozen 0/2048; flagged groups 1% {'disagree': 2}; width 1.035, rms error/scatter 1.003, trusted 100%"
+  },
+  {
+   "name": "S cell11 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%"
+  },
+  {
+   "name": "U cell11 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.31; B2 0.667/0.967 (p 0.146); C2 mean pull -0.018; frozen 0/1000; flagged groups 0% {}; width 1.038, rms error/scatter 0.993, trusted 100%"
+  },
+  {
+   "name": "K cell11 beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.745, 2 errors 0.984 (p 0.987); mean pull x sqrt(n) +0.11; mean pull +0.007; interval of Sec. 12: 0.749, 0.984"
+  },
+  {
+   "name": "K cell11 beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.734, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) +0.17; mean pull +0.011; interval of Sec. 12: 0.734, 0.980"
+  },
+  {
+   "name": "K cell11 beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "252 of 256 groups certified; 252 groups: within 1 error 0.730, 2 errors 0.980 (p 0.955); mean pull x sqrt(n) +0.16; mean pull +0.010; interval of Sec. 12: 0.734, 0.980"
+  },
+  {
+   "name": "S cell11 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.93; B2 0.672/0.944 (p 0.0184); C2 mean pull -0.090; frozen 0/2048; flagged groups 2% {'disagree': 3, 'rare': 1}; width 1.074, rms error/scatter 0.996, trusted 100%"
+  },
+  {
+   "name": "U cell11 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.93; B2 0.672/0.944 (p 0.0184); C2 mean pull -0.090; frozen 0/2048; flagged groups 2% {'disagree': 3, 'rare': 1}; width 1.074, rms error/scatter 0.996, trusted 100%"
+  },
+  {
+   "name": "S cell11 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%"
+  },
+  {
+   "name": "U cell11 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.34; B2 0.672/0.950 (p 0.237); C2 mean pull -0.004; frozen 0/1000; flagged groups 2% {'disagree': 2}; width 1.041, rms error/scatter 0.999, trusted 100%"
+  },
+  {
+   "name": "K cell11 beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.706, 2 errors 0.976 (p 0.802); mean pull x sqrt(n) -1.59; mean pull -0.100; interval of Sec. 12: 0.710, 0.976"
+  },
+  {
+   "name": "S cell11 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.62; B2 0.634/0.914 (p 3.21e-15); C2 mean pull -0.320; frozen 3/2048; flagged groups 100% {'disagree': 25, 'frozen': 3, 'no plateau': 2, 'rare': 256}; width 1.330, rms error/scatter 0.998, trusted 100%"
+  },
+  {
+   "name": "S cell11 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.52; B2 0.680/0.942 (p 0.045); C2 mean pull -0.085; frozen 0/1000; flagged groups 17% {'disagree': 4, 'rare': 17}; width 1.115, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "K cell29 beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.749, 2 errors 0.973 (p 0.951); mean pull x sqrt(n) +1.56; mean pull +0.098; interval of Sec. 12: 0.749, 0.973"
+  },
+  {
+   "name": "K cell29 beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.711, 2 errors 0.969 (p 0.848); mean pull x sqrt(n) -0.82; mean pull -0.051; interval of Sec. 12: 0.715, 0.977"
+  },
+  {
+   "name": "K cell29 beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.729, 2 errors 0.969 (p 0.903); mean pull x sqrt(n) +0.29; mean pull +0.018; interval of Sec. 12: 0.737, 0.973"
+  },
+  {
+   "name": "K cell29 beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "252 of 256 groups certified; 252 groups: within 1 error 0.710, 2 errors 0.960 (p 0.726); mean pull x sqrt(n) +0.27; mean pull +0.017; interval of Sec. 12: 0.710, 0.964"
+  },
+  {
+   "name": "S cell29 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.57; B2 0.669/0.952 (p 0.09); C2 mean pull -0.064; frozen 0/2048; flagged groups 2% {'disagree': 3, 'no plateau': 1}; width 1.049, rms error/scatter 1.007, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.57; B2 0.669/0.952 (p 0.09); C2 mean pull -0.064; frozen 0/2048; flagged groups 2% {'disagree': 3, 'no plateau': 1}; width 1.049, rms error/scatter 1.007, trusted 100%"
+  },
+  {
+   "name": "S cell29 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.01; B2 0.688/0.956 (p 0.64); C2 mean pull -0.016; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.036, rms error/scatter 1.004, trusted 100%"
+  },
+  {
+   "name": "K cell29 beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.723, 2 errors 0.980 (p 0.925); mean pull x sqrt(n) +2.71; mean pull +0.170; interval of Sec. 12: 0.723, 0.984"
+  },
+  {
+   "name": "K cell29 beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.711, 2 errors 0.977 (p 0.848); mean pull x sqrt(n) -1.05; mean pull -0.066; interval of Sec. 12: 0.715, 0.977"
+  },
+  {
+   "name": "K cell29 beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "253 of 256 groups certified; 253 groups: within 1 error 0.727, 2 errors 0.960 (p 0.73); mean pull x sqrt(n) +2.20; mean pull +0.138; interval of Sec. 12: 0.731, 0.964"
+  },
+  {
+   "name": "S cell29 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +2.86; B2 0.688/0.950 (p 0.19); C2 mean pull -0.003; frozen 0/2048; flagged groups 1% {'disagree': 3}; width 1.038, rms error/scatter 1.003, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +2.86; B2 0.688/0.950 (p 0.19); C2 mean pull -0.003; frozen 0/2048; flagged groups 1% {'disagree': 3}; width 1.038, rms error/scatter 1.003, trusted 100%"
+  },
+  {
+   "name": "S cell29 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.44; B2 0.666/0.946 (p 0.13); C2 mean pull -0.085; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.074, rms error/scatter 0.974, trusted 100%"
+  },
+  {
+   "name": "K cell29 beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "253 of 256 groups certified; 253 groups: within 1 error 0.763, 2 errors 0.976 (p 0.977); mean pull x sqrt(n) -0.31; mean pull -0.019; interval of Sec. 12: 0.763, 0.984"
+  },
+  {
+   "name": "K cell29 beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.702, 2 errors 0.976 (p 0.762); mean pull x sqrt(n) -1.14; mean pull -0.071; interval of Sec. 12: 0.706, 0.980"
+  },
+  {
+   "name": "K cell29 beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "242 of 256 groups certified; 242 groups: within 1 error 0.740, 2 errors 0.975 (p 0.968); mean pull x sqrt(n) -0.57; mean pull -0.037; interval of Sec. 12: 0.740, 0.983"
+  },
+  {
+   "name": "S cell29 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.40; B2 0.684/0.940 (p 0.00203); C2 mean pull -0.109; frozen 0/2048; flagged groups 5% {'disagree': 1, 'no plateau': 2, 'rare': 11}; width 1.063, rms error/scatter 1.013, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.40; B2 0.684/0.940 (p 0.00203); C2 mean pull -0.109; frozen 0/2048; flagged groups 5% {'disagree': 1, 'no plateau': 2, 'rare': 11}; width 1.063, rms error/scatter 1.013, trusted 100%"
+  },
+  {
+   "name": "S cell29 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%"
+  },
+  {
+   "name": "U cell29 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.27; B2 0.703/0.947 (p 0.163); C2 mean pull -0.101; frozen 0/1000; flagged groups 0% {}; width 1.037, rms error/scatter 1.022, trusted 100%"
+  },
+  {
+   "name": "K patch36 beta 1.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.780, 2 errors 0.965 (p 0.833); mean pull x sqrt(n) +0.81; mean pull +0.051; interval of Sec. 12: 0.780, 0.969"
+  },
+  {
+   "name": "K patch36 beta 1.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.746, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -0.14; mean pull -0.009; interval of Sec. 12: 0.746, 0.977"
+  },
+  {
+   "name": "K patch36 beta 1.0 4000 tau_E index",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.754, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -0.91; mean pull -0.057; interval of Sec. 12: 0.758, 0.980"
+  },
+  {
+   "name": "K patch36 beta 1.0 4000 tau_E c",
+   "passed": true,
+   "detail": "253 of 256 groups certified; 253 groups: within 1 error 0.755, 2 errors 0.968 (p 0.899); mean pull x sqrt(n) +0.58; mean pull +0.037; interval of Sec. 12: 0.755, 0.976"
+  },
+  {
+   "name": "S patch36 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.24; B2 0.675/0.942 (p 0.00652); C2 mean pull -0.061; frozen 0/2048; flagged groups 1% {'disagree': 2, 'no plateau': 1}; width 1.074, rms error/scatter 0.982, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.24; B2 0.675/0.942 (p 0.00652); C2 mean pull -0.061; frozen 0/2048; flagged groups 1% {'disagree': 2, 'no plateau': 1}; width 1.074, rms error/scatter 0.982, trusted 100%"
+  },
+  {
+   "name": "S patch36 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.10; B2 0.658/0.944 (p 0.0486); C2 mean pull -0.048; frozen 0/1000; flagged groups 0% {}; width 1.085, rms error/scatter 0.960, trusted 100%"
+  },
+  {
+   "name": "K patch36 beta 2.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.742, 2 errors 0.977 (p 0.979); mean pull x sqrt(n) -1.65; mean pull -0.103; interval of Sec. 12: 0.746, 0.984"
+  },
+  {
+   "name": "K patch36 beta 2.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.718, 2 errors 0.976 (p 0.896); mean pull x sqrt(n) +1.69; mean pull +0.106; interval of Sec. 12: 0.718, 0.980"
+  },
+  {
+   "name": "K patch36 beta 2.0 4000 tau_E index",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.703, 2 errors 0.977 (p 0.775); mean pull x sqrt(n) -0.68; mean pull -0.042; interval of Sec. 12: 0.707, 0.984"
+  },
+  {
+   "name": "K patch36 beta 2.0 4000 tau_E c",
+   "passed": true,
+   "detail": "249 of 256 groups certified; 249 groups: within 1 error 0.703, 2 errors 0.968 (p 0.769); mean pull x sqrt(n) -2.06; mean pull -0.131; interval of Sec. 12: 0.711, 0.968"
+  },
+  {
+   "name": "S patch36 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.26; B2 0.673/0.939 (p 0.00149); C2 mean pull -0.137; frozen 0/2048; flagged groups 3% {'disagree': 1, 'rare': 6}; width 1.084, rms error/scatter 0.988, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.26; B2 0.673/0.939 (p 0.00149); C2 mean pull -0.137; frozen 0/2048; flagged groups 3% {'disagree': 1, 'rare': 6}; width 1.084, rms error/scatter 0.988, trusted 100%"
+  },
+  {
+   "name": "S patch36 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.17; B2 0.657/0.948 (p 0.0422); C2 mean pull -0.106; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.077, rms error/scatter 0.985, trusted 100%"
+  },
+  {
+   "name": "K patch36 beta 3.0 4000 tau_E energy",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.773, 2 errors 0.973 (p 0.951); mean pull x sqrt(n) +1.03; mean pull +0.065; interval of Sec. 12: 0.780, 0.976"
+  },
+  {
+   "name": "K patch36 beta 3.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.793, 2 errors 0.977 (p 0.979); mean pull x sqrt(n) -0.59; mean pull -0.037; interval of Sec. 12: 0.793, 0.984"
+  },
+  {
+   "name": "K patch36 beta 3.0 4000 tau_E index",
+   "passed": true,
+   "detail": "255 of 256 groups certified; 255 groups: within 1 error 0.784, 2 errors 0.988 (p 0.999); mean pull x sqrt(n) -0.02; mean pull -0.001; interval of Sec. 12: 0.788, 0.988"
+  },
+  {
+   "name": "K patch36 beta 3.0 4000 tau_E c",
+   "passed": true,
+   "detail": "253 of 256 groups certified; 253 groups: within 1 error 0.759, 2 errors 0.988 (p 0.997); mean pull x sqrt(n) +0.74; mean pull +0.047; interval of Sec. 12: 0.759, 0.992"
+  },
+  {
+   "name": "S patch36 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.05; B2 0.667/0.946 (p 0.0455); C2 mean pull -0.075; frozen 0/2048; flagged groups 1% {'disagree': 1, 'no plateau': 1, 'rare': 1}; width 1.087, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.05; B2 0.667/0.946 (p 0.0455); C2 mean pull -0.075; frozen 0/2048; flagged groups 1% {'disagree': 1, 'no plateau': 1, 'rare': 1}; width 1.087, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "S patch36 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%"
+  },
+  {
+   "name": "U patch36 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.25; B2 0.685/0.951 (p 0.346); C2 mean pull -0.040; frozen 0/1000; flagged groups 1% {'disagree': 1}; width 1.018, rms error/scatter 1.021, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.75; B2 0.673/0.941 (p 0.0037); C2 mean pull -0.101; frozen 0/2048; flagged groups 100% {'disagree': 5, 'no plateau': 1, 'rare': 4, 'short': 256}; width 1.083, rms error/scatter 0.984, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.66; B2 0.701/0.956 (p 0.64); C2 mean pull -0.042; frozen 0/1000; flagged groups 100% {'disagree': 1, 'short': 125}; width 1.023, rms error/scatter 1.012, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.47; B2 0.679/0.953 (p 0.364); C2 mean pull -0.095; frozen 0/2048; flagged groups 100% {'short': 256}; width 1.054, rms error/scatter 1.008, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.60; B2 0.695/0.964 (p 0.802); C2 mean pull -0.029; frozen 0/1000; flagged groups 100% {'short': 125}; width 1.009, rms error/scatter 1.037, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.14; B2 0.678/0.946 (p 0.0455); C2 mean pull -0.139; frozen 0/2048; flagged groups 100% {'disagree': 6, 'no plateau': 2, 'rare': 28, 'short': 256}; width 1.106, rms error/scatter 1.004, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.02; B2 0.688/0.949 (p 0.245); C2 mean pull -0.065; frozen 0/1000; flagged groups 100% {'no plateau': 1, 'short': 125}; width 1.042, rms error/scatter 0.994, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 1.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.86; B2 0.693/0.954 (p 0.481); C2 mean pull -0.072; frozen 0/2048; flagged groups 100% {'disagree': 3, 'no plateau': 1, 'rare': 2, 'short': 256}; width 1.049, rms error/scatter 1.017, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 1.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.58; B2 0.678/0.954 (p 0.378); C2 mean pull -0.091; frozen 0/1000; flagged groups 0% {}; width 1.010, rms error/scatter 1.039, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 2.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +0.17; B2 0.634/0.932 (p 1.59e-06); C2 mean pull -0.211; frozen 0/2048; flagged groups 100% {'disagree': 9, 'no plateau': 83, 'rare': 52, 'short': 256}; width 1.166, rms error/scatter 0.955, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 2.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -1.75; B2 0.666/0.946 (p 0.13); C2 mean pull -0.187; frozen 0/1000; flagged groups 100% {'no plateau': 5, 'rare': 10, 'short': 125}; width 1.091, rms error/scatter 1.000, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 3.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.96; B2 0.595/0.904 (p 1.16e-21); C2 mean pull -0.469; frozen 0/2048; flagged groups 100% {'disagree': 28, 'no plateau': 1, 'short': 256}; width 1.272, rms error/scatter 0.911, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 3.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z +1.63; B2 0.578/0.898 (p 1.48e-13); C2 mean pull -0.540; frozen 0/1000; flagged groups 100% {'disagree': 22, 'no plateau': 2, 'rare': 8, 'short': 125}; width 1.317, rms error/scatter 0.947, trusted 100%"
+  },
+  {
+   "name": "K cell29 beta 4.0 4000 tau_E flippable",
+   "passed": true,
+   "detail": "256 of 256 groups certified; 256 groups: within 1 error 0.730, 2 errors 0.973 (p 0.952); mean pull x sqrt(n) -2.34; mean pull -0.147; interval of Sec. 12: 0.730, 0.980"
+  },
+  {
+   "name": "S cell29 beta 4.0 4000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.46; B2 0.646/0.895 (p 1.13e-28); C2 mean pull -0.385; frozen 0/2048; flagged groups 100% {'disagree': 32, 'no plateau': 8, 'rare': 256}; width 1.435, rms error/scatter 0.996, trusted 100%"
+  },
+  {
+   "name": "S cell29 beta 4.0 16000 tau_E specific heat",
+   "passed": true,
+   "detail": "A2 z -0.49; B2 0.691/0.940 (p 0.0241); C2 mean pull -0.172; frozen 0/1000; flagged groups 33% {'disagree': 5, 'rare': 39}; width 1.099, rms error/scatter 1.036, trusted 100%"
+  },
+  {
+   "name": "S pin29 beta 2.0 2L* specific heat",
+   "passed": true,
+   "detail": "A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%"
+  },
+  {
+   "name": "U pin29 beta 2.0 2L* specific heat",
+   "passed": true,
+   "detail": "A2 z +0.30; B2 0.677/0.968 (p 0.425); C2 mean pull -0.047; frozen 0/400; flagged groups 0% {}; width 1.017, rms error/scatter 1.008, trusted 100%"
+  },
+  {
+   "name": "S pore29 beta 2.0 2L* specific heat",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%"
+  },
+  {
+   "name": "U pore29 beta 2.0 2L* specific heat",
+   "passed": true,
+   "detail": "A2 z +0.34; B2 0.665/0.968 (p 0.235); C2 mean pull +0.002; frozen 0/400; flagged groups 0% {}; width 1.009, rms error/scatter 1.033, trusted 100%"
+  }
+ ],
+ "findings": [],
+ "seconds": 6603.2
+}

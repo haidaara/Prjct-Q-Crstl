@@ -1,0 +1,38 @@
+{
+ "gate": "G44",
+ "title": "Broken copies of the open kernel and obstacle code; 5% rerun of M7 production",
+ "commit": "d7386d68ec3363b9326a2cae3fe8c9e9ac91494e",
+ "passed": false,
+ "lines_passed": 1,
+ "lines": [
+  {
+   "name": "A every broken copy caught",
+   "passed": false,
+   "detail": "K1: caught (tests/m7 (1 failed, 1 passed in 1.51s)); K2: caught (tests/m7 (1 failed, 9 passed in 1.76s)); K3: caught (tests/m7 (1 failed, 6 passed in 1.65s)); K4: caught (tests/m7 (1 failed in 1.45s)); K5: SURVIVED (tests/m7 pass (26 passed in 7.49s); G42/G43 smoke pass); K6: caught (tests/m7 (1 failed, 15 passed in 3.52s)); O1: caught (tests/m7 (1 failed, 6 passed in 1.32s)); O2: SURVIVED (tests/m7 pass (26 passed in 6.87s); G42/G43 smoke pass); O3: SURVIVED (tests/m7 pass (26 passed in 6.78s); G42/G43 smoke pass); O4: caught (tests/m7 (1 failed, 22 passed in 3.26s))"
+  },
+  {
+   "name": "B 5% rerun equals the M7 exit-test numbers",
+   "passed": true,
+   "detail": "layouts ['patch_pin', 'pin_4s', 'pin_m', 'pore_ell', 'pore_m'], 500 runs; differing: none"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "mutant K5 (src/sampler/fast/kernel_open.c: wait = 1.0 + floor(log(u) / log1p(-q)); -> wait = floor(log(u) / log1p(-q));) passes the M7 unit tests and the G42/G43 smoke walks"
+  },
+  {
+   "severity": "S2",
+   "text": "mutant O2 (src/lattice/obstacles.py: hit = inside(shape, centres, state.periods) & ~taken -> hit = inside(shape, centres, state.periods) & ~np.array([not) passes the M7 unit tests and the G42/G43 smoke walks"
+  },
+  {
+   "severity": "S2",
+   "text": "mutant O3 (src/measures/ribbons.py: total += (d + 1) // 2 -> total += d // 2) passes the M7 unit tests and the G42/G43 smoke walks"
+  },
+  {
+   "severity": "S3",
+   "text": "Notes on the survivors: K5 (wait one attempt short) is the kind of error G18's open_rf wait line tests (z test of waits against 1/Q) but G18 was not used as a net here; O3 (weaker lower bound) still satisfies energy >= bound everywhere, only a comparison with the recorded bound values (2 clean and pinned, 0 pores; results.json p3) would see it; O2 needs two overlapping shapes, which no M7 layout and no unit test has. A unit test per survivor is the fix (core tests, authored haidaara)."
+  }
+ ],
+ "seconds": 248.0
+}

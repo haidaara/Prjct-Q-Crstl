@@ -1,0 +1,19 @@
+M5 diagnostic: an odd quantity from the position of the tiling in perpendicular space
+
+11-tile cell: 20 states. Lattice of shifts in perpendicular space: basis [[-0.0, 1.6246], [0.9549, -1.3143]], cell area 1.55135
+  [PASS] x + x(half-turn image) is the same point of the torus for every state :: largest deviation 2.7e-15
+  distinct positions x on the torus: 20
+  beta 2.0: slowest mode 27.6 sweeps; correlation with it: mean index 0.889; best single s_b 0.952 at b = (1, 0); next 0.952 (0, 1), 0.772 (1, -1); best combination of these three 0.992
+  beta 3.0: slowest mode 202.0 sweeps; correlation with it: mean index 0.902; best single s_b 0.957 at b = (1, 0); next 0.957 (0, 1), 0.766 (1, -1); best combination of these three 0.993
+  s_b at b = (1, 0) on the lowest states, by set: [[0.389, 0.756, 0.856, 0.996], [-0.996, -0.856, -0.756, -0.389]]
+  the two sets of lowest states have values of one sign each: True
+
+29-tile cell: 13888 states. Lattice of shifts in perpendicular space: basis [[-0.5902, -0.1918], [-1.1803, -1.3876]], cell area 0.59256
+  [PASS] x + x(half-turn image) is the same point of the torus for every state :: largest deviation 3.5e-14
+  distinct positions x on the torus: 2193
+  beta 2.0: slowest mode 17.4 sweeps; correlation with it: mean index 0.308; best single s_b 0.866 at b = (1, 3); next 0.866 (1, 2), 0.722 (0, 1); best combination of these three 0.954
+  beta 3.0: slowest mode 124.6 sweeps; correlation with it: mean index 0.302; best single s_b 0.897 at b = (1, 3); next 0.897 (1, 2), 0.717 (0, 1); best combination of these three 0.962
+  s_b at b = (1, 3) on the lowest states, by set: [[-1.0, -0.987, -0.951, -0.893, -0.815, -0.803, -0.703, -0.588, -0.459, -0.319, -0.151, 0.151], [-0.151, 0.151, 0.319, 0.459, 0.588, 0.703, 0.803, 0.815, 0.893, 0.951, 0.987, 1.0]]
+  the two sets of lowest states have values of one sign each: False
+
+2 of 2 lines pass.

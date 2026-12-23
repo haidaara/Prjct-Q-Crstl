@@ -1,0 +1,21 @@
+{
+ "gate": "G11",
+ "title": "Number limits of the compiled kernels",
+ "commit": "9a5ffbf28a3e1d13e3facdc1bf2e30edd66a9476",
+ "passed": true,
+ "lines_passed": 2,
+ "lines": [
+  {
+   "name": "1. labels stay far inside int32 at 100 times the longest run",
+   "passed": true,
+   "detail": "largest extrapolated |label| 4.29e+08 (limit 1.07e+09); index sums exact: True"
+  },
+  {
+   "name": "2. energy change of one flip never reaches the table limit of 12",
+   "passed": true,
+   "detail": "periodic: largest |dE| 2, seen {-2: 10433, 0: 24710, 2: 71845}; open: largest 2, seen {-2: 8914, -1: 269, 0: 20311, 1: 839, 2: 62704}"
+  }
+ ],
+ "findings": [],
+ "seconds": 1195.7
+}

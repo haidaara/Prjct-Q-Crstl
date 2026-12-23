@@ -1,0 +1,31 @@
+{
+ "gate": "G08",
+ "title": "Compiler independence of the kernels",
+ "commit": "8059233e1728ee67b6de96fc6cad208d71f40546",
+ "passed": true,
+ "lines_passed": 4,
+ "lines": [
+  {
+   "name": "plain: six builds give the same state",
+   "passed": true,
+   "detail": "9 runs; differing from gcc -O0: none"
+  },
+  {
+   "name": "general: six builds give the same state",
+   "passed": true,
+   "detail": "9 runs; differing from gcc -O0: none"
+  },
+  {
+   "name": "open plain: six builds give the same state",
+   "passed": true,
+   "detail": "9 runs; differing from gcc -O0: none"
+  },
+  {
+   "name": "open rejection-free: six builds give the same state",
+   "passed": true,
+   "detail": "9 runs; differing from gcc -O0: none"
+  }
+ ],
+ "findings": [],
+ "seconds": 704.6
+}

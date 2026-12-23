@@ -1,0 +1,683 @@
+{
+ "gate": "G27",
+ "title": "Bias of the specific heat on short runs",
+ "commit": "2e95b9ddc0a90b6a1fff8a344e33422e6a9f2f1b",
+ "passed": false,
+ "lines_passed": 24,
+ "lines": [
+  {
+   "name": "B cell29 beta 1.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -4.47% of c, predicted -3.98%, ratio 1.123(0.067) (8000 chains of 50 tau_E)"
+  },
+  {
+   "name": "B cell29 beta 1.0 at 100 tau_E",
+   "passed": true,
+   "detail": "plain bias -2.02% of c, predicted -1.99%, ratio 1.013(0.141) (4000 chains of 101 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 1.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias +0.146% of c, z +0.72, p 0.474 (2000 chains of 512 sweeps = 402 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 1.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias -0.195% of c, z -1.52, p 0.129 (500 chains of 5120 sweeps = 4020 tau_E)"
+  },
+  {
+   "name": "B cell29 beta 2.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -3.70% of c, predicted -4.19%, ratio 0.883(0.118) (8000 chains of 48 tau_E)"
+  },
+  {
+   "name": "B cell29 beta 2.0 at 100 tau_E",
+   "passed": true,
+   "detail": "plain bias -1.73% of c, predicted -1.68%, ratio 1.034(0.271) (4000 chains of 119 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 2.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias -0.080% of c, z -0.22, p 0.824 (2000 chains of 544 sweeps = 405 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 2.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias +0.308% of c, z +1.33, p 0.183 (500 chains of 5376 sweeps = 4005 tau_E)"
+  },
+  {
+   "name": "B cell29 beta 3.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -3.17% of c, predicted -4.29%, ratio 0.739(0.307) (8000 chains of 47 tau_E)"
+  },
+  {
+   "name": "B cell29 beta 3.0 at 100 tau_E",
+   "passed": false,
+   "detail": "plain bias -0.68% of c, predicted -1.71%, ratio 0.399(0.692) (4000 chains of 117 tau_E); REPEAT plain bias -2.25% of c, predicted -1.71%, ratio 1.311(0.354) (16000 chains of 117 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 3.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias -0.295% of c, z -0.32, p 0.752 (2000 chains of 576 sweeps = 420 tau_E)"
+  },
+  {
+   "name": "A cell29 beta 3.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias +0.358% of c, z +0.60, p 0.552 (500 chains of 5504 sweeps = 4012 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 1.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -4.38% of c, predicted -4.33%, ratio 1.013(0.052) (8000 chains of 46 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 1.0 at 100 tau_E",
+   "passed": true,
+   "detail": "plain bias -2.04% of c, predicted -1.85%, ratio 1.101(0.123) (4000 chains of 108 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 1.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias +0.231% of c, z +1.26, p 0.206 (2000 chains of 832 sweeps = 401 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 1.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias +0.047% of c, z +0.43, p 0.669 (500 chains of 8320 sweeps = 4007 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 2.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -3.96% of c, predicted -4.56%, ratio 0.868(0.060) (8000 chains of 44 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 2.0 at 100 tau_E",
+   "passed": true,
+   "detail": "plain bias -2.48% of c, predicted -1.95%, ratio 1.271(0.131) (4000 chains of 102 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 2.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias -0.224% of c, z -1.09, p 0.275 (2000 chains of 896 sweeps = 409 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 2.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias +0.171% of c, z +1.36, p 0.174 (500 chains of 8768 sweeps = 4006 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 3.0 at 40 tau_E",
+   "passed": true,
+   "detail": "plain bias -3.89% of c, predicted -4.17%, ratio 0.931(0.080) (8000 chains of 48 tau_E)"
+  },
+  {
+   "name": "B patch36 beta 3.0 at 100 tau_E",
+   "passed": true,
+   "detail": "plain bias -1.75% of c, predicted -1.85%, ratio 0.944(0.181) (4000 chains of 108 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 3.0 at 400 tau_E",
+   "passed": true,
+   "detail": "bias +0.040% of c, z +0.16, p 0.875 (2000 chains of 1088 sweeps = 407 tau_E)"
+  },
+  {
+   "name": "A patch36 beta 3.0 at 4000 tau_E",
+   "passed": true,
+   "detail": "bias +0.136% of c, z +0.82, p 0.412 (500 chains of 10688 sweeps = 4002 tau_E)"
+  },
+  {
+   "name": "C the shortest series behind an M5 specific heat is not below a length judged in A",
+   "passed": true,
+   "detail": "shortest: 2907 tau_E (3571 tiles, beta 3.5); next: [(3175, '76 tiles, beta 4.0'), (3649, '1364 tiles, beta 3.5'), (4004, '199 tiles, beta 3.5')]; A judged at 400 tau_E"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S1",
+   "text": "G27 B cell29 beta 3.0 at 100 tau_E: plain bias -2.25% of c, predicted -1.71%, ratio 1.311(0.354) (16000 chains of 117 tau_E) (for the gates thread to weigh)"
+  }
+ ],
+ "seconds": 4456.6,
+ "table": [
+  {
+   "fixture": "cell29",
+   "beta": 1.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 64,
+    "tau_E": 50.25106805124475,
+    "chains": 8000,
+    "exact": 0.11989038901976334,
+    "jackknife_bias": -0.0028707317616994132,
+    "jackknife_error": 0.0003269516412735313,
+    "z": -8.780294695929443,
+    "p": 1.6304687968203913e-18,
+    "plain_bias": -0.005359547323911584,
+    "plain_error": 0.0003181811117871141,
+    "predicted": -0.0047716553565588776,
+    "ratio": 1.1232050354484675,
+    "ratio_error": 0.06668149478770681
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 1.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 128,
+    "tau_E": 100.5021361024895,
+    "chains": 4000,
+    "exact": 0.11989038901976334,
+    "jackknife_bias": -0.0007781505951242051,
+    "jackknife_error": 0.0003447415717948701,
+    "z": -2.2571997658211767,
+    "p": 0.02399559505341203,
+    "plain_bias": -0.0024174738965147963,
+    "plain_error": 0.0003373952992446152,
+    "predicted": -0.0023858276782794388,
+    "ratio": 1.0132642514476065,
+    "ratio_error": 0.1414164578256259
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 1.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 512,
+    "tau_E": 402.008544409958,
+    "chains": 2000,
+    "exact": 0.11989038901976334,
+    "jackknife_bias": 0.00017466155726680865,
+    "jackknife_error": 0.0002439058895490212,
+    "z": 0.7161022539872062,
+    "p": 0.4739282121124428,
+    "plain_bias": -0.00037298558159010176,
+    "plain_error": 0.00024164433988692365,
+    "predicted": -0.0005964569195698597,
+    "ratio": 0.625335324903404,
+    "ratio_error": 0.4051329307424041
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 1.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 5120,
+    "tau_E": 4020.08544409958,
+    "chains": 500,
+    "exact": 0.11989038901976334,
+    "jackknife_bias": -0.00023424384543778431,
+    "jackknife_error": 0.00015411425974187445,
+    "z": -1.5199362202441142,
+    "p": 0.12852700613460413,
+    "plain_bias": -0.0002925518320949644,
+    "plain_error": 0.00015393450904846714,
+    "predicted": -5.964569195698597e-05,
+    "ratio": 4.90482753232104,
+    "ratio_error": 2.5808152105851736
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 2.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 64,
+    "tau_E": 47.68334186679487,
+    "chains": 8000,
+    "exact": 0.10191361312410467,
+    "jackknife_bias": -0.0015794223565850501,
+    "jackknife_error": 0.0005196660429121645,
+    "z": -3.039302602367669,
+    "p": 0.0023712654301378186,
+    "plain_bias": -0.0037732406833747706,
+    "plain_error": 0.0005063540212477633,
+    "predicted": -0.00427460027482151,
+    "ratio": 0.8827119358037111,
+    "ratio_error": 0.11845646111762032
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 2.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 160,
+    "tau_E": 119.20835466698716,
+    "chains": 4000,
+    "exact": 0.10191361312410467,
+    "jackknife_bias": -0.0005160380406791648,
+    "jackknife_error": 0.00047135601853467497,
+    "z": -1.0947946358750118,
+    "p": 0.27360661700177613,
+    "plain_bias": -0.0017680743310005131,
+    "plain_error": 0.0004631393284412309,
+    "predicted": -0.001709840109928604,
+    "ratio": 1.0340582845926691,
+    "ratio_error": 0.27086703941023454
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 2.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 544,
+    "tau_E": 405.3084058677564,
+    "chains": 2000,
+    "exact": 0.10191361312410467,
+    "jackknife_bias": -8.198551788358988e-05,
+    "jackknife_error": 0.0003691227553934277,
+    "z": -0.2221090861662159,
+    "p": 0.8242289647762009,
+    "plain_bias": -0.0005416296197495035,
+    "plain_error": 0.00036647835983897226,
+    "predicted": -0.0005028941499790012,
+    "ratio": 1.0770250951857758,
+    "ratio_error": 0.7287385622884556
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 2.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 5376,
+    "tau_E": 4005.4007168107687,
+    "chains": 500,
+    "exact": 0.10191361312410467,
+    "jackknife_bias": 0.0003138333930633175,
+    "jackknife_error": 0.00023546565672843232,
+    "z": 1.332820239790928,
+    "p": 0.1825908020487021,
+    "plain_bias": 0.0002627018029077721,
+    "plain_error": 0.0002352235630196518,
+    "predicted": -5.088809850977988e-05,
+    "ratio": -5.162342681310543,
+    "ratio_error": 4.622368882076534
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 3.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 64,
+    "tau_E": 46.65683938473892,
+    "chains": 8000,
+    "exact": 0.03376029949116246,
+    "jackknife_bias": -0.00032885656847236183,
+    "jackknife_error": 0.00045602296645993237,
+    "z": -0.7211403649804032,
+    "p": 0.47082315828308585,
+    "plain_bias": -0.001069533057970369,
+    "plain_error": 0.0004444961469572685,
+    "predicted": -0.0014471747309229514,
+    "ratio": 0.7390490139972682,
+    "ratio_error": 0.3071475319872302
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 3.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 160,
+    "tau_E": 116.64209846184731,
+    "chains": 4000,
+    "exact": 0.03376029949116246,
+    "jackknife_bias": 0.00019872025299493,
+    "jackknife_error": 0.00040762024267807303,
+    "z": 0.48751321006369563,
+    "p": 0.6258946836692254,
+    "plain_bias": -0.0002311413553865993,
+    "plain_error": 0.0004005683761080855,
+    "predicted": -0.0005788698923691806,
+    "ratio": 0.3992975942151546,
+    "ratio_error": 0.6919834342543741
+   },
+   "repeat": {
+    "values": 160,
+    "tau_E": 116.64209846184731,
+    "chains": 16000,
+    "exact": 0.03376029949116246,
+    "jackknife_bias": -0.0003395997553460109,
+    "jackknife_error": 0.00020844318973823532,
+    "z": -1.6292197205986105,
+    "p": 0.10326651366739248,
+    "plain_bias": -0.0007591548925637431,
+    "plain_error": 0.00020484916366544613,
+    "predicted": -0.0005788698923691806,
+    "ratio": 1.3114430419877214,
+    "ratio_error": 0.3538777303256279
+   }
+  },
+  {
+   "fixture": "cell29",
+   "beta": 3.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 576,
+    "tau_E": 419.9115544626503,
+    "chains": 2000,
+    "exact": 0.03376029949116246,
+    "jackknife_bias": -9.942629872532888e-05,
+    "jackknife_error": 0.00031500333092658546,
+    "z": -0.31563570592369744,
+    "p": 0.752279032689551,
+    "plain_bias": -0.0002445753382651003,
+    "plain_error": 0.00031284865462898845,
+    "predicted": -0.00016079719232477239,
+    "ratio": 1.5210174675880896,
+    "ratio_error": 1.9456101820304672
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "cell29",
+   "beta": 3.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 5504,
+    "tau_E": 4012.4881870875474,
+    "chains": 500,
+    "exact": 0.03376029949116246,
+    "jackknife_bias": 0.0001209897402771054,
+    "jackknife_error": 0.00020320030139693446,
+    "z": 0.5954210670227416,
+    "p": 0.5515620468596882,
+    "plain_bias": 0.00010378072395556687,
+    "plain_error": 0.0002030327195126969,
+    "predicted": -1.6827613150266877e-05,
+    "ratio": -6.167287245602087,
+    "ratio_error": 12.065449668925678
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 1.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 96,
+    "tau_E": 46.22935989508566,
+    "chains": 8000,
+    "exact": 0.073983078156452,
+    "jackknife_bias": -0.002055761863764563,
+    "jackknife_error": 0.00016950620880297173,
+    "z": -12.127944328895415,
+    "p": 7.511129919417192e-34,
+    "plain_bias": -0.00324261659503694,
+    "plain_error": 0.0001652002759715541,
+    "predicted": -0.003200696627612906,
+    "ratio": 1.013097138623631,
+    "ratio_error": 0.05161385010573814
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 1.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 224,
+    "tau_E": 107.86850642186654,
+    "chains": 4000,
+    "exact": 0.073983078156452,
+    "jackknife_bias": -0.0007865304345408691,
+    "jackknife_error": 0.00017303171785219154,
+    "z": -4.545585308311769,
+    "p": 5.478280277850552e-06,
+    "plain_bias": -0.0015099568766901439,
+    "plain_error": 0.0001692658978506227,
+    "predicted": -0.001371727126119817,
+    "ratio": 1.1007705890903647,
+    "ratio_error": 0.12339618764369156
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 1.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 832,
+    "tau_E": 400.6544524240757,
+    "chains": 2000,
+    "exact": 0.073983078156452,
+    "jackknife_bias": 0.0001709569266454547,
+    "jackknife_error": 0.0001351495392777352,
+    "z": 1.2649464257080045,
+    "p": 0.20589053342033892,
+    "plain_bias": -0.0001309387518340921,
+    "plain_error": 0.00013325617305319731,
+    "predicted": -0.0003693111493399507,
+    "ratio": 0.35454860235904506,
+    "ratio_error": 0.36082358545459203
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 1.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 8320,
+    "tau_E": 4006.5445242407573,
+    "chains": 500,
+    "exact": 0.073983078156452,
+    "jackknife_bias": 3.492374667576903e-05,
+    "jackknife_error": 8.171156516717467e-05,
+    "z": 0.4274027379639359,
+    "p": 0.669086013527532,
+    "plain_bias": -2.0348413144744004e-06,
+    "plain_error": 8.149346852170731e-05,
+    "predicted": -3.693111493399507e-05,
+    "ratio": 0.055098290915699656,
+    "ratio_error": 2.206634396696554
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 2.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 96,
+    "tau_E": 43.86272060599593,
+    "chains": 8000,
+    "exact": 0.13634850361907846,
+    "jackknife_bias": -0.0029082376642789176,
+    "jackknife_error": 0.0003800466034788217,
+    "z": -7.652318525301545,
+    "p": 1.9738756132836568e-14,
+    "plain_bias": -0.005394031324518961,
+    "plain_error": 0.00037017922281890503,
+    "predicted": -0.006217056385710829,
+    "ratio": 0.8676182086616595,
+    "ratio_error": 0.05954252299685078
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 2.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 224,
+    "tau_E": 102.34634808065717,
+    "chains": 4000,
+    "exact": 0.13634850361907846,
+    "jackknife_bias": -0.0018364188456527764,
+    "jackknife_error": 0.00035585503672029914,
+    "z": -5.160581293377042,
+    "p": 2.4618423058459074e-07,
+    "plain_bias": -0.003385388783300358,
+    "plain_error": 0.0003484736658085908,
+    "predicted": -0.0026644527367332125,
+    "ratio": 1.2705756557915375,
+    "ratio_error": 0.13078620648975803
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 2.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 896,
+    "tau_E": 409.38539232262866,
+    "chains": 2000,
+    "exact": 0.13634850361907846,
+    "jackknife_bias": -0.0003052915677927981,
+    "jackknife_error": 0.0002796411612718036,
+    "z": -1.0917261479116194,
+    "p": 0.27495348851013524,
+    "plain_bias": -0.0008864134403964719,
+    "plain_error": 0.00027595194079706956,
+    "predicted": -0.0006661131841833031,
+    "ratio": 1.330724960028033,
+    "ratio_error": 0.414271849513689
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 2.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 8768,
+    "tau_E": 4006.128482014295,
+    "chains": 500,
+    "exact": 0.13634850361907846,
+    "jackknife_bias": 0.00023376783927248068,
+    "jackknife_error": 0.00017210345404005122,
+    "z": 1.358298359416303,
+    "p": 0.17436903065166307,
+    "plain_bias": 0.00016667458541039237,
+    "plain_error": 0.00017185211598938076,
+    "predicted": -6.806996042749082e-05,
+    "ratio": -2.4485776745520034,
+    "ratio_error": 2.5246395753739317
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 3.0,
+   "tau_E_asked": 40,
+   "first": {
+    "values": 128,
+    "tau_E": 47.923530041024826,
+    "chains": 8000,
+    "exact": 0.12110939444447173,
+    "jackknife_bias": -0.002607937476225647,
+    "jackknife_error": 0.0004123993570566053,
+    "z": -6.323815572456592,
+    "p": 2.5518227090388085e-10,
+    "plain_bias": -0.004705315007215868,
+    "plain_error": 0.00040239992362612367,
+    "predicted": -0.005054276859020874,
+    "ratio": 0.9309571158172353,
+    "ratio_error": 0.07961572641354622
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 3.0,
+   "tau_E_asked": 100,
+   "first": {
+    "values": 288,
+    "tau_E": 107.82794259230586,
+    "chains": 4000,
+    "exact": 0.12110939444447173,
+    "jackknife_bias": -0.0007158354789201515,
+    "jackknife_error": 0.0004143755692488547,
+    "z": -1.7275040616360615,
+    "p": 0.08407717636715077,
+    "plain_bias": -0.0021213030816243372,
+    "plain_error": 0.0004061613579626403,
+    "predicted": -0.002246345270675944,
+    "ratio": 0.9443352762000026,
+    "ratio_error": 0.18080985290405643
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 3.0,
+   "tau_E_asked": 400,
+   "first": {
+    "values": 1088,
+    "tau_E": 407.350005348711,
+    "chains": 2000,
+    "exact": 0.12110939444447173,
+    "jackknife_bias": 4.885446200462995e-05,
+    "jackknife_error": 0.0003107291659205052,
+    "z": 0.15722522171326697,
+    "p": 0.8750673514458227,
+    "plain_bias": -0.0004818725731886436,
+    "plain_error": 0.0003076267490078197,
+    "predicted": -0.0005946208069436323,
+    "ratio": 0.810386329508855,
+    "ratio_error": 0.517349452652069
+   },
+   "repeat": null
+  },
+  {
+   "fixture": "patch36",
+   "beta": 3.0,
+   "tau_E_asked": 4000,
+   "first": {
+    "values": 10688,
+    "tau_E": 4001.614758425573,
+    "chains": 500,
+    "exact": 0.12110939444447173,
+    "jackknife_bias": 0.00016453485250217392,
+    "jackknife_error": 0.00020060451855870117,
+    "z": 0.8201951465715739,
+    "p": 0.4121048683365333,
+    "plain_bias": 0.00010412335730068667,
+    "plain_error": 0.0002003802537572519,
+    "predicted": -6.053026178468113e-05,
+    "ratio": -1.720186799638755,
+    "ratio_error": 3.3104144579788306
+   },
+   "repeat": null
+  }
+ ],
+ "pilot": {
+  "cell_199": {
+   "runs": 8,
+   "sweeps": 65536,
+   "tau_E": 3.301846689026841
+  },
+  "cell_76": {
+   "runs": 8,
+   "sweeps": 65536,
+   "tau_E": 2.20693854034468
+  },
+  "cell_76_other_shifts": {
+   "runs": 2,
+   "sweeps": 65536,
+   "tau_E": 2.213775994251298
+  },
+  "patch_4406": {
+   "runs": 4,
+   "sweeps": 2048,
+   "tau_E": 4.212985918828099
+  }
+ }
+}

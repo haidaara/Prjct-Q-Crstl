@@ -1,0 +1,294 @@
+cell11: 20 states, levels {2: 8, 4: 10, 6: 2}
+cell29: 13888 states, levels {2: 32, 4: 356, 6: 1478, 8: 3038, 10: 3706, 12: 2916, 14: 1626, 16: 618, 18: 110, 20: 8}
+patch36: 3930 states, levels {0: 1, 1: 10, 2: 49, 3: 153, 4: 336, 5: 551, 6: 703, 7: 712, 8: 585, 9: 404, 10: 242, 11: 122, 12: 47, 13: 12, 14: 3}
+pore29: 6624 states, levels {2: 64, 3: 40, 4: 464, 5: 206, 6: 1224, 7: 376, 8: 1548, 9: 414, 10: 1138, 11: 304, 12: 534, 13: 174, 14: 108, 15: 26, 16: 4}
+pin29: 6624 states, levels {2: 32, 4: 304, 6: 1050, 8: 1762, 10: 1757, 12: 1140, 14: 495, 16: 82, 18: 2}
+[pass] fixtures listed: states per fixture {'cell11': 20, 'cell29': 13888, 'patch36': 3930, 'pore29': 6624, 'pin29': 6624} (pore29 and pin29 named by absolute faces)
+[pass] T cell11 fast beta 0.5: chi2 69.7/68 p 0.419; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast beta 2.0: chi2 39.8/60 p 0.979; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_general beta 0.5: chi2 65.4/68 p 0.567; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_general beta 2.0: chi2 65.7/60 p 0.285; waits z 0.00; states visited 18; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_heat_bath beta 0.5: chi2 81.2/68 p 0.131; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_heat_bath beta 2.0: chi2 40.2/60 p 0.977; waits z 0.00; states visited 18; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_zones beta 0.5: chi2 7.0/8 p 0.532; waits z 0.00; states visited 9; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 fast_zones beta 2.0: chi2 12.3/8 p 0.138; waits z 0.00; states visited 9; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_plain beta 0.5: chi2 64.0/68 p 0.615; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_plain beta 2.0: chi2 59.1/60 p 0.508; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_heat_bath beta 0.5: chi2 80.4/68 p 0.144; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_heat_bath beta 2.0: chi2 60.3/60 p 0.466; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_rf beta 0.5: chi2 50.3/48 p 0.383; waits z 0.69; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 open_rf beta 2.0: chi2 36.0/42 p 0.732; waits z -0.98; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_metropolis beta 0.5: chi2 66.1/68 p 0.544; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_metropolis beta 2.0: chi2 64.8/60 p 0.312; waits z 0.00; states visited 18; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_rf_geometric beta 0.5: chi2 52.0/48 p 0.322; waits z 1.20; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_rf_geometric beta 2.0: chi2 38.3/42 p 0.633; waits z 0.91; states visited 19; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_rf_mean beta 0.5: chi2 40.0/48 p 0.786; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell11 py_rf_mean beta 2.0: chi2 42.0/42 p 0.472; waits z 0.00; states visited 20; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast beta 0.5: chi2 2442.3/2472 p 0.661; waits z 0.00; states visited 8106; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast beta 2.0: chi2 426.8/464 p 0.891; waits z 0.00; states visited 686; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_general beta 0.5: chi2 2644.0/2497 p 0.0202; waits z 0.00; states visited 7864; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_general beta 2.0: chi2 430.1/470 p 0.906; waits z 0.00; states visited 698; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_heat_bath beta 0.5: chi2 1463.1/1404 p 0.133; waits z 0.00; states visited 6790; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_heat_bath beta 2.0: chi2 314.7/349 p 0.906; waits z 0.00; states visited 608; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_zones beta 0.5: chi2 6.5/8 p 0.596; waits z 0.00; states visited 9; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 fast_zones beta 2.0: chi2 6.3/8 p 0.616; waits z 0.00; states visited 9; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_plain beta 0.5: chi2 2409.9/2448 p 0.705; waits z 0.00; states visited 7710; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_plain beta 2.0: chi2 406.5/451 p 0.934; waits z 0.00; states visited 693; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_heat_bath beta 0.5: chi2 1461.2/1446 p 0.384; waits z 0.00; states visited 6683; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_heat_bath beta 2.0: chi2 380.7/379 p 0.466; waits z 0.00; states visited 632; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_rf beta 0.5: chi2 80.7/85 p 0.611; waits z 0.94; states visited 7394; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 open_rf beta 2.0: chi2 373.0/337 p 0.0863; waits z -0.68; states visited 940; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 py_metropolis beta 0.5: chi2 958.8/813 p 0.000295; waits z 0.00; states visited 5530; impossible 0; unknown 0; mean-clock weights wrong 0; REPEAT p 0.363, waits p 1
+[pass] T cell29 py_metropolis beta 2.0: chi2 263.7/253 p 0.309; waits z 0.00; states visited 476; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 py_rf_geometric beta 0.5: chi2 0.0/0 p 1; waits z -0.69; states visited 5468; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 py_rf_geometric beta 2.0: chi2 97.9/96 p 0.427; waits z 1.91; states visited 629; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 py_rf_mean beta 0.5: chi2 14.1/8 p 0.0787; waits z 0.00; states visited 5190; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T cell29 py_rf_mean beta 2.0: chi2 94.9/96 p 0.513; waits z 0.00; states visited 679; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_plain beta 0.5: chi2 1314.2/1385 p 0.912; waits z 0.00; states visited 3206; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_plain beta 2.0: chi2 367.6/377 p 0.626; waits z 0.00; states visited 462; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_heat_bath beta 0.5: chi2 823.6/823 p 0.488; waits z 0.00; states visited 2886; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_heat_bath beta 2.0: chi2 341.7/358 p 0.723; waits z 0.00; states visited 477; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_rf beta 0.5: chi2 479.5/444 p 0.118; waits z 0.05; states visited 3449; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 open_rf beta 2.0: chi2 796.1/869 p 0.963; waits z 0.76; states visited 862; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_metropolis beta 0.5: chi2 436.4/465 p 0.825; waits z 0.00; states visited 2370; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_metropolis beta 2.0: chi2 201.2/211 p 0.675; waits z 0.00; states visited 301; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_rf_geometric beta 0.5: chi2 19.3/26 p 0.823; waits z 0.95; states visited 2949; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_rf_geometric beta 2.0: chi2 271.6/311 p 0.948; waits z 1.47; states visited 711; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_rf_mean beta 0.5: chi2 7.9/9 p 0.543; waits z 0.00; states visited 2983; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T patch36 py_rf_mean beta 2.0: chi2 291.1/303 p 0.679; waits z 0.00; states visited 675; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_plain beta 0.5: chi2 2188.9/2362 p 0.995; waits z 0.00; states visited 4665; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_plain beta 2.0: chi2 667.5/704 p 0.835; waits z 0.00; states visited 786; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_heat_bath beta 0.5: chi2 1351.2/1343 p 0.432; waits z 0.00; states visited 4122; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_heat_bath beta 2.0: chi2 430.3/506 p 0.994; waits z 0.00; states visited 704; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_rf beta 0.5: chi2 361.8/365 p 0.538; waits z 0.08; states visited 4606; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 open_rf beta 2.0: chi2 372.8/404 p 0.865; waits z -1.60; states visited 919; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_metropolis beta 0.5: chi2 891.6/841 p 0.11; waits z 0.00; states visited 3515; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_metropolis beta 2.0: chi2 348.2/345 p 0.442; waits z 0.00; states visited 526; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_rf_geometric beta 0.5: chi2 39.2/34 p 0.249; waits z 0.00; states visited 3746; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_rf_geometric beta 2.0: chi2 375.2/365 p 0.345; waits z 0.67; states visited 723; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_rf_mean beta 0.5: chi2 48.3/39 p 0.146; waits z 0.00; states visited 3641; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pore29 py_rf_mean beta 2.0: chi2 329.9/367 p 0.918; waits z 0.00; states visited 730; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_plain beta 0.5: chi2 2443.9/2451 p 0.537; waits z 0.00; states visited 4410; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_plain beta 2.0: chi2 361.9/390 p 0.843; waits z 0.00; states visited 488; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_heat_bath beta 0.5: chi2 1213.7/1306 p 0.967; waits z 0.00; states visited 3909; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_heat_bath beta 2.0: chi2 265.9/317 p 0.983; waits z 0.00; states visited 433; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_rf beta 0.5: chi2 457.4/462 p 0.551; waits z -0.37; states visited 4517; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 open_rf beta 2.0: chi2 537.7/534 p 0.447; waits z -0.83; states visited 613; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_metropolis beta 0.5: chi2 860.4/822 p 0.171; waits z 0.00; states visited 3228; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_metropolis beta 2.0: chi2 198.0/203 p 0.586; waits z 0.00; states visited 346; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_rf_geometric beta 0.5: chi2 51.4/76 p 0.986; waits z 0.95; states visited 3470; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_rf_geometric beta 2.0: chi2 89.9/96 p 0.656; waits z 0.92; states visited 465; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_rf_mean beta 0.5: chi2 71.4/74 p 0.563; waits z 0.00; states visited 3542; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] T pin29 py_rf_mean beta 2.0: chi2 128.1/134 p 0.628; waits z 0.00; states visited 528; impossible 0; unknown 0; mean-clock weights wrong 0
+[pass] L cell11 fast beta 0.0: p 0.548; chi2 1.2/2, spacing 118 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 fast beta 0.5: p 0.185; chi2 3.4/2, spacing 121 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 fast beta 1.0: p 0.835; chi2 0.4/2, spacing 229 attempts (tau 46), samples 1500; unknown states 0
+[pass] L cell11 fast beta 2.0: p 0.565; chi2 0.3/1, spacing 1521 attempts (tau 304), samples 1500; unknown states 0
+[pass] L cell11 fast beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 1500; unknown states 0
+[pass] L cell11 fast_general beta 0.0: p 0.875; chi2 0.3/2, spacing 118 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 fast_general beta 0.5: p 0.612; chi2 1.0/2, spacing 121 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 fast_general beta 1.0: p 0.835; chi2 0.4/2, spacing 229 attempts (tau 46), samples 1500; unknown states 0
+[pass] L cell11 fast_general beta 2.0: p 0.957; chi2 0.0/1, spacing 1521 attempts (tau 304), samples 1500; unknown states 0
+[pass] L cell11 fast_general beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 1500; unknown states 0
+[pass] L cell11 fast_heat_bath beta 0.0: p 0.534; chi2 1.3/2, spacing 476 attempts (tau 48), samples 1500; unknown states 0
+[pass] L cell11 fast_heat_bath beta 0.5: p 0.933; chi2 0.1/2, spacing 379 attempts (tau 38), samples 1500; unknown states 0
+[pass] L cell11 fast_heat_bath beta 1.0: p 0.893; chi2 0.2/2, spacing 559 attempts (tau 56), samples 1500; unknown states 0
+[pass] L cell11 fast_heat_bath beta 2.0: p 0.639; chi2 0.2/1, spacing 3126 attempts (tau 313), samples 1500; unknown states 0
+[pass] L cell11 fast_heat_bath beta 4.0: p 1; chi2 0.0/0, spacing 164072 attempts (tau 16407), samples 1500; unknown states 0
+[pass] L cell11 open_plain beta 0.0: p 0.174; chi2 3.5/2, spacing 118 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 open_plain beta 0.5: p 0.114; chi2 4.3/2, spacing 121 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 open_plain beta 1.0: p 0.0153; chi2 8.4/2, spacing 229 attempts (tau 46), samples 1500; unknown states 0
+[pass] L cell11 open_plain beta 2.0: p 0.00765; chi2 7.1/1, spacing 1521 attempts (tau 304), samples 1500; unknown states 0
+[pass] L cell11 open_plain beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 1500; unknown states 0
+[pass] L cell11 open_heat_bath beta 0.0: p 0.0105; chi2 9.1/2, spacing 476 attempts (tau 48), samples 1500; unknown states 0
+[pass] L cell11 open_heat_bath beta 0.5: p 0.971; chi2 0.1/2, spacing 379 attempts (tau 38), samples 1500; unknown states 0
+[pass] L cell11 open_heat_bath beta 1.0: p 0.166; chi2 3.6/2, spacing 559 attempts (tau 56), samples 1500; unknown states 0
+[pass] L cell11 open_heat_bath beta 2.0: p 0.453; chi2 0.6/1, spacing 3126 attempts (tau 313), samples 1500; unknown states 0
+[pass] L cell11 open_heat_bath beta 4.0: p 1; chi2 0.0/0, spacing 164072 attempts (tau 16407), samples 1500; unknown states 0
+[pass] L cell11 open_rf beta 0.0: p 0.584; chi2 1.1/2, spacing 118 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 open_rf beta 0.5: p 0.868; chi2 0.3/2, spacing 121 attempts (tau 24), samples 1500; unknown states 0
+[pass] L cell11 open_rf beta 1.0: p 0.624; chi2 0.9/2, spacing 229 attempts (tau 46), samples 1500; unknown states 0
+[pass] L cell11 open_rf beta 2.0: p 0.957; chi2 0.0/1, spacing 1521 attempts (tau 304), samples 1500; unknown states 0
+[pass] L cell11 open_rf beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 1500; unknown states 0
+[pass] L cell11 py_metropolis beta 0.0: p 0.333; chi2 2.2/2, spacing 118 attempts (tau 24), samples 400; unknown states 0
+[pass] L cell11 py_metropolis beta 0.5: p 1; chi2 0.0/2, spacing 121 attempts (tau 24), samples 400; unknown states 0
+[pass] L cell11 py_metropolis beta 1.0: p 0.415; chi2 0.7/1, spacing 229 attempts (tau 46), samples 400; unknown states 0
+[pass] L cell11 py_metropolis beta 2.0: p 0.732; chi2 0.1/1, spacing 1521 attempts (tau 304), samples 400; unknown states 0
+[pass] L cell11 py_metropolis beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 400; unknown states 0
+[pass] L cell11 py_rf_geometric beta 0.0: p 0.597; chi2 1.0/2, spacing 118 attempts (tau 24), samples 400; unknown states 0
+[pass] L cell11 py_rf_geometric beta 0.5: p 0.371; chi2 2.0/2, spacing 121 attempts (tau 24), samples 400; unknown states 0
+[pass] L cell11 py_rf_geometric beta 1.0: p 0.0718; chi2 3.2/1, spacing 229 attempts (tau 46), samples 400; unknown states 0
+[pass] L cell11 py_rf_geometric beta 2.0: p 0.996; chi2 0.0/1, spacing 1521 attempts (tau 304), samples 400; unknown states 0
+[pass] L cell11 py_rf_geometric beta 4.0: p 1; chi2 0.0/0, spacing 81995 attempts (tau 16399), samples 400; unknown states 0
+[FAIL] L cell11 py_rf_mean beta 0.0: p 0; 3.0293(0.0087) vs 3.4000; unknown states 0; REPEAT p 0 3.0333(0.0033) vs 3.4000
+  finding S1: G18 L cell11 py_rf_mean beta 0.0: p 0; 3.0293(0.0087) vs 3.4000; unknown states 0; REPEAT p 0 3.0333(0.0033) vs 3.4000 (for the Fable thread to weigh)
+[FAIL] L cell11 py_rf_mean beta 0.5: p 1.64e-34; 2.6276(0.0064) vs 2.7063; unknown states 0; REPEAT p 4.61e-151 2.6280(0.0030) vs 2.7063
+  finding S1: G18 L cell11 py_rf_mean beta 0.5: p 1.64e-34; 2.6276(0.0064) vs 2.7063; unknown states 0; REPEAT p 4.61e-151 2.6280(0.0030) vs 2.7063 (for the Fable thread to weigh)
+[pass] L cell11 py_rf_mean beta 1.0: p 0.111; 2.3102(0.0040) vs 2.3039; unknown states 0
+[FAIL] L cell11 py_rf_mean beta 2.0: p 5.36e-05; 2.0522(0.0018) vs 2.0451; unknown states 0; REPEAT p 7.13e-14 2.0531(0.0011) vs 2.0451
+  finding S1: G18 L cell11 py_rf_mean beta 2.0: p 5.36e-05; 2.0522(0.0018) vs 2.0451; unknown states 0; REPEAT p 7.13e-14 2.0531(0.0011) vs 2.0451 (for the Fable thread to weigh)
+[pass] L cell11 py_rf_mean beta 4.0: p 0.907; 2.0009(0.0002) vs 2.0008; unknown states 0
+[pass] L cell29 fast beta 0.0: p 0.846; chi2 3.4/7, spacing 790 attempts (tau 158), samples 1500; unknown states 0
+[pass] L cell29 fast beta 0.5: p 0.0487; chi2 12.7/6, spacing 404 attempts (tau 81), samples 1500; unknown states 0
+[pass] L cell29 fast beta 1.0: p 0.386; chi2 4.1/4, spacing 461 attempts (tau 92), samples 1500; unknown states 0
+[pass] L cell29 fast beta 2.0: p 0.0686; chi2 5.4/2, spacing 2519 attempts (tau 504), samples 1500; unknown states 0
+[pass] L cell29 fast beta 4.0: p 0.273; chi2 1.2/1, spacing 132984 attempts (tau 26597), samples 1500; unknown states 0
+[pass] L cell29 fast_general beta 0.0: p 0.582; chi2 5.6/7, spacing 790 attempts (tau 158), samples 1500; unknown states 0
+[pass] L cell29 fast_general beta 0.5: p 0.894; chi2 2.3/6, spacing 404 attempts (tau 81), samples 1500; unknown states 0
+[pass] L cell29 fast_general beta 1.0: p 0.351; chi2 4.4/4, spacing 461 attempts (tau 92), samples 1500; unknown states 0
+[pass] L cell29 fast_general beta 2.0: p 0.336; chi2 2.2/2, spacing 2519 attempts (tau 504), samples 1500; unknown states 0
+[pass] L cell29 fast_general beta 4.0: p 0.86; chi2 0.0/1, spacing 132984 attempts (tau 26597), samples 1500; unknown states 0
+[pass] L cell29 fast_heat_bath beta 0.0: p 0.767; chi2 4.1/7, spacing 3165 attempts (tau 316), samples 1500; unknown states 0
+[pass] L cell29 fast_heat_bath beta 0.5: p 0.959; chi2 1.5/6, spacing 1311 attempts (tau 131), samples 1500; unknown states 0
+[pass] L cell29 fast_heat_bath beta 1.0: p 0.0591; chi2 9.1/4, spacing 1414 attempts (tau 141), samples 1500; unknown states 0
+[pass] L cell29 fast_heat_bath beta 2.0: p 0.14; chi2 3.9/2, spacing 6680 attempts (tau 668), samples 1500; unknown states 0
+[pass] L cell29 fast_heat_bath beta 4.0: p 0.273; chi2 1.2/1, spacing 342338 attempts (tau 34234), samples 1500; unknown states 0
+[pass] L cell29 open_plain beta 0.0: p 0.728; chi2 4.4/7, spacing 790 attempts (tau 158), samples 1500; unknown states 0
+[pass] L cell29 open_plain beta 0.5: p 0.0847; chi2 11.1/6, spacing 404 attempts (tau 81), samples 1500; unknown states 0
+[pass] L cell29 open_plain beta 1.0: p 0.0638; chi2 8.9/4, spacing 461 attempts (tau 92), samples 1500; unknown states 0
+[pass] L cell29 open_plain beta 2.0: p 0.682; chi2 0.8/2, spacing 2519 attempts (tau 504), samples 1500; unknown states 0
+[pass] L cell29 open_plain beta 4.0: p 0.273; chi2 1.2/1, spacing 132984 attempts (tau 26597), samples 1500; unknown states 0
+[pass] L cell29 open_heat_bath beta 0.0: p 0.416; chi2 7.1/7, spacing 3165 attempts (tau 316), samples 1500; unknown states 0
+[pass] L cell29 open_heat_bath beta 0.5: p 0.142; chi2 9.6/6, spacing 1311 attempts (tau 131), samples 1500; unknown states 0
+[pass] L cell29 open_heat_bath beta 1.0: p 0.904; chi2 1.0/4, spacing 1414 attempts (tau 141), samples 1500; unknown states 0
+[pass] L cell29 open_heat_bath beta 2.0: p 0.104; chi2 4.5/2, spacing 6680 attempts (tau 668), samples 1500; unknown states 0
+[pass] L cell29 open_heat_bath beta 4.0: p 0.306; chi2 1.0/1, spacing 342338 attempts (tau 34234), samples 1500; unknown states 0
+[pass] L cell29 open_rf beta 0.0: p 0.717; chi2 4.5/7, spacing 790 attempts (tau 158), samples 1500; unknown states 0
+[pass] L cell29 open_rf beta 0.5: p 0.79; chi2 3.2/6, spacing 404 attempts (tau 81), samples 1500; unknown states 0
+[pass] L cell29 open_rf beta 1.0: p 0.562; chi2 3.0/4, spacing 461 attempts (tau 92), samples 1500; unknown states 0
+[pass] L cell29 open_rf beta 2.0: p 0.44; chi2 1.6/2, spacing 2519 attempts (tau 504), samples 1500; unknown states 0
+[pass] L cell29 open_rf beta 4.0: p 0.804; chi2 0.1/1, spacing 132984 attempts (tau 26597), samples 1500; unknown states 0
+[pass] L cell29 py_metropolis beta 0.0: p 0.92; chi2 2.0/6, spacing 790 attempts (tau 158), samples 400; unknown states 0
+[pass] L cell29 py_metropolis beta 0.5: p 0.38; chi2 5.3/5, spacing 404 attempts (tau 81), samples 400; unknown states 0
+[pass] L cell29 py_metropolis beta 1.0: p 0.092; chi2 6.4/3, spacing 461 attempts (tau 92), samples 400; unknown states 0
+[pass] L cell29 py_metropolis beta 2.0: p 0.379; chi2 1.9/2, spacing 2519 attempts (tau 504), samples 400; unknown states 0
+[pass] L cell29 py_metropolis beta 4.0: p 1; chi2 0.0/0, spacing 132984 attempts (tau 26597), samples 300; unknown states 0
+[pass] L cell29 py_rf_geometric beta 0.0: p 0.756; chi2 3.4/6, spacing 790 attempts (tau 158), samples 400; unknown states 0
+[pass] L cell29 py_rf_geometric beta 0.5: p 0.235; chi2 6.8/5, spacing 404 attempts (tau 81), samples 400; unknown states 0
+[pass] L cell29 py_rf_geometric beta 1.0: p 0.183; chi2 4.9/3, spacing 461 attempts (tau 92), samples 400; unknown states 0
+[pass] L cell29 py_rf_geometric beta 2.0: p 0.262; chi2 2.7/2, spacing 2519 attempts (tau 504), samples 400; unknown states 0
+[pass] L cell29 py_rf_geometric beta 4.0: p 1; chi2 0.0/0, spacing 132984 attempts (tau 26597), samples 400; unknown states 0
+[pass] L cell29 py_rf_mean beta 0.0: p 0.062; 10.0036(0.0993) vs 10.1889; unknown states 0
+[pass] L cell29 py_rf_mean beta 0.5: p 0.12; 6.4786(0.0531) vs 6.5612; unknown states 0
+[pass] L cell29 py_rf_mean beta 1.0: p 0.204; 4.2867(0.0300) vs 4.2487; unknown states 0
+[pass] L cell29 py_rf_mean beta 2.0: p 0.0175; 2.4152(0.0115) vs 2.3878; unknown states 0
+[pass] L cell29 py_rf_mean beta 4.0: p 0.457; 2.0092(0.0023) vs 2.0075; unknown states 0
+[pass] L patch36 open_plain beta 0.0: p 0.64; chi2 8.8/11, spacing 2665 attempts (tau 533), samples 1500; unknown states 0
+[pass] L patch36 open_plain beta 0.5: p 0.575; chi2 8.5/10, spacing 2246 attempts (tau 449), samples 1500; unknown states 0
+[pass] L patch36 open_plain beta 1.0: p 0.568; chi2 6.7/8, spacing 1981 attempts (tau 396), samples 1500; unknown states 0
+[pass] L patch36 open_plain beta 2.0: p 0.273; chi2 6.4/5, spacing 1655 attempts (tau 331), samples 1500; unknown states 0
+[pass] L patch36 open_plain beta 4.0: p 0.407; chi2 1.8/2, spacing 1365 attempts (tau 273), samples 1500; unknown states 0
+[pass] L patch36 open_heat_bath beta 0.0: p 0.755; chi2 7.5/11, spacing 10665 attempts (tau 1066), samples 1500; unknown states 0
+[pass] L patch36 open_heat_bath beta 0.5: p 0.982; chi2 3.0/10, spacing 7566 attempts (tau 757), samples 1500; unknown states 0
+[pass] L patch36 open_heat_bath beta 1.0: p 0.247; chi2 10.3/8, spacing 6383 attempts (tau 638), samples 1500; unknown states 0
+[pass] L patch36 open_heat_bath beta 2.0: p 0.623; chi2 3.5/5, spacing 5424 attempts (tau 542), samples 1500; unknown states 0
+[pass] L patch36 open_heat_bath beta 4.0: p 0.0367; chi2 6.6/2, spacing 4371 attempts (tau 437), samples 1500; unknown states 0
+[pass] L patch36 open_rf beta 0.0: p 0.356; chi2 12.1/11, spacing 2665 attempts (tau 533), samples 1500; unknown states 0
+[pass] L patch36 open_rf beta 0.5: p 0.0318; chi2 19.7/10, spacing 2246 attempts (tau 449), samples 1500; unknown states 0
+[pass] L patch36 open_rf beta 1.0: p 0.464; chi2 7.7/8, spacing 1981 attempts (tau 396), samples 1500; unknown states 0
+[pass] L patch36 open_rf beta 2.0: p 0.451; chi2 4.7/5, spacing 1655 attempts (tau 331), samples 1500; unknown states 0
+[pass] L patch36 open_rf beta 4.0: p 0.524; chi2 1.3/2, spacing 1365 attempts (tau 273), samples 1500; unknown states 0
+[pass] L patch36 py_metropolis beta 0.0: p 0.25; chi2 11.4/9, spacing 2665 attempts (tau 533), samples 400; unknown states 0
+[pass] L patch36 py_metropolis beta 0.5: p 0.00322; chi2 24.8/9, spacing 2246 attempts (tau 449), samples 400; unknown states 0
+[pass] L patch36 py_metropolis beta 1.0: p 0.377; chi2 7.5/7, spacing 1981 attempts (tau 396), samples 400; unknown states 0
+[pass] L patch36 py_metropolis beta 2.0: p 0.29; chi2 5.0/4, spacing 1655 attempts (tau 331), samples 400; unknown states 0
+[pass] L patch36 py_metropolis beta 4.0: p 0.138; chi2 4.0/2, spacing 1365 attempts (tau 273), samples 400; unknown states 0
+[pass] L patch36 py_rf_geometric beta 0.0: p 0.0528; chi2 16.7/9, spacing 2665 attempts (tau 533), samples 400; unknown states 0
+[pass] L patch36 py_rf_geometric beta 0.5: p 0.0215; chi2 19.5/9, spacing 2246 attempts (tau 449), samples 400; unknown states 0
+[pass] L patch36 py_rf_geometric beta 1.0: p 0.535; chi2 6.0/7, spacing 1981 attempts (tau 396), samples 400; unknown states 0
+[pass] L patch36 py_rf_geometric beta 2.0: p 0.718; chi2 2.1/4, spacing 1655 attempts (tau 331), samples 400; unknown states 0
+[pass] L patch36 py_rf_geometric beta 4.0: p 0.655; chi2 0.8/2, spacing 1365 attempts (tau 273), samples 400; unknown states 0
+[pass] L patch36 py_rf_mean beta 0.0: p 0.404; 6.7440(0.0623) vs 6.7959; unknown states 0
+[pass] L patch36 py_rf_mean beta 0.5: p 0.429; 4.7037(0.0535) vs 4.7460; unknown states 0
+[pass] L patch36 py_rf_mean beta 1.0: p 0.181; 3.2251(0.0306) vs 3.1842; unknown states 0
+[FAIL] L patch36 py_rf_mean beta 2.0: p 7.75e-49; 1.5395(0.0165) vs 1.2968; unknown states 0; REPEAT p 1.36e-232 1.5427(0.0076) vs 1.2968
+  finding S1: G18 L patch36 py_rf_mean beta 2.0: p 7.75e-49; 1.5395(0.0165) vs 1.2968; unknown states 0; REPEAT p 1.36e-232 1.5427(0.0076) vs 1.2968 (for the Fable thread to weigh)
+[FAIL] L patch36 py_rf_mean beta 4.0: p 0; 0.9665(0.0017) vs 0.1824; unknown states 0; REPEAT p 0 0.9651(0.0008) vs 0.1824
+  finding S1: G18 L patch36 py_rf_mean beta 4.0: p 0; 0.9665(0.0017) vs 0.1824; unknown states 0; REPEAT p 0 0.9651(0.0008) vs 0.1824 (for the Fable thread to weigh)
+[pass] L pore29 open_plain beta 0.0: p 0.277; chi2 15.5/13, spacing 3919 attempts (tau 784), samples 1500; unknown states 0
+[pass] L pore29 open_plain beta 0.5: p 0.245; chi2 12.6/10, spacing 3118 attempts (tau 624), samples 1500; unknown states 0
+[pass] L pore29 open_plain beta 1.0: p 0.268; chi2 8.8/7, spacing 5576 attempts (tau 1115), samples 1500; unknown states 0
+[pass] L pore29 open_plain beta 2.0: p 0.868; chi2 1.3/4, spacing 29630 attempts (tau 5926), samples 1500; unknown states 0
+[pass] L pore29 open_plain beta 4.0: p 0.9; chi2 0.0/1, spacing 1440010 attempts (tau 288002), samples 1500; unknown states 0
+[pass] L pore29 open_heat_bath beta 0.0: p 0.274; chi2 15.5/13, spacing 15679 attempts (tau 1568), samples 1500; unknown states 0
+[pass] L pore29 open_heat_bath beta 0.5: p 0.473; chi2 9.6/10, spacing 10284 attempts (tau 1028), samples 1500; unknown states 0
+[pass] L pore29 open_heat_bath beta 1.0: p 0.457; chi2 6.7/7, spacing 17535 attempts (tau 1753), samples 1500; unknown states 0
+[pass] L pore29 open_heat_bath beta 2.0: p 0.438; chi2 3.8/4, spacing 92480 attempts (tau 9248), samples 1500; unknown states 0
+[pass] L pore29 open_heat_bath beta 4.0: p 0.923; chi2 0.0/1, spacing 4472685 attempts (tau 447268), samples 1500; unknown states 0
+[pass] L pore29 open_rf beta 0.0: p 0.0116; chi2 27.2/13, spacing 3919 attempts (tau 784), samples 1500; unknown states 0
+[pass] L pore29 open_rf beta 0.5: p 0.445; chi2 10.0/10, spacing 3118 attempts (tau 624), samples 1500; unknown states 0
+[pass] L pore29 open_rf beta 1.0: p 0.556; chi2 5.9/7, spacing 5576 attempts (tau 1115), samples 1500; unknown states 0
+[pass] L pore29 open_rf beta 2.0: p 0.401; chi2 4.0/4, spacing 29630 attempts (tau 5926), samples 1500; unknown states 0
+[pass] L pore29 open_rf beta 4.0: p 0.75; chi2 0.1/1, spacing 1440010 attempts (tau 288002), samples 1500; unknown states 0
+[pass] L pore29 py_metropolis beta 0.0: p 0.549; chi2 9.8/11, spacing 3919 attempts (tau 784), samples 400; unknown states 0
+[pass] L pore29 py_metropolis beta 0.5: p 0.171; chi2 12.8/9, spacing 3118 attempts (tau 624), samples 400; unknown states 0
+[pass] L pore29 py_metropolis beta 1.0: p 0.476; chi2 5.5/6, spacing 5576 attempts (tau 1115), samples 400; unknown states 0
+[pass] L pore29 py_metropolis beta 2.0: p 0.464; chi2 1.5/2, spacing 29630 attempts (tau 5926), samples 400; unknown states 0
+[pass] L pore29 py_metropolis beta 4.0: p 1; chi2 0.0/0, spacing 1440010 attempts (tau 288002), samples 60; unknown states 0
+[pass] L pore29 py_rf_geometric beta 0.0: p 0.578; chi2 9.5/11, spacing 3919 attempts (tau 784), samples 400; unknown states 0
+[pass] L pore29 py_rf_geometric beta 0.5: p 0.505; chi2 8.3/9, spacing 3118 attempts (tau 624), samples 400; unknown states 0
+[pass] L pore29 py_rf_geometric beta 1.0: p 0.322; chi2 7.0/6, spacing 5576 attempts (tau 1115), samples 400; unknown states 0
+[pass] L pore29 py_rf_geometric beta 2.0: p 0.415; chi2 1.8/2, spacing 29630 attempts (tau 5926), samples 400; unknown states 0
+[pass] L pore29 py_rf_geometric beta 4.0: p 0.835; chi2 0.0/1, spacing 1440010 attempts (tau 288002), samples 400; unknown states 0
+[pass] L pore29 py_rf_mean beta 0.0: p 5.43e-10; 7.9271(0.0504) vs 8.2397; unknown states 0; REPEAT p 0.0148 8.1409(0.0406) vs 8.2397
+[pass] L pore29 py_rf_mean beta 0.5: p 0.351; 5.4559(0.0467) vs 5.4123; unknown states 0
+[pass] L pore29 py_rf_mean beta 1.0: p 0.285; 3.6968(0.0259) vs 3.6692; unknown states 0
+[pass] L pore29 py_rf_mean beta 2.0: p 0.0181; 2.3536(0.0115) vs 2.3263; unknown states 0
+[pass] L pore29 py_rf_mean beta 4.0: p 0.44; 2.0180(0.0024) vs 2.0162; unknown states 0
+[pass] L pin29 open_plain beta 0.0: p 0.0995; chi2 12.0/7, spacing 4059 attempts (tau 812), samples 1500; unknown states 0
+[pass] L pin29 open_plain beta 0.5: p 0.566; chi2 3.9/5, spacing 3161 attempts (tau 632), samples 1500; unknown states 0
+[pass] L pin29 open_plain beta 1.0: p 0.0799; chi2 8.3/4, spacing 5399 attempts (tau 1080), samples 1500; unknown states 0
+[pass] L pin29 open_plain beta 2.0: p 0.285; chi2 2.5/2, spacing 28433 attempts (tau 5687), samples 1500; unknown states 0
+[pass] L pin29 open_plain beta 4.0: p 1; chi2 0.0/0, spacing 1448054 attempts (tau 289611), samples 1500; unknown states 0
+[pass] L pin29 open_heat_bath beta 0.0: p 0.00498; chi2 20.3/7, spacing 16239 attempts (tau 1624), samples 1500; unknown states 0
+[pass] L pin29 open_heat_bath beta 0.5: p 0.638; chi2 3.4/5, spacing 10421 attempts (tau 1042), samples 1500; unknown states 0
+[pass] L pin29 open_heat_bath beta 1.0: p 0.388; chi2 4.1/4, spacing 17017 attempts (tau 1702), samples 1500; unknown states 0
+[pass] L pin29 open_heat_bath beta 2.0: p 0.185; chi2 3.4/2, spacing 89365 attempts (tau 8936), samples 1500; unknown states 0
+[pass] L pin29 open_heat_bath beta 4.0: p 1; chi2 0.0/0, spacing 4532831 attempts (tau 453283), samples 1500; unknown states 0
+[pass] L pin29 open_rf beta 0.0: p 0.113; chi2 11.6/7, spacing 4059 attempts (tau 812), samples 1500; unknown states 0
+[pass] L pin29 open_rf beta 0.5: p 0.534; chi2 4.1/5, spacing 3161 attempts (tau 632), samples 1500; unknown states 0
+[pass] L pin29 open_rf beta 1.0: p 0.592; chi2 2.8/4, spacing 5399 attempts (tau 1080), samples 1500; unknown states 0
+[pass] L pin29 open_rf beta 2.0: p 0.693; chi2 0.7/2, spacing 28433 attempts (tau 5687), samples 1500; unknown states 0
+[pass] L pin29 open_rf beta 4.0: p 1; chi2 0.0/0, spacing 1448054 attempts (tau 289611), samples 1500; unknown states 0
+[pass] L pin29 py_metropolis beta 0.0: p 0.334; chi2 6.9/6, spacing 4059 attempts (tau 812), samples 400; unknown states 0
+[pass] L pin29 py_metropolis beta 0.5: p 0.355; chi2 5.5/5, spacing 3161 attempts (tau 632), samples 400; unknown states 0
+[pass] L pin29 py_metropolis beta 1.0: p 0.934; chi2 0.4/3, spacing 5399 attempts (tau 1080), samples 400; unknown states 0
+[pass] L pin29 py_metropolis beta 2.0: p 0.245; chi2 1.4/1, spacing 28433 attempts (tau 5687), samples 400; unknown states 0
+[pass] L pin29 py_metropolis beta 4.0: p 1; chi2 0.0/0, spacing 1448054 attempts (tau 289611), samples 60; unknown states 0
+[pass] L pin29 py_rf_geometric beta 0.0: p 0.742; chi2 3.5/6, spacing 4059 attempts (tau 812), samples 400; unknown states 0
+[pass] L pin29 py_rf_geometric beta 0.5: p 0.000181; chi2 24.4/5, spacing 3161 attempts (tau 632), samples 400; unknown states 0; REPEAT p 0.226 chi2 8.2/6, spacing 3161 attempts (tau 632), samples 1600
+[pass] L pin29 py_rf_geometric beta 1.0: p 0.253; chi2 4.1/3, spacing 5399 attempts (tau 1080), samples 400; unknown states 0
+[pass] L pin29 py_rf_geometric beta 2.0: p 0.94; chi2 0.0/1, spacing 28433 attempts (tau 5687), samples 400; unknown states 0
+[pass] L pin29 py_rf_geometric beta 4.0: p 1; chi2 0.0/0, spacing 1448054 attempts (tau 289611), samples 400; unknown states 0
+[pass] L pin29 py_rf_mean beta 0.0: p 0.321; 9.3510(0.1122) vs 9.2397; unknown states 0
+[pass] L pin29 py_rf_mean beta 0.5: p 0.417; 5.9753(0.0576) vs 6.0221; unknown states 0
+[pass] L pin29 py_rf_mean beta 1.0: p 0.65; 3.9749(0.0370) vs 3.9581; unknown states 0
+[pass] L pin29 py_rf_mean beta 2.0: p 0.0719; 2.3869(0.0302) vs 2.3325; unknown states 0
+[pass] L pin29 py_rf_mean beta 4.0: p 0.733; 2.0069(0.0015) vs 2.0064; unknown states 0
+G18 FAILED: 252 of 257 lines, 5 findings, 9817.0 s
+[pass] L cell11 py_rf_mean beta 0.0: p 0.297; 3.3907(0.0089) vs 3.4000; unknown states 0
+[pass] L cell11 py_rf_mean beta 0.5: p 0.941; 2.7058(0.0071) vs 2.7063; unknown states 0
+[pass] L cell11 py_rf_mean beta 1.0: p 0.48; 2.3010(0.0041) vs 2.3039; unknown states 0
+[pass] L cell11 py_rf_mean beta 2.0: p 0.92; 2.0453(0.0017) vs 2.0451; unknown states 0
+[pass] L cell11 py_rf_mean beta 4.0: p 0.755; 2.0008(0.0002) vs 2.0008; unknown states 0
+[pass] L cell29 py_rf_mean beta 0.0: p 0.371; 10.1002(0.0992) vs 10.1889; unknown states 0
+[pass] L cell29 py_rf_mean beta 0.5: p 0.0982; 6.4725(0.0536) vs 6.5612; unknown states 0
+[pass] L cell29 py_rf_mean beta 1.0: p 0.351; 4.2208(0.0299) vs 4.2487; unknown states 0
+[pass] L cell29 py_rf_mean beta 2.0: p 0.341; 2.3770(0.0114) vs 2.3878; unknown states 0
+[pass] L cell29 py_rf_mean beta 4.0: p 0.711; 2.0083(0.0022) vs 2.0075; unknown states 0
+[pass] L patch36 py_rf_mean beta 0.0: p 0.611; 6.8272(0.0616) vs 6.7959; unknown states 0
+[pass] L patch36 py_rf_mean beta 0.5: p 0.437; 4.7045(0.0534) vs 4.7460; unknown states 0
+[pass] L patch36 py_rf_mean beta 1.0: p 0.447; 3.1606(0.0310) vs 3.1842; unknown states 0
+[pass] L patch36 py_rf_mean beta 2.0: p 0.911; 1.2946(0.0195) vs 1.2968; unknown states 0
+[pass] L patch36 py_rf_mean beta 4.0: p 0.607; 0.1838(0.0027) vs 0.1824; unknown states 0
+[pass] L pore29 py_rf_mean beta 0.0: p 0.000103; 8.0433(0.0506) vs 8.2397; unknown states 0; REPEAT p 0.7 8.2553(0.0404) vs 8.2397
+[pass] L pore29 py_rf_mean beta 0.5: p 0.31; 5.4600(0.0470) vs 5.4123; unknown states 0
+[pass] L pore29 py_rf_mean beta 1.0: p 0.303; 3.6423(0.0261) vs 3.6692; unknown states 0
+[pass] L pore29 py_rf_mean beta 2.0: p 0.457; 2.3180(0.0112) vs 2.3263; unknown states 0
+[pass] L pore29 py_rf_mean beta 4.0: p 0.69; 2.0153(0.0022) vs 2.0162; unknown states 0
+[pass] L pin29 py_rf_mean beta 0.0: p 0.0444; 9.4646(0.1118) vs 9.2397; unknown states 0
+[pass] L pin29 py_rf_mean beta 0.5: p 0.404; 5.9735(0.0583) vs 6.0221; unknown states 0
+[pass] L pin29 py_rf_mean beta 1.0: p 0.228; 3.9130(0.0373) vs 3.9581; unknown states 0
+[pass] L pin29 py_rf_mean beta 2.0: p 0.442; 2.3557(0.0301) vs 2.3325; unknown states 0
+[pass] L pin29 py_rf_mean beta 4.0: p 0.829; 2.0061(0.0014) vs 2.0064; unknown states 0
+G18 after amendment 1: 257 of 257 lines

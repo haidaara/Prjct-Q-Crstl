@@ -1,0 +1,29 @@
+M7: exact tables of the 29-tile cell with and without an obstacle (scripts/m7/exact_small.py)
+
+clean 29-tile cell: 29 tiles, 29 vertices, start energy 2; 13888 states, energies {2: 32, 4: 356, 6: 1478, 8: 3038, 10: 3706, 12: 2916, 14: 1626, 16: 618, 18: 110, 20: 8}
+   lowest energy 2 (32 states in 2 group(s) joined by free flips: [16, 16]); ribbon bound 2; listing 24 s
+   ribbon ends, crossings and lean sums the same in every state checked: True
+   beta 2.0: slowest modes (sweeps, |correlation with energy|): 17.37 (0.0000), 2.43 (0.3764), 2.19 (0.0000), 2.13 (0.2733); tau_int of the energy 1.26 sweeps; mean energy 2.38784
+   beta 3.0: slowest modes (sweeps, |correlation with energy|): 124.60 (0.0000), 2.34 (0.4095), 2.23 (0.0000), 2.23 (0.2562); tau_int of the energy 1.29 sweeps; mean energy 2.05477
+   beta 4.0: slowest modes (sweeps, |correlation with energy|): 917.13 (0.0000), 2.31 (0.4404), 2.24 (0.0000), 2.24 (0.2123); tau_int of the energy 1.30 sweeps; mean energy 2.00746
+
+pore: one hexagon (3 tiles) removed: 26 tiles, 28 vertices, start energy 2; 6624 states, energies {2: 64, 3: 40, 4: 464, 5: 206, 6: 1224, 7: 376, 8: 1548, 9: 414, 10: 1138, 11: 304, 12: 534, 13: 174, 14: 108, 15: 26, 16: 4}
+   lowest energy 2 (64 states in 6 group(s) joined by free flips: [16, 16, 8, 8, 8, 8]); ribbon bound 2; listing 8 s
+   ribbon ends, crossings and lean sums the same in every state checked: True
+   beta 2.0: slowest modes (sweeps, |correlation with energy|): 211.64 (0.0000), 54.04 (0.0000), 41.17 (0.0069), 5.18 (0.0042); tau_int of the energy 1.29 sweeps; mean energy 2.32628
+   beta 3.0: slowest modes (sweeps, |correlation with energy|): 1428.21 (0.0000), 364.31 (0.0000), 287.13 (0.0334), 12.98 (0.0194); tau_int of the energy 1.50 sweeps; mean energy 2.06548
+   beta 4.0: slowest modes (sweeps, |correlation with energy|): 10285.78 (0.0000), 2650.64 (0.0000), 2100.82 (0.0388), 34.78 (0.0170); tau_int of the energy 4.14 sweeps; mean energy 2.01615
+
+pin: the same 3 tiles pinned: 29 tiles, 29 vertices, start energy 2; 5844 states, energies {2: 24, 4: 242, 6: 857, 8: 1509, 10: 1590, 12: 1067, 14: 472, 16: 81, 18: 2}
+   lowest energy 2 (24 states in 2 group(s) joined by free flips: [16, 8]); ribbon bound 2; listing 8 s
+   ribbon ends, crossings and lean sums the same in every state checked: True
+   beta 2.0: slowest modes (sweeps, |correlation with energy|): 48.84 (0.0139), 4.97 (0.0202), 4.88 (0.0031), 2.85 (0.0020); tau_int of the energy 1.56 sweeps; mean energy 2.35058
+   beta 3.0: slowest modes (sweeps, |correlation with energy|): 419.55 (0.0030), 5.23 (0.0026), 5.21 (0.0002), 2.71 (0.0000); tau_int of the energy 1.53 sweeps; mean energy 2.04962
+   beta 4.0: slowest modes (sweeps, |correlation with energy|): 3189.19 (0.0010), 5.27 (0.0004), 5.27 (0.0000), 2.69 (0.0000); tau_int of the energy 1.54 sweeps; mean energy 2.00676
+
+pore: the 7 tiles round one vertex removed: 22 tiles, 28 vertices, start energy 1; 202 states, energies {0: 1, 1: 4, 2: 9, 3: 20, 4: 31, 5: 38, 6: 39, 7: 20, 8: 19, 9: 10, 10: 9, 11: 2}
+   lowest energy 0 (1 states in 1 group(s) joined by free flips: [1]); ribbon bound 0; listing 0 s
+   ribbon ends, crossings and lean sums the same in every state checked: True
+   beta 2.0: slowest modes (sweeps, |correlation with energy|): 1.81 (0.0000), 1.78 (0.3832), 1.60 (0.4378), 1.29 (0.0000); tau_int of the energy 1.11 sweeps; mean energy 0.60603
+   beta 3.0: slowest modes (sweeps, |correlation with energy|): 1.72 (0.0000), 1.72 (0.2044), 1.44 (0.2416), 1.28 (0.0000); tau_int of the energy 0.99 sweeps; mean energy 0.20586
+   beta 4.0: slowest modes (sweeps, |correlation with energy|): 1.70 (0.0000), 1.70 (0.0828), 1.36 (0.1167), 1.30 (0.0000); tau_int of the energy 0.97 sweeps; mean energy 0.07403

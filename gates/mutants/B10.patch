@@ -1,0 +1,14 @@
+B10: an open edge costs 1
+
+--- a/src/energy/matching_rules.py
++++ b/src/energy/matching_rules.py
+@@ -223,7 +223,8 @@
+ 
+     def total(self, state):
+         """Energy of the state by a full recount over its shared edges."""
+-        return self.energy_of_counts(self.census(state)["counts"])
++        found = self.census(state)
++        return self.energy_of_counts(found["counts"]) + found["open_edges"]
+ 
+     # -- local change of a flip
+     def flip_cost(self, state, c):

@@ -1,0 +1,15 @@
+M5: second outcome for the points of the scan without a plateau (protocol Sec. 2.4)
+
+  1364 tiles, beta 3.5: readings 20 sweeps apart
+    first  (4000 readings): e = 0.005268(0.000020), plateau in 8 of 8; W2 = 0.83843(0.00003), plateau in 6 of 8; longest wave: power 842.5877(9.0930), plateau in 4 of 8, tau_int 46 sweeps, Q = 0.08
+    second (16000 readings): e = 0.005261(0.000010), plateau in 8 of 8; W2 = 0.83843(0.00001), plateau in 7 of 8; longest wave: power 855.5583(5.4785), plateau in 8 of 8, tau_int 88 sweeps, Q = 0.24
+  [PASS] longer chains: plateau and closed window for the longest wave in at least six of eight :: 8 of 8
+  [PASS] first and second outcome agree within 3 combined errors (energy, width, longest wave) :: z = +0.34, +0.02, -1.22
+
+  3571 tiles, beta 3.5: readings 32 sweeps apart
+    first  (4000 readings): e = 0.005016(0.000017), plateau in 7 of 8; W2 = 0.83944(0.00002), plateau in 6 of 8; longest wave: power 3581.6363(49.3134), plateau in 3 of 8, tau_int 141 sweeps, Q = 0.12
+    second (16000 readings): e = 0.005027(0.000007), plateau in 8 of 8; W2 = 0.83943(0.00001), plateau in 8 of 8; longest wave: power 3557.9992(22.1746), plateau in 7 of 8, tau_int 134 sweeps, Q = 0.84
+  [PASS] longer chains: plateau and closed window for the longest wave in at least six of eight :: 7 of 8
+  [PASS] first and second outcome agree within 3 combined errors (energy, width, longest wave) :: z = -0.59, +0.29, +0.44
+
+4 of 4 lines pass.

@@ -1,0 +1,17 @@
+B11: compiled kernel: the cost of a flip at an index-2 centre has the wrong sign
+
+--- a/src/sampler/fast/kernel.c
++++ b/src/sampler/fast/kernel.c
+@@ -134,9 +134,10 @@
+ 
+ /* Flip the hexagon and return the energy change (counted before and after on its twelve edges). */
+ static inline int flip_and_cost(int32_t *nb, int32_t *idx, int32_t *coord, int c, const Hexagon *h) {
+-    int before = local_energy(nb, idx, c, h->dir, h->a);
++    int two = idx[c] == 2, before = local_energy(nb, idx, c, h->dir, h->a);
+     do_flip(nb, idx, coord, c, h->dir, h->a, h->b);
+-    return local_energy(nb, idx, c, h->back, h->b) - before;
++    int delta = local_energy(nb, idx, c, h->back, h->b) - before;
++    return two ? -delta : delta;
+ }
+ 
+ static inline void undo_flip(int32_t *nb, int32_t *idx, int32_t *coord, int c, const Hexagon *h) {

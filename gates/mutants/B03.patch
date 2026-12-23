@@ -1,0 +1,13 @@
+B03: the index rule of the flip accepts 0..4
+
+--- a/src/lattice/state.py
++++ b/src/lattice/state.py
+@@ -297,7 +297,7 @@
+         if pinned[tiles[0]] or pinned[tiles[1]] or pinned[tiles[2]]:
+             return FlipStatus.PINNED, plan
+         allowed = self.index_range
+-        if allowed is not None and not allowed[0] <= sum(c_new) + self.index_offset <= allowed[1]:
++        if allowed is not None and not allowed[0] - 1 <= sum(c_new) + self.index_offset <= allowed[1]:
+             return FlipStatus.FORBIDDEN, plan
+         if self.rule is not None and not self.rule(self, c, c_new, plan[0]):
+             return FlipStatus.FORBIDDEN, plan
