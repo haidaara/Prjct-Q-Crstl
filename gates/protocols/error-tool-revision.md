@@ -260,3 +260,67 @@ Limits, stated and not failures: at the edge of the rare regime (14 to 30% of gr
 the two-error coverage is 0.94; rule U5 is 4,000 tau_E per chain for the specific heat, and
 its pulls still lean there (mean pull -0.13 to -0.18 on the patch at beta 2); the mean index
 on the clean cells passes only by its flags.
+
+## 12. ChatGPT's review R4, weighed (23 December, 14:20 UTC)
+
+R4 is in `/mnt/project-files/chatgpt-review/gates-dec22/R4_error_tool.md`. Its verdict: sound
+with fixes; the tool and G24b's pass stand; the requote is not closed before its replay is
+redone. The ChatGPT thread confirmed seven of its claims in our code. My decisions:
+
+Accepted, with work for the runner (R4-1 to R4-4):
+- R4-1. The replay of M5's exit lines and fits in the requote went through
+  `scripts/m5/analysis.combine`, which keeps the old weighted internal error (never larger than
+  E6's). The point table is right; the verdict table and the fit table are remade through E6,
+  with an assertion that both paths hold the same errors. Until then the chi-squares quoted in
+  the M5 amendment are those of the old combination. Class: S1 candidate for those fit
+  statistics only; no verdict is expected to move (ChatGPT rebuilt 21 of 33, none changed).
+- R4-2. Three holes of the tool: the frozen branch of `analysis.combine` (eight constant
+  chains: trusted, error 0, Q 1); a specific heat with jackknife error 0 returned without a
+  flag; the specific heat took only the ENERGY's flags, though its slow quantity is
+  Y = (E - mean)^2. Changes E9 to E11: frozen means not trusted in that wrapper; a zero
+  jackknife error is "frozen"; the group rule for c applies the skewness statistic to Y with
+  the same limit. Class S2 (silent misuse; no published number has a frozen chain).
+- R4-3. G24b never read `certified`. Added line Z (certified equals "no flags" on every
+  group, with one deliberately short group) and line K (pull and coverage of the certified
+  groups alone, per condition): R4's point that publishing only what passes a diagnostic
+  brings the selection bias back at the level of groups is right in principle
+  (E[X | A] - E[X] = Cov(X, A) / P(A)) and G24b had not measured it.
+- R4-4. Rule U3 was too crude. L* = 800 belongs to an error taken from ONE chain. For a group
+  of independent chains judged by its scatter no least length follows; what is needed is that
+  the starts are forgotten (burn-in) or are themselves equilibrium draws, and that slow
+  coordinates such as the position x are spread over the starts. M7 and its clean cell are
+  the case in point. The burn-in rule is set from an exact table (G24c: bias of a chain mean
+  against burn-in and length on pin29, pore29 and the clean 29-tile cell).
+
+Rules of use as amended:
+- U3 (replaces the first sentence): a single-chain error is certified only on a chain of L*
+  slowest times. A group error from the scatter of at least 8 independent chains is certified
+  when the burn-in passes the G24c rule and the starts are checked against each other (hot
+  against ideal; for a quantity tied to a place, starts at different positions). The fallback
+  "longest measured integrated time" is a lower limit of the slowest time, not a measurement
+  of it (R4: for a slow part of 2% at 300, 800 integrated times are 24 slow times).
+- U4 (added): a scan is published whole, failed and flagged points included. A point rerun
+  after a failed diagnostic uses fresh seeds and a length fixed beforehand, and both results
+  are kept.
+- Intervals (replaces "its error has R - 1 degrees of freedom"): the half-width for a
+  coverage q is max(t(R - 1, q) x scatter error, z(q) x internal error). Coverage by R4's
+  quadrature, confirmed: 0.735 and 0.976 with right own errors, 0.691 and 0.959 with own
+  errors 30% small. Student's law on the maximum, as stage 4 uses it for its z lines,
+  over-covers a little (0.753, 0.989): safe for a gate.
+- The limit 0.25 on the skewness of the mean is an empirical warning (R4: it is 16 equal
+  excursions, or 72 with exponential lengths); it certifies nothing. From M8 on a low-
+  temperature point also records its number of excursions above the lowest level.
+
+Corrections to this text:
+- Section 1: the first round has 40 pairs of condition and length, 25 failing, not "25 of 34".
+- Section 2, item on the specific heat: "G24's lines B and C could not pass" is wrong; ideal
+  Student pulls with 31 degrees of freedom pass both lines 63% of the time. The lines were
+  mis-specified, not impossible.
+- Section 11: "the mean index on clean cells passes only by flags" is too broad: 10 of its 14
+  rows pass directly. And line A3 shows no DETECTED bias at its precision, not "no bias".
+- The new mean-index chains of the requote start from the ideal tiling and its half turn in
+  equal numbers, so their agreement with 2.5 tests the error bar, not equilibration.
+
+Not taken: Johnson's skewness correction (R4 itself finds it insufficient); a stored tool
+version in every group record (noted for M8). The tail step stays (R4 proves it can only raise
+the error).
