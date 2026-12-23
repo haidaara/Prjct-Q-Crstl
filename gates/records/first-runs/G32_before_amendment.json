@@ -1,0 +1,515 @@
+{
+ "gate": "G32",
+ "title": "Low-temperature law with a counted coefficient",
+ "commit": "76c7f1d66564bc1dd0f49811b004e78124f320ef",
+ "passed": true,
+ "lines_passed": 25,
+ "lines": [
+  {
+   "name": "0 29 tiles: the counts by flips equal the counts without flips",
+   "passed": true,
+   "detail": "by flips (32, 356, 1478), without (32, 356, 1478); 10.1 s, complete True; first-level states reached only through energy 6: 0 (0.00%)"
+  },
+  {
+   "name": "0 76 tiles: the counts by flips equal the counts without flips",
+   "passed": true,
+   "detail": "by flips (98, 5754, 149072), without (98, 5754, 149136); 103.9 s, complete True; first-level states reached only through energy 6: 16 (0.28%)"
+  },
+  {
+   "name": "0 199 tiles: the counts by flips equal the counts without flips",
+   "passed": true,
+   "detail": "by flips (288, 69812, 7933312), without (288, 69812, 7936896); 4101.8 s, complete True; first-level states reached only through energy 6: 224 (0.32%)"
+  },
+  {
+   "name": "A 29 tiles, beta 4.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 22.2088 +- 0.0579, law 22.2290; z -0.35; 31/32 chains trusted"
+  },
+  {
+   "name": "C 29 tiles, beta 4.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9962795 +- 9.6e-06, law 0.9962767 (next term 0.0e+00); z +0.29; 32/32 chains trusted"
+  },
+  {
+   "name": "A 29 tiles, beta 4.5: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 22.4519 +- 0.1181, law 22.2423; z +1.77; 31/32 chains trusted"
+  },
+  {
+   "name": "C 29 tiles, beta 4.5: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9986153 +- 7.3e-06, law 0.9986282 (next term 0.0e+00); z -1.78; 31/32 chains trusted"
+  },
+  {
+   "name": "A 29 tiles, beta 5.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 22.6170 +- 0.2015, law 22.2472; z +1.84; 31/32 chains trusted"
+  },
+  {
+   "name": "C 29 tiles, beta 5.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9994866 +- 4.6e-06, law 0.9994951 (next term 0.0e+00); z -1.85; 31/32 chains trusted"
+  },
+  {
+   "name": "A 29 tiles, beta 5.5: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 22.2085 +- 0.2601, law 22.2490; z -0.16; 30/32 chains trusted"
+  },
+  {
+   "name": "C 29 tiles, beta 5.5: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9998146 +- 2.2e-06, law 0.9998142 (next term 0.0e+00); z +0.16; 30/32 chains trusted"
+  },
+  {
+   "name": "A 29 tiles, beta 6.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 22.0308 +- 0.6191, law 22.2496; z -0.35; 32/32 chains trusted"
+  },
+  {
+   "name": "C 29 tiles, beta 6.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9999323 +- 1.9e-06, law 0.9999316 (next term 0.0e+00); z +0.35; 32/32 chains trusted"
+  },
+  {
+   "name": "B 76 tiles, beta 5.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 123.7297 +- 5.3554, law 117.3918; z +1.18; 31/32 chains trusted"
+  },
+  {
+   "name": "C 76 tiles, beta 5.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9971948 +- 1.2e-04, law 0.9973383 (next term 8.4e-09); z -1.18; 31/32 chains trusted"
+  },
+  {
+   "name": "B 76 tiles, beta 5.5: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 116.5812 +- 0.8448, law 117.4150; z -0.99; 32/32 chains trusted"
+  },
+  {
+   "name": "C 76 tiles, beta 5.5: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9990270 +- 7.1e-06, law 0.9990199 (next term 4.2e-10); z +1.00; 32/32 chains trusted"
+  },
+  {
+   "name": "B 76 tiles, beta 6.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 117.7985 +- 1.2973, law 117.4236; z +0.29; 32/32 chains trusted"
+  },
+  {
+   "name": "C 76 tiles, beta 6.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9996382 +- 4.0e-06, law 0.9996393 (next term 2.1e-11); z -0.28; 32/32 chains trusted"
+  },
+  {
+   "name": "B 199 tiles, beta 5.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 482.2627 +- 0.9818, law 484.4726; z -2.25; 32/32 chains trusted"
+  },
+  {
+   "name": "C 199 tiles, beta 5.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9891103 +- 2.3e-05, law 0.9890592 (next term 6.2e-07); z +2.27; 32/32 chains trusted"
+  },
+  {
+   "name": "B 199 tiles, beta 5.5: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 484.2081 +- 1.6158, law 484.6831; z -0.29; 30/32 chains trusted"
+  },
+  {
+   "name": "C 199 tiles, beta 5.5: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9959639 +- 1.3e-05, law 0.9959602 (next term 3.1e-08); z +0.28; 30/32 chains trusted"
+  },
+  {
+   "name": "B 199 tiles, beta 6.0: (<E> - E0) / x",
+   "passed": true,
+   "detail": "measured 480.8078 +- 3.7119, law 484.7605; z -1.06; 32/32 chains trusted"
+  },
+  {
+   "name": "C 199 tiles, beta 6.0: share of time in the lowest level",
+   "passed": true,
+   "detail": "measured 0.9985239 +- 1.1e-05, law 0.9985118 (next term 1.5e-09); z +1.06; 32/32 chains trusted"
+  }
+ ],
+ "findings": [],
+ "seconds": 31290.2,
+ "counts": {
+  "29 up to 6": {
+   "levels": {
+    "2": 32,
+    "4": 356,
+    "6": 1478
+   },
+   "from_each_start": [
+    1866,
+    0
+   ],
+   "complete": true,
+   "seconds": 10.1
+  },
+  "76 up to 4": {
+   "levels": {
+    "2": 98,
+    "4": 5738
+   },
+   "from_each_start": [
+    5836,
+    0
+   ],
+   "complete": true,
+   "seconds": 11.6
+  },
+  "29 up to 4": {
+   "levels": {
+    "2": 32,
+    "4": 356
+   },
+   "from_each_start": [
+    388,
+    0
+   ],
+   "complete": true,
+   "seconds": 6.1
+  },
+  "199 up to 4": {
+   "levels": {
+    "2": 288,
+    "4": 69588
+   },
+   "from_each_start": [
+    69876,
+    0
+   ],
+   "complete": true,
+   "seconds": 75.5
+  },
+  "76 up to 6": {
+   "levels": {
+    "2": 98,
+    "4": 5754,
+    "6": 149072
+   },
+   "from_each_start": [
+    154924,
+    0
+   ],
+   "complete": true,
+   "seconds": 103.9
+  },
+  "199 up to 6": {
+   "levels": {
+    "2": 288,
+    "4": 69812,
+    "6": 7933312
+   },
+   "from_each_start": [
+    8003412,
+    0
+   ],
+   "complete": true,
+   "seconds": 4101.8
+  }
+ },
+ "table": {
+  "29 4.0": {
+   "first": {
+    "E": [
+     0.007450222969055176,
+     1.941308170577621e-05,
+     31
+    ],
+    "p0": [
+     0.9962795078754425,
+     9.58361321228952e-06,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    22.22896625351995,
+    0.996276691793927,
+    0.0
+   ]
+  },
+  "29 4.5": {
+   "first": {
+    "E": [
+     0.0027707815170288086,
+     1.4578463009860612e-05,
+     31
+    ],
+    "p0": [
+     0.9986152946949005,
+     7.260503268217083e-06,
+     31
+    ]
+   },
+   "repeat": null,
+   "law": [
+    22.242255837636556,
+    0.9986282466085326,
+    0.0
+   ]
+  },
+  "29 5.0": {
+   "first": {
+    "E": [
+     0.0010268092155456543,
+     9.149170489442828e-06,
+     31
+    ],
+    "p0": [
+     0.9994866251945496,
+     4.5853606804129e-06,
+     31
+    ]
+   },
+   "repeat": null,
+   "law": [
+    22.2471502310598,
+    0.999495085640273,
+    0.0
+   ]
+  },
+  "29 5.5": {
+   "first": {
+    "E": [
+     0.00037091970443725586,
+     4.34333579445908e-06,
+     30
+    ],
+    "p0": [
+     0.9998145699501038,
+     2.169113540382223e-06,
+     30
+    ]
+   },
+   "repeat": null,
+   "law": [
+    22.248951513400073,
+    0.9998142152168099,
+    0.0
+   ]
+  },
+  "29 6.0": {
+   "first": {
+    "E": [
+     0.0001353621482849121,
+     3.8036104329630083e-06,
+     32
+    ],
+    "p0": [
+     0.9999323189258575,
+     1.9018052164815042e-06,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    22.249614267743183,
+    0.9999316485661446,
+    0.0
+   ]
+  },
+  "76 4.0": {
+   "first": {
+    "E": [
+     0.03924340009689331,
+     6.713644700819202e-05,
+     32
+    ],
+    "p0": [
+     0.9805440008640289,
+     3.3750319937211625e-05,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    117.15679193056175,
+    0.9805194026547249,
+    3.3716789816113995e-06
+   ]
+  },
+  "76 4.5": {
+   "first": {
+    "E": [
+     0.014444828033447266,
+     3.9192080796245156e-05,
+     31
+    ],
+    "p0": [
+     0.9928005933761597,
+     1.9280439068901257e-05,
+     31
+    ]
+   },
+   "repeat": null,
+   "law": [
+    117.32858933872178,
+    0.9927833728078866,
+    1.6786601197197662e-07
+   ]
+  },
+  "76 5.0": {
+   "first": {
+    "E": [
+     0.005617320537567139,
+     0.00024313308352330452,
+     31
+    ],
+    "p0": [
+     0.997194766998291,
+     0.00012125262908300777,
+     31
+    ]
+   },
+   "repeat": null,
+   "law": [
+    117.39179007323038,
+    0.9973383435649863,
+    8.357556614689467e-09
+   ]
+  },
+  "76 5.5": {
+   "first": {
+    "E": [
+     0.0019471049308776855,
+     1.4109481104146129e-05,
+     32
+    ],
+    "p0": [
+     0.9990269839763641,
+     7.060083106450545e-06,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    117.41504032412304,
+    0.9990199087711359,
+    4.160982425638379e-10
+   ]
+  },
+  "76 6.0": {
+   "first": {
+    "E": [
+     0.0007237792015075684,
+     7.971187222156981e-06,
+     32
+    ],
+    "p0": [
+     0.9996381998062134,
+     3.9795541890294765e-06,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    117.42359361342852,
+    0.9996393196724446,
+    2.0716311650273838e-11
+   ]
+  },
+  "199 4.0": {
+   "first": {
+    "E": [
+     0.16184461116790771,
+     0.0001846289123967675,
+     32
+    ],
+    "p0": [
+     0.9220994114875793,
+     8.284707755797346e-05,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    482.3454992609836,
+    0.9221544918466537,
+    0.00025207633349343
+   ]
+  },
+  "199 4.5": {
+   "first": {
+    "E": [
+     0.059680163860321045,
+     0.0001030080008802211,
+     30
+    ],
+    "p0": [
+     0.970571905374527,
+     5.042225862981218e-05,
+     31
+    ]
+   },
+   "repeat": null,
+   "law": [
+    483.90055142065813,
+    0.9705586773626492,
+    1.2550141649557869e-05
+   ]
+  },
+  "199 5.0": {
+   "first": {
+    "E": [
+     0.02189469337463379,
+     4.457456704500866e-05,
+     32
+    ],
+    "p0": [
+     0.9891102910041809,
+     2.2509209917693255e-05,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    484.47262314015165,
+    0.9890591795903124,
+    6.248347603329144e-07
+   ]
+  },
+  "199 5.5": {
+   "first": {
+    "E": [
+     0.008087098598480225,
+     2.6986010486637192e-05,
+     30
+    ],
+    "p0": [
+     0.9959639012813568,
+     1.325226498654347e-05,
+     30
+    ]
+   },
+   "repeat": null,
+   "law": [
+    484.6830765646289,
+    0.9959601638785941,
+    3.1108690931312684e-08
+   ]
+  },
+  "199 6.0": {
+   "first": {
+    "E": [
+     0.0029541850090026855,
+     2.280698194178412e-05,
+     32
+    ],
+    "p0": [
+     0.9985239207744598,
+     1.1442548250933049e-05,
+     32
+    ]
+   },
+   "repeat": null,
+   "law": [
+    484.7604980528182,
+    0.9985118039796019,
+    1.5488105222320137e-09
+   ]
+  }
+ }
+}

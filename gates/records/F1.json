@@ -1,0 +1,81 @@
+{
+ "gate": "F1",
+ "title": "Ribbon order: the label of the flip groups on supercells of the 11-tile cell",
+ "commit": "c906f627e194a9caabcee4abec0de53912f08431",
+ "passed": true,
+ "lines_passed": 14,
+ "lines": [
+  {
+   "name": "O s2u: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "418 tilings, ribbons of families 3, 5: [1, 1]; group of 418 (lowest energy 4, levels {'4': 32, '6': 132, '8': 164, '10': 72, '12': 16, '14': 2}, word AB, read on 418 states)"
+  },
+  {
+   "name": "N s2u: number of flip groups as predicted (1)",
+   "passed": true,
+   "detail": "1 groups"
+  },
+  {
+   "name": "O su2v: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "418 tilings, ribbons of families 3, 5: [1, 1]; group of 418 (lowest energy 4, levels {'4': 32, '6': 132, '8': 164, '10': 72, '12': 16, '14': 2}, word ABAB, read on 418 states)"
+  },
+  {
+   "name": "N su2v: number of flip groups as predicted (1)",
+   "passed": true,
+   "detail": "1 groups"
+  },
+  {
+   "name": "O suv: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "514 tilings, ribbons of families 3, 5: [2, 2]; group of 342 (lowest energy 4, levels {'4': 20, '6': 104, '8': 150, '10': 58, '12': 10}, word ABAB, read on 342 states); group of 172 (lowest energy 8, levels {'8': 16, '10': 48, '12': 93, '14': 12, '16': 3}, word AABB, read on 172 states)"
+  },
+  {
+   "name": "N suv: number of flip groups as predicted (<= 2)",
+   "passed": true,
+   "detail": "2 groups"
+  },
+  {
+   "name": "O s3u: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "12536 tilings, ribbons of families 3, 5: [1, 1]; group of 12536 (lowest energy 6, levels {'6': 144, '8': 1368, '10': 3528, '12': 4044, '14': 2426, '16': 846, '18': 170, '20': 10}, word AB, read on 12536 states)"
+  },
+  {
+   "name": "N s3u: number of flip groups as predicted (1)",
+   "passed": true,
+   "detail": "1 groups"
+  },
+  {
+   "name": "O su3v: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "12536 tilings, ribbons of families 3, 5: [1, 1]; group of 12536 (lowest energy 6, levels {'6': 144, '8': 1368, '10': 3528, '12': 4044, '14': 2426, '16': 846, '18': 170, '20': 10}, word ABABAB, read on 12536 states)"
+  },
+  {
+   "name": "N su3v: number of flip groups as predicted (1)",
+   "passed": true,
+   "detail": "1 groups"
+  },
+  {
+   "name": "O sd3: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "21432 tilings, ribbons of families 3, 5: [3, 3]; group of 8728 (lowest energy 6, levels {'6': 48, '8': 672, '10': 2408, '12': 3074, '14': 1842, '16': 580, '18': 98, '20': 6}, word ABABAB, read on 8728 states); group of 6160 (lowest energy 10, levels {'10': 64, '12': 528, '14': 2056, '16': 2207, '18': 1084, '20': 184, '22': 34, '24': 3}, word AABABB, read on 6160 states); group of 6160 (lowest energy 10, levels {'10': 64, '12': 528, '14': 2056, '16': 2207, '18': 1084, '20': 184, '22': 34, '24': 3}, word AABBAB, read on 6160 states); group of 384 (lowest energy 16, levels {'16': 48, '18': 146, '20': 128, '22': 58, '24': 4}, word AAABBB, read on 384 states)"
+  },
+  {
+   "name": "N sd3: number of flip groups as predicted (<= 4)",
+   "passed": true,
+   "detail": "4 groups"
+  },
+  {
+   "name": "O sm3: one order word per flip group, different between groups",
+   "passed": true,
+   "detail": "7240 tilings, ribbons of families 3, 5: [1, 1]; group of 7240 (lowest energy 6, levels {'6': 48, '8': 608, '10': 2004, '12': 2478, '14': 1450, '16': 522, '18': 118, '20': 12}, word ABABAB, read on 7240 states)"
+  },
+  {
+   "name": "N sm3: number of flip groups as predicted (1)",
+   "passed": true,
+   "detail": "1 groups"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}

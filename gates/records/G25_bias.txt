@@ -1,0 +1,98 @@
+blocking, tau 20: truth 0; mean / truth nan, median / truth nan; bias +0.003 of its scatter (z +0.1); error against estimate: correlation +0.12; sets 630
+blocking, tau 4: truth 0; mean / truth nan, median / truth nan; bias -0.029 of its scatter (z -0.9); error against estimate: correlation +0.07; sets 966
+m2 K: truth 0.74; mean / truth 0.9997, median / truth 0.9997; bias -0.051 of its scatter (z -1.6); error against estimate: correlation +0.00; sets 1000
+m2 K of one wave: truth 0.74; mean / truth 1.0004, median / truth 1.0006; bias +0.031 of its scatter (z +1.0); error against estimate: correlation +0.15; sets 1000
+m2 slope: truth 0.21507; mean / truth 1.0003, median / truth 1.0003; bias +0.057 of its scatter (z +1.8); error against estimate: correlation +0.03; sets 1000
+m5 K at beta 0: truth 0.72343; mean / truth 0.9999, median / truth 0.9999; bias -0.035 of its scatter (z -1.1); error against estimate: correlation +1.00; sets 1000
+m5 K thermal beta 2.0: truth 11.902; mean / truth 1.0000, median / truth 0.9994; bias -0.003 of its scatter (z -0.1); error against estimate: correlation +1.00; sets 1000
+m5 K thermal beta 3.0: truth 72.214; mean / truth 1.0001, median / truth 0.9999; bias +0.016 of its scatter (z +0.5); error against estimate: correlation +1.00; sets 1000
+m5 K thermal beta 3.5: truth 199.59; mean / truth 1.0005, median / truth 1.0008; bias +0.021 of its scatter (z +0.7); error against estimate: correlation +1.00; sets 1000
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+m5 common slope: truth -1.3999; mean / truth 0.9998, median / truth 0.9998; bias +0.010 of its scatter (z +0.3); error against estimate: correlation +nan; sets 1000
+m5 e(inf) beta 0.0: truth 0.3841; mean / truth 1.0000, median / truth 1.0000; bias +0.054 of its scatter (z +1.7); error against estimate: correlation +nan; sets 1000
+m5 e(inf) beta 0.25: truth 0.31731; mean / truth 1.0000, median / truth 1.0000; bias -0.007 of its scatter (z -0.2); error against estimate: correlation +0.00; sets 1000
+m5 e(inf) beta 0.5: truth 0.25723; mean / truth 1.0000, median / truth 1.0000; bias +0.054 of its scatter (z +1.7); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 0.75: truth 0.20468; mean / truth 1.0000, median / truth 1.0000; bias -0.008 of its scatter (z -0.3); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 1.0: truth 0.15999; mean / truth 1.0000, median / truth 1.0000; bias +0.006 of its scatter (z +0.2); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 1.25: truth 0.12317; mean / truth 1.0000, median / truth 1.0000; bias +0.015 of its scatter (z +0.5); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 1.5: truth 0.093311; mean / truth 1.0000, median / truth 1.0000; bias +0.014 of its scatter (z +0.5); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 1.75: truth 0.069085; mean / truth 1.0000, median / truth 1.0000; bias -0.084 of its scatter (z -2.6); error against estimate: correlation +nan; sets 1000
+m5 e(inf) beta 2.0: truth 0.049991; mean / truth 1.0000, median / truth 1.0000; bias -0.003 of its scatter (z -0.1); error against estimate: correlation +0.00; sets 1000
+m5 e(inf) beta 2.25: truth 0.035442; mean / truth 1.0000, median / truth 1.0000; bias -0.019 of its scatter (z -0.6); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 2.5: truth 0.024692; mean / truth 1.0000, median / truth 1.0000; bias -0.021 of its scatter (z -0.7); error against estimate: correlation +nan; sets 1000
+m5 e(inf) beta 3.0: truth 0.011493; mean / truth 1.0000, median / truth 1.0000; bias -0.024 of its scatter (z -0.8); error against estimate: correlation -0.00; sets 1000
+m5 e(inf) beta 3.5: truth 0.0051289; mean / truth 1.0000, median / truth 0.9999; bias +0.004 of its scatter (z +0.1); error against estimate: correlation +0.00; sets 1000
+m5 e(inf) beta 4.0: truth 0.0022206; mean / truth 1.0003, median / truth 1.0002; bias +0.057 of its scatter (z +1.8); error against estimate: correlation +0.00; sets 1000
+m5 entropy: truth 0.39306; mean / truth 1.0000, median / truth 1.0000; bias -0.001 of its scatter (z -0.0); error against estimate: correlation -0.00; sets 1000
+m5 entropy 29: truth 0.20943; mean / truth 1.0000, median / truth 1.0000; bias +0.031 of its scatter (z +1.0); error against estimate: correlation +0.00; sets 1000
+m5 inner rings: truth 0.161; mean / truth 1.0001, median / truth 1.0000; bias +0.040 of its scatter (z +1.3); error against estimate: correlation +nan; sets 1000
+m5 point K of a wave: truth 10.01; mean / truth 1.0005, median / truth 1.0000; bias +0.048 of its scatter (z +1.5); error against estimate: correlation +0.00; sets 1000
+m5 point W2: truth 0.877; mean / truth 1.0000, median / truth 1.0000; bias +0.057 of its scatter (z +1.8); error against estimate: correlation +0.04; sets 1000
+m5 point c: truth 0.26485; mean / truth 0.9998, median / truth 0.9996; bias -0.023 of its scatter (z -0.7); error against estimate: correlation +0.11; sets 1000
+m5 point e: truth 0.047235; mean / truth 1.0000, median / truth 0.9999; bias -0.027 of its scatter (z -0.8); error against estimate: correlation +0.01; sets 999
+m5 point index: truth 2.5; mean / truth 1.0000, median / truth 1.0000; bias -0.036 of its scatter (z -1.1); error against estimate: correlation -0.03; sets 948
+m5 slope W0 beta 0.0: truth 0.22; mean / truth 1.0000, median / truth 1.0000; bias +0.013 of its scatter (z +0.4); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 beta 0.25: truth 0.279; mean / truth 1.0000, median / truth 1.0000; bias +0.017 of its scatter (z +0.5); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 beta 0.5: truth 0.33; mean / truth 0.9999, median / truth 0.9999; bias -0.038 of its scatter (z -1.2); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 beta 0.75: truth 0.4; mean / truth 1.0000, median / truth 1.0000; bias -0.005 of its scatter (z -0.2); error against estimate: correlation +nan; sets 1000
+m5 slope W0 beta 1.0: truth 0.476; mean / truth 1.0000, median / truth 1.0000; bias -0.018 of its scatter (z -0.6); error against estimate: correlation +nan; sets 1000
+m5 slope W0 beta 1.25: truth 0.562; mean / truth 1.0001, median / truth 1.0001; bias +0.045 of its scatter (z +1.4); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 beta 1.5: truth 0.647; mean / truth 1.0001, median / truth 1.0000; bias +0.023 of its scatter (z +0.7); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 beta 1.75: truth 0.737; mean / truth 0.9998, median / truth 0.9998; bias -0.056 of its scatter (z -1.8); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 beta 2.0: truth 0.802; mean / truth 0.9999, median / truth 0.9999; bias -0.023 of its scatter (z -0.7); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 beta 2.25: truth 0.93; mean / truth 1.0000, median / truth 1.0000; bias +0.014 of its scatter (z +0.4); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 beta 2.5: truth 1.002; mean / truth 0.9998, median / truth 0.9998; bias -0.036 of its scatter (z -1.2); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 beta 3.0: truth 1.1; mean / truth 0.9999, median / truth 1.0000; bias -0.022 of its scatter (z -0.7); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 beta 3.5: truth 1.1; mean / truth 1.0006, median / truth 1.0005; bias +0.046 of its scatter (z +1.5); error against estimate: correlation +nan; sets 1000
+m5 slope W0 three largest beta 2.5: truth 1.002; mean / truth 0.9997, median / truth 0.9996; bias -0.044 of its scatter (z -1.4); error against estimate: correlation +0.00; sets 1000
+m5 slope W0 three largest beta 3.0: truth 1.1; mean / truth 0.9997, median / truth 0.9996; bias -0.024 of its scatter (z -0.8); error against estimate: correlation -0.00; sets 1000
+m5 slope W0 three largest beta 3.5: truth 1.1; mean / truth 1.0011, median / truth 1.0009; bias +0.043 of its scatter (z +1.4); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 0.0: truth 0.22; mean / truth 1.0001, median / truth 1.0001; bias +0.037 of its scatter (z +1.2); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 0.25: truth 0.16922; mean / truth 1.0000, median / truth 1.0000; bias -0.004 of its scatter (z -0.1); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 0.5: truth 0.1214; mean / truth 1.0000, median / truth 1.0000; bias +0.015 of its scatter (z +0.5); error against estimate: correlation +nan; sets 1000
+m5 slope ideal beta 0.75: truth 0.089252; mean / truth 1.0001, median / truth 1.0000; bias +0.021 of its scatter (z +0.7); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 1.0: truth 0.06442; mean / truth 1.0001, median / truth 1.0001; bias +0.025 of its scatter (z +0.8); error against estimate: correlation +nan; sets 1000
+m5 slope ideal beta 1.25: truth 0.046132; mean / truth 1.0000, median / truth 1.0000; bias +0.008 of its scatter (z +0.2); error against estimate: correlation -0.00; sets 1000
+m5 slope ideal beta 1.5: truth 0.032212; mean / truth 0.9999, median / truth 1.0000; bias -0.025 of its scatter (z -0.8); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 1.75: truth 0.022255; mean / truth 1.0001, median / truth 1.0001; bias +0.035 of its scatter (z +1.1); error against estimate: correlation -0.00; sets 1000
+m5 slope ideal beta 2.0: truth 0.014689; mean / truth 1.0001, median / truth 1.0001; bias +0.038 of its scatter (z +1.2); error against estimate: correlation +nan; sets 1000
+m5 slope ideal beta 2.25: truth 0.010331; mean / truth 0.9998, median / truth 0.9999; bias -0.046 of its scatter (z -1.5); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 2.5: truth 0.0067514; mean / truth 1.0000, median / truth 1.0000; bias -0.002 of its scatter (z -0.1); error against estimate: correlation -0.00; sets 1000
+m5 slope ideal beta 3.0: truth 0.0027266; mean / truth 1.0002, median / truth 1.0002; bias +0.025 of its scatter (z +0.8); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 3.5: truth 0.0010031; mean / truth 1.0002, median / truth 1.0001; bias +0.014 of its scatter (z +0.4); error against estimate: correlation +0.00; sets 1000
+m5 slope ideal beta 4.0: truth -0.00090409; mean / truth 0.9997, median / truth 0.9999; bias +0.022 of its scatter (z +0.7); error against estimate: correlation +0.00; sets 1000
+m5 three cells: truth 0.15999; mean / truth 1.0000, median / truth 1.0000; bias +0.005 of its scatter (z +0.2); error against estimate: correlation -0.00; sets 1000
+m5 zero strain: truth 0.16; mean / truth 1.0000, median / truth 1.0000; bias +0.010 of its scatter (z +0.3); error against estimate: correlation -0.00; sets 1000
+m6 exponent of moves: truth 1.6057; mean / truth 1.0001, median / truth 1.0002; bias +0.032 of its scatter (z +1.0); error against estimate: correlation +0.06; sets 1000
+m6 exponent of sweeps: truth 1.0816; mean / truth 1.0001, median / truth 0.9998; bias +0.006 of its scatter (z +0.2); error against estimate: correlation -0.12; sets 1000
+m6 odd time beta 3.0: truth 102.37; mean / truth 1.0087, median / truth 1.0051; bias +0.180 of its scatter (z +5.7); error against estimate: correlation +0.34; sets 1000
+m6 odd time beta 3.5: truth 254.04; mean / truth 1.0080, median / truth 1.0068; bias +0.167 of its scatter (z +5.3); error against estimate: correlation +0.27; sets 1000
+m6 odd time beta 4.0: truth 663.08; mean / truth 1.0145, median / truth 1.0116; bias +0.277 of its scatter (z +8.8); error against estimate: correlation +0.35; sets 1000
+m6 slope of ln(odd time): truth 1.8692; mean / truth 0.9992, median / truth 0.9993; bias -0.019 of its scatter (z -0.6); error against estimate: correlation -0.04; sets 1000
+m6 trap time 199 tiles beta 4.0: truth 502; mean / truth 0.9958, median / truth 0.9860; bias -0.024 of its scatter (z -0.8); error against estimate: correlation +1.00; sets 1000
+m6 trap time 199 tiles beta 5.0: truth 4297; mean / truth 1.0775, median / truth 1.0006; bias +0.217 of its scatter (z +6.9); error against estimate: correlation +0.99; sets 1000
+m6 trap time 76 tiles beta 4.0: truth 891; mean / truth 1.0699, median / truth 1.0109; bias +0.212 of its scatter (z +6.7); error against estimate: correlation +0.99; sets 1000
+m7 like for like pin_m beta 2.0: truth 0.52998; mean / truth 1.0000, median / truth 0.9998; bias +0.003 of its scatter (z +0.1); error against estimate: correlation +0.06; sets 1000
+m7 like for like pin_m beta 3.0: truth 0.50214; mean / truth 0.9996, median / truth 0.9997; bias -0.013 of its scatter (z -0.4); error against estimate: correlation +0.24; sets 1000
+m7 like for like pin_m beta 4.0: truth 0.40538; mean / truth 0.9985, median / truth 0.9949; bias -0.023 of its scatter (z -0.7); error against estimate: correlation +0.39; sets 1000
+m7 like for like pore_m beta 2.0: truth 0.89186; mean / truth 0.9998, median / truth 0.9997; bias -0.020 of its scatter (z -0.6); error against estimate: correlation +0.07; sets 1000
+m7 like for like pore_m beta 3.0: truth 1.0468; mean / truth 0.9994, median / truth 1.0000; bias -0.024 of its scatter (z -0.8); error against estimate: correlation +0.24; sets 1000
+m7 like for like pore_m beta 4.0: truth 1.1015; mean / truth 1.0131, median / truth 1.0120; bias +0.219 of its scatter (z +6.9); error against estimate: correlation +0.52; sets 1000
+quantile M6 3571 tiles beta 3.5, q 0.5: truth 3955; mean / truth 0.9931, median / truth 0.9870; bias -0.049 of its scatter (z -1.5); error against estimate: correlation +0.21; sets 1000
+quantile M6 3571 tiles beta 4.0, q 0.5: truth 1156.1; mean / truth 0.9970, median / truth 0.9849; bias -0.021 of its scatter (z -0.7); error against estimate: correlation +0.30; sets 1000
+quantile M6 3571 tiles beta 4.0, q 0.9: truth 3840.6; mean / truth 0.9875, median / truth 0.9796; bias -0.095 of its scatter (z -3.0); error against estimate: correlation +0.31; sets 1000
+quantile M6 521 tiles beta 3.5, q 0.5: truth 124.66; mean / truth 0.9990, median / truth 0.9962; bias -0.010 of its scatter (z -0.3); error against estimate: correlation +0.21; sets 1000
+quantile M6 521 tiles beta 3.5, q 0.9: truth 414.13; mean / truth 0.9902, median / truth 0.9874; bias -0.108 of its scatter (z -3.4); error against estimate: correlation +0.34; sets 1000
+quantile M6 76 tiles beta 3.0, q 0.5: truth 10.25; mean / truth 1.0014, median / truth 0.9998; bias +0.013 of its scatter (z +0.4); error against estimate: correlation +0.23; sets 1000
+quantile M6 76 tiles beta 3.0, q 0.9: truth 34.05; mean / truth 0.9878, median / truth 0.9871; bias -0.137 of its scatter (z -4.3); error against estimate: correlation +0.27; sets 1000
+quantile M7 clean, q 0.5: truth 393.45; mean / truth 0.9916, median / truth 0.9813; bias -0.060 of its scatter (z -1.9); error against estimate: correlation +0.27; sets 1000
+quantile, runs cut at 1.5 medians, q 0.5: truth 100; mean / truth 0.9563, median / truth 0.9576; bias -0.366 of its scatter (z -10.4); error against estimate: correlation +0.17; sets 801
+run mean, healing sweeps of 76 tiles: truth 10.7; mean / truth 1.0005, median / truth 1.0000; bias +0.009 of its scatter (z +0.3); error against estimate: correlation +0.70; sets 1000
+run mean, mismatches left 199 tiles fast cooling: truth 0.08; mean / truth 1.0081, median / truth 1.0000; bias +0.023 of its scatter (z +0.7); error against estimate: correlation +0.97; sets 1000
+run mean, mismatches left 521 tiles fast cooling: truth 0.54; mean / truth 1.0024, median / truth 1.0000; bias +0.017 of its scatter (z +0.6); error against estimate: correlation +0.80; sets 1000
+run mean, mismatches left M7 damage pin_m: truth 0.08; mean / truth 0.9848, median / truth 1.0000; bias -0.031 of its scatter (z -1.0); error against estimate: correlation +0.96; sets 985
+tau_int, tau 20: truth 20; mean / truth 1.0583, median / truth 0.9958; bias +0.211 of its scatter (z +6.7); error against estimate: correlation +0.91; sets 1000
+tau_int, tau 4: truth 4; mean / truth 1.0207, median / truth 0.9918; bias +0.130 of its scatter (z +4.1); error against estimate: correlation +0.85; sets 1000

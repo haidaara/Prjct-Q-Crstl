@@ -45,7 +45,7 @@ as `[low endpoint, family]`, `energy`, counters, seed, temperature, `checksum`.
 | `status` | `DONE`, `NOT_THREEFOLD`, `OPEN`, `PINNED` or `FORBIDDEN` (M1 `FlipStatus`) |
 | `new_vertex`, `new_index`, `cube` | when the vertex is a hexagon centre: the opposite corner, its index, and `{centre, signs, tiles}` for the cube |
 | `moves` | `[serial, old lowest corner, new lowest corner]` for the three tiles of an allowed flip |
-| `mismatch_before`, `mismatch_after` | reversed single pairs on the hexagon's nine edges before and after |
+| `mismatch_before`, `mismatch_after` | reversed single pairs on the hexagon's nine edges before and its nine edges after (six outline edges in both, three inner edges each: twelve in all) |
 | `dE`, `e_before`, `e_trial` | energy change and energies |
 | `T`, `p_accept`, `draw` | temperature, min(1, exp(-dE/T)), the random number (`null` when dE <= 0: none is drawn) |
 | `outcome` | `accepted`, `rejected` (flip undone), `flipped` (by hand), `undone`, `redone`, `refused` (pinned or forbidden), `no-hexagon` |

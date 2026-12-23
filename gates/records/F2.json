@@ -1,0 +1,51 @@
+{
+ "gate": "F2",
+ "title": "The slow modes of a cell with an obstacle follow the tiling's position x",
+ "commit": "8a689ef6987799d6616a5de42d4f9af96d78229d",
+ "passed": false,
+ "lines_passed": 6,
+ "lines": [
+  {
+   "name": "1 pore29 beta 2.0: slowest mode follows one component of x (> 0.9)",
+   "passed": true,
+   "detail": "mode 1: 211.6 sweeps, best component 0.92, five terms 0.98; mode 2: 54.0 sweeps, best component 0.44, five terms 0.88; mode 3: 41.2 sweeps, best component 0.00, five terms 0.93"
+  },
+  {
+   "name": "1 pore29 beta 3.0: slowest mode follows one component of x (> 0.9)",
+   "passed": true,
+   "detail": "mode 1: 1428.2 sweeps, best component 0.92, five terms 0.98; mode 2: 364.3 sweeps, best component 0.44, five terms 0.85; mode 3: 287.1 sweeps, best component 0.00, five terms 0.93"
+  },
+  {
+   "name": "1 pin29 beta 2.0: slowest mode follows one component of x (> 0.9)",
+   "passed": true,
+   "detail": "mode 1: 196.1 sweeps, best component 0.96, five terms 0.98; mode 2: 48.5 sweeps, best component 0.13, five terms 0.71; mode 3: 35.5 sweeps, best component 0.31, five terms 0.93"
+  },
+  {
+   "name": "1 pin29 beta 3.0: slowest mode follows one component of x (> 0.9)",
+   "passed": true,
+   "detail": "mode 1: 1363.3 sweeps, best component 0.97, five terms 0.98; mode 2: 333.7 sweeps, best component 0.05, five terms 0.46; mode 3: 245.0 sweeps, best component 0.32, five terms 0.93"
+  },
+  {
+   "name": "2 star29 beta 2.0 (blind): slowest mode followed by x (five terms >= 0.9, one component >= 0.7)",
+   "passed": false,
+   "detail": "202 states, lowest energy 0; mode 1: 1.8 sweeps, best component 0.42, five terms 0.67; mode 2: 1.8 sweeps, best component 0.29, five terms 0.73; mode 3: 1.6 sweeps, best component 0.46, five terms 0.79; clean cell 17.4 sweeps"
+  },
+  {
+   "name": "2 star29 beta 3.0 (blind): slowest mode followed by x (five terms >= 0.9, one component >= 0.7)",
+   "passed": false,
+   "detail": "202 states, lowest energy 0; mode 1: 1.7 sweeps, best component 0.19, five terms 0.34; mode 2: 1.7 sweeps, best component 0.11, five terms 0.45; mode 3: 1.4 sweeps, best component 0.24, five terms 0.49; clean cell 124.6 sweeps"
+  },
+  {
+   "name": "2 pin1 beta 2.0 (blind): slowest mode followed by x (five terms >= 0.9, one component >= 0.7)",
+   "passed": true,
+   "detail": "27776 states, lowest energy 2; mode 1: 260.2 sweeps, best component 0.94, five terms 0.98; mode 2: 84.6 sweeps, best component 0.83, five terms 0.97; mode 3: 48.2 sweeps, best component 0.07, five terms 0.53; clean cell 17.4 sweeps"
+  },
+  {
+   "name": "2 pin1 beta 3.0 (blind): slowest mode followed by x (five terms >= 0.9, one component >= 0.7)",
+   "passed": true,
+   "detail": "27776 states, lowest energy 2; mode 1: 1814.2 sweeps, best component 0.95, five terms 0.98; mode 2: 566.3 sweeps, best component 0.83, five terms 0.96; mode 3: 333.5 sweeps, best component 0.03, five terms 0.24; clean cell 124.6 sweeps"
+  }
+ ],
+ "findings": [],
+ "seconds": 73.6
+}

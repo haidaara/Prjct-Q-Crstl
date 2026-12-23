@@ -1,0 +1,12 @@
+B25: blocking returns the naive error
+
+--- a/src/sampler/errors.py
++++ b/src/sampler/errors.py
+@@ -86,6 +86,7 @@
+     else:
+         level, error = found
+         plateau = True
++    error = naive
+     tau = 0.5 * (error / naive) ** 2 if naive > 0 else 0.5
+     return {"mean": mean, "error": error, "plateau": plateau, "level": level, "naive": naive,
+             "tau_int": tau, "table": table}
