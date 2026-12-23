@@ -2,7 +2,7 @@
 
 Made by `gates/requote.py` (protocol: gates/protocols/error-tool-revision.md, Sec. 6).
 
-973 means of M4 and M5; 97 for the gates thread (error changed by more than 10%, or a flag).
+1052 means of M4 and M5; 127 for the gates thread (error changed by more than 10%, or a flag).
 
 ## Lines of M4's exit test whose verdict changes
 
@@ -50,7 +50,7 @@ None.
 
 ## M5: quality of the fits behind the published numbers
 
-71 of 104 fits have p below 0.05; there the last column is the error times sqrt(chi2 / dof). Lines whose verdict changes with these errors: none (of 20).
+87 of 130 fits have p below 0.05; there the last column is the error times sqrt(chi2 / dof). Lines whose verdict changes with these errors: beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one; beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one (of 36).
 
 | Fit | Parameters (formal errors) | chi2 | dof | p | Factor | Errors times the factor |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -158,6 +158,32 @@ None.
 | width at beta 4.0 against ln N, ideal width subtracted (zero_temperature.py) | 0.00800204 (8.3e-05), -0.000904 (1.3e-05) | 14116.8 | 2 | 0 | 84.01 | 0.007, 0.0011 |
 | width at beta 4.0 against ln N, W0 subtracted (zero_temperature.py) | -0.000923685 (9e-05), 0.000284623 (1.4e-05) | 8.8 | 2 | 0.012 | 2.10 | 0.00019, 2.9e-05 |
 | width at beta 0 against ln N, W0 subtracted, for K (zero_temperature.py) | -0.492125 (0.0028), 0.208192 (0.00046) | 13.7 | 3 | 0.0033 | 2.14 | 0.006, 0.00099 |
+| width at beta 2.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.0222051 (0.00019), 0.00625448 (2.8e-05) | 178.3 | 3 | 2.1e-38 | 7.71 | 0.0015, 0.00022 |
+| width at beta 2.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.022627 (0.00016), 0.00632496 (2.3e-05) | 198.5 | 4 | 7.8e-42 | 7.05 | 0.0012, 0.00016 |
+| width at beta 2.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0255665 (0.00059), 0.0066965 (7.2e-05) | 3.2 | 1 | 0.073 | 1.00 | as they are |
+| energy at beta 2.5 in 1/N, from 199 tiles on (addendum.py) | 0.0243312 (1.8e-05), 0.00957299 (0.011) | 1116.6 | 2 | 3.4e-243 | 23.63 | 0.00041, 0.25 |
+| width at beta 3.0 against ln N, five cells, W0 subtracted (addendum.py) | -0.00833747 (0.00012), 0.00235721 (1.7e-05) | 119.3 | 3 | 1.1e-25 | 6.31 | 0.00077, 0.00011 |
+| width at beta 3.0 against ln N, six cells, W0 subtracted (addendum.py) | -0.00931387 (9.7e-05), 0.00250785 (1.2e-05) | 286.9 | 4 | 7.2e-61 | 8.47 | 0.00082, 0.0001 |
+| width at beta 3.0 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.0117907 (0.00019), 0.00280084 (2.3e-05) | 1.7 | 1 | 0.19 | 1.00 | as they are |
+| energy at beta 3.0 in 1/N, from 199 tiles on (addendum.py) | 0.0108715 (1.3e-05), 0.855473 (0.011) | 1539.9 | 2 | 0 | 27.75 | 0.00035, 0.29 |
+| width at beta 3.5 against ln N, five cells, W0 subtracted (addendum.py) | -0.00306938 (9.8e-05), 0.000865854 (1.4e-05) | 17.0 | 3 | 0.00071 | 2.38 | 0.00023, 3.2e-05 |
+| width at beta 3.5 against ln N, six cells, W0 subtracted (addendum.py) | -0.00361012 (6.9e-05), 0.000949796 (8.2e-06) | 77.8 | 4 | 5.1e-16 | 4.41 | 0.0003, 3.6e-05 |
+| width at beta 3.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py) | -0.00447174 (0.00013), 0.00104825 (1.5e-05) | 4.0 | 1 | 0.044 | 2.01 | 0.00027, 3.1e-05 |
+| energy at beta 3.5 in 1/N, from 199 tiles on (addendum.py) | 0.00437976 (1.5e-05), 1.51089 (0.009) | 473.1 | 2 | 1.8e-103 | 15.38 | 0.00023, 0.14 |
+| energy at beta 0.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.383933 (4.6e-05), -0.995412 (0.064), 1.76135 (5.8) | 1.4 | 2 | 0.49 | 1.00 | as they are |
+| energy at beta 0.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.317487 (4.8e-05), -1.17243 (0.056), 2.31784 (5.2) | 0.3 | 2 | 0.88 | 1.00 | as they are |
+| energy at beta 0.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.257449 (3.5e-05), -1.25603 (0.051), 6.01976 (4.8) | 0.6 | 2 | 0.75 | 1.00 | as they are |
+| energy at beta 0.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.204764 (3.4e-05), -1.31945 (0.052), 13.2459 (4.9) | 0.1 | 2 | 0.95 | 1.00 | as they are |
+| energy at beta 1.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.160138 (3.3e-05), -1.35586 (0.05), 23.5269 (4.2) | 5.5 | 2 | 0.065 | 1.00 | as they are |
+| energy at beta 1.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.123148 (3.1e-05), -1.48356 (0.047), 47.0749 (3.9) | 1.3 | 2 | 0.53 | 1.00 | as they are |
+| energy at beta 1.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0929772 (3e-05), -1.58535 (0.052), 72.5601 (4.3) | 0.5 | 2 | 0.79 | 1.00 | as they are |
+| energy at beta 1.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0688252 (2.6e-05), -1.56826 (0.04), 99.2879 (3.3) | 5.1 | 2 | 0.078 | 1.00 | as they are |
+| energy at beta 2.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.049907 (2.4e-05), -1.45568 (0.034), 120.812 (2.7) | 18.7 | 2 | 8.6e-05 | 3.06 | 7.5e-05, 0.1, 8.4 |
+| energy at beta 2.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0354715 (2.2e-05), -1.2163 (0.028), 132.818 (2.2) | 140.8 | 2 | 2.7e-31 | 8.39 | 0.00019, 0.23, 19 |
+| energy at beta 2.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.0245833 (1.9e-05), -0.590891 (0.017), 113.845 (1.6) | 442.4 | 2 | 8.7e-97 | 14.87 | 0.00028, 0.26, 24 |
+| energy at beta 3.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.011051 (1.4e-05), 0.4304 (0.016), 78.2031 (1.4) | 899.9 | 2 | 3.9e-196 | 21.21 | 0.00029, 0.35, 29 |
+| energy at beta 3.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added) | 0.00448138 (1.6e-05), 1.31309 (0.014), 34.8269 (1.1) | 305.5 | 2 | 4.7e-67 | 12.36 | 0.0002, 0.18, 14 |
+| energy at beta 4.0 in 1/N and 1/N^2, 4 cells from 76 tiles on (added) | 0.00157422 (1.3e-05), 1.78758 (0.0082), 10.3161 (0.63) | 15.4 | 1 | 8.7e-05 | 3.92 | 5.2e-05, 0.032, 2.5 |
 
 | Script | Line | Formal errors | Widened errors | Detail with widened errors |
 | --- | --- | --- | --- | --- |
@@ -181,6 +207,22 @@ None.
 | exit_test | every width used here comes from chains with a plateau | pass | pass | 14 of 14 temperatures |
 | zero_temperature | every cold chain stayed in the lowest level | pass | pass |  |
 | zero_temperature | added 23 December 2026 by the acceptance gates: with the zero-temperature average subtracted, every point of Fig. 22 agrees within two combined errors | pass | pass | 13 of 13 |
+| addendum | the cold chains stay at energy 2 | pass | pass |  |
+| addendum | beta 2.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 8, 8 of 8 |
+| addendum | beta 2.5: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy -0.31, width -2.12 |
+| addendum | beta 2.5: every chain is at least 2,000 integrated times of its own longest wave | FAIL | FAIL | shortest 1300; integrated times 150 to 215 sweeps |
+| addendum | beta 2.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | pass | pass | +0.010 |
+| addendum | beta 2.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | -0.036 of 0.185 |
+| addendum | beta 3.0: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 8, 7 of 8 |
+| addendum | beta 3.0: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy -0.33, width -0.92 |
+| addendum | beta 3.0: every chain is at least 2,000 integrated times of its own longest wave | pass | pass | shortest 2192; integrated times 164 to 237 sweeps |
+| addendum | beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.061 |
+| addendum | beta 3.0: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | +0.049 of 0.601 |
+| addendum | beta 3.5: plateau and closed window in at least six of eight chains (energy, width, longest wave) | pass | pass | 8, 7, 7 of 8 |
+| addendum | beta 3.5: chains from the lowest energy and from a random tiling agree (z below 4) | pass | pass | energy +1.14, width +0.02 |
+| addendum | beta 3.5: every chain is at least 2,000 integrated times of its own longest wave | FAIL | FAIL | shortest 1474; integrated times 181 to 342 sweeps |
+| addendum | beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one | FAIL | pass | +0.092 |
+| addendum | beta 3.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22 | pass | pass | +0.106 of 0.803 |
 
 ## Rows for the gates thread
 
@@ -283,6 +325,36 @@ None.
 | M5 scan, 684 tiles, beta 1.0: mean index | 2.5 (7.48511e-05) | 2.5 (7.5475e-05) | 1.008 | 7 |  | 9687 | slow time not given |
 | M5 scan, 796 tiles, beta 1.0: mean index | 2.5002 (6.73343e-05) | 2.5002 (6.75208e-05) | 1.003 | 7 |  | 10222 | slow time not given |
 | M5 grid, 29 tiles, beta 0.0: specific heat | 0 (3.53553e-13) | 0 (none) |  | 7 | 146843 | 333696 | exact by its factor, no error bar |
+| M5 longer chains, 1364 tiles, beta 3.5: mean index | 2.50003 (3.66763e-05) | 2.50003 (3.66763e-05) | 1.000 | 7 |  | 14595 | slow time not given |
+| M5 longer chains, 3571 tiles, beta 3.5: mean index | 2.50001 (2.54001e-05) | 2.50001 (2.54001e-05) | 1.000 | 7 |  | 11628 | slow time not given |
+| M5 addendum, 9349 tiles, beta 2.5: mean index | 2.50001 (1.08928e-05) | 2.50001 (1.09073e-05) | 1.001 | 7 |  | 9135 | slow time not given |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 2 | 108168 (1009.28) | 108168 (1021.81) | 1.012 | 7 | 2004 | 9135 | no plateau |
+| M5 addendum, 9349 tiles, beta 3.0: mean index | 2.5 (1.0132e-05) | 2.5 (1.0146e-05) | 1.001 | 7 |  | 7291 | slow time not given |
+| M5 addendum, 9349 tiles, beta 3.5: mean index | 2.50002 (1.36055e-05) | 2.50002 (1.36486e-05) | 1.003 | 7 |  | 6059 | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: width W2 | 0.830877 (1.78672e-05) | 0.830877 (1.78686e-05) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 1 | 31.5382 (0.0218888) | 31.5382 (0.0218983) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 2 | 31.4639 (0.0220747) | 31.4639 (0.0220755) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 3 | 27.9008 (0.0146279) | 27.9008 (0.0146279) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: width W2 | 0.834224 (1.218e-05) | 0.834224 (1.218e-05) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 1 | 84.2927 (0.0752339) | 84.2927 (0.0754578) | 1.003 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 2 | 84.1412 (0.0841023) | 84.1412 (0.0841023) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 3 | 75.867 (0.0646643) | 75.867 (0.0646643) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: width W2 | 0.835087 (5.73467e-06) | 0.835087 (5.73617e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 1 | 224.896 (0.302797) | 224.896 (0.303192) | 1.001 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 2 | 224.383 (0.30089) | 224.383 (0.301176) | 1.001 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 3 | 202.211 (0.260105) | 202.211 (0.260626) | 1.002 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: width W2 | 0.835314 (7.38063e-06) | 0.835314 (7.38063e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 1 | 588.601 (1.69236) | 588.601 (1.69236) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 2 | 589.86 (1.41394) | 589.86 (1.42488) | 1.008 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 3 | 531.119 (1.42809) | 531.119 (1.42809) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: width W2 | 0.835383 (4.75813e-06) | 0.835383 (4.75813e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 1 | 1546.84 (9.97759) | 1546.84 (9.97759) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 2 | 1547.51 (9.99518) | 1547.51 (9.99518) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 3 | 1394.86 (8.79248) | 1394.86 (8.79248) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 40.0), 9349 tiles: width W2 | 0.835398 (2.27371e-06) | 0.835398 (2.32014e-06) | 1.020 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 1 | 4032.12 (41.2101) | 4032.12 (41.2101) | 1.000 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 2 | 4009.49 (35.0772) | 4009.49 (35.0772) | 1.000 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 3 | 3684 (25.1677) | 3684 (25.8684) | 1.028 | 3 |  |  | slow time not given, no plateau |
 
 ## Mean index of the 76-tile cell on longer chains (exact value 2.5)
 
@@ -1280,3 +1352,82 @@ None.
 | M5 grid, 29 tiles, beta 5.0: specific heat | 0.00175966 (2.67546e-05) | 0.00175966 (2.67546e-05) | 1.000 | 7 | 1731778 | 2905021 |  |
 | M5 grid, 29 tiles, beta 6.0: energy per tile | 0.0689702 (2.40034e-07) | 0.0689702 (2.40034e-07) | 1.000 | 7 | 1732146 | 2904840 |  |
 | M5 grid, 29 tiles, beta 6.0: specific heat | 0.000340735 (1.72801e-05) | 0.000340735 (1.72801e-05) | 1.000 | 7 | 1732146 | 2904840 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: energy per tile | 0.00526085 (9.8355e-06) | 0.00526085 (9.88354e-06) | 1.005 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: specific heat | 0.0877727 (0.000452639) | 0.0877727 (0.000452639) | 1.000 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: width W2 | 0.83843 (1.47843e-05) | 0.83843 (1.47843e-05) | 1.000 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: flippable places per tile | 0.523529 (8.60701e-06) | 0.523529 (8.69585e-06) | 1.010 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: mean index | 2.50003 (3.66763e-05) | 2.50003 (3.66763e-05) | 1.000 | 7 |  | 14595 | slow time not given |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 1 | 855.558 (5.47846) | 855.558 (5.47846) | 1.000 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 2 | 848.177 (3.89869) | 848.177 (4.18345) | 1.073 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 3 | 699.038 (2.17128) | 699.038 (2.17128) | 1.000 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 4 | 1107.1 (3.32408) | 1107.1 (3.32408) | 1.000 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 5 | 722.887 (0.985723) | 722.887 (0.993747) | 1.008 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 1364 tiles, beta 3.5: power of wave 6 | 722.174 (0.975833) | 722.174 (0.977374) | 1.002 | 7 | 4189 | 14595 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: energy per tile | 0.00502672 (7.33733e-06) | 0.00502672 (7.40947e-06) | 1.010 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: specific heat | 0.101109 (0.00046092) | 0.101109 (0.000470799) | 1.021 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: width W2 | 0.839433 (1.26363e-05) | 0.839433 (1.28038e-05) | 1.013 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: flippable places per tile | 0.523724 (6.15642e-06) | 0.523724 (6.18173e-06) | 1.004 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: mean index | 2.50001 (2.54001e-05) | 2.50001 (2.54001e-05) | 1.000 | 7 |  | 11628 | slow time not given |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 1 | 3558 (22.1746) | 3558 (22.67) | 1.022 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 2 | 3588.79 (23.1407) | 3588.79 (23.7373) | 1.026 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 3 | 2769.79 (10.8721) | 2769.79 (10.9335) | 1.006 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 4 | 2927.15 (11.3631) | 2927.15 (11.3923) | 1.003 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 5 | 2155.03 (5.34109) | 2155.03 (5.50288) | 1.030 | 7 | 4086 | 11628 |  |
+| M5 longer chains, 3571 tiles, beta 3.5: power of wave 6 | 2154.31 (5.01966) | 2154.31 (5.02895) | 1.002 | 7 | 4086 | 11628 |  |
+| M5 addendum, 9349 tiles, beta 2.5: energy per tile | 0.0248424 (1.10164e-05) | 0.0248424 (1.10781e-05) | 1.006 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: specific heat | 0.226099 (0.00123118) | 0.226099 (0.00129003) | 1.048 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: width W2 | 0.870961 (0.000101741) | 0.870961 (0.000101741) | 1.000 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: flippable places per tile | 0.507178 (9.55234e-06) | 0.507178 (9.60759e-06) | 1.006 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: mean index | 2.50001 (1.08928e-05) | 2.50001 (1.09073e-05) | 1.001 | 7 |  | 9135 | slow time not given |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 1 | 106800 (1133.2) | 106800 (1133.2) | 1.000 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 2 | 108168 (1009.28) | 108168 (1021.81) | 1.012 | 7 | 2004 | 9135 | no plateau |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 3 | 78713.8 (653.885) | 78713.8 (653.885) | 1.000 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 4 | 42788.7 (240.29) | 42788.7 (241.806) | 1.006 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 5 | 31034.8 (191.492) | 31034.8 (191.492) | 1.000 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 2.5: power of wave 6 | 31114.3 (155.042) | 31114.3 (155.685) | 1.004 | 7 | 2004 | 9135 |  |
+| M5 addendum, 9349 tiles, beta 3.0: energy per tile | 0.0116181 (8.77552e-06) | 0.0116181 (8.77552e-06) | 1.000 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: specific heat | 0.164734 (0.00115574) | 0.164734 (0.00115574) | 1.000 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: width W2 | 0.84923 (2.80922e-05) | 0.84923 (2.80922e-05) | 1.000 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: flippable places per tile | 0.518241 (6.54168e-06) | 0.518241 (6.56061e-06) | 1.003 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: mean index | 2.5 (1.0132e-05) | 2.5 (1.0146e-05) | 1.001 | 7 |  | 7291 | slow time not given |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 1 | 45090.6 (361.207) | 45090.6 (361.207) | 1.000 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 2 | 45348.1 (315.483) | 45348.1 (324.029) | 1.027 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 3 | 33605.8 (200.669) | 33605.8 (204.707) | 1.020 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 4 | 19658.5 (93.25) | 19658.5 (93.5185) | 1.003 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 5 | 14628.9 (59.2418) | 14628.9 (59.3502) | 1.002 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.0: power of wave 6 | 14586.3 (94.4603) | 14586.3 (94.4603) | 1.000 | 7 | 2009 | 7291 |  |
+| M5 addendum, 9349 tiles, beta 3.5: energy per tile | 0.00515891 (5.90099e-06) | 0.00515891 (5.93763e-06) | 1.006 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: specific heat | 0.10522 (0.000934259) | 0.10522 (0.000934259) | 1.000 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: width W2 | 0.840518 (1.40834e-05) | 0.840518 (1.42501e-05) | 1.012 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: flippable places per tile | 0.523623 (4.9193e-06) | 0.523623 (4.94221e-06) | 1.005 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: mean index | 2.50002 (1.36055e-05) | 2.50002 (1.36486e-05) | 1.003 | 7 |  | 6059 | slow time not given |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 1 | 19704.8 (161.317) | 19704.8 (165.34) | 1.025 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 2 | 19378.3 (158.117) | 19378.3 (159.269) | 1.007 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 3 | 14614.9 (94.0401) | 14614.9 (95.9606) | 1.020 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 4 | 10141.6 (57.437) | 10141.6 (58.1883) | 1.013 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 5 | 7906.77 (33.7735) | 7906.77 (34.1802) | 1.012 | 7 | 2006 | 6059 |  |
+| M5 addendum, 9349 tiles, beta 3.5: power of wave 6 | 7891.22 (35.0921) | 7891.22 (35.0921) | 1.000 | 7 | 2006 | 6059 |  |
+| M5 zero temperature (beta 60.0), 76 tiles: width W2 | 0.830877 (1.78672e-05) | 0.830877 (1.78686e-05) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 1 | 31.5382 (0.0218888) | 31.5382 (0.0218983) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 2 | 31.4639 (0.0220747) | 31.4639 (0.0220755) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 76 tiles: power of wave 3 | 27.9008 (0.0146279) | 27.9008 (0.0146279) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: width W2 | 0.834224 (1.218e-05) | 0.834224 (1.218e-05) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 1 | 84.2927 (0.0752339) | 84.2927 (0.0754578) | 1.003 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 2 | 84.1412 (0.0841023) | 84.1412 (0.0841023) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 199 tiles: power of wave 3 | 75.867 (0.0646643) | 75.867 (0.0646643) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: width W2 | 0.835087 (5.73467e-06) | 0.835087 (5.73617e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 1 | 224.896 (0.302797) | 224.896 (0.303192) | 1.001 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 2 | 224.383 (0.30089) | 224.383 (0.301176) | 1.001 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 521 tiles: power of wave 3 | 202.211 (0.260105) | 202.211 (0.260626) | 1.002 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: width W2 | 0.835314 (7.38063e-06) | 0.835314 (7.38063e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 1 | 588.601 (1.69236) | 588.601 (1.69236) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 2 | 589.86 (1.41394) | 589.86 (1.42488) | 1.008 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 1364 tiles: power of wave 3 | 531.119 (1.42809) | 531.119 (1.42809) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: width W2 | 0.835383 (4.75813e-06) | 0.835383 (4.75813e-06) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 1 | 1546.84 (9.97759) | 1546.84 (9.97759) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 2 | 1547.51 (9.99518) | 1547.51 (9.99518) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 60.0), 3571 tiles: power of wave 3 | 1394.86 (8.79248) | 1394.86 (8.79248) | 1.000 | 3 |  |  | slow time not given |
+| M5 zero temperature (beta 40.0), 9349 tiles: width W2 | 0.835398 (2.27371e-06) | 0.835398 (2.32014e-06) | 1.020 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 1 | 4032.12 (41.2101) | 4032.12 (41.2101) | 1.000 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 2 | 4009.49 (35.0772) | 4009.49 (35.0772) | 1.000 | 3 |  |  | slow time not given, no plateau |
+| M5 zero temperature (beta 40.0), 9349 tiles: power of wave 3 | 3684 (25.1677) | 3684 (25.8684) | 1.028 | 3 |  |  | slow time not given, no plateau |

@@ -1,0 +1,2921 @@
+{
+ "direct": [
+  {
+   "name": "clean, beta 2.0: energy",
+   "old": 66.718125,
+   "old_error": 0.1673501739741153,
+   "new": 66.59494791666667,
+   "new_error": 0.03119416915668896,
+   "dof": 31,
+   "flags": [
+    "short",
+    "below 20 times of x"
+   ],
+   "z": -0.7235808143957182,
+   "change": -0.0018462311902999184,
+   "slow_time_of_x": 10014.161635095592,
+   "x_trusted_chains": 0,
+   "chain_in_x": 9.58642405606464,
+   "window_in_x": 0.39943433566936004,
+   "discard_in_x": 0.19971716783468002
+  },
+  {
+   "name": "clean, beta 2.0: wall density",
+   "old": 0.02427331972361809,
+   "old_error": 0.00012445005728458996,
+   "new": 0.024358805747487437,
+   "new_error": 2.87951729882816e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "below 20 times of x"
+   ],
+   "z": 0.669229757433518,
+   "change": 0.0035218101538112556,
+   "slow_time_of_x": 10014.161635095592,
+   "x_trusted_chains": 0,
+   "chain_in_x": 9.58642405606464,
+   "window_in_x": 0.39943433566936004,
+   "discard_in_x": 0.19971716783468002
+  },
+  {
+   "name": "clean, beta 3.0: energy",
+   "old": 15.033125,
+   "old_error": 0.0983609159761471,
+   "new": 15.014778645833333,
+   "new_error": 0.019308859575004025,
+   "dof": 31,
+   "flags": [
+    "short",
+    "below 20 times of x"
+   ],
+   "z": -0.18302752344872175,
+   "change": -0.0012203952382932037,
+   "slow_time_of_x": 9542.886708046135,
+   "x_trusted_chains": 0,
+   "chain_in_x": 10.05984907261417,
+   "window_in_x": 0.4191603780255904,
+   "discard_in_x": 0.2095801890127952
+  },
+  {
+   "name": "clean, beta 3.0: wall density",
+   "old": 0.00534115891959799,
+   "old_error": 7.793002187607516e-05,
+   "new": 0.005484060929648241,
+   "new_error": 2.0686501750615985e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "disagree",
+    "below 20 times of x"
+   ],
+   "z": 1.772342279403785,
+   "change": 0.026754869533259784,
+   "slow_time_of_x": 9542.886708046135,
+   "x_trusted_chains": 0,
+   "chain_in_x": 10.05984907261417,
+   "window_in_x": 0.4191603780255904,
+   "discard_in_x": 0.2095801890127952
+  },
+  {
+   "name": "clean, beta 4.0: energy",
+   "old": 3.8931250000000004,
+   "old_error": 0.0358939047170036,
+   "new": 3.9540364583333334,
+   "new_error": 0.00849707737670622,
+   "dof": 31,
+   "flags": [
+    "short",
+    "below 20 times of x"
+   ],
+   "z": 1.6513461490617332,
+   "change": 0.01564590356932616,
+   "slow_time_of_x": 9244.970872181353,
+   "x_trusted_chains": 0,
+   "chain_in_x": 10.384024063166008,
+   "window_in_x": 0.43266766929858363,
+   "discard_in_x": 0.21633383464929182
+  },
+  {
+   "name": "clean, beta 4.0: wall density",
+   "old": 0.001450219849246231,
+   "old_error": 5.014647010352956e-05,
+   "new": 0.001373043603433836,
+   "new_error": 1.7623847202299414e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree",
+    "below 20 times of x"
+   ],
+   "z": -1.4519571129448334,
+   "change": -0.053216928352282866,
+   "slow_time_of_x": 9244.970872181353,
+   "x_trusted_chains": 0,
+   "chain_in_x": 10.384024063166008,
+   "window_in_x": 0.43266766929858363,
+   "discard_in_x": 0.21633383464929182
+  },
+  {
+   "name": "pore_s, beta 2.0: energy",
+   "old": 64.91515625,
+   "old_error": 0.17806848061648223,
+   "new": 64.97600260416667,
+   "new_error": 0.03180458513549262,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.3363786898975922,
+   "change": 0.0009373212309979895,
+   "slow_time_of_x": 897.0611514414011,
+   "x_trusted_chains": 0,
+   "chain_in_x": 107.01611573051275,
+   "window_in_x": 4.459004822104697,
+   "discard_in_x": 2.2295024110523487
+  },
+  {
+   "name": "pore_s, beta 2.0: wall density",
+   "old": 0.0240953256302521,
+   "old_error": 0.0003556046974684199,
+   "new": 0.024037771358543417,
+   "new_error": 4.980998029442994e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -0.160284273316662,
+   "change": -0.002388607342015958,
+   "slow_time_of_x": 897.0611514414011,
+   "x_trusted_chains": 0,
+   "chain_in_x": 107.01611573051275,
+   "window_in_x": 4.459004822104697,
+   "discard_in_x": 2.2295024110523487
+  },
+  {
+   "name": "pore_s, beta 3.0: energy",
+   "old": 15.30734375,
+   "old_error": 0.11768886500137768,
+   "new": 15.126829427083333,
+   "new_error": 0.029589592749373103,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -1.487531354444141,
+   "change": -0.011792661474442023,
+   "slow_time_of_x": 3057.3175260089924,
+   "x_trusted_chains": 0,
+   "chain_in_x": 31.400075125764886,
+   "window_in_x": 1.3083364635735368,
+   "discard_in_x": 0.6541682317867684
+  },
+  {
+   "name": "pore_s, beta 3.0: wall density",
+   "old": 0.0072058823529411765,
+   "old_error": 0.00014929275633983083,
+   "new": 0.007090062587535014,
+   "new_error": 4.804796976480201e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree"
+   ],
+   "z": -0.7384858676498518,
+   "change": -0.016072947035957297,
+   "slow_time_of_x": 3057.3175260089924,
+   "x_trusted_chains": 0,
+   "chain_in_x": 31.400075125764886,
+   "window_in_x": 1.3083364635735368,
+   "discard_in_x": 0.6541682317867684
+  },
+  {
+   "name": "pore_s, beta 4.0: energy",
+   "old": 4.1603125,
+   "old_error": 0.34418820081188867,
+   "new": 3.5796419270833333,
+   "new_error": 0.047008407860658574,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree",
+    "below 20 times of x"
+   ],
+   "z": -1.6715547636804449,
+   "change": -0.13957378752597704,
+   "slow_time_of_x": 6559.200276611043,
+   "x_trusted_chains": 0,
+   "chain_in_x": 14.63593059390474,
+   "window_in_x": 0.6098304414126976,
+   "discard_in_x": 0.3049152207063488
+  },
+  {
+   "name": "pore_s, beta 4.0: wall density",
+   "old": 0.004486607142857143,
+   "old_error": 0.0014752577744179202,
+   "new": 0.0023648678221288516,
+   "new_error": 0.00011974623953472401,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree",
+    "below 20 times of x"
+   ],
+   "z": -1.43350141570628,
+   "change": -0.4729050824309823,
+   "slow_time_of_x": 6559.200276611043,
+   "x_trusted_chains": 0,
+   "chain_in_x": 14.63593059390474,
+   "window_in_x": 0.6098304414126976,
+   "discard_in_x": 0.3049152207063488
+  },
+  {
+   "name": "pore_m, beta 2.0: energy",
+   "old": 58.658125,
+   "old_error": 0.1217005161246245,
+   "new": 58.893710937499996,
+   "new_error": 0.034331871105914964,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 1.863070548146835,
+   "change": 0.004016254142115816,
+   "slow_time_of_x": 325.981540419712,
+   "x_trusted_chains": 5,
+   "chain_in_x": 294.4952032449347,
+   "window_in_x": 12.270633468538948,
+   "discard_in_x": 6.135316734269474
+  },
+  {
+   "name": "pore_m, beta 2.0: wall density",
+   "old": 0.021667682926829267,
+   "old_error": 0.00013605391259944948,
+   "new": 0.02195118775406504,
+   "new_error": 4.697554391196013e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 1.9696685875517612,
+   "change": 0.013084224473523864,
+   "slow_time_of_x": 325.981540419712,
+   "x_trusted_chains": 5,
+   "chain_in_x": 294.4952032449347,
+   "window_in_x": 12.270633468538948,
+   "discard_in_x": 6.135316734269474
+  },
+  {
+   "name": "pore_m, beta 3.0: energy",
+   "old": 14.1571875,
+   "old_error": 0.09166383755103935,
+   "new": 14.22802734375,
+   "new_error": 0.02678994343034768,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.7417902547052279,
+   "change": 0.005003807694854645,
+   "slow_time_of_x": 559.3033592005563,
+   "x_trusted_chains": 0,
+   "chain_in_x": 171.64209443908612,
+   "window_in_x": 7.151753934961922,
+   "discard_in_x": 3.575876967480961
+  },
+  {
+   "name": "pore_m, beta 3.0: wall density",
+   "old": 0.005907012195121951,
+   "old_error": 9.720651025053127e-05,
+   "new": 0.00587182418699187,
+   "new_error": 2.3901687195868945e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -0.3515217769765893,
+   "change": -0.005956989247311806,
+   "slow_time_of_x": 559.3033592005563,
+   "x_trusted_chains": 0,
+   "chain_in_x": 171.64209443908612,
+   "window_in_x": 7.151753934961922,
+   "discard_in_x": 3.575876967480961
+  },
+  {
+   "name": "pore_m, beta 4.0: energy",
+   "old": 3.8920312500000005,
+   "old_error": 0.08462539043176798,
+   "new": 3.950852864583333,
+   "new_error": 0.025324966991060634,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree"
+   ],
+   "z": 0.6659036676910092,
+   "change": 0.01511334591245439,
+   "slow_time_of_x": 2649.480168617502,
+   "x_trusted_chains": 0,
+   "chain_in_x": 36.23352276310593,
+   "window_in_x": 1.5097301151294138,
+   "discard_in_x": 0.7548650575647069
+  },
+  {
+   "name": "pore_m, beta 4.0: wall density",
+   "old": 0.0017888719512195123,
+   "old_error": 7.247579591825119e-05,
+   "new": 0.001892308180894309,
+   "new_error": 1.947117614179209e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau",
+    "disagree"
+   ],
+   "z": 1.378308581038824,
+   "change": 0.05782204232353361,
+   "slow_time_of_x": 2649.480168617502,
+   "x_trusted_chains": 0,
+   "chain_in_x": 36.23352276310593,
+   "window_in_x": 1.5097301151294138,
+   "discard_in_x": 0.7548650575647069
+  },
+  {
+   "name": "pore_l, beta 2.0: energy",
+   "old": 46.15828125,
+   "old_error": 0.11279829521604406,
+   "new": 46.172213541666665,
+   "new_error": 0.024232598391573896,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.120759840415965,
+   "change": 0.00030183731476496334,
+   "slow_time_of_x": 155.822257074217,
+   "x_trusted_chains": 23,
+   "chain_in_x": 616.086570702643,
+   "window_in_x": 25.67027377927679,
+   "discard_in_x": 12.835136889638395
+  },
+  {
+   "name": "pore_l, beta 2.0: wall density",
+   "old": 0.02450439453125,
+   "old_error": 0.00012664545607531355,
+   "new": 0.024329243977864585,
+   "new_error": 2.5060229220368195e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -1.3566932598201888,
+   "change": -0.0071477201022881465,
+   "slow_time_of_x": 155.822257074217,
+   "x_trusted_chains": 23,
+   "chain_in_x": 616.086570702643,
+   "window_in_x": 25.67027377927679,
+   "discard_in_x": 12.835136889638395
+  },
+  {
+   "name": "pore_l, beta 3.0: energy",
+   "old": 11.421875,
+   "old_error": 0.07399904982498084,
+   "new": 11.403606770833333,
+   "new_error": 0.0209301920069847,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.23755177302720637,
+   "change": -0.0015994072047423868,
+   "slow_time_of_x": 355.77746963123394,
+   "x_trusted_chains": 2,
+   "chain_in_x": 269.8315891096329,
+   "window_in_x": 11.242982879568036,
+   "discard_in_x": 5.621491439784018
+  },
+  {
+   "name": "pore_l, beta 3.0: wall density",
+   "old": 0.0065986328125,
+   "old_error": 5.047225654997851e-05,
+   "new": 0.0065860595703125,
+   "new_error": 1.8436789167830972e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.23398958207021772,
+   "change": -0.0019054314044693044,
+   "slow_time_of_x": 355.77746963123394,
+   "x_trusted_chains": 2,
+   "chain_in_x": 269.8315891096329,
+   "window_in_x": 11.242982879568036,
+   "discard_in_x": 5.621491439784018
+  },
+  {
+   "name": "pore_l, beta 4.0: energy",
+   "old": 2.949375,
+   "old_error": 0.07818004310963891,
+   "new": 2.885390625,
+   "new_error": 0.01555060231820589,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -0.8026983395818549,
+   "change": -0.02169421487603307,
+   "slow_time_of_x": 931.5989477202197,
+   "x_trusted_chains": 0,
+   "chain_in_x": 103.04863507513426,
+   "window_in_x": 4.293693128130594,
+   "discard_in_x": 2.146846564065297
+  },
+  {
+   "name": "pore_l, beta 4.0: wall density",
+   "old": 0.0019794921875,
+   "old_error": 6.920981472618123e-05,
+   "new": 0.0018598429361979167,
+   "new_error": 1.1893308263133984e-05,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -1.703816038052335,
+   "change": -0.06044441703667158,
+   "slow_time_of_x": 931.5989477202197,
+   "x_trusted_chains": 0,
+   "chain_in_x": 103.04863507513426,
+   "window_in_x": 4.293693128130594,
+   "discard_in_x": 2.146846564065297
+  },
+  {
+   "name": "pin_m, beta 2.0: energy",
+   "old": 57.714375000000004,
+   "old_error": 0.15205377852095622,
+   "new": 58.016979166666665,
+   "new_error": 0.03060146517716037,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 1.9509941345384305,
+   "change": 0.005243133390367083,
+   "slow_time_of_x": 213.3067275443433,
+   "x_trusted_chains": 17,
+   "chain_in_x": 450.0561285862071,
+   "window_in_x": 18.75233869109196,
+   "discard_in_x": 9.37616934554598
+  },
+  {
+   "name": "pin_m, beta 2.0: wall density",
+   "old": 0.011940954773869347,
+   "old_error": 0.00011507513134387953,
+   "new": 0.011950262379606365,
+   "new_error": 2.2131976619234795e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.07942721555770109,
+   "change": 0.0007794691390494712,
+   "slow_time_of_x": 213.3067275443433,
+   "x_trusted_chains": 17,
+   "chain_in_x": 450.0561285862071,
+   "window_in_x": 18.75233869109196,
+   "discard_in_x": 9.37616934554598
+  },
+  {
+   "name": "pin_m, beta 3.0: energy",
+   "old": 12.748125,
+   "old_error": 0.10893363327427089,
+   "new": 12.8957421875,
+   "new_error": 0.027502855616890826,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 1.3138827384872958,
+   "change": 0.01157952149825947,
+   "slow_time_of_x": 325.5878826404328,
+   "x_trusted_chains": 4,
+   "chain_in_x": 294.85126787110454,
+   "window_in_x": 12.285469494629357,
+   "discard_in_x": 6.1427347473146785
+  },
+  {
+   "name": "pin_m, beta 3.0: wall density",
+   "old": 0.002446608040201005,
+   "old_error": 5.837414778846981e-05,
+   "new": 0.00243142797319933,
+   "new_error": 1.338419501620614e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.2534705491384391,
+   "change": -0.006204535729567806,
+   "slow_time_of_x": 325.5878826404328,
+   "x_trusted_chains": 4,
+   "chain_in_x": 294.85126787110454,
+   "window_in_x": 12.285469494629357,
+   "discard_in_x": 6.1427347473146785
+  },
+  {
+   "name": "pin_m, beta 4.0: energy",
+   "old": 3.560625,
+   "old_error": 0.039236694931743005,
+   "new": 3.5795442708333334,
+   "new_error": 0.00865478305438744,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.47086418588620876,
+   "change": 0.005313469077292243,
+   "slow_time_of_x": 1612.603485879259,
+   "x_trusted_chains": 0,
+   "chain_in_x": 59.531063178656574,
+   "window_in_x": 2.4804609657773575,
+   "discard_in_x": 1.2402304828886788
+  },
+  {
+   "name": "pin_m, beta 4.0: wall density",
+   "old": 0.0005896670854271357,
+   "old_error": 3.13915177868311e-05,
+   "new": 0.0006470830716080403,
+   "new_error": 8.462037474135841e-06,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": 1.7659908934137476,
+   "change": 0.09737017310253004,
+   "slow_time_of_x": 1612.603485879259,
+   "x_trusted_chains": 0,
+   "chain_in_x": 59.531063178656574,
+   "window_in_x": 2.4804609657773575,
+   "discard_in_x": 1.2402304828886788
+  },
+  {
+   "name": "patch, beta 2.0: energy",
+   "old": 72.7890625,
+   "old_error": 0.1390782294474946,
+   "new": 72.65081380208333,
+   "new_error": 0.031160705819549932,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.9699873433775293,
+   "change": -0.0018993059282315095,
+   "slow_time_of_x": 174.26697692134204,
+   "x_trusted_chains": 19,
+   "chain_in_x": 550.8788968281181,
+   "window_in_x": 22.95328736783825,
+   "discard_in_x": 11.476643683919125
+  },
+  {
+   "name": "patch, beta 2.0: wall density",
+   "old": 0.024518229166666662,
+   "old_error": 0.00010951747882360036,
+   "new": 0.02451783921983507,
+   "new_error": 2.6674113523558276e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.0034594578006139393,
+   "change": -1.590436360399128e-05,
+   "slow_time_of_x": 174.26697692134204,
+   "x_trusted_chains": 19,
+   "chain_in_x": 550.8788968281181,
+   "window_in_x": 22.95328736783825,
+   "discard_in_x": 11.476643683919125
+  },
+  {
+   "name": "patch, beta 3.0: energy",
+   "old": 18.94859375,
+   "old_error": 0.10404293954050496,
+   "new": 18.87953125,
+   "new_error": 0.02244551631551759,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.6488608879315952,
+   "change": -0.0036447295726101947,
+   "slow_time_of_x": 278.79188843490294,
+   "x_trusted_chains": 7,
+   "chain_in_x": 344.3428735998383,
+   "window_in_x": 14.347619733326596,
+   "discard_in_x": 7.173809866663298
+  },
+  {
+   "name": "patch, beta 3.0: wall density",
+   "old": 0.005523274739583334,
+   "old_error": 7.2316212728362e-05,
+   "new": 0.005508660210503472,
+   "new_error": 1.4617290016665111e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": -0.1980859619524393,
+   "change": -0.002645989882618882,
+   "slow_time_of_x": 278.79188843490294,
+   "x_trusted_chains": 7,
+   "chain_in_x": 344.3428735998383,
+   "window_in_x": 14.347619733326596,
+   "discard_in_x": 7.173809866663298
+  },
+  {
+   "name": "patch, beta 4.0: energy",
+   "old": 5.1296875,
+   "old_error": 0.07693844773312841,
+   "new": 5.11912109375,
+   "new_error": 0.014475833839060273,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -0.13496770208664027,
+   "change": -0.0020598537922632554,
+   "slow_time_of_x": 727.4504649225336,
+   "x_trusted_chains": 0,
+   "chain_in_x": 131.96774849848103,
+   "window_in_x": 5.498656187436709,
+   "discard_in_x": 2.7493280937183546
+  },
+  {
+   "name": "patch, beta 4.0: wall density",
+   "old": 0.001180419921875,
+   "old_error": 3.669183204495501e-05,
+   "new": 0.0012085130479600693,
+   "new_error": 8.313523628050164e-06,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.7467232483984071,
+   "change": 0.023799264621394922,
+   "slow_time_of_x": 727.4504649225336,
+   "x_trusted_chains": 0,
+   "chain_in_x": 131.96774849848103,
+   "window_in_x": 5.498656187436709,
+   "discard_in_x": 2.7493280937183546
+  },
+  {
+   "name": "patch_pore, beta 2.0: energy",
+   "old": 63.8071875,
+   "old_error": 0.13351797924343356,
+   "new": 63.86279296875,
+   "new_error": 0.028898642894005046,
+   "dof": 31,
+   "flags": [],
+   "z": 0.40703925236511884,
+   "change": 0.0008714608953732661,
+   "slow_time_of_x": 81.57196671234958,
+   "x_trusted_chains": 28,
+   "chain_in_x": 1176.8748979478275,
+   "window_in_x": 49.036454081159484,
+   "discard_in_x": 24.518227040579742
+  },
+  {
+   "name": "patch_pore, beta 2.0: wall density",
+   "old": 0.02213068181818182,
+   "old_error": 0.00015217451666617277,
+   "new": 0.022082116740319867,
+   "new_error": 3.0619732242440984e-05,
+   "dof": 31,
+   "flags": [],
+   "z": -0.3128698864500089,
+   "change": -0.0021944682166120666,
+   "slow_time_of_x": 81.57196671234958,
+   "x_trusted_chains": 28,
+   "chain_in_x": 1176.8748979478275,
+   "window_in_x": 49.036454081159484,
+   "discard_in_x": 24.518227040579742
+  },
+  {
+   "name": "patch_pore, beta 3.0: energy",
+   "old": 17.233906250000004,
+   "old_error": 0.0978935616578664,
+   "new": 17.302154947916666,
+   "new_error": 0.020455676061671292,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.6824329293023291,
+   "change": 0.003960140952760538,
+   "slow_time_of_x": 167.1849239015869,
+   "x_trusted_chains": 19,
+   "chain_in_x": 574.2144552251028,
+   "window_in_x": 23.925602301045952,
+   "discard_in_x": 11.962801150522976
+  },
+  {
+   "name": "patch_pore, beta 3.0: wall density",
+   "old": 0.00560842803030303,
+   "old_error": 6.869391533390297e-05,
+   "new": 0.005633910721801348,
+   "new_error": 1.7106872437006375e-05,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.3599659888679161,
+   "change": 0.004543642418273208,
+   "slow_time_of_x": 167.1849239015869,
+   "x_trusted_chains": 19,
+   "chain_in_x": 574.2144552251028,
+   "window_in_x": 23.925602301045952,
+   "discard_in_x": 11.962801150522976
+  },
+  {
+   "name": "patch_pore, beta 4.0: energy",
+   "old": 5.08046875,
+   "old_error": 0.06554676636363663,
+   "new": 5.041432291666666,
+   "new_error": 0.012554237767849368,
+   "dof": 31,
+   "flags": [
+    "short",
+    "no plateau"
+   ],
+   "z": -0.584919248270865,
+   "change": -0.007683633194935702,
+   "slow_time_of_x": 460.58711345670514,
+   "x_trusted_chains": 0,
+   "chain_in_x": 208.4296264381351,
+   "window_in_x": 8.68456776825563,
+   "discard_in_x": 4.342283884127815
+  },
+  {
+   "name": "patch_pore, beta 4.0: wall density",
+   "old": 0.0016311553030303031,
+   "old_error": 3.583572134432825e-05,
+   "new": 0.0016569668034511786,
+   "new_error": 8.071405765530084e-06,
+   "dof": 31,
+   "flags": [
+    "short"
+   ],
+   "z": 0.7026701502138796,
+   "change": 0.015824060635381443,
+   "slow_time_of_x": 460.58711345670514,
+   "x_trusted_chains": 0,
+   "chain_in_x": 208.4296264381351,
+   "window_in_x": 8.68456776825563,
+   "discard_in_x": 4.342283884127815
+  }
+ ],
+ "derived": [
+  {
+   "name": "clean, beta 2.0: wall over bulk",
+   "old": 0.9912723038676714,
+   "old_error": 0.00475109312807814,
+   "new": 0.9974831445993196,
+   "new_error": 0.0014497965475084485,
+   "z": 1.2503269943634523
+  },
+  {
+   "name": "clean, beta 2.0: bulk density",
+   "old": 0.02448813036480687,
+   "old_error": 6.11463477778117e-05,
+   "new": 0.02442066233011445,
+   "new_error": 1.3946702234226686e-05,
+   "z": -1.0757584259944004
+  },
+  {
+   "name": "clean, beta 3.0: wall over bulk",
+   "old": 0.9663995370987188,
+   "old_error": 0.01675244830482437,
+   "new": 0.9959056450519289,
+   "new_error": 0.004510818384523556,
+   "z": 1.700726371022959
+  },
+  {
+   "name": "clean, beta 3.0: bulk density",
+   "old": 0.005539632510729614,
+   "old_error": 4.252215887577252e-05,
+   "new": 0.005507348667739628,
+   "new_error": 8.330096176435593e-06,
+   "z": -0.7450620110445009
+  },
+  {
+   "name": "clean, beta 4.0: wall over bulk",
+   "old": 1.026954156805505,
+   "old_error": 0.04100969042402359,
+   "new": 0.9396997162118083,
+   "new_error": 0.013678351913408642,
+   "z": -2.0183451422093506
+  },
+  {
+   "name": "clean, beta 4.0: bulk density",
+   "old": 0.0014231491416309013,
+   "old_error": 1.5572981999911894e-05,
+   "new": 0.0014624742936337628,
+   "new_error": 4.298074222015892e-06,
+   "z": 2.434206788353655
+  },
+  {
+   "name": "pore_s, beta 2.0: wall over bulk",
+   "old": 0.9806237696020583,
+   "old_error": 0.014419680536715574,
+   "new": 0.9771398910225251,
+   "new_error": 0.0017518764113939082,
+   "z": -0.23984221934134858
+  },
+  {
+   "name": "pore_s, beta 2.0: bulk density",
+   "old": 0.02457339108910891,
+   "old_error": 6.55806912551216e-05,
+   "new": 0.024600201113861388,
+   "new_error": 1.1876726480955704e-05,
+   "z": 0.4022662744788595
+  },
+  {
+   "name": "pore_s, beta 3.0: wall over bulk",
+   "old": 1.2616156250763613,
+   "old_error": 0.028380685903044302,
+   "new": 1.253297779671763,
+   "new_error": 0.0076810647791245015,
+   "z": -0.28290320554407633
+  },
+  {
+   "name": "pore_s, beta 3.0: bulk density",
+   "old": 0.005722710396039604,
+   "old_error": 4.528182000835158e-05,
+   "new": 0.005656678011551155,
+   "new_error": 1.0467422836837143e-05,
+   "z": -1.4207873540258205
+  },
+  {
+   "name": "pore_s, beta 4.0: wall over bulk",
+   "old": 2.5232606320394195,
+   "old_error": 0.4558152748641303,
+   "new": 1.800508928015971,
+   "new_error": 0.0789350682337902,
+   "z": -1.562370221087614
+  },
+  {
+   "name": "pore_s, beta 4.0: bulk density",
+   "old": 0.001436200495049505,
+   "old_error": 7.285230991391635e-05,
+   "new": 0.0013062267945544554,
+   "new_error": 1.5014439983422023e-05,
+   "z": -1.747347846511958
+  },
+  {
+   "name": "pore_m, beta 2.0: wall over bulk",
+   "old": 0.8841331145922497,
+   "old_error": 0.005769544211207898,
+   "new": 0.8926733639156075,
+   "new_error": 0.0017872494920917268,
+   "z": 1.4139427275019238
+  },
+  {
+   "name": "pore_m, beta 2.0: like for like",
+   "old": 0.8919174995030185,
+   "old_error": 0.007221571595697005,
+   "new": 0.8949257626545526,
+   "new_error": 0.0022141160048440803,
+   "z": 0.3982676540636618
+  },
+  {
+   "name": "pore_m, beta 2.0: bulk density",
+   "old": 0.02451005877034358,
+   "old_error": 5.187707936986716e-05,
+   "new": 0.024590288177177518,
+   "new_error": 1.3369682583277885e-05,
+   "z": 1.497594247131859
+  },
+  {
+   "name": "pore_m, beta 3.0: wall over bulk",
+   "old": 1.009919474114413,
+   "old_error": 0.0163587814246593,
+   "new": 0.997230883984782,
+   "new_error": 0.0033902695106701485,
+   "z": -0.7595049442570201
+  },
+  {
+   "name": "pore_m, beta 3.0: like for like",
+   "old": 1.0450330689792628,
+   "old_error": 0.024793454756189624,
+   "new": 1.0013306872387333,
+   "new_error": 0.005670837224299389,
+   "z": -1.7182855096309517
+  },
+  {
+   "name": "pore_m, beta 3.0: bulk density",
+   "old": 0.005852735081374322,
+   "old_error": 3.853264041509603e-05,
+   "new": 0.005888021421978602,
+   "new_error": 1.0794362485379175e-05,
+   "z": 0.8818051366941074
+  },
+  {
+   "name": "pore_m, beta 4.0: wall over bulk",
+   "old": 1.12728448075631,
+   "old_error": 0.0405164585896672,
+   "new": 1.1754793545715772,
+   "new_error": 0.011507272585618797,
+   "z": 1.144257978591804
+  },
+  {
+   "name": "pore_m, beta 4.0: like for like",
+   "old": 1.0976969841213726,
+   "old_error": 0.0589747550469426,
+   "new": 1.250909555778374,
+   "new_error": 0.021943130030216494,
+   "z": 2.4348543328137966
+  },
+  {
+   "name": "pore_m, beta 4.0: bulk density",
+   "old": 0.0015937217450271248,
+   "old_error": 3.5682327013830465e-05,
+   "new": 0.0016107277068264016,
+   "new_error": 1.0629560885819058e-05,
+   "z": 0.45675755708628496
+  },
+  {
+   "name": "pore_l, beta 2.0: wall over bulk",
+   "old": 1.0163008388913357,
+   "old_error": 0.00525683111488988,
+   "new": 1.0070984403442569,
+   "new_error": 0.0010031686477980568,
+   "z": -1.7195302695550112
+  },
+  {
+   "name": "pore_l, beta 2.0: bulk density",
+   "old": 0.02411382945248584,
+   "old_error": 6.267946251663686e-05,
+   "new": 0.024157870024386408,
+   "new_error": 1.0539632795757666e-05,
+   "z": 0.6929040147992189
+  },
+  {
+   "name": "pore_l, beta 3.0: wall over bulk",
+   "old": 1.1279138894788252,
+   "old_error": 0.011067640108911809,
+   "new": 1.1258164129953265,
+   "new_error": 0.0029327049823198808,
+   "z": -0.18319206575200095
+  },
+  {
+   "name": "pore_l, beta 3.0: bulk density",
+   "old": 0.005859227501573317,
+   "old_error": 4.575090736634297e-05,
+   "new": 0.0058502628749737785,
+   "new_error": 1.111807075874911e-05,
+   "z": -0.1904027244276879
+  },
+  {
+   "name": "pore_l, beta 4.0: wall over bulk",
+   "old": 1.356311318748653,
+   "old_error": 0.027865888644421605,
+   "new": 1.2903924001594695,
+   "new_error": 0.005663655043679392,
+   "z": -2.318180797585717
+  },
+  {
+   "name": "pore_l, beta 4.0: bulk density",
+   "old": 0.0014574811202013845,
+   "old_error": 3.793719208382099e-05,
+   "new": 0.001441309556586952,
+   "new_error": 6.803357737396555e-06,
+   "z": -0.41957858545914617
+  },
+  {
+   "name": "pin_m, beta 2.0: wall over bulk",
+   "old": 0.5253747584223614,
+   "old_error": 0.00504446095559181,
+   "new": 0.522788592034017,
+   "new_error": 0.0009499303320236023,
+   "z": -0.5038192692164504
+  },
+  {
+   "name": "pin_m, beta 2.0: like for like",
+   "old": 0.5300004412233589,
+   "old_error": 0.005687664734312729,
+   "new": 0.524107695317515,
+   "new_error": 0.00121951454797149,
+   "z": -1.0130325967017166
+  },
+  {
+   "name": "pin_m, beta 2.0: bulk density",
+   "old": 0.022730418454935626,
+   "old_error": 5.83853294184749e-05,
+   "new": 0.022858701604971388,
+   "new_error": 8.974777376019365e-06,
+   "z": 2.1716741054617192
+  },
+  {
+   "name": "pin_m, beta 3.0: wall over bulk",
+   "old": 0.4837759795731312,
+   "old_error": 0.01043262174030648,
+   "new": 0.4749016176214213,
+   "new_error": 0.002105702412198593,
+   "z": -0.8338209958032935
+  },
+  {
+   "name": "pin_m, beta 3.0: like for like",
+   "old": 0.5005962451363559,
+   "old_error": 0.013850763178505851,
+   "new": 0.4768540272674715,
+   "new_error": 0.003022490074929432,
+   "z": -1.6747340548884664
+  },
+  {
+   "name": "pin_m, beta 3.0: bulk density",
+   "old": 0.00505337982832618,
+   "old_error": 4.107333529151186e-05,
+   "new": 0.005119327834406294,
+   "new_error": 1.0158323539022506e-05,
+   "z": 1.5586536838066412
+  },
+  {
+   "name": "pin_m, beta 4.0: wall over bulk",
+   "old": 0.4141644123192605,
+   "old_error": 0.022847775979677458,
+   "new": 0.4538561138769585,
+   "new_error": 0.005843696792050522,
+   "z": 1.6830463278940764
+  },
+  {
+   "name": "pin_m, beta 4.0: like for like",
+   "old": 0.4032939635860485,
+   "old_error": 0.027465334310410396,
+   "new": 0.4829799414078565,
+   "new_error": 0.00938600794279391,
+   "z": 2.7454400800310363
+  },
+  {
+   "name": "pin_m, beta 4.0: bulk density",
+   "old": 0.0014274409871244636,
+   "old_error": 1.5397010029173254e-05,
+   "new": 0.001425753308297568,
+   "new_error": 3.1873092382566626e-06,
+   "z": -0.1073351523736716
+  },
+  {
+   "name": "patch, beta 2.0: wall over bulk",
+   "old": 1.000389843836146,
+   "old_error": 0.004968189073059475,
+   "new": 1.0014666696295969,
+   "new_error": 0.0011616872802038833,
+   "z": 0.2110513713979388
+  },
+  {
+   "name": "patch, beta 2.0: rim over bulk",
+   "old": 0.9268364191332782,
+   "old_error": 0.0030914561188177163,
+   "new": 0.9221150421701075,
+   "new_error": 0.0008116520755002848,
+   "z": -1.4771710398768976
+  },
+  {
+   "name": "patch, beta 2.0: rim density",
+   "old": 0.02271821631878558,
+   "old_error": 8.567861658110582e-05,
+   "new": 0.022575110689437065,
+   "new_error": 1.561549029557181e-05,
+   "z": -1.6431923530122363
+  },
+  {
+   "name": "patch, beta 2.0: bulk density",
+   "old": 0.024511951597520266,
+   "old_error": 4.9603440308650156e-05,
+   "new": 0.024482060185185183,
+   "new_error": 1.028316648377607e-05,
+   "z": -0.5900616562614495
+  },
+  {
+   "name": "patch, beta 3.0: wall over bulk",
+   "old": 0.876548495913543,
+   "old_error": 0.010877973338522088,
+   "new": 0.8767863433164915,
+   "new_error": 0.0022576967842783467,
+   "z": 0.02140880614635202
+  },
+  {
+   "name": "patch, beta 3.0: rim over bulk",
+   "old": 1.0878967906646384,
+   "old_error": 0.011093377242762659,
+   "new": 1.0839413278676728,
+   "new_error": 0.0016961551805765064,
+   "z": -0.3524646177873301
+  },
+  {
+   "name": "patch, beta 3.0: rim density",
+   "old": 0.0068489089184060725,
+   "old_error": 5.484397733476012e-05,
+   "new": 0.006810217030360531,
+   "new_error": 1.2390159077605977e-05,
+   "z": -0.6881477853708406
+  },
+  {
+   "name": "patch, beta 3.0: bulk density",
+   "old": 0.006303424535050072,
+   "old_error": 4.0737974673577375e-05,
+   "new": 0.0062828904883961215,
+   "new_error": 7.697307041634377e-06,
+   "z": -0.49528815390607134
+  },
+  {
+   "name": "patch, beta 4.0: wall over bulk",
+   "old": 0.7049546449284132,
+   "old_error": 0.021801922919362046,
+   "new": 0.7237994197718469,
+   "new_error": 0.0047963433500762456,
+   "z": 0.844175959256772
+  },
+  {
+   "name": "patch, beta 4.0: rim over bulk",
+   "old": 1.3045705929799445,
+   "old_error": 0.018144659326410708,
+   "new": 1.3098425157851112,
+   "new_error": 0.0047380667742230416,
+   "z": 0.2811230653724542
+  },
+  {
+   "name": "patch, beta 4.0: rim density",
+   "old": 0.002183349146110057,
+   "old_error": 3.011357809524206e-05,
+   "new": 0.002187228217900063,
+   "new_error": 6.813769610814649e-06,
+   "z": 0.1256386501241152
+  },
+  {
+   "name": "patch, beta 4.0: bulk density",
+   "old": 0.0016813453743443015,
+   "old_error": 2.899256954916801e-05,
+   "new": 0.0016701873211731042,
+   "new_error": 5.280165575542816e-06,
+   "z": -0.378631034026666
+  },
+  {
+   "name": "patch_pore, beta 2.0: wall over bulk",
+   "old": 0.9203123288186508,
+   "old_error": 0.00584932445960925,
+   "new": 0.9175729460163515,
+   "new_error": 0.0013275683798989668,
+   "z": -0.45670949849439346
+  },
+  {
+   "name": "patch_pore, beta 2.0: rim over bulk",
+   "old": 0.928490065395263,
+   "old_error": 0.004341022719839549,
+   "new": 0.9297548187784326,
+   "new_error": 0.0006363344545648776,
+   "z": 0.2882685433380514
+  },
+  {
+   "name": "patch_pore, beta 2.0: rim density",
+   "old": 0.022323292220113852,
+   "old_error": 9.173518224632448e-05,
+   "new": 0.022375326138519926,
+   "new_error": 1.3995122290674409e-05,
+   "z": 0.5607309322895597
+  },
+  {
+   "name": "patch_pore, beta 2.0: bulk density",
+   "old": 0.02404689076690212,
+   "old_error": 6.141091668246274e-05,
+   "new": 0.024065962148923647,
+   "new_error": 1.2339947103431495e-05,
+   "z": 0.3044676725146151
+  },
+  {
+   "name": "patch_pore, beta 3.0: wall over bulk",
+   "old": 0.884057888524463,
+   "old_error": 0.010701719978568192,
+   "new": 0.8868661853083072,
+   "new_error": 0.0026966850015911316,
+   "z": 0.2544610313120188
+  },
+  {
+   "name": "patch_pore, beta 3.0: rim over bulk",
+   "old": 1.0600979384623943,
+   "old_error": 0.009226168511972433,
+   "new": 1.073965649340104,
+   "new_error": 0.001997912076030412,
+   "z": 1.4690352069215087
+  },
+  {
+   "name": "patch_pore, beta 3.0: rim density",
+   "old": 0.006721418406072106,
+   "old_error": 4.5345302971459126e-05,
+   "new": 0.0068224595785895,
+   "new_error": 1.225891670789534e-05,
+   "z": 2.151040669900212
+  },
+  {
+   "name": "patch_pore, beta 3.0: bulk density",
+   "old": 0.006347754793138245,
+   "old_error": 4.2561027564241086e-05,
+   "new": 0.006352777208417423,
+   "new_error": 8.33724552800776e-06,
+   "z": 0.1158040930631762
+  },
+  {
+   "name": "patch_pore, beta 4.0: wall over bulk",
+   "old": 0.9013694923579569,
+   "old_error": 0.025324630205178295,
+   "new": 0.9257533533730032,
+   "new_error": 0.004739522126659828,
+   "z": 0.9464198960644593
+  },
+  {
+   "name": "patch_pore, beta 4.0: rim over bulk",
+   "old": 1.191105254139547,
+   "old_error": 0.019733321620151772,
+   "new": 1.2351895568776157,
+   "new_error": 0.003748583751881546,
+   "z": 2.1947545650045117
+  },
+  {
+   "name": "patch_pore, beta 4.0: rim density",
+   "old": 0.002162001897533207,
+   "old_error": 2.7715955799984354e-05,
+   "new": 0.0022109597367172672,
+   "new_error": 6.545292097301398e-06,
+   "z": 1.7191262962594323
+  },
+  {
+   "name": "patch_pore, beta 4.0: bulk density",
+   "old": 0.001825491927346115,
+   "old_error": 2.9247798785720816e-05,
+   "new": 0.001790200344769593,
+   "new_error": 4.918281590263745e-06,
+   "z": -1.1899337685665847
+  }
+ ],
+ "verdicts": [
+  {
+   "name": "4.1 clean, beta 2.0",
+   "old": [
+    "clean, beta 2.0: hot and ideal starts give the same mean energy (z = +1.01)",
+    true
+   ],
+   "new": [
+    "clean, beta 2.0: hot and ideal starts give the same mean energy (z = +0.06)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 clean, beta 3.0",
+   "old": [
+    "clean, beta 3.0: hot and ideal starts give the same mean energy (z = +1.28)",
+    true
+   ],
+   "new": [
+    "clean, beta 3.0: hot and ideal starts give the same mean energy (z = +0.46)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_s, beta 2.0",
+   "old": [
+    "pore_s, beta 2.0: hot and ideal starts give the same mean energy (z = -0.41)",
+    true
+   ],
+   "new": [
+    "pore_s, beta 2.0: hot and ideal starts give the same mean energy (z = -0.69)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_s, beta 3.0",
+   "old": [
+    "pore_s, beta 3.0: hot and ideal starts give the same mean energy (z = +0.25)",
+    true
+   ],
+   "new": [
+    "pore_s, beta 3.0: hot and ideal starts give the same mean energy (z = -0.49)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_m, beta 2.0",
+   "old": [
+    "pore_m, beta 2.0: hot and ideal starts give the same mean energy (z = +0.13)",
+    true
+   ],
+   "new": [
+    "pore_m, beta 2.0: hot and ideal starts give the same mean energy (z = -0.53)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_m, beta 3.0",
+   "old": [
+    "pore_m, beta 3.0: hot and ideal starts give the same mean energy (z = +0.88)",
+    true
+   ],
+   "new": [
+    "pore_m, beta 3.0: hot and ideal starts give the same mean energy (z = +1.17)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_l, beta 2.0",
+   "old": [
+    "pore_l, beta 2.0: hot and ideal starts give the same mean energy (z = +1.80)",
+    true
+   ],
+   "new": [
+    "pore_l, beta 2.0: hot and ideal starts give the same mean energy (z = -1.68)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pore_l, beta 3.0",
+   "old": [
+    "pore_l, beta 3.0: hot and ideal starts give the same mean energy (z = +1.97)",
+    true
+   ],
+   "new": [
+    "pore_l, beta 3.0: hot and ideal starts give the same mean energy (z = -0.81)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pin_m, beta 2.0",
+   "old": [
+    "pin_m, beta 2.0: hot and ideal starts give the same mean energy (z = -0.42)",
+    true
+   ],
+   "new": [
+    "pin_m, beta 2.0: hot and ideal starts give the same mean energy (z = +0.59)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 pin_m, beta 3.0",
+   "old": [
+    "pin_m, beta 3.0: hot and ideal starts give the same mean energy (z = +0.79)",
+    true
+   ],
+   "new": [
+    "pin_m, beta 3.0: hot and ideal starts give the same mean energy (z = +0.28)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 patch, beta 2.0",
+   "old": [
+    "patch, beta 2.0: hot and ideal starts give the same mean energy (z = -0.41)",
+    true
+   ],
+   "new": [
+    "patch, beta 2.0: hot and ideal starts give the same mean energy (z = +1.46)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 patch, beta 3.0",
+   "old": [
+    "patch, beta 3.0: hot and ideal starts give the same mean energy (z = +0.31)",
+    true
+   ],
+   "new": [
+    "patch, beta 3.0: hot and ideal starts give the same mean energy (z = +0.15)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 patch_pore, beta 2.0",
+   "old": [
+    "patch_pore, beta 2.0: hot and ideal starts give the same mean energy (z = +2.97)",
+    true
+   ],
+   "new": [
+    "patch_pore, beta 2.0: hot and ideal starts give the same mean energy (z = -0.27)",
+    true
+   ]
+  },
+  {
+   "name": "4.1 patch_pore, beta 3.0",
+   "old": [
+    "patch_pore, beta 3.0: hot and ideal starts give the same mean energy (z = -0.37)",
+    true
+   ],
+   "new": [
+    "patch_pore, beta 3.0: hot and ideal starts give the same mean energy (z = -1.39)",
+    true
+   ]
+  },
+  {
+   "name": "4.2 pinned region, beta 2.0",
+   "old": [
+    "pinned region, beta 2.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.530(0.006))",
+    true
+   ],
+   "new": [
+    "pinned region, beta 2.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.524(0.001))",
+    true
+   ]
+  },
+  {
+   "name": "4.2 pinned region, beta 3.0",
+   "old": [
+    "pinned region, beta 3.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.501(0.014))",
+    true
+   ],
+   "new": [
+    "pinned region, beta 3.0: fewer mismatches next to the pinned tiles than in the same zone without them (ratio 0.477(0.003))",
+    true
+   ]
+  }
+ ],
+ "changeable": [
+  {
+   "beta": 2.0,
+   "edges": "changeable (wall and near)",
+   "ratio": 0.7716836192917187,
+   "error": 0.002456231939567031,
+   "pin_over_bulk": [
+    0.7601324239599109,
+    0.0013814754098378601
+   ],
+   "clean_over_bulk": [
+    0.9850311772298472,
+    0.0025739657182186435
+   ]
+  },
+  {
+   "beta": 2.0,
+   "edges": "wall edges",
+   "ratio": 0.6083428484600866,
+   "error": 0.006382694375231906,
+   "pin_over_bulk": [
+    0.6106989466353054,
+    0.0018204200853635672
+   ],
+   "clean_over_bulk": [
+    1.0038729775178306,
+    0.010098537157969266
+   ]
+  },
+  {
+   "beta": 2.0,
+   "edges": "near edges",
+   "ratio": 0.8157550416200593,
+   "error": 0.0029020299084614033,
+   "pin_over_bulk": [
+    0.7994953887185874,
+    0.0015248058598064018
+   ],
+   "clean_over_bulk": [
+    0.9800679713003295,
+    0.0029431740361901145
+   ]
+  },
+  {
+   "beta": 3.0,
+   "edges": "changeable (wall and near)",
+   "ratio": 0.7088396272372294,
+   "error": 0.005980472352881931,
+   "pin_over_bulk": [
+    0.6924550707361414,
+    0.003077907011105146
+   ],
+   "clean_over_bulk": [
+    0.9768853829956596,
+    0.0070053975591757795
+   ]
+  },
+  {
+   "beta": 3.0,
+   "edges": "wall edges",
+   "ratio": 0.59715847514176,
+   "error": 0.009878718224075064,
+   "pin_over_bulk": [
+    0.5782888846138123,
+    0.0050823793162384015
+   ],
+   "clean_over_bulk": [
+    0.9684010337063905,
+    0.013572351569494526
+   ]
+  },
+  {
+   "beta": 3.0,
+   "edges": "near edges",
+   "ratio": 0.7379360086108233,
+   "error": 0.006278516117468694,
+   "pin_over_bulk": [
+    0.7225281148854379,
+    0.0034366995347483178
+   ],
+   "clean_over_bulk": [
+    0.9791202847596623,
+    0.006907168186788273
+   ]
+  },
+  {
+   "beta": 4.0,
+   "edges": "changeable (wall and near)",
+   "ratio": 0.7427934044382843,
+   "error": 0.02089873697612197,
+   "pin_over_bulk": [
+    0.6620749020972685,
+    0.008529175556852316
+   ],
+   "clean_over_bulk": [
+    0.8913311536441861,
+    0.022294651358441463
+   ]
+  },
+  {
+   "beta": 4.0,
+   "edges": "wall edges",
+   "ratio": 0.7140403748788899,
+   "error": 0.031622964445541725,
+   "pin_over_bulk": [
+    0.564885160973869,
+    0.014413316490593847
+   ],
+   "clean_over_bulk": [
+    0.7911109523319049,
+    0.028637021660148098
+   ]
+  },
+  {
+   "beta": 4.0,
+   "edges": "near edges",
+   "ratio": 0.749322389634065,
+   "error": 0.021472658557475006,
+   "pin_over_bulk": [
+    0.6876761021980664,
+    0.008427521915513794
+   ],
+   "clean_over_bulk": [
+    0.9177306213069334,
+    0.023772328792321957
+   ]
+  }
+ ],
+ "edges_of_pin_m": {
+  "frozen": 257,
+  "wall": 54,
+  "near": 205,
+  "bulk": 2212
+ },
+ "part4": {
+  "clean": {
+   "2.0": {
+    "E_hot": [
+     66.59684895833333,
+     0.04985106534832435
+    ],
+    "E_ideal": [
+     66.593046875,
+     0.039197419198242066
+    ],
+    "z": 0.059954807125374945,
+    "drift": [
+     0.07838541666666021,
+     0.05546878786156502
+    ],
+    "density": [
+     [
+      0.024358805747487434,
+      2.879517298828158e-05
+     ],
+     null,
+     [
+      0.02442066233011445,
+      1.3946702234226686e-05
+     ]
+    ],
+    "by_bin": [
+     0.02345982142857143,
+     0.02529467147435897,
+     0.02477784508689839,
+     0.024346568871897154,
+     0.023843553331163198,
+     0.02497828688063063,
+     0.02403979451699834,
+     0.024747831968042068,
+     0.02467853009259259,
+     0.02427802905701754,
+     0.023673403961489897,
+     0.02458298141891892,
+     0.024854244791666667
+    ],
+    "by_bin_err": [
+     8.354480050389434e-05,
+     0.00011535042018427255,
+     9.492064314736144e-05,
+     0.00011387074649055979,
+     8.2402917028127e-05,
+     9.572121799887041e-05,
+     0.00014115064670889004,
+     9.349314727217682e-05,
+     0.00012249460692590616,
+     0.00012814517378833369,
+     7.632642190134946e-05,
+     9.073822473515721e-05,
+     4.990402077435768e-05
+    ],
+    "wall_over_bulk": [
+     0.9974831445993196,
+     0.0014497965475084485
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     15.023177083333334,
+     0.028121447177862465
+    ],
+    "E_ideal": [
+     15.006380208333333,
+     0.023706487880662583
+    ],
+    "z": 0.45667743029921987,
+    "drift": [
+     -0.0015885416666669983,
+     0.025211342333938964
+    ],
+    "density": [
+     [
+      0.005484060929648241,
+      2.0686501750615985e-05
+     ],
+     null,
+     [
+      0.005507348667739628,
+      8.330096176435593e-06
+     ]
+    ],
+    "by_bin": [
+     0.005490013084975371,
+     0.005477864583333333,
+     0.005555996546345812,
+     0.005529733211436168,
+     0.005377536349826388,
+     0.005789062499999999,
+     0.005252804985489221,
+     0.005637230734223301,
+     0.005504253472222221,
+     0.005515403593117411,
+     0.005311538233901515,
+     0.0055462063626126115,
+     0.005615833333333332
+    ],
+    "by_bin_err": [
+     4.3941004994934125e-05,
+     4.986799073869138e-05,
+     3.515104175741911e-05,
+     5.309124018031234e-05,
+     3.7544021681957904e-05,
+     5.1125202886301905e-05,
+     5.1536822493651084e-05,
+     3.848525550028319e-05,
+     4.446508823720949e-05,
+     3.159768088902873e-05,
+     3.6668099650373174e-05,
+     3.785075282445668e-05,
+     2.8518380933623618e-05
+    ],
+    "wall_over_bulk": [
+     0.9959056450519289,
+     0.004510818384523556
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     3.9544791666666668,
+     0.014285424414221827
+    ],
+    "E_ideal": [
+     3.95359375,
+     0.009712287210477039
+    ],
+    "z": 0.05125626069796683,
+    "drift": [
+     0.015520833333333345,
+     0.016269750800385056
+    ],
+    "density": [
+     [
+      0.001373043603433836,
+      1.762384720229941e-05
+     ],
+     null,
+     [
+      0.0014624742936337628,
+      4.298074222015892e-06
+     ]
+    ],
+    "by_bin": [
+     0.0013670592159277504,
+     0.0013792735042735043,
+     0.0015498621323529413,
+     0.0014054535128546102,
+     0.0013580661349826388,
+     0.0016350647522522523,
+     0.0014870633810116086,
+     0.001462821096278317,
+     0.0014353298611111112,
+     0.0014440736757759783,
+     0.0014617858270202025,
+     0.001390695382882883,
+     0.0014688541666666667
+    ],
+    "by_bin_err": [
+     2.4383770026518003e-05,
+     3.2997384898428704e-05,
+     3.033569184693671e-05,
+     3.508389724673762e-05,
+     2.3207740089016736e-05,
+     3.0229356350629904e-05,
+     4.6227780074235394e-05,
+     2.6430012409915814e-05,
+     2.078478635170555e-05,
+     2.1364217917924426e-05,
+     3.0270882080350158e-05,
+     2.763383909435609e-05,
+     2.1084499083224672e-05
+    ],
+    "wall_over_bulk": [
+     0.9396997162118083,
+     0.013678351913408642
+    ]
+   }
+  },
+  "pore_s": {
+   "2.0": {
+    "E_hot": [
+     64.95419270833332,
+     0.043656865463827355
+    ],
+    "E_ideal": [
+     64.99781250000001,
+     0.04548808970463404
+    ],
+    "z": -0.6918472228355439,
+    "drift": [
+     -0.12091145833333705,
+     0.061305062882375756
+    ],
+    "density": [
+     [
+      0.024037771358543417,
+      4.344830501096018e-05
+     ],
+     null,
+     [
+      0.024600201113861388,
+      1.1876726480955704e-05
+     ]
+    ],
+    "by_bin": [
+     0.02482740162037037,
+     0.02355759079391892,
+     0.028643335150193797,
+     0.020387955729166667,
+     0.026343957149621216,
+     0.024041907793209874,
+     0.02714108560090703,
+     0.022867963741987178,
+     0.02336691531308851,
+     0.026233508991745282,
+     0.024467465917818742,
+     0.022997259084855403,
+     0.024671499823446328
+    ],
+    "by_bin_err": [
+     7.276308306487501e-05,
+     5.521394363982222e-05,
+     6.162238327654634e-05,
+     6.269589695835734e-05,
+     4.085222245949659e-05,
+     5.3110859139179014e-05,
+     5.2851785807222324e-05,
+     4.354945584707696e-05,
+     3.080205105942968e-05,
+     3.0035873860525333e-05,
+     3.257040534968014e-05,
+     2.8900740395154357e-05,
+     1.60577652402278e-05
+    ],
+    "wall_over_bulk": [
+     0.9771398910225251,
+     0.0017518764113939082
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     15.112135416666668,
+     0.03834304819153082
+    ],
+    "E_ideal": [
+     15.1415234375,
+     0.04604277713101999
+    ],
+    "z": -0.49047339309403704,
+    "drift": [
+     -0.010091145833333037,
+     0.051167771771368185
+    ],
+    "density": [
+     [
+      0.007090062587535014,
+      4.804796976480215e-05
+     ],
+     null,
+     [
+      0.005656678011551155,
+      1.0467422836837143e-05
+     ]
+    ],
+    "by_bin": [
+     0.007425347222222222,
+     0.006886173282657658,
+     0.007399012839147287,
+     0.0045278645833333325,
+     0.006177152383207072,
+     0.0057113233024691365,
+     0.00649783871882086,
+     0.005059261485042735,
+     0.005375617937853107,
+     0.006104283362814466,
+     0.005430977582565284,
+     0.005031630517503805,
+     0.005653738248146187
+    ],
+    "by_bin_err": [
+     7.173659831714647e-05,
+     6.801737273848744e-05,
+     6.711025898251383e-05,
+     6.459909935357286e-05,
+     2.7790805588038568e-05,
+     2.3405571317339395e-05,
+     5.253831408296457e-05,
+     3.7865533705979284e-05,
+     2.237356388321153e-05,
+     3.057414736337473e-05,
+     3.605582545406921e-05,
+     2.324912721880007e-05,
+     1.648811160262391e-05
+    ],
+    "wall_over_bulk": [
+     1.253297779671763,
+     0.0076810647791245015
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     3.57703125,
+     0.0853091199218482
+    ],
+    "E_ideal": [
+     3.5822526041666665,
+     0.04307256280399284
+    ],
+    "z": -0.05463601315362362,
+    "drift": [
+     0.01873697916666657,
+     0.07747705655202665
+    ],
+    "density": [
+     [
+      0.0023648678221288516,
+      0.00011974623953472401
+     ],
+     null,
+     [
+      0.0013062267945544554,
+      1.5014439983422023e-05
+     ]
+    ],
+    "by_bin": [
+     0.0026128472222222226,
+     0.0022140695382882884,
+     0.002284550629844961,
+     0.0011427734375000003,
+     0.0014914772727272728,
+     0.001332561728395062,
+     0.0015354396967120186,
+     0.0010763888888888889,
+     0.0011243158545197742,
+     0.0013919086576257862,
+     0.0010347662250384025,
+     0.0010330752949010654,
+     0.0013476700432556497
+    ],
+    "by_bin_err": [
+     0.000266485986605485,
+     8.177702535544921e-05,
+     0.00016176330939481358,
+     0.00013897846874327978,
+     4.016201885246312e-05,
+     1.7959241621520113e-05,
+     4.120299306788567e-05,
+     2.3763225156412194e-05,
+     2.001532936588177e-05,
+     4.2214244032327046e-05,
+     3.546272810189156e-05,
+     1.3212307826625233e-05,
+     1.654163707331309e-05
+    ],
+    "wall_over_bulk": [
+     1.800508928015971,
+     0.0789350682337902
+    ]
+   }
+  },
+  "pore_m": {
+   "2.0": {
+    "E_hot": [
+     58.87513020833333,
+     0.04654949045745779
+    ],
+    "E_ideal": [
+     58.91229166666667,
+     0.05156528822427755
+    ],
+    "z": -0.5349418296643061,
+    "drift": [
+     0.05820312500000324,
+     0.07103847743936183
+    ],
+    "density": [
+     [
+      0.02195118775406504,
+      4.697554391195996e-05
+     ],
+     null,
+     [
+      0.024590288177177518,
+      1.3369682583277885e-05
+     ]
+    ],
+    "by_bin": [
+     0.020081174182489444,
+     0.023123656580687827,
+     0.028034145677860698,
+     0.02320721084770115,
+     0.023045858923410403,
+     0.02667020804716117,
+     0.02284148916873963,
+     0.0242431482605178,
+     0.023376707175925927,
+     0.02525970500168691,
+     0.025427911931818186,
+     0.023980433558558556,
+     0.024790807291666668
+    ],
+    "by_bin_err": [
+     7.275444164744968e-05,
+     3.69461069167698e-05,
+     3.995286324817678e-05,
+     4.7059450453006694e-05,
+     3.864626856756208e-05,
+     3.0120756731281522e-05,
+     2.8967698896983454e-05,
+     3.113295236669792e-05,
+     3.328834738022823e-05,
+     2.4248271172027557e-05,
+     3.01361827211081e-05,
+     3.255001718958764e-05,
+     2.3033259259406757e-05
+    ],
+    "wall_over_bulk": [
+     0.8926733639156075,
+     0.0017872494920917268
+    ],
+    "like_for_like": [
+     0.8949257626545526,
+     0.0022141160048440803
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     14.259283854166668,
+     0.033385267532764266
+    ],
+    "E_ideal": [
+     14.196770833333334,
+     0.04149287976485309
+    ],
+    "z": 1.173814223523947,
+    "drift": [
+     -0.007539062500000138,
+     0.04368556987425294
+    ],
+    "density": [
+     [
+      0.005871824186991869,
+      2.3630417027382864e-05
+     ],
+     null,
+     [
+      0.005888021421978602,
+      1.0794362485379175e-05
+     ]
+    ],
+    "by_bin": [
+     0.00495673457278481,
+     0.006445570849867725,
+     0.00790281988495025,
+     0.004945985991379309,
+     0.005495845375722543,
+     0.00654225331959707,
+     0.005616125103648424,
+     0.005219679156553398,
+     0.0052093750000000005,
+     0.006291513790485831,
+     0.00637179904513889,
+     0.00574095579954955,
+     0.005728984375000001
+    ],
+    "by_bin_err": [
+     3.33543872902572e-05,
+     2.3226975458012813e-05,
+     2.7265089784191824e-05,
+     2.0708384900033435e-05,
+     1.939901386772435e-05,
+     1.7911492441416524e-05,
+     1.4627107013869602e-05,
+     1.3677564443375807e-05,
+     1.5720783675655082e-05,
+     1.7154106166771926e-05,
+     1.8928605449236738e-05,
+     1.6351320545520065e-05,
+     2.1367864881793256e-05
+    ],
+    "wall_over_bulk": [
+     0.997230883984782,
+     0.0033902695106701485
+    ],
+    "like_for_like": [
+     1.0013306872387333,
+     0.005670837224299389
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     3.9683984375,
+     0.0368839478253993
+    ],
+    "E_ideal": [
+     3.933307291666667,
+     0.03534767010364852
+    ],
+    "z": 0.6868896901035965,
+    "drift": [
+     0.017565104166666692,
+     0.05320729483181365
+    ],
+    "density": [
+     [
+      0.001892308180894309,
+      1.947117614179209e-05
+     ],
+     null,
+     [
+      0.0016107277068264016,
+      1.0629560885819058e-05
+     ]
+    ],
+    "by_bin": [
+     0.0017978639240506327,
+     0.0019515232308201058,
+     0.0025423177083333335,
+     0.0012195581896551726,
+     0.0017643981815992293,
+     0.001899539262820513,
+     0.0017295035240464348,
+     0.0012018987661812296,
+     0.0011496238425925925,
+     0.0018198855010121454,
+     0.0016639786537247475,
+     0.0016921452702702703,
+     0.0013549218749999996
+    ],
+    "by_bin_err": [
+     3.7942998467484016e-05,
+     1.601696861805428e-05,
+     2.0761862118970553e-05,
+     1.4885610511297206e-05,
+     1.3074129311410355e-05,
+     1.5137916394002571e-05,
+     9.916275809214636e-06,
+     1.3307580204750777e-05,
+     1.2893965559128432e-05,
+     1.4807735601132616e-05,
+     1.8998000275652964e-05,
+     2.094738565731261e-05,
+     2.2356558127968742e-05
+    ],
+    "wall_over_bulk": [
+     1.1754793545715772,
+     0.011507272585618797
+    ],
+    "like_for_like": [
+     1.250909555778374,
+     0.021943130030216494
+    ]
+   }
+  },
+  "pore_l": {
+   "2.0": {
+    "E_hot": [
+     46.141171875,
+     0.0235292868982798
+    ],
+    "E_ideal": [
+     46.20325520833333,
+     0.0285294090860296
+    ],
+    "z": -1.6788144603124289,
+    "drift": [
+     0.020390624999999662,
+     0.0548773520283731
+    ],
+    "density": [
+     [
+      0.024329243977864585,
+      2.2978955751548273e-05
+     ],
+     null,
+     [
+      0.024157870024386408,
+      1.0539632795757666e-05
+     ]
+    ],
+    "by_bin": [
+     0.01635633680555556,
+     0.029714087041884815,
+     0.021292016006097557,
+     0.023636750508130088,
+     0.02548989540289257,
+     0.024351279670423498,
+     0.025615234375000004,
+     0.022988382975260416,
+     0.025907029115437154,
+     0.024772002551020404,
+     0.021299983198924732,
+     0.0,
+     0.0
+    ],
+    "by_bin_err": [
+     3.473744717774439e-05,
+     2.5329413882653218e-05,
+     3.203285999859427e-05,
+     2.5111176005740304e-05,
+     2.233614014744457e-05,
+     2.3328111436503438e-05,
+     2.7401952186147997e-05,
+     3.0211194329829947e-05,
+     5.002693011419148e-05,
+     4.342095589272498e-05,
+     7.195221087803863e-05,
+     0.0,
+     0.0
+    ],
+    "wall_over_bulk": [
+     1.0070984403442569,
+     0.0010031686477980568
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     11.386627604166666,
+     0.02688348554365912
+    ],
+    "E_ideal": [
+     11.4205859375,
+     0.032396616074133945
+    ],
+    "z": -0.8066448018908016,
+    "drift": [
+     -0.027864583333333248,
+     0.033849346999768035
+    ],
+    "density": [
+     [
+      0.0065860595703125,
+      1.843678916783105e-05
+     ],
+     null,
+     [
+      0.0058502628749737785,
+      1.111807075874911e-05
+     ]
+    ],
+    "by_bin": [
+     0.003593144379844961,
+     0.008607452552356022,
+     0.005073742378048781,
+     0.00548513719512195,
+     0.005983584065082646,
+     0.005915113772199455,
+     0.006635182291666665,
+     0.005470954047309027,
+     0.006930765454234974,
+     0.005886479591836733,
+     0.0035011340725806454,
+     0.0,
+     0.0
+    ],
+    "by_bin_err": [
+     2.1313723267066275e-05,
+     2.1906707189331814e-05,
+     1.5044117755140669e-05,
+     1.787207480995564e-05,
+     2.2999689234951143e-05,
+     1.2109718155217657e-05,
+     2.1078621014048508e-05,
+     1.4646694120624017e-05,
+     2.635367307157547e-05,
+     2.529481679231127e-05,
+     3.051989971233645e-05,
+     0.0,
+     0.0
+    ],
+    "wall_over_bulk": [
+     1.1258164129953265,
+     0.0029327049823198808
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     2.8881380208333334,
+     0.02137122006009286
+    ],
+    "E_ideal": [
+     2.882643229166667,
+     0.018217632449663592
+    ],
+    "z": 0.1956679821774999,
+    "drift": [
+     -0.01671874999999992,
+     0.030730053693685616
+    ],
+    "density": [
+     [
+      0.0018598429361979167,
+      1.1893308263133984e-05
+     ],
+     null,
+     [
+      0.001441309556586952,
+      6.803357737396555e-06
+     ]
+    ],
+    "by_bin": [
+     0.0009081778908268733,
+     0.0025025905322862132,
+     0.0013657583841463414,
+     0.0012508892276422766,
+     0.0014427567579201105,
+     0.0014200979764344265,
+     0.0016547916666666668,
+     0.0013444010416666665,
+     0.0019345009392076507,
+     0.0013825334821428571,
+     0.00047925067204301083,
+     0.0,
+     0.0
+    ],
+    "by_bin_err": [
+     1.5633952653487354e-05,
+     1.3588451994970182e-05,
+     1.1146998585650706e-05,
+     1.2815182692326406e-05,
+     1.142633589214037e-05,
+     1.0571508673753373e-05,
+     1.003347611354844e-05,
+     1.3159285835640278e-05,
+     1.7795733690582208e-05,
+     1.2987152415338152e-05,
+     8.601044826253489e-06,
+     0.0,
+     0.0
+    ],
+    "wall_over_bulk": [
+     1.2903924001594695,
+     0.005663655043679392
+    ]
+   }
+  },
+  "pin_m": {
+   "2.0": {
+    "E_hot": [
+     58.03151041666666,
+     0.039986902423811
+    ],
+    "E_ideal": [
+     58.00244791666667,
+     0.028130783227425946
+    ],
+    "z": 0.5944391033123646,
+    "drift": [
+     -0.06911458333333464,
+     0.058230371132011745
+    ],
+    "density": [
+     [
+      0.011950262379606365,
+      2.213197661923482e-05
+     ],
+     null,
+     [
+      0.022858701604971388,
+      8.974777376019365e-06
+     ]
+    ],
+    "by_bin": [
+     0.011791839850164203,
+     0.012115184294871795,
+     0.019046693961675576,
+     0.01687998670212766,
+     0.019531148274739583,
+     0.025819503096846847,
+     0.022565039386401326,
+     0.023652312146035602,
+     0.02310037615740741,
+     0.02505782936909582,
+     0.02534806068497475,
+     0.02378248170045045,
+     0.024450208333333334
+    ],
+    "by_bin_err": [
+     2.5852404980586917e-05,
+     2.4411152469069865e-05,
+     3.248408360023612e-05,
+     2.5287817530893907e-05,
+     2.8114428849899425e-05,
+     3.0334234319868025e-05,
+     3.1192553262127723e-05,
+     2.6802002949279508e-05,
+     2.4987788906217676e-05,
+     3.509354751904514e-05,
+     2.6289240484391957e-05,
+     2.75934774059061e-05,
+     3.371108618821496e-05
+    ],
+    "wall_over_bulk": [
+     0.522788592034017,
+     0.0009499303320236023
+    ],
+    "like_for_like": [
+     0.524107695317515,
+     0.00121951454797149
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     12.903515625,
+     0.0447646231143137
+    ],
+    "E_ideal": [
+     12.88796875,
+     0.033384939977529414
+    ],
+    "z": 0.2784039586754413,
+    "drift": [
+     -0.0027343750000000666,
+     0.04096364633947483
+    ],
+    "density": [
+     [
+      0.00243142797319933,
+      1.3384195016206128e-05
+     ],
+     null,
+     [
+      0.005119327834406294,
+      1.0158323539022506e-05
+     ]
+    ],
+    "by_bin": [
+     0.0025216158661740557,
+     0.0023375400641025643,
+     0.004415176581996436,
+     0.0034993489583333335,
+     0.0039926825629340275,
+     0.006127217060810809,
+     0.00517474476575456,
+     0.004532071703074433,
+     0.004986574074074075,
+     0.005892032515182187,
+     0.006233206084280302,
+     0.005783326295045044,
+     0.005111458333333332
+    ],
+    "by_bin_err": [
+     1.5881436276562815e-05,
+     1.2995136906613205e-05,
+     1.799395248678634e-05,
+     1.5933759078576324e-05,
+     1.45984911217311e-05,
+     2.0480735247147796e-05,
+     1.7471535709873023e-05,
+     1.3649698040449635e-05,
+     1.869086098113502e-05,
+     1.5209127724330235e-05,
+     1.8774244054269405e-05,
+     1.6800438658307627e-05,
+     1.6889844791437688e-05
+    ],
+    "wall_over_bulk": [
+     0.4749016176214213,
+     0.002105702412198593
+    ],
+    "like_for_like": [
+     0.4768540272674715,
+     0.003022490074929432
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     3.5702864583333334,
+     0.012380079785945065
+    ],
+    "E_ideal": [
+     3.5888020833333334,
+     0.012038042214529629
+    ],
+    "z": -1.0722560675419768,
+    "drift": [
+     0.016015625000000075,
+     0.014438059752246588
+    ],
+    "density": [
+     [
+      0.0006470830716080403,
+      8.462037474135846e-06
+     ],
+     null,
+     [
+      0.001425753308297568,
+      3.1873092382566626e-06
+     ]
+    ],
+    "by_bin": [
+     0.0007812179289819376,
+     0.0005074452457264958,
+     0.0011726061163101602,
+     0.0009631261081560286,
+     0.001115688747829861,
+     0.001721600506756757,
+     0.0015066594112769485,
+     0.0008531806229773464,
+     0.0011393229166666665,
+     0.0018495645664642377,
+     0.0020341846196338382,
+     0.002035050675675675,
+     0.0011346354166666666
+    ],
+    "by_bin_err": [
+     1.3557742144557627e-05,
+     6.009755990259993e-06,
+     1.4245531926655956e-05,
+     7.264237066273983e-06,
+     8.121192788369984e-06,
+     1.193524197011335e-05,
+     1.0508324990380136e-05,
+     7.386861989182942e-06,
+     7.919411171688954e-06,
+     1.0298749827040294e-05,
+     1.0053016247889278e-05,
+     1.2544774834148261e-05,
+     1.0045465187224181e-05
+    ],
+    "wall_over_bulk": [
+     0.4538561138769585,
+     0.005843696792050522
+    ],
+    "like_for_like": [
+     0.4829799414078565,
+     0.00938600794279391
+    ]
+   }
+  },
+  "patch": {
+   "2.0": {
+    "E_hot": [
+     72.68440104166666,
+     0.03684562583085621
+    ],
+    "E_ideal": [
+     72.6172265625,
+     0.027524562360057948
+    ],
+    "z": 1.4605903160836258,
+    "drift": [
+     0.09613281249999783,
+     0.05516280340830733
+    ],
+    "density": [
+     [
+      0.024517839219835066,
+      2.667411352355816e-05
+     ],
+     [
+      0.022575110689437065,
+      1.561549029557181e-05
+     ],
+     [
+      0.024482060185185183,
+      1.028316648377607e-05
+     ]
+    ],
+    "by_bin": [
+     0.024264322916666664,
+     0.024793400418931164,
+     0.024203479493891785,
+     0.023033781424581002,
+     0.02819785626073883,
+     0.022296846998207887,
+     0.02444541807432432,
+     0.026521841195913463,
+     0.024929535964439652,
+     0.02470767969787517,
+     0.024917953371062992,
+     0.022477405024509803,
+     0.022044946702860172
+    ],
+    "by_bin_err": [
+     3.094299238925995e-05,
+     3.395251149868466e-05,
+     3.040523050683513e-05,
+     2.2960628248398234e-05,
+     3.3512227529454174e-05,
+     2.857416795343527e-05,
+     2.5670414562605374e-05,
+     2.697016904937384e-05,
+     2.3004886856359717e-05,
+     2.139529737496331e-05,
+     2.696137796997922e-05,
+     2.0377206328970888e-05,
+     1.66231282711393e-05
+    ],
+    "wall_over_bulk": [
+     1.0014666696295969,
+     0.0011616872802038833
+    ],
+    "rim_over_bulk": [
+     0.9221150421701075,
+     0.0008116520755002848
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     18.88296875,
+     0.027125678034920494
+    ],
+    "E_ideal": [
+     18.876093750000003,
+     0.03664229135731496
+    ],
+    "z": 0.15080018520188362,
+    "drift": [
+     -0.08244791666666662,
+     0.04606593725321133
+    ],
+    "density": [
+     [
+      0.005508660210503473,
+      1.4617290016665159e-05
+     ],
+     [
+      0.006810217030360531,
+      1.2390159077605977e-05
+     ],
+     [
+      0.0062828904883961215,
+      7.697307041634377e-06
+     ]
+    ],
+    "by_bin": [
+     0.0057662109375,
+     0.0052287137681159435,
+     0.00630913912521815,
+     0.005734476838919926,
+     0.007295727287371134,
+     0.005586497535842294,
+     0.005921065596846845,
+     0.007306941105769232,
+     0.006454713317169541,
+     0.006365579349269588,
+     0.006441570291994751,
+     0.006045831418504901,
+     0.00654048596398305
+    ],
+    "by_bin_err": [
+     1.986701409294271e-05,
+     1.8696724436259914e-05,
+     1.8492027008488035e-05,
+     1.749575579780381e-05,
+     1.816112318275119e-05,
+     1.4456571734290501e-05,
+     1.378172743659639e-05,
+     1.580745314913037e-05,
+     1.961483033607861e-05,
+     1.4062008120811185e-05,
+     1.3455162631633135e-05,
+     1.423157017951642e-05,
+     1.2766215353025146e-05
+    ],
+    "wall_over_bulk": [
+     0.8767863433164915,
+     0.0022576967842783467
+    ],
+    "rim_over_bulk": [
+     1.0839413278676728,
+     0.0016961551805765064
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     5.0978125,
+     0.018206036913414027
+    ],
+    "E_ideal": [
+     5.1404296875,
+     0.01641672911312067
+    ],
+    "z": -1.7384364988621461,
+    "drift": [
+     -0.010169270833333133,
+     0.025006606565566896
+    ],
+    "density": [
+     [
+      0.0012085130479600695,
+      7.071353385112797e-06
+     ],
+     [
+      0.002187228217900063,
+      6.813769610814649e-06
+     ],
+     [
+      0.0016701873211731042,
+      5.280165575542816e-06
+     ]
+    ],
+    "by_bin": [
+     0.0014014973958333332,
+     0.000998747452445652,
+     0.0015663857984293192,
+     0.0015914149790502794,
+     0.0018955380154639175,
+     0.0013881538418458786,
+     0.0014502744932432434,
+     0.0020166328625801284,
+     0.0016964405980603448,
+     0.0017732714973439573,
+     0.0017819574311023622,
+     0.001770929074754902,
+     0.002085471287959039
+    ],
+    "by_bin_err": [
+     1.0929490304757244e-05,
+     7.454402881845863e-06,
+     1.5781411835330978e-05,
+     8.947455385050662e-06,
+     9.54217198274454e-06,
+     1.0229665584781739e-05,
+     7.930435917156723e-06,
+     8.944128743315843e-06,
+     8.987043425014497e-06,
+     7.849192493272184e-06,
+     1.3599695889054544e-05,
+     1.2406348963418494e-05,
+     7.055528294816416e-06
+    ],
+    "wall_over_bulk": [
+     0.7237994197718469,
+     0.0047963433500762456
+    ],
+    "rim_over_bulk": [
+     1.3098425157851112,
+     0.0047380667742230416
+    ]
+   }
+  },
+  "patch_pore": {
+   "2.0": {
+    "E_hot": [
+     63.854765625,
+     0.04840996407800971
+    ],
+    "E_ideal": [
+     63.8708203125,
+     0.033162640589746877
+    ],
+    "z": -0.2735995312460876,
+    "drift": [
+     0.03233072916666657,
+     0.04636277352806281
+    ],
+    "density": [
+     [
+      0.022082116740319867,
+      3.0387393684710386e-05
+     ],
+     [
+      0.022375326138519926,
+      1.3995122290674409e-05
+     ],
+     [
+      0.024065962148923647,
+      1.2339947103431495e-05
+     ]
+    ],
+    "by_bin": [
+     0.020568415637860087,
+     0.023130063657407402,
+     0.02376635058842239,
+     0.022434231505102042,
+     0.02751912434895833,
+     0.022032005352209942,
+     0.02395368806306307,
+     0.026299266326121794,
+     0.024348144531250004,
+     0.024360500705511295,
+     0.024518075377296587,
+     0.022160740272671568,
+     0.021881151792019778
+    ],
+    "by_bin_err": [
+     4.484701855212672e-05,
+     3.960289740411862e-05,
+     3.4271895891836626e-05,
+     4.343164976083566e-05,
+     3.1411753718917535e-05,
+     3.1717126970539844e-05,
+     2.7611801084529153e-05,
+     3.4892788508124846e-05,
+     3.067717359525512e-05,
+     2.791679080666882e-05,
+     3.1818855237343e-05,
+     2.2718461638801884e-05,
+     1.5770133985150106e-05
+    ],
+    "wall_over_bulk": [
+     0.9175729460163515,
+     0.0013275683798989668
+    ],
+    "rim_over_bulk": [
+     0.9297548187784326,
+     0.0006363344545648776
+    ]
+   },
+   "3.0": {
+    "E_hot": [
+     17.274205729166667,
+     0.027656797433573008
+    ],
+    "E_ideal": [
+     17.330104166666665,
+     0.029333889426152414
+    ],
+    "z": -1.3865093803370268,
+    "drift": [
+     0.010039062499998863,
+     0.037246512765021285
+    ],
+    "density": [
+     [
+      0.005633910721801347,
+      1.7106872437006328e-05
+     ],
+     [
+      0.0068224595785895,
+      1.225891670789534e-05
+     ],
+     [
+      0.006352777208417423,
+      8.33724552800776e-06
+     ]
+    ],
+    "by_bin": [
+     0.005086323302469136,
+     0.006013009704415954,
+     0.0070526200699745556,
+     0.00584910005668934,
+     0.007488495797821969,
+     0.005693665112799263,
+     0.006030686936936936,
+     0.0073060021033653855,
+     0.0063507711476293105,
+     0.006412034155046481,
+     0.006339300360892391,
+     0.005966509650735295,
+     0.006574582891949152
+    ],
+    "by_bin_err": [
+     2.1045555617486528e-05,
+     2.195615086878091e-05,
+     2.6029101500403935e-05,
+     1.821778629290161e-05,
+     2.0811712912361785e-05,
+     1.4719812392550913e-05,
+     1.6984949643644315e-05,
+     1.9946319534133082e-05,
+     1.3354778410721076e-05,
+     1.351208620726156e-05,
+     1.4938162787760412e-05,
+     1.3001459441355974e-05,
+     1.1955227733111962e-05
+    ],
+    "wall_over_bulk": [
+     0.8868661853083072,
+     0.0026966850015911316
+    ],
+    "rim_over_bulk": [
+     1.073965649340104,
+     0.001997912076030412
+    ]
+   },
+   "4.0": {
+    "E_hot": [
+     5.0612109375,
+     0.014213963362372543
+    ],
+    "E_ideal": [
+     5.021653645833333,
+     0.018099693667616174
+    ],
+    "z": 1.7188498406918182,
+    "drift": [
+     0.007864583333333452,
+     0.020697513842804282
+    ],
+    "density": [
+     [
+      0.0016569668034511784,
+      7.612951080994088e-06
+     ],
+     [
+      0.0022109597367172672,
+      6.545292097301398e-06
+     ],
+     [
+      0.001790200344769593,
+      4.918281590263745e-06
+     ]
+    ],
+    "by_bin": [
+     0.0014338991769547323,
+     0.0018113982371794875,
+     0.0021510217875318066,
+     0.0018506855867346935,
+     0.0022096206202651516,
+     0.0015101648825966854,
+     0.0015510627815315315,
+     0.0020723470052083333,
+     0.0016939711296695404,
+     0.0018427332337317397,
+     0.0017447147719816271,
+     0.0017821786917892157,
+     0.00210985776394774
+    ],
+    "by_bin_err": [
+     1.0174655761856874e-05,
+     1.0404040219489822e-05,
+     2.2459130347296893e-05,
+     1.3764750312769471e-05,
+     1.2171804617123897e-05,
+     1.0938589270993525e-05,
+     9.236666217804988e-06,
+     9.198821268723315e-06,
+     8.628182778541876e-06,
+     7.1154667640154e-06,
+     8.670445345384812e-06,
+     9.261646713143073e-06,
+     6.104793133400888e-06
+    ],
+    "wall_over_bulk": [
+     0.9257533533730032,
+     0.004739522126659828
+    ],
+    "rim_over_bulk": [
+     1.2351895568776157,
+     0.003748583751881546
+    ]
+   }
+  }
+ }
+}
