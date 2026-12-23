@@ -33,6 +33,7 @@ Parts:
   sqrt(chi2 / dof) on its errors. The lines of the three scripts are then judged again with the errors
   so widened. The common slope of part 4 is no call of `wls`; its chi-square is read from the results,
   and its error would be widened only if p were below 0.05 (the part stops then).
+  Added on request: the energy with a term in 1/N^2 on the five cells; no line uses these fits.
 - table: writes gates/records/REQUOTE.md from the parts, rows for the gates thread first: error changed
   by more than 10%, a flag, or a changed verdict.
 
@@ -242,6 +243,19 @@ def stored(settings):
     return (STORE / (chain_name(full) + ".npz")).exists()
 
 
+def second_term(scan):
+    """The energy in 1/N with a term in 1/N^2 added, on all basic cells (gates thread, 23 December)."""
+    from scripts.m5.analysis import wls
+    rows = []
+    for b in sorted({b for _, b in scan}):
+        cells = [n for n in (76, 199, 521, 1364, 3571) if (n, b) in scan]
+        par, err, chi2, dof, p = wls([1 / n for n in cells], [scan[(n, b)]["e"]["mean"] for n in cells],
+                                     [scan[(n, b)]["e"]["error"] for n in cells], powers=(0, 1, 2))
+        rows.append({"name": f"energy at beta {b} in 1/N and 1/N^2, {len(cells)} cells from 76 tiles on (added)", "parameters": [float(v) for v in par],
+                     "error": [float(v) for v in err], "chi2": chi2, "dof": dof, "p": p, "factor": math.sqrt(chi2 / dof) if p < 0.05 else 1.0, "flags": []})
+    return rows
+
+
 def fits():
     from scripts.m5 import addendum, analysis, exit_test, zero_temperature
     cache = ROOT / "data" / "gates" / "requote_m5_scan"            # the scan's points with the revised tool
@@ -298,6 +312,7 @@ def fits():
         raise SystemExit("The common slope's fit is poor: its error has to be widened too.")
     rows.insert(0, {"name": "energy at beta 1, common slope of the 76 and 199 families", "parameters": [float(v) for v in par],
                     "error": [float(v) for v in err], "chi2": chi2, "dof": 2, "p": p, "factor": 1.0, "flags": []})
+    rows += second_term(exit_test.scan_points(None))
     judged = [{"script": name, "name": a[0], "formal": a[1], "widened": b[1], "details": [a[2], b[2]]}
               for name in scripts for a, b in zip(result[name, False], result[name, True], strict=True)]
     save("fits", rows, judged=judged, changed=[r["name"] for r in judged if r["formal"] != r["widened"]])
