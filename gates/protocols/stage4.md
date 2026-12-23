@@ -424,3 +424,15 @@ Per gate:
   at about 3.5 errors of the extension). A failure of (2) is a finding for the gates thread
   to class. Slope and line B of the extension are records. G30 is PASSED when (1) is judged
   and passes or is waived as written, and (2) passes.
+- G30 extension, outcome (script 79b3635 at 17:11 UTC, result 4082c0e at 17:16 UTC, log
+  G30_extension.log): PASSED 3 of 3. The fit has three levels (chi-square 0.0 on 1, p 0.88),
+  no waiver used. Starts: +0.0075(32) at beta 4.0 (p 0.024 on 30) and -0.0015(26) at 4.2
+  (p 0.58); the first run's lean of -0.007 does not repeat (opposite sign at 4.0), so it
+  was chance. The runner used 32 chains of 5,000 states a temperature (the chain length of
+  the first run, four times the chains) in place of 8 of 20,000: accepted, it was committed
+  before the run and gives line 2 thirty degrees of freedom. Checks without any start: the
+  mean energy from G32's counted levels is 2.1619 and 2.1087; both runs together give
+  2.1615(14) and 2.1076(12). M5's stored chains at beta 3.5 and 4, random minus ordered
+  starts on nine points: signed sum of z over root 9 is -0.01 (M5_starts.txt).
+  **G30 is PASSED: 39 of 40 lines in the first run, the fortieth judged and passed in the
+  extension, the starts line passed.**
