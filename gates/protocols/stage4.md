@@ -361,7 +361,7 @@ Per gate:
   S1") was wrong in that form and is withdrawn. What stands, by measurement: x is the slowest
   coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps), M7's
   window held 0.6 to 49 of its times against the 800 that rule U3 asks, and line B finds no
-  discrepancy (42 of 42; in the requote 5 of 102 numbers move by more than 2 errors, none by
+  discrepancy (42 of 42; in the requote 8 of 102 numbers move by more than 2 errors (corrected 15:10 UTC from 5), none by
   3). Class of finding 2: S3 for M7's values (they stand), with the amendment that the error bars
   of M7's part 4 (equilibrium near walls, production part p3) were not certified by their runs and that the long-run values are quoted beside
   them as the better estimates. D and E are records. KS on 16 against 16 chains has little

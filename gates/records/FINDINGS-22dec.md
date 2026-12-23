@@ -114,14 +114,14 @@ fail outright; the rerun of the exit tests after the fix is the proof. Class S2.
   14). On 76 tiles flips join every tiling of the three lowest levels (count with the ceiling
   at energy 8 equals the flip-free count), on 199 tiles of the two lowest. The lowest energy
   of a k x k supercell is 2 k^2 (M5 record, Section 4, item 8).
-- Finding 2: confirmed and restated, class S3. F2 on M7's sixteen layouts: the position x is
+- Finding 2: confirmed and restated, class S3. F2 on the seven layouts of M7's part 4: the position x is
   the slowest coordinate wherever an obstacle or a fixed edge sets a frame (71 to 6,559
   sweeps), and energy and wall density are associated with x. I first read the failed line C
   as "M7's numbers may be biased" (S1). ChatGPT's review R3 showed, and I confirmed on the
   exact pin29 and pore29 tables, that such a slope exists at exact equilibrium: it is an
   association, not a bias. What remains is a statement about length: M7's window held 0.6 to
   49 times of x, the rule from G24 asks 800. Runs twenty-four times longer agree with M7's
-  values (42 of 42 lines; 5 of 102 numbers move by more than two errors, none by three; no
+  values (42 of 42 lines; 8 of 102 numbers move by more than two errors, where about 5 are expected by chance, none by three; three of the eight hold the clean cell at beta 4; no
   criterion changes). M7's values stand; the long-run values are quoted beside them. On the
   clean cell x diffuses freely and far more slowly than the runs: chains from the ideal
   start stay near one position, which shows at beta 4 in a zone fixed in space (0.914(23) of

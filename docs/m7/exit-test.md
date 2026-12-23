@@ -363,8 +363,9 @@ longer). Four things are corrected or added; the original text above stays as it
    or a fixed edge; that is ordinary equilibrium behaviour and no bias. The sentence of
    Section 3.4, "no sign in the energy of a slow mode on the scale of these runs", is true
    of the energy and misses x. Runs of 96,000 sweeps on the same layouts, half hot and half ideal starts (32 chains per
-   row, `gates/records/REQUOTE_M7.md`) agree with part 4: 42 of 42 comparison lines, 5 of 102
-   numbers apart by more than two errors, none by three. **The values of Section 3.4 stand;
+   row, `gates/records/REQUOTE_M7.md`) agree with part 4: 42 of 42 comparison lines, 8 of 102
+   numbers apart by more than two errors (about 5 are expected by chance; three of the eight
+   hold the clean cell at beta 4, see item 3), none by three. **The values of Section 3.4 stand;
    the long-run values are the better estimates**, quoted in item 3. On the clean cell x
    diffuses freely and does not relax within any of these runs (see item 3, last point).
    From M8 on x is a monitor of every run with an obstacle.
