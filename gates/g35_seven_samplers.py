@@ -34,6 +34,8 @@ Runner, same time, before the run: every sampler, Python too, now has `readings`
 times); the slowest time of M5's pilot holds for all rules but two: the heat bath accepts at least half as
 often (time taken twice as long), the Hastings form is measured (four chains of 2,000 readings) and runs
 1,000 slow and 4,800 energy times.
+Record only (gates thread, 23 December 2026, 16:05 UTC, before the run): M5's slowest time covers even quantities. The
+lines of the odd s_b print its own measured time and the length of a chain in those times.
 
   python gates/g35_seven_samplers.py
 """
@@ -123,6 +125,8 @@ def values(runs, tiles, beta, name, slow):
     """{quantity: `Mean`} of one sampler; ``slow``: its slowest time in readings."""
     out = {q: mean_of([r["x"][:, column] for r in runs], f"{name}: {q}", slow) for q, column in (("E/N", 0), ("W2", 1), ("F", 2), ("s_b", 3))}
     out["E/N"] = out["E/N"].times(1 / tiles)
+    odd = float(np.mean([errors.tau_int(r["x"][:, 3].tolist())["tau_int"] for r in runs]))
+    out["s_b time"] = (odd * int(runs[0]["every"]), len(runs[0]["x"]) / odd)                 # sweeps, chain length in it
     out["c"] = heat_of([r["x"][:, 0] for r in runs], beta, tiles, f"{name}: specific heat", slow)
     return out
 
@@ -132,8 +136,10 @@ def agreement(table, quantity):
     groups = [row[quantity] for row in table.values()]
     f = fit_test([[1.0]] * len(groups), groups, f"G35 {quantity}")
     trust = ", ".join(f"{k} {m.trusted}/{m.chains}" for k, m in ((k, row[quantity]) for k, row in table.items()) if m.trusted < 0.75 * m.chains)
+    own = ("; own time of s_b in sweeps and chain length in it: " + ", ".join(f"{k} {row['s_b time'][0]:.1f}, {row['s_b time'][1]:.0f}" for k, row in table.items())
+           if quantity == "s_b" else "")
     return f["p"], (f"mean {f['parameters'][0].value:.5f}, {fit_text(f)}; "
-                    + (f"few trusted chains: {trust}" if trust else "at least three in four chains trusted in every sampler")), why_of(groups)
+                    + (f"few trusted chains: {trust}" if trust else "at least three in four chains trusted in every sampler") + own), why_of(groups)
 
 
 def time_line(table, k):
