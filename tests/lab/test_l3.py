@@ -231,3 +231,9 @@ def test_histogram_passes_at_the_true_temperature_and_fails_at_a_wrong_one():
     assert wrong["p_corrected"] < 1e-6
     lab.set_temperature(0.5)
     assert lab.histogram.report(0.5)["sweeps"] == 0     # a new temperature starts a new count
+
+
+def test_the_committed_demo_run_replays_on_this_core():
+    """Moves, random numbers and panel keyframes of the demo run against the core as it is now. A
+    core change that moves a panel number needs the demo recorded again (tools/record_demo.py)."""
+    replay_run(json.loads((ROOT / "lab-studio" / "runs" / "demo-cell-199.json").read_text(encoding="utf-8")))
