@@ -212,3 +212,40 @@ Not reached within the runs, so quoted without a value (17): M6 part 3, 76 tiles
 | M7 part 3, patch, slow: pairs | 0.0000 (0.0000) | 0 in 100 runs | 0.0000 to 0.0184 | 0.0000 to 0.0378 |
 | M7 part 3, patch_pore, slow: pairs | 0.0000 (0.0000) | 0 in 100 runs | 0.0000 to 0.0184 | 0.0000 to 0.0378 |
 | M7 part 3, patch_pin, slow: pairs | 0.0000 (0.0000) | 0 in 100 runs | 0.0000 to 0.0184 | 0.0000 to 0.0378 |
+
+Upper limits of the means with no event (one-sided), to be quoted in place of 0(0):
+
+| Published number | Runs | Below, 68.27% | Below, 95.45% |
+| --- | --- | --- | --- |
+| M6 part 4, linear_beta_76, total 16: mismatches left | 400 | 0.0057 | 0.0155 |
+| M6 part 4, linear_T_76, total 16: mismatches left | 200 | 0.0115 | 0.0309 |
+| M6 part 4, geometric_T_76, total 4: mismatches left | 200 | 0.0115 | 0.0309 |
+| M6 part 4, geometric_T_76, total 16: mismatches left | 200 | 0.0115 | 0.0309 |
+| M6 part 4, linear_beta_521, total 16: mismatches left | 400 | 0.0057 | 0.0155 |
+| M6 part 4, geometric_T_521, total 4: mismatches left | 200 | 0.0115 | 0.0309 |
+| M6 part 4, linear_beta_1364, total 4: mismatches left | 400 | 0.0057 | 0.0155 |
+| M6 part 4, linear_T_1364, total 16: mismatches left | 200 | 0.0115 | 0.0309 |
+| M6 part 4, linear_beta_3571, total 16: mismatches left | 100 | 0.0230 | 0.0618 |
+| M7 part 3, pore_4s, slow: pairs | 100 | 0.0115 | 0.0309 |
+| M7 part 3, patch, slow: pairs | 100 | 0.0115 | 0.0309 |
+| M7 part 3, patch_pore, slow: pairs | 100 | 0.0115 | 0.0309 |
+| M7 part 3, patch_pin, slow: pairs | 100 | 0.0115 | 0.0309 |
+
+## 4. Notes: lines below p 0.001 on the larger set only
+
+| Line | p, 1,000 sets | p, 4,000 sets | Mean pull | Coverage |
+| --- | --- | --- | --- | --- |
+| B m2 K of one wave | 0.0011 | 2.6e-17 | +0.02 | 0.620 of 0.683 |
+| B m6 odd time beta 4.0 | 0.012 | 2.9e-06 | +0.21 | 0.649 of 0.683 |
+| A run mean, healing sweeps of 76 tiles | 0.07 | 3.5e-08 | -0.09 | 0.672 of 0.683 |
+| A run mean, mismatches left 521 tiles fast cooling | 0.096 | 8.2e-07 | -0.08 | 0.683 of 0.683 |
+| A wilson 199 tiles stuck | 0.91 | 0.0005 | -0.06 | 0.955 of 0.95 |
+| B wilson 3,571 tiles fast cooling | 0.11 | 1e-06 | -0.24 | 0.933 of 0.95 |
+| A m6 trap time 76 tiles beta 4.0 | 0.0033 | 1.3e-34 | -0.19 | 0.696 of 0.683 |
+| B quantile M6 3571 tiles beta 4.0, q 0.9 | 0.0015 | 1.1e-09 | -0.29 | 0.928 of 0.95 |
+| A quantile M6 521 tiles beta 3.5, q 0.5 | 0.0012 | 6.1e-10 | -0.10 | 0.948 of 0.95 |
+| B quantile M6 521 tiles beta 3.5, q 0.9 | 0.14 | 6.9e-06 | -0.21 | 0.934 of 0.95 |
+| A quantile M6 76 tiles beta 3.0, q 0.5 | 0.27 | 2.3e-13 | -0.12 | 0.949 of 0.95 |
+| B quantile M6 76 tiles beta 3.0, q 0.9 | 0.067 | 3e-05 | -0.21 | 0.935 of 0.95 |
+| A quantile M7 clean, q 0.5 | 0.0027 | 6.2e-20 | -0.14 | 0.948 of 0.95 |
+| A tau_int, tau 4 | 0.0037 | 8.6e-06 | -0.07 | 0.750 of 0.683 |

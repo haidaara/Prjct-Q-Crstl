@@ -1,4 +1,4 @@
-"""G25, the three tables asked for by the gates thread after its verdict (23 December 2026).
+"""G25, the tables asked for by the gates thread after its verdict (23 December 2026).
 
 1. gates/records/G25_systematics.md, table 1: per analysis the bias of the estimate in percent and in units
    of the quoted error, the median of the estimate, the coverage of the quoted interval, and the
@@ -10,7 +10,10 @@
 3. Published means over few events (below 20 in all runs together): the exact Poisson interval beside
    the published error. An event is one step of the energy above its reference: 2 units (a pair of
    mismatches) in a cell without open edges, 1 unit where a pore or a free border allows odd energies.
-   The interval takes the events as independent; several in one run are counted as several.
+   The interval takes the events as independent; several in one run are counted as several. A mean with no
+   event also gets its one-sided upper limits, -ln(1 - level) events.
+4. Lines of the gate that passed on 1,000 sets but fall below p 0.001 on the 4,000 sets drawn because
+   another line of the same entry was repeated. Notes only: the rule judges failed lines again, no others.
 
   python gates/g25_tables.py
 """
@@ -19,7 +22,7 @@ import math
 
 from scipy.stats import chi2
 
-from common import RECORDS, ROOT
+from common import P_LINE, RECORDS, ROOT
 from scripts.m6 import parts as P6
 from scripts.m7 import parts as P7
 
@@ -108,7 +111,7 @@ def few_events():
         ref = m7["p3"][name]
         step = 1 if any((int(e) - ref["E_ref"]) % 2 for kind in ("fast", "slow") for e in ref[kind]["levels"]) else 2
         means.append((f"M7 part 5, {name}: energy above {ref['E_ref']} after the damage", r["E"][0] - ref["E_ref"], r["E"][1], r["back"][1], step))
-    rows, zero = [], []
+    rows, zero, limits = [], [], []
     for name, mean, error, runs, step in means:
         events = mean * runs / step
         if abs(events - round(events)) > 1e-6:
@@ -121,12 +124,23 @@ def few_events():
             tail = (1 - level) / 2
             low = chi2.ppf(tail, 2 * events) / 2 if events else 0.0
             cells.append(f"{low * step / runs:.4f} to {chi2.ppf(1 - tail, 2 * events + 2) / 2 * step / runs:.4f}")
+        if not events:
+            limits.append(f"| {name} | {runs} | {-math.log(1 - 0.6827) * step / runs:.4f} | {-math.log(1 - 0.9545) * step / runs:.4f} |")
         (rows if events else zero).append(f"| {name} | {mean:.4f} ({error:.4f}) | {events} in {runs} runs | {cells[0]} | {cells[1]} |")
-    return rows + zero, len(means)
+    return rows + zero, limits, len(means)
+
+
+def notes():
+    rows = []
+    for r in json.loads((RECORDS / "G25.json").read_text())["table"]:
+        for line in "AB":
+            if r["repeat"] and line in r["first"] and r["first"][line] > P_LINE >= r["repeat"][line]:
+                rows.append(f"| {line} {r['entry']} | {r['first'][line]:.2g} | {r['repeat'][line]:.2g} | {r['repeat']['mean_pull']:+.2f} | {r['repeat']['covered']:.3f} of {r['repeat']['asked']} |")
+    return rows
 
 
 if __name__ == "__main__":
-    one, (two, missing, asked), (three, means) = systematics(), short_runs(), few_events()
+    one, (two, missing, asked), (three, limits, means) = systematics(), short_runs(), few_events()
     text = ["# G25: systematic errors of the analyses", "", "Made by `gates/g25_tables.py`.", "", "## 1. Bias and coverage of each analysis", "",
             "The data are drawn from the model that the analysis assumes. Bias over error uses the median quoted error (a quarter of a 95% interval).", "",
             "| Analysis | Bias of the mean | Bias over quoted error | Bias of the median | Mean pull | Coverage | Sets | Feeds |", "| --- | --- | --- | --- | --- | --- | --- | --- |", *one, "",
@@ -135,6 +149,10 @@ if __name__ == "__main__":
             "| Published number | Value [95% interval], sweeps | Run length, sweeps | Run length over value | Reached |", "| --- | --- | --- | --- | --- |", *two, "",
             f"Not reached within the runs, so quoted without a value ({len(missing)}): {'; '.join(missing)}.", "",
             f"## 3. Means over fewer than {FEW} events", "", f"{len(three)} of {means} published means.", "",
-            "| Published number | Mean (published error) | Events | Exact interval, 68.27% | Exact interval, 95.45% |", "| --- | --- | --- | --- | --- |", *three, ""]
+            "| Published number | Mean (published error) | Events | Exact interval, 68.27% | Exact interval, 95.45% |", "| --- | --- | --- | --- | --- |", *three, "",
+            "Upper limits of the means with no event (one-sided), to be quoted in place of 0(0):", "",
+            "| Published number | Runs | Below, 68.27% | Below, 95.45% |", "| --- | --- | --- | --- |", *limits, "",
+            "## 4. Notes: lines below p 0.001 on the larger set only", "", "| Line | p, 1,000 sets | p, 4,000 sets | Mean pull | Coverage |",
+            "| --- | --- | --- | --- | --- |", *notes(), ""]
     (RECORDS / "G25_systematics.md").write_text("\n".join(text))
     print(f"{len(one)} analyses; {len(two)} short healing times, {len(missing)} not reached; {len(three)} means of few events of {means}")
