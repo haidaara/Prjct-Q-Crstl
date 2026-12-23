@@ -256,3 +256,109 @@ lines of the first text were wrong or too crude and are replaced:
   the reading interval were both multiplied by 4, and the script stopped. Now: when the first
   crossing falls at reading 4 or earlier, the length is kept and the reading interval halved
   (not below 1 sweep) until the crossing is past reading 4. The pilot sets lengths only.
+
+## Amendments of 23 December, 11:40 UTC (gates thread, after weighing ChatGPT's review R3; none of the nine gates had run, F2 and G32 line 0 had)
+
+R3 is in `/mnt/project-files/chatgpt-review/gates-dec22/R3_stage4.md` (14 findings). The ChatGPT
+thread recomputed nine of its claims with our own code; I checked the rest that I use below in
+the scripts. Accepted, with the changes that follow. Nothing here was written after seeing a
+result of the gate concerned, except for F2 (its item says so).
+
+Rule 4, for every gate of this stage (R3 finding 13):
+- Unjudged lines. A line whose input is missing, singular, has no degree of freedom, has an
+  undefined logarithm, or whose group carries the flag "frozen", "rare" or "short", or fewer
+  trusted chains than the line asks for, is printed as UNJUDGED with the reason and stays in the
+  record. It is never counted as a pass. The gate's status reads "p pass, f fail, u unjudged of
+  n"; a gate with an unjudged line is INCOMPLETE, not PASS, until the line is run longer or the
+  gates thread waives it in writing. Trust counts and flags are printed on every line.
+- Calibrated z lines. Where the error of a z comes from the scatter of R chains, 3.29 is not
+  p = 0.001 (true p 0.013, 0.005, 0.0025, 0.0016 for 8, 16, 32, 64 chains). Such a line is
+  judged by the two-sided Student probability of z with the degrees of freedom of its error
+  (R - 1 against an exact number; Welch's rule for a difference of two groups), at p > 0.001
+  and p > 0.01 in the repeat: cut-offs 5.41, 4.07, 3.63, 3.45 for 8, 16, 32, 64 chains. One
+  helper in `stage4_tools` (`p_of_z(z, dof)` from `errors.student_factor`'s law); z and p are
+  both printed. A sum of squared z's is judged by Hotelling's T^2 or by resampling chains
+  (20,000 resamples, centred), with the chi-square p printed beside it.
+- Repeats. A repeat renews only our side. Where the other side is a fixed recorded number (M6's
+  stuck share, M7's values, an exit-test number), a confirmed rejection says that the two
+  differ, not which is wrong: it comes to the gates thread as a finding, never as an automatic
+  class. On record: about 350 judged lines at p = 0.001 give a chance near 0.3 of at least one
+  first rejection with a perfect code; the repeat brings that to 0.004.
+- Streams. Every new chain of this stage has a seed name that contains the gate, the cell and
+  the temperature. (The core names a stream by seed and label only, so M5's chains of seed 0
+  to 7 use the same random numbers on every cell and at every temperature: see G37.)
+- Cache. The name of a stored job contains every setting that changes its result (lengths,
+  reading interval, chain count); raising a length must never reload an older, shorter job.
+
+Per gate:
+- G29. B: the ten first-pass differences are judged with the calibrated rule above; on a
+  rejection all ten are repeated together, not the rejected ones alone. The citation of the
+  energy form (Landau and Binder Eq. 2.13 or 2.14) is checked on the page before the report.
+- G30. A slope needs two levels above 100 counts, the fit test three. With two levels the fit
+  line is UNJUDGED ("no degree of freedom"), not a pass. The planted-error line must be
+  rejected by the slope itself, in the predicted direction.
+- G31. The line "step" is withdrawn as a judged line: the coarse grid is a subset of the same
+  data, so (fine - coarse) scatters with 1.34 of the fine error and a correct calculation
+  fails the line with probability 0.46 per cell (confirmed with our code). In its place:
+  (i) on the exact cells the simulation is compared with the SAME discretised target, that is
+  Simpson's sum on the same grid with the same tail rule applied to the exact <E> (z line,
+  calibrated), and the exact mesh-and-tail bias is printed (it is -6.6e-8 and -6.3e-7 on 11
+  and 29 tiles); (ii) on the other cells the fine-grid bias is estimated as
+  (I_coarse - I_fine) / 15 with its paired error from the chains; the grid is refined only if
+  that estimate is both resolved (calibrated p < 0.001) and larger than a quarter of the
+  statistical error. B is judged by resampling chains. C states the counting convention of
+  Omega_all (states as `list_states` names them, shifts merged or not: a factor N moves the
+  entropy per tile by 0.057 on 76 tiles and 0.027 on 199). On record: a common wrong Omega_0
+  would pass B; Omega_0 is tested by G32 line 0, not here.
+- G32. A line with fewer than 24 trusted chains is "incomplete" and makes the gate INCOMPLETE.
+  Line 0 records the counts with ceilings E0 + 4 and E0 + 6. What line 0 proves: the flips
+  reach every tiling of the two lowest levels on 76 and 199 tiles (reached count = flip-free
+  count, and the reached set lies inside the other). Level E0 + 4 is short by 64 and 3,584
+  with both ceilings: whether those tilings form a separate flip class is OPEN (question to
+  the ChatGPT thread, which holds the flip-free list). Their weight moves the prediction at
+  beta 5 by 0.0001 and 0.002 at most. No statement on connectivity above the second level.
+- G33. Kept as amended on 22 December.
+- G34. A is run only on chains that cover the slow time of the off-diagonal moment itself
+  (pilot first). B: ratio of ensemble means with a chain jackknife; the adequacy of the size
+  fit is a line of its own, and when it fails the intercept is UNJUDGED. C records W2 and W2
+  minus the zero-temperature width W0, for five and for three sizes. No 1/N law is assumed
+  from symmetry.
+- G35. Quantities are judged only where their rule of use holds: means on chains of 800 slow
+  times, the specific heat on 4,000 energy times; otherwise the chains are lengthened or the
+  line is UNJUDGED ("c short"). The Hastings sampler gets its own pilot. Trust counts are kept
+  (`mean, error, trusted`), not dropped. B compares integrated times at the same reading
+  interval and duration.
+- G36. A as written (monotone local slopes, last within 0.01 of 2). B is no longer a z line
+  against 2: a barrier of 2 gives slope 2 only in the limit, with a correction of unknown
+  size at beta 4 to 4.5. B records the local slopes (4 to 4.5 on both cells, 4.5 to 5 on 76
+  tiles) with 68% and 95% intervals and a second lag window. Prediction on record: the slopes
+  lie below 2 and rise towards it. A slope whose 99.9% interval lies wholly above 2, or wholly
+  below 1.5, is a finding for the gates thread (a physics statement, class S3 unless a fault
+  of the code is found); anything else is recorded. An undefined logarithm: all chains of the
+  point are extended, UNJUDGED meanwhile. C as the script has it (runs censored at 8 N sweeps,
+  last lowering move, each sampler against the other three); the comparison with M6's 48 of
+  400 is a line of its own, and the repeat does not renew M6's side.
+- G37. C uses M5's stored chains, whose streams recur across cells (seed 0 to 7). Added line
+  E (record, cheap, from the M5 store): for every pair of neighbouring temperatures on one
+  cell, and every pair of neighbouring cells at one temperature, the correlation across the
+  eight seeds of the chain means of the energy; the mean correlation over all pairs with its
+  error (null: 0, each pair scatters by 0.38). A mean correlation resolved from 0 is an S3 or
+  S1 point for M5's fits across temperature or size (the gates thread decides), and C is then
+  judged on seed-paired residuals. D: the ratio is quoted with its chain interval; a boundary
+  inside the interval is "inconclusive", not a pass. The endpoint of the quench is labelled.
+- F1b. Grid starts 4 and 6 on 684 tiles are the same tiling up to a shift (`state_key`): they
+  count as one start with two replicates; the cell has eight distinct starts, the other two
+  nine. For each start the record holds ribbon counts, bound, energy and shift class. On
+  record: 32 hits of 32 still allow a miss rate of 19% at p = 0.001.
+- F2 (already run; this item is written after its result). R3 finding 3 is right and I
+  confirmed its example: at exact equilibrium the energy has a slope against the position x
+  that is not zero on pin29 and pore29, so line C shows an ASSOCIATION of the readings with
+  x, not a bias of M7's averages. My pre-stated reading (amendment 1: "C fails means class
+  S1") was wrong in that form and is withdrawn. What stands, by measurement: x is the slowest
+  coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps), M7's
+  window held 0.6 to 49 of its times against the 800 that rule U3 asks, and line B finds no
+  discrepancy (42 of 42; in the requote 5 of 102 numbers move by more than 2 errors, none by
+  3). Class of finding 2: S3 for M7's values (they stand), with the amendment that M7's part 3
+  error bars were not certified by their runs and that the long-run values are quoted beside
+  them as the better estimates. D and E are records. KS on 16 against 16 chains has little
+  power (12.6% at a shift of one chain SD): on record.
