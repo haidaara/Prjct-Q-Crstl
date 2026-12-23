@@ -1665,6 +1665,450 @@
    "factor": 2.1374550726340704,
    "name": "width at beta 0 against ln N, W0 subtracted, for K (zero_temperature.py)",
    "flags": []
+  },
+  {
+   "error": [
+    0.00018875177291842246,
+    2.8162334562868992e-05
+   ],
+   "parameters": [
+    -0.02220509751574262,
+    0.006254481913811871
+   ],
+   "chi2": 178.27827464050375,
+   "dof": 3,
+   "p": 2.0762023994641075e-38,
+   "factor": 7.708832048166219,
+   "name": "width at beta 2.5 against ln N, five cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001638263494662474,
+    2.340551849097496e-05
+   ],
+   "parameters": [
+    -0.022626951490954617,
+    0.006324961102792161
+   ],
+   "chi2": 198.52833798069543,
+   "dof": 4,
+   "p": 7.785112905723378e-42,
+   "factor": 7.0450042225092995,
+   "name": "width at beta 2.5 against ln N, six cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0005911661442560424,
+    7.22970004383108e-05
+   ],
+   "parameters": [
+    -0.02556653304955354,
+    0.00669650090310068
+   ],
+   "chi2": 3.2226285084783517,
+   "dof": 1,
+   "p": 0.07262692124862706,
+   "factor": 1.0,
+   "name": "width at beta 2.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.751731229846933e-05,
+    0.01066531417526536
+   ],
+   "parameters": [
+    0.024331225683037885,
+    0.00957298684247565
+   ],
+   "chi2": 1116.630086905049,
+   "dof": 2,
+   "p": 3.3640114474353196e-243,
+   "factor": 23.628691107476193,
+   "name": "energy at beta 2.5 in 1/N, from 199 tiles on (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.0001227485811562313,
+    1.684786683199228e-05
+   ],
+   "parameters": [
+    -0.00833747427037847,
+    0.002357205209573286
+   ],
+   "chi2": 119.28103726540196,
+   "dof": 3,
+   "p": 1.1022340993706365e-25,
+   "factor": 6.305580524831476,
+   "name": "width at beta 3.0 against ln N, five cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.684823174098071e-05,
+    1.2184580625069299e-05
+   ],
+   "parameters": [
+    -0.009313873026514173,
+    0.0025078483113717062
+   ],
+   "chi2": 286.89985733286346,
+   "dof": 4,
+   "p": 7.247778001129629e-61,
+   "factor": 8.469059235429627,
+   "name": "width at beta 3.0 against ln N, six cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00019473074879549428,
+    2.3306596557224813e-05
+   ],
+   "parameters": [
+    -0.011790704703104008,
+    0.0028008443088261806
+   ],
+   "chi2": 1.6947457250439721,
+   "dof": 1,
+   "p": 0.19297655774265166,
+   "factor": 1.0,
+   "name": "width at beta 3.0 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.254943390217778e-05,
+    0.010541040035858382
+   ],
+   "parameters": [
+    0.010871541467488003,
+    0.8554731667159294
+   ],
+   "chi2": 1539.932756213484,
+   "dof": 2,
+   "p": 0.0,
+   "factor": 27.748268019945712,
+   "name": "energy at beta 3.0 in 1/N, from 199 tiles on (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    9.754099189846003e-05,
+    1.3559962250735515e-05
+   ],
+   "parameters": [
+    -0.003069378980489577,
+    0.0008658541584087613
+   ],
+   "chi2": 16.982561121902847,
+   "dof": 3,
+   "p": 0.0007126028722026823,
+   "factor": 2.379254863880906,
+   "name": "width at beta 3.5 against ln N, five cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    6.859934201885644e-05,
+    8.246260424624033e-06
+   ],
+   "parameters": [
+    -0.0036101184017643135,
+    0.0009497958392737326
+   ],
+   "chi2": 77.7929386214845,
+   "dof": 4,
+   "p": 5.109900889827268e-16,
+   "factor": 4.4100152670224535,
+   "name": "width at beta 3.5 against ln N, six cells, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    0.00013344314885293084,
+    1.5414511743016874e-05
+   ],
+   "parameters": [
+    -0.00447173654078961,
+    0.0010482511543946124
+   ],
+   "chi2": 4.041424544421806,
+   "dof": 1,
+   "p": 0.044396330689304264,
+   "factor": 2.0103294616609007,
+   "name": "width at beta 3.5 against ln N, 1,364 to 9,349 tiles, W0 subtracted (addendum.py)",
+   "flags": []
+  },
+  {
+   "error": [
+    1.4656236893475942e-05,
+    0.008969689887035554
+   ],
+   "parameters": [
+    0.004379764183222536,
+    1.5108908445890343
+   ],
+   "chi2": 473.1071372812372,
+   "dof": 2,
+   "p": 1.8453997815153072e-103,
+   "factor": 15.380298067352875,
+   "name": "energy at beta 3.5 in 1/N, from 199 tiles on (addendum.py)",
+   "flags": []
+  },
+  {
+   "name": "energy at beta 0.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.3839331261045336,
+    -0.9954116266857267,
+    1.761353549247715
+   ],
+   "error": [
+    4.5728821203331424e-05,
+    0.06386628841578898,
+    5.822335176439386
+   ],
+   "chi2": 1.4137259772181658,
+   "dof": 2,
+   "p": 0.4931889125362978,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 0.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.3174865405821988,
+    -1.1724286237638113,
+    2.31783537376027
+   ],
+   "error": [
+    4.7707472711285625e-05,
+    0.05632795313809906,
+    5.158151105110761
+   ],
+   "chi2": 0.25615912747389097,
+   "dof": 2,
+   "p": 0.8797833775066678,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 0.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.25744889313130076,
+    -1.2560342579507975,
+    6.019757441118804
+   ],
+   "error": [
+    3.528489971000734e-05,
+    0.050519770408011214,
+    4.773899939765369
+   ],
+   "chi2": 0.5773279925089526,
+   "dof": 2,
+   "p": 0.7492639185950472,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 0.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.20476390626403418,
+    -1.3194456915393538,
+    13.245867424151497
+   ],
+   "error": [
+    3.443908278050582e-05,
+    0.051829021890588044,
+    4.877068393479179
+   ],
+   "chi2": 0.10412974705565096,
+   "dof": 2,
+   "p": 0.9492672825278484,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 1.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.16013847286670244,
+    -1.3558645732015209,
+    23.526946867026762
+   ],
+   "error": [
+    3.25422822748373e-05,
+    0.05014138763351487,
+    4.195852834303728
+   ],
+   "chi2": 5.473899926778262,
+   "dof": 2,
+   "p": 0.06476758946078764,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 1.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.12314776334103893,
+    -1.4835582524813795,
+    47.07494817523592
+   ],
+   "error": [
+    3.0720818900508456e-05,
+    0.04684748021682095,
+    3.914988691162019
+   ],
+   "chi2": 1.2592516036076982,
+   "dof": 2,
+   "p": 0.5327911331906645,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 1.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.09297723168497304,
+    -1.5853473675025749,
+    72.56005467570668
+   ],
+   "error": [
+    3.0010785328011445e-05,
+    0.051514120372973725,
+    4.347958474917206
+   ],
+   "chi2": 0.47085831645098264,
+   "dof": 2,
+   "p": 0.7902316424377679,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 1.75 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.06882516422012552,
+    -1.5682611721801223,
+    99.28785045985961
+   ],
+   "error": [
+    2.6332634625001003e-05,
+    0.04037523689459954,
+    3.3313631407736213
+   ],
+   "chi2": 5.106135692755253,
+   "dof": 2,
+   "p": 0.07784249050937243,
+   "factor": 1.0,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 2.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.049906964633977306,
+    -1.455678981024529,
+    120.81169127822398
+   ],
+   "error": [
+    2.4384451261917708e-05,
+    0.03388374538161204,
+    2.742233612038175
+   ],
+   "chi2": 18.733481460592145,
+   "dof": 2,
+   "p": 8.552167286892611e-05,
+   "factor": 3.0605131481985293,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 2.25 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.035471504166378495,
+    -1.216299185817843,
+    132.81756349045253
+   ],
+   "error": [
+    2.212527093706564e-05,
+    0.028011451306987508,
+    2.2428523623448613
+   ],
+   "chi2": 140.76417602231925,
+   "dof": 2,
+   "p": 2.7129859954731657e-31,
+   "factor": 8.389403316753798,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 2.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.024583318217216345,
+    -0.5908912725476658,
+    113.84539445680836
+   ],
+   "error": [
+    1.8846587145110806e-05,
+    0.01733140129701159,
+    1.6072234772310476
+   ],
+   "chi2": 442.37453074281444,
+   "dof": 2,
+   "p": 8.701441042517474e-97,
+   "factor": 14.872365829665677,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 3.0 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.011051018537500151,
+    0.4303998979619462,
+    78.20307886811615
+   ],
+   "error": [
+    1.3873997565049797e-05,
+    0.016444703633700944,
+    1.370727062198215
+   ],
+   "chi2": 899.8840496312465,
+   "dof": 2,
+   "p": 3.914366141435444e-196,
+   "factor": 21.2118369033807,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 3.5 in 1/N and 1/N^2, 5 cells from 76 tiles on (added)",
+   "parameters": [
+    0.0044813799978288705,
+    1.3130873480094776,
+    34.82694787725578
+   ],
+   "error": [
+    1.605660492037748e-05,
+    0.01417251632436895,
+    1.095600156386329
+   ],
+   "chi2": 305.4541734902797,
+   "dof": 2,
+   "p": 4.693199215737667e-67,
+   "factor": 12.358280088472661,
+   "flags": []
+  },
+  {
+   "name": "energy at beta 4.0 in 1/N and 1/N^2, 4 cells from 76 tiles on (added)",
+   "parameters": [
+    0.0015742218325205276,
+    1.7875757021815253,
+    10.316116856823214
+   ],
+   "error": [
+    1.325417692037593e-05,
+    0.008224360987016817,
+    0.6340734865859068
+   ],
+   "chi2": 15.402923525927347,
+   "dof": 1,
+   "p": 8.685381591721418e-05,
+   "factor": 3.9246558480874913,
+   "flags": []
   }
  ],
  "judged": [
@@ -1867,7 +2311,170 @@
     "13 of 13",
     "13 of 13"
    ]
+  },
+  {
+   "script": "addendum",
+   "name": "the cold chains stay at energy 2",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "",
+    ""
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 2.5: plateau and closed window in at least six of eight chains (energy, width, longest wave)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "8, 8, 8 of 8",
+    "8, 8, 8 of 8"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 2.5: chains from the lowest energy and from a random tiling agree (z below 4)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "energy -0.31, width -2.12",
+    "energy -0.31, width -2.12"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 2.5: every chain is at least 2,000 integrated times of its own longest wave",
+   "formal": false,
+   "widened": false,
+   "details": [
+    "shortest 1300; integrated times 150 to 215 sweeps",
+    "shortest 1300; integrated times 150 to 215 sweeps"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 2.5: six-cell slope within 0.03 plus two combined errors of the five-cell one",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "+0.010",
+    "+0.010"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 2.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "-0.036 of 0.185",
+    "-0.036 of 0.185"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.0: plateau and closed window in at least six of eight chains (energy, width, longest wave)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "8, 8, 7 of 8",
+    "8, 8, 7 of 8"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.0: chains from the lowest energy and from a random tiling agree (z below 4)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "energy -0.33, width -0.92",
+    "energy -0.33, width -0.92"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.0: every chain is at least 2,000 integrated times of its own longest wave",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "shortest 2192; integrated times 164 to 237 sweeps",
+    "shortest 2192; integrated times 164 to 237 sweeps"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one",
+   "formal": false,
+   "widened": true,
+   "details": [
+    "+0.061",
+    "+0.061"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.0: local slope 3,571 to 9,349 within two combined errors of Fig. 22",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "+0.049 of 0.601",
+    "+0.049 of 0.601"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.5: plateau and closed window in at least six of eight chains (energy, width, longest wave)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "8, 7, 7 of 8",
+    "8, 7, 7 of 8"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.5: chains from the lowest energy and from a random tiling agree (z below 4)",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "energy +1.14, width +0.02",
+    "energy +1.14, width +0.02"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.5: every chain is at least 2,000 integrated times of its own longest wave",
+   "formal": false,
+   "widened": false,
+   "details": [
+    "shortest 1474; integrated times 181 to 342 sweeps",
+    "shortest 1474; integrated times 181 to 342 sweeps"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one",
+   "formal": false,
+   "widened": true,
+   "details": [
+    "+0.092",
+    "+0.092"
+   ]
+  },
+  {
+   "script": "addendum",
+   "name": "beta 3.5: local slope 3,571 to 9,349 within two combined errors of Fig. 22",
+   "formal": true,
+   "widened": true,
+   "details": [
+    "+0.106 of 0.803",
+    "+0.106 of 0.803"
+   ]
   }
  ],
- "changed": []
+ "changed": [
+  "beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one",
+  "beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one"
+ ]
 }
