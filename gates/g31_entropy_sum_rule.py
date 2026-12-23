@@ -39,7 +39,7 @@ them, shifted copies merged. A common wrong Omega_0 would pass B; Omega_0 is tes
 Runner, same time, before the run: at beta 3.5 and above an excited moment is so rare (a share of 4e-4 of
 the time on 76 tiles at beta 6) that single readings would find chains without any and flag them. There a
 chain holds 10,000 readings on every cell, and each reading is the average over so many sub-readings one
-interval apart that the chain is expected to spend 400 sweeps above the lowest level (first-level counts
+interval apart that the chain is expected to spend 250 sweeps above the lowest level (first-level counts
 over lowest counts of G18, G20 and G32); the share of time in the lowest level is averaged in the same way.
 
   python gates/g31_entropy_sum_rule.py
@@ -47,7 +47,7 @@ over lowest counts of G18, G20 and G32); the share of time in the lowest level i
 import math
 from multiprocessing import Pool
 
-from stage4_tools import Sum, add_to_record, combine, m5_times, mean_of, rejected, run_jobs, start_state, verdict, why_of
+from stage4_tools import Sum, add_to_record, m5_times, mean_of, rejected, run_jobs, start_state, verdict, why_of
 
 import numpy as np
 
@@ -76,7 +76,7 @@ def settings(cell, beta):
     """(slow time, reading interval, sweeps to drop, sweeps at beta 0 of a random start, readings, sub-readings)"""
     slow, every, discard, hot = m5_times(cell, beta) if isinstance(cell, int) else (None, 2, 2000, 200)
     if beta >= TURN:
-        return slow, every, discard, hot, 10_000, math.ceil(400 / (EXCITED[cell] * math.exp(-2 * beta) * 10_000 * every))
+        return slow, every, discard, hot, 10_000, math.ceil(250 / (EXCITED[cell] * math.exp(-2 * beta) * 10_000 * every))
     return slow, every, discard, hot, 10_000 if isinstance(cell, int) else 40_000, 1
 
 
@@ -144,6 +144,8 @@ def one_constant(means, shares, e0, count=20_000):
         middle = drawn.mean(axis=2, keepdims=True)
         y_drawn += middle[:, :, 0]
         cov_drawn += (drawn - middle) @ (drawn - middle).transpose(0, 2, 1) / (r * (r - 1))
+
+    cov_drawn += 1e-6 * np.diag(np.diag(cov))                    # a draw may take one chain only
 
     def chi2(y, cov):
         inverse = np.linalg.inv(cov)

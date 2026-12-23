@@ -23,20 +23,31 @@ ideal cell (M5's form), all five cells and the largest three; K = 1 / (2 pi slop
 2 A / (q^2 <power>) at the six shortest wave vectors. A line with fewer than 12 of 16 trusted chains is
 not judged. The repeat of B uses four times the chains on all five cells of that beta.
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md): a pilot (eight chains of
+10,000 readings) finds the time of the off-diagonal element itself; every chain covers 800 times of the
+slower of it and M5's slowest (runner: 1,000, for the pilot's own error), else the line is UNJUDGED. A and the
+intercept of B by Student's law (Welch). a(N) is the ratio of the ensemble means with the jackknife over
+chains. The fit of B is a line of its own (p from resampled chains, chi-square p beside it); if it fails, the
+intercept is UNJUDGED. C is a record of W2 and of W2 minus the width at zero temperature (M5's W0, the
+average over the lowest tilings), five and three sizes. No 1 / N law is assumed from symmetry.
+
   python gates/g34_isotropy.py
 """
 import math
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, combine, m5_times, mean_of, run_jobs, start_state
+from stage4_tools import (Sum, add_to_record, combine, fit_test, fit_text, m5_times, mean_of, rejected, run_jobs, start_state,
+                          verdict, why_of)
 
 import numpy as np
 
-from common import P_LINE, P_REPEAT, Gate
-from scripts.m5.analysis import wls
+from common import P_LINE, Gate
+from scripts.m5.addendum import small_w0
+from scripts.m5.analysis import thermal_width, wls
+from src.sampler import errors
 from src.sampler.fast import FastSampler
 
-CELLS, BETAS, CHAINS, SAMPLES, MODES = (76, 199, 521, 1364, 3571), (1.0, 2.0), 16, 10_000, 6
+CELLS, BETAS, CHAINS, MODES = (76, 199, 521, 1364, 3571), (1.0, 2.0), 16, 6
 SWAP = (1, 0, 4, 3, 2)                       # the mirror, families counted from 0
 
 
@@ -50,17 +61,17 @@ def axes(columns):
     return turn
 
 
-def chain(tiles, beta, seed):
+def chain(tiles, beta, seed, samples, part=""):
     _, every, discard, hot = m5_times(tiles, beta)
-    s = FastSampler(start_state(tiles), 0.0, seed=f"G34/{tiles}/{beta}/{seed}")
+    s = FastSampler(start_state(tiles), 0.0, seed=f"G34/{part}{tiles}/{beta}/{seed}")
     turn = axes(s._columns)
     if seed % 2:
         s.run(hot)
     s.set_beta(beta)
     s.run(discard)
     qs = [q for _, q in s.wavevectors(2)[:MODES]]
-    m, power = np.empty((SAMPLES, 3)), np.empty((SAMPLES, MODES))
-    for k in range(SAMPLES):
+    m, power = np.empty((samples, 3)), np.empty((samples, MODES))
+    for k in range(samples):
         s.run(every)
         h = s.perp() @ turn.T
         h -= h.mean(axis=0)
@@ -70,77 +81,103 @@ def chain(tiles, beta, seed):
     return {"M": m, "power": power, "q2": [float(q @ q) for q in qs], "area": s.area}
 
 
-def point(runs, name):
-    off, off_e, trusted = mean_of([r["M"][:, 2] for r in runs], f"{name}: off-diagonal")
-    w2, w2_e, trusted_w = mean_of([r["M"][:, 0] + r["M"][:, 1] for r in runs], f"{name}: W2")
-    share = [(r["M"][:, 0].mean() - r["M"][:, 1].mean()) / (r["M"][:, 0].mean() + r["M"][:, 1].mean()) for r in runs]
-    a, a_e = combine(share)
+def point(runs, name, slow, slow_off):
+    """One cell at one beta; ``slow``, ``slow_off``: slowest time and that of the off-diagonal element, in readings."""
+    off = mean_of([r["M"][:, 2] for r in runs], f"{name}: off-diagonal", max(slow, slow_off))
+    w2 = mean_of([r["M"][:, 0] + r["M"][:, 1] for r in runs], f"{name}: W2", slow)
+    along, across = (np.array([r["M"][:, i].mean() for r in runs]) for i in (0, 1))
+    n = len(runs)
+    share = float((along - across).sum() / (along + across).sum())
+    left_out = (((along - across).sum() - (along - across)) / ((along + across).sum() - (along + across)))
+    a = combine(n * share - (n - 1) * left_out, name=f"{name}: anisotropy", trusted=w2.trusted, flags=w2.flags)     # pseudo-values
+    a = a._replace(value=share, values=[v + share - a.value for v in a.values])
     modes = []
     for k in range(MODES):
-        p, e, _ = mean_of([r["power"][:, k] for r in runs], f"{name}: power of wave {k + 1}")
+        p = mean_of([r["power"][:, k] for r in runs], f"{name}: power of wave {k + 1}", slow)
         q2 = float(runs[0]["q2"][k])
-        big_k = 2 * float(runs[0]["area"]) / (q2 * p)
-        modes.append([q2, big_k, big_k * e / p])
-    return {"off": [off, off_e], "z_off": off / off_e, "a": [a, a_e], "W2": [w2, w2_e], "modes": modes,
-            "trusted": min(trusted, trusted_w), "chains": len(runs)}
+        big_k = 2 * float(runs[0]["area"]) / (q2 * p.value)
+        modes.append([q2, big_k, big_k * p.error / p.value])
+    return {"off": off, "a": a, "W2": w2, "modes": modes, "readings": len(runs[0]["M"])}
 
 
-def fit_a(points):
-    par, err, chi2, dof, p = wls([1 / n for n in points], [r["a"][0] for r in points.values()],
-                                 [r["a"][1] for r in points.values()])
-    return {"a_inf": float(par[0]), "error": float(err[0]), "slope": float(par[1]), "z": float(par[0] / err[0]),
-            "chi2": chi2, "dof": dof, "p": p}
+def why_off(r):
+    return r["off"].why or ("" if r["off"].trusted >= 0.75 * r["off"].chains else "too few trusted chains")
 
 
-def text(f):
-    return f"a_inf = {f['a_inf']:.5f} +- {f['error']:.5f}, z {f['z']:.2f}; fit chi2 {f['chi2']:.1f} on {f['dof']}, p {f['p']:.3g}"
+def text_off(r):
+    s = Sum([(1, r["off"])])
+    return f"{r['off'].value:.6f} +- {r['off'].error:.6f}, {s}; {r['readings']} readings; W2 {r['W2'].value:.4f}"
+
+
+def fit_a(rows, beta):
+    return fit_test([[1, 1 / n] for n in CELLS], [rows[(n, beta)]["a"] for n in CELLS], f"G34 B {beta}")
 
 
 if __name__ == "__main__":
     gate = Gate("G34", "Symmetry and isotropy of the perpendicular-space fluctuations")
-
-    def measure(pool, wanted, first, chains):
-        jobs = [dict(tiles=n, beta=b, seed=s) for n, b in wanted for s in range(first, first + chains)]
-        got = run_jobs(pool, "g34", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1])
-        return {w: point(got[i * chains:(i + 1) * chains], str(w)) for i, w in enumerate(wanted)}
-
     keys = [(n, b) for b in BETAS for n in CELLS]
     with Pool(4) as pool:
-        rows = measure(pool, keys, 0, CHAINS)
-        fits = {b: fit_a({n: rows[(n, b)] for n in CELLS}) for b in BETAS}
-        again = [k for k in keys if abs(rows[k]["z_off"]) >= Z_LINE]
-        redo = [b for b in BETAS if abs(fits[b]["z"]) >= Z_LINE or fits[b]["p"] <= P_LINE]
+        jobs = [dict(tiles=n, beta=b, seed=s, samples=10_000, part="pilot/") for n, b in keys for s in range(8)]
+        got = run_jobs(pool, "g34_pilot", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1])
+        times = {}
+        for i, (n, b) in enumerate(keys):
+            slow, every, _, _ = m5_times(n, b)
+            taus = [errors.tau_int(r["M"][:, 2].tolist()) for r in got[8 * i:8 * i + 8]]
+            off = float(np.mean([t["tau_int"] for t in taus]))
+            times[(n, b)] = slow / every, off, max(10_000, math.ceil(1000 * max(off, slow / every)))
+            print(f"  pilot {n} tiles, beta {b}: time of the off-diagonal element {off * every:.1f} sweeps (window found in "
+                  f"{sum(bool(t['ok']) for t in taus)} of 8), M5's slowest {slow:.1f}; readings {times[(n, b)][2]}", flush=True)
+
+        def measure(wanted, first, chains):
+            jobs = [dict(tiles=n, beta=b, seed=s, samples=times[(n, b)][2]) for n, b in wanted for s in range(first, first + chains)]
+            got = run_jobs(pool, "g34", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1] * j["samples"])
+            return {w: point(got[i * chains:(i + 1) * chains], str(w), *times[w][:2]) for i, w in enumerate(wanted)}
+
+        rows = measure(keys, 0, CHAINS)
+        fits = {b: fit_a(rows, b) for b in BETAS}
+        again = [k for k in keys if rejected(Sum([(1, rows[k]["off"])]).p, why_off(rows[k]))]
+        redo = [b for b in BETAS if fits[b]["p"] <= P_LINE or fits[b]["parameters"][0].p <= P_LINE]
         wanted = sorted(set(again) | {(n, b) for b in redo for n in CELLS})
-        more = measure(pool, wanted, 1000, 4 * CHAINS) if wanted else {}
+        more = measure(wanted, 1000, 4 * CHAINS) if wanted else {}
     for k in keys:
-        r = more[k] if k in again else rows[k]
-        limit = Z_REPEAT if k in again else Z_LINE
-        ok = r["trusted"] >= 0.75 * r["chains"]
-        gate.line(f"A {k[0]} tiles, beta {k[1]}: off-diagonal element", ok and abs(r["z_off"]) < limit,
-                  (f"first run z {rows[k]['z_off']:.2f}; repeat: " if k in again else "")
-                  + f"{r['off'][0]:.6f} +- {r['off'][1]:.6f}, z {r['z_off']:.2f}, W2 {r['W2'][0]:.4f}"
-                  + ("" if ok else f"; NOT JUDGED, {r['trusted']} of {r['chains']} chains trusted"))
+        r, a = rows[k], more[k] if k in again else None
+        verdict(gate, f"A {k[0]} tiles, beta {k[1]}: off-diagonal element", Sum([(1, r["off"])]).p, text_off(r), why_off(r),
+                a and (Sum([(1, a["off"])]).p, text_off(a), why_off(a)))
     for b in BETAS:
-        f, limit, p_limit, head = fits[b], Z_LINE, P_LINE, ""
-        if b in redo:
-            head, f, limit, p_limit = text(f) + "; repeat: ", fit_a({n: more[(n, b)] for n in CELLS}), Z_REPEAT, P_REPEAT
-        gate.line(f"B beta {b}: isotropic in the limit of large cells", abs(f["z"]) < limit and f["p"] > p_limit,
-                  head + text(f) + "; a(N): " + ", ".join(f"{n}: {rows[(n, b)]['a'][0]:.4f}({rows[(n, b)]['a'][1]:.4f})" for n in CELLS))
-    stiffness = {}
-    ideal = {n: FastSampler(start_state(n), 1.0).width() for n in CELLS}
+        f, g = fits[b], fit_a(more, b) if b in redo else None
+        why, why2 = why_of([rows[(n, b)]["a"] for n in CELLS]), why_of([more[(n, b)]["a"] for n in CELLS]) if g else ""
+        values = "; a(N): " + ", ".join(f"{n}: {rows[(n, b)]['a'].value:.4f}({rows[(n, b)]['a'].error:.4f})" for n in CELLS)
+        fits_well = verdict(gate, f"B beta {b}: a(N) = a_inf + A / N describes the cells", f["p"], fit_text(f) + values, why, g and (g["p"], fit_text(g), why2))
+
+        def limit(x):
+            return f"a_inf = {x['parameters'][0].value:.5f} +- {x['parameters'][0].error:.5f}, {x['parameters'][0]}"
+
+        verdict(gate, f"B beta {b}: isotropic in the limit of large cells", f["parameters"][0].p, limit(f),
+                why if fits_well else "the size fit does not hold", g and (g["parameters"][0].p, limit(g), why2))
+    stiffness, zero = {}, small_w0()
+    print("  W0 of M5:", {n: zero.get(n) for n in CELLS}, flush=True)
     for b in BETAS:
-        out = {}
-        for name, cells, base in (("W2", CELLS, 0), ("W2 - ideal", CELLS, 1), ("W2 - ideal, largest three", CELLS[2:], 1)):
-            par, err, chi2, dof, p = wls([math.log(n) for n in cells], [rows[(n, b)]["W2"][0] - base * ideal[n] for n in cells],
-                                         [rows[(n, b)]["W2"][1] for n in cells])
+        out, width = {}, {n: rows[(n, b)]["W2"][:2] for n in CELLS}
+        for name, cells, base in (("W2, five sizes", CELLS, 0), ("W2, three sizes", CELLS[2:], 0),
+                                  ("W2 - W0, five sizes", CELLS, 1), ("W2 - W0, three sizes", CELLS[2:], 1)):
+            if base and any(n not in zero for n in cells):
+                continue
+            y = [thermal_width(width[n], zero[n]) if base else width[n] for n in cells]
+            par, err, chi2, dof, p = wls([math.log(n) for n in cells], [v for v, _ in y], [e for _, e in y])
             k = 1 / (2 * math.pi * par[1])
-            out[name] = [float(k), float(k * err[1] / par[1]), p]
+            out[name] = [float(k), float(k * err[1] / par[1]), chi2, dof, p]
         out["modes"] = {n: rows[(n, b)]["modes"] for n in CELLS}
         stiffness[b] = out
-        print(f"C beta {b}: K from the slope of " + "; ".join(f"{m}: {v[0]:.4f} +- {v[1]:.4f} (fit p {v[2]:.2g})"
+        print(f"C beta {b} (record): K from the slope of " + "; ".join(f"{m}: {v[0]:.4f} +- {v[1]:.4f} (chi2 {v[2]:.1f} on {v[3]}, p {v[4]:.2g})"
               for m, v in out.items() if m != "modes"), flush=True)
         for n in CELLS:
-            print(f"    {n} tiles, K from modes (q^2: K): " + ", ".join(f"{q:.4f}: {k:.4f}({e:.4f})" for q, k, e in rows[(n, b)]["modes"]), flush=True)
+            print(f"    {n} tiles, W2 {width[n][0]:.5f}({width[n][1]:.5f}), K from modes (q^2: K): "
+                  + ", ".join(f"{q:.4f}: {k:.4f}({e:.4f})" for q, k, e in rows[(n, b)]["modes"]), flush=True)
     gate.close()
-    add_to_record("G34", rows={f"{n}/{b}": r for (n, b), r in rows.items()}, fits=fits, stiffness=stiffness,
-                  repeats={f"{n}/{b}": r for (n, b), r in more.items()})
+
+    def plain(rows):
+        return {f"{n}/{b}": {"off": r["off"][:5], "a": r["a"][:5], "W2": r["W2"][:5], "modes": r["modes"], "readings": r["readings"]} for (n, b), r in rows.items()}
+
+    add_to_record("G34", rows=plain(rows), repeats=plain(more), stiffness=stiffness, times={f"{n}/{b}": t for (n, b), t in times.items()},
+                  fits={b: {"a_inf": [f["parameters"][0].value, f["parameters"][0].error], "slope": [f["parameters"][1].value, f["parameters"][1].error],
+                            "chi2": f["chi2"], "p": f["p"]} for b, f in fits.items()})

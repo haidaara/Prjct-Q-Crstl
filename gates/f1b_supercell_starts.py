@@ -22,26 +22,35 @@ than needed). "A repeat of the small cell": the set of faces is unchanged by a s
 B: 32 runs per start; if a start fails to reach the lowest energy in some run, the shares are compared by a
 chi-square over the starts of (iii), since the generator's tilings already stand on the lowest level.
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md): starts that are one tiling up
+to a shift (`state_key`; grid starts 4 and 6 on 684 tiles) count as one start with two replicates, their chains
+together. The record holds ribbon counts, bound, energy and shift class of every start. A: p from resampled
+chains, chi-square p beside it; frozen, rare or short groups and specific heats on fewer than 4,000 energy
+times are UNJUDGED. On record: 32 hits of 32 runs still allow a miss rate of 19% at p = 0.001.
+
   python gates/f1b_supercell_starts.py
 """
+import hashlib
 import json
+import math
 from fractions import Fraction
 from multiprocessing import Pool
 from random import Random
 
-from stage4_tools import CELLS, add_to_record, combine, m5_times, mean_of, run_jobs
+from stage4_tools import CELLS, add_to_record, fit_test, fit_text, heat_of, m5_times, mean_of, readings, rejected, run_jobs, verdict, why_of
 
 import numpy as np
 
-from common import P_LINE, P_REPEAT, Gate
+from common import Gate
 from src.lattice.approximant import make_approximant
+from src.lattice.shift import state_key
 from src.measures import ribbons
 from src.sampler import errors
 from src.sampler.fast import FastSampler
 from src.sampler.fast.open import OpenSampler
 
 TILES = {304: (2, 8, (6, 6, 2, 4, 2)), 684: (3, 18, (9, 9, 3, 6, 3)), 796: (2, 8, (10, 10, 2, 6, 2))}
-BETAS, SHIFTS, CHAINS, SAMPLES = (1.0, 2.0, 3.0), 8, 16, 10_000
+BETAS, SHIFTS, CHAINS = (1.0, 2.0, 3.0), 8, 16
 QUANTITIES = ("E/N", "c", "W2")
 STARTS = [f"{kind}{k}" for kind in ("grid", "heated") for k in range(SHIFTS + 1)]     # grid0 is the default
 _STATE = {}
@@ -70,12 +79,12 @@ def is_repeat(state, k):
     return True
 
 
-def chain(tiles, start_name, beta, seed):
+def chain(tiles, start_name, beta, seed, samples):
     _, every, discard, _ = m5_times(tiles, beta)
     s = FastSampler(start(tiles, start_name), beta, seed=f"F1b/{tiles}/{start_name}/{beta}/{seed}")
     s.run(discard)
-    x = np.empty((SAMPLES, 2))
-    for k in range(SAMPLES):
+    x = np.empty((samples, 2))
+    for k in range(samples):
         s.run(every)
         x[k] = s.energy, s.width()
     s.verify()
@@ -92,23 +101,15 @@ def descents(tiles, start_name, first, count):
     return {"time": out}
 
 
-def values(runs, tiles, beta):
+def values(runs, tiles, beta, name):
+    slow, every, _, _ = m5_times(tiles, beta)
     e, w = [r["x"][:, 0] for r in runs], [r["x"][:, 1] for r in runs]
-    heat = [errors.specific_heat(x.tolist(), beta, tiles) for x in e]
-    me, mw = mean_of(e, f"{tiles} tiles, beta {beta}: energy"), mean_of(w, f"{tiles} tiles, beta {beta}: W2")
-    return {"E/N": (me[0] / tiles, me[1] / tiles), "c": combine([a for a, _ in heat], [b for _, b in heat], f"{tiles} tiles, beta {beta}: specific heat"),
-            "W2": mw[:2], "trusted": min(me[2], mw[2])}
-
-
-def agreement(rows, quantity):
-    v = np.array([r[quantity] for r in rows])
-    w = 1 / v[:, 1] ** 2
-    chi2 = float((w * (v[:, 0] - (w * v[:, 0]).sum() / w.sum()) ** 2).sum())
-    return chi2, errors.chi2_probability(chi2, len(v) - 1)
+    return {"E/N": mean_of(e, f"{name}: energy", slow / every).times(1 / tiles), "c": heat_of(e, beta, tiles, f"{name}: specific heat"),
+            "W2": mean_of(w, f"{name}: W2", slow / every)}
 
 
 if __name__ == "__main__":
-    gate, lists = Gate("F1b", "Supercells of M5: do different starts agree?"), {}
+    gate, lists, same, described = Gate("F1b", "Supercells of M5: do different starts agree?"), {}, {}, {}
     for tiles, (k, lowest, families) in TILES.items():
         tables = {n: ribbons.state_ribbons(start(tiles, n)) for n in STARTS}
         lists[tiles] = {n: json.dumps([(r[0], r[1], r[3], r[4]) for r in ribbons.invariants(t)]) for n, t in tables.items()}
@@ -116,6 +117,12 @@ if __name__ == "__main__":
         bounds = {ribbons.lower_bound(t) for t in tables.values()}
         energies = [FastSampler(start(tiles, n), 1.0).energy for n in STARTS]
         repeats = [is_repeat(start(tiles, n), k) for n in STARTS]
+        classes = {n: hashlib.sha256(repr(state_key(start(tiles, n))).encode()).hexdigest()[:12] for n in STARTS}
+        same[tiles] = {n: next(m for m in STARTS if classes[m] == classes[n]) for n in STARTS}               # name of the first copy
+        described[tiles] = {n: {"ribbons": [sum(r.family == a for r in tables[n]) for a in range(5)], "bound": ribbons.lower_bound(tables[n]),
+                                "energy": e, "shift_class": classes[n]} for n, e in zip(STARTS, energies)}
+        print(f"  {tiles} tiles: {len(set(classes.values()))} different starts; copies: "
+              + (", ".join(f"{n} = {m}" for n, m in same[tiles].items() if n != m) or "none"), flush=True)
         gate.line(f"0 {tiles} tiles: the starts are what they should be",
                   counts == {families} and bounds == {lowest} and all(repeats[:SHIFTS + 1]) and not any(repeats[SHIFTS + 1:]),
                   f"ribbons per family {sorted(counts)}, bounds {sorted(bounds)}, energies {energies}, repeats {repeats}")
@@ -123,38 +130,39 @@ if __name__ == "__main__":
                   f"{len(set(lists[tiles].values()))} different lists among {len(STARTS)} starts")
 
     def measure(pool, points, first, chains):
-        jobs = [dict(tiles=n, start_name=a, beta=b, seed=s) for n, b in points for a in STARTS for s in range(first, first + chains)]
+        jobs = [dict(tiles=n, start_name=a, beta=b, seed=s, samples=readings(n, b)) for n, b in points for a in STARTS for s in range(first, first + chains)]
         got = iter(run_jobs(pool, "f1b", chain, jobs, cost=lambda j: j["tiles"] * m5_times(j["tiles"], j["beta"])[1]))
-        return {(n, b): {a: values([next(got) for _ in range(chains)], n, b) for a in STARTS} for n, b in points}
+        out = {}
+        for n, b in points:
+            runs = {}
+            for a in STARTS:                                         # copies of one tiling go together
+                runs.setdefault(same[n][a], []).extend(next(got) for _ in range(chains))
+            out[(n, b)] = {a: values(r, n, b, f"{n} tiles, beta {b}, {a}") for a, r in runs.items()}
+        return out
 
     points = [(n, b) for n in TILES for b in BETAS]
 
-    def groups(tiles):
-        return [[a for a in STARTS if lists[tiles][a] == key] for key in sorted(set(lists[tiles].values()))]
-
     def worst(table, tiles, quantity):
-        """(p, chi2, starts) of the least agreeing list of ribbons."""
+        """(p, text, reason not to judge) of the least agreeing list of ribbons."""
         out = []
-        for members in groups(tiles):
-            if len(members) > 1:
-                chi2, p = agreement([table[a] for a in members], quantity)
-                out.append((p, chi2, len(members)))
-        return min(out)
+        for key in sorted(set(lists[tiles].values())):
+            groups = [table[a][quantity] for a in table if lists[tiles][a] == key]
+            if len(groups) > 1:
+                f = fit_test([[1.0]] * len(groups), groups, f"F1b {tiles} {quantity}")
+                trusted, chains = min((m.trusted / m.chains, m.trusted, m.chains) for m in groups)[1:]
+                out.append((f["p"], f"{len(groups)} starts, mean {f['parameters'][0].value:.5f}, {fit_text(f)}; at least {trusted} of {chains} chains trusted", why_of(groups)))
+        return min(out) if out else (math.nan, "no two starts with one list of ribbons", "nothing to compare")
 
     with Pool(4) as pool:
         tables = measure(pool, points, 0, CHAINS)
-        bad = [p for p in points if any(worst(tables[p], p[0], q)[0] <= P_LINE for q in QUANTITIES)]
+        first = {(p, q): worst(tables[p], p[0], q) for p in points for q in QUANTITIES}
+        bad = [p for p in points if any(rejected(first[(p, q)][0], first[(p, q)][2]) for q in QUANTITIES)]
         more = measure(pool, bad, 1000, 4 * CHAINS) if bad else {}
         jobs = [dict(tiles=n, start_name=a, first=f, count=8) for n in TILES for a in STARTS for f in range(0, 32, 8)]
         got = run_jobs(pool, "f1b_down", descents, jobs, cost=lambda j: j["tiles"])
-    for n, b in points:
+    for p in points:
         for q in QUANTITIES:
-            p, chi2, size = worst(tables[(n, b)], n, q)
-            ok, detail = p > P_LINE, f"chi2 {chi2:.1f} on {size - 1}, p {p:.3g}; at least {min(r['trusted'] for r in tables[(n, b)].values())} of {CHAINS} chains trusted"
-            if not ok:
-                p, chi2, size = worst(more[(n, b)], n, q)
-                ok, detail = p > P_REPEAT, detail + f"; repeat chi2 {chi2:.1f}, p {p:.3g}"
-            gate.line(f"A {n} tiles, beta {b}: {q}", ok, detail)
+            verdict(gate, f"A {p[0]} tiles, beta {p[1]}: {q}", *first[(p, q)], worst(more[p], p[0], q) if p in more else None)
     reached = {}
     for n in TILES:
         reached[n] = {a: sum(int((r["time"] >= 0).sum()) for j, r in zip(jobs, got) if (j["tiles"], j["start_name"]) == (n, a)) for a in STARTS}
@@ -164,9 +172,12 @@ if __name__ == "__main__":
         if not ok:
             chi2 = sum((x - 32 * share) ** 2 / (32 * share * (1 - share)) for x in heated) if share else 0.0
             p = errors.chi2_probability(chi2, len(heated) - 1)
-            ok, detail = share > 0 and p > P_LINE, f"share {share:.3f}, chi2 {chi2:.1f} on {len(heated) - 1}, p {p:.3g}"
+            ok, detail = share > 0 and p > 1e-3, f"share {share:.3f}, chi2 {chi2:.1f} on {len(heated) - 1}, p {p:.3g}"
         ok = ok and all(reached[n][a] == 32 for a in STARTS if a.startswith("grid"))
         gate.line(f"B {n} tiles: every start reaches energy {TILES[n][1]} at beta 4", ok, detail + f"; runs of 32: {list(reached[n].values())}")
     gate.close()
-    add_to_record("F1b", tables={f"{n}/{b}": t for (n, b), t in tables.items()}, reached=reached,
-                  repeats={f"{n}/{b}": t for (n, b), t in more.items()})
+
+    def plain(tables):
+        return {f"{n}/{b}": {a: {q: m[:5] for q, m in row.items()} for a, row in t.items()} for (n, b), t in tables.items()}
+
+    add_to_record("F1b", starts=described, tables=plain(tables), reached=reached, repeats=plain(more))

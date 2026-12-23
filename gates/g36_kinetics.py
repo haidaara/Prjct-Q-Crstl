@@ -47,20 +47,29 @@ B, a first crossing at reading 11 to 16 fell at reading 3 to 4 in the next, four
 stopped the gate. Now a crossing at reading 4 or earlier keeps the length and halves the reading interval
 (not below 1 sweep) until it falls later. The pilot sets lengths only; no pass line changes.
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md): B is a record, not a z line
+against 2, because a barrier of 2 gives slope 2 only in the limit. Recorded: the local slopes between beta 4 and
+4.5 on both cells and between 4.5 and 5 on 76 tiles, with 68%, 95% and 99.9% intervals (Student, Welch) and a
+second lag window (tau_pilot to 2 tau_pilot). Prediction on record: below 2 and rising towards it. A 99.9%
+interval wholly above 2 or wholly below 1.5 is a finding for the gates thread. An undefined logarithm: all
+chains of the point are made four times longer, twice at most, and the line is UNJUDGED if that does not
+help. C is unchanged; the comparison with M6's 48 of 400 stuck runs is a line of its own, and its repeat
+renews our side only, so a confirmed rejection is a finding without a class.
+
   python gates/g36_kinetics.py
 """
 import math
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, run_jobs, start_state
+from stage4_tools import Sum, add_to_record, combine, rejected, run_jobs, start_state, verdict
 
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spl
-from scipy.stats import fisher_exact, ks_2samp
+from scipy.stats import fisher_exact, ks_2samp, t as student
 
 import g18_exact_counts as G
-from common import P_LINE, P_REPEAT, Gate
+from common import Gate
 from scripts.m5.analysis import wls
 from scripts.m6.common import ODD_M, hot_sweeps, torus
 from src.energy.matching_rules import MatchingRuleEnergy
@@ -73,6 +82,8 @@ EXACT_BETAS, CHAINS, LAGS = (4.0, 5.0, 6.0, 7.0, 8.0), 16, 80
 BETAS = {76: (3.0, 3.5, 4.0, 4.5, 5.0), 199: (3.0, 3.5, 4.0, 4.5)}
 QUENCHES = ("compiled plain", "compiled rejection-free", "Python Metropolis", "compiled plain at beta 40")
 RUNS, BLOCK = 2000, 50
+JUDGED = ((76, 4.0, 4.5), (76, 4.5, 5.0), (199, 4.0, 4.5))
+WINDOWS = {"tau/2 to 3 tau/2": (0.5, 1.5), "tau to 2 tau": (1.0, 2.0)}
 
 
 def exact_tau(beta):
@@ -115,7 +126,7 @@ def odd_chain(tiles, beta, seed, every, sweeps, discard):
 
 
 def decay_time(c, every, t1, t2):
-    return (t2 - t1) * every / math.log(c[t1] / c[t2]) if c[t1] > c[t2] > 0 else math.inf
+    return (t2 - t1) * every / math.log(c[t1] / c[t2]) if c[t1] > c[t2] > 0 else math.nan
 
 
 def quench(kind, first):
@@ -165,40 +176,39 @@ def two_rows(a, b):
     return float(chi2), len(rows) - 1, errors.chi2_probability(float(chi2), len(rows) - 1)
 
 
-def measure_tau(pool, points, pilot, first, chains):
-    jobs = [dict(tiles=n, beta=b, seed=s, every=max(1, round(pilot[(n, b)] / 20)),
-                 sweeps=int(400 * pilot[(n, b)]), discard=int(10 * pilot[(n, b)]))
-            for n, b in points for s in range(first, first + chains)]
-    got = run_jobs(pool, "g36", odd_chain, jobs, cost=lambda j: j["tiles"] * j["sweeps"])
-    out = {}
-    for i, p in enumerate(points):
-        c, every = np.array([r["C"] for r in got[i * chains:(i + 1) * chains]]), jobs[i * chains]["every"]
-        t1, t2 = round(pilot[p] / 2 / every), round(1.5 * pilot[p] / every)
-        logs = [math.log(decay_time((c.sum(axis=0) - row), every, t1, t2)) for row in c]
-        full = math.log(decay_time(c.sum(axis=0), every, t1, t2))
-        out[p] = [full, math.sqrt((chains - 1) / chains * sum((x - np.mean(logs)) ** 2 for x in logs))]
-    return out
+def measure_tau(pool, points, pilot):
+    """{window: {point: `Mean` of ln tau (jackknife over the chains; one value per chain is its pseudo-value)}},
+    and the length of the chains in pilot times."""
+    out, length, todo = {w: {} for w in WINDOWS}, {}, {p: 400 for p in points}
+    while todo:
+        jobs = [dict(tiles=n, beta=b, seed=s, every=max(1, round(pilot[(n, b)] / 20)), sweeps=int(m * pilot[(n, b)]), discard=int(10 * pilot[(n, b)]))
+                for (n, b), m in todo.items() for s in range(CHAINS)]
+        got = run_jobs(pool, "g36", odd_chain, jobs, cost=lambda j: j["tiles"] * j["sweeps"])
+        again = {}
+        for i, (p, m) in enumerate(todo.items()):
+            c, every = np.array([r["C"] for r in got[i * CHAINS:(i + 1) * CHAINS]]), jobs[i * CHAINS]["every"]
+            for w, (a, b) in WINDOWS.items():
+                t1, t2 = round(a * pilot[p] / every), round(b * pilot[p] / every)
+                full = np.log(decay_time(c.sum(axis=0), every, t1, t2))
+                left = np.log([decay_time(c.sum(axis=0) - row, every, t1, t2) for row in c])
+                pseudo = CHAINS * full - (CHAINS - 1) * left
+                if np.isfinite(pseudo).all():
+                    mean = combine(pseudo, name=f"{p}, {w}: ln tau")
+                    out[w][p] = mean._replace(value=float(full))
+                elif w == next(iter(WINDOWS)) and m < 6400:
+                    again[p] = 4 * m
+            length[p] = m
+        todo = again
+    return out, length
 
 
-def slope_of(logs, tiles):
-    """Local slopes, the judged one (the last), and the line through all betas (record)."""
-    betas = [b for n, b in sorted(logs) if n == tiles]
-    local = [((logs[(tiles, b)][0] - logs[(tiles, a)][0]) / (b - a), math.hypot(logs[(tiles, a)][1], logs[(tiles, b)][1]) / (b - a))
-             for a, b in zip(betas, betas[1:])]
-    out = {"slope": local[-1][0], "error": local[-1][1], "between": betas[-2:], "local": local, "z": (local[-1][0] - 2) / local[-1][1]}
-    if len(betas) > 2:
-        par, err, _, _, p = wls(betas, [logs[(tiles, b)][0] for b in betas], [logs[(tiles, b)][1] for b in betas])
-        out["all_betas"] = [float(par[1]), float(err[1]), p]
-    return out
+def local_slope(logs, tiles, a, b):
+    return Sum([(1 / (b - a), logs[(tiles, b)]), (-1 / (b - a), logs[(tiles, a)])]) if (tiles, a) in logs and (tiles, b) in logs else None
 
 
-def text(r):
-    text = f"slope between beta {r['between'][0]} and {r['between'][1]}: {r['slope']:.4f} +- {r['error']:.4f}, z {r['z']:.2f}"
-    if "all_betas" in r:
-        a, e, p = r["all_betas"]
-        text += ("; local slopes " + ", ".join(f"{x:.3f}({y:.3f})" for x, y in r["local"])
-                 + f"; line through all betas (record) {a:.4f}({e:.4f}), p {p:.3g}, 1.997 on 29 tiles")
-    return text
+def interval(s, share):
+    half = float(student.ppf((1 + share) / 2, s.dof)) * s.error
+    return s.value - half, s.value + half
 
 
 if __name__ == "__main__":
@@ -233,16 +243,32 @@ if __name__ == "__main__":
                 else:
                     todo[p] = (4 * sweeps, 4 * sweeps // 1000)
         print("  pilot decay times, sweeps:", pilot, flush=True)
-        logs = measure_tau(pool, points, pilot, 0, CHAINS)
-        fits = {n: slope_of(logs, n) for n in BETAS}
-        more = {}
+        logs, length = measure_tau(pool, points, pilot)
+        main, second = WINDOWS
         for n in BETAS:
-            r, ok = fits[n], abs(fits[n]["z"]) < Z_LINE
-            detail = text(r) + "; tau " + ", ".join(f"{math.exp(logs[(n, b)][0]):.1f}({math.exp(logs[(n, b)][0]) * logs[(n, b)][1]:.1f})" for b in BETAS[n])
-            if not ok:
-                more[n] = slope_of(measure_tau(pool, [(n, b) for b in BETAS[n][-2:]], pilot, 1000, 4 * CHAINS), n)
-                ok, detail = abs(more[n]["z"]) < Z_REPEAT, detail + "; repeat: " + text(more[n])
-            gate.line(f"B {n} tiles: ln tau of the odd quantity rises with slope 2", ok, detail)
+            print(f"B {n} tiles (record): tau of the odd quantity, sweeps: " + "; ".join(
+                f"beta {b}: " + ", ".join(f"{math.exp(logs[w][(n, b)].value):.1f}({math.exp(logs[w][(n, b)].value) * logs[w][(n, b)].error:.1f})" if (n, b) in logs[w] else "undefined"
+                                          for w in WINDOWS) + f" on chains of {length[(n, b)]} pilot times" for b in BETAS[n]), flush=True)
+            known = [b for b in BETAS[n] if (n, b) in logs[main]]
+            if len(known) > 2:
+                par, err, chi2, dof, _ = wls(known, [logs[main][(n, b)].value for b in known], [logs[main][(n, b)].error for b in known])
+                print(f"    line through all betas {par[1]:.4f}({err[1]:.4f}), chi2 {chi2:.1f} on {dof}; 1.997 on 29 tiles", flush=True)
+        slopes = {}
+        for n, a, b in [(n, a, b) for n in BETAS for a, b in zip(BETAS[n], BETAS[n][1:])]:
+            s, other = local_slope(logs[main], n, a, b), local_slope(logs[second], n, a, b)
+            name = f"B {n} tiles, local slope of ln tau between beta {a} and {b}"
+            if s is None:
+                if (n, a, b) in JUDGED:
+                    gate.unjudged(name, "undefined logarithm", f"chains of {length[(n, a)]} and {length[(n, b)]} pilot times")
+                continue
+            low, high = interval(s, 0.999)
+            detail = (f"{s.value:.4f} +- {s.error:.4f} on {s.dof:.0f} degrees of freedom; 68% {interval(s, .6827)[0]:.3f} to {interval(s, .6827)[1]:.3f}, "
+                      f"95% {interval(s, .95)[0]:.3f} to {interval(s, .95)[1]:.3f}, 99.9% {low:.3f} to {high:.3f}; window {second}: "
+                      + (f"{other.value:.4f} +- {other.error:.4f}" if other else "undefined"))
+            slopes[f"{n}: {a} to {b}"] = [s.value, s.error, s.dof, low, high] + ([other.value, other.error] if other else [])
+            print(f"{name} ({'record' if (n, a, b) in JUDGED else 'record, warmer'}): {detail}", flush=True)
+            if (n, a, b) in JUDGED and (low > 2 or high < 1.5):
+                gate.finding("S3", f"G36 {name}: {detail} (a physics statement for the gates thread)")
 
         def quenches(first, count):
             jobs = [dict(kind=k, first=f) for k in QUENCHES for f in range(first, first + count, BLOCK)]
@@ -258,23 +284,27 @@ if __name__ == "__main__":
             ks = ks_2samp(data["compiled plain"]["last"], data["compiled plain at beta 40"]["last"])
             return out, float(ks.pvalue)
 
+        def stuck_share(data):
+            stuck, runs = int(sum((d["final"] > 2).sum() for d in data.values())), sum(len(d["final"]) for d in data.values())
+            p = float(fisher_exact([[stuck, runs - stuck], [48, 352]])[1])
+            return p, f"{stuck} of {runs} = {stuck / runs:.4f} against 0.12, p {p:.3g}", ""
+
+        def lines(data):
+            """{line: (p, text, "")}"""
+            finals, ks = compare(data)
+            return ({f"C final energies, {k} against the other three": (p, f"chi2 {chi2:.1f} on {dof}, p {p:.3g}; stuck {(data[k]['final'] > 2).mean():.4f}", "")
+                     for k, (chi2, dof, p) in finals.items()}
+                    | {"C time to the last lowering move, infinity against beta 40": (ks, f"Kolmogorov-Smirnov p {ks:.3g}", ""),
+                       "C stuck share against M6's 48 of 400": stuck_share(data)})
+
         data = quenches(0, RUNS)
-        finals, ks = compare(data)
-        if ks <= P_LINE or min(v[2] for v in finals.values()) <= P_LINE:
-            finals2, ks2 = compare(quenches(100_000, 4 * RUNS))
-    for k in QUENCHES:
-        chi2, dof, p = finals[k]
-        ok, detail = p > P_LINE, f"chi2 {chi2:.1f} on {dof}, p {p:.3g}; stuck {(data[k]['final'] > 2).mean():.4f}"
-        if not ok:
-            ok, detail = finals2[k][2] > P_REPEAT, detail + f"; repeat p {finals2[k][2]:.3g}"
-        gate.line(f"C final energies, {k} against the other three", ok, detail)
-    gate.line("C time to the last lowering move, infinity against beta 40", ks > P_LINE or ks2 > P_REPEAT,
-              f"Kolmogorov-Smirnov p {ks:.3g}" + (f"; repeat p {ks2:.3g}" if ks <= P_LINE else ""))
+        first = lines(data)
+        again = lines(quenches(100_000, 4 * RUNS)) if any(rejected(p) for p, _, _ in first.values()) else {}
+    for name, (p, detail, why) in first.items():
+        if verdict(gate, name, p, detail, why, again.get(name)) is False and "M6" in name:
+            gate.finding("for the gates thread", f"G36 {name}: the two shares differ; {again[name][1]}")
     others = {k: float(ks_2samp(data["compiled plain"]["last"], data[k]["last"]).pvalue) for k in QUENCHES[1:3]}
     print("  record: the same against compiled plain: " + ", ".join(f"{k} p {p:.3g}" for k, p in others.items()), flush=True)
-    stuck = int(sum((d["final"] > 2).sum() for d in data.values()))
-    p = float(fisher_exact([[stuck, 4 * RUNS - stuck], [48, 352]])[1])
-    gate.line("C stuck share against M6's 48 of 400", p > P_LINE, f"{stuck} of {4 * RUNS} = {stuck / 4 / RUNS:.4f}, p {p:.3g}")
     gate.close()
     add_to_record("G36", exact=dict(zip(map(str, EXACT_BETAS), tau)), pilot={f"{n}/{b}": v for (n, b), v in pilot.items()},
-                  log_tau={f"{n}/{b}": v for (n, b), v in logs.items()}, slopes=fits, repeats=more, ks_record=others)
+                  log_tau={w: {f"{n}/{b}": m[:5] for (n, b), m in v.items()} for w, v in logs.items()}, slopes=slopes, ks_record=others)

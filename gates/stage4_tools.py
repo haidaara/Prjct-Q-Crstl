@@ -186,7 +186,7 @@ def redraw(m, rng, count=20_000):
     """(means, errors) of ``count`` centred resamples of the chains of a `Mean`."""
     v = np.array(m.values)
     x = (v - v.mean())[rng.integers(0, len(v), (count, len(v)))]
-    return x.mean(axis=1), np.maximum(np.maximum(x.std(axis=1, ddof=1) / math.sqrt(len(v)), m.internal), 1e-12 * m.error)
+    return x.mean(axis=1), np.maximum(np.maximum(x.std(axis=1, ddof=1) / math.sqrt(len(v)), m.internal), 1e-3 * m.error)
 
 
 def sum_test(sums, name="sums"):

@@ -34,6 +34,10 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
   Omega_0) x^3.
 - 521 tiles are not counted (its second level would pass 20 million states by far).
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC; stage4.md; line 0 had been seen, the sampling not): a judged
+line with fewer than 24 trusted chains is UNJUDGED and the gate INCOMPLETE. Line 0 also records the count of 76
+tiles with the limit E0 + 6 (on 199 tiles that limit passes 20 million states). Counts are kept in the store.
+
   python gates/g32_low_temperature.py [count]
 """
 import ctypes
@@ -77,14 +81,24 @@ def counter():
 
 
 def count(job):
+    """({energy: states} and more) of one cell up to energy ``top``, kept in the store."""
+    path = STORE / "count_{}_{}.json".format(*job)
+    if not path.exists():
+        STORE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(count_anew(job)))
+    r = json.loads(path.read_text())
+    return job, r | {"levels": {int(e): k for e, k in r["levels"].items()}}
+
+
+def count_anew(job):
     tiles, top = job
     t0 = time.time()
     starts = [FastSampler(start_state(tiles, turned), 1.0, seed="g32") for turned in (False, True)]
     nb, idx, coord = (np.ascontiguousarray(np.stack([getattr(s, a) for s in starts]), dtype=np.int32) for a in ("nb", "idx", "coord"))
     found, fresh = np.zeros(top + 1, dtype=np.int64), np.zeros(2, dtype=np.int64)
     complete = counter().g32_count(starts[0].n, 2, nb, idx, coord, top, LIMIT, found, fresh)
-    return job, {"levels": {int(e): int(k) for e, k in enumerate(found) if k}, "from_each_start": fresh.tolist(),
-                 "complete": bool(complete), "seconds": round(time.time() - t0, 1)}
+    return {"levels": {int(e): int(k) for e, k in enumerate(found) if k}, "from_each_start": fresh.tolist(),
+            "complete": bool(complete), "seconds": round(time.time() - t0, 1)}
 
 
 def chain(job):
@@ -151,7 +165,7 @@ def main(argv):
     gate = Gate("G32", "Low-temperature law with a counted coefficient")
     with Pool(4) as pool:
         counts = {}
-        for (tiles, top), r in pool.imap_unordered(count, [(199, 6), (76, 6), (29, 6), (199, 4), (76, 4), (29, 4)], chunksize=1):
+        for (tiles, top), r in pool.imap_unordered(count, [(199, 6), (76, 8), (76, 6), (29, 6), (199, 4), (76, 4), (29, 4)], chunksize=1):
             counts[(tiles, top)] = r
         for tiles in CELLS:
             r, low = counts[(tiles, 6)], counts[(tiles, 4)]
@@ -161,6 +175,9 @@ def main(argv):
             gate.line(f"0 {tiles} tiles: the counts by flips equal the counts without flips", ok,
                       f"by flips {have}, without {want}; {r['seconds']} s, complete {r['complete']}; first-level states reached "
                       f"only through energy {E0 + 4}: {deep} ({deep / have[1]:.2%})")
+            if (tiles, 8) in counts:
+                r = counts[(tiles, 8)]
+                print(f"  record: {tiles} tiles with the limit {E0 + 6}: {r['levels']}, complete {r['complete']}, {r['seconds']} s", flush=True)
             if not ok:
                 gate.finding("S1", f"G32 0 {tiles} tiles: by flips {have}, without flips {want} (for the gates thread to weigh)")
         rows = {}
@@ -191,8 +208,11 @@ def main(argv):
                     if b and (not ok or not known):
                         text += f"; REPEAT {b[3]}; z {b[1]:+.2f}; {b[2]}/{CHAINS} trusted"
                         ok, known = abs(b[1]) < 2.58, b[2] >= 24
-                    if not judged or not known:
-                        print(f"[ -- ] {name} ({'record only' if not judged else 'not judged'}): {text}", flush=True)
+                    if not judged:
+                        print(f"[ -- ] {name} (record only): {text}", flush=True)
+                        continue
+                    if not known:
+                        gate.unjudged(name, "fewer than 24 trusted chains", text)
                         continue
                     gate.line(name, ok, text)
                     if not ok:

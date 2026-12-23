@@ -32,21 +32,38 @@ on the fit through 521, 1,364 and 3,571 tiles (chi-square p > 0.001) and its pre
 value, at beta 1 and 2; the fit through all five cells is a record (M5's own chi-square for it at beta 2
 is 126 on 2 without the 76-tile cell). A failure is S3. D as written above.
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md):
+- E (record, from M5's stored chains). The core names a random stream by seed and label only, so M5's chains
+  of seed 0 to 7 use the same random numbers on every cell and at every temperature. For every pair of
+  neighbouring temperatures on one cell and of neighbouring cells at one temperature: the correlation of the
+  eight chain means of the energy across the seeds; the mean over all pairs with its error (null 0, a pair
+  scatters by 1 / sqrt(7) = 0.38). If it is resolved from 0 (p < 0.001), C is judged on seed-paired residuals.
+- C is judged by Student's law (Welch) and the fit by resampled chains, two lines per beta. Paired form: for
+  each seed the straight line through its own three chains (the weights of the fit) and the residual at 9,349
+  tiles; the mean of the eight residuals, 7 degrees of freedom. Both forms are printed.
+- D: the ratio of the errors is quoted with its interval over the 16 chains (jackknife, 95%, Student). Wholly
+  inside 15% passes, wholly outside fails, a boundary inside the interval is "inconclusive" (UNJUDGED).
+- B: "ends at the lowest energy" means after the closing quench of 2 N sweeps at zero temperature.
+Runner, same time, before the run: M5's chains exist again (made on 23 December with M5's settings; its exit
+test repeats digit for digit), so C and E read them from the store; the 9,349-tile chains are new and have
+seed names of their own.
+
   python gates/g37_steps.py
 """
-import json
 import math
 import random
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, mean_of, run_jobs, start_state
+from stage4_tools import (Z_LINE, Z_REPEAT, Sum, add_to_record, combine, fit_test, fit_text, mean_of, p_of_z, run_jobs,
+                          start_state, verdict, why_of)
 
 import numpy as np
 
-from common import P_LINE, Gate, ROOT
-from scripts.m5.analysis import wls
+from scipy.stats import t as student
+
+from common import P_LINE, Gate
 from scripts.m5.common import BASIC, run_chain
-from scripts.m5.production import CHAINS, chain_settings, load_times
+from scripts.m5.production import CHAINS, chain_settings, load_times, points
 from scripts.m6.common import one_run
 from scripts.m6.parts import SETTLE, stages_of
 from src.annealing import schedules
@@ -83,7 +100,29 @@ def coolings(steps, first, count):
 
 
 def energies(**settings):
-    return {"E": run_chain(**settings, store=False)["E"]}
+    """Energy of one chain; M5's own chains (whole-number seeds) come from its store."""
+    return {"E": run_chain(**settings, store=isinstance(settings["seed"], int))["E"]}
+
+
+def chain_mean(settings):
+    return float(run_chain(**settings)["E"].mean())
+
+
+def shared_streams(means):
+    """Line E: {kind of pair: (mean correlation, its error, pairs)}; ``means``: {(tiles, beta): eight chain means}."""
+    kinds = {"neighbouring temperatures": [], "neighbouring cells": []}
+    for n in BASIC:
+        betas = sorted(b for m, b in means if m == n)
+        kinds["neighbouring temperatures"] += [((n, a), (n, b)) for a, b in zip(betas, betas[1:])]
+    for b in sorted({b for _, b in means}):
+        cells = [n for n in BASIC if (n, b) in means]
+        kinds["neighbouring cells"] += [((m, b), (n, b)) for m, n in zip(cells, cells[1:])]
+    kinds["all pairs"] = kinds["neighbouring temperatures"] + kinds["neighbouring cells"]
+    out = {}
+    for kind, pairs in kinds.items():
+        r = np.array([np.corrcoef(means[a], means[b])[0, 1] for a, b in pairs])
+        out[kind] = float(r.mean()), 1 / math.sqrt(CHAINS - 1) / math.sqrt(len(r)), len(r), float(r.std(ddof=1))
+    return out
 
 
 def interval_runs(seed):
@@ -136,54 +175,77 @@ if __name__ == "__main__":
             again = shares((17, 129), 100_000, 4 * RUNS)
             z = z_two(again[17], again[129], 4 * RUNS)
             ok, detail = abs(z) < Z_REPEAT, detail + f"; repeat {again[17]:.4f} against {again[129]:.4f}, z {z:.2f}"
-        gate.line("B cooling in 17 steps heals as often as in 129", ok, detail)
+        gate.line("B cooling in 17 steps, then 2 N sweeps at zero temperature, ends at the lowest energy as often as in 129", ok, detail)
         if not ok:
             gate.finding("S3", "G37 B: the healed shares of M6 belong to the 17-step schedule and must say so")
 
-        times, betas = load_times(), (1.0, 2.0, 3.0)
-        jobs = [dict(chain_settings(n, b, s, times), phason=False) for b in betas for n in BASIC for s in range(CHAINS)]
-        big = 9349
+        times, betas, big = load_times(), (1.0, 2.0, 3.0), 9349
+        stored = [(n, b) for n, b in points() if n in BASIC]
+        got = pool.starmap(chain_mean, [(chain_settings(n, b, k, times),) for n, b in stored for k in range(CHAINS)], chunksize=8)
+        shared = shared_streams({p: got[i * CHAINS:(i + 1) * CHAINS] for i, p in enumerate(stored)})
+        for kind, (r, e, pairs, scatter) in shared.items():
+            print(f"E {kind} (record): mean correlation across the eight seeds {r:+.3f} +- {e:.3f} over {pairs} pairs "
+                  f"(scatter of a pair {scatter:.2f}, expected 0.38), p {math.erfc(abs(r / e) / math.sqrt(2)):.3g}", flush=True)
+        r, e, _, _ = shared["all pairs"]
+        paired = math.erfc(abs(r / e) / math.sqrt(2)) < P_LINE
+        if paired:
+            gate.finding("S1 or S3", f"G37 E: M5's chains of one seed are correlated across cells or temperatures, {r:+.3f} +- {e:.3f} (for the gates thread)")
+
+        jobs = [dict(chain_settings(n, b, k, times)) for b in betas for n in BASIC for k in range(CHAINS)]
         slow = 0.034 * big
-        jobs += [dict(tiles=big, beta=b, seed=s, samples=4000, every=math.ceil(slow / 4), discard=int(30 * slow),
-                      turned=s in (2, 3), hot_start=int(0.8 * big) if s >= 4 else 0, phason=False) for b in betas[:2] for s in range(CHAINS)]
+        jobs += [dict(tiles=big, beta=b, seed=f"G37/C/{big}/{b}/{k}", samples=4000, every=math.ceil(slow / 4), discard=int(30 * slow),
+                      turned=k in (2, 3), hot_start=int(0.8 * big) if k >= 4 else 0, phason=False) for b in betas[:2] for k in range(CHAINS)]
         got = run_jobs(pool, "g37_size", energies, jobs, cost=lambda j: j["tiles"] * (j["samples"] * j["every"] + j["discard"]))
         size = {}
         for b in betas:
             for n in (*BASIC, big):
-                runs = [r["E"] for j, r in zip(jobs, got) if (j["tiles"], j["beta"]) == (n, b)]
-                if runs:
-                    mean, error, trusted = mean_of(runs, f"C, {n} tiles, beta {b}: energy")
-                    size[(n, b)] = (mean / n, error / n, trusted >= 6)
-        recorded = json.loads((ROOT / "docs" / "m5" / "logs" / "exit_test.json").read_text())["part5"]["rows"]
-        print("  M5's rows for comparison:", json.dumps([r for r in recorded if r.get("beta") in betas])[:1500], flush=True)
+                mine = [(j, r["E"]) for j, r in zip(jobs, got) if (j["tiles"], j["beta"]) == (n, b)]
+                if mine:
+                    slowest = slow if n == big else times[(n, b)]["slowest"]
+                    size[(n, b)] = mean_of([x for _, x in mine], f"C, {n} tiles, beta {b}: energy", slowest / mine[0][0]["every"]).times(1 / n)
         for b in betas:
-            par, err, chi2, dof, p = wls([1 / n for n in BASIC], [size[(n, b)][0] for n in BASIC], [size[(n, b)][1] for n in BASIC])
-            record = f"record, all five cells: e_inf {par[0]:.6f}({err[0]:.6f}), chi2 {chi2:.1f} on {dof}"
-            fit = BASIC[2:]
-            par, err, chi2, dof, p = wls([1 / n for n in fit], [size[(n, b)][0] for n in fit], [size[(n, b)][1] for n in fit])
-            detail = (f"e_inf {par[0]:.6f}({err[0]:.6f}), a {par[1]:.4f}({err[1]:.4f}), fit chi2 {chi2:.1f} on {dof}, p {p:.3g}; "
-                      + ", ".join(f"{n}: {size[(n, b)][0]:.6f}({size[(n, b)][1]:.6f})" for n in (*BASIC, big) if (n, b) in size) + "; " + record)
+            fits = {cells: fit_test([[1, 1 / n] for n in cells], [size[(n, b)] for n in cells], f"G37 C {b} {len(cells)}") for cells in (BASIC[2:], BASIC)}
+            texts = [f"e_inf {f['parameters'][0].value:.6f}({f['parameters'][0].error:.6f}), a {f['parameters'][1].value:.4f}({f['parameters'][1].error:.4f}), {fit_text(f)}" for f in fits.values()]
+            values = "; ".join(f"{n}: {size[(n, b)].value:.6f}({size[(n, b)].error:.6f}), {size[(n, b)].trusted} of {CHAINS} trusted" for n in (*BASIC, big) if (n, b) in size)
+            print(f"  C beta {b}: {values}; record, all five cells: {texts[1]}", flush=True)
             if b == 3.0:
-                print("  C beta 3 (reported only):", detail, flush=True)
+                print(f"  C beta 3 (reported only), three cells: {texts[0]}", flush=True)
                 continue
-            a = np.array([[1, 1 / n] for n in fit]) / np.array([[size[(n, b)][1]] for n in fit])
-            at = np.array([1, 1 / big])
-            predicted, spread = float(at @ par), math.sqrt(at @ np.linalg.inv(a.T @ a) @ at)
-            z = (size[(big, b)][0] - predicted) / math.hypot(spread, size[(big, b)][1])
-            gate.line(f"C beta {b}: 9,349 tiles predicted from the three next smaller cells", abs(z) < Z_LINE and p > P_LINE,
-                      f"predicted {predicted:.6f}({spread:.6f}), found {size[(big, b)][0]:.6f}({size[(big, b)][1]:.6f}), z {z:.2f}; " + detail)
-
-        if not all(l["passed"] for l in gate.lines if l["name"].startswith("C ")):
-            gate.finding("S3", "G37 C: the size correction of E / N is not a / N on 521 tiles and more (for the thesis)")
+            fit, new = fits[BASIC[2:]], size[(big, b)]
+            line = [(p0 + p1 / big, m) for (p0, m), (p1, _) in zip(*(p.terms for p in fit["parameters"]))]
+            predicted, gap = Sum(line), Sum([(-w, m) for w, m in line] + [(1, new)])
+            left = combine(np.array(new.values) - sum(w * np.array(m.values) for w, m in line), name=f"C, beta {b}: seed-paired residuals")
+            p_left = p_of_z(left.value / left.error, CHAINS - 1)
+            detail = (f"predicted {predicted.value:.6f}({predicted.error:.6f}), found {new.value:.6f}({new.error:.6f}); independent chains: {gap}; "
+                      f"seed-paired: {left.value:+.6f}({left.error:.6f}), p {p_left:.3g}; judged on the {'seed-paired' if paired else 'independent'} form")
+            why = why_of([size[(n, b)] for n in (*BASIC[2:], big)])
+            holds = verdict(gate, f"C beta {b}: e_inf + a / N describes 521, 1,364 and 3,571 tiles", fit["p"], texts[0], why)
+            found = verdict(gate, f"C beta {b}: 9,349 tiles predicted from the three next smaller cells", p_left if paired else gap.p, detail, why)
+            if holds is False or found is False:
+                gate.finding("S3", f"G37 C beta {b}: the size correction of E / N is not a / N on 521 tiles and more (for the thesis)")
 
         runs = run_jobs(pool, "g37_interval", interval_runs, [dict(seed=s) for s in range(16)])
     same = all(np.array_equal(r[f"x{d}"], r["x1"][d - 1::d]) for r in runs for d in EVERY[1:])
     gate.line("D runs of one seed read every 1, 5, 20 and 100 sweeps agree exactly where they are read", same, "E and W2, 16 seeds")
     for column, name in ((0, "E"), (1, "W2")):
-        error = {d: np.mean([errors.mean_with_error(r[f"x{d}"][:, column].tolist())["error"] for r in runs]) for d in EVERY}
-        want = {d: float(np.mean([expected_ratio(r["x1"][:, column], d) for r in runs])) for d in EVERY[1:]}
-        ratio = {d: error[d] / error[1] for d in EVERY[1:]}
-        gate.line(f"D error bar of {name} against the reading interval", all(abs(ratio[d] / want[d] - 1) < 0.15 for d in ratio),
-                  "; ".join(f"every {d}: error x {ratio[d]:.3f}, demanded {want[d]:.3f}" for d in ratio))
+        error = {d: np.array([errors.mean_with_error(r[f"x{d}"][:, column].tolist())["error"] for r in runs]) for d in EVERY}
+        for d in EVERY[1:]:
+            want = np.array([expected_ratio(r["x1"][:, column], d) for r in runs])
+            n = len(runs)
+
+            def quotient(keep):
+                return error[d][keep].mean() / error[1][keep].mean() / want[keep].mean()
+
+            whole = quotient(np.arange(n))
+            left = np.array([quotient(np.arange(n) != k) for k in range(n)])
+            half = float(student.ppf(0.975, n - 1)) * math.sqrt((n - 1) / n * ((left - left.mean()) ** 2).sum())
+            text = (f"error x {error[d].mean() / error[1].mean():.3f}, demanded {want.mean():.3f}; quotient {whole:.3f}, "
+                    f"95% {whole - half:.3f} to {whole + half:.3f}")
+            line = f"D error bar of {name}, read every {d} sweeps"
+            inside, outside = 0.85 < whole - half and whole + half < 1.15, whole + half < 0.85 or whole - half > 1.15
+            if inside or outside:
+                gate.line(line, inside, text)
+            else:
+                gate.unjudged(line, "inconclusive, a boundary of 15% lies inside the interval", text)
     gate.close()
-    add_to_record("G37", shares=share, size={f"{n}/{b}": v for (n, b), v in size.items()})
+    add_to_record("G37", shares=share, shared_streams=shared, size={f"{n}/{b}": m[:5] for (n, b), m in size.items()})

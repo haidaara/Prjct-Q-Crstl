@@ -25,15 +25,27 @@ Choices of the runner (22 December 2026, fixed before the run):
   plain-clock samplers against compiled plain: z lines (Python Metropolis and both rejection-free forms
   on their attempt clocks, general and open plain).
 
+Amendment (gates thread, 23 December 2026, 11:40 UTC, before the run; stage4.md): a quantity is judged only
+where its rule of use holds: means on chains of 800 slow times, the specific heat on 4,000 energy times;
+otherwise the chains are lengthened or the line is UNJUDGED. The Hastings form gets its own pilot. Trust
+counts are kept. A: p from resampled chains, chi-square p beside it. B: Welch's law; the integrated times are
+compared at the same reading interval and duration.
+Runner, same time, before the run: every sampler, Python too, now has `readings` (10,000 or 4,800 energy
+times); the slowest time of M5's pilot holds for all rules but two: the heat bath accepts at least half as
+often (time taken twice as long), the Hastings form is measured (four chains of 2,000 readings) and runs
+1,000 slow and 4,800 energy times.
+
   python gates/g35_seven_samplers.py
 """
+import math
 from multiprocessing import Pool
 
-from stage4_tools import Z_LINE, Z_REPEAT, add_to_record, combine, m5_times, mean_of, run_jobs, start_state, z_of
+from stage4_tools import (Sum, add_to_record, combine, fit_test, fit_text, heat_of, m5_times, mean_of, readings, rejected,
+                          run_jobs, start_state, verdict, why_of)
 
 import numpy as np
 
-from common import P_LINE, P_REPEAT, Gate
+from common import Gate
 from scripts.m6.common import torus
 from src.energy.matching_rules import MatchingRuleEnergy
 from src.sampler import errors
@@ -47,13 +59,13 @@ COMPILED = ("plain", "general", "open plain", "open rejection-free")
 PYTHON = ("Python Metropolis", "Python rejection-free", "Python hastings")
 KINDS = {199: COMPILED + ("heat bath",) + PYTHON, 521: COMPILED}
 CLOCK = ("general", "open plain", "open rejection-free", "Python Metropolis", "Python rejection-free")
-BETAS, SAMPLES, SAMPLES_PY, SAMPLES_HASTINGS = (1.0, 2.0, 3.0), 10_000, 4_000, 1_500
+BETAS, HASTINGS = (1.0, 2.0, 3.0), "Python hastings"
 QUANTITIES = ("E/N", "c", "W2", "F", "s_b")
 
 
-def make(kind, tiles, beta, seed, random_start, hot):
+def make(kind, tiles, beta, seed, random_start, hot, part=""):
     """(advance by so many sweeps, energy, vertex labels, F) of a sampler."""
-    four, name = MatchingRuleEnergy.four_level(), f"G35/{kind}/{tiles}/{beta}/{seed}"
+    four, name = MatchingRuleEnergy.four_level(), f"G35/{part}{kind}/{tiles}/{beta}/{seed}"
     start = start_state(tiles)
     if random_start:
         s = FastSampler(start, 0.0, seed=name + "/start")
@@ -86,12 +98,12 @@ def make(kind, tiles, beta, seed, random_start, hot):
     return s, run, lambda: np.array(list(state.slot_vert)), state.count_flippable
 
 
-def chain(kind, tiles, beta, seed):
+def chain(kind, tiles, beta, seed, samples, part=""):
     _, every, discard, hot = m5_times(tiles, beta)
-    s, run, labels, flippable = make(kind, tiles, beta, seed, seed % 2 == 1, hot)
+    s, run, labels, flippable = make(kind, tiles, beta, seed, seed % 2 == 1, hot, part)
     columns, where = FastSampler(start_state(tiles), beta)._columns, torus(tiles)
     run(discard)
-    out = np.empty((SAMPLES_HASTINGS if kind == "Python hastings" else SAMPLES_PY if kind in PYTHON else SAMPLES, 4))
+    out = np.empty((samples, 4))
     for k in range(len(out)):
         run(every)
         h = labels() @ columns
@@ -101,66 +113,79 @@ def chain(kind, tiles, beta, seed):
     return {"x": out, "every": every}
 
 
-def values(runs, tiles, beta):
-    """{quantity: (mean, error)} and tau_E in sweeps of one sampler."""
-    out = {}
-    for name, column, scale in (("E/N", 0, tiles), ("W2", 1, 1), ("F", 2, 1), ("s_b", 3, 1)):
-        mean, error, _ = mean_of([r["x"][:, column] for r in runs], f"{tiles} tiles, beta {beta}: {name}")
-        out[name] = [mean / scale, error / scale]
-    heat = [errors.specific_heat(r["x"][:, 0].tolist(), beta, tiles) for r in runs]
-    out["c"] = list(combine([v for v, _ in heat], [e for _, e in heat], f"{tiles} tiles, beta {beta}: specific heat"))
-    taus = [errors.tau_int(r["x"][:, 0].tolist()) for r in runs]
-    every = int(runs[0]["every"])
-    out["tau_E"] = [every * v for v in combine([t["tau_int"] for t in taus], [t["tau_error"] for t in taus], f"{tiles} tiles, beta {beta}: tau_E")]
+def tau_of(runs, count, name):
+    """`Mean` of the integrated time of the energy in sweeps, from the first ``count`` readings of each chain."""
+    taus, every = [errors.tau_int(r["x"][:count, 0].tolist()) for r in runs], int(runs[0]["every"])
+    return combine([every * t["tau_int"] for t in taus], [every * t["tau_error"] for t in taus], f"{name}: tau_E", sum(bool(t["ok"]) for t in taus))
+
+
+def values(runs, tiles, beta, name, slow):
+    """{quantity: `Mean`} of one sampler; ``slow``: its slowest time in readings."""
+    out = {q: mean_of([r["x"][:, column] for r in runs], f"{name}: {q}", slow) for q, column in (("E/N", 0), ("W2", 1), ("F", 2), ("s_b", 3))}
+    out["E/N"] = out["E/N"].times(1 / tiles)
+    out["c"] = heat_of([r["x"][:, 0] for r in runs], beta, tiles, f"{name}: specific heat")
     return out
 
 
 def agreement(table, quantity):
-    """(chi2, degrees of freedom, p, weighted mean) of the samplers' values."""
-    v = np.array([row[quantity] for row in table.values()])
-    w = 1 / v[:, 1] ** 2
-    mean = (w * v[:, 0]).sum() / w.sum()
-    chi2 = float((w * (v[:, 0] - mean) ** 2).sum())
-    return chi2, len(v) - 1, errors.chi2_probability(chi2, len(v) - 1), float(mean)
+    """(p, text, reason not to judge) of the samplers' values about their weighted mean."""
+    groups = [row[quantity] for row in table.values()]
+    f = fit_test([[1.0]] * len(groups), groups, f"G35 {quantity}")
+    trust = ", ".join(f"{k} {m.trusted}/{m.chains}" for k, m in ((k, row[quantity]) for k, row in table.items()) if m.trusted < 0.75 * m.chains)
+    return f["p"], (f"mean {f['parameters'][0].value:.5f}, {fit_text(f)}; "
+                    + (f"few trusted chains: {trust}" if trust else "at least three in four chains trusted in every sampler")), why_of(groups)
+
+
+def time_line(table, k):
+    a, b = table[k]["tau_E"], table[k]["tau_E of plain"]
+    s = Sum([(1, a), (-1, b)])
+    return s.p, f"tau_E {a.value:.3f} +- {a.error:.3f} against {b.value:.3f} +- {b.error:.3f} sweeps, {s}", ""
 
 
 if __name__ == "__main__":
     gate = Gate("G35", "Seven samplers, one answer")
-
-    def measure(pool, points, first, scale):
-        jobs = [dict(kind=k, tiles=n, beta=b, seed=s) for n, b in points for k in KINDS[n]
-                for s in range(first, first + scale * (8 if k in PYTHON else 16))]
-        got = run_jobs(pool, "g35", chain, jobs, cost=lambda j: (j["kind"] in PYTHON) * 1e6 + j["tiles"])
-        return {(n, b): {k: values([r for j, r in zip(jobs, got) if (j["kind"], j["tiles"], j["beta"]) == (k, n, b)], n, b)
-                         for k in KINDS[n]} for n, b in points}
-
     points = [(n, b) for n in KINDS for b in BETAS]
     with Pool(4) as pool:
-        tables = measure(pool, points, 0, 1)
-        bad = [p for p in points if any(agreement(tables[p], q)[2] <= P_LINE for q in QUANTITIES)
-               or any(abs(z_of(*tables[p][k]["tau_E"], *tables[p]["plain"]["tau_E"])) >= Z_LINE
-                      for k in CLOCK if k in tables[p])]
-        more = measure(pool, bad, 1000, 4) if bad else {}
+        lengths = {(k, n, b): (readings(n, b), m5_times(n, b)[0] / m5_times(n, b)[1] * (2 if k == "heat bath" else 1)) for n, b in points for k in KINDS[n]}
+        jobs = [dict(kind=HASTINGS, tiles=199, beta=b, seed=s, samples=2000, part="pilot/") for b in BETAS for s in range(4)]
+        got = run_jobs(pool, "g35_pilot", chain, jobs)
+        for i, b in enumerate(BETAS):
+            taus = [np.mean([errors.tau_int(r["x"][:, c].tolist())["tau_int"] for r in got[4 * i:4 * i + 4]]) for c in range(4)]
+            lengths[(HASTINGS, 199, b)] = math.ceil(max(1000 * max(taus), 4800 * taus[0])), float(max(taus))
+        print("  readings and slowest time in readings:", {f"{k}/{n}/{b}": (m, round(t, 2)) for (k, n, b), (m, t) in lengths.items()}, flush=True)
+
+        def measure(points, first, scale):
+            jobs = [dict(kind=k, tiles=n, beta=b, seed=s, samples=lengths[(k, n, b)][0]) for n, b in points for k in KINDS[n]
+                    for s in range(first, first + scale * (8 if k in PYTHON else 16))]
+            got = run_jobs(pool, "g35", chain, jobs, cost=lambda j: (j["kind"] in PYTHON) * 1e6 + (j["kind"] == HASTINGS) * 1e6 + j["tiles"])
+            out = {}
+            for n, b in points:
+                runs = {k: [r for j, r in zip(jobs, got) if (j["kind"], j["tiles"], j["beta"]) == (k, n, b)] for k in KINDS[n]}
+                out[(n, b)] = {k: values(r, n, b, f"{k}, {n} tiles, beta {b}", lengths[(k, n, b)][1]) for k, r in runs.items()}
+                for k in CLOCK:
+                    if k in runs:
+                        count = len(runs[k][0]["x"])
+                        out[(n, b)][k] |= {"tau_E": tau_of(runs[k], count, f"{k}, {n} tiles, beta {b}"),
+                                           "tau_E of plain": tau_of(runs["plain"], count, f"plain, {n} tiles, beta {b}, {count} readings")}
+            return out
+
+        def lines(point, table):
+            """{line: (p, text, reason not to judge)}"""
+            name = f"{point[0]} tiles, beta {point[1]}"
+            return ({f"A {name}: {q}": agreement(table, q) for q in QUANTITIES}
+                    | {f"B {name}: energy correlation time, {k}": time_line(table, k) for k in CLOCK if k in table})
+
+        tables = measure(points, 0, 1)
+        judged = {p: lines(p, tables[p]) for p in points}
+        bad = [p for p in points if any(rejected(q, why) for q, _, why in judged[p].values())]
+        more = measure(bad, 1000, 4) if bad else {}
     for point in points:
-        name, table = f"{point[0]} tiles, beta {point[1]}", tables[point]
-        for q in QUANTITIES:
-            chi2, dof, p, mean = agreement(table, q)
-            ok, detail = p > P_LINE, f"mean {mean:.5f}, chi2 {chi2:.1f} on {dof}, p {p:.3g}"
-            if not ok:
-                chi2, dof, p, mean = agreement(more[point], q)
-                ok = p > P_REPEAT
-                detail += f"; repeat: mean {mean:.5f}, chi2 {chi2:.1f}, p {p:.3g}"
-            gate.line(f"A {name}: {q}", ok, detail)
-        for k in CLOCK:
-            if k not in table:
-                continue
-            z = z_of(*table[k]["tau_E"], *table["plain"]["tau_E"])
-            ok, detail = abs(z) < Z_LINE, "tau_E {:.3f} +- {:.3f} against {:.3f} +- {:.3f} sweeps, z {:.2f}".format(
-                *table[k]["tau_E"], *table["plain"]["tau_E"], z)
-            if not ok:
-                z = z_of(*more[point][k]["tau_E"], *more[point]["plain"]["tau_E"])
-                ok, detail = abs(z) < Z_REPEAT, detail + f"; repeat: z {z:.2f}"
-            gate.line(f"B {name}: energy correlation time, {k}", ok, detail)
+        again = lines(point, more[point]) if point in more else {}
+        for name, (p, detail, why) in judged[point].items():
+            verdict(gate, name, p, detail, why, again.get(name))
     gate.close()
-    add_to_record("G35", tables={f"{n}/{b}": t for (n, b), t in tables.items()},
-                  repeats={f"{n}/{b}": t for (n, b), t in more.items()})
+
+    def plain(tables):
+        return {f"{n}/{b}": {k: {q: m[:5] for q, m in row.items()} for k, row in t.items()} for (n, b), t in tables.items()}
+
+    add_to_record("G35", tables=plain(tables), repeats=plain(more), lengths={"/".join(map(str, k)): v for k, v in lengths.items()})
