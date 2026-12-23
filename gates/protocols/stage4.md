@@ -487,3 +487,11 @@ Per gate:
   for the repeat (fresh seeds, 64 chains, beta 2): record whether the signs -, +, -, ., -
   repeat (prediction: yes on 76, 199, 521 and 3,571 tiles; 1,364 open) and the value on
   3,571 tiles against zero (first round 3.1 errors). No new judged line, no new fit.
+  Added after the runner's axis check (b3abd7c, gates/diagnostics/g34_axes.py): the two
+  perpendicular axes are the same vectors on all five cells (difference 1e-16) and the mirror
+  is exact on each, so the alternation is not made by the axes. The strain of the cells in
+  the mirror axes is diagonal and alternates: +0.0557, -0.0213, +0.0081, -0.0031, +0.0012
+  (first component), shrinking by 0.382 per cell, that is as 1 / N. a has the opposite sign
+  of the strain on 76, 199, 521 and 3,571 tiles, but a over the strain is not one number
+  (-0.04, -0.10, -0.12, -0.01(3), -0.24(8)): a response linear in the strain alone does not
+  describe beta 2 either. Nothing is fitted.
