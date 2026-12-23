@@ -1,0 +1,100 @@
+  g35_pilot: 1 of 12 jobs, 118 s
+  g35_pilot: 5 of 12 jobs, 313 s
+  g35_pilot: 9 of 12 jobs, 560 s
+  g35_pilot: 12 of 12 jobs, 567 s
+  readings and slowest time in readings: {'plain/199/1.0': (10000, 3.79), 'general/199/1.0': (10000, 3.79), 'open plain/199/1.0': (10000, 3.79), 'open rejection-free/199/1.0': (10000, 3.79), 'heat bath/199/1.0': (10000, 7.58), 'Python Metropolis/199/1.0': (10000, 3.79), 'Python rejection-free/199/1.0': (10000, 3.79), 'Python hastings/199/1.0': (9991, 4.44), 'plain/199/2.0': (10000, 3.83), 'general/199/2.0': (10000, 3.83), 'open plain/199/2.0': (10000, 3.83), 'open rejection-free/199/2.0': (10000, 3.83), 'heat bath/199/2.0': (10000, 7.66), 'Python Metropolis/199/2.0': (10000, 3.83), 'Python rejection-free/199/2.0': (10000, 3.83), 'Python hastings/199/2.0': (9945, 3.72), 'plain/199/3.0': (10000, 3.24), 'general/199/3.0': (10000, 3.24), 'open plain/199/3.0': (10000, 3.24), 'open rejection-free/199/3.0': (10000, 3.24), 'heat bath/199/3.0': (10000, 6.49), 'Python Metropolis/199/3.0': (10000, 3.24), 'Python rejection-free/199/3.0': (10000, 3.24), 'Python hastings/199/3.0': (30385, 30.38), 'plain/521/1.0': (10000, 3.96), 'general/521/1.0': (10000, 3.96), 'open plain/521/1.0': (10000, 3.96), 'open rejection-free/521/1.0': (10000, 3.96), 'plain/521/2.0': (10000, 3.59), 'general/521/2.0': (10000, 3.59), 'open plain/521/2.0': (10000, 3.59), 'open rejection-free/521/2.0': (10000, 3.59), 'plain/521/3.0': (10000, 3.34), 'general/521/3.0': (10000, 3.34), 'open plain/521/3.0': (10000, 3.34), 'open rejection-free/521/3.0': (10000, 3.34)}
+  g35: 1 of 504 jobs, 597 s
+  g35: 5 of 504 jobs, 1077 s
+  g35: 9 of 504 jobs, 2000 s
+  g35: 12 of 504 jobs, 2069 s
+  g35: 13 of 504 jobs, 2920 s
+  g35: 16 of 504 jobs, 2993 s
+  g35: 17 of 504 jobs, 5746 s
+  g35: 21 of 504 jobs, 8381 s
+  g35: 23 of 504 jobs, 8470 s
+  g35: 27 of 504 jobs, 8570 s
+  g35: 31 of 504 jobs, 8675 s
+  g35: 33 of 504 jobs, 8848 s
+  g35: 36 of 504 jobs, 8921 s
+  g35: 37 of 504 jobs, 9062 s
+  g35: 40 of 504 jobs, 9141 s
+  g35: 43 of 504 jobs, 9237 s
+  g35: 45 of 504 jobs, 9308 s
+  g35: 47 of 504 jobs, 9372 s
+  g35: 49 of 504 jobs, 9446 s
+  g35: 53 of 504 jobs, 9585 s
+  g35: 57 of 504 jobs, 9682 s
+  g35: 61 of 504 jobs, 9781 s
+  g35: 66 of 504 jobs, 9858 s
+  g35: 73 of 504 jobs, 9920 s
+  g35: 96 of 504 jobs, 9982 s
+  g35: 120 of 504 jobs, 10043 s
+  g35: 124 of 504 jobs, 10112 s
+  g35: 128 of 504 jobs, 10172 s
+  g35: 134 of 504 jobs, 10234 s
+  g35: 151 of 504 jobs, 10296 s
+  g35: 175 of 504 jobs, 10357 s
+  g35: 189 of 504 jobs, 10427 s
+  g35: 198 of 504 jobs, 10489 s
+  g35: 221 of 504 jobs, 10550 s
+  g35: 241 of 504 jobs, 10615 s
+  g35: 277 of 504 jobs, 10675 s
+  g35: 324 of 504 jobs, 10737 s
+  g35: 393 of 504 jobs, 10797 s
+  g35: 455 of 504 jobs, 10858 s
+  g35: 504 of 504 jobs, 10901 s
+[pass] A 199 tiles, beta 1.0: E/N: mean 0.15358, chi2 3.5 on 7, p 0.615 (resampled chains; chi-square law 0.83); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 1.0: c: mean 0.16276, chi2 3.7 on 7, p 0.77 (resampled chains; chi-square law 0.817); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 1.0: W2: mean 0.99058, chi2 2.2 on 7, p 0.863 (resampled chains; chi-square law 0.947); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 1.0: F: mean 81.20123, chi2 1.8 on 7, p 0.925 (resampled chains; chi-square law 0.972); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 1.0: s_b: mean -0.00089, chi2 3.8 on 7, p 0.705 (resampled chains; chi-square law 0.802); at least three in four chains trusted in every sampler; own time of s_b in sweeps and chain length in it: plain 1.6, 12742, general 1.5, 13196, open plain 1.5, 12967, open rejection-free 1.5, 12903, heat bath 2.1, 9368, Python Metropolis 1.5, 13123, Python rejection-free 1.5, 13276, Python hastings 1.9, 10296
+[pass] B 199 tiles, beta 1.0: energy correlation time, general: tau_E 3.620 +- 0.087 against 3.495 +- 0.081 sweeps, z +1.05, p 0.303 on 30; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 1.0: energy correlation time, open plain: tau_E 3.505 +- 0.077 against 3.495 +- 0.081 sweeps, z +0.09, p 0.932 on 30; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 1.0: energy correlation time, open rejection-free: tau_E 3.411 +- 0.067 against 3.495 +- 0.081 sweeps, z -0.80, p 0.431 on 29; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 1.0: energy correlation time, Python Metropolis: tau_E 3.475 +- 0.085 against 3.495 +- 0.081 sweeps, z -0.17, p 0.864 on 18; at least 8 of 8 chains trusted
+[pass] B 199 tiles, beta 1.0: energy correlation time, Python rejection-free: tau_E 3.562 +- 0.130 against 3.495 +- 0.081 sweeps, z +0.44, p 0.669 on 13; at least 8 of 8 chains trusted
+[pass] A 199 tiles, beta 2.0: E/N: mean 0.04598, chi2 4.6 on 7, p 0.51 (resampled chains; chi-square law 0.713); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 2.0: c: mean 0.23626, chi2 4.8 on 7, p 0.428 (resampled chains; chi-square law 0.681); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 2.0: W2: mean 0.86257, chi2 7.1 on 7, p 0.212 (resampled chains; chi-square law 0.414); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 2.0: F: mean 97.36028, chi2 3.1 on 7, p 0.736 (resampled chains; chi-square law 0.872); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 2.0: s_b: mean -0.00025, chi2 17.2 on 7, p 0.00215 (resampled chains; chi-square law 0.0162); at least three in four chains trusted in every sampler; own time of s_b in sweeps and chain length in it: plain 5.3, 5655, general 5.5, 5412, open plain 5.3, 5615, open rejection-free 5.2, 5716, heat bath 8.5, 3523, Python Metropolis 5.4, 5515, Python rejection-free 5.3, 5650, Python hastings 8.7, 3415
+[pass] B 199 tiles, beta 2.0: energy correlation time, general: tau_E 4.347 +- 0.069 against 4.685 +- 0.302 sweeps, z -1.09, p 0.291 on 17; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 2.0: energy correlation time, open plain: tau_E 4.508 +- 0.093 against 4.685 +- 0.302 sweeps, z -0.56, p 0.583 on 18; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 2.0: energy correlation time, open rejection-free: tau_E 4.569 +- 0.088 against 4.685 +- 0.302 sweeps, z -0.37, p 0.716 on 18; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 2.0: energy correlation time, Python Metropolis: tau_E 4.618 +- 0.168 against 4.685 +- 0.302 sweeps, z -0.19, p 0.847 on 21; at least 8 of 8 chains trusted
+[pass] B 199 tiles, beta 2.0: energy correlation time, Python rejection-free: tau_E 4.804 +- 0.163 against 4.685 +- 0.302 sweeps, z +0.35, p 0.732 on 21; at least 8 of 8 chains trusted
+[pass] A 199 tiles, beta 3.0: E/N: mean 0.01587, chi2 4.9 on 7, p 0.638 (resampled chains; chi-square law 0.678); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 3.0: c: mean 0.10132, chi2 5.3 on 7, p 0.57 (resampled chains; chi-square law 0.62); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 3.0: W2: mean 0.83831, chi2 5.6 on 7, p 0.444 (resampled chains; chi-square law 0.581); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 3.0: F: mean 102.36895, chi2 6.2 on 7, p 0.454 (resampled chains; chi-square law 0.513); at least three in four chains trusted in every sampler
+[pass] A 199 tiles, beta 3.0: s_b: mean 0.00048, chi2 3.1 on 7, p 0.781 (resampled chains; chi-square law 0.876); few trusted chains: plain 8/16, general 6/16, open plain 9/16, open rejection-free 9/16, heat bath 0/16, Python Metropolis 3/8, Python hastings 4/8; own time of s_b in sweeps and chain length in it: plain 50.1, 599, general 46.3, 649, open plain 50.3, 596, open rejection-free 46.8, 642, heat bath 77.5, 387, Python Metropolis 69.0, 435, Python rejection-free 44.1, 680, Python hastings 78.0, 1169
+[pass] B 199 tiles, beta 3.0: energy correlation time, general: tau_E 5.024 +- 0.179 against 5.303 +- 0.146 sweeps, z -1.21, p 0.238 on 29; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 3.0: energy correlation time, open plain: tau_E 5.310 +- 0.150 against 5.303 +- 0.146 sweeps, z +0.04, p 0.972 on 30; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 3.0: energy correlation time, open rejection-free: tau_E 5.133 +- 0.149 against 5.303 +- 0.146 sweeps, z -0.81, p 0.422 on 30; at least 16 of 16 chains trusted
+[pass] B 199 tiles, beta 3.0: energy correlation time, Python Metropolis: tau_E 5.195 +- 0.240 against 5.303 +- 0.146 sweeps, z -0.38, p 0.708 on 12; at least 8 of 8 chains trusted
+[pass] B 199 tiles, beta 3.0: energy correlation time, Python rejection-free: tau_E 5.134 +- 0.193 against 5.303 +- 0.146 sweeps, z -0.70, p 0.495 on 15; at least 8 of 8 chains trusted
+[pass] A 521 tiles, beta 1.0: E/N: mean 0.15749, chi2 4.7 on 3, p 0.128 (resampled chains; chi-square law 0.194); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 1.0: c: mean 0.16218, chi2 0.6 on 3, p 0.889 (resampled chains; chi-square law 0.904); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 1.0: W2: mean 1.05301, chi2 1.0 on 3, p 0.788 (resampled chains; chi-square law 0.813); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 1.0: F: mean 211.36470, chi2 2.9 on 3, p 0.316 (resampled chains; chi-square law 0.402); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 1.0: s_b: mean 0.00001, chi2 3.6 on 3, p 0.22 (resampled chains; chi-square law 0.303); at least three in four chains trusted in every sampler; own time of s_b in sweeps and chain length in it: plain 2.6, 19113, general 2.6, 19301, open plain 2.6, 18996, open rejection-free 2.7, 18817
+[pass] B 521 tiles, beta 1.0: energy correlation time, general: tau_E 5.249 +- 0.100 against 5.114 +- 0.070 sweeps, z +1.11, p 0.278 on 27; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 1.0: energy correlation time, open plain: tau_E 5.144 +- 0.083 against 5.114 +- 0.070 sweeps, z +0.28, p 0.781 on 29; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 1.0: energy correlation time, open rejection-free: tau_E 5.153 +- 0.146 against 5.114 +- 0.070 sweeps, z +0.24, p 0.812 on 21; at least 16 of 16 chains trusted
+[pass] A 521 tiles, beta 2.0: E/N: mean 0.04729, chi2 0.7 on 3, p 0.819 (resampled chains; chi-square law 0.881); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 2.0: c: mean 0.26096, chi2 1.5 on 3, p 0.5 (resampled chains; chi-square law 0.683); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 2.0: W2: mean 0.87737, chi2 0.9 on 3, p 0.809 (resampled chains; chi-square law 0.836); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 2.0: F: mean 254.45614, chi2 0.0 on 3, p 0.996 (resampled chains; chi-square law 0.997); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 2.0: s_b: mean -0.00134, chi2 2.7 on 3, p 0.31 (resampled chains; chi-square law 0.449); at least three in four chains trusted in every sampler; own time of s_b in sweeps and chain length in it: plain 4.7, 10714, general 4.8, 10506, open plain 4.7, 10548, open rejection-free 4.9, 10287
+[pass] B 521 tiles, beta 2.0: energy correlation time, general: tau_E 7.994 +- 0.373 against 7.502 +- 0.156 sweeps, z +1.22, p 0.237 on 20; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 2.0: energy correlation time, open plain: tau_E 7.907 +- 0.220 against 7.502 +- 0.156 sweeps, z +1.51, p 0.144 on 27; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 2.0: energy correlation time, open rejection-free: tau_E 8.388 +- 0.557 against 7.502 +- 0.156 sweeps, z +1.53, p 0.143 on 17; at least 16 of 16 chains trusted
+[pass] A 521 tiles, beta 3.0: E/N: mean 0.01170, chi2 2.7 on 3, p 0.334 (resampled chains; chi-square law 0.439); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 3.0: c: mean 0.13223, chi2 3.3 on 3, p 0.203 (resampled chains; chi-square law 0.345); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 3.0: W2: mean 0.84126, chi2 1.4 on 3, p 0.634 (resampled chains; chi-square law 0.707); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 3.0: F: mean 269.96665, chi2 3.5 on 3, p 0.225 (resampled chains; chi-square law 0.32); at least three in four chains trusted in every sampler
+[pass] A 521 tiles, beta 3.0: s_b: mean -0.00047, chi2 2.1 on 3, p 0.432 (resampled chains; chi-square law 0.561); at least three in four chains trusted in every sampler; own time of s_b in sweeps and chain length in it: plain 35.2, 1706, general 32.6, 1842, open plain 31.8, 1887, open rejection-free 34.6, 1734
+[pass] B 521 tiles, beta 3.0: energy correlation time, general: tau_E 10.427 +- 0.290 against 9.845 +- 0.223 sweeps, z +1.59, p 0.123 on 28; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 3.0: energy correlation time, open plain: tau_E 10.544 +- 0.341 against 9.845 +- 0.223 sweeps, z +1.71, p 0.0986 on 26; at least 16 of 16 chains trusted
+[pass] B 521 tiles, beta 3.0: energy correlation time, open rejection-free: tau_E 10.348 +- 0.241 against 9.845 +- 0.223 sweeps, z +1.53, p 0.136 on 30; at least 16 of 16 chains trusted
+G35 PASSED: 54 of 54 lines, 0 findings, 11486.5 s
