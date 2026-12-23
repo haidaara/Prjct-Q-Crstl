@@ -25,7 +25,7 @@ def library():
         subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", str(out), str(Path(__file__).with_suffix(".c"))], check=True)
         _LOOP = ctypes.CDLL(str(out))
         out.unlink()
-        for f in (_LOOP.loop_plain, _LOOP.loop_open):
+        for f in (_LOOP.loop_plain, _LOOP.loop_open, _LOOP.loop_free):
             f.restype = ctypes.c_longlong
     return _LOOP
 
@@ -55,6 +55,21 @@ def chain(fixture, beta, seed, samples, every, discard):
         s.time += samples * every * s.n
     s.verify()
     return {"energy": e, "flippable": f, "index": m}
+
+
+def free_bins(s, step, per, bins, ground):
+    """(sums of energy - ground, number of readings at ``ground``) in ``bins`` bins of ``per`` readings, each after
+    ``s.advance(step)``; ``s`` is an `OpenSampler`."""
+    total, low = np.empty(bins, dtype=np.int64), np.empty(bins, dtype=np.int64)
+    time = ctypes.c_longlong(s.time)
+    long = ctypes.c_longlong
+    s.energy = library().loop_free(
+        ctypes.cast(s._lib.qc7_run, ctypes.c_void_p), s.n, _at(s.nb), _at(s.sect), _at(s.idx), _at(s.coord), _at(s.frozen),
+        _at(s.zone), s.zones, _at(s._table), _at(s._cls), _at(s._pos), _at(s._members), _at(s._count), ctypes.byref(time),
+        _at(s.streams["clock"]), _at(s.streams["choice"]), _at(s._counts), long(s.energy), long(ground), long(step), long(per),
+        long(bins), _at(total), _at(low))
+    s.time = int(time.value)
+    return total, low
 
 
 def same_as_python(fixture, beta, samples=3000, every=1):
