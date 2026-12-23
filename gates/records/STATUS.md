@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 15:50 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 17:45 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -17,10 +17,10 @@ records updated.
 | G38 | CLOSED: M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); the three M4 runs equal the log in every value, the error of the mean differs by +0.1%, +0.2% and by a factor 0.55 on the short reference-tiling run without plateau (flagged, not certified by either tool; G38_m4_revised.txt, M4 record Sec. 6 item 5) | done |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
 | G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b PASSES, see next row | Opus runner, verdicts Fable |
-| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain | done |
+| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain Added after ChatGPT's review R4: G24b_certified PASSES 86 of 86 (certified never against a flag; coverage of the certified groups alone passes in all 30 testable conditions; specific heat with its own rare-event flag) | done |
 | G25 | FAILS as written, 178 of 199 (repeats done). One S1: M2's slope of W2 against ln N and K = 0.766(4) has an error two times too small (value unbiased): AMENDED in docs/m2 (0.766 +- 0.008). The rest S3: estimator biases of at most 0.37 of the quoted error, four 90% times from short runs, means of few events: notes in docs/m6. Tables in G25_systematics.md | done |
 | G26 | script committed, in the queue | Opus runner |
-| G28 step 1 | ledger of 84 rows, no wrong constant; checking against the papers by ChatGPT (C3) pending | ChatGPT, Fable |
+| G28 step 1 | ledger of 84 rows, no wrong constant found by our own extraction. The blind check against the papers by ChatGPT (C3) was NOT done: haidar stopped ChatGPT work on 23 December; open for when it resumes | open (ChatGPT, GPT-6.2 Sol only) |
 | G23 | CLOSED: 33 of 38 broken copies found (32 by tests, 1 by the code's own check); five gaps, class S2, each now closed by a test. On M5's remade chains the full exit test repeats its log (142 and 74 lines, 0 differ). B33 is caught by the stiffness line; B34 (ideal width for W0) and B35 (wrong size law) pass every exit-test line: the Fig. 22 statement with W0 becomes a judged line of zero_temperature.py, the fit chi-squares go into the requote table | done; M5 amendment Fable |
 | G29 to G37, F1b | protocol amended 23 December 11:40 UTC after ChatGPT's review R3 (14 findings, accepted nearly whole) and BEFORE any of the nine ran: unjudged lines counted (a gate with one is INCOMPLETE), Student's law for z lines on scatter errors, G31's "step" line withdrawn (a correct run fails it 46% of the time), G36 B a record with intervals, G37 line E (M5's random streams recur across cells and temperatures), F1b duplicate start on 684 tiles. In the queue after G32 | Opus runner |
 | G41 on Windows | waits for haidar's go-ahead | haidar |
@@ -56,10 +56,19 @@ records updated.
 | ChatGPT's review R4 of the error tool: the requote's replay of M5's lines and fits did not use the new combination rule; three holes (frozen branch of M5's combine, zero jackknife error, the specific heat's own flags); G24b never read `certified`; rule U3 too crude for groups of chains | S1 candidate for fit statistics, S2 for the holes | R4-1 replay through E6 and M5 amendment corrected; R4-2 changes E9 to E11 (diff read); R4-3 lines Z and K of G24b; R4-4 exact burn-in table G24c; record in error-tool-revision.md Section 12 |
 | Citations to confirm on the page before the report: Newman-Barkema Eq. 3.60 (entropy), Landau-Binder Eq. 2.13 against 2.14 and Sec. 5.9.6, Henley 1991 (1/N) | S3 | References notes do not settle them; ask through the coordinator at the end |
 
+## ChatGPT reviews
+
+Done and weighed: C1, C2, C4, C5 (22 December), R3 (stage 4 protocol) and R4 (error tool
+revision). NOT done: R2 (the three findings; it gave two slips, both corrected, and no answer
+to its three questions), C3 (ledger against the papers), R1 (gate plan). haidar, 23 December
+15:20 UTC: ChatGPT has stopped for now, finished work is not held for a ChatGPT review, and
+later ChatGPT work uses only GPT-6.2 Sol at High or Extra high. State and what to do on
+resuming: `/mnt/project-files/chatgpt-review/gates-dec22/R2_findings.md`.
+
 ## Order of the remaining work
 
-Done: stages 0 to 3, door fixes 1 to 12, G23, error tool revision and requote, amendments of
-M2, M4, M5, M6. Left, in order: G32 sampling lines; door fix 13 and the M7 exact table; the
-clean-cell test; the nine stage 4 gates as amended; G26; G39 for M6 and M7; G38 final; M7
-amendment; ChatGPT reviews R4, R2, C3, R1 weighed; G46 on the final tree; report, plan
-document, pull request of the gates branch.
+Done: stages 0 to 3, door fixes 1 to 13, G23, G38, error tool revision (E1 to E11) and
+requote, burn-in rule (G24c), amendments of M2, M4, M5, M6, M7. Pull request of the gates
+branch opened 23 December. Left, in order: G32 sampling lines; G24b lines Z and K; G37 E2;
+the nine stage 4 gates as amended; G26; G39 for M6 and M7; G46 on the final tree; final
+report and plan document.
