@@ -412,7 +412,7 @@ Per gate:
   -0.0070(52) on 199 tiles, sum of z-squared 7.4 on 6; sum of the six z over root 6 is -2.4.
   That is the opposite sign of a slow start-up from traps (+0.0015 at most) and is not
   resolved; it gets a judged line below.
-- G30 extension, fixed at 17:10 UTC before it is run; the first run stays as it is. Cell of
+- G30 extension, fixed at 17:06 UTC before it is run; the first run stays as it is. Cell of
   199 tiles, pair (4.0, 4.2), fresh seed names, the same layout of chains (half from the
   ideal tiling, half from a random one), four times the states (160,000 per temperature),
   the same spacing rule, and 5 exp(2 beta) sweeps dropped from every start (rule U3, as
