@@ -82,3 +82,7 @@ spread 1.0: share of the wall zone by family [0.1458 0.1483 0.1413 0.1503 0.1427
 spread 1.5: share of the wall zone by family [0.1457 0.1477 0.1432 0.1484 0.1441], wall over bulk 0.9995
 spread 2.0: share of the wall zone by family [0.1458 0.147  0.1444 0.147  0.1451], wall over bulk 0.9999
 spread 2.5: share of the wall zone by family [0.146  0.1467 0.1451 0.1464 0.1456], wall over bulk 1.0002
+
+Added by gates/diagnostics/m7_clean_random.py (protocol in its docstring)
+(c) 96 hot starts at beta 4, each with its wall at a random vertex: wall over bulk 1.0062(0.0082) against 1: z +0.76, p 0.452: agrees; against 0.9973: z +1.06
+(c) record: scatter of a chain 0.080 (fixed centre 0.082); edges in the zone 378 to 408; correlation with the zone's share of single-arrow edges of families 2 and 4: -0.03 (error 0.10)
