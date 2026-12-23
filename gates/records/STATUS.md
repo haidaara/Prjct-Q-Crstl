@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 04:35 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 23 December 2026, 06:55 UTC.
 Goal set by haidar on 22 December: the whole check done, every finding resolved, code and
 records updated.
 
@@ -13,7 +13,7 @@ records updated.
 | G15, G16, G44 | PASS on the fixed code (G15 amended: restored run against an uncut run; law line for cut calls) | done |
 | G03, G39 | failed on records (S3); clean-ups done in part, rerun at the end | Opus runner |
 | G20, F1 | finding 1 answered and closed (S3): F1 14 of 14, the blind fixture gave exactly the four predicted groups | done |
-| G21 | finding 2 identified; F2 on M7 layouts decides S1 or S3 | Opus runner, verdict Fable |
+| G21, F2 | finding 2 CONFIRMED on M7's layouts (F2: 130 of 168 lines; all 38 failures on line C, z up to 16): energy and wall density depend on the position x of the tiling on every layout with an obstacle or a fixed edge; x relaxes in 71 to 6,600 sweeps, M7's window was 0.6 to 49 such times. M7's recorded values agree with the long runs (42 of 42, rms z 1.04), but single values move by up to 2 errors. Class S1: M7 part 3 numbers and their ratios are requoted from the long runs | requote Opus runner, amendment Fable |
 | G38 | M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); three M4 lines wait for the requote | Fable after G24 |
 | G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
 | G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b PASSES, see next row | Opus runner, verdicts Fable |
@@ -37,7 +37,7 @@ records updated.
 | `window_outside_minimax` not a function of the state (G16) | S2, S1 if a recorded number moves | door fix 11 |
 | Three broken copies survive M7's tests (G44) | S2 | door fix 12 |
 | Flips miss tilings on a supercell of the 11-tile cell (G20) | S3 | answered; sd3 listed; G32 line 0 and F1b for the large cells |
-| Position of the tiling relative to an obstacle is slow and unwatched (G21) | S1 candidate for M7 part 3 at beta 3, 4 | F2 run; requote or confirm; M7 record amended |
+| Position of the tiling relative to an obstacle is slow and unwatched (G21, F2) | S1 for M7 part 3 equilibrium numbers (not contradicted at M7's errors, requoted from runs twenty times longer) | requote table, M7 record amended, x a monitor from M8 on |
 | M4 error bars from the older tool (G38) | S3 | requote M4 after G24 |
 | "trusted" can pass a false plateau (ChatGPT C4); constant series returned with error 0 and trusted; `trusted` biases a mean if used to choose chains (no production script does) | S2 for the tool, S1 candidate per number | revision E2 to E6, rule of length against the slowest known time (L* from G24 line G), G24b, requote table with flags |
 | Low-temperature points carried by a few excursions: pulls lean, 2-error coverage 0.89 (the estimate itself is unbiased) | S3, S1 candidate per number | flag "rare" in `combine_series`; flagged points named in the records |
