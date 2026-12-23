@@ -107,3 +107,28 @@ are counted apart (the kernel test) or raise an error (unknown state). One call 
 zeros: the law after the first stretch of M4's schedule test, if the stretch is shorter than
 the distance between states. No recorded line leans on the flaw. Door fix 7 makes such a count
 fail outright; the rerun of the exit tests after the fix is the proof. Class S2.
+
+## How the three findings ended (23 December 2026)
+
+- Finding 1: closed, class S3. The blind fixture gave the four predicted groups (F1, 14 of
+  14). On 76 tiles flips join every tiling of the three lowest levels (count with the ceiling
+  at energy 8 equals the flip-free count), on 199 tiles of the two lowest. The lowest energy
+  of a k x k supercell is 2 k^2 (M5 record, Section 4, item 8).
+- Finding 2: confirmed and restated, class S3. F2 on M7's sixteen layouts: the position x is
+  the slowest coordinate wherever an obstacle or a fixed edge sets a frame (71 to 6,559
+  sweeps), and energy and wall density are associated with x. I first read the failed line C
+  as "M7's numbers may be biased" (S1). ChatGPT's review R3 showed, and I confirmed on the
+  exact pin29 and pore29 tables, that such a slope exists at exact equilibrium: it is an
+  association, not a bias. What remains is a statement about length: M7's window held 0.6 to
+  49 times of x, the rule from G24 asks 800. Runs twenty-four times longer agree with M7's
+  values (42 of 42 lines; 5 of 102 numbers move by more than two errors, none by three; no
+  criterion changes). M7's values stand; the long-run values are quoted beside them. On the
+  clean cell x diffuses freely and far more slowly than the runs: chains from the ideal
+  start stay near one position, which shows at beta 4 in a zone fixed in space (0.914(23) of
+  the bulk for ideal starts, 0.965(13) for hot ones, where symmetry demands the 0.9973(14)
+  of beta 2 and 3). From M8 on x is a monitor, and a quantity tied to a place is averaged
+  over starts with different positions.
+- Finding 3: closed, class S3. The error tool was tested (G24), revised (E1 to E8), tested
+  again (G24b, 214 of 214) and every number requoted: no mean and no verdict changes in M4
+  or M5. Real consequences elsewhere: M2's error of K doubles (G25), and the errors of
+  extrapolated numbers in M5 are formal where the fit is poor (M5 record, item 8).
