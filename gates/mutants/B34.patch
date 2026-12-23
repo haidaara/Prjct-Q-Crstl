@@ -1,0 +1,13 @@
+B34: the ideal tiling's width stands in for the zero-temperature average
+
+--- a/scripts/m5/zero_temperature.py
++++ b/scripts/m5/zero_temperature.py
+@@ -58,7 +58,7 @@
+     for n in BASIC:
+         c = cold[n]
+         ideal[n] = FastSampler(start_state(n), 1.0).width()
+-        w0[n] = (c["W2"]["mean"], c["W2"]["error"])
++        w0[n] = (ideal[n], c["W2"]["error"])
+         log.say(f"    {n:5d} tiles: energy {c['e']['mean'] * n:.3f} (lowest level 2, highest seen "
+                 f"{max(c['e']['chain_means']) * n:.3f}); width of the ideal tiling {ideal[n]:.5f}; "
+                 f"W0 = {w0[n][0]:.5f}({w0[n][1]:.5f}), chains "

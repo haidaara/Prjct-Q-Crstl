@@ -1,0 +1,13 @@
+B09: the two-edge rule takes a family of the unlike tile
+
+--- a/src/energy/matching_rules.py
++++ b/src/energy/matching_rules.py
+@@ -354,7 +354,7 @@
+     families = set(plan[1])
+     families.discard(state.tile_i[moving[odd]])
+     families.discard(state.tile_j[moving[odd]])
+-    return families.pop()
++    return state.tile_i[moving[odd]]
+ 
+ 
+ def toggled_edges(state, plan):

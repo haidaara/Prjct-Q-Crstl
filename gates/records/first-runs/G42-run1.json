@@ -1,0 +1,34 @@
+{
+ "gate": "G42",
+ "title": "Pores, pins, rims, zones: invariants, class lists, energies after every move",
+ "commit": "f70a58185da1d5be979ef60a944da8a952938e4a",
+ "passed": false,
+ "lines_passed": 0,
+ "lines": [
+  {
+   "name": "0 violations after every move",
+   "passed": false,
+   "detail": "200 layouts, 59400 checked moves; tiles 16..521; layouts by kind {'cell pin': 46, 'patch pore': 21, 'cell pore pin': 39, 'patch pin': 23, 'patch pore pin': 37, 'cell pore': 34}; short walks 2 ['walk 64 (open_plain, cell 76; pore 17, pore 32, pin 27): 0', 'walk 101 (open_rf_zones, cell 76; pin 41, pin 28): 0']; walks with violations 35, violations 10500; e.g. ['walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 1: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell', 'walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 2: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell', 'walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 3: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell', 'walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 4: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell', 'walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 5: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell', 'walk 16 (open_plain, cell 76; pore 20, pore 12, pin 13) move 1: check: open edge ((1, 1, 0, 0, 0), 3) in a periodic cell']"
+  },
+  {
+   "name": "harness: every walk made its moves",
+   "passed": false,
+   "detail": "2 short walks"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 1: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell"
+  },
+  {
+   "severity": "S2",
+   "text": "walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 2: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell"
+  },
+  {
+   "severity": "S2",
+   "text": "walk 12 (open_plain, cell 521; pore 7, pore 15, pore 5) move 3: check: open edge ((1, 6, 3, -3, -5), 3) in a periodic cell"
+  }
+ ],
+ "seconds": 0.0
+}

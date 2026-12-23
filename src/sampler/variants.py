@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import math
 
+from ..lattice.checks import check_start
 from .classes import FlipClasses
 from .metropolis import acceptance, validate_beta
 from .streams import Stream
@@ -35,6 +36,7 @@ class FlippablePickSampler:
     def __init__(self, state, energy, beta, seed=0, generator="mt19937", correction="none"):
         if correction not in CORRECTIONS:
             raise ValueError(f"Unknown correction {correction!r}; choose one of {CORRECTIONS}.")
+        check_start(state)
         self.state, self.model, self.correction = state, energy, correction
         self.energy = energy.total(state)
         self.beta = validate_beta(beta)

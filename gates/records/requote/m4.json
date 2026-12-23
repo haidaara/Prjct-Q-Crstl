@@ -1,0 +1,1355 @@
+{
+ "rows": [
+  {
+   "name": "M4 part 5, cell11, beta 0.5, metropolis, mt19937: energy",
+   "old": 2.7057272727272728,
+   "old_error": 0.001815560328591404,
+   "new": 2.7057272727272728,
+   "new_error": 0.001815560328591404,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, metropolis, mt19937: specific_heat",
+   "old": 0.02481709774963292,
+   "old_error": 6.116925453941438e-05,
+   "new": 0.02481709774963292,
+   "new_error": 6.116925453941438e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, metropolis, mt19937: flippable",
+   "old": 3.8225,
+   "old_error": 0.006292820014873578,
+   "new": 3.8225,
+   "new_error": 0.006292820014873578,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, metropolis, mt19937: width",
+   "old": 0.7767710960081253,
+   "old_error": 0.00016411938029672795,
+   "new": 0.7767710960081253,
+   "new_error": 0.00016411938029672795,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, metropolis, mt19937: index",
+   "old": 2.4984204545454545,
+   "old_error": 0.001058279402713559,
+   "new": 2.4984204545454545,
+   "new_error": 0.001058279402713559,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, rejection_free, mt19937: energy",
+   "old": 2.7059681818181818,
+   "old_error": 0.0017938671095653076,
+   "new": 2.7059681818181818,
+   "new_error": 0.0017938936096791426,
+   "ratio": 1.0000147726181576,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, rejection_free, mt19937: specific_heat",
+   "old": 0.024832300680954322,
+   "old_error": 5.9858291130989015e-05,
+   "new": 0.024832300680954322,
+   "new_error": 5.9858291130989015e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, rejection_free, mt19937: flippable",
+   "old": 3.81625,
+   "old_error": 0.006312043606064689,
+   "new": 3.81625,
+   "new_error": 0.006312043606064689,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, rejection_free, mt19937: width",
+   "old": 0.7768087099315575,
+   "old_error": 0.00016450840989776677,
+   "new": 0.7768087099315575,
+   "new_error": 0.00016450840989776677,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 0.5, rejection_free, mt19937: index",
+   "old": 2.500993181818182,
+   "old_error": 0.0010613239178667612,
+   "new": 2.500993181818182,
+   "new_error": 0.0010613239178667612,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, metropolis, mt19937: energy",
+   "old": 2.3053857142857144,
+   "old_error": 0.0009491805510661618,
+   "new": 2.3053857142857144,
+   "new_error": 0.0009491805510661618,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, metropolis, mt19937: specific_heat",
+   "old": 0.049996323473672444,
+   "old_error": 0.0001348858342016001,
+   "new": 0.049996323473672444,
+   "new_error": 0.0001348858342016001,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, metropolis, mt19937: flippable",
+   "old": 4.065475,
+   "old_error": 0.005892840465225044,
+   "new": 4.065475,
+   "new_error": 0.005892840465225044,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, metropolis, mt19937: width",
+   "old": 0.7672777745015209,
+   "old_error": 0.00011935626241504809,
+   "new": 0.7672777745015209,
+   "new_error": 0.00011935626241504809,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, metropolis, mt19937: index",
+   "old": 2.500881818181818,
+   "old_error": 0.0008868007158100921,
+   "new": 2.500881818181818,
+   "new_error": 0.0008868007158100921,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, rejection_free, mt19937: energy",
+   "old": 2.303990476190476,
+   "old_error": 0.000961154016253182,
+   "new": 2.303990476190476,
+   "new_error": 0.000961154016253182,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, rejection_free, mt19937: specific_heat",
+   "old": 0.04972642450995313,
+   "old_error": 0.00015062551315061268,
+   "new": 0.04972642450995313,
+   "new_error": 0.00015062551315061268,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, rejection_free, mt19937: flippable",
+   "old": 4.066675,
+   "old_error": 0.005832695484747206,
+   "new": 4.066675,
+   "new_error": 0.005832695484747206,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, rejection_free, mt19937: width",
+   "old": 0.7671288633288997,
+   "old_error": 0.0001166262071869867,
+   "new": 0.7671288633288997,
+   "new_error": 0.0001166262071869867,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 1.0, rejection_free, mt19937: index",
+   "old": 2.5000204545454543,
+   "old_error": 0.0008803577090371829,
+   "new": 2.5000204545454543,
+   "new_error": 0.0008803577090371829,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, metropolis, mt19937: energy",
+   "old": 2.045038129496403,
+   "old_error": 0.0001494162081343602,
+   "new": 2.045038129496403,
+   "new_error": 0.00014941643655824478,
+   "ratio": 1.0000015287758097,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, metropolis, mt19937: specific_heat",
+   "old": 0.032261745980847856,
+   "old_error": 0.00012717840756270427,
+   "new": 0.032261745980847856,
+   "new_error": 0.00012717840756270427,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, metropolis, mt19937: flippable",
+   "old": 4.212025,
+   "old_error": 0.0055157747033974715,
+   "new": 4.212025,
+   "new_error": 0.0055157747033974715,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, metropolis, mt19937: width",
+   "old": 0.7612918196301734,
+   "old_error": 7.143189015530444e-05,
+   "new": 0.7612918196301734,
+   "new_error": 7.143189015530444e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, metropolis, mt19937: index",
+   "old": 2.4990522727272726,
+   "old_error": 0.0007779123554063886,
+   "new": 2.4990522727272726,
+   "new_error": 0.0007779123554063886,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, rejection_free, mt19937: energy",
+   "old": 2.0450107913669067,
+   "old_error": 0.00015056746137501236,
+   "new": 2.0450107913669067,
+   "new_error": 0.00015056746137501236,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, rejection_free, mt19937: specific_heat",
+   "old": 0.03224484873323785,
+   "old_error": 0.00011389574550499009,
+   "new": 0.03224484873323785,
+   "new_error": 0.00011389574550499009,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, rejection_free, mt19937: flippable",
+   "old": 4.22315,
+   "old_error": 0.00553293477927237,
+   "new": 4.22315,
+   "new_error": 0.00553293477927237,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, rejection_free, mt19937: width",
+   "old": 0.7611445417492688,
+   "old_error": 7.059696092825739e-05,
+   "new": 0.7611445417492688,
+   "new_error": 7.059696092825739e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell11, beta 2.0, rejection_free, mt19937: index",
+   "old": 2.5009477272727274,
+   "old_error": 0.0007736042795222309,
+   "new": 2.5009477272727274,
+   "new_error": 0.0007736042795222309,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, metropolis, mt19937: energy",
+   "old": 6.555271428571428,
+   "old_error": 0.00830054920590038,
+   "new": 6.555271428571428,
+   "new_error": 0.00830054920590038,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, metropolis, mt19937: specific_heat",
+   "old": 0.05043577728270909,
+   "old_error": 0.00021070519056894658,
+   "new": 0.05043577728270909,
+   "new_error": 0.00021070519056894658,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, metropolis, mt19937: flippable",
+   "old": 10.3954,
+   "old_error": 0.012913995530587278,
+   "new": 10.3954,
+   "new_error": 0.012913995530587278,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, metropolis, mt19937: width",
+   "old": 0.9178825949078567,
+   "old_error": 0.0005390799998846817,
+   "new": 0.9178825949078567,
+   "new_error": 0.0005390799998846817,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, metropolis, mt19937: index",
+   "old": 2.499998275862069,
+   "old_error": 0.000894230167361339,
+   "new": 2.499998275862069,
+   "new_error": 0.000894230167361339,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, rejection_free, mt19937: energy",
+   "old": 6.552057142857143,
+   "old_error": 0.007763543387478997,
+   "new": 6.552057142857143,
+   "new_error": 0.007763973143164681,
+   "ratio": 1.0000553556107352,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, rejection_free, mt19937: specific_heat",
+   "old": 0.05046339703182756,
+   "old_error": 0.00022845010183777259,
+   "new": 0.05046339703182756,
+   "new_error": 0.00022845010183777259,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, rejection_free, mt19937: flippable",
+   "old": 10.37695,
+   "old_error": 0.012818976214291027,
+   "new": 10.37695,
+   "new_error": 0.012818976214291027,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, rejection_free, mt19937: width",
+   "old": 0.9184481399053348,
+   "old_error": 0.0005383310861679121,
+   "new": 0.9184481399053348,
+   "new_error": 0.0005383310861679121,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 0.5, rejection_free, mt19937: index",
+   "old": 2.5001672413793106,
+   "old_error": 0.000889927201281449,
+   "new": 2.5001672413793106,
+   "new_error": 0.000889927201281449,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, mt19937: energy",
+   "old": 4.24886875,
+   "old_error": 0.005366558102074397,
+   "new": 4.24886875,
+   "new_error": 0.005366558102074397,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, mt19937: specific_heat",
+   "old": 0.12016730805967057,
+   "old_error": 0.0004217052615417342,
+   "new": 0.12016730805967057,
+   "new_error": 0.0004217052615417342,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, mt19937: flippable",
+   "old": 11.8355,
+   "old_error": 0.011380178510161699,
+   "new": 11.8355,
+   "new_error": 0.011380178510161699,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, mt19937: width",
+   "old": 0.8617617168584631,
+   "old_error": 0.0003565494317247803,
+   "new": 0.8617617168584631,
+   "new_error": 0.0003565494317247803,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, mt19937: index",
+   "old": 2.499105172413793,
+   "old_error": 0.0006617588575213811,
+   "new": 2.499105172413793,
+   "new_error": 0.0006617588575213811,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, mt19937: energy",
+   "old": 4.25561875,
+   "old_error": 0.005242835133809371,
+   "new": 4.25561875,
+   "new_error": 0.005243056311251215,
+   "ratio": 1.000042186610145,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, mt19937: specific_heat",
+   "old": 0.12015862591407167,
+   "old_error": 0.0004330066448068778,
+   "new": 0.12015862591407167,
+   "new_error": 0.0004330066448068778,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, mt19937: flippable",
+   "old": 11.83795,
+   "old_error": 0.011402893982430894,
+   "new": 11.83795,
+   "new_error": 0.011402893982430894,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, mt19937: width",
+   "old": 0.8624066355919282,
+   "old_error": 0.0003591013541510767,
+   "new": 0.8624066355919282,
+   "new_error": 0.0003591013541510767,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, mt19937: index",
+   "old": 2.4999258620689657,
+   "old_error": 0.0006630051328820057,
+   "new": 2.4999258620689657,
+   "new_error": 0.0006630051328820057,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, metropolis, mt19937: energy",
+   "old": 2.386958620689655,
+   "old_error": 0.0015031323206330133,
+   "new": 2.386958620689655,
+   "new_error": 0.0015031591003381042,
+   "ratio": 1.0000178159332505,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, metropolis, mt19937: specific_heat",
+   "old": 0.10157137000553718,
+   "old_error": 0.00038793906777282225,
+   "new": 0.10157137000553718,
+   "new_error": 0.00038793906777282225,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, metropolis, mt19937: flippable",
+   "old": 13.0846,
+   "old_error": 0.010684367064546079,
+   "new": 13.0846,
+   "new_error": 0.010684367064546079,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, metropolis, mt19937: width",
+   "old": 0.8232956882144187,
+   "old_error": 0.00024224862438868773,
+   "new": 0.8232956882144187,
+   "new_error": 0.00024224862438868773,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, metropolis, mt19937: index",
+   "old": 2.5002620689655175,
+   "old_error": 0.0006489263418164851,
+   "new": 2.5002620689655175,
+   "new_error": 0.0006489263418164851,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, rejection_free, mt19937: energy",
+   "old": 2.386893103448276,
+   "old_error": 0.0010755622080645762,
+   "new": 2.386893103448276,
+   "new_error": 0.0010755622080645762,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, rejection_free, mt19937: specific_heat",
+   "old": 0.10180110310283119,
+   "old_error": 0.0002404586118945057,
+   "new": 0.10180110310283119,
+   "new_error": 0.0002404586118945057,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, rejection_free, mt19937: flippable",
+   "old": 13.09635,
+   "old_error": 0.007577018175722015,
+   "new": 13.09635,
+   "new_error": 0.007577018175722015,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, rejection_free, mt19937: width",
+   "old": 0.8231384972538802,
+   "old_error": 0.00016968649555393242,
+   "new": 0.8231384972538802,
+   "new_error": 0.00016968649555393242,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 2.0, rejection_free, mt19937: index",
+   "old": 2.5006603448275864,
+   "old_error": 0.000456060275517901,
+   "new": 2.5006603448275864,
+   "new_error": 0.000456060275517901,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, metropolis, mt19937: energy",
+   "old": 4.745707954545455,
+   "old_error": 0.007041579844265897,
+   "new": 4.745707954545455,
+   "new_error": 0.0050938851286538795,
+   "ratio": 0.7234008903274646,
+   "flags": [
+    "no plateau"
+   ]
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, metropolis, mt19937: specific_heat",
+   "old": 0.024979098378972164,
+   "old_error": 5.509548886594079e-05,
+   "new": 0.024979098378972164,
+   "new_error": 5.509548886594079e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, metropolis, mt19937: flippable",
+   "old": 9.5104,
+   "old_error": 0.011236810281181432,
+   "new": 9.5104,
+   "new_error": 0.011236810281181432,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, metropolis, mt19937: index",
+   "old": 2.499660576923077,
+   "old_error": 0.00041542479167699405,
+   "new": 2.499660576923077,
+   "new_error": 0.00041542479167699405,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, rejection_free, mt19937: energy",
+   "old": 4.739853409090909,
+   "old_error": 0.004399460343263296,
+   "new": 4.739853409090909,
+   "new_error": 0.004491707256895971,
+   "ratio": 1.0209677793263732,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, rejection_free, mt19937: specific_heat",
+   "old": 0.02500666198673418,
+   "old_error": 6.109928760881707e-05,
+   "new": 0.02500666198673418,
+   "new_error": 6.109928760881707e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, rejection_free, mt19937: flippable",
+   "old": 9.51975,
+   "old_error": 0.011176392193464002,
+   "new": 9.51975,
+   "new_error": 0.011176392193464002,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 0.5, rejection_free, mt19937: index",
+   "old": 2.499758653846154,
+   "old_error": 0.0004105566171098633,
+   "new": 2.499758653846154,
+   "new_error": 0.0004105566171098633,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, metropolis, mt19937: energy",
+   "old": 3.1811820512820512,
+   "old_error": 0.003970772790218803,
+   "new": 3.1811820512820512,
+   "new_error": 0.003970772790218803,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, metropolis, mt19937: specific_heat",
+   "old": 0.07392163460310464,
+   "old_error": 0.00020206312641332013,
+   "new": 0.07392163460310464,
+   "new_error": 0.00020206312641332013,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, metropolis, mt19937: flippable",
+   "old": 10.6226,
+   "old_error": 0.01045461271144691,
+   "new": 10.6226,
+   "new_error": 0.01045461271144691,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, metropolis, mt19937: index",
+   "old": 2.499671153846154,
+   "old_error": 0.00031816845136541533,
+   "new": 2.499671153846154,
+   "new_error": 0.00031816845136541533,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, rejection_free, mt19937: energy",
+   "old": 3.1830538461538462,
+   "old_error": 0.003695047173516251,
+   "new": 3.1830538461538462,
+   "new_error": 0.003762208049081739,
+   "ratio": 1.0181759183067687,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, rejection_free, mt19937: specific_heat",
+   "old": 0.07378482187625224,
+   "old_error": 0.00019523866428508004,
+   "new": 0.07378482187625224,
+   "new_error": 0.00019523866428508004,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, rejection_free, mt19937: flippable",
+   "old": 10.6376,
+   "old_error": 0.010403063163614806,
+   "new": 10.6376,
+   "new_error": 0.010403063163614806,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 1.0, rejection_free, mt19937: index",
+   "old": 2.499245192307692,
+   "old_error": 0.0003134490059509583,
+   "new": 2.499245192307692,
+   "new_error": 0.0003134490059509583,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, metropolis, mt19937: energy",
+   "old": 1.3016515625,
+   "old_error": 0.002916424021694886,
+   "new": 1.3016515625,
+   "new_error": 0.002941933398871029,
+   "ratio": 1.0087467998433637,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, metropolis, mt19937: specific_heat",
+   "old": 0.1366179675440904,
+   "old_error": 0.0005065068788463787,
+   "new": 0.1366179675440904,
+   "new_error": 0.0005065068788463787,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, metropolis, mt19937: flippable",
+   "old": 12.0826,
+   "old_error": 0.007176101784523482,
+   "new": 12.0826,
+   "new_error": 0.007176101784523482,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, metropolis, mt19937: index",
+   "old": 2.492353846153846,
+   "old_error": 0.00019205820261941202,
+   "new": 2.492353846153846,
+   "new_error": 0.00019205820261941202,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, rejection_free, mt19937: energy",
+   "old": 1.299753125,
+   "old_error": 0.0029775754561526366,
+   "new": 1.299753125,
+   "new_error": 0.0029775754561526366,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, rejection_free, mt19937: specific_heat",
+   "old": 0.13650345332175995,
+   "old_error": 0.0004318163292972655,
+   "new": 0.13650345332175995,
+   "new_error": 0.0004318163292972655,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, rejection_free, mt19937: flippable",
+   "old": 12.09945,
+   "old_error": 0.007151261560179092,
+   "new": 12.09945,
+   "new_error": 0.007151261560179092,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, patch36, beta 2.0, rejection_free, mt19937: index",
+   "old": 2.492043269230769,
+   "old_error": 0.0001930017121259854,
+   "new": 2.492043269230769,
+   "new_error": 0.0001930017121259854,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, pcg64: energy",
+   "old": 4.25306875,
+   "old_error": 0.005284411181245833,
+   "new": 4.25306875,
+   "new_error": 0.005284411181245833,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, pcg64: specific_heat",
+   "old": 0.12061054063765919,
+   "old_error": 0.0004874839500872393,
+   "new": 0.12061054063765919,
+   "new_error": 0.0004874839500872393,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, pcg64: flippable",
+   "old": 11.82975,
+   "old_error": 0.011240309786798812,
+   "new": 11.82975,
+   "new_error": 0.011240309786798812,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, pcg64: width",
+   "old": 0.861352683196726,
+   "old_error": 0.00034923403415884434,
+   "new": 0.861352683196726,
+   "new_error": 0.00034923403415884434,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, metropolis, pcg64: index",
+   "old": 2.500805172413793,
+   "old_error": 0.0006595011520323498,
+   "new": 2.500805172413793,
+   "new_error": 0.0006595011520323498,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, pcg64: energy",
+   "old": 4.24746875,
+   "old_error": 0.005286566401847965,
+   "new": 4.24746875,
+   "new_error": 0.005286789424163765,
+   "ratio": 1.000042186610145,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, pcg64: specific_heat",
+   "old": 0.12003538276956593,
+   "old_error": 0.0004254873137741709,
+   "new": 0.12003538276956593,
+   "new_error": 0.0004254873137741709,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, pcg64: flippable",
+   "old": 11.84865,
+   "old_error": 0.011307234478535308,
+   "new": 11.84865,
+   "new_error": 0.011307234478535308,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, pcg64: width",
+   "old": 0.8610276899341963,
+   "old_error": 0.00034895435389937536,
+   "new": 0.8610276899341963,
+   "new_error": 0.00034895435389937536,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 5, cell29, beta 1.0, rejection_free, pcg64: index",
+   "old": 2.500856896551724,
+   "old_error": 0.0006560449924266696,
+   "new": 2.500856896551724,
+   "new_error": 0.0006560449924266696,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 0.5: energy",
+   "old": 2.7050426159661782,
+   "old_error": 0.003469247657912609,
+   "new": 2.7050426159661782,
+   "new_error": 0.003469247657912609,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 0.5: flippable",
+   "old": 3.8102277264854365,
+   "old_error": 0.003780517259520015,
+   "new": 3.8102277264854365,
+   "new_error": 0.003780517259520015,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 0.5: width",
+   "old": 0.77692902482055,
+   "old_error": 9.531249210622575e-05,
+   "new": 0.77692902482055,
+   "new_error": 9.531249210622575e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 0.5: index",
+   "old": 2.5013218548772755,
+   "old_error": 0.0013453650281043618,
+   "new": 2.5013218548772755,
+   "new_error": 0.0013453650281043618,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 1.0: energy",
+   "old": 2.3053914754315628,
+   "old_error": 0.0019489507389255929,
+   "new": 2.3053914754315628,
+   "new_error": 0.0019489507389255929,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 1.0: flippable",
+   "old": 4.061674253551786,
+   "old_error": 0.0026080388586311905,
+   "new": 4.061674253551786,
+   "new_error": 0.0026080388586311905,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 1.0: width",
+   "old": 0.7672224600445787,
+   "old_error": 5.2668508194057993e-05,
+   "new": 0.7672224600445787,
+   "new_error": 5.2668508194057993e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 1.0: index",
+   "old": 2.499125563879389,
+   "old_error": 0.0011175620009720745,
+   "new": 2.499125563879389,
+   "new_error": 0.0011175620009720745,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 2.0: energy",
+   "old": 2.044808494531196,
+   "old_error": 0.0007814783189487852,
+   "new": 2.044808494531196,
+   "new_error": 0.0007814783189487852,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 2.0: flippable",
+   "old": 4.2223475714313565,
+   "old_error": 0.0027839521103719153,
+   "new": 4.2223475714313565,
+   "new_error": 0.0027839521103719153,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 2.0: width",
+   "old": 0.7611674623984079,
+   "old_error": 3.114614797590399e-05,
+   "new": 0.7611674623984079,
+   "new_error": 3.114614797590399e-05,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell11, beta 2.0: index",
+   "old": 2.499582961546551,
+   "old_error": 0.0035053421168300277,
+   "new": 2.499582961546551,
+   "new_error": 0.0035053421168300277,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 0.5: energy",
+   "old": 6.537101715901969,
+   "old_error": 0.022059181201953243,
+   "new": 6.537101715901969,
+   "new_error": 0.022059181201953243,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 0.5: flippable",
+   "old": 10.386893118716102,
+   "old_error": 0.012665074212205843,
+   "new": 10.386893118716102,
+   "new_error": 0.012665074212205843,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 0.5: width",
+   "old": 0.9179392411309379,
+   "old_error": 0.0008084231052625689,
+   "new": 0.9179392411309379,
+   "new_error": 0.0008084231052625689,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 0.5: index",
+   "old": 2.5018070808461204,
+   "old_error": 0.0008693838028351455,
+   "new": 2.5018070808461204,
+   "new_error": 0.0008693838028351455,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 1.0: energy",
+   "old": 4.2506408063820516,
+   "old_error": 0.016371121107307773,
+   "new": 4.2506408063820516,
+   "new_error": 0.016371121107307773,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 1.0: flippable",
+   "old": 11.838746824137047,
+   "old_error": 0.01156706750467714,
+   "new": 11.838746824137047,
+   "new_error": 0.01156706750467714,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 1.0: width",
+   "old": 0.8614909611706594,
+   "old_error": 0.00047680486624557966,
+   "new": 0.8614909611706594,
+   "new_error": 0.00047680486624557966,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 1.0: index",
+   "old": 2.499366259448294,
+   "old_error": 0.000582405726068041,
+   "new": 2.499366259448294,
+   "new_error": 0.000582405726068041,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 2.0: energy",
+   "old": 2.3877618547302433,
+   "old_error": 0.005652657483222234,
+   "new": 2.3877618547302433,
+   "new_error": 0.005652657483222234,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 2.0: flippable",
+   "old": 13.104197176287244,
+   "old_error": 0.005695043708470494,
+   "new": 13.104197176287244,
+   "new_error": 0.005695043708470494,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 2.0: width",
+   "old": 0.823409920407542,
+   "old_error": 0.00014304300936978688,
+   "new": 0.823409920407542,
+   "new_error": 0.00014304300936978688,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, cell29, beta 2.0: index",
+   "old": 2.4985838550225026,
+   "old_error": 0.00045010633056748075,
+   "new": 2.4985838550225026,
+   "new_error": 0.00045010633056748075,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 0.5: energy",
+   "old": 4.776388805435943,
+   "old_error": 0.029460169196277877,
+   "new": 4.776388805435943,
+   "new_error": 0.029460169196277877,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 0.5: flippable",
+   "old": 9.519844341925932,
+   "old_error": 0.016332907310188872,
+   "new": 9.519844341925932,
+   "new_error": 0.016332907310188872,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 0.5: index",
+   "old": 2.499148074108817,
+   "old_error": 0.0005229602797906747,
+   "new": 2.499148074108817,
+   "new_error": 0.0005229602797906747,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 1.0: energy",
+   "old": 3.198992207687496,
+   "old_error": 0.015355498895856511,
+   "new": 3.198992207687496,
+   "new_error": 0.015355498895856511,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 1.0: flippable",
+   "old": 10.629969164904594,
+   "old_error": 0.012671046307395954,
+   "new": 10.629969164904594,
+   "new_error": 0.012671046307395954,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 1.0: index",
+   "old": 2.499207331414709,
+   "old_error": 0.0003272079417159729,
+   "new": 2.499207331414709,
+   "new_error": 0.0003272079417159729,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 2.0: energy",
+   "old": 1.2968923867319475,
+   "old_error": 0.007368667162521762,
+   "new": 1.2968923867319475,
+   "new_error": 0.007368667162521762,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 2.0: flippable",
+   "old": 12.093914008984484,
+   "old_error": 0.005631524799199562,
+   "new": 12.093914008984484,
+   "new_error": 0.005631524799199562,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 6, patch36, beta 2.0: index",
+   "old": 2.492160085362144,
+   "old_error": 0.00013186848048687427,
+   "new": 2.492160085362144,
+   "new_error": 0.00013186848048687427,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, patch36, none: energy",
+   "old": 2.9895560000000074,
+   "old_error": 0.008934036484637259,
+   "new": 2.9895560000000074,
+   "new_error": 0.008934036484637259,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, patch36, hastings: energy",
+   "old": 3.173338000000001,
+   "old_error": 0.008567706246410694,
+   "new": 3.173338000000001,
+   "new_error": 0.008567706246410694,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, patch36, weight: energy",
+   "old": 3.1725817774050142,
+   "old_error": 0.006460182867173321,
+   "new": 3.1725817774050142,
+   "new_error": 0.006460182867173321,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, cell29, none: energy",
+   "old": 4.048670666666624,
+   "old_error": 0.007768433139050488,
+   "new": 4.048670666666624,
+   "new_error": 0.007768433139050488,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, cell29, hastings: energy",
+   "old": 4.238373333333357,
+   "old_error": 0.007278080959301365,
+   "new": 4.238373333333357,
+   "new_error": 0.007278080959301365,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 8, cell29, weight: energy",
+   "old": 4.247164572493318,
+   "old_error": 0.008906362337585114,
+   "new": 4.247164572493318,
+   "new_error": 0.008906362337585114,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (3, 2) 1.0 metropolis: energy per tile",
+   "old": 0.146096480520148,
+   "old_error": 0.0003104600406982913,
+   "new": 0.146096480520148,
+   "new_error": 0.0003104600406982913,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (3, 2) 1.0 metropolis: specific heat",
+   "old": 0.15477648301521274,
+   "old_error": 0.00104862375339647,
+   "new": 0.15477648301521274,
+   "new_error": 0.00104862375339647,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (3, 2) 1.0 rejection_free: energy per tile",
+   "old": 0.1462956478721217,
+   "old_error": 0.0002756323323443691,
+   "new": 0.1462956478721217,
+   "new_error": 0.0002756323323443691,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (3, 2) 1.0 rejection_free: specific heat",
+   "old": 0.15373752912560212,
+   "old_error": 0.0012755434499389707,
+   "new": 0.15373752912560212,
+   "new_error": 0.0012755434499389707,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 1.0 metropolis: energy per tile",
+   "old": 0.15353960966944097,
+   "old_error": 0.00021342382567737445,
+   "new": 0.15353960966944097,
+   "new_error": 0.00021342382567737445,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 1.0 metropolis: specific heat",
+   "old": 0.16244302168524927,
+   "old_error": 0.001121287344142214,
+   "new": 0.16244302168524927,
+   "new_error": 0.001121287344142214,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 1.0 rejection_free: energy per tile",
+   "old": 0.15354551382400283,
+   "old_error": 0.00020602100192728586,
+   "new": 0.15354551382400283,
+   "new_error": 0.00021322361637033245,
+   "ratio": 1.0349605835117175,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 1.0 rejection_free: specific heat",
+   "old": 0.16376139341210139,
+   "old_error": 0.0010626823219116995,
+   "new": 0.16376139341210139,
+   "new_error": 0.0010626823219116995,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 3.0 metropolis: energy per tile",
+   "old": 0.01579215658369975,
+   "old_error": 9.486309304949621e-05,
+   "new": 0.01579215658369975,
+   "new_error": 9.496948426180164e-05,
+   "ratio": 1.0011215237547644,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 3.0 metropolis: specific heat",
+   "old": 0.10100747213736239,
+   "old_error": 0.0017019543086876211,
+   "new": 0.10100747213736239,
+   "new_error": 0.0017019543086876211,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, (5, 3) 3.0 rejection_free: energy per tile",
+   "old": 0.015856258833228644,
+   "old_error": 0.00010830791888525648,
+   "new": 0.015856258833228644,
+   "new_error": 0.00010830791888525648,
+   "ratio": 1.0,
+   "flags": [
+    "no plateau"
+   ]
+  },
+  {
+   "name": "M4 part 9, (5, 3) 3.0 rejection_free: specific heat",
+   "old": 0.10145732880720804,
+   "old_error": 0.0019364221571710415,
+   "new": 0.10145732880720804,
+   "new_error": 0.0019364221571710415,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, reference 1.0 metropolis: energy per tile",
+   "old": 0.15230263655621123,
+   "old_error": 0.0002843441579425083,
+   "new": 0.15230263655621123,
+   "new_error": 0.0002843441579425083,
+   "ratio": 1.0,
+   "flags": [
+    "no plateau"
+   ]
+  },
+  {
+   "name": "M4 part 9, reference 1.0 metropolis: specific heat",
+   "old": 0.15541607200775664,
+   "old_error": 0.004897417638039878,
+   "new": 0.15541607200775664,
+   "new_error": 0.004897417638039878,
+   "ratio": 1.0,
+   "flags": []
+  },
+  {
+   "name": "M4 part 9, reference 1.0 rejection_free: energy per tile",
+   "old": 0.15219156642457254,
+   "old_error": 0.0002682650816834974,
+   "new": 0.15219156642457254,
+   "new_error": 0.0002188540782696557,
+   "ratio": 0.8158127658517353,
+   "flags": [
+    "no plateau"
+   ]
+  },
+  {
+   "name": "M4 part 9, reference 1.0 rejection_free: specific heat",
+   "old": 0.15987231190191142,
+   "old_error": 0.005673140277666585,
+   "new": 0.15987231190191142,
+   "new_error": 0.005673140277666585,
+   "ratio": 1.0,
+   "flags": []
+  }
+ ],
+ "verdicts": 96,
+ "changed": []
+}

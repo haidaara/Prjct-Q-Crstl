@@ -153,3 +153,44 @@ Result: **48 of 49 lines pass; one fails and is left as a failure.**
 - Rejection-free runs with a changing temperature (M6) must change it at attempt numbers fixed in advance,
   through `advance()`. Changing it after a `step()` would tie the change to a move and bias the clock.
 - No compiled speed-up. At 8 microseconds per attempt a 1,172-tile cell does about 100 sweeps per second.
+
+## 6. After the acceptance gates (23 December 2026)
+
+The gates tested the error tool of M4 and M5 against exact answers (G24), revised it
+(`gates/protocols/error-tool-revision.md`: changes E1 to E8, rules of use U1 to U5), tested the
+revision (G24b, 214 of 214 lines) and recomputed every mean of this record with it
+(`gates/records/REQUOTE.md`). For M4:
+
+1. **No line of the exit test changes** (96 of 96 as recorded), and all 149 means are equal
+   to the last digit. Two error bars move by more than 10%, both on series without a plateau:
+   the energy of the 36-tile patch at beta 0.5 (Metropolis, mt19937), 4.7457(70) becomes
+   4.7457(51); the energy per tile of the reference tiling at beta 1 (rejection-free, part 9),
+   0.15219(27) becomes 0.15219(22). Two more part 9 rows carry "no plateau" with an unchanged
+   error: (5, 3) at beta 3 (rejection-free) and the reference tiling at beta 1 (Metropolis).
+   Section 4 already names these part 9 comparisons as not trusted; the reference-tiling runs
+   hold 8 of their slowest times, where the gates now ask for 800 (rule U3).
+2. **What the tool's "trusted" means, corrected.** A series can show a plateau while a small
+   slow part is unresolved: at 16 slow times the reported error was 61% of the true one, at
+   160 it is 82 to 86%, at 800 it is right (G24 line G). So the rule for a published number
+   is: a plain mean over at least eight independent chains whose starts are forgotten or
+   checked against each other, combined by `errors.combine_series` (an error taken from one
+   chain alone needs 800 of the slowest times the quantity can feel); "trusted" never
+   selects chains (a mean over the trusted chains alone is biased: z = -6.4 in the test).
+   A constant series now returns "frozen" and no error, where it returned error 0 and
+   "trusted". The specific heat needs 4,000 energy times per chain, and its jackknife error
+   has 31 degrees of freedom. None of this moves an M4 number.
+3. **Mean index of the 76-tile cell** (the odd quantity of Section 2), on new chains of 1,000
+   of its slow times: 2.49972(21), 2.49997(24), 2.49950(26) at beta 3, 3.5, 4, against the
+   exact 2.5: -1.35, -0.14 and -1.91 errors. (The starts are the ideal tiling and its half
+   turn in equal numbers: this tests the error bar, not equilibration.)
+4. **Samplers.** No bias of the sampler at the level tested: 16,000 chains on 29 tiles and
+   6,000 on the 36-tile patch at beta 3 give the exact mean energy at z = +0.78 and +0.16.
+5. **The three runs of gate G38** (stored series of this record, recomputed;
+   `gates/records/G38_m4_revised.txt`). Mean, specific heat and its error, attempts, moves
+   and half means equal the log to the last digit in all three, and the kernel job in every
+   field. The error of the mean differs: +0.1% and +0.2% on the two cells (76 and 199 tiles,
+   rejection-free, beta 1; the corrected variance of change E1), and a factor 0.55 on the
+   reference tiling (Metropolis, 1,200 readings: 0.00105 logged, 0.00058 now). That run has
+   no plateau and holds 8 of its slow times; its two halves differ by 0.0027, which fits the
+   larger error better. Neither error is certified, as Section 4 says of these runs, and no
+   line leans on it.
