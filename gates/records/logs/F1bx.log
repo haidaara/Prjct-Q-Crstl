@@ -1,0 +1,47 @@
+  f1bx: 1 of 1152 jobs, 20 s
+  f1bx: 21 of 1152 jobs, 85 s
+  f1bx: 37 of 1152 jobs, 148 s
+  f1bx: 53 of 1152 jobs, 222 s
+  f1bx: 65 of 1152 jobs, 284 s
+  f1bx: 77 of 1152 jobs, 344 s
+  f1bx: 97 of 1152 jobs, 404 s
+  f1bx: 117 of 1152 jobs, 467 s
+  f1bx: 138 of 1152 jobs, 528 s
+  f1bx: 158 of 1152 jobs, 589 s
+  f1bx: 177 of 1152 jobs, 650 s
+  f1bx: 197 of 1152 jobs, 715 s
+  f1bx: 217 of 1152 jobs, 775 s
+  f1bx: 236 of 1152 jobs, 836 s
+  f1bx: 257 of 1152 jobs, 898 s
+  f1bx: 276 of 1152 jobs, 958 s
+  f1bx: 299 of 1152 jobs, 1018 s
+  f1bx: 325 of 1152 jobs, 1085 s
+  f1bx: 352 of 1152 jobs, 1145 s
+  f1bx: 377 of 1152 jobs, 1208 s
+  f1bx: 401 of 1152 jobs, 1269 s
+  f1bx: 425 of 1152 jobs, 1337 s
+  f1bx: 448 of 1152 jobs, 1399 s
+  f1bx: 473 of 1152 jobs, 1462 s
+  f1bx: 494 of 1152 jobs, 1523 s
+  f1bx: 518 of 1152 jobs, 1584 s
+  f1bx: 543 of 1152 jobs, 1649 s
+  f1bx: 570 of 1152 jobs, 1710 s
+  f1bx: 601 of 1152 jobs, 1770 s
+  f1bx: 635 of 1152 jobs, 1832 s
+  f1bx: 671 of 1152 jobs, 1894 s
+  f1bx: 706 of 1152 jobs, 1956 s
+  f1bx: 741 of 1152 jobs, 2018 s
+  f1bx: 777 of 1152 jobs, 2081 s
+  f1bx: 813 of 1152 jobs, 2145 s
+  f1bx: 847 of 1152 jobs, 2205 s
+  f1bx: 903 of 1152 jobs, 2267 s
+  f1bx: 975 of 1152 jobs, 2327 s
+  f1bx: 1044 of 1152 jobs, 2387 s
+  f1bx: 1114 of 1152 jobs, 2448 s
+  f1bx: 1152 of 1152 jobs, 2480 s
+  record: 304 tiles, beta 2.0: correlation +0.339 over 18 starts, p 0.168 on 16; mean square of the deviations in units of the error 1.21 first, 0.75 now
+  record: 684 tiles, beta 1.0: correlation +0.160 over 17 starts, p 0.539 on 15; mean square of the deviations in units of the error 1.20 first, 0.71 now
+  record: 796 tiles, beta 1.0: correlation +0.317 over 18 starts, p 0.199 on 16; mean square of the deviations in units of the error 1.37 first, 0.44 now
+  record: 796 tiles, beta 2.0: correlation +0.096 over 18 starts, p 0.706 on 16; mean square of the deviations in units of the error 1.26 first, 0.76 now
+[pass] W2 of a start, first run against new seeds, four conditions together: no correlation: r +0.223 over 71 starts (error of zero 0.122), p 0.0681 on 66
+F1bx PASSED: 1 of 1 lines, 0 findings, 2487.5 s
