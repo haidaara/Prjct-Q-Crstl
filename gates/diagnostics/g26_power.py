@@ -6,8 +6,9 @@ somewhere else. The pair of streams therefore repeats much later than either one
 - W: the replaced generator is the one in use (first values of a stream against the formula), and how many times the
   vertex stream repeats in one chain of line A.
 - A: line A of G26 (29 tiles, 20,000 states, `pooled_chi2`) at beta 1 and 2 with generators of period 2^k, k = 4 to 16.
-- B: line B of G26 (521 tiles, 16 chains of M5's length) with periods 2^16 and 2^12 against the shipped generator's
-  values in gates/records/G26.json.
+- B: line B of G26 (521 tiles, 16 chains of M5's length) with periods 2^16 and 2^12 against the shipped generator (the
+  gate's chains again, same seeds), and the integrated time of the energy beside it. Prediction of the gates thread, before
+  the run: the means agree; nothing is predicted for the time.
 
   python gates/diagnostics/g26_power.py A|B > gates/records/G26_power_A.txt (B)
 """
@@ -15,8 +16,8 @@ import ctypes
 import json
 import math
 import os
-import re
 import shutil
+import subprocess
 import sys
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
@@ -26,7 +27,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import g26_generators as g
 import stage3_chains as S
 import g18_exact_counts as G
-from common import RECORDS
 
 import numpy as np
 from scipy.stats import t as student
@@ -70,28 +70,46 @@ def line_a(pool, trees, betas):
                   f"{1000 * spacing * 29 / 2 ** k:.0f} times in one chain", flush=True)
 
 
+def chain(job):
+    """One chain of line B in the tree this file stands in, with the integrated time of the energy (sweeps)."""
+    import g26_child as c
+    out = c.m5_chain(521, job)
+    every = c.chain_settings(521, job["beta"], job["k"] % 8, c.load_times())["every"]
+    return {"energy": float(out["E"].mean()) / 521, "c": c.errors.specific_heat(list(out["E"]), job["beta"], 521)[0],
+            "W2": float(out["W2"].mean()), "index": float(out["index"].mean()), "tau_E": c.errors.tau_int(out["E"])["tau_int"] * every}
+
+
+def chain_in(args):
+    work, job = args
+    p = subprocess.run(["python", "gates/diagnostics/g26_power.py", "chain", json.dumps(job)], cwd=work, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(f"{job}: {p.stderr[-600:]}")
+    return job, json.loads(p.stdout.splitlines()[-1])
+
+
 def line_b(pool, trees, betas):
-    good = {(m[1], m[2]): (float(m[3]), float(m[4])) for line in json.loads((RECORDS / "G26.json").read_text())["lines"]
-            if (m := re.match(r"B 521 tiles, beta (\S+), (\w+):.*?\|([\d.]+)\(([\d.e-]+)\)", line["name"] + "|" + line["detail"]))}
-    jobs = [(trees[k], dict(kind="chain521", generator=k, beta=b, k=c, seed=f"{TAG}/{k}/{b}/{c}")) for k in trees for b in betas for c in range(16)]
+    seed = {0: "G26B/xoshiro"}                                      # the gate's own chains again
+    jobs = [(trees[k], dict(generator=k, beta=b, k=c, seed=f"{seed.get(k, f'{TAG}/{k}')}/{b}/{c}")) for k in trees for b in betas for c in range(16)]
     rows = {}
-    for job, out in pool.imap_unordered(g.child, jobs, chunksize=1):
+    for job, out in pool.imap_unordered(chain_in, jobs, chunksize=1):
         rows.setdefault((job["generator"], job["beta"]), []).append(out)
-    for (k, b), row in sorted(rows.items()):
-        for q in ("energy", "c", "W2", "index"):
-            v = np.array([r[q] for r in row])
-            m, e = v.mean(), v.std(ddof=1) / 4
-            m0, e0 = good[(str(b), q)]
-            z = (m - m0) / math.hypot(e, e0)
-            dof = 15 * (e ** 2 + e0 ** 2) ** 2 / (e ** 4 + e0 ** 4)
-            print(f"B period 2^{k}, 521 tiles, beta {b}, {q}: {m:.6g}({e:.2g}) against {m0:.6g}({e0:.2g}), z {z:+.2f}, p {2 * student.sf(abs(z), dof):.3g} on {dof:.0f}", flush=True)
+    for k in [k for k in trees if k]:
+        for b in betas:
+            for q in ("energy", "c", "W2", "index", "tau_E"):
+                (m, e), (m0, e0) = ((v.mean(), v.std(ddof=1) / 4) for v in (np.array([r[q] for r in rows[(n, b)]]) for n in (k, 0)))
+                z = (m - m0) / math.hypot(e, e0)
+                dof = 15 * (e ** 2 + e0 ** 2) ** 2 / (e ** 4 + e0 ** 4)
+                print(f"B period 2^{k}, 521 tiles, beta {b}, {q}: {m:.6g}({e:.2g}) against {m0:.6g}({e0:.2g}), z {z:+.2f}, p {2 * student.sf(abs(z), dof):.3g} on {dof:.0f}", flush=True)
 
 
 if __name__ == "__main__":
     part = sys.argv[1]
-    trees = {k: g.tree(body(k)) for k in ((4, 6, 8, 10, 12, 14, 16) if part == "A" else (12, 16))}
+    if part == "chain":
+        print(json.dumps(chain(json.loads(sys.argv[2]))))
+        sys.exit()
+    trees = {k: g.tree(body(k) if k else None) for k in ((4, 6, 8, 10, 12, 14, 16) if part == "A" else (0, 12, 16))}
     try:
-        for k, work in trees.items():
+        for k, work in [t for t in trees.items() if t[0]]:
             print(f"W period 2^{k}: uniform numbers of the built library {'are' if wired(work, k) else 'ARE NOT'} those of the formula and repeat after {2 ** k}", flush=True)
         with ThreadPool(min(4, os.cpu_count())) as pool:
             (line_a if part == "A" else line_b)(pool, trees, (1.0, 2.0) if part == "A" else (2.0, 3.0))
