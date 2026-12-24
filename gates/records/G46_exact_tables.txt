@@ -1,0 +1,6 @@
+listing cell11: 20 states in the store, 20 now; fields that differ []; moves equal True; faces equal True
+listing patch36: 3930 states in the store, 3930 now; fields that differ []; moves equal True; faces equal True
+listing pore29: 6624 states in the store, 6624 now; fields that differ []; moves equal True; faces equal True
+listing pin29: 6624 states in the store, 6624 now; fields that differ []; moves equal True; faces equal True
+listing cell29: 13888 states in the store, 13888 now; fields that differ []; moves equal True; faces equal True
+48 files of exact values; largest relative difference 3.7e-10; above 1e-9: []
