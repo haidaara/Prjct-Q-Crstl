@@ -1,0 +1,22 @@
+W period 2^12: uniform numbers of the built library are those of the formula and repeat after 4096
+W period 2^16: uniform numbers of the built library are those of the formula and repeat after 65536
+B period 2^12, 521 tiles, beta 2.0, energy: 0.0476546(4e-05) against 0.0471648(5.6e-05), z +7.15, p 1.03e-07 on 27
+B period 2^12, 521 tiles, beta 2.0, c: 0.274728(0.0012) against 0.259617(0.001), z +9.51, p 1.84e-10 on 29
+B period 2^12, 521 tiles, beta 2.0, W2: 0.877766(9.3e-05) against 0.877142(0.00012), z +4.01, p 0.00041 on 28
+B period 2^12, 521 tiles, beta 2.0, index: 2.49998(3e-05) against 2.50002(2.9e-05), z -0.88, p 0.387 on 30
+B period 2^12, 521 tiles, beta 2.0, tau_E: 6.22165(0.15) against 7.78241(0.13), z -7.95, p 8.75e-09 on 29
+B period 2^12, 521 tiles, beta 3.0, energy: 0.0122603(6.6e-05) against 0.0117041(2.1e-05), z +8.05, p 2.17e-07 on 18
+B period 2^12, 521 tiles, beta 3.0, c: 0.115851(0.0015) against 0.133217(0.00049), z -10.70, p 3.2e-09 on 18
+B period 2^12, 521 tiles, beta 3.0, W2: 0.841807(7.9e-05) against 0.841231(2.8e-05), z +6.87, p 1.66e-06 on 19
+B period 2^12, 521 tiles, beta 3.0, index: 2.50044(0.00027) against 2.49994(7.3e-05), z +1.82, p 0.0867 on 17
+B period 2^12, 521 tiles, beta 3.0, tau_E: 13.589(1.2) against 10.2333(0.19), z +2.80, p 0.0131 on 16
+B period 2^16, 521 tiles, beta 2.0, energy: 0.0472952(4.2e-05) against 0.0471648(5.6e-05), z +1.86, p 0.0729 on 28
+B period 2^16, 521 tiles, beta 2.0, c: 0.2551(0.001) against 0.259617(0.001), z -3.13, p 0.00384 on 30
+B period 2^16, 521 tiles, beta 2.0, W2: 0.877303(0.0001) against 0.877142(0.00012), z +1.00, p 0.327 on 29
+B period 2^16, 521 tiles, beta 2.0, index: 2.5(3.8e-05) against 2.50002(2.9e-05), z -0.41, p 0.686 on 28
+B period 2^16, 521 tiles, beta 2.0, tau_E: 6.74918(0.1) against 7.78241(0.13), z -6.40, p 5.66e-07 on 29
+B period 2^16, 521 tiles, beta 3.0, energy: 0.0117274(2.8e-05) against 0.0117041(2.1e-05), z +0.66, p 0.516 on 28
+B period 2^16, 521 tiles, beta 3.0, c: 0.128762(0.00065) against 0.133217(0.00049), z -5.49, p 7.46e-06 on 28
+B period 2^16, 521 tiles, beta 3.0, W2: 0.84124(3.9e-05) against 0.841231(2.8e-05), z +0.18, p 0.859 on 27
+B period 2^16, 521 tiles, beta 3.0, index: 2.49998(7e-05) against 2.49994(7.3e-05), z +0.43, p 0.669 on 30
+B period 2^16, 521 tiles, beta 3.0, tau_E: 10.5221(0.13) against 10.2333(0.19), z +1.28, p 0.21 on 26

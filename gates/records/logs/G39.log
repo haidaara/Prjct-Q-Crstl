@@ -13,3 +13,11 @@
   finding S2: M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 3221 s (for the Fable thread to weigh)
   finding S1: M6: reproduces the committed log digit for digit (times masked): 240 lines vs 240 committed; differing 7; first [('        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 0 (for the Fable thread to weigh)
 G39 FAILED: 10 of 12 lines, 2 findings, 8090.1 s
+
+M6 and M7 again, 24 December 2026 (tree 76c7f1d, after the M6 dry log had been made again):
+[FAIL] M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 1608 s
+[pass] M6: reproduces the committed log digit for digit (times masked): 240 lines vs 240 committed; differing 0; first []
+[pass] M7: scripts/m7/exit_test.py --dry runs and every line passes: exit 0; 39 of 39; 983 s
+[pass] M7: reproduces the committed log digit for digit (times masked): 250 lines vs 250 committed; differing 0; first []
+  finding S2: M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 1608 s (for the Fable thread to weigh)
+G39 FAILED: 3 of 4 lines, 1 findings, 2591.6 s
