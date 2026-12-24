@@ -1,0 +1,123 @@
+{
+ "gate": "G26",
+ "title": "Do the results depend on the random number generator?",
+ "commit": "5e44d571e6635cee187336aeb167b1111c7b1431",
+ "passed": false,
+ "lines_passed": 21,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A 1 xoshiro256** (as shipped), beta 1.0",
+   "passed": true,
+   "detail": "chi2 378/388, p 0.634, 20000 states, 3084 different"
+  },
+  {
+   "name": "A 1 xoshiro256** (as shipped), beta 2.0",
+   "passed": true,
+   "detail": "chi2 436/388, p 0.0471, 20000 states, 657 different"
+  },
+  {
+   "name": "A 1 xoshiro256** (as shipped), beta 3.0",
+   "passed": true,
+   "detail": "chi2 38/32, p 0.206, 20000 states, 318 different"
+  },
+  {
+   "name": "A 2 MT19937 (Python), beta 1.0",
+   "passed": true,
+   "detail": "chi2 22/32, p 0.898, 4000 states, 1394 different"
+  },
+  {
+   "name": "A 2 MT19937 (Python), beta 2.0",
+   "passed": true,
+   "detail": "chi2 46/32, p 0.056, 4000 states, 397 different"
+  },
+  {
+   "name": "A 2 MT19937 (Python), beta 3.0",
+   "passed": true,
+   "detail": "chi2 27/32, p 0.705, 4000 states, 136 different"
+  },
+  {
+   "name": "A 3 PCG64 (Python), beta 1.0",
+   "passed": true,
+   "detail": "chi2 43/32, p 0.0884, 4000 states, 1386 different"
+  },
+  {
+   "name": "A 3 PCG64 (Python), beta 2.0",
+   "passed": true,
+   "detail": "chi2 23/32, p 0.879, 4000 states, 395 different"
+  },
+  {
+   "name": "A 3 PCG64 (Python), beta 3.0",
+   "passed": true,
+   "detail": "chi2 36/32, p 0.302, 4000 states, 118 different"
+  },
+  {
+   "name": "A 4 PCG-XSL-RR in the kernel, beta 1.0",
+   "passed": true,
+   "detail": "chi2 404/388, p 0.274, 20000 states, 3070 different"
+  },
+  {
+   "name": "A 4 PCG-XSL-RR in the kernel, beta 2.0",
+   "passed": true,
+   "detail": "chi2 416/388, p 0.161, 20000 states, 631 different"
+  },
+  {
+   "name": "A 4 PCG-XSL-RR in the kernel, beta 3.0",
+   "passed": true,
+   "detail": "chi2 44/32, p 0.0785, 20000 states, 327 different"
+  },
+  {
+   "name": "P the generator of period 2^16 fails line A at some beta",
+   "passed": false,
+   "detail": "chi2 358/388, p 0.864, 20000 states, 3109 different; chi2 423/388, p 0.107, 20000 states, 624 different; chi2 31/32, p 0.519, 20000 states, 326 different"
+  },
+  {
+   "name": "B 521 tiles, beta 2.0, energy: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.0471648(5.6e-05) against 0.0473073(4.8e-05), z -1.94, p 0.0623 on 29 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 2.0, c: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.259617(0.001) against 0.261077(0.0011), z -0.96, p 0.345 on 30 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 2.0, W2: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.877142(0.00012) against 0.877407(0.00011), z -1.59, p 0.122 on 30 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 2.0, index: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "2.50002(2.9e-05) against 2.50004(3.5e-05), z -0.31, p 0.758 on 29 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 3.0, energy: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.0117041(2.1e-05) against 0.0116994(2.2e-05), z +0.15, p 0.88 on 30 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 3.0, c: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.133217(0.00049) against 0.13252(0.00082), z +0.73, p 0.472 on 24 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 3.0, W2: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "0.841231(2.8e-05) against 0.841279(3.8e-05), z -1.02, p 0.314 on 27 degrees of freedom"
+  },
+  {
+   "name": "B 521 tiles, beta 3.0, index: generators 1 and 4 agree",
+   "passed": true,
+   "detail": "2.49994(7.3e-05) against 2.5(5.5e-05), z -0.68, p 0.505 on 28 degrees of freedom"
+  },
+  {
+   "name": "C neighbouring seeds s0 to s63 give unrelated series",
+   "passed": true,
+   "detail": "2016 pairs, n 10000, n_eff 7457, variance 1.0137 (0.999 point 1.1002), largest |r| sqrt(n_eff) 3.54"
+  }
+ ],
+ "findings": [],
+ "seconds": 640.7
+}
