@@ -1,0 +1,342 @@
+{
+ "gate": "G37",
+ "title": "Steps in time and in size",
+ "commit": "a9674cb7a63549d45ea4d39c58afd6f5453de269",
+ "passed": true,
+ "lines_passed": 13,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A 1,000 random splittings of a million attempts end where one call ends",
+   "passed": true,
+   "detail": "differing: {'plain': 0, 'general': 0, 'open plain': 0}; rejection-free sampler: line E of G15"
+  },
+  {
+   "name": "B cooling in 17 steps, then 2 N sweeps at zero temperature, ends at the lowest energy as often as in 129",
+   "passed": true,
+   "detail": "9 steps 0.977; 17 steps 0.985; 33 steps 0.975; 65 steps 0.983; 129 steps 0.984; 17 against 129: z 0.18"
+  },
+  {
+   "name": "C beta 1.0: e_inf + a / N describes 521, 1,364 and 3,571 tiles",
+   "passed": true,
+   "detail": "e_inf 0.160103(0.000036), a -1.2560(0.0609), chi2 2.9 on 1, p 0.03 (resampled chains; chi-square law 0.0866)"
+  },
+  {
+   "name": "C beta 1.0: 9,349 tiles predicted from the three next smaller cells",
+   "passed": true,
+   "detail": "predicted 0.159969(0.000031), found 0.159977(0.000037); independent chains: z +0.17, p 0.866 on 15; at least 8 of 8 chains trusted; seed-paired: +0.000008(0.000030), p 0.789; judged on the independent form"
+  },
+  {
+   "name": "C beta 2.0: e_inf + a / N describes 521, 1,364 and 3,571 tiles",
+   "passed": true,
+   "detail": "e_inf 0.049925(0.000030), a -1.4325(0.0566), chi2 1.4 on 1, p 0.202 (resampled chains; chi-square law 0.245)"
+  },
+  {
+   "name": "C beta 2.0: 9,349 tiles predicted from the three next smaller cells",
+   "passed": true,
+   "detail": "predicted 0.049772(0.000026), found 0.049840(0.000016); independent chains: z +2.24, p 0.0398 on 16; at least 8 of 8 chains trusted; seed-paired: +0.000068(0.000027), p 0.0408; judged on the independent form"
+  },
+  {
+   "name": "D runs of one seed read every 1, 5, 20 and 100 sweeps agree exactly where they are read",
+   "passed": true,
+   "detail": "E and W2, 16 seeds"
+  },
+  {
+   "name": "D error bar of E, read every 5 sweeps",
+   "passed": true,
+   "detail": "error x 1.079, demanded 1.049; quotient 1.028, 95% 0.983 to 1.073"
+  },
+  {
+   "name": "D error bar of E, read every 20 sweeps",
+   "passed": true,
+   "detail": "error x 1.320, demanded 1.356; quotient 0.973, 95% 0.954 to 0.992"
+  },
+  {
+   "name": "D error bar of E, read every 100 sweeps",
+   "passed": true,
+   "detail": "error x 2.656, demanded 2.679; quotient 0.991, 95% 0.972 to 1.011"
+  },
+  {
+   "name": "D error bar of W2, read every 5 sweeps",
+   "passed": true,
+   "detail": "error x 1.005, demanded 1.012; quotient 0.993, 95% 0.966 to 1.021"
+  },
+  {
+   "name": "D error bar of W2, read every 20 sweeps",
+   "passed": true,
+   "detail": "error x 1.104, demanded 1.121; quotient 0.985, 95% 0.957 to 1.014"
+  },
+  {
+   "name": "D error bar of W2, read every 100 sweeps",
+   "passed": true,
+   "detail": "error x 1.844, demanded 1.920; quotient 0.960, 95% 0.933 to 0.988"
+  }
+ ],
+ "findings": [],
+ "seconds": 1797.6,
+ "shares": {
+  "9": 0.977,
+  "17": 0.985,
+  "33": 0.975,
+  "65": 0.983,
+  "129": 0.984
+ },
+ "shared_streams": {
+  "neighbouring temperatures": [
+   0.008289497547314027,
+   0.0472455591261534,
+   64,
+   0.3678477866751471
+  ],
+  "neighbouring cells": [
+   0.12893338818792224,
+   0.05096471914376255,
+   55,
+   0.36940466515251325
+  ],
+  "all pairs": [
+   0.06404927893583041,
+   0.03464794643376185,
+   119,
+   0.37193969481706574
+  ]
+ },
+ "size": {
+  "76/1.0": [
+   0.14641578947368422,
+   0.0002584750870066191,
+   8,
+   8,
+   []
+  ],
+  "199/1.0": [
+   0.15374145728643215,
+   0.0001888956501455088,
+   8,
+   8,
+   []
+  ],
+  "521/1.0": [
+   0.15760230326295585,
+   0.00010549779670609104,
+   8,
+   8,
+   []
+  ],
+  "1364/1.0": [
+   0.15924668255131966,
+   4.701774075119519e-05,
+   8,
+   8,
+   []
+  ],
+  "3571/1.0": [
+   0.15973586530383646,
+   2.6934108936240792e-05,
+   8,
+   8,
+   []
+  ],
+  "9349/1.0": [
+   0.15997694940635362,
+   3.7220783029166266e-05,
+   8,
+   8,
+   []
+  ],
+  "76/2.0": [
+   0.0516266447368421,
+   0.00013991898430954926,
+   8,
+   8,
+   []
+  ],
+  "199/2.0": [
+   0.04587198492462311,
+   0.0001062707055236172,
+   8,
+   8,
+   []
+  ],
+  "521/2.0": [
+   0.04723483685220729,
+   0.00010085527033865135,
+   8,
+   8,
+   []
+  ],
+  "1364/2.0": [
+   0.04883212976539589,
+   4.500174346357401e-05,
+   8,
+   8,
+   []
+  ],
+  "3571/2.0": [
+   0.049530943713245595,
+   2.146555085889622e-05,
+   8,
+   8,
+   []
+  ],
+  "9349/2.0": [
+   0.049840076478767786,
+   1.5964596190075585e-05,
+   8,
+   8,
+   []
+  ],
+  "76/3.0": [
+   0.03004078947368421,
+   8.456068398032705e-05,
+   7,
+   8,
+   []
+  ],
+  "199/3.0": [
+   0.01594007537688442,
+   5.2799975481095755e-05,
+   7,
+   8,
+   []
+  ],
+  "521/3.0": [
+   0.011673896353166987,
+   4.069453554462081e-05,
+   8,
+   8,
+   []
+  ],
+  "1364/3.0": [
+   0.011031030058651026,
+   1.9849717985804934e-05,
+   8,
+   8,
+   []
+  ],
+  "3571/3.0": [
+   0.01134549845981518,
+   1.3104543631851915e-05,
+   8,
+   8,
+   []
+  ]
+ },
+ "groups": [
+  {
+   "name": "C, 76 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 199 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 521 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 1364 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 3571 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 9349 tiles, beta 1.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 76 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 199 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 521 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 1364 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 3571 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 9349 tiles, beta 2.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 76 tiles, beta 3.0: energy",
+   "trusted": 7,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 199 tiles, beta 3.0: energy",
+   "trusted": 7,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 521 tiles, beta 3.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 1364 tiles, beta 3.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, 3571 tiles, beta 3.0: energy",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, beta 1.0: seed-paired residuals",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "C, beta 2.0: seed-paired residuals",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  }
+ ]
+}
