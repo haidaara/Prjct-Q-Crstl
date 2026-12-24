@@ -9,6 +9,12 @@ expression where one exists; the gate fails if it disagrees or if a constant sta
 with another value. The physical correctness of a row is judged by the gates thread and ChatGPT.
 
   python gates/g28_ledger.py
+
+Amendment, gates thread, 24 December 2026 (found by G46 part B, which ran this file on the fixed tree
+and got 1 of 3): two rows had fallen behind the error tool revision of 22 December (E1 and E4). "Error
+of a mean" now quotes the line with the corrected variance, sqrt(2 tau (Gamma(0) + C/n) / n); the
+"plateau rule" row looks for the signature of mean_with_error up to its first default, since the
+function gained the argument slow_time. No value in the code is touched; the first G46 result is kept.
 """
 import json
 import math
@@ -277,9 +283,9 @@ ROWS = [
         ("src/sampler/errors.py", "tau_error = math.sqrt", "error of tau_int", "sqrt(4/n (W + 1/2 - tau)) tau", "Wolff 2004 Eq. 42", lambda: (None, "")),
         ("src/sampler/errors.py", "tau = (c + (2 * window + 1) * c / n)", "bias correction of the subtracted mean", "C (1 + (2W + 1)/n)", "Wolff 2004 Eq. 49 (docstring: to be confirmed on the page)", lambda: (None, "")),
         ("src/sampler/errors.py", "if s2 <= 2.0 * math.sqrt", "tail step: a tail counts above two noise widths", "2 sqrt(2 tau h/n), windows in thirds, six rounds, factor 10", f"{OURS}: scripts/m5/error_tools.py", lambda: adjustable("calibrated in M5")),
-        ("src/sampler/errors.py", "math.sqrt(2 * tau * g0 / n)", "error of a mean", "sqrt(2 tau_int variance/n)", f"Wolff Eq. 23; {NB} Eq. 3.40; Landau and Binder Eq. 4.48", lambda: (None, "")),
+        ("src/sampler/errors.py", "math.sqrt(2 * tau * (g0 + c / n) / n)", "error of a mean", "sqrt(2 tau_int Gamma(0)/n), Gamma(0) = variance + C/n (corrected for the subtracted mean)", f"Wolff Eq. 23, bias of Gamma Eq. 49; {NB} Eq. 3.40; Landau and Binder Eq. 4.48; {OURS}: gates/protocols/error-tool-revision.md, E1", lambda: (None, "")),
         ("src/sampler/errors.py", "est / math.sqrt(2 * (n - 1))", "relative error of a blocking estimate", "1/sqrt(2(n' - 1))", "Flyvbjerg and Petersen 1989 Eq. 28", lambda: (None, "")),
-        ("src/sampler/errors.py", "def blocking(series, min_blocks=32", "plateau rule", "at least 32 blocks, three equal levels", f"{OURS}: scripts/m4/plateau_calibration.py", lambda: (any("def mean_with_error(series, min_blocks=32)" in l for l in text_of("src/sampler/errors.py")), "same default in mean_with_error")),
+        ("src/sampler/errors.py", "def blocking(series, min_blocks=32", "plateau rule", "at least 32 blocks, three equal levels", f"{OURS}: scripts/m4/plateau_calibration.py", lambda: (any("def mean_with_error(series, min_blocks=32," in l for l in text_of("src/sampler/errors.py")), "same default in mean_with_error")),
         ("src/sampler/errors.py", "math.sqrt((g - 1) / g *", "jackknife error", "sqrt((g - 1)/g sum (p - mean)^2)", "Landau and Binder Eqs. 5.78, 5.79; Flyvbjerg and Petersen Sec. IX", lambda: (None, "")),
         ("src/sampler/errors.py", "return beta * beta * (m2 - m1 * m1) / n_tiles", "specific heat per tile", "beta^2 (<E^2> - <E>^2)/N", f"{NB} Eq. 1.37; {TJ} Eq. 6.13", lambda: (None, "against the exact tables: G18, G27")),
         ("src/sampler/errors.py", "def specific_heat(energies, beta, n_tiles, n_blocks=32", "number of jackknife blocks", "32", f"{OURS}: specific_heat's docstring (error uncertain by 13%)", lambda: (any("def weighted_mean(values, weights, n_blocks=32)" in l for l in text_of("src/sampler/errors.py")), "same default in weighted_mean; M4 part 6 calls it with 40")),
