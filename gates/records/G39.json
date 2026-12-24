@@ -3,7 +3,7 @@
  "title": "Exit tests in quick mode at the merged head",
  "commit": "3518039fedf3dac2720c4d95553ad5c96deedcce",
  "passed": false,
- "lines_passed": 10,
+ "lines_passed": 11,
  "lines": [
   {
    "name": "M2: scripts/m2/exit_test.py runs and every line passes",
@@ -48,17 +48,17 @@
   {
    "name": "M6: scripts/m6/exit_test.py --dry runs and every line passes",
    "passed": false,
-   "detail": "exit 0; 38 of 41; 3221 s"
+   "detail": "exit 0; 38 of 41; 1608 s"
   },
   {
    "name": "M6: reproduces the committed log digit for digit (times masked)",
-   "passed": false,
-   "detail": "240 lines vs 240 committed; differing 7; first [('        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 8 / 6 / 0'), ('        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 4 / 3 / 0')]"
+   "passed": true,
+   "detail": "240 lines vs 240 committed; differing 0; first []"
   },
   {
    "name": "M7: scripts/m7/exit_test.py --dry runs and every line passes",
    "passed": true,
-   "detail": "exit 0; 39 of 39; 641 s"
+   "detail": "exit 0; 39 of 39; 983 s"
   },
   {
    "name": "M7: reproduces the committed log digit for digit (times masked)",
@@ -69,12 +69,48 @@
  "findings": [
   {
    "severity": "S3",
-   "text": "M6 dry rerun: the data reproduce; the 7 differing lines come from changes to scripts/m6/exit_test.py made after docs/m6/logs/exit_test_dry.log was written (the dry run predates the protocol commit): the end-set A/B count was added (committed dry log prints 0/0/0, the rerun 8/6/0 and 4/3/0) and the 4.1 thresholds were set to 0.9/0.85 instead of 0.95/0.9. The committed dry log was never regenerated. The 38 of 41 (committed dry log: 36 of 41) is the dry run's tenth of the data; the full M6 run passed 41 of 41."
+   "text": "M6 dry run, 38 of 41: the same three lines miss in the committed dry log (docs/m6/logs/exit_test_dry.log, made again on 22 December 2026, commit 4fa8366), which this run repeats digit for digit. 4.1 on 3,571 tiles and 5.2 ask for lower 95% bounds of 0.85 and 0.9 that 20 of 20 runs cannot give (0.839); 4.1 on 521 tiles healed 39 of 40 (0.871; 40 of 40 would give 0.912). The full M6 run passed 41 of 41."
   },
   {
    "severity": "S3",
-   "text": "Line design: 'every line passes' cannot hold for dry runs (a tenth of the data on pilot seeds); for dry modes the line should compare with the committed dry result instead. M2, M3, M5, M7 reproduce their committed logs digit for digit; pilot and M4 --quick have no committed log of that mode to compare (run lines only)."
+   "text": "Line design: 'every line passes' cannot hold for dry runs (a tenth of the data on pilot seeds); for dry modes the comparison with the committed dry log is the line that counts. M2, M3, M5, M6 and M7 reproduce their committed logs digit for digit; pilot and M4 --quick have no committed log of that mode to compare (run lines only)."
   }
  ],
- "seconds": 8090.1
+ "seconds": 10681.7,
+ "first_run_M6_M7": {
+  "commit": "3518039fedf3dac2720c4d95553ad5c96deedcce",
+  "lines": [
+   {
+    "name": "M6: scripts/m6/exit_test.py --dry runs and every line passes",
+    "passed": false,
+    "detail": "exit 0; 38 of 41; 3221 s"
+   },
+   {
+    "name": "M6: reproduces the committed log digit for digit (times masked)",
+    "passed": false,
+    "detail": "240 lines vs 240 committed; differing 7; first [('        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 201.8 sweeps, mean 206.7(17.4), longest 307.1 = 0.23 N; accepted moves to heal: mean 9776(517); end set A / B / neither: 8 / 6 / 0'), ('        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 0 / 0 / 0', '        healed runs: median 909.6 sweeps, mean 858.6(112.1), longest 1353.2 = 0.38 N; accepted moves to heal: mean 56583(5459); end set A / B / neither: 4 / 3 / 0')]"
+   },
+   {
+    "name": "M7: scripts/m7/exit_test.py --dry runs and every line passes",
+    "passed": true,
+    "detail": "exit 0; 39 of 39; 641 s"
+   },
+   {
+    "name": "M7: reproduces the committed log digit for digit (times masked)",
+    "passed": true,
+    "detail": "250 lines vs 250 committed; differing 0; first []"
+   }
+  ],
+  "findings": [
+   {
+    "severity": "S3",
+    "text": "M6 dry rerun: the data reproduce; the 7 differing lines come from changes to scripts/m6/exit_test.py made after docs/m6/logs/exit_test_dry.log was written (the dry run predates the protocol commit): the end-set A/B count was added (committed dry log prints 0/0/0, the rerun 8/6/0 and 4/3/0) and the 4.1 thresholds were set to 0.9/0.85 instead of 0.95/0.9. The committed dry log was never regenerated. The 38 of 41 (committed dry log: 36 of 41) is the dry run's tenth of the data; the full M6 run passed 41 of 41."
+   },
+   {
+    "severity": "S3",
+    "text": "Line design: 'every line passes' cannot hold for dry runs (a tenth of the data on pilot seeds); for dry modes the line should compare with the committed dry result instead. M2, M3, M5, M7 reproduce their committed logs digit for digit; pilot and M4 --quick have no committed log of that mode to compare (run lines only)."
+   }
+  ]
+ },
+ "M6_M7_commit": "76c7f1d66564bc1dd0f49811b004e78124f320ef"
 }
