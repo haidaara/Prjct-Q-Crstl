@@ -1,9 +1,11 @@
 {
  "gate": "G07",
  "title": "C kernels under the address and undefined-behaviour sanitizers",
- "commit": "unknown",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "periodic kernel: random work verifies",
@@ -17,5 +19,5 @@
   }
  ],
  "findings": [],
- "seconds": 110.5
+ "seconds": 51.3
 }

@@ -1,0 +1,6 @@
+[pass] A. 2,000 flips undone in reverse restore the state exactly: 240 sequences on cells of 11 to 1,364 tiles; wrong: []
+[pass] B. same seed twice gives bit-equal runs (8 samplers x 4 cells): differ: []
+[pass] C. a run cut by snapshot/checkpoint and restored equals the uncut run: differ: []
+[pass] D. the three plain kernels agree move for move on every Fibonacci cell, 11 to 9,349 tiles: differ: []; accepted moves per cell (beta 0 .. inf): ['11:732', '11:448', '11:384', '11:399', '29:1683', '29:1103'] ...
+[pass] E. runs of the compiled rejection-free sampler in 1 call and in 10 calls follow the exact law (pore29): beta 2.0, 1 calls against the law: p 0.904; beta 2.0, 10 calls against the law: p 0.976; beta 2.0, 1 call against 10: p 0.953; beta 3.0, 1 calls against the law: p 0.653; beta 3.0, 10 calls against the law: p 0.858; beta 3.0, 1 call against 10: p 0.337
+G15 PASSED: 5 of 5 lines, 0 findings, 488.1 s

@@ -1,9 +1,11 @@
 {
  "gate": "G15",
  "title": "Reversal, repeatability, cut and restore, shared streams",
- "commit": "7e7493e024eea2d9f2d346fb8a509d429f99dfb2",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 5,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "A. 2,000 flips undone in reverse restore the state exactly",
@@ -32,5 +34,5 @@
   }
  ],
  "findings": [],
- "seconds": 548.8
+ "seconds": 488.1
 }

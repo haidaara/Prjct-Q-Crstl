@@ -1,0 +1,235 @@
+{
+ "gate": "G24G",
+ "title": "Synthetic series with a small slow part: from which length on is 'trusted' right?",
+ "commit": "f40e4e67076b87f44b983104f9afdaa704e25606",
+ "passed": true,
+ "lines_passed": 1,
+ "lines": [
+  {
+   "name": "G a length L* (at most 800 slow times) from which trusted error bars cover the truth",
+   "passed": true,
+   "detail": "L* = 800; per mixture {'5% at tau 100': 400, '2% at tau 300': 800}"
+  }
+ ],
+ "findings": [],
+ "seconds": 9943.7,
+ "L_star": 800,
+ "L_star_integrated": {
+  "5% at tau 100": {
+   "slow part": 799.9933333999993,
+   "whole": 10156.947932172197
+  },
+  "2% at tau 300": {
+   "slow part": 799.9992592600822,
+   "whole": 26764.274491066222
+  }
+ },
+ "per_mixture": {
+  "5% at tau 100": 400,
+  "2% at tau 300": 800
+ },
+ "table": [
+  {
+   "mixture": "2% at tau 300",
+   "length": 800,
+   "values": 240000,
+   "series": 4000,
+   "trusted": 3105,
+   "pull_width": 1.01058279152389,
+   "share1": 0.6827697262479872,
+   "share2": 0.9510466988727858,
+   "p_B": 0.2001890882917785,
+   "p_C": 0.22705032867770902,
+   "error_over_true": 0.9919349821679814
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 400,
+   "values": 120000,
+   "series": 4000,
+   "trusted": 1747,
+   "pull_width": 1.0675694221781704,
+   "share1": 0.6542644533485976,
+   "share2": 0.9416141957641672,
+   "p_B": 3.714086513850221e-05,
+   "p_C": 0.005555538616265523,
+   "error_over_true": 0.9417923219877736,
+   "repeat": {
+    "mixture": "2% at tau 300",
+    "length": 400,
+    "values": 120000,
+    "series": 16000,
+    "trusted": 7121,
+    "pull_width": 1.0522988344934063,
+    "share1": 0.6635304030332818,
+    "share2": 0.9428451060244347,
+    "p_B": 2.927277303514653e-10,
+    "p_C": 7.869898791326753e-06,
+    "error_over_true": 0.9403264470474703
+   }
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 800,
+   "values": 80000,
+   "series": 4000,
+   "trusted": 3689,
+   "pull_width": 0.9873550915199505,
+   "share1": 0.6907020872865275,
+   "share2": 0.9601518026565465,
+   "p_B": 0.8600777321550699,
+   "p_C": 0.8468848551385635,
+   "error_over_true": 1.0076226483810051
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 160,
+   "values": 48000,
+   "series": 4000,
+   "trusted": 1173,
+   "pull_width": 1.1452739712039115,
+   "share1": 0.618073316283035,
+   "share2": 0.9164535379369139,
+   "p_B": 2.7044239428489527e-12,
+   "p_C": 1.9392343488519555e-08,
+   "error_over_true": 0.8553609837096512
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 400,
+   "values": 40000,
+   "series": 4000,
+   "trusted": 3228,
+   "pull_width": 1.0099434608486044,
+   "share1": 0.6827757125154895,
+   "share2": 0.949814126394052,
+   "p_B": 0.21014516310043227,
+   "p_C": 0.13760839989909515,
+   "error_over_true": 0.9842033834040375
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 80,
+   "values": 24000,
+   "series": 4000,
+   "trusted": 1210,
+   "pull_width": 1.3153542643061165,
+   "share1": 0.5553719008264463,
+   "share2": 0.8760330578512396,
+   "p_B": 3.4561816619660407e-50,
+   "p_C": 2.4396285091663515e-27,
+   "error_over_true": 0.7468399851273271
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 160,
+   "values": 16000,
+   "series": 4000,
+   "trusted": 731,
+   "pull_width": 1.232413471535579,
+   "share1": 0.5909712722298222,
+   "share2": 0.9015047879616963,
+   "p_B": 3.8233564648060504e-18,
+   "p_C": 2.1374374489003742e-09,
+   "error_over_true": 0.8181433910025188,
+   "repeat": {
+    "mixture": "5% at tau 100",
+    "length": 160,
+    "values": 16000,
+    "series": 16000,
+    "trusted": 2789,
+    "pull_width": 1.1904698396723208,
+    "share1": 0.5994980279670132,
+    "share2": 0.9042667622803873,
+    "p_B": 8.073486111033899e-44,
+    "p_C": 2.1106487560353933e-28,
+    "error_over_true": 0.8254118854885099
+   }
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 40,
+   "values": 12000,
+   "series": 4000,
+   "trusted": 1891,
+   "pull_width": 1.4831224436615869,
+   "share1": 0.520888418826018,
+   "share2": 0.8291909042834479,
+   "p_B": 1.322237461684775e-171,
+   "p_C": 8.982528362494766e-91,
+   "error_over_true": 0.6630047088667024
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 80,
+   "values": 8000,
+   "series": 4000,
+   "trusted": 760,
+   "pull_width": 1.4120933404747353,
+   "share1": 0.5105263157894737,
+   "share2": 0.8447368421052631,
+   "p_B": 1.4604014147274467e-52,
+   "p_C": 2.0223843941988895e-30,
+   "error_over_true": 0.7260312178293744
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 16,
+   "values": 4800,
+   "series": 4000,
+   "trusted": 2940,
+   "pull_width": 1.5716726382920272,
+   "share1": 0.4812925170068027,
+   "share2": 0.8,
+   "p_B": 0.0,
+   "p_C": 7.64779998550602e-198,
+   "error_over_true": 0.6269468996882641
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 40,
+   "values": 4000,
+   "series": 4000,
+   "trusted": 787,
+   "pull_width": 1.4524139238625988,
+   "share1": 0.5222363405336722,
+   "share2": 0.8386277001270648,
+   "p_B": 1.6313980586787965e-64,
+   "p_C": 2.7092847401183336e-34,
+   "error_over_true": 0.6608886552083695
+  },
+  {
+   "mixture": "2% at tau 300",
+   "length": 8,
+   "values": 2400,
+   "series": 4000,
+   "trusted": 2772,
+   "pull_width": 1.6134095380455102,
+   "share1": 0.48448773448773447,
+   "share2": 0.7878787878787878,
+   "p_B": 0.0,
+   "p_C": 3.089485730102671e-211,
+   "error_over_true": 0.6260183625159885
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 16,
+   "values": 1600,
+   "series": 4000,
+   "trusted": 610,
+   "pull_width": 1.658929066569232,
+   "share1": 0.4524590163934426,
+   "share2": 0.7704918032786885,
+   "p_B": 1.3587785155629846e-100,
+   "p_C": 3.4773735835633664e-56,
+   "error_over_true": 0.6052792436367654
+  },
+  {
+   "mixture": "5% at tau 100",
+   "length": 8,
+   "values": 800,
+   "series": 4000,
+   "trusted": 14
+  }
+ ]
+}

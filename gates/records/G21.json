@@ -1,9 +1,11 @@
 {
  "gate": "G21",
  "title": "Slow modes have monitors; no drift in very long runs",
- "commit": "445908be2ab067559f1233966fc7fa03bd062465",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": false,
  "lines_passed": 12,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "A. every one of the five slowest modes has a monitor with |correlation| > 0.5",
@@ -18,7 +20,7 @@
   {
    "name": "B. no drift in 20 runs of 1.2e6 sweeps, 76 tiles, beta 3: W2",
    "passed": true,
-   "detail": "p 0.611; largest |z| 1.89"
+   "detail": "p 0.611; largest |z| 1.88"
   },
   {
    "name": "B. no drift in 20 runs of 1.2e6 sweeps, 76 tiles, beta 3: F",
@@ -58,7 +60,7 @@
   {
    "name": "B. no drift in 20 runs of 1.2e6 sweeps, 76 tiles, beta 3: s_b(0, 1)",
    "passed": true,
-   "detail": "p 0.648; largest |z| 1.72"
+   "detail": "p 0.649; largest |z| 1.72"
   },
   {
    "name": "B. no drift in 20 runs of 1.2e6 sweeps, 76 tiles, beta 3: s_b(1, 1)",
@@ -81,5 +83,20 @@
    "text": "The other modes without a monitor are fast (0.5 to 2.4 sweeps) and do not matter for error bars; the line as written counts them too (23 in all), so it fails on them as well."
   }
  ],
- "seconds": 230.4
+ "seconds": 1347.3,
+ "findings_printed": [
+  {
+   "severity": "S1",
+   "text": "slow mode without a monitor: cell11 b2.0 mode 3: 1.0 sweeps, odd, best mean index 0.19 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "slow mode without a monitor: cell11 b2.0 mode 5: 0.5 sweeps, even, best E 0.00 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "slow mode without a monitor: cell11 b3.0 mode 2: 1.0 sweeps, even, best E 0.44 (for the Fable thread to weigh)"
+  }
+ ],
+ "findings_from": "first-runs/G21_445908b.json: written by hand, they stand because the lines are the same"
 }

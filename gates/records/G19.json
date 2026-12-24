@@ -1,9 +1,11 @@
 {
  "gate": "G19",
  "title": "Exact dynamics: schedules, first passage, rejection-free clock",
- "commit": "445908be2ab067559f1233966fc7fa03bd062465",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 13,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "A lin29: stage-end level laws and first-passage law under the schedule",
@@ -72,5 +74,5 @@
   }
  ],
  "findings": [],
- "seconds": 57.0
+ "seconds": 40.8
 }

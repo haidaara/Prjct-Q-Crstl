@@ -1,0 +1,6 @@
+[pass] native, 76-tile cell: 1000 damaged copies: {'refused (ValueError)': 770, 'loaded, valid': 230}; invalid states handed out: 0 []
+[pass] native, 199-tile cell with pore and pins: 1000 damaged copies: {'refused (ValueError)': 769, 'loaded, valid': 231}; invalid states handed out: 0 []
+[pass] Metropolis checkpoint: 1000 damaged copies: {'loaded, valid': 324, 'refused (ValueError)': 676}; invalid states handed out: 0 []
+[pass] rejection-free checkpoint: 1000 damaged copies: {'refused (ValueError)': 734, 'loaded, valid': 266}; invalid states handed out: 0 []
+[pass] legacy reference file: 150 damaged copies: {'refused (ValueError)': 24, 'loaded, valid': 126}; invalid states handed out: 0 []
+G09 PASSED: 5 of 5 lines, 0 findings, 168.1 s

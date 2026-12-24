@@ -1,9 +1,11 @@
 {
  "gate": "G16",
  "title": "Symmetries: turn, mirror, half turn, shift, stored image, numbering",
- "commit": "43dba5f821634452d4eabc249134d14bc5b98c8a",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "1. integer measures equal under every transformation",
@@ -27,5 +29,5 @@
   }
  ],
  "findings": [],
- "seconds": 596.0
+ "seconds": 108.2
 }

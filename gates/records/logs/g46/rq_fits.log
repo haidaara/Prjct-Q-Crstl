@@ -1,0 +1,2 @@
+the replay and the table hold the same mean and error in 787 rows
+fits: 130 rows; error changed by more than 10% in 0; flagged 0; {'changed': ['beta 3.0: six-cell slope within 0.03 plus two combined errors of the five-cell one', 'beta 3.5: six-cell slope within 0.03 plus two combined errors of the five-cell one']}

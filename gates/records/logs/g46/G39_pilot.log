@@ -1,0 +1,2 @@
+[pass] pilot: scripts/model_choice/small_cells.py runs and every line passes: exit 0; 0 FAIL marks; 388 s
+G39 PASSED: 1 of 1 lines, 0 findings, 387.7 s

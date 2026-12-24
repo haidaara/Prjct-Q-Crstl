@@ -37,5 +37,6 @@
    "text": "amendment 1: a 50,000-flip saved run is about 130 MB of JSON; passing it through page.evaluate crashed the page (first run); loaded through the page's own Load run input it replays"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "repeated_on_the_fixed_tree_80668bd": "5 of 5 comparisons equal, the same event counts. logs/g46/G45.log"
 }

@@ -1,0 +1,2 @@
+the replay and the table hold the same mean and error in 787 rows
+verdicts: 33 rows; error changed by more than 10% in 0; flagged 0; {'repeats_committed': 33, 'changed': []}

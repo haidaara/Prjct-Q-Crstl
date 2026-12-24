@@ -1,0 +1,6 @@
+[pass] A. eight simultaneous builds, 20 rounds: 160 of 160 processes fine; energies seen {'12 12'}; problems 0: []
+[pass] B. M6 store killed 50 times, then finished: 160 of 160 seeds stored, 0 differ, 0 broken lines kept in the file
+[pass] C. M5 chain store killed 30 times, then finished: 8 chains compared, problems []; temporary files left []
+  finding S3: First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError for a seed holding '/', because the seed goes into the file name; no M5 seed has one.
+[pass] D. four forked workers build at once, 20 rounds, both kernels: src.sampler.fast: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing; src.sampler.fast.open: 0 of 20 rounds bad, workers {'ok': 80}, left over nothing
+G10 PASSED: 4 of 4 lines, 1 findings, 318.3 s

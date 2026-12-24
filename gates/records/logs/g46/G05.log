@@ -1,0 +1,45 @@
+[pass] overlapping cell (P < Q): refused by the core: The period vectors (1, 0, -1, -2, 2), (0, 1, 2, -2, -1) give no tiling
+[pass] overlapping cell (Q < 0): refused by the core: The period vectors (5, 0, -5, 2, -2), (0, 5, -2, 2, -5) give no tiling
+[pass] index offset +1 (levels 2..5) -> MetropolisSampler: refused: 10 vertices have an index outside 1..4: not a state of the f
+[pass] index offset +1 (levels 2..5) -> RejectionFreeSampler: refused: 10 vertices have an index outside 1..4: not a state of the f
+[pass] index offset +1 (levels 2..5) -> FlippablePickSampler: refused: 10 vertices have an index outside 1..4: not a state of the f
+[pass] index offset +1 (levels 2..5) -> FastSampler: refused: The start state is outside the four index levels.
+[pass] index offset +1 (levels 2..5) -> OpenSampler: refused: The start state is outside the four index levels.
+[pass] index offset -1 (levels 0..3) -> MetropolisSampler: refused: 11 vertices have an index outside 1..4: not a state of the f
+[pass] index offset -1 (levels 0..3) -> RejectionFreeSampler: refused: 11 vertices have an index outside 1..4: not a state of the f
+[pass] index offset -1 (levels 0..3) -> FlippablePickSampler: refused: 11 vertices have an index outside 1..4: not a state of the f
+[pass] index offset -1 (levels 0..3) -> FastSampler: refused: The start state is outside the four index levels.
+[pass] index offset -1 (levels 0..3) -> OpenSampler: refused: The start state is outside the four index levels.
+[pass] empty periodic state -> MetropolisSampler: refused: The start state has no tiles.
+[pass] empty periodic state -> RejectionFreeSampler: refused: The start state has no tiles.
+[pass] empty periodic state -> FlippablePickSampler: refused: The start state has no tiles.
+[pass] empty periodic state -> FastSampler: refused: The start state has no tiles.
+[pass] empty periodic state -> OpenSampler: refused: The start state has no tiles.
+[pass] empty open state -> MetropolisSampler: refused: The start state has no tiles.
+[pass] empty open state -> RejectionFreeSampler: refused: The start state has no tiles.
+[pass] empty open state -> FlippablePickSampler: refused: The start state has no tiles.
+[pass] empty open state -> FastSampler: refused: The compiled sampler knows periodic cells only.
+[pass] empty open state -> OpenSampler: refused: The start state has no tiles.
+[pass] one face used twice: refused by the core: Face ((1, 1, 0, 0, 0), 0, 1) is used twice (tiles 0 and 76).
+[pass] one tile on another lift -> MetropolisSampler: refused: The start state is not a valid tiling: open edge ((0, 1, 2, 
+[pass] one tile on another lift -> RejectionFreeSampler: refused: The start state is not a valid tiling: open edge ((0, 1, 2, 
+[pass] one tile on another lift -> FlippablePickSampler: refused: The start state is not a valid tiling: open edge ((0, 1, 2, 
+[pass] one tile on another lift -> FastSampler: refused: The start state is not a valid tiling: open edge ((0, 1, 2, 
+[pass] one tile on another lift -> OpenSampler: refused: The start state is not a valid tiling: open edge ((0, 1, 2, 
+[pass] one tile displaced by a step -> MetropolisSampler: refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2
+[pass] one tile displaced by a step -> RejectionFreeSampler: refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2
+[pass] one tile displaced by a step -> FlippablePickSampler: refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2
+[pass] one tile displaced by a step -> FastSampler: refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2
+[pass] one tile displaced by a step -> OpenSampler: refused: The start state is not a valid tiling: edge ((0, 2, 3, 0, -2
+[pass] two tiles overlapping at a corner -> MetropolisSampler: refused: The start state is not a valid tiling: tiles [0, 1] lie on t
+[pass] two tiles overlapping at a corner -> RejectionFreeSampler: refused: The start state is not a valid tiling: tiles [0, 1] lie on t
+[pass] two tiles overlapping at a corner -> FlippablePickSampler: refused: The start state is not a valid tiling: tiles [0, 1] lie on t
+[pass] two tiles overlapping at a corner -> FastSampler: refused: The compiled sampler knows periodic cells only.
+[pass] two tiles overlapping at a corner -> OpenSampler: refused: The start state is not a valid tiling: tiles [0, 1] lie on t
+[pass] faces of one cell with the periods of another: refused by the core: Face ((0, 0, 0, 1, 1), 0, 4) is used twice (tiles 25 and 26).
+[pass] no index rule (unrestricted tiling) -> MetropolisSampler: accepted (valid state), energy 2, recount 2 (amendment 1)
+[pass] no index rule (unrestricted tiling) -> RejectionFreeSampler: accepted (valid state), energy 2, recount 2 (amendment 1)
+[pass] no index rule (unrestricted tiling) -> FlippablePickSampler: accepted (valid state), energy 2, recount 2 (amendment 1)
+[pass] no index rule (unrestricted tiling) -> FastSampler: refused: The compiled sampler is the four-level model: index range (1
+[pass] no index rule (unrestricted tiling) -> OpenSampler: refused: The compiled sampler is the four-level model: index range (1
+G05 PASSED: 44 of 44 lines, 0 findings, 0.1 s

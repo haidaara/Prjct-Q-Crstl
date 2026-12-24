@@ -1,9 +1,11 @@
 {
  "gate": "G12",
  "title": "Error and survival tools on degenerate input",
- "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 14,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "1. NaN in the input is refused by every tool",
@@ -33,7 +35,7 @@
   {
    "name": "4. alternating series: finite, error not above naive",
    "passed": true,
-   "detail": "ok: error 0.0004941058844013092, naive 0.015626907697949846"
+   "detail": "ok: error 0.0004940455650597671, naive 0.015626907697949846"
   },
   {
    "name": "5. series of 1 to 64 values",
@@ -77,5 +79,5 @@
   }
  ],
  "findings": [],
- "seconds": 1123.2
+ "seconds": 849.4
 }

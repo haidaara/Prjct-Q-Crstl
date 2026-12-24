@@ -1,9 +1,11 @@
 {
  "gate": "G10",
  "title": "Kill and resume; concurrent kernel builds",
- "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "A. eight simultaneous builds, 20 rounds",
@@ -32,5 +34,5 @@
    "text": "First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError for a seed holding '/', because the seed goes into the file name; no M5 seed has one."
   }
  ],
- "seconds": 452.2
+ "seconds": 318.3
 }

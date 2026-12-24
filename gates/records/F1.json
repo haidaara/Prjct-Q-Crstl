@@ -1,9 +1,11 @@
 {
  "gate": "F1",
  "title": "Ribbon order: the label of the flip groups on supercells of the 11-tile cell",
- "commit": "c906f627e194a9caabcee4abec0de53912f08431",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 14,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "O s2u: one order word per flip group, different between groups",

@@ -1,0 +1,4 @@
+[FAIL] every row stands in the code where the ledger says: 84 rows; lost: ['src/sampler/errors.py: math.sqrt(2 * tau * g0 / n)']
+[FAIL] no constant appears with two different values, and every independent value agrees: wrong: ['plateau rule: same default in mean_with_error']
+[pass] no row without a source: 0: []
+G28 FAILED: 1 of 3 lines, 0 findings, 0.0 s

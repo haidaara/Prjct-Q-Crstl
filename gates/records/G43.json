@@ -1,9 +1,11 @@
 {
  "gate": "G43",
  "title": "M7 laws after every move: ribbon balance, invariants, bound, hole height",
- "commit": "c5a900bae066ff5f5eef8546811050065eff80a5",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "0 violations after every move",

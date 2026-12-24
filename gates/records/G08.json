@@ -1,9 +1,11 @@
 {
  "gate": "G08",
  "title": "Compiler independence of the kernels",
- "commit": "8059233e1728ee67b6de96fc6cad208d71f40546",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "plain: six builds give the same state",
@@ -27,5 +29,5 @@
   }
  ],
  "findings": [],
- "seconds": 704.6
+ "seconds": 477.5
 }

@@ -1,0 +1,19 @@
+5% at tau 100,   8 slow times: trusted 14/4000; not judged
+5% at tau 100,  16 slow times: trusted 610/4000; reported / true error 0.606; pull width 1.656 (p 7.84e-100); |pull|<1 0.452, <2 0.772 (p 2.15e-55)
+5% at tau 100,  40 slow times: trusted 787/4000; reported / true error 0.661; pull width 1.451 (p 2.88e-64); |pull|<1 0.522, <2 0.839 (p 2.71e-34)
+5% at tau 100,  80 slow times: trusted 760/4000; reported / true error 0.726; pull width 1.412 (p 1.83e-52); |pull|<1 0.511, <2 0.845 (p 2.02e-30)
+5% at tau 100, 160 slow times: trusted 731/4000; reported / true error 0.818; pull width 1.232 (p 4.2e-18); |pull|<1 0.591, <2 0.902 (p 2.14e-09)
+        REPEAT 5% at tau 100, 160 slow times: trusted 2789/16000; reported / true error 0.826; pull width 1.190 (p 1.07e-43); |pull|<1 0.599, <2 0.904 (p 2.11e-28)
+5% at tau 100, 400 slow times: trusted 3228/4000; reported / true error 0.984; pull width 1.010 (p 0.213); |pull|<1 0.683, <2 0.950 (p 0.177)
+5% at tau 100, 800 slow times: trusted 3689/4000; reported / true error 1.008; pull width 0.987 (p 0.861); |pull|<1 0.691, <2 0.960 (p 0.847)
+2% at tau 300,   8 slow times: trusted 2772/4000; reported / true error 0.626; pull width 1.612 (p 0); |pull|<1 0.484, <2 0.788 (p 3.09e-211)
+2% at tau 300,  16 slow times: trusted 2940/4000; reported / true error 0.627; pull width 1.571 (p 0); |pull|<1 0.482, <2 0.800 (p 3.97e-197)
+2% at tau 300,  40 slow times: trusted 1891/4000; reported / true error 0.663; pull width 1.483 (p 1.76e-171); |pull|<1 0.521, <2 0.829 (p 8.98e-91)
+2% at tau 300,  80 slow times: trusted 1210/4000; reported / true error 0.747; pull width 1.315 (p 3.74e-50); |pull|<1 0.555, <2 0.876 (p 2.44e-27)
+2% at tau 300, 160 slow times: trusted 1173/4000; reported / true error 0.855; pull width 1.145 (p 2.78e-12); |pull|<1 0.618, <2 0.916 (p 1.94e-08)
+2% at tau 300, 400 slow times: trusted 1747/4000; reported / true error 0.942; pull width 1.068 (p 3.76e-05); |pull|<1 0.654, <2 0.942 (p 0.00556)
+        REPEAT 2% at tau 300, 400 slow times: trusted 7121/16000; reported / true error 0.940; pull width 1.052 (p 3.04e-10); |pull|<1 0.664, <2 0.943 (p 9.98e-06)
+2% at tau 300, 800 slow times: trusted 3105/4000; reported / true error 0.992; pull width 1.011 (p 0.201); |pull|<1 0.683, <2 0.951 (p 0.227)
+[pass] G a length L* (at most 800 slow times) from which trusted error bars cover the truth: L* = 800; per mixture {'5% at tau 100': 400, '2% at tau 300': 800}
+L* in integrated times: {'5% at tau 100': {'slow part': 799.9933333999993, 'whole': 10156.947932172197}, '2% at tau 300': {'slow part': 799.9992592600822, 'whole': 26764.274491066222}}
+G24G PASSED: 1 of 1 lines, 0 findings, 6810.7 s

@@ -1,9 +1,11 @@
 {
  "gate": "F2",
  "title": "The slow modes of a cell with an obstacle follow the tiling's position x",
- "commit": "8a689ef6987799d6616a5de42d4f9af96d78229d",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": false,
  "lines_passed": 6,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "1 pore29 beta 2.0: slowest mode follows one component of x (> 0.9)",
@@ -47,5 +49,5 @@
   }
  ],
  "findings": [],
- "seconds": 73.6
+ "seconds": 64.5
 }
