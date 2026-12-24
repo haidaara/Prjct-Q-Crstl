@@ -4,7 +4,9 @@ It draws whole chains, with replacement, from the centred chain means of each gr
 of the variance of a real group mean, while the error of a drawn group is the larger of the draws' scatter error and the
 group's fixed internal error. Where the internal error is the larger one the drawn chi-square is up to 1 / r too small.
 Measured here on correct data: groups of normal chain means, internal error = the true error with a relative scatter of 3%,
-in the shapes of the gates that use it (F1b A, G35 A, G34 B, G37 C; G29 B and G31 B draw chains in the same way). Printed: how often p (resampled; chi-square law) falls below 0.05 and below 0.01.
+in the shapes of the gates that use it (F1b A, G35 A, G34 B, G37 C; G29 B draws chains in the same way).
+G31 B has its own resampling, with scatter errors only: there the drawn error shrinks with the drawn mean, and the fault
+cannot occur. Printed: how often p (resampled; chi-square law) falls below 0.05 and below 0.01.
 
   python gates/diagnostics/resampled_p.py > gates/records/resampled_p.txt        about a minute
 """
