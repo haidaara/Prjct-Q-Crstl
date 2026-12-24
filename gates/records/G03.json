@@ -38,5 +38,6 @@
    "text": "the legacy February engine (src/viz, src/obstacle_healing, src/utils, src/simulation, src/growth, src/obstacle, three legacy energies) still sits in src/: a candidate for removal or a legacy/ folder"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "on_the_merged_tree_M": "M: number traces unchanged (215 of 219, 335 of 434); core lines no unit test runs 237 (219 on T): the 18 new ones are the Windows branch of src/sampler/fast/__init__.py (_windows_commands 14, _compile_on_windows 4), which Linux cannot run. logs/g46/M/G03a.log"
 }

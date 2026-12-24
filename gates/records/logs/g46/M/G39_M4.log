@@ -1,0 +1,2 @@
+[pass] M4: scripts/m4/exit_test.py --quick runs and every line passes: exit 0; 96 of 96; 1476 s
+G39 PASSED: 1 of 1 lines, 0 findings, 1476.0 s

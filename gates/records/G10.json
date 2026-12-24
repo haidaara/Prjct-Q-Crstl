@@ -34,5 +34,6 @@
    "text": "First run: the M5 chain store (scripts/m5/common.py run_chain) raises FileNotFoundError for a seed holding '/', because the seed goes into the file name; no M5 seed has one."
   }
  ],
- "seconds": 318.3
+ "seconds": 318.3,
+ "on_the_merged_tree_M": "M: 4 of 4, every text as on T. logs/g46/M/G10.log"
 }

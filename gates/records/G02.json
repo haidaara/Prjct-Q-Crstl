@@ -25,5 +25,6 @@
  ],
  "findings": [],
  "earlier": "first-runs/G02_ad5b9f7.json",
- "on_the_fixed_tree_80668bd": "line 3 FAILED: 394 passed, 84 skipped, 1 failed (tests/doors/test_surviving_copies.py, test_the_subtracted_width_is_the_average_over_the_lowest_states: no skip mark); fixed in 7e5856e (tests/ only). logs/g46/Vnocc.log, Wnocc.log"
+ "on_the_fixed_tree_80668bd": "line 3 FAILED: 394 passed, 84 skipped, 1 failed (tests/doors/test_surviving_copies.py, test_the_subtracted_width_is_the_average_over_the_lowest_states: no skip mark); fixed in 7e5856e (tests/ only). logs/g46/Vnocc.log, Wnocc.log",
+ "on_the_merged_tree_M": "M = bcd0740: line 2 515 passed, 2 skipped; line 3 fails: 414 passed, 87 skipped, 16 failed (tests/lab/test_l4.py had no skip mark). M2 = c8e80ec (tests/ only): 414 passed, 103 skipped, none failed; with a compiler 515 passed, 2 skipped. logs/g46/M/suite_*.log"
 }

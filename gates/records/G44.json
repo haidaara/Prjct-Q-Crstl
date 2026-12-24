@@ -19,5 +19,6 @@
   }
  ],
  "findings": [],
- "seconds": 194.3
+ "seconds": 194.3,
+ "on_the_merged_tree_M": "M: 2 of 2; the same ten planted faults, all caught, none survives; part B 500 runs, none differs. K3 (pore walls ignored) ends with a crash of the test program instead of a failed test: it writes outside its memory; ten of ten repeats on T2 abort, ten of ten on M end with a segmentation fault, with byte-equal broken libraries. logs/g46/M/G44.log"
 }

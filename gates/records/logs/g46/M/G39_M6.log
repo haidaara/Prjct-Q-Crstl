@@ -1,0 +1,4 @@
+[FAIL] M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 2611 s
+[pass] M6: reproduces the committed log digit for digit (times masked): 240 lines vs 240 committed; differing 0; first []
+  finding S2: M6: scripts/m6/exit_test.py --dry runs and every line passes: exit 0; 38 of 41; 2611 s (for the Fable thread to weigh)
+G39 FAILED: 1 of 2 lines, 1 findings, 2610.8 s

@@ -24,5 +24,6 @@
   }
  ],
  "findings": [],
- "seconds": 0.0
+ "seconds": 0.0,
+ "on_the_merged_tree_M": "M: 3 of 3, every text as on T; two line numbers in the ledger moved with src/sampler/fast/__init__.py (41 to 47, 127 to 189). logs/g46/M/G28.log"
 }

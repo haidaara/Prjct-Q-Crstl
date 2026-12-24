@@ -1,0 +1,91 @@
+ls: cannot access 'src/sampler/fast/_build': No such file or directory
+cc None gcc None clang None
+...........ssssss..s..s................................................. [ 13%]
+..................................ssss.........ssss..................... [ 27%]
+............sssss..........................s....................ssssssss [ 41%]
+ss.ssssss............................................................... [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+.....sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.. [ 97%]
+.............                                                            [100%]
+tests that asked for the compiled library: [('collection', 12), ('tests/doors/test_arguments.py::test_beta[fast]', 1), ('tests/doors/test_arguments.py::test_beta[open]', 1), ('tests/doors/test_states.py::test_no_sampler_takes_a_bad_state[fast]', 1), ('tests/doors/test_states.py::test_no_sampler_takes_a_bad_state[open]', 1)]
+=========================== short test summary info ============================
+SKIPPED [2] tests/doors/test_arguments.py:62: needs a C compiler
+SKIPPED [2] tests/doors/test_arguments.py:75: needs a C compiler
+SKIPPED [2] tests/doors/test_arguments.py:95: needs a C compiler
+SKIPPED [2] tests/doors/test_arguments.py:97: compiled samplers only
+SKIPPED [2] tests/doors/test_kernel_build.py:27: needs a C compiler
+SKIPPED [1] tests/doors/test_kernel_build.py:56: uses the Linux cc
+SKIPPED [1] tests/doors/test_kernel_build.py:65: needs a C compiler
+SKIPPED [3] tests/doors/test_restore.py:62: needs a C compiler
+SKIPPED [1] tests/doors/test_restore.py:86: needs a C compiler
+SKIPPED [2] tests/doors/test_states.py:133: needs a C compiler
+SKIPPED [1] tests/doors/test_states.py:148: needs a C compiler
+SKIPPED [1] tests/doors/test_states.py:166: needs a C compiler
+SKIPPED [1] tests/doors/test_states.py:176: needs a C compiler
+SKIPPED [1] tests/doors/test_surviving_copies.py:95: needs a C compiler
+SKIPPED [3] tests/lab/test_l4.py:62: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:79: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:100: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:116: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:138: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:150: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:170: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:200: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:226: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:241: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:261: needs a C compiler
+SKIPPED [2] tests/lab/test_l4.py:288: needs a C compiler
+SKIPPED [1] tests/lab/test_l4.py:296: needs a C compiler
+SKIPPED [1] tests/m5/test_fast.py:49: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:58: no C compiler
+SKIPPED [3] tests/m5/test_fast.py:68: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:95: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:112: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:122: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:139: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:152: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:163: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:186: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:194: no C compiler
+SKIPPED [1] tests/m5/test_fast.py:211: no C compiler
+SKIPPED [4] tests/m6/test_annealing.py:49: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:59: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:75: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:84: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:98: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:113: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:130: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:138: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:162: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:187: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:208: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:221: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:229: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:237: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:247: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:254: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:264: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:275: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:290: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:304: no C compiler
+SKIPPED [1] tests/m6/test_annealing.py:316: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:49: no C compiler
+SKIPPED [4] tests/m7/test_obstacles.py:67: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:84: no C compiler
+SKIPPED [3] tests/m7/test_obstacles.py:97: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:118: no C compiler
+SKIPPED [4] tests/m7/test_obstacles.py:142: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:155: no C compiler
+SKIPPED [2] tests/m7/test_obstacles.py:189: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:201: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:220: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:243: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:258: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:277: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:299: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:311: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:319: no C compiler
+SKIPPED [1] tests/m7/test_obstacles.py:330: no C compiler
+SKIPPED [1] tests/m7/test_surviving_mutants.py:16: needs a C compiler
+414 passed, 103 skipped in 296.22s (0:04:56)

@@ -33,7 +33,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | --- | --- | --- | --- | --- | --- |
 | `src/energy/matching_rules.py:56` | kinds of bad edges and their weights | E = e_s n_s + e_d n_d + e_m n_m | Tang and Jaric 1990 Eqs. 2.1, 2.2 | the four-level model has e_s = 1 only | - |
 | `src/sampler/fast/kernel.c:70` | single-arrow edge is bad when the two tiles show an acute and an obtuse corner | corner of 3 or 4 x 36 degrees = obtuse | de Bruijn 1981, lemma before Theorem 5.1; Tang and Jaric 1990 Sec. III A | same rule in kernel_open.c and in checks.single_arrow_violations (2.5 separates 2 from 3) | yes |
-| `src/sampler/fast/__init__.py:41` | largest energy change of a flip in the tables | 12 | edges of a hexagon: 6 outline + 6 inner (3 before, 3 after) | 12 edges in the energy of a hexagon and its outline: abs(dE) <= 12; 25 = 2 x 12 + 1; Python and C agree | yes |
+| `src/sampler/fast/__init__.py:47` | largest energy change of a flip in the tables | 12 | edges of a hexagon: 6 outline + 6 inner (3 before, 3 after) | 12 edges in the energy of a hexagon and its outline: abs(dE) <= 12; 25 = 2 x 12 + 1; Python and C agree | yes |
 | `scripts/m3/exit_test.py:355` | energy of the reference in the February engine | 705.18727857 | M0 baseline record (docs/m0) | found in docs/ | yes |
 
 ## Perpendicular space, spectrum, order
@@ -56,7 +56,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | Line | What | As coded | Source named | Independent value, other places | Agrees |
 | --- | --- | --- | --- | --- | --- |
 | `src/sampler/metropolis.py:57` | Metropolis acceptance | min(1, exp(-beta dE)) | Tang and Jaric 1990 Eq. 6.1; Newman and Barkema Eq. 3.7 | one time unit (sweep) = N attempts, N vertices (their p. 4538) | - |
-| `src/sampler/fast/__init__.py:127` | heat-bath acceptance | 1/(1 + exp(beta dE)) | this project (M6 part 7); two-state heat bath, Newman and Barkema Sec. 4.2 | obeys detailed balance: a(d)/a(-d) = exp(-beta d) | - |
+| `src/sampler/fast/__init__.py:189` | heat-bath acceptance | 1/(1 + exp(beta dE)) | this project (M6 part 7); two-state heat bath, Newman and Barkema Sec. 4.2 | obeys detailed balance: a(d)/a(-d) = exp(-beta d) | - |
 | `src/sampler/rejection_free.py:110` | waiting time of the rejection-free form | 1 + floor(ln u / ln(1 - q)) | Bortz, Kalos, Lebowitz 1975 Eq. 5, App. B; Newman and Barkema Sec. 2.4 | same formula in kernel_open.c | yes |
 | `src/sampler/variants.py:70` | cure of the old selection rule | min(1, F_old/F_new exp(-beta dE)) | Newman and Barkema Eq. 2.17; Hastings 1970 |  | - |
 | `src/sampler/fast/kernel.c:43` | increment of splitmix64 | 0x9e3779b97f4a7c15 | Blackman and Vigna 2018 (reference code); Steele, Lea, Flood 2014 | 2^64 / tau made odd = 0x9e3779b97f4a7c15; the same in both kernels | yes |
