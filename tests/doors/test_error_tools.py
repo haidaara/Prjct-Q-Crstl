@@ -1,6 +1,7 @@
 """Door fixes 6 and 7: the error and survival tools refuse input that has no answer."""
 
 import math
+import threading
 
 import pytest
 
@@ -51,17 +52,21 @@ TOOLS = {
 @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])
 @pytest.mark.parametrize("name", list(TOOLS))
 def test_no_tool_takes_nan_or_infinity(name, bad):
-    if name in ("kaplan_meier", "quantile_time") and bad != bad:
-        # without the refusal the scan of the times never ends: make that a failure, not a hang
-        import signal
-        signal.signal(signal.SIGALRM, lambda *_: pytest.fail("hangs on NaN"))
-        signal.alarm(3)
-    try:
-        with pytest.raises(ValueError):
+    # in a thread: without the refusal the scan of the times never ends on NaN, and that must be
+    # a failure, not a hang (Windows has no SIGALRM)
+    raised = []
+
+    def call():
+        try:
             TOOLS[name](bad)
-    finally:
-        if name in ("kaplan_meier", "quantile_time") and bad != bad:
-            signal.alarm(0)
+        except Exception as error:  # noqa: BLE001 - the kind of error is the result
+            raised.append(error)
+
+    worker = threading.Thread(target=call, daemon=True)
+    worker.start()
+    worker.join(30)
+    assert not worker.is_alive(), "hangs"
+    assert raised and isinstance(raised[0], ValueError), raised
 
 
 def test_combine_runs_needs_positive_errors():

@@ -1,0 +1,55 @@
+# The lab and the compiled samplers on Windows, with each compiler the build accepts
+# (src/sampler/fast/__init__.py). The folder name has spaces on purpose.
+name: Windows
+on:
+  push:
+    paths: ["src/**", "lab-studio/**", "tests/**", "requirements.txt", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [ziglang, gcc]
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: lab folder with spaces
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lab folder with spaces
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          python -m pip install -q -r requirements.txt pytest-xdist
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install chromium
+      - name: Keep one compiler
+        run: |
+          if ("${{ matrix.compiler }}" -eq "gcc") { python -m pip uninstall -q -y ziglang; gcc --version }
+          else {
+            $dirs = $env:PATH -split ";" | Where-Object { $_ -and -not ((Test-Path "$_\gcc.exe") -or (Test-Path "$_\cc.exe")) }
+            "PATH=$($dirs -join ';')" | Out-File -Append $env:GITHUB_ENV
+          }
+      - name: State hashes after fixed work (compare with Linux)
+        run: |
+          python -c "import src.sampler.fast as f; print([c[:3] for c in f._windows_commands()]); print(f.build_library(f.SOURCE, 'kernel'))"
+          Copy-Item gates/g08_child.py g08_child_here.py
+          python g08_child_here.py
+          Remove-Item g08_child_here.py
+          Get-ChildItem src/sampler/fast/_build
+      - name: Unit tests
+        run: python -m pytest -q -p no:cacheprovider -n 4 -rs
+      - name: Annealing console, page and engine (check-l4)
+        if: always()
+        run: node lab-studio/tools/check-l4.cjs

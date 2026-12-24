@@ -1,4 +1,7 @@
-"""Tests of the lab engine (src/lab/session.py), stage L1 of the lab studio."""
+"""Tests of the lab engine (src/lab/session.py), stages L1 and L3 of the lab studio.
+
+Since L3 the Monte Carlo decisions are the M4 sampler's and an event stores no sentence (the
+page writes it from the numbers, template qlab-why/1); the L1 checks below still hold."""
 
 import json
 import math
@@ -40,7 +43,7 @@ def test_local_energy_change_equals_full_recount(name, temperature):
     lab = LabSession(st, name, seed=3, temperature=temperature)
     assert lab.energy == pilot_rule(st)
     for ev in lab.trials_batch(3000):
-        if ev["changed"] or ev["outcome"] == "rejected":
+        if ev["changed"] or ev.get("outcome") == "rejected":
             census = violation_census(st)
             assert set(census["single"]) == lab.mismatches
             assert lab.energy == len(census["single"]) == pilot_rule(st)
@@ -98,7 +101,7 @@ def test_click_flips_by_hand_and_inverse_restores():
     assert back["dE"] == -ev["dE"] and checksum(st) == start and lab.energy == 2
     stuck = next(v for v in st.slot_vert if len(st.vert_tiles[v]) != 3)
     ev = lab.click(stuck)
-    assert ev["outcome"] == "no-hexagon" and "tiles meet" in ev["why"]
+    assert ev["outcome"] == "no-hexagon" and "why" not in ev and ev["n_tiles"] != 3
 
 
 def test_snapshot_rebuilds_the_same_state_and_statuses():
@@ -123,7 +126,7 @@ def test_saved_run_replays_and_a_changed_record_is_caught():
     final = replay_run(run)
     assert checksum(final) == checksum(st)
     replay_run(run, check_random=False)
-    k = next(i for i, ev in enumerate(run["events"]) if ev["outcome"] == "rejected")
+    k = next(i for i, ev in enumerate(run["events"]) if ev.get("outcome") == "rejected")
     run["events"][k]["draw"] = 0.0
     with pytest.raises(AssertionError):
         replay_run(run)
@@ -167,7 +170,7 @@ def test_undo_and_redo_moves_replay_and_restore():
     ub = lab.click(tuple(b["new_vertex"]), "undo")
     ua = lab.click(tuple(a["new_vertex"]), "undo")
     assert ub["outcome"] == ua["outcome"] == "undone" and checksum(st) == start
-    assert ua["why"].startswith("Undo:") and lab.energy == 2
+    assert ua["kind"] == "undo" and lab.energy == 2
     ra = lab.click(tuple(ua["new_vertex"]), "redo")
     assert ra["outcome"] == "redone" and ra["new_vertex"] == a["new_vertex"]
     with pytest.raises(ValueError):

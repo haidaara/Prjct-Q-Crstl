@@ -22,10 +22,14 @@ ROOT = LAB.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.lab import console as anneal_console  # noqa: E402
+from src.lab.histogram import StateHistogram  # noqa: E402
 from src.lab.session import LabSession, dumps, open_source, sources  # noqa: E402
 from src.lattice.json_io import provenance  # noqa: E402
 
 MAX_BATCH = 20000
+MAX_MOVIE = 400000
+HISTOGRAM_SOURCES = ("cell-11", "cell-29")    # small enough to list every state exactly (M4)
 
 
 class Lab:
@@ -35,15 +39,128 @@ class Lab:
         self.lock = threading.Lock()
         self.session = None
         self.source = None
+        self.listings = {}          # source name -> exact listing (M4), or "computing"
 
     def open(self, name, seed=1, temperature=1.0):
         state = open_source(name, ROOT)
         self.session = LabSession(state, name=name, seed=seed, temperature=temperature)
         self.source = name
+        self.attach_histogram()
         return self.session.snapshot()
+
+    def attach_histogram(self):
+        """Give the session its histogram when the exact list of states is ready; start the
+        listing in the background the first time (29-tile cell: about 20 s)."""
+        name, session = self.source, self.session
+        if name not in HISTOGRAM_SOURCES or session.histogram is not None:
+            return
+        listing = self.listings.get(name)
+        if listing is None:
+            self.listings[name] = "computing"
+            start = open_source(name, ROOT)
+
+            def work():
+                from src.sampler.exact import list_states
+                result = list_states(start, session.model)
+                with self.lock:
+                    self.listings[name] = result
+                    if self.source == name:
+                        self.attach_histogram()
+            threading.Thread(target=work, daemon=True).start()
+            return
+        if listing == "computing":
+            return
+        session.histogram = StateHistogram(listing)
+        session.histogram.restart(session, "opened" if not session.trials else "the exact list became ready")
+
+    def histogram(self):
+        name, session = self.source, self.session
+        if name not in HISTOGRAM_SOURCES:
+            return {"available": False, "why": "The exact list of states exists only for the 11- and 29-tile cells."}
+        if session.histogram is None:
+            return {"available": False, "why": "Listing every state of the cell exactly (M4), about 20 s…",
+                    "computing": True}
+        report = session.histogram.report(session.temperature)
+        report["available"] = True
+        report["n_events"] = len(session.events)
+        return report
 
 
 LAB_STATE = Lab()
+
+
+class Console:
+    """The annealing console of stage L4: up to two runs, A and B (src/lab/console.py)."""
+
+    def __init__(self):
+        self.runs = {}
+
+    def run(self, label):
+        if label not in ("A", "B"):
+            raise ValueError("A run is called A or B.")
+        if label not in self.runs:
+            raise ValueError(f"Run {label} has not been started.")
+        return self.runs[label]
+
+    def new(self, data):
+        label = data.get("label", "A")
+        if label not in ("A", "B"):
+            raise ValueError("A run is called A or B.")
+        run = anneal_console.AnnealRun(
+            cell=int(data.get("cell", 199)), seed=int(data.get("seed", 1)), start=data.get("start", "ideal"),
+            hot_sweeps=int(data.get("hot_sweeps", 0)), rule=data.get("rule", "metropolis"),
+            read_every=int(data.get("read_every", 1)), stages=data.get("stages", []), label=label)
+        self.runs[label] = run
+        return {"info": run.info(), "status": run.status(), "frame": run.frame(), "readings": list(run.readings)}
+
+    def answer(self, run, new_readings, frame=True):
+        out = {"status": run.status(), "readings": new_readings}
+        if frame:
+            out["frame"] = run.frame()
+        return out
+
+    def handle(self, path, data):
+        if path == "/api/anneal/new":
+            return self.new(data)
+        if path == "/api/anneal/preset":
+            return anneal_console.preset(data.pop("kind"), **data)
+        if path == "/api/anneal/compare":
+            return anneal_console.compare(self.run("A"), self.run("B"))
+        if path == "/api/anneal/replay":
+            result = anneal_console.replay(data["record"])
+            return {"ok": result["ok"], "differences": result["differences"],
+                    "final": result["run"].record()["final"]}
+        run = self.run(data.get("label", "A"))
+        if path == "/api/anneal/advance":
+            sweeps = max(0, min(1_000_000, int(data.get("sweeps", 1))))
+            if sweeps * run.n > 50_000_000:
+                raise ValueError("At most 50 million attempts per request.")
+            return self.answer(run, run.advance(sweeps), bool(data.get("frame", True)))
+        if path == "/api/anneal/plan":
+            run.set_plan(data["stages"])
+            return self.answer(run, [], False)
+        if path == "/api/anneal/zone":
+            slots, how = run.zone_slots(data["how"])
+            return {"slots": slots, "how": how}
+        if path == "/api/anneal/brush":
+            zone, slots = run.brush(data["how"], data["hot_beta"], int(data["sweeps"]), data.get("rest_beta"))
+            out = self.answer(run, [], True)
+            out["zone"], out["slots"] = zone, slots
+            return out
+        if path == "/api/anneal/peaks":
+            return anneal_console.peaks(run)
+        if path == "/api/anneal/phase":
+            return anneal_console.spot_phase(run, [int(x) for x in data["m"]], float(data.get("radius", 2.5)))
+        if path == "/api/anneal/frame":
+            return self.answer(run, [], True)
+        if path == "/api/anneal/record":
+            return run.record(provenance(seeds=[run.config["seed"]],
+                                         model="four-level, M6 runner on the compiled M5 sampler (lab L4)",
+                                         note="saved from the lab's annealing console"))
+        raise KeyError(path)
+
+
+CONSOLE = Console()
 
 
 def measures(session):
@@ -91,18 +208,30 @@ class Handler(SimpleHTTPRequestHandler):
                 if self.path == "/api/run":
                     keyframes = 24 if lab.session.state.n_vertices <= 1500 else 8
                     return self._json(lab.session.run_record(provenance(
-                        seeds=[lab.session.seed], model="four-level, lab teaching sampler",
+                        seeds=[lab.session.seed], model="four-level, M4 Metropolis sampler (lab L3)",
                         note="saved from the lab studio"), keyframes=keyframes))
                 if self.path == "/api/panels":
                     return self._json(lab.session.panel())
                 if self.path == "/api/measures":
                     return self._json(measures(lab.session))
+                if self.path == "/api/histogram":
+                    return self._json(lab.histogram())
             except Exception as error:  # report to the page, keep serving
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
         self._json({"error": "unknown request"}, 404)
 
     def do_POST(self):
         lab = LAB_STATE
+        if self.path.startswith("/api/anneal/"):
+            with lab.lock:
+                try:
+                    return self._json(CONSOLE.handle(self.path, self._body()))
+                except KeyError as error:
+                    return self._json({"error": f"unknown request or missing field {error}"}, 400)
+                except (ValueError, TypeError) as error:
+                    return self._json({"error": f"{type(error).__name__}: {error}"}, 400)
+                except Exception as error:
+                    return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
         with lab.lock:
             try:
                 data = self._body()
@@ -120,8 +249,17 @@ class Handler(SimpleHTTPRequestHandler):
                     temperature = data.get("temperature")
                     until = data.get("until_flips")
                     evs = s.trials_batch(count, None if temperature is None else float(temperature),
-                                         None if until is None else int(until))
+                                         None if until is None else int(until), bool(data.get("detail", True)))
                     return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
+                if self.path == "/api/movie":
+                    attempts = max(1, min(MAX_MOVIE, int(data.get("attempts", 1000))))
+                    temperature = data.get("temperature")
+                    evs = s.movie(attempts, None if temperature is None else float(temperature))
+                    return self._json(_with_panel({"events": evs, "checksum": _checksum(s)}, s, data))
+                if self.path == "/api/histogram":
+                    if s.histogram is not None and data.get("action") == "restart":
+                        s.histogram.restart(s, "restarted by hand")
+                    return self._json(lab.histogram())
             except (KeyError, ValueError, TypeError) as error:
                 return self._json({"error": f"{type(error).__name__}: {error}"}, 400)
             except Exception as error:

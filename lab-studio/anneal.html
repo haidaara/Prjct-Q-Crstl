@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qcrystal Lab · L4 Annealing console</title>
+<link rel="stylesheet" href="app/lab.css">
+<link rel="stylesheet" href="app/l4.css">
+</head>
+<body class="console">
+<header class="top">
+  <div class="brand"><h1>Qcrystal Lab</h1><span class="stage-tag">L4 · Annealing console (M6 runner)</span></div>
+  <div class="source">
+    <span id="mode-badge" class="badge">Starting…</span>
+    <a class="nav" href="index.html">← Monte Carlo microscope (L3)</a>
+    <label class="file-button">Load run <input id="load-run" type="file" accept=".json,application/json"></label>
+    <button id="save-run" title="Save the selected run (A or B) as a file">Save run</button>
+    <button id="check-replay" title="Ask the engine to make the selected run again from its record and compare every reading">Check replay</button>
+  </div>
+</header>
+
+<main class="anneal">
+  <aside class="setup">
+    <section class="card">
+      <h2>Run <span class="tabs"><button id="tab-A" class="tab on" data-run="A">A</button><button id="tab-B" class="tab" data-run="B">B</button></span></h2>
+      <div class="grid2">
+        <label>Cell <select id="cell"><option value="11">11 tiles</option><option value="29">29 tiles</option><option value="76">76 tiles</option><option value="199" selected>199 tiles</option><option value="521">521 tiles</option><option value="1364">1,364 tiles</option></select></label>
+        <label>Seed <input id="seed" type="number" min="0" step="1" value="1"></label>
+        <label>Start <select id="start"><option value="ideal">ideal tiling</option><option value="half-turn">its half-turn image</option><option value="hot">hot (random)</option></select></label>
+        <label id="hot-wrap" hidden>Hot sweeps <input id="hot-sweeps" type="number" min="0" step="1" value="20"></label>
+        <label>Rule <select id="rule"><option value="metropolis">Metropolis</option><option value="heat_bath">heat bath</option></select></label>
+        <label>Read every <input id="read-every" type="number" min="1" step="1" value="1"> sweeps</label>
+      </div>
+      <div class="buttons"><button id="new-run" class="primary">Start run A</button><button id="copy-run" title="Give the other run the same cell, seed, start, rule and plan">Copy to B</button></div>
+      <p class="small" id="run-note">A run starts with the plan below. Every move is made by M6's runner on the compiled sampler of M5.</p>
+    </section>
+
+    <section class="card">
+      <h2>Plan <small>(stages run in order; one sweep = N attempts)</small></h2>
+      <div class="preset">
+        <select id="preset-kind">
+          <option value="linear_beta">β rises linearly</option>
+          <option value="linear_temperature">T falls linearly</option>
+          <option value="geometric_temperature">T falls geometrically</option>
+          <option value="hold">hold one temperature</option>
+          <option value="quench">quench (T = 0)</option>
+          <option value="tang_jaric">Tang–Jarić temperatures, cooling</option>
+          <option value="tang_jaric_heating">Tang–Jarić temperatures, heating</option>
+        </select>
+        <span id="preset-fields"></span>
+        <button id="preset-add">Add to plan</button>
+      </div>
+      <table class="plan" id="plan"><thead><tr><th>#</th><th>T</th><th>β</th><th>sweeps</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="buttons"><button id="row-add">+ stage</button><button id="plan-clear">Clear</button><button id="plan-apply" title="Replace what is left of the running plan by this table, from the next sweep on">Use this plan now</button></div>
+      <canvas id="plan-plot" aria-label="The plan: temperature against sweeps"></canvas>
+      <p class="small" id="plan-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Damage brush</h2>
+      <div class="grid2">
+        <label>Shape <select id="brush-mode"><option value="disc">disc (M6: share of vertices)</option><option value="paint">paint strokes</option></select></label>
+        <label id="fraction-wrap">Share <input id="brush-fraction" type="number" min="0.01" max="1" step="0.05" value="0.3"></label>
+        <label id="radius-wrap" hidden>Radius <input id="brush-radius" type="number" min="0.5" max="20" step="0.5" value="2.5"></label>
+        <label>Hot T <input id="brush-T" type="number" min="0" step="0.5" value="1000"></label>
+        <label>Sweeps <input id="brush-sweeps" type="number" min="1" step="1" value="20"></label>
+        <label>Rest at T <input id="brush-rest" type="number" min="0" step="0.05" placeholder="running T"></label>
+      </div>
+      <div class="buttons"><button id="brush-on" aria-pressed="false">Brush: off</button><button id="brush-apply" disabled>Heat this zone</button><button id="brush-clear" disabled>Clear zone</button></div>
+      <p class="small" id="brush-note">Turn the brush on, then click (disc) or draw (paint) on run A's or B's tiling. The zone shows ringed; "Heat this zone" puts a damage stage before the rest of that run's plan. T = 1000 or more stands for infinite temperature (β = 0).</p>
+    </section>
+  </aside>
+
+  <section class="views">
+    <div class="run-controls card">
+      <button id="play" class="primary">Play</button>
+      <button id="step">+1 sweep</button>
+      <button id="to-end">Run to the end</button>
+      <label>Speed <select id="speed"><option value="1">1 sweep/s</option><option value="10" selected>10 sweeps/s</option><option value="100">100 sweeps/s</option><option value="1000">1,000 sweeps/s</option><option value="max">as fast as the engine</option></select></label>
+      <label>Colour <select id="layer"><option value="type">tile type</option><option value="phason">phason field |h̃ − ⟨h̃⟩|</option><option value="diff">A vs B: tiles that differ</option><option value="phase">phase of the chosen spot</option></select></label>
+      <label class="check"><input id="show-perp" type="checkbox" checked> perpendicular space</label>
+      <span id="frame-time" class="small"></span>
+    </div>
+    <div class="pair">
+      <div class="run-view" id="view-A">
+        <div class="run-head"><b>A</b> <span class="run-stat" id="stat-A">not started</span></div>
+        <div class="map-wrap"><canvas class="map" id="map-A" aria-label="Run A tiling"></canvas><canvas class="perp" id="perp-A" aria-label="Run A in perpendicular space"></canvas></div>
+        <label class="kf small" id="kf-wrap-A" hidden>Saved run: tiling at the end of stage <input type="range" id="kf-A" min="0" max="0" value="0"> <span id="kf-label-A"></span></label>
+      </div>
+      <div class="run-view" id="view-B">
+        <div class="run-head"><b>B</b> <span class="run-stat" id="stat-B">not started</span></div>
+        <div class="map-wrap"><canvas class="map" id="map-B" aria-label="Run B tiling"></canvas><canvas class="perp" id="perp-B" aria-label="Run B in perpendicular space"></canvas></div>
+        <label class="kf small" id="kf-wrap-B" hidden>Saved run: tiling at the end of stage <input type="range" id="kf-B" min="0" max="0" value="0"> <span id="kf-label-B"></span></label>
+      </div>
+    </div>
+    <div class="legend4" id="legend4"></div>
+    <div class="curves">
+      <div class="card"><div class="curve-head"><span>Energy per tile against temperature: ● after cooling ▲ after heating ■ first stage (colour = run) · small dots: every reading · big marks: mean of each stage's second half · dashed: Tang–Jarić fit (infinite size, equilibrium) · stages at T = ∞ (β = 0) and damage stages are not drawn</span></div><canvas id="eT" aria-label="Energy per tile against temperature, building up during the run"></canvas></div>
+      <div class="card"><div class="curve-head"><span>Against sweeps: <select id="series"><option value="energy">energy per tile</option><option value="T">temperature</option><option value="W2">width W²</option><option value="outside">share of vertices outside their window</option><option value="mean_index">mean vertex index (odd under the half turn)</option><option value="acc">acceptance per attempt</option></select></span><span id="passage-note"></span></div><canvas id="ts" aria-label="Chosen measure against sweeps for runs A and B"></canvas></div>
+    </div>
+    <div class="curves">
+      <div class="card"><div class="curve-head"><span>Diffraction peaks: I/I₀ against |Q⊥|² (log scale; I₀ = the peak of vertices filling their windows evenly, M2) · click a peak to map its phase</span><button id="peaks-now">Measure now</button></div><canvas id="peaks" aria-label="Peak height over ideal height against perpendicular wave vector squared, runs A and B"></canvas><p class="small" id="peaks-note">Measured by the engine (M2's structure factor) when you press the button or a run pauses.</p></div>
+      <div class="card"><div class="curve-head"><span>Phase of the chosen spot (geometric phase analysis): tile colour = local phase, faded where the local amplitude is weak</span><label class="small">radius <input id="phase-radius" type="number" min="0.5" max="12" step="0.5" value="2.5"></label></div><p class="small" id="phase-note">No spot chosen. Click a point on the peak plot; the colour layer switches to "phase of the chosen spot".</p><canvas id="phase-wheel" aria-label="Colour wheel of the phase"></canvas></div>
+    </div>
+    <p class="small about">Every number on this page comes from the engine: M6's runner (<code>src/annealing/runner.anneal</code>) on M5's compiled sampler, read at attempt numbers fixed when the run starts. The page only draws. A saved run is a script: the engine makes it again from the file and compares every reading (button "Check replay"). Healing time: attempts from the end of the last damage (or from the start) to the first flip that brings the energy to 2, the lowest energy of a periodic cell (M5, M6).</p>
+  </section>
+</main>
+<script src="app/geometry.js"></script>
+<script src="app/l4.js"></script>
+</body>
+</html>
