@@ -574,3 +574,14 @@ Per gate:
   deviations over all starts of the four conditions together (about 70), Student's law,
   p > 0.001. Prediction: zero (a start that truly sat high would sit high again). A failure
   is a finding for the gates thread to class.
+- F1bx, outcome (script 1928a40 before the run, log F1bx.log), weighed at 02:45 UTC: PASSED 1 of
+  1. Correlation of the deviations of W2 between the first run and the new run over 71
+  starts: +0.223 with error 0.122, p 0.068 on 66 degrees of freedom. Per condition +0.34,
+  +0.16, +0.32, +0.10 (all positive, none resolved). The new run alone shows no spread
+  between starts (chi-square law p 0.71 to 0.98). Reading: a dependence of W2 on the start
+  is not shown; if there is one, its size is at most 0.6 of the error of one start (3e-5 to
+  1.8e-4 in W2), which no quoted number resolves. The energy shows nothing (F test, Fisher
+  0.49). Closed, record only.
+- G39 for M6 (runner, 24 December): the dry run repeats the committed dry log digit for
+  digit, 240 of 240 lines (38 of 41 lines pass in both; the three misses ask for lower 95%
+  bounds that the dry run's 20 to 40 runs cannot reach; the production log has 41 of 41).
