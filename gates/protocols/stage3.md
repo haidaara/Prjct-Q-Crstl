@@ -189,3 +189,21 @@ they exist: line B's comparison on 521 tiles with the planted generators of peri
 2^12 against the shipped one. Prediction: the means agree (E, c, W2, mean index), for the
 reason given in (i) and (ii); the correlation time of the energy is reported beside them and
 not predicted.
+
+### Correction, 24 December 2026, 02:51 UTC: my prediction for line B failed
+
+The record fixed above has come (gates/records/G26_power_B.txt, 521 tiles, 16 chains, planted
+generator against the shipped one), and the means do NOT all agree. Period 2^16: specific
+heat 0.12876(65) against 0.13322(49) at beta 3 (z -5.5, p 7e-6) and z -3.1 at beta 2; energy,
+W2 and mean index within 1.9 errors; tau_E 6.75(10) against 7.78(13) sweeps at beta 2
+(z -6.4). Period 2^12: energy z +7.2 and +8.1, c z +9.5 and -10.7, W2 z +4.0 and +6.9.
+So points (i) and (ii) of my reading above hold for the 29-tile test only and are withdrawn
+as a general statement: on 521 tiles a generator of period 2^16 does distort the law, and it
+shows first in the specific heat. (Both planted streams use one formula; whether that or the
+period itself does it is not examined.) What follows for the gate: line A has little power
+(periods up to 2^8 or 2^10), but line B has real power: it sees the period-2^16 generator at
+p 7e-6 against its limit of 0.001, and it passed 8 of 8 for the shipped generator against
+PCG. The verdict stays: FAILED as written on line P, class S3, closed; the statement "no
+sign that a result depends on the generator" now rests on line B with a measured power, and
+on line A for gross faults only.
+
