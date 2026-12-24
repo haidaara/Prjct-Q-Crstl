@@ -1,0 +1,633 @@
+{
+ "gate": "G29",
+ "title": "Fluctuation equals response on 521 and 1,364 tiles",
+ "commit": "3ef45b308d2e963960a8aaaf735ebcd57414b009",
+ "passed": true,
+ "lines_passed": 11,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A 521 tiles, beta 1.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.16358 +- 0.00073, from the slope 0.16444 +- 0.00149 (three-point 0.16427); z -0.52, p 0.607 on 39; at least 16 of 16 chains trusted"
+  },
+  {
+   "name": "A 521 tiles, beta 1.5",
+   "passed": true,
+   "detail": "c from fluctuations 0.24376 +- 0.00100, from the slope 0.24795 +- 0.00294 (three-point 0.24676); z -1.35, p 0.186 on 36; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 521 tiles, beta 2.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.25951 +- 0.00108, from the slope 0.25906 +- 0.00474 (three-point 0.25948); z +0.09, p 0.927 on 34; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 521 tiles, beta 2.5",
+   "passed": true,
+   "detail": "c from fluctuations 0.20779 +- 0.00082, from the slope 0.20746 +- 0.00397 (three-point 0.20818); z +0.08, p 0.936 on 33; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 521 tiles, beta 3.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.13205 +- 0.00068, from the slope 0.14031 +- 0.00431 (three-point 0.13834); z -1.89, p 0.0671 on 32; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 1364 tiles, beta 1.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.16330 +- 0.00065, from the slope 0.16291 +- 0.00065 (three-point 0.16293); z +0.42, p 0.674 on 41; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 1364 tiles, beta 1.5",
+   "passed": true,
+   "detail": "c from fluctuations 0.24346 +- 0.00095, from the slope 0.24354 +- 0.00166 (three-point 0.24362); z -0.04, p 0.965 on 43; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 1364 tiles, beta 2.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.26393 +- 0.00116, from the slope 0.26560 +- 0.00225 (three-point 0.26533); z -0.66, p 0.513 on 43; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 1364 tiles, beta 2.5",
+   "passed": true,
+   "detail": "c from fluctuations 0.22397 +- 0.00105, from the slope 0.22124 +- 0.00258 (three-point 0.22222); z +0.98, p 0.334 on 40; at least 15 of 16 chains trusted"
+  },
+  {
+   "name": "A 1364 tiles, beta 3.0",
+   "passed": true,
+   "detail": "c from fluctuations 0.15488 +- 0.00075, from the slope 0.15253 +- 0.00305 (three-point 0.15305); z +0.75, p 0.461 on 30; at least 16 of 16 chains trusted"
+  },
+  {
+   "name": "B all z^2 together",
+   "passed": true,
+   "detail": "chi2 7.8 on 10, p 0.497 (resampled chains; chi-square law 0.646)"
+  }
+ ],
+ "findings": [],
+ "seconds": 3325.2,
+ "rows": [
+  {
+   "tiles": 521,
+   "beta": 1.0,
+   "chains": 16,
+   "fluctuation": [
+    0.16358144915003558,
+    0.0007279934751265929
+   ],
+   "response": [
+    0.16443993921944972,
+    0.0014868298278499824
+   ],
+   "three_point": [
+    0.16427015355086372,
+    0.0011079402104160572
+   ],
+   "z": -0.5185725006883269,
+   "p": 0.6070173616367944,
+   "trusted": 16
+  },
+  {
+   "tiles": 521,
+   "beta": 1.5,
+   "chains": 16,
+   "fluctuation": [
+    0.2437606741929808,
+    0.0010002987988361844
+   ],
+   "response": [
+    0.24794562739923243,
+    0.002936658457864167
+   ],
+   "three_point": [
+    0.24675989683301358,
+    0.0021880018967927076
+   ],
+   "z": -1.3489633515858124,
+   "p": 0.18566003456044575,
+   "trusted": 15
+  },
+  {
+   "tiles": 521,
+   "beta": 2.0,
+   "chains": 16,
+   "fluctuation": [
+    0.2595108590271821,
+    0.0010804415163515348
+   ],
+   "response": [
+    0.2590593410108767,
+    0.0047423172496290555
+   ],
+   "three_point": [
+    0.2594836852207294,
+    0.0035356918008049103
+   ],
+   "z": 0.09283161828060371,
+   "p": 0.9265861359607471,
+   "trusted": 15
+  },
+  {
+   "tiles": 521,
+   "beta": 2.5,
+   "chains": 16,
+   "fluctuation": [
+    0.20778820102929169,
+    0.0008196212251521686
+   ],
+   "response": [
+    0.2074596129238639,
+    0.003969171007622916
+   ],
+   "three_point": [
+    0.20818138195777336,
+    0.002957486113169414
+   ],
+   "z": 0.08107456757436317,
+   "p": 0.9358729783059568,
+   "trusted": 15
+  },
+  {
+   "tiles": 521,
+   "beta": 3.0,
+   "chains": 16,
+   "fluctuation": [
+    0.13204856126107495,
+    0.0006754551772670172
+   ],
+   "response": [
+    0.1403072216890593,
+    0.0043056445682093615
+   ],
+   "three_point": [
+    0.13833829174664103,
+    0.0032007476989358106
+   ],
+   "z": -1.8949252258442537,
+   "p": 0.06710781669333027,
+   "trusted": 15
+  },
+  {
+   "tiles": 1364,
+   "beta": 1.0,
+   "chains": 16,
+   "fluctuation": [
+    0.1633009894521188,
+    0.000646258686682473
+   ],
+   "response": [
+    0.16291209982893454,
+    0.0006522225158584519
+   ],
+   "three_point": [
+    0.1629265945747802,
+    0.00048388332985076015
+   ],
+   "z": 0.4235465076854652,
+   "p": 0.6741205565209766,
+   "trusted": 15
+  },
+  {
+   "tiles": 1364,
+   "beta": 1.5,
+   "chains": 16,
+   "fluctuation": [
+    0.24345539244917613,
+    0.0009484871579850371
+   ],
+   "response": [
+    0.2435389594024931,
+    0.0016555406922276114
+   ],
+   "three_point": [
+    0.2436227089442815,
+    0.0012344219913891538
+   ],
+   "z": -0.0437983206548098,
+   "p": 0.9652683066356383,
+   "trusted": 15
+  },
+  {
+   "tiles": 1364,
+   "beta": 2.0,
+   "chains": 16,
+   "fluctuation": [
+    0.2639339486169417,
+    0.0011590388402791412
+   ],
+   "response": [
+    0.26560349462365573,
+    0.0022495422150313935
+   ],
+   "three_point": [
+    0.265333211143695,
+    0.0016713589326357162
+   ],
+   "z": -0.6597495932116659,
+   "p": 0.512893970305523,
+   "trusted": 15
+  },
+  {
+   "tiles": 1364,
+   "beta": 2.5,
+   "chains": 16,
+   "fluctuation": [
+    0.22396686401142307,
+    0.0010521535690476687
+   ],
+   "response": [
+    0.2212386592741932,
+    0.002582128584281514
+   ],
+   "three_point": [
+    0.22222152217741908,
+    0.0019221920452012647
+   ],
+   "z": 0.9784600412000232,
+   "p": 0.3337638092323675,
+   "trusted": 15
+  },
+  {
+   "tiles": 1364,
+   "beta": 3.0,
+   "chains": 16,
+   "fluctuation": [
+    0.15487925645622114,
+    0.0007481844960845886
+   ],
+   "response": [
+    0.15253468658357777,
+    0.0030480789730010934
+   ],
+   "three_point": [
+    0.15304783724340176,
+    0.0022743285474536583
+   ],
+   "z": 0.7470206362542905,
+   "p": 0.46091806773461835,
+   "trusted": 16
+  }
+ ],
+ "repeats": [],
+ "groups": [
+  {
+   "name": "521 tiles, beta 1.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.0, step -1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.0, step 2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5, step -1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5, step 1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5, step 2: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 1.5: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0, step -1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0, step 2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5, step -1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5, step 0: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5, step 2: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 2.5: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0, step -1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0, step 2: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "521 tiles, beta 3.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0, step -1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0, step 2: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5, step -1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5, step 0: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5, step 1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5, step 2: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 1.5: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0, step -1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0, step 2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5, step -1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5, step 0: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5, step 1: energy",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5, step 2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 2.5: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0, step -2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0, step -1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0, step 0: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0, step 1: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0, step 2: energy",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "1364 tiles, beta 3.0: specific heat",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  }
+ ]
+}

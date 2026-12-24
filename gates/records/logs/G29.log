@@ -1,0 +1,65 @@
+  g29: 1 of 800 jobs, 61 s
+  g29: 5 of 800 jobs, 123 s
+  g29: 9 of 800 jobs, 184 s
+  g29: 13 of 800 jobs, 247 s
+  g29: 17 of 800 jobs, 307 s
+  g29: 22 of 800 jobs, 369 s
+  g29: 26 of 800 jobs, 431 s
+  g29: 30 of 800 jobs, 493 s
+  g29: 34 of 800 jobs, 554 s
+  g29: 39 of 800 jobs, 615 s
+  g29: 44 of 800 jobs, 683 s
+  g29: 49 of 800 jobs, 782 s
+  g29: 53 of 800 jobs, 844 s
+  g29: 57 of 800 jobs, 905 s
+  g29: 62 of 800 jobs, 967 s
+  g29: 67 of 800 jobs, 1027 s
+  g29: 72 of 800 jobs, 1092 s
+  g29: 77 of 800 jobs, 1153 s
+  g29: 83 of 800 jobs, 1216 s
+  g29: 90 of 800 jobs, 1284 s
+  g29: 96 of 800 jobs, 1346 s
+  g29: 102 of 800 jobs, 1407 s
+  g29: 109 of 800 jobs, 1470 s
+  g29: 114 of 800 jobs, 1535 s
+  g29: 121 of 800 jobs, 1599 s
+  g29: 126 of 800 jobs, 1661 s
+  g29: 132 of 800 jobs, 1725 s
+  g29: 138 of 800 jobs, 1793 s
+  g29: 146 of 800 jobs, 1856 s
+  g29: 154 of 800 jobs, 1918 s
+  g29: 166 of 800 jobs, 1982 s
+  g29: 179 of 800 jobs, 2042 s
+  g29: 192 of 800 jobs, 2103 s
+  g29: 205 of 800 jobs, 2164 s
+  g29: 221 of 800 jobs, 2232 s
+  g29: 235 of 800 jobs, 2292 s
+  g29: 248 of 800 jobs, 2353 s
+  g29: 267 of 800 jobs, 2415 s
+  g29: 282 of 800 jobs, 2476 s
+  g29: 298 of 800 jobs, 2537 s
+  g29: 314 of 800 jobs, 2600 s
+  g29: 330 of 800 jobs, 2670 s
+  g29: 348 of 800 jobs, 2731 s
+  g29: 367 of 800 jobs, 2794 s
+  g29: 385 of 800 jobs, 2858 s
+  g29: 407 of 800 jobs, 2919 s
+  g29: 446 of 800 jobs, 2979 s
+  g29: 487 of 800 jobs, 3040 s
+  g29: 542 of 800 jobs, 3101 s
+  g29: 608 of 800 jobs, 3161 s
+  g29: 683 of 800 jobs, 3221 s
+  g29: 756 of 800 jobs, 3281 s
+  g29: 800 of 800 jobs, 3314 s
+[pass] A 521 tiles, beta 1.0: c from fluctuations 0.16358 +- 0.00073, from the slope 0.16444 +- 0.00149 (three-point 0.16427); z -0.52, p 0.607 on 39; at least 16 of 16 chains trusted
+[pass] A 521 tiles, beta 1.5: c from fluctuations 0.24376 +- 0.00100, from the slope 0.24795 +- 0.00294 (three-point 0.24676); z -1.35, p 0.186 on 36; at least 15 of 16 chains trusted
+[pass] A 521 tiles, beta 2.0: c from fluctuations 0.25951 +- 0.00108, from the slope 0.25906 +- 0.00474 (three-point 0.25948); z +0.09, p 0.927 on 34; at least 15 of 16 chains trusted
+[pass] A 521 tiles, beta 2.5: c from fluctuations 0.20779 +- 0.00082, from the slope 0.20746 +- 0.00397 (three-point 0.20818); z +0.08, p 0.936 on 33; at least 15 of 16 chains trusted
+[pass] A 521 tiles, beta 3.0: c from fluctuations 0.13205 +- 0.00068, from the slope 0.14031 +- 0.00431 (three-point 0.13834); z -1.89, p 0.0671 on 32; at least 15 of 16 chains trusted
+[pass] A 1364 tiles, beta 1.0: c from fluctuations 0.16330 +- 0.00065, from the slope 0.16291 +- 0.00065 (three-point 0.16293); z +0.42, p 0.674 on 41; at least 15 of 16 chains trusted
+[pass] A 1364 tiles, beta 1.5: c from fluctuations 0.24346 +- 0.00095, from the slope 0.24354 +- 0.00166 (three-point 0.24362); z -0.04, p 0.965 on 43; at least 15 of 16 chains trusted
+[pass] A 1364 tiles, beta 2.0: c from fluctuations 0.26393 +- 0.00116, from the slope 0.26560 +- 0.00225 (three-point 0.26533); z -0.66, p 0.513 on 43; at least 15 of 16 chains trusted
+[pass] A 1364 tiles, beta 2.5: c from fluctuations 0.22397 +- 0.00105, from the slope 0.22124 +- 0.00258 (three-point 0.22222); z +0.98, p 0.334 on 40; at least 15 of 16 chains trusted
+[pass] A 1364 tiles, beta 3.0: c from fluctuations 0.15488 +- 0.00075, from the slope 0.15253 +- 0.00305 (three-point 0.15305); z +0.75, p 0.461 on 30; at least 16 of 16 chains trusted
+[pass] B all z^2 together: chi2 7.8 on 10, p 0.497 (resampled chains; chi-square law 0.646)
+G29 PASSED: 11 of 11 lines, 0 findings, 3325.2 s
