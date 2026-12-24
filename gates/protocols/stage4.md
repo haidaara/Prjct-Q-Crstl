@@ -545,4 +545,15 @@ Per gate:
   the energy on 521 and 1,364 tiles at beta 1 to 3: largest |z| 1.89 (521 tiles, beta 3:
   0.1320(7) against 0.1403(43), p 0.067); all ten together chi-square 7.8 on 10, p 0.50.
   Power, from the errors of the slope side (0.4% to 3% of c): a disagreement of 1.3% (1,364
-  tiles, beta 1) to 10% (521 tiles, beta 3) would be seen at 3.3 errors.
+  tiles, beta 1) to 10% (521 tiles, beta 3) would be seen at 3.3 errors (corrected by the runner: 1.9% to 11% with both errors combined).
+- G37, outcome (031cac7, log G37.log), weighed at 00:49 UTC: PASSED 13 of 13, nothing unjudged.
+  A: 3,000 random splittings end where one call ends. B: share at the lowest energy 0.977 to
+  0.985 for 9 to 129 steps (17 against 129: z 0.18). C: the line e_inf + a / N holds on 521,
+  1,364 and 3,571 tiles at beta 1 (p 0.030) and 2 (p 0.20) and predicts the 9,349-tile cell
+  (z +0.17 and +2.24, p 0.040). D: means equal where read together, six error ratios within
+  15%. E (record): unchanged, see G37 E2. Records of C for M5: one line through all five
+  cells fails at every temperature (chi-square on 3: 36.6, 1,947, 4,030 at beta 1, 2, 3); at
+  beta 3 not even the three large cells follow a / N (269 on 1). Infinite-size energy from
+  the three large cells: 0.160103(36) at beta 1 and 0.049925(30) at beta 2. Entry added to
+  docs/m5/exit-test.md. (Runner's correction to G29: with both errors combined the test
+  sees a disagreement of 1.9% to 11% of c, not 1.3% to 10%.)

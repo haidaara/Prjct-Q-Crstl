@@ -481,3 +481,13 @@ done after a result had been seen:
      straight line in 1/N through the two ends at 0.394, beside this record's 0.3914 and the
      published 0.393(2). Two cells give no error for the limit, so the statement of Section
      3.3 stays: consistent, not a confirmation.
+   - *Infinite-size energy from the large cells only* (gate G37, line C, this record's own
+     chains). A straight line in 1/N through 521, 1,364 and 3,571 tiles is a good fit at
+     beta 1 and 2 and predicts the 9,349-tile cell of the addendum (difference +0.000008(48)
+     and +0.000068(30)). It gives 0.160103(36) at beta 1 and 0.049925(30) at beta 2; the
+     9,349-tile cell alone has 0.159977(37) and 0.049840(16). Beside them: Eq. 6.11 gives
+     0.15999 and 0.04999 (published error 0.0005), and the four-cell line of Section 3.3
+     gave 0.04970 at beta 2. **At beta 2 the value to quote is 0.0499(2):** the large cells
+     sit at the upper end of the range of the two forms given above, next to the published
+     fit. At beta 3 no straight line holds even on the three large cells (chi-square 269 on
+     1); the value there keeps the error from the difference of the two forms.
