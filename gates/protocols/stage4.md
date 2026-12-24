@@ -557,3 +557,20 @@ Per gate:
   the three large cells: 0.160103(36) at beta 1 and 0.049925(30) at beta 2. Entry added to
   docs/m5/exit-test.md. (Runner's correction to G29: with both errors combined the test
   sees a disagreement of 1.9% to 11% of c, not 1.3% to 10%.)
+- F1b, outcome (b20fc9e, log F1b.log), weighed at 01:57 UTC: PASSED 36 of 36, no repeat, nothing
+  unjudged. Bounds 8, 18, 8 and one list of ribbons per cell; grid starts 4 and 6 on 684
+  tiles are one start. B: every run reaches the lowest energy on 684 and 796 tiles; on 304
+  tiles 284 of 288 (four heated starts miss once in 32; the cap of 2,432 sweeps is below one
+  trap life of 2,981, so these are M6's traps). A: 27 of 27, smallest p 0.033. On record:
+  five of the 27 resampled p lie between 0.033 and 0.043, four of them on W2 (304 tiles at
+  beta 2, 684 at beta 1, 796 at beta 1 and 2), where 1.4 are expected below 0.05; by the
+  chi-square law the same lines stand at 0.07 to 0.24, and the runner's F test on the chain
+  means gives 0.022 to 0.93 (Fisher over the nine W2 lines 0.064) with no difference between
+  grid and heated starts (|t| at most 1.5). Not a finding. Because the question of the gate
+  is exactly whether starts differ, one direct test is fixed here before it is run
+  ("F1bx"): the four W2 conditions named above, the same starts, fresh seed names, the same
+  lengths. For every start the deviation of its W2 from the mean of its cell and temperature
+  is taken in the first run and in the new run; judged: the correlation of the two
+  deviations over all starts of the four conditions together (about 70), Student's law,
+  p > 0.001. Prediction: zero (a start that truly sat high would sit high again). A failure
+  is a finding for the gates thread to class.
