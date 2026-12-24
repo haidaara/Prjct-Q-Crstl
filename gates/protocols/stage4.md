@@ -540,3 +540,9 @@ Per gate:
   runner's check of the start-up amendment on the finished chains (integral from beta 4.5 to
   6 against G32's counted levels: z -1.1 and -2.1; random minus ordered starts z -0.6 and
   +0.1) shows no trace of trapped starts.
+- G29, outcome (a9674cb, log G29.log), weighed at 00:19 UTC: PASSED 11 of 11, no repeat, no
+  unjudged line, no flag. Specific heat from the fluctuations against the five-point slope of
+  the energy on 521 and 1,364 tiles at beta 1 to 3: largest |z| 1.89 (521 tiles, beta 3:
+  0.1320(7) against 0.1403(43), p 0.067); all ten together chi-square 7.8 on 10, p 0.50.
+  Power, from the errors of the slope side (0.4% to 3% of c): a disagreement of 1.3% (1,364
+  tiles, beta 1) to 10% (521 tiles, beta 3) would be seen at 3.3 errors.
