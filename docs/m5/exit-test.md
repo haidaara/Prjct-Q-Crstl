@@ -473,3 +473,11 @@ done after a result had been seen:
      at beta 2 (0.80(5), that is K = 10.2 to 11.6) holds every one of these values. The
      perpendicular fluctuations are isotropic to 0.1% from 521 tiles on at beta 1 and 2;
      the small remainder alternates in sign from one cell to the next.
+   - *Entropy, cell by cell* (gate G31, new chains, beta 0 to 6 in steps of 0.1). The sum
+     rule is confirmed against the exact counts on the 11- and 29-tile cells and a 22-tile
+     supercell (z -0.9, -0.5, +0.3). On the large cells it gives the number of tilings
+     itself: ln Omega = 27.224(6) on 76 tiles and 74.749(9) on 199 (shifted copies counted
+     once). Counting placed tilings, the entropy per tile is 0.41519(8) and 0.40222(5); a
+     straight line in 1/N through the two ends at 0.394, beside this record's 0.3914 and the
+     published 0.393(2). Two cells give no error for the limit, so the statement of Section
+     3.3 stays: consistent, not a confirmation.

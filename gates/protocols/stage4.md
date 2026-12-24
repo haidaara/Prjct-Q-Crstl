@@ -525,3 +525,18 @@ Per gate:
   stands for K = 10.9 (10.2 to 11.6): every value above lies inside. Class S3 (record): M5
   already puts a systematic error of about 20% on its low-temperature stiffness; entry
   added to docs/m5/exit-test.md.
+- G31, outcome (3ef45b3, log G31.log), weighed at 00:02 UTC: PASSED 5 of 5, no repeat, no
+  unjudged line. A: the integral against the same sum over the exact energies, z -0.91 (11
+  tiles), -0.49 (29 tiles), +0.25 (22-tile supercell). B: one constant from four
+  temperatures, p 0.96 (76 tiles) and 0.44 (199 tiles); mesh bias not resolved. C (record,
+  flag "rare" at the coldest temperatures): ln Omega_all = 27.224(6) on 76 tiles and
+  74.749(9) on 199, shifted copies merged. Comparison with the literature (gates thread):
+  Tang and Jaric's 0.393(2) per tile is the infinite-size integral of the energy. Per cell
+  the same integral is (ln Omega_all - ln Omega_0) / N = 0.2979 and 0.3472 (Omega_0 = 98 and
+  288), still far from the limit because of terms in ln N / N; counting placed tilings
+  instead, (ln Omega_all + ln N) / N = 0.41519(8) and 0.40222(5), and the straight line in
+  1 / N through these two cells ends at 0.394. Two points give no error, so this is
+  "consistent with 0.393(2) and with M5's 0.3914", not a measurement of the limit. The
+  runner's check of the start-up amendment on the finished chains (integral from beta 4.5 to
+  6 against G32's counted levels: z -1.1 and -2.1; random minus ordered starts z -0.6 and
+  +0.1) shows no trace of trapped starts.
