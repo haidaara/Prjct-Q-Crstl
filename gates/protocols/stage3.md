@@ -150,3 +150,42 @@ mean is low by 2 tau_int / n of itself).
   degrees of freedom it stands for p = 0.0026). Proposed by the runner before the gate ran,
   tried on 4,000 made-up comparisons (4.8% below 0.05, 0.7% below 0.01). Lines A, C and P are
   unchanged.
+
+## G26, outcome (7cfd045, log G26.log), weighed by the gates thread on 24 December 2026, 02:08 UTC
+
+FAILED as written, 21 of 22; the first run is kept and the gate is not relabelled. What
+passed: A 12 of 12 (four generators against the exact weights on 29 tiles, smallest p 0.047),
+B 8 of 8 (shipped generator against PCG on 521 tiles, Student's law, smallest p 0.062), C
+(2,016 pairs of neighbouring seeds, variance 1.014 against a limit of 1.100). What failed:
+the power line P. The planted generator of period 2^16 passes line A at all three
+temperatures (p 0.86, 0.11, 0.52).
+
+Reading. The fault lies in my choice of the planted generator, not in the code and not in
+line A. (i) The kernel draws the vertex and the acceptance from two streams with separate
+states. A vertex stream that repeats is a fixed order of visits, and single-vertex Metropolis
+moves keep the Boltzmann law for ANY order of visits that does not depend on the state. (ii)
+A full-period congruential stream takes every value once per period, so the acceptance
+numbers are as evenly spread as numbers of 16 bits can be. A period of 2^16 therefore does
+not distort the law by an amount 20,000 states can show. The runner's measurements
+(gates/diagnostics/g26_power.py, G26_power_A.txt): at beta 1 periods 2^4, 2^6 and 2^8 fail
+line A (the last at p 4e-41) and 2^10 to 2^16 pass; at beta 2 periods up to 2^10 fail (2^10
+at p 2e-96) and 2^12 to 2^16 pass. So line A sees a congruential generator of period up to
+2^8 or 2^10 and nothing longer; that is its power, on record. (Why the limit moves with
+temperature is not settled: a coarser acceptance number matters more where the acceptance
+probability is small, and the vertices repeat more often in the longer chain.)
+
+On the resampled p used in stage 4 (runner, gates/diagnostics/resampled_p.py and
+gates/records/resampled_p.txt, measured on correct made-up data): where the error is the
+larger of scatter and internal error, the resampled p falls below 0.05 in 6.8% to 9.3% of
+correct sets and below 0.01 in 1.7% to 2.8%, while the chi-square law gives 2.5% to 3.7% and
+0.3% to 0.75%. The resampled p leans low, the law leans high; every pass of F1b A, G35 A,
+G34 B (beta 1), G37 C and G29 B is therefore safe, and the one fail (G34 B at beta 2,
+chi-square 531 on 3) fails by any law. G31 B uses scatter errors only and is not affected.
+
+Class S3, closed: no sign that a result depends on the generator (four generators of three
+families give the exact law; two agree on 521 tiles in E, c, W2 and the mean index). The line
+P is not restated after the fact. Records still to come from the runner, fixed here before
+they exist: line B's comparison on 521 tiles with the planted generators of period 2^16 and
+2^12 against the shipped one. Prediction: the means agree (E, c, W2, mean index), for the
+reason given in (i) and (ii); the correlation time of the energy is reported beside them and
+not predicted.
