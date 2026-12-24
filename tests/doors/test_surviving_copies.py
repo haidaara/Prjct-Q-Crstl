@@ -13,6 +13,7 @@ from src.energy.matching_rules import MatchingRuleEnergy, Tile, arrow, tile_edge
 from src.lattice.approximant import make_approximant
 from src.lattice.shift import half_turn, mean_index, state_key
 from src.lattice.state import TilingState
+from src.sampler import fast
 from src.sampler.fast import FastSampler
 
 STAR = [cmath.exp(2j * math.pi * k / 5) for k in range(5)]
@@ -91,6 +92,7 @@ def test_stiffness_and_slope_against_a_sum_over_waves(stiffness):
     assert stiffness_and_slope(slope) == pytest.approx(stiffness, rel=1e-3)
 
 
+@pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
 def test_the_subtracted_width_is_the_average_over_the_lowest_states():
     """B34. Cold chains on 76 tiles stay in the lowest level and move there; W0 is their average, which
     is not the width of the ideal tiling (0.8309 against 0.8226 in docs/m5/logs/zero_temperature.log)."""
