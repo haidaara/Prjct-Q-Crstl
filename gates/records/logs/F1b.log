@@ -1,0 +1,102 @@
+  304 tiles: 18 different starts; copies: none
+[pass] 0 304 tiles: the starts are what they should be: ribbons per family [(6, 6, 2, 4, 2)], bounds [8], energies [8, 8, 8, 8, 8, 8, 8, 8, 8, 118, 106, 100, 108, 128, 126, 116, 104, 120], repeats [True, True, True, True, True, True, True, True, True, False, False, False, False, False, False, False, False, False]
+[pass] C 304 tiles: all starts have one list of ribbons: 1 different lists among 18 starts
+  684 tiles: 17 different starts; copies: grid6 = grid4
+[pass] 0 684 tiles: the starts are what they should be: ribbons per family [(9, 9, 3, 6, 3)], bounds [18], energies [18, 18, 18, 18, 18, 18, 18, 18, 18, 258, 284, 272, 266, 272, 280, 254, 278, 282], repeats [True, True, True, True, True, True, True, True, True, False, False, False, False, False, False, False, False, False]
+[pass] C 684 tiles: all starts have one list of ribbons: 1 different lists among 18 starts
+  796 tiles: 18 different starts; copies: none
+[pass] 0 796 tiles: the starts are what they should be: ribbons per family [(10, 10, 2, 6, 2)], bounds [8], energies [8, 8, 8, 8, 8, 8, 8, 8, 8, 276, 292, 314, 298, 308, 274, 298, 306, 292], repeats [True, True, True, True, True, True, True, True, True, False, False, False, False, False, False, False, False, False]
+[pass] C 796 tiles: all starts have one list of ribbons: 1 different lists among 18 starts
+  f1b: 1 of 2592 jobs, 15 s
+  f1b: 21 of 2592 jobs, 80 s
+  f1b: 41 of 2592 jobs, 142 s
+  f1b: 62 of 2592 jobs, 203 s
+  f1b: 81 of 2592 jobs, 266 s
+  f1b: 101 of 2592 jobs, 334 s
+  f1b: 119 of 2592 jobs, 397 s
+  f1b: 135 of 2592 jobs, 459 s
+  f1b: 153 of 2592 jobs, 521 s
+  f1b: 172 of 2592 jobs, 581 s
+  f1b: 189 of 2592 jobs, 643 s
+  f1b: 209 of 2592 jobs, 705 s
+  f1b: 227 of 2592 jobs, 766 s
+  f1b: 243 of 2592 jobs, 827 s
+  f1b: 256 of 2592 jobs, 889 s
+  f1b: 272 of 2592 jobs, 958 s
+  f1b: 291 of 2592 jobs, 1019 s
+  f1b: 310 of 2592 jobs, 1080 s
+  f1b: 330 of 2592 jobs, 1142 s
+  f1b: 349 of 2592 jobs, 1205 s
+  f1b: 371 of 2592 jobs, 1270 s
+  f1b: 395 of 2592 jobs, 1334 s
+  f1b: 419 of 2592 jobs, 1396 s
+  f1b: 441 of 2592 jobs, 1457 s
+  f1b: 462 of 2592 jobs, 1521 s
+  f1b: 485 of 2592 jobs, 1587 s
+  f1b: 509 of 2592 jobs, 1649 s
+  f1b: 533 of 2592 jobs, 1713 s
+  f1b: 555 of 2592 jobs, 1776 s
+  f1b: 579 of 2592 jobs, 1837 s
+  f1b: 616 of 2592 jobs, 1898 s
+  f1b: 656 of 2592 jobs, 1958 s
+  f1b: 695 of 2592 jobs, 2021 s
+  f1b: 735 of 2592 jobs, 2082 s
+  f1b: 776 of 2592 jobs, 2142 s
+  f1b: 815 of 2592 jobs, 2202 s
+  f1b: 855 of 2592 jobs, 2263 s
+  f1b: 903 of 2592 jobs, 2327 s
+  f1b: 951 of 2592 jobs, 2389 s
+  f1b: 996 of 2592 jobs, 2451 s
+  f1b: 1044 of 2592 jobs, 2513 s
+  f1b: 1091 of 2592 jobs, 2574 s
+  f1b: 1137 of 2592 jobs, 2634 s
+  f1b: 1187 of 2592 jobs, 2694 s
+  f1b: 1239 of 2592 jobs, 2755 s
+  f1b: 1291 of 2592 jobs, 2816 s
+  f1b: 1341 of 2592 jobs, 2876 s
+  f1b: 1392 of 2592 jobs, 2937 s
+  f1b: 1438 of 2592 jobs, 2997 s
+  f1b: 1507 of 2592 jobs, 3058 s
+  f1b: 1578 of 2592 jobs, 3119 s
+  f1b: 1647 of 2592 jobs, 3179 s
+  f1b: 1713 of 2592 jobs, 3240 s
+  f1b: 1804 of 2592 jobs, 3301 s
+  f1b: 1911 of 2592 jobs, 3361 s
+  f1b: 2020 of 2592 jobs, 3422 s
+  f1b: 2140 of 2592 jobs, 3483 s
+  f1b: 2272 of 2592 jobs, 3543 s
+  f1b: 2448 of 2592 jobs, 3603 s
+  f1b: 2592 of 2592 jobs, 3647 s
+  f1b_down: 1 of 216 jobs, 0 s
+  f1b_down: 216 of 216 jobs, 11 s
+[pass] A 304 tiles, beta 1.0: E/N: 18 starts, mean 0.16034, chi2 22.7 on 17, p 0.0427 (resampled chains; chi-square law 0.158); at least 14 of 16 chains trusted
+[pass] A 304 tiles, beta 1.0: c: 18 starts, mean 0.15632, chi2 13.6 on 17, p 0.452 (resampled chains; chi-square law 0.695); at least 16 of 16 chains trusted
+[pass] A 304 tiles, beta 1.0: W2: 18 starts, mean 1.02296, chi2 17.8 on 17, p 0.139 (resampled chains; chi-square law 0.402); at least 14 of 16 chains trusted
+[pass] A 304 tiles, beta 2.0: E/N: 18 starts, mean 0.05930, chi2 12.6 on 17, p 0.492 (resampled chains; chi-square law 0.759); at least 14 of 16 chains trusted
+[pass] A 304 tiles, beta 2.0: c: 18 starts, mean 0.21834, chi2 13.2 on 17, p 0.509 (resampled chains; chi-square law 0.721); at least 16 of 16 chains trusted
+[pass] A 304 tiles, beta 2.0: W2: 18 starts, mean 0.87731, chi2 22.3 on 17, p 0.0387 (resampled chains; chi-square law 0.174); at least 14 of 16 chains trusted
+[pass] A 304 tiles, beta 3.0: E/N: 18 starts, mean 0.03167, chi2 10.5 on 17, p 0.677 (resampled chains; chi-square law 0.882); at least 14 of 16 chains trusted
+[pass] A 304 tiles, beta 3.0: c: 18 starts, mean 0.09280, chi2 10.0 on 17, p 0.759 (resampled chains; chi-square law 0.902); at least 16 of 16 chains trusted
+[pass] A 304 tiles, beta 3.0: W2: 18 starts, mean 0.84675, chi2 9.2 on 17, p 0.789 (resampled chains; chi-square law 0.935); at least 12 of 16 chains trusted
+[pass] A 684 tiles, beta 1.0: E/N: 17 starts, mean 0.16280, chi2 17.2 on 16, p 0.175 (resampled chains; chi-square law 0.375); at least 14 of 16 chains trusted
+[pass] A 684 tiles, beta 1.0: c: 17 starts, mean 0.15629, chi2 13.1 on 16, p 0.433 (resampled chains; chi-square law 0.665); at least 16 of 16 chains trusted
+[pass] A 684 tiles, beta 1.0: W2: 17 starts, mean 1.07644, chi2 19.7 on 16, p 0.0354 (resampled chains; chi-square law 0.235); at least 14 of 16 chains trusted
+[pass] A 684 tiles, beta 2.0: E/N: 17 starts, mean 0.06133, chi2 16.1 on 16, p 0.224 (resampled chains; chi-square law 0.443); at least 15 of 16 chains trusted
+[pass] A 684 tiles, beta 2.0: c: 17 starts, mean 0.22278, chi2 12.9 on 16, p 0.421 (resampled chains; chi-square law 0.68); at least 16 of 16 chains trusted
+[pass] A 684 tiles, beta 2.0: W2: 17 starts, mean 0.89106, chi2 17.6 on 16, p 0.174 (resampled chains; chi-square law 0.351); at least 13 of 16 chains trusted
+[pass] A 684 tiles, beta 3.0: E/N: 17 starts, mean 0.03251, chi2 17.0 on 16, p 0.192 (resampled chains; chi-square law 0.388); at least 15 of 16 chains trusted
+[pass] A 684 tiles, beta 3.0: c: 17 starts, mean 0.10354, chi2 7.6 on 16, p 0.876 (resampled chains; chi-square law 0.96); at least 16 of 16 chains trusted
+[pass] A 684 tiles, beta 3.0: W2: 17 starts, mean 0.85108, chi2 11.7 on 16, p 0.653 (resampled chains; chi-square law 0.763); at least 15 of 16 chains trusted
+[pass] A 796 tiles, beta 1.0: E/N: 18 starts, mean 0.15907, chi2 11.6 on 17, p 0.686 (resampled chains; chi-square law 0.823); at least 15 of 16 chains trusted
+[pass] A 796 tiles, beta 1.0: c: 18 starts, mean 0.16193, chi2 14.2 on 17, p 0.392 (resampled chains; chi-square law 0.652); at least 16 of 16 chains trusted
+[pass] A 796 tiles, beta 1.0: W2: 18 starts, mean 1.08094, chi2 26.1 on 17, p 0.033 (resampled chains; chi-square law 0.0727); at least 14 of 16 chains trusted
+[pass] A 796 tiles, beta 2.0: E/N: 18 starts, mean 0.05119, chi2 22.0 on 17, p 0.0748 (resampled chains; chi-square law 0.184); at least 14 of 16 chains trusted
+[pass] A 796 tiles, beta 2.0: c: 18 starts, mean 0.24733, chi2 11.6 on 17, p 0.675 (resampled chains; chi-square law 0.825); at least 16 of 16 chains trusted
+[pass] A 796 tiles, beta 2.0: W2: 18 starts, mean 0.88809, chi2 23.6 on 17, p 0.036 (resampled chains; chi-square law 0.132); at least 14 of 16 chains trusted
+[pass] A 796 tiles, beta 3.0: E/N: 18 starts, mean 0.01753, chi2 8.5 on 17, p 0.888 (resampled chains; chi-square law 0.954); at least 14 of 16 chains trusted
+[pass] A 796 tiles, beta 3.0: c: 18 starts, mean 0.12558, chi2 12.9 on 17, p 0.539 (resampled chains; chi-square law 0.744); at least 16 of 16 chains trusted
+[pass] A 796 tiles, beta 3.0: W2: 18 starts, mean 0.84638, chi2 8.2 on 17, p 0.898 (resampled chains; chi-square law 0.961); at least 14 of 16 chains trusted
+[pass] B 304 tiles: every start reaches energy 8 at beta 4: share 0.986, chi2 5.1 on 8, p 0.75; runs of 32: [32, 32, 32, 32, 32, 32, 32, 32, 32, 31, 32, 32, 32, 31, 31, 32, 32, 31]
+[pass] B 684 tiles: every start reaches energy 18 at beta 4: all runs; runs of 32: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+[pass] B 796 tiles: every start reaches energy 8 at beta 4: all runs; runs of 32: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+F1b PASSED: 36 of 36 lines, 0 findings, 3721.6 s
