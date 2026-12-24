@@ -1,0 +1,5 @@
+F1b A: 18 starts of 16 chains, one mean: 3200 sets, internal error the larger one in 0.54 of the groups; resampled p below 0.05 in 0.083, below 0.01 in 0.0209, mean 0.430; chi-square law 0.025, 0.0047, mean 0.595
+G35 A: 5 samplers of 16 chains and 3 of 8, one mean: 3200 sets, internal error the larger one in 0.55 of the groups; resampled p below 0.05 in 0.093, below 0.01 in 0.0281, mean 0.431; chi-square law 0.034, 0.0069, mean 0.560
+G35 A: 4 samplers of 16 chains, one mean: 3200 sets, internal error the larger one in 0.54 of the groups; resampled p below 0.05 in 0.072, below 0.01 in 0.0200, mean 0.475; chi-square law 0.037, 0.0075, mean 0.548
+G34 B: 5 cells of 16 chains, a line: 3200 sets, internal error the larger one in 0.53 of the groups; resampled p below 0.05 in 0.068, below 0.01 in 0.0169, mean 0.478; chi-square law 0.030, 0.0063, mean 0.551
+G37 C: 3 cells of 8 chains, a line: 3200 sets, internal error the larger one in 0.55 of the groups; resampled p below 0.05 in 0.076, below 0.01 in 0.0253, mean 0.477; chi-square law 0.032, 0.0031, mean 0.532

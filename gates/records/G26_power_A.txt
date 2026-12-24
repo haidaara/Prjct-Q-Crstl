@@ -1,0 +1,21 @@
+W period 2^4: uniform numbers of the built library are those of the formula and repeat after 16
+W period 2^6: uniform numbers of the built library are those of the formula and repeat after 64
+W period 2^8: uniform numbers of the built library are those of the formula and repeat after 256
+W period 2^10: uniform numbers of the built library are those of the formula and repeat after 1024
+W period 2^12: uniform numbers of the built library are those of the formula and repeat after 4096
+W period 2^14: uniform numbers of the built library are those of the formula and repeat after 16384
+W period 2^16: uniform numbers of the built library are those of the formula and repeat after 65536
+A period 2^4, 29 tiles, beta 1.0: chi2 1705386/388, p 0, 9 different states; the vertices repeat 29000 times in one chain
+A period 2^6, 29 tiles, beta 1.0: chi2 298333/388, p 0, 54 different states; the vertices repeat 7250 times in one chain
+A period 2^8, 29 tiles, beta 1.0: chi2 887/388, p 4.5e-41, 3117 different states; the vertices repeat 1812 times in one chain
+A period 2^10, 29 tiles, beta 1.0: chi2 398/388, p 0.35, 3053 different states; the vertices repeat 453 times in one chain
+A period 2^12, 29 tiles, beta 1.0: chi2 367/388, p 0.775, 3082 different states; the vertices repeat 113 times in one chain
+A period 2^14, 29 tiles, beta 1.0: chi2 377/388, p 0.647, 3068 different states; the vertices repeat 28 times in one chain
+A period 2^16, 29 tiles, beta 1.0: chi2 407/388, p 0.247, 3114 different states; the vertices repeat 7 times in one chain
+A period 2^4, 29 tiles, beta 2.0: chi2 1393165/388, p 0, 6 different states; the vertices repeat 157688 times in one chain
+A period 2^6, 29 tiles, beta 2.0: chi2 525737/388, p 0, 36 different states; the vertices repeat 39422 times in one chain
+A period 2^8, 29 tiles, beta 2.0: chi2 12963/388, p 0, 321 different states; the vertices repeat 9855 times in one chain
+A period 2^10, 29 tiles, beta 2.0: chi2 1285/388, p 1.66e-96, 477 different states; the vertices repeat 2464 times in one chain
+A period 2^12, 29 tiles, beta 2.0: chi2 397/388, p 0.362, 657 different states; the vertices repeat 616 times in one chain
+A period 2^14, 29 tiles, beta 2.0: chi2 415/388, p 0.162, 635 different states; the vertices repeat 154 times in one chain
+A period 2^16, 29 tiles, beta 2.0: chi2 383/388, p 0.562, 644 different states; the vertices repeat 38 times in one chain
