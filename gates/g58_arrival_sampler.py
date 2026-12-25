@@ -27,7 +27,10 @@ H. The door ledger by another count, in two parts. (1) At the end of every histo
 I. In a clone without a C compiler tests/m9 pass or are skipped. The whole suite on Python 3.11, 3.12 and 3.13 is run beforehand
    (logs P3.11.log ... in the folder given); the Windows workflow on the M9 head is read from GitHub.
 
+First count of line B: record G58a.json (M9 head e3f3d49); the whole gate runs on the head with the repaired doors.
+
 Run:  python gates/g58_arrival_sampler.py FOLDER_WITH_LOGS [HEAD]
+      python gates/g58_arrival_sampler.py doors HEAD                 line B alone, record G58a.json
 """
 import json
 import math
@@ -261,6 +264,10 @@ def line_i(gate, folder, head):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "doors":
+        g = Gate("G58a", f"Doors of M9's sampler, first count, M9 head {sys.argv[2]}")
+        line_b(g)
+        sys.exit(0 if g.close() else 1)
     logs, m9 = Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "e3f3d49"
     g = Gate("G58", f"M9's sampler by another hand, M9 head {m9}")
     for step in (line_a, line_b, line_c_h, line_d, line_e, line_f, line_g):
