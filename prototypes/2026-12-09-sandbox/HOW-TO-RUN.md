@@ -8,7 +8,8 @@ does and the corrections made the same day. Nothing in `src/` uses these files.
 
 Twelve scripts hard-code the sandbox paths they ran in:
 
-- `/tmp/qc/desktop` = a checkout of this repository (the Desktop state, now commit 52d3c48 or later),
+- `/tmp/qc/desktop` = a checkout of this repository (the Desktop state, now commit 52d3c48 or later; `verify1.py` to `verify3.py`
+  use the first engine, which left `main` on 25 December 2026: use the tag `m0-december-baseline`),
 - `/tmp/qc/scratch` = this folder (so that `from proto import Model` works), also used by `verify3.py` for output.
 
 The scripts are kept byte-for-byte as they ran. To rerun them on Linux or macOS without editing:

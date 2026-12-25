@@ -12,3 +12,6 @@ evidence about the physics of the matching-rule model that the plan builds next.
 `learning-studio/library/simulation-audit.html` also records that after the November lattice-label repair the
 first decision of each replay changes (for example +3.028616, rejected, becomes +0.058541, accepted), so the
 replays document the engine *before* that repair. The studio files themselves were committed unchanged.
+
+The old engine was removed from `main` on 25 December 2026. The replays play as before; to record them again use
+the tag `m0-december-baseline` (see `tools/README.md`).
