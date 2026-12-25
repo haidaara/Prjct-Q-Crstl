@@ -258,7 +258,7 @@ if __name__ == "__main__":
         group_v(*{"first": (PRODUCTION, "G59v_first"), "last": (LATEST, "G59v")}.get(head, (head, f"G59v_{head}")), int(sys.argv[3]) if len(sys.argv) > 3 else 2)
         sys.exit()
     if sys.argv[1:2] == ["x"]:
-        # group x: written on 25 December, 17:30 UTC, after the evidence and the judge of e333931 had been read and before its tests were; the checksum of the list was
+        # group x: written on 25 December, 17:24 UTC, after the evidence and the judge of e333931 had been read and before its tests were; the checksum of the list was
         # committed before the count (gates/records/logs/m9/G59x_list.sha256), the list itself with the record, so that the author of the tests had not seen it
         head, listed = sys.argv[2], Path(sys.argv[3]).read_text()
         print("sha256 of the list", hashlib.sha256(listed.encode()).hexdigest(), flush=True)

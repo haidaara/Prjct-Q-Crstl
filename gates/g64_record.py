@@ -27,7 +27,8 @@ C. 3.2, 4.1, 5.1 against M9's results (docs/m9/logs/results.json, full digits): 
    compared in the same way and printed beside. (The comparison was written after the first commit of this program, when the form of M9's file was known.)
 D. pore, pin, doors_r6_v0.3 made again from their seeds and hot starts on this machine; every stored field but ``seconds`` equal.
 E. Seeds: all different; run k starts from hot start k mod 40 and stands at place k; pore, pin and ghost of one k stand at one place.
-F. The nine checks judged again from the stored numbers in every run.
+F. The nine checks judged again from the stored numbers in every run. Harder than M9's own judge in one point (25 December, 17:27 UTC, before production): its check of the
+   pieces goes through the pieces found at the end, so one that is gone is not counted; the numbers of pieces at the start and at the end are stored, and here they must be equal.
 G. The lines as they first stood (baf1549): 2.3 at 0.55 +- 0.11, 3.1 at 15%, 6.1 at 60%, 5.1 between 1 / 1.5 and 1.5 at 1,000 and 10,000 sweeps, 7.1 with heat bath;
    three errors within the band for equalities, three errors taken off for the others.
 
@@ -255,6 +256,8 @@ def checks(store):
             for check, v in r["evidence"].items():
                 good = all(a == b for a, b in zip(v[::2], v[1::2])) and len(v) % 2 == 0 if check in PAIRS else v[0] == 0
                 count += 1
+                if check == "pieces" and v[1] != v[2] or check == "doors_free" and "doors" in r and v[2] != r["doors"]:
+                    good = False                                                     # a piece of the first layout is gone; other doors than at the start
                 if not good or r["checks"].get(check) is not True:
                     bad.append(f"{r['seed']} {check} {v}")
             wanted = 1 if name.startswith("walls") else 9
