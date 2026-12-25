@@ -11,7 +11,7 @@ too; 3. every row is counted again as far as a row allows. States are not stored
         reading not more than the energy; energy even.
 One difference stops the gate: nothing is taken over and the runs have to be made here. Record: gates/records/logs/m8/runs_<name>.json.
 
-Run:  python gates/m8_runs_compare.py g56|g51 FOLDER [WORKERS]           FOLDER holds the .jsonl files and SHA256SUMS
+Run:  python gates/m8_runs_compare.py g56|g51 FOLDER [WORKERS]           FOLDER holds SHA256SUMS and, in it or below, the .jsonl files
 """
 import hashlib
 import json
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     listed = re.findall(r"^([0-9a-f]{64}) ", (folder / "SHA256SUMS").read_text(), re.M)
     record, stop = {}, []
     for file, (jobs, work, out) in conditions(name).items():
-        text = (folder / file).read_bytes()
+        text = next(folder.rglob(file)).read_bytes()
         rows, seeds, digest = [json.loads(x) for x in text.splitlines()], [j["seed"] for j in jobs], hashlib.sha256(text).hexdigest()
         theirs = {r["seed"]: r for r in rows}
         here = {r["seed"]: r for r in map(json.loads, (out / file).read_text().splitlines())} if (out / file).exists() else {}
@@ -101,5 +101,5 @@ if __name__ == "__main__":
     if stop:
         raise SystemExit("STOP: these runs are to be made here")
     for file, (_, _, out) in conditions(name).items():
-        (out / file).write_bytes((folder / file).read_bytes())
+        (out / file).write_bytes(next(folder.rglob(file)).read_bytes())
     print("in the store now")
