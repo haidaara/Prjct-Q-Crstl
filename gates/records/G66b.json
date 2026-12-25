@@ -1,0 +1,33 @@
+{
+ "gate": "G66b",
+ "title": "The bent front from the older sampler's zones against M9's sampler, 120 further layouts",
+ "commit": "3090fb2b63a03609907636d1fb060b26db8eb8ad",
+ "passed": true,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "mismatches: within 5%",
+   "passed": true,
+   "detail": "stair 138.55, front 137.88 per tiling; ratio 1.0048(0.0134); three errors within the band"
+  },
+  {
+   "name": "unpaired: within 5%",
+   "passed": true,
+   "detail": "stair 33.17, front 33.12 per tiling; ratio 1.0015(0.0036); three errors within the band"
+  },
+  {
+   "name": "near the wall: within 5%",
+   "passed": true,
+   "detail": "stair 28.92, front 28.71 per tiling; ratio 1.0073(0.0174); three errors above the band"
+  },
+  {
+   "name": "the floor of every layout is one number",
+   "passed": true,
+   "detail": "120 layouts, floors from 14 to 73, different in 0"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}
