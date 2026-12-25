@@ -148,7 +148,7 @@ and 6.5, 7.0, 4.5, 2.5, 2.0. No difference is visible.
 * When the two arms have just met there may be somewhat more mismatches on the meeting line than beside it (3.9 against 3.1 per run without an obstacle). Eight runs cannot tell
   whether anything of it is left after 1,000 sweeps (2.8 against 2.0).
 * On ribbons that end at the pore, more excess is left after 3,000 sweeps than on the same ribbons when the region is pinned: the fraction is 2.2(0.2) times
-  as large. Open doors may slow the repair rather than help it. This is not predicted below, only that they do not speed it up; the production runs will show whether it is real.
+  as large. Open doors may slow the repair rather than help it. This is not what P4 below predicts; the production runs will show whether it is real.
 
 ## 5. The predictions, written before any production run
 
@@ -175,13 +175,13 @@ opposite ones annihilate, equal ones block each other, a door lets out the side 
 speed of the walkers. The model leaves out the traps, which in the tiling stop long walks. They hinder walks to a door
 more than walks to a near neighbour, so the model should lie at or above the tiling.
 
-**P4. How fast.** An open door does not make the excess leave noticeably faster than a shut one: on the same pieces, the fraction left behind
-a pore after 1,000 and after 3,000 sweeps is more than two thirds of the fraction left when the same region is pinned. *Why:* by P3 doors serve a minority. The time
-scale is that of the traps and grows with beta. Nothing is claimed about the other side: some doors never turn (Section 3), so behind a pore a
-remainder of the excess may stay longer.
+**P4. How fast.** An open door does not make the excess leave noticeably faster than a shut one, nor slower: on the same pieces, the fractions left
+behind a pore and behind the same region pinned are equal within a factor of 1.5. *Why:* by P3 doors serve a minority. The time
+scale is that of the traps and grows with beta. The dry run speaks against the second half: after 3,000 sweeps 2.2(0.2) times as much is left behind the pore. Some
+doors never turn (Section 3), so behind a pore a remainder may stay longer. Both halves are tested (5.1, 5.3), and the second is expected to fail.
 
 **P5. Where.** Most of the excess over the cell without an obstacle sits at the wall and not along the line where the arms meet. Without an
-obstacle a front bent in the same way (the *ghost*) leaves no seam that lasts 1,000 sweeps.
+obstacle a front bent in the same way (the *ghost*) leaves no seam.
 
 If P1 to P5 hold, the answer to the picture of Wang et al. in this model is: the incomplete repair is not a memory of
 how the arms met. It is written into the wall, can be counted from the wall alone, and a wall that fits leaves none.

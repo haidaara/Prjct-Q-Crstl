@@ -204,27 +204,40 @@ class Reader:
         g, y = perp_seen_from(s, self.centre - DISTANCE * E_ACROSS)
         return np.round(h[near].mean(axis=0) - g[np.abs(y @ E_ACROSS) < STRIP].mean(axis=0), 4).tolist()
 
-    def checks(self, s):
-        """Everything that no flip can change, and the door rules."""
+    def evidence(self, s):
+        """The numbers behind the checks: everything that no flip can change, and the door rules. ``judge`` turns
+        them into yes or no; both are stored, so that a reader can judge again."""
         table, pieces = s.moves_by_delta, s.pieces()
-        used = s.doors()
-        ok = {"recount": s.verify() == s.energy,
-              "tiles": len(s.tiles()) == s.n_tiles,
-              "still": bool(np.array_equal(s.coord[self._still(s)], self.still)),
-              "doors_free": set(used) <= self.doors,
-              "doors_sum": sum(a for a, _ in used.values()) == table.get(1, 0)
-              and sum(b for _, b in used.values()) == table.get(-1, 0),
-              "count": sum(sum(map(abs, p.sides)) for p in pieces) + self.frozen_edges == s.energy,
-              "pieces": True, "turnstile": True, "floor": True}
-        for p in pieces:
-            if p.ends is None:
-                continue
+        used, here = s.doors(), s.coord[self._still(s)]
+        moved = int((here != self.still).any(axis=1).sum()) if here.shape == self.still.shape else -1
+        changed, beyond, below, largest = 0, 0, 0, 0
+        tested = [p for p in pieces if p.ends is not None]
+        for p in tested:
             q = self.first.get((p.family, p.ends))
-            ok["pieces"] &= q is not None and (q.lean_sum, q.least, q.free, len(q.tiles)) == \
-                (p.lean_sum, p.least, p.free, len(p.tiles))
-            ok["turnstile"] &= q is not None and abs(p.net - q.net) <= sum(p.free)
-            ok["floor"] &= abs(p.net) >= p.least or sum(p.free) > 0 or "pin" in (p.start, p.end)
-        return ok
+            changed += q is None or (q.lean_sum, q.least, q.free, len(q.tiles)) != (p.lean_sum, p.least, p.free, len(p.tiles))
+            beyond += q is None or abs(p.net - q.net) > sum(p.free)
+            largest = max(largest, 0 if q is None else abs(p.net - q.net))
+            below += abs(p.net) < p.least and sum(p.free) == 0 and "pin" not in (p.start, p.end)
+        return {"recount": [int(s.verify()), int(s.energy)],
+                "tiles": [len(s.tiles()), int(s.n_tiles)],
+                "still": [moved, len(self.still)],
+                "doors_free": [len(set(used) - self.doors), len(used), len(self.doors)],
+                "doors_sum": [int(sum(a for a, _ in used.values())), int(table.get(1, 0)),
+                              int(sum(b for _, b in used.values())), int(table.get(-1, 0))],
+                "count": [int(sum(sum(map(abs, p.sides)) for p in pieces) + self.frozen_edges), int(s.energy)],
+                "pieces": [int(changed), len(tested), len(self.first)],
+                "turnstile": [int(beyond), len(tested), int(largest)],
+                "floor": [int(below), len(tested)]}
+
+    def checks(self, s):
+        return judge(self.evidence(s))
+
+
+def judge(evidence):
+    """{check: passed}. Two counts of one thing must agree (recount, tiles, doors_sum, count); of violations
+    (first number of the others) there must be none."""
+    pairs = ("recount", "tiles", "doors_sum", "count")
+    return {k: v[::2] == v[1::2] if k in pairs else v[0] == 0 for k, v in evidence.items()}
 
 
 _K = 4 * math.pi / 5 * np.arange(5)
@@ -292,7 +305,8 @@ def one_run(spec):
         relax_cold(s, spec, reader, out)
     else:
         hold(s, spec, reader, out)
-    out["checks"] = reader.checks(s)
+    out["evidence"] = reader.evidence(s)
+    out["checks"] = judge(out["evidence"])
     out["seconds"] = round(time.time() - t0, 2)
     return out
 
@@ -353,8 +367,9 @@ def wall_scan(spec):
             got[class_of(p)][0] += p.least
             got[class_of(p)][1] += (p.start == "wall") + (p.end == "wall")
         out.append({"form": form, "centre": list(shape[1:3]), "classes": got})
+    evidence = {"recount": [int(s.verify()), int(s.energy)]}
     return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out,
-            "checks": {"recount": s.verify() == s.energy}, "seconds": round(time.time() - t0, 2)}
+            "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
 
 
 # ---- part d: long anneals without a front
@@ -369,8 +384,9 @@ def anneal(spec):
         s.advance(int(spec["sweeps"] * s.n / len(steps)))
     s.set_beta(math.inf)
     s.advance(SETTLE * s.n)
+    evidence = reader.evidence(s)
     return {"seed": spec["seed"], "hot": spec["hot"], "settled": s.energy - reader.frozen_edges,
-            "classes": reader.classes(s)[0], "checks": reader.checks(s), "seconds": round(time.time() - t0, 2)}
+            "classes": reader.classes(s)[0], "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
 
 
 RUNNERS = {"run": one_run, "walls": wall_scan, "anneal": anneal}

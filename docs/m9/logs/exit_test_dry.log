@@ -1,15 +1,43 @@
 M9 exit test (dry run, pilot seeds): 152 runs
+   file of the store                 runs  sha256
+   dry_walls_b0.jsonl                   4  f3b32aa31719b9d2e9c48d559959bcb14a7b97099af9813bdf59fbf86031ec72
+   dry_walls_b1.jsonl                   4  09e6656451cb2f48b7053f7aac41eeac81568f9ab7d93076d7feebd992168829
+   dry_walls_b2.jsonl                   4  3d7698387bf471d20226b58ff8782feac657ac4f101f808243f05b4667935730
+   dry_walls_b3.jsonl                   4  41feb0b72d3d72da0c779caa5b86feb1f10244e327cbbda4eb403191c03ff9cd
+   dry_doors_r6_v0.03.jsonl            16  4b01332aaf41582eefb0bcb341ac7e075b0be4a1cc9825ae9984db96e928ebec
+   dry_doors_r6_v0.3.jsonl              4  3c7c25323203434f7408da29d237f9d576937c716258dcd907878d0dfd5c600b
+   dry_doors_r10_v0.03.jsonl           16  c8e93c32d1ce708741574fb59723782e594a96e6e9c6851466eb8caad4f529c6
+   dry_doors_r10_v0.3.jsonl             4  e49e6feb0e70ba601e07c6461a9fcbbd2f9d7e0fd2f7dc37071ea688e64f0b6b
+   dry_doors_r6_quench.jsonl            4  a5027c15d7400674ce6ef01fb13b227c313d42bbf426888966e3e615418539c7
+   dry_doors_r10_quench.jsonl           4  4343adb32b6865f78b3eb4d9d567b40a04a945892f9f459aa558a4f82a5809a5
+   dry_pore.jsonl                       8  8b55d97d56ed8a3d056c33ccc67b5f06c076eb5ef5a497e439f32a5702a652e6
+   dry_pin.jsonl                        8  34ed08c9ec4de30bdb4e35d7f0f497982be4b21d5f8804f6b410011862725215
+   dry_ghost.jsonl                      8  f025938300a5cbadac6f97115764a1105e7b20a935477fec09c9151ed4776e45
+   dry_pore_fit.jsonl                   4  31f6ca630d4c967325cff31888601de3ca5623b3058d04eb3686fc5df90c48b5
+   dry_pin_fit.jsonl                    4  6ae638a4beaa9e39e8c9c234df0e03801f530cc4e8e942acdf8d6fbcdd0def30
+   dry_pore_v0.03.jsonl                 4  208220bda90e22c2fa2d059f8aad8273cabb225a09b23d1a9b1fa8ab9e9142f1
+   dry_pore_v1.jsonl                    4  fb23654dd924b3e2dfc1690909dcde91c57fdd5bc7891d90e2b2653987d82102
+   dry_pore_straight.jsonl              4  16c641c84910b664c9eed792327b7c2fd1eff4dc269bac5936e090c8074558ce
+   dry_pore_uniform.jsonl               4  326eb22d929230ab95f04f080af33fd3f8579a74fc43d79dd0772f8c5362808c
+   dry_pore_freeze.jsonl                4  8867dea92842adf6d6b5b60e446e8bec873e7cfb6072ca375d9516ce2f0ff7fa
+   dry_pore_r3.jsonl                    4  3a965a3db11f5c5786426d31df8335d91270f406d5d63f73cc899eac5a4f85e5
+   dry_pore_r10.jsonl                   4  e9ffcad9b21318cbeb77d85ad239a321edde0e74b7484466490e7bf5497a1371
+   dry_pore_c3.jsonl                    4  bfe0d3ed7bec869cf5ab64245fce93165dd20219ee85b5a6f7465bdd188d2083
+   dry_pore_c5.jsonl                    4  fca918b8af09b31fa5527a70b748118b7212d133eb01d77e096b2cce943d7c6d
+   dry_pore_heatbath.jsonl              4  ce4fed6848221bb37bedbf41cfc52bcf3020cc0d50cb338e9114a5c1300cd1b8
+   dry_anneal_3000.jsonl                4  00e86bd6b1c28c90be51cb10340a86f88e08e195d15e21845d197721570c9579
+   dry_anneal_30000.jsonl              12  3ce89b73559cc868d4df81face7cb9b3407ab18a897f045d23796e4459f88dd1
 
 1. The machine
-  PASS  1.1   recount: 152 of 152 runs
-  PASS  1.1   tiles: 136 of 136 runs
-  PASS  1.1   still: 136 of 136 runs
-  PASS  1.1   doors_free: 136 of 136 runs
-  PASS  1.1   doors_sum: 136 of 136 runs
-  PASS  1.1   count: 136 of 136 runs
-  PASS  1.1   pieces: 136 of 136 runs
-  PASS  1.1   turnstile: 136 of 136 runs
-  PASS  1.1   floor: 136 of 136 runs
+  PASS  1.1   recount: 152 of 152 runs; mismatches counted afresh 31259, kept by the sampler 31259
+  PASS  1.1   tiles: 136 of 136 runs; tiles counted 1248846, expected 1248846
+  PASS  1.1   still: 136 of 136 runs; 0 of 94251 vertices at walls, pins and strip have moved
+  PASS  1.1   doors_free: 136 of 136 runs; 0 doors used that are none by the wall angles, 2557 used, 2825 doors in all
+  PASS  1.1   doors_sum: 136 of 136 runs; in 731575 by door and 731575 by energy, out 732232 and 732232
+  PASS  1.1   count: 136 of 136 runs; ribbon by ribbon 9957, by the sampler 9957
+  PASS  1.1   pieces: 136 of 136 runs; 0 of 13116 pieces changed
+  PASS  1.1   turnstile: 136 of 136 runs; 0 of 13116 pieces moved beyond their doors, largest move of a net side 2
+  PASS  1.1   floor: 136 of 136 runs; 0 of 13116 pieces are shut and below their floor
   PASS  1.2   all ten tile orientations present in 120 of 120 layouts
 
 2. The scar: forced mismatches per edge length of wall, (floor - 4) / perimeter
@@ -74,9 +102,15 @@ M9 exit test (dry run, pilot seeds): 152 runs
   PASS  4.1   v0.03: share alone through a door 0.275(0.053), predicted below 0.5
   PASS  4.2   share larger for v0.3 than for quench: by 0.077(0.017)
   PASS  4.2   share larger for v0.03 than for v0.3: by 0.167(0.056)
-  PASS  4.3   quench: model minus tiling +0.011(0.003), allowed -0.05 to +0.15
-  FAIL  4.3   v0.3: model minus tiling +0.074(0.033), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
-  FAIL  4.3   v0.03: model minus tiling +0.083(0.060), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  PASS  4.3   quench, both radii: model minus tiling +0.011(0.003), allowed -0.05 to +0.15
+  FAIL  4.3   v0.3, both radii: model minus tiling +0.074(0.033), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  FAIL  4.3   v0.03, both radii: model minus tiling +0.083(0.060), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  FAIL  4.3   doors_r6_v0.03: model minus tiling +0.186(0.071), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  FAIL  4.3   doors_r6_v0.3: model minus tiling +0.085(0.047), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  FAIL  4.3   doors_r10_v0.03: model minus tiling -0.040(0.080), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  PASS  4.3   doors_r10_v0.3: model minus tiling +0.065(0.029), allowed -0.05 to +0.15
+  PASS  4.3   doors_r6_quench: model minus tiling +0.015(0.003), allowed -0.05 to +0.15
+  PASS  4.3   doors_r10_quench: model minus tiling +0.008(0.005), allowed -0.05 to +0.15
    mismatches left, class by class, at 0, 1, 10, 100, 1000, 5000 sweeps (floor)
    doors_r6_v0.03     M    74.6    72.2    69.6    65.2    56.9    53.6   (2.3)
    doors_r6_v0.03     Z    28.2    27.8    27.5    26.2    24.5    23.8   (15.9)
@@ -140,7 +174,11 @@ M9 exit test (dry run, pilot seeds): 152 runs
    pore_heatbath    Z   13.5(3.3)   11.5(2.2)   11.5(2.4)    9.0(1.9)    5.0(1.7)    3.5(1.7)    2.5(1.3)
    pore_heatbath    F   17.5(1.3)   14.5(0.3)   14.5(0.6)   11.0(1.2)    8.5(1.3)    4.8(0.9)    2.0(0.8)
   PASS  5.1   fraction left at 1000 sweeps, door open over shut: 1.06(0.10), predicted above 0.67
+  PASS  5.3   the same, other side: 1.06(0.10), first predicted below 1.5
   PASS  5.1   fraction left at 3000 sweeps, door open over shut: 2.20(0.20), predicted above 0.67
+  FAIL  5.3   the same, other side: 2.20(0.20), first predicted below 1.5  [too weak: three errors exceed 0.5]
+  FAIL  5.1   fraction left at 10000 sweeps, door open over shut: 1.57(0.90), predicted above 0.67
+  FAIL  5.3   the same, other side: 1.57(0.90), first predicted below 1.5  [too weak: three errors exceed 0.5]
    pore_c3  half of the excess has gone after 10^3.33(0.25) sweeps
    pore     half of the excess has gone after 10^3.56(0.19) sweeps
    pore_c5  half of the excess has gone after 10^4.09(0.34) sweeps
@@ -160,15 +198,40 @@ M9 exit test (dry run, pilot seeds): 152 runs
    pore           0 sweeps: on the meeting line 3.12, beside it 3.50 per run
    pore        1000 sweeps: on the meeting line 1.88, beside it 1.62 per run
    pore       30000 sweeps: on the meeting line 1.25, beside it 0.38 per run
+  FAIL  6.2   ghost, 0 sweeps after the arms met: meeting line over the strips beside it 1.24(0.35), predicted below 2
   FAIL  6.2   ghost, 1,000 sweeps after the arms met: meeting line over the strips beside it 1.38(0.31), predicted below 2
 
 7. Controls
   FAIL  7.1   pore_straight over pore, mismatches at the end: 0.94(0.13), allowed 1 +- 0.20  [too weak: three errors exceed the band]
   PASS  7.1   pore_uniform over pore, mismatches at the end: 1.01(0.06), allowed 1 +- 0.20
+  FAIL  7.1   pore_heatbath over pore, mismatches at the end: 1.26(0.06), allowed 1 +- 0.20
   PASS  7.2   heat bath over Metropolis, unpaired at the end: 0.98(0.01), allowed 1 +- 0.10
    just after the front: pore 133.8(9.2), pore_freeze 143.5(11.5), pore_uniform 114.2(14.7)
    the pore tilings that a front left (end of the hold) against long anneals of the same layout:
    anneal_3000    lowest found 73.8, floor 21.2, reached in 0 of 4, unpaired 24.2; behind the front 42.2
    anneal_30000   lowest found 36.8, floor 21.2, reached in 0 of 4, unpaired 23.2; behind the front 42.2
 
-30 of 50 lines pass; failed: 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.4, 2.5, 2.5, 2.6, 3.1, 3.1, 4.3, 4.3, 5.2, 5.2, 6.1, 6.2, 7.1
+8. Lines as first written (commit baf1549), before the dry runs were seen
+  holds  2.3   mean 0.645(0.044), predicted 0.55 +- 0.11
+  holds  3.1   pore: unpaired above the floor by 7(1)%, allowed 15%
+  holds  3.1   pore_v0.03: unpaired above the floor by 9(2)%, allowed 15%
+  holds  3.1   pore_v1: unpaired above the floor by 13(4)%, allowed 15%
+  holds  3.1   pore_straight: unpaired above the floor by 12(2)%, allowed 15%
+  holds  3.1   pore_uniform: unpaired above the floor by 12(3)%, allowed 15%
+  holds  4.3   doors_r6_v0.03: model minus tiling +0.186(0.071), allowed -0.05 to +0.15
+  holds  4.3   doors_r6_v0.3: model minus tiling +0.085(0.047), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_v0.03: model minus tiling -0.040(0.080), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_v0.3: model minus tiling +0.065(0.029), allowed -0.05 to +0.15
+  holds  4.3   doors_r6_quench: model minus tiling +0.015(0.003), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_quench: model minus tiling +0.008(0.005), allowed -0.05 to +0.15
+  holds  5.1   fraction left at 1000 sweeps, door open over shut: 1.06(0.10), allowed 0.67 to 1.5
+  FAILS  5.1   fraction left at 3000 sweeps, door open over shut: 2.20(0.20), allowed 0.67 to 1.5 (this time was not in the first form)
+  holds  5.1   fraction left at 10000 sweeps, door open over shut: 1.57(0.90), allowed 0.67 to 1.5
+  holds  6.1   pore_r3: 69(11)% of the excess within 8 of the wall, predicted 60% or more
+  holds  6.1   pore: 70(5)% of the excess within 8 of the wall, predicted 60% or more
+  holds  6.1   pore_r10: 75(3)% of the excess within 8 of the wall, predicted 60% or more
+  FAILS  6.2   ghost, fronts just met: meeting line over the strips beside it 1.24(0.35), predicted below 2
+  holds  7.1   pore_heatbath over pore, mismatches at the end: 1.26(0.06), allowed 1 +- 0.20
+
+34 of 62 lines pass; failed: 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.4, 2.5, 2.5, 2.6, 3.1, 3.1, 4.3, 4.3, 4.3, 4.3, 4.3, 5.3, 5.1, 5.3, 5.2, 5.2, 6.1, 6.2, 6.2, 7.1, 7.1
+of the 20 lines in their first form 18 hold; not: 5.1, 6.2

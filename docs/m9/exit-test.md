@@ -24,22 +24,38 @@ Pilot runs have seeds that begin with `m9/pilot/`. What they showed is in the re
 4. **A first plan that failed.** Doors were to be read at the cold side. At beta 4 the net count through them wandered between -18 and
    +55 while the pieces lost at most 9 mismatches. They are now read at zero temperature.
 5. **Dry run** (`production.py --dry`, `exit_test.py --dry`): the whole chain on four hot starts, 152 runs. Log: `logs/exit_test_dry.log`. All
-   nine checks held in every run. It changed the plan of the analysis, before any production run:
-   * Lines that state an equality now also need three standard errors to be no larger than the band (asked for by the gates thread). Before, such a line
-     passed the more easily the less it knew. The numbers of runs were raised where this needs it: 160 for the slow front in part b, 80 for pore, pin and ghost
-     in part c.
-   * 2.3: the prediction moved from 0.55 to 0.60, the mean of pilot and dry run. 3.1: the band went from 15% to 20%, because the pilot
-     value is 12%. 6.1: from 60% to "most" (50%), with its error; the dry run gave 69 to 75%. These three bands were set with the pilot numbers in view: if
-     they hold, that is not a prediction that came true.
-   * 5.1 was an equality. What is claimed is that an open door is no faster, so it is one-sided now. Its later reading went from 10,000 to 3,000 sweeps: by
-     10,000 about one mismatch per run is left on the pinned side, and the ratio says nothing.
-   * 3.3 was added: the comparison with long anneals (asked for by the Independent review, because the floor is not always reached).
-   * 6.2 is read 1,000 sweeps after the arms have met, not at once.
-   * 7.1 no longer contains heat bath. That rule accepts moves without cost only half the time, so its clock is slower, and totals at equal time cannot
-     agree. The unpaired mismatches can (7.2).
-   * 2.6 was added: a cut wall keeps pairs on ribbons that miss the pore.
+   nine checks held in every run. It changed the lines of the analysis, before any production run: Section 1.1.
 6. **Run scripts**: `tests/m9/test_runs.py` (a reading leaves the run untouched; losses and doors add up; pore, pin and ghost of one start stand at one
    place; seeds). **Walk model**: `tests/m9/test_walk_model.py` against the exact solution of small cases.
+
+### 1.1 Every line that differs from its first form
+
+The first form of the lines is that of commit baf1549, written before the first dry run was read. The first dry run (140 runs, log `logs/exit_test_dry_first.log`)
+and the second (152 runs, `logs/exit_test_dry.log`) were seen before the present form. **Looser** means that a result could pass now that would have
+failed before. The script prints the first form of each of these lines beside the present one (its Section 8), and the record quotes both.
+
+| Line | First form | Now | Looser? | Why, and what had been seen |
+|---|---|---|---|---|
+| all equalities | difference at most X plus three errors | difference at most X, and three errors at most X | no, stricter | The first form passed the more easily the less it knew, and let heat bath pass 7.1 at 1.26(0.06) in a band of 0.20. The second half was asked for by the gates thread. |
+| 2.3 | 0.55 +- 0.11 | 0.60 +- 0.12 | yes, moved | Dry run 0.645(0.044), pilot 0.55. Set with these numbers in view. |
+| 3.1 | at most 15%, a miss of three errors allowed | below 20% with three errors added | band yes, rule no | Dry run 9(2) to 13(4)%. Set with these numbers in view. |
+| 4.3 | six lines, one for each radius and speed | the six, and three with both radii together | no | For a while only the three pooled lines were left. That hid radius 6 at v = 0.03, +0.19(0.07) in the dry run, outside the band. The six decide again. |
+| 5.1, 5.3 | equal within a factor of 1.5 at 1,000 and 10,000 sweeps | two lines, no faster (5.1) and no slower (5.3), at 1,000, 3,000 and 10,000 | no | Dry runs: 1.18(0.22) and 0.95(0.38), then 1.06(0.10), 2.20(0.20), 1.57(0.90). For a while the upper side and 10,000 sweeps were dropped; both are back. **5.3 is expected to fail at 3,000 sweeps**, and at 10,000 little is left to compare. |
+| 6.1 | 60% or more | above 50% with three errors taken off | limit yes, rule no | Dry run 69(7), 69(7), 75(2)%. |
+| 6.2 | when the arms have just met | then, and 1,000 sweeps later | no | Dry runs 1.56(0.81) and 1.24(0.35) at first, 1.38(0.31) later. |
+| 7.1 | straight front, uniform cooling, heat bath | the same | no | **Heat bath is expected to fail**: 1.26(0.06). It accepts moves without cost half the time, so its clock is slower and totals at equal time need not agree. The unpaired number is compared in 7.2. |
+| 2.6, 3.3 | not there | added | no | 3.3 asked for by the Independent review, because the floor is not always reached. |
+| 3.2, 7.1, 7.2 | against the normal case | against the normal case at the same places | no | The normal case has 80 runs now, the others 40; without this the pairing was lost. |
+
+2.3, 3.1 and 6.1 were set with pilot numbers in view: if they hold, that is not a prediction that came true. The numbers of runs were raised: 160 for
+v = 0.03 in part b, 80 for pore, pin and ghost in part c.
+
+**Tests.** No committed test of M9 was removed, skipped or given a wider tolerance later (`git log -p -- tests/m9`). Two were made weaker *before* their first commit, because what they asserted is false. The random ragged
+holes first asked that every door is used; in 2 of 8 holes some never are, so the test asks that every used end is a door and that at least 70% of the doors are used, and the note says "necessary, not
+sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
+
+**Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
+runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
 
 ## 2. Protocol
 
@@ -93,38 +109,42 @@ Class F at zero temperature behind the front. Share = lost alone through a door 
 
 * **4.1** The share, both radii together, is below 0.10 after a quench, below 0.25 at v = 0.3 and below 0.50 at v = 0.03, each beyond the error.
 * **4.2** It grows in this order, each step beyond the error.
-* **4.3** The walk model at the same total loss lies between 0.05 below and 0.15 above the tiling at each of the three speeds, both radii together.
+* **4.3** The walk model at the same total loss lies between 0.05 below and 0.15 above the tiling at each of the three speeds, for each radius and for both together.
 
 ### 2.6 Part 5: how fast (P4)
 
 * **5.1** The fraction of the excess left on the F pieces of the pore, over the fraction left on the same pieces when the region is pinned,
-  is above 0.67 after 1,000 and after 3,000 sweeps, beyond the error. Reported at the other times.
+  is above 0.67 after 1,000, 3,000 and 10,000 sweeps, beyond the error. Reported at the other times.
+* **5.3** The same fraction is at most 1.5, three standard errors at most 0.5. This is the other half of the first prediction, and is expected to fail at 3,000 sweeps.
 * **5.2** The time in which half of the excess goes grows from cold side 3 to 4 and from 4 to 5, each step beyond the error.
 
 ### 2.7 Part 6: where (P5)
 
 * **6.1** At the end more than half of the excess over the ghost lies within 8 edge lengths of the wall, beyond the error, for radius 3, 6 and 10.
-* **6.2** 1,000 sweeps after the arms of the ghost have met there are fewer than twice as many mismatches on the meeting line (10 wide, from 5 to 30 behind the
-  obstacle) as on the two strips beside it, beyond the error. Reported at 0 and 30,000 sweeps, and for the pores.
+* **6.2** When the arms of the ghost have just met, and 1,000 sweeps later, there are fewer than twice as many mismatches on the meeting line (10 wide, from 5 to 30 behind the
+  obstacle) as on the two strips beside it, beyond the error. Reported at 30,000 sweeps, and for the pores.
 
 ### 2.8 Part 7: controls
 
-* **7.1** Straight front and uniform cooling leave as many mismatches at the end as the normal case at the same places, within 20%.
+* **7.1** Straight front, uniform cooling and heat bath leave as many mismatches at the end as the normal case at the same places, within 20%.
 * **7.2** Heat bath leaves as many unpaired mismatches as Metropolis, within 10%.
 * Reported: flips stopped behind the front; long anneals against the floor and against what the front left.
 
-**How a line is judged.** An equality "within X" passes if the difference is at most X plus three standard errors, *and* three standard errors are at most X. "Beyond
+**How a line is judged.** An equality "within X" passes if the difference is at most X *and* three standard errors are at most X. "Beyond
 the error" means that the statement holds with three standard errors taken off. A line that fails is reported as failed, with its explanation in Section 3.
+Lines whose first form was different are printed in both forms. The present form decides, and the record says where the two disagree.
 
 ### 2.9 Power
 
 From the scatter of the dry run, scaled to the number of runs (the scatter of four runs is itself uncertain by 40%). Equality lines, three expected standard errors against the
-band: 2.1 and 2.2 0.09 to 0.19 against 0.25; 2.3 0.04 against 0.12; 2.5 1.8 against 3; 3.2 0.02 against 0.10; 3.3 0.01 against 0.10; 4.3 0.06 against 0.10; 7.1 0.12
+band: 2.1 and 2.2 0.09 to 0.19 against 0.25; 2.3 0.04 against 0.12; 2.5 1.8 against 3; 3.2 0.02 against 0.10; 3.3 0.01 against 0.10; 4.3 0.06 against 0.10, for one radius at v = 0.03 about 0.08; 7.1 0.12
 against 0.20; 7.2 not known before, about 0.03 against 0.10. Other lines, expected distance from the limit in standard errors: 2.4 about 6; 2.6 about 7; 3.1 5 or more; 4.1 above 10; 4.2 at least 5; 5.1 about 10
 at 1,000 and at least 5 at 3,000; 5.2 4 to 6; 6.1 at least 7; 6.2 about 5.
 
 Most at risk:
 
+* **Expected to fail**: 5.3 at 3,000 sweeps and 7.1 for heat bath (Section 1.1). 5.1 and 5.3 at 10,000 sweeps may be too weak.
 * **2.2** for the ellipse across the front: the dry run has it at 0.72 of the mean, outside the band by less than its error.
+* **4.3** for radius 6 at v = 0.03: +0.19(0.07) in the dry run, above the band by less than its error.
 * **5.2**: the two steps in cold temperature are factors of 2 to 3 in time.
 * **1.1** has no tolerance: one failure in 1,440 runs fails it.
