@@ -1,0 +1,7 @@
+[pass] core: a planted difference is seen at once: cell-199: first at event 150; reference-4406: first at event 150
+[pass] engine against core at every event, cell-199: temperature 2.0; events 50000; flips 12566; differ 0; first []; dearest recount 0.6330142021179199; energies 46; last hash b1354f1a5042529036800a4774ef284476067659fa10246fd89c0430fb8e7d50; seconds 110.2
+[pass] engine against core at every event, reference-4406: temperature 1.0; events 62987; flips 10000; differ 0; first []; dearest recount 214.3839328289032; energies 636; last hash d5a6ce6274bab7609a6b65196602e92f6a22efeeed999befbdb3bb8f5abcc0ac; seconds 16198.0
+[pass] page: a planted difference is seen at once: cell-199: first at event 150; reference-4406: first at event 150
+[pass] page against engine at every event, cell-199: temperature 2; seed 11; events 198101; flips 50000; differ 0; first []; whole_states 500; whole_states_differ 0; page_errors 0; seconds 100.919
+[pass] page against engine at every event, reference-4406: temperature 1; seed 11; events 294127; flips 50000; differ 0; first []; whole_states 500; whole_states_differ 0; page_errors 0; seconds 1550.127
+G45P PASSED: 6 of 6 lines, 0 findings, 0.0 s
