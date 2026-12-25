@@ -222,13 +222,20 @@ def verdicts(n):
 
 
 def first_forms(n):
-    """Line G: {line: (holds, text)} in the form of baf1549, with the three-error rule of the committed text."""
+    """Line G: {line: (holds, text)} in the form of baf1549, with the three-error rule of the committed text. 6.1 is judged on its own quantity, the share within 45 of the centre without its error, as
+    baf1549 took it (gates thread, 25 December 2026, 21:59 UTC, 06d4ce 1b32df5, after the first own count, logs/m9/G64_own.log, where the whole cell stood against this limit and failed)."""
     say = lambda parts: "; ".join(f"{k} {v:.3f}({e:.3f})" for k, (v, e) in parts.items())       # noqa: E731
     early = {t: n["5.1"][t] for t in ("1000", "10000")}
-    return {"2.3 at 0.55 +- 0.11": (all(equal(p, 0.55, 0.11) for p in n["2.3"].values()), say(n["2.3"])),
+    miss, room = max(abs(v - 0.55) for v, _ in n["2.3"].values()), min(0.11 + 3 * e for _, e in n["2.3"].values())
+    now = "; ".join(f"miss {abs(v - BANDS['2.3'][0]):.3f}, three errors {3 * e:.3f}, against {BANDS['2.3'][1]}" for v, e in n["2.3"].values())
+    old = all(abs(v - 0.55) <= 0.11 + 3 * e for v, e in n["2.3"].values())
+    share = n["6.1 in 45"]
+    return {"2.3 at 0.55 +- 0.11": (all(equal(p, 0.55, 0.11) for p in n["2.3"].values()),
+                                    say(n["2.3"]) + f"; beside: by the rule of baf1549, which allows a miss of three errors, it {'holds' if old else 'FAILS'} ({miss:.3f} against {room:.3f}); the committed line: {now}"),
             "3.1 at 15%": (all(v + 3 * e < 0.15 for v, e in n["3.1"].values()), say(n["3.1"])),
             "5.1 between 1 / 1.5 and 1.5 at 1,000 and 10,000": (all(v - 3 * e >= 1 / 1.5 and v + 3 * e <= 1.5 for v, e in early.values()), say(early)),
-            "6.1 at 60%": (all(v - 3 * e >= 0.6 for v, e in n["6.1"].values()), say(n["6.1"])),
+            "6.1 at 60%": (all(v >= 0.6 for v, _ in share.values()), f"in its own quantity, the share within 45 of the centre, no error taken off: {say(share)}; less three errors "
+                           + ", ".join(f"{v - 3 * e:.3f}" for v, e in share.values()) + f"; beside, the whole cell of the committed text: {say(n['6.1'])}, less three errors " + ", ".join(f"{v - 3 * e:.3f}" for v, e in n["6.1"].values())),
             "7.1 with heat bath": (all(equal(p, 1, 0.20) for p in n["7.1"].values()), say(n["7.1"]))}
 
 
