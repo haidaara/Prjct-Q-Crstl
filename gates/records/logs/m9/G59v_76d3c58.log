@@ -1,0 +1,34 @@
+  files that import scripts/m9/common.py at 76d3c58: ['scripts/m9/exit_test.py', 'scripts/m9/production.py', 'tests/m9/test_by_hand.py', 'tests/m9/test_exit.py', 'tests/m9/test_runs.py']
+  v1: 1 failed, 10 passed in 28.47s (29 s)
+  v2: 1 failed, 10 passed in 37.23s (38 s)
+  v3: 1 failed, 10 passed in 34.97s (36 s)
+  v4: 1 failed, 10 passed in 28.72s (29 s)
+  v6: 1 failed, 10 passed in 27.99s (28 s)
+  v5: 1 failed, 10 passed in 30.61s (31 s)
+  v8: 1 failed, 9 passed in 35.00s (35 s)
+  v7: 1 failed, 11 passed in 41.17s (42 s)
+  v9: 1 failed, 10 passed in 38.33s (39 s)
+  v10: 1 failed, 11 passed in 45.50s (46 s)
+  v11: 1 failed, 11 passed in 45.19s (45 s)
+  v12: 1 failed, 11 passed in 52.04s (52 s)
+  v13: 1 failed, 11 passed in 50.80s (51 s)
+  clean: 61 passed, 4 warnings in 273.35s (0:04:33) (274 s)
+  v14: 1 failed, 11 passed in 40.41s (41 s)
+  v15: 1 failed, 11 passed in 42.46s (43 s)
+[pass] the copy without a fault passes tests/m9/test_runs.py, tests/m9/test_exit.py, tests/m9/test_by_hand.py: 61 passed, 4 warnings in 273.35s (0:04:33)
+[pass] v1 caught: pieces: a piece whose shape has changed is compared with itself: 1 failed, 10 passed in 28.47s; test_runs.py::test_every_violation_is_counted
+[pass] v2 caught: pieces: a piece that was not there at first is not counted: 1 failed, 10 passed in 37.23s; test_runs.py::test_every_violation_is_counted
+[pass] v3 caught: turnstile: a net number that has moved is not counted: 1 failed, 10 passed in 34.97s; test_runs.py::test_every_violation_is_counted
+[pass] v4 caught: turnstile: every piece is given two doors: 1 failed, 10 passed in 28.72s; test_runs.py::test_every_violation_is_counted
+[pass] v5 caught: floor: no net number lies below the floor: 1 failed, 10 passed in 30.61s; test_runs.py::test_every_violation_is_counted
+[pass] v6 caught: still: the vertices of the wall are compared with themselves: 1 failed, 10 passed in 27.99s; test_runs.py::test_every_violation_is_counted
+[pass] v7 caught: still: another number of wall vertices passes: 1 failed, 11 passed in 41.17s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v8 caught: still: a vertex must be both on the rim and pinned to be watched: 1 failed, 9 passed in 35.00s; test_runs.py::test_every_check_can_fail
+[pass] v9 caught: doors_free: a passage at an end that is no door is not counted: 1 failed, 10 passed in 38.33s; test_runs.py::test_every_violation_is_counted
+[pass] v10 caught: doors_free: every end of a piece counts as a door: 1 failed, 11 passed in 45.50s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v11 caught: judge: a negative count passes: 1 failed, 11 passed in 45.19s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v12 caught: recount: the energy is compared with itself: 1 failed, 11 passed in 52.04s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v13 caught: tiles: the number is compared with itself: 1 failed, 11 passed in 50.80s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v14 caught: doors_sum: what came in is not compared with the doors: 1 failed, 11 passed in 40.41s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] v15 caught: count: the pieces are not counted: 1 failed, 11 passed in 42.46s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+G59v_76d3c58 PASSED: 16 of 16 lines, 0 findings, 311.2 s
