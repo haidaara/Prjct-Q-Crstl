@@ -191,7 +191,8 @@ Figures: `figures/`, numbers `logs/figures.log`.
 
 **Which runs share their hot starts.** The 40 hot starts of the cell with its strip serve all of part a and b, all of part c with a cut wall, and (0 to 19) part d. The fitting pore and the fitting pin have 40 each of their own.
 Run k takes start k mod 40 and place k. So the 40 hot starts are the independent units; 80 or 160 runs are not 80 or 160 independent samples. For most lines the jackknife pairs what shares a start. Two do not fit exactly: 2.5 pairs the
-fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner takes both errors the other way too (gate G64).
+fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner took both errors the other way too, with a program of its own (gate G64, `G64_own.log`):
+the pore that fits -1.45, error 0.920 against 0.919 here; the pin that fits -1.80, 0.856 against 0.905; the steps of 4.2 0.136, 0.012 both ways, and 0.165, 0.019 against 0.020. No verdict depends on the choice.
 
 **Limits that hold for every number below.**
 
