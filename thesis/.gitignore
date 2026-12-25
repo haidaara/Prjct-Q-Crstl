@@ -1,0 +1,15 @@
+# LaTeX build files; the PDF is built from the sources
+*.aux
+*.bbl
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.toc
+/main.pdf

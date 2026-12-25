@@ -1,0 +1,120 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Order without repetition}
+
+A crystal is ordinarily pictured as one unit cell repeated without end. In 1984 Shechtman, Blech, Gratias and Cahn
+reported a metallic solid that diffracted electrons into sharp spots, as a crystal does, but with an icosahedral
+symmetry that no repeated cell can have~\cite{Shechtman1984}. Such solids are now called quasicrystals. Their
+diffraction spots are sharp because the atoms are ordered over long distances, and the forbidden symmetry is
+possible because the order is quasiperiodic: the spots are indexed by integer combinations of more basic vectors
+than there are dimensions of space~\cite{LevineSteinhardt1986}.
+
+The simplest picture of this kind of order existed before the discovery. A Penrose tiling covers the plane with two
+rhombi, a thick one and a thin one, without gaps and without ever repeating. The tiles carry arrows on their edges. If the arrows
+of neighbouring tiles agree on every shared edge, the result is a Penrose tiling and nothing else, and it
+never repeats~\cite{deBruijn1981a,deBruijn1981b}. A purely local rule therefore produces long-range quasiperiodic order. This makes the tiling
+more than an illustration. If the rule is read as an energy, so that every pair of tiles with disagreeing
+arrows costs something, the Penrose tiling is a ground state, and one can ask the questions of statistical
+physics about it: what heat does to it, how it orders when it is cooled, and what stops it.
+
+Two answers have been given to the question of why quasicrystals are stable. In the energetic picture the
+quasiperiodic structure has the lowest energy, as the arrows suggest. In the entropic picture, the random tiling
+picture, a very large number of disordered tilings share the same average quasiperiodic order, and the free
+energy is lowest because their entropy is highest~\cite{Henley1999}. The model used in this thesis contains
+both: at zero temperature the arrows decide, at infinite temperature only counting does.
+
+\section{Mismatches, and why obstacles matter}
+
+The elementary change in a rhombus tiling is small. Three rhombi that fill a hexagon can be turned by half a
+turn inside it, and nothing outside the hexagon moves. This move is called a flip. In a Penrose tiling a flip leaves two edges on which
+the arrows disagree. I call such an edge a mismatch. Mismatches are the point defects of the model, and they are
+the microscopic form of what the quasicrystal literature calls phason disorder. They can move apart by further flips, along
+a chain of hexagons called a worm, without any further cost~\cite{SocolarLubenskySteinhardt1986,TangJaric1990}.
+A quasicrystal that has been damaged or cooled too fast heals only if its mismatches find each other, or find a way
+out.
+
+Real quasicrystals do not grow in empty space. They contain pores and foreign particles. In 2025 Wang and co-workers followed a
+decagonal Al--Co--Ni quasicrystal by X-ray tomography while it grew round the pores left by casting, and simulated
+the growth of a particle model round an obstacle~\cite{Wang2025}. In both cases the crystal engulfed the obstacle
+and the groove behind it closed; the experiment saw no lasting grain boundary. In the simulation the order is poor on the
+line where the two fronts meet, and then slowly recovers. The authors call this an ``error-and-repair'' process, in which
+the crystal grows with phason defects that relax afterwards. Their work shows the effect and gives no quantitative law for it. It leaves a
+theoretical question open: what does an obstacle do to the mismatches of a tiling that orders by matching
+rules? A pore has a free surface, on which no arrow has a partner. A foreign inclusion that the crystal has
+grown on to is different, because its tiles are there and do not move. There is no reason for the two to act alike.
+
+\section{The question of this thesis}
+
+The thesis studies one well-defined model, and asks three things of it.
+\begin{enumerate}
+\item \textbf{Equilibrium.} How many mismatches does the tiling hold at a given temperature, how much does it
+fluctuate, and does it have an ordered phase?
+\item \textbf{Healing.} How does a hot or damaged tiling lose its mismatches, what stops it, and how long does it take?
+\item \textbf{Obstacles.} What do a pore and a pinned region change in the answers to the first two questions, and why?
+\end{enumerate}
+The model is the four-level model of Tang and Jari\'c~\cite{TangJaric1990}. It is a Penrose tiling with matching-rule energy on a periodic
+cell, in which mismatches of one kind are allowed and all others are forbidden. It was chosen for three reasons.
+Its energy comes directly from the arrows. Its equilibrium properties were published in 1990 with enough
+detail to be checked. And its smallest cells have few enough states that every one can be written down, so that a program can be compared
+with exact answers and not only with other programs.
+
+\section{What is known and what is added}
+\label{sec:contribution}
+
+A thesis built on simulation must separate what it reproduces from what it adds. The following list does this.
+
+\emph{Reproduced.} The equilibrium energy, the specific heat, and the phason stiffness of the four-level model
+(\cref{ch:equilibrium}) were first computed by Tang and Jari\'c. The values here agree with theirs, with smaller statistical
+errors, larger cells, and an independent program. One detail of their procedure, the zero-temperature width that is subtracted before
+the stiffness is read, turned out to matter a great deal, and is worked out here.
+
+\emph{Known in part, and proved here for every state of the model.} A flip changes the match on exactly two edges
+(\cref{prop:twoedge}). For a perfect worm this was observed by Tang and Jari\'c and by
+Ingersent~\cite{TangJaric1990,Ingersent1999}. That a periodic cell must hold at least two mismatches was also known~\cite{TangJaric1990,EntinWohlman1988}, and so was the lower bound on the energy of a strained tiling. Tang and Jari\'c
+obtained it by counting tiles along rows~\cite[Sec.~III]{TangJaric1990}. Mismatches with opposite signs, which can annihilate only on their own line, are described in
+refs.~\cite{SocolarLubenskySteinhardt1986,Kleman2013}.
+
+\emph{Added.} The counting along rows is turned into an exact balance for each single row, called a ribbon here. Each mismatch sits on one ribbon and has a side. On a ribbon that closes on itself, the number of
+mismatches on one side minus the number on the other never changes, and its value follows from the period on which the ribbon closes (\cref{prop:drift}). On a ribbon that ends at a wall it changes only when the arrow on
+an end edge turns over (\cref{prop:balance}). This balance was not found in the literature searched. It explains why a rapidly cooled tiling gets stuck, gives a lower bound on the
+energy of a tiling with any arrangement of pores and pinned regions, and separates the two kinds of obstacle: a pore can absorb
+mismatches and a pinned region cannot. The measurements of \cref{ch:annealing,ch:obstacles} show what this does to
+cooling and healing. A smaller addition is an estimate of the energy at low temperature from the lengths of the worms, without a fitted number (\cref{sec:worms}).
+
+\draftnote{The claim of novelty rests on a literature search made in December 2026, which is not complete. Before submission
+read in full: Entin-Wohlman, Kl\'eman and Pavlovitch (1988); Frenkel, Henley and Siggia (1986) on topological constraints; Misirpashaev (1995); Gr\"unbaum and Shephard on
+holes in Penrose tilings. See \texttt{thesis/SOURCES.md}. The wording ``was not found in the literature searched'' is the
+strongest that is safe today.}
+
+\section{Scope and limits}
+
+The results concern a model and not an alloy. Three limits should be kept in mind throughout.
+
+First, the tiles are rigid, the plane is two-dimensional, and the only energy is that of the arrows. Henley
+calls matching-rule energies ``primarily mathematical''~\cite[p.~489]{Henley1999}. What the model offers is a case in which the mechanism can be followed defect by
+defect.
+
+Second, in two dimensions this model has no ordered phase above zero temperature, as \cref{sec:locking} explains. In
+a three-dimensional stacking of such layers Jeong and Steinhardt did find an ordered phase~\cite{JeongSteinhardt1993}. Statements about the
+temperature dependence of healing therefore belong to the two-dimensional model.
+
+Third, time is counted in attempted flips. The order in which processes happen, and ratios of times under the same rule, have a meaning.
+Seconds do not follow from it~\cite{NewmanBarkema1999}.
+
+\section{How the work was checked}
+
+Simulation results are easy to produce and hard to trust, and much of the effort went into the second part. Each
+stage fixed its pass criteria in writing before its production runs. The sampling program was compared with complete listings of
+all states of two small cells. Results were re-derived by separate programs, and a set of 46 acceptance tests was then run against the
+whole code (\cref{ch:method,app:gates}). Where a criterion was not met, the failure is reported as a failure, together with what was later found to be its
+cause. Two such cases are part of the results in \cref{ch:equilibrium}.
+
+\section{Outline}
+
+\Cref{ch:background} introduces Penrose tilings, their description in five dimensions, phasons, and random tilings.
+\Cref{ch:model} defines the model and proves the statements about flips and ribbons on which the rest depends.
+\Cref{ch:measures} defines what is measured. \Cref{ch:method} describes the Monte Carlo method and its tests.
+\Cref{ch:equilibrium} gives the equilibrium results and compares them with those of 1990. \Cref{ch:annealing} treats cooling and
+healing, and \cref{ch:obstacles} pores and pinned regions. \Cref{ch:front} follows a cold front that moves through the tiling, and
+\cref{ch:growth} growth round obstacles. \Cref{ch:conclusion} concludes.

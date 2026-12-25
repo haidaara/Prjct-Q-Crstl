@@ -1,0 +1,187 @@
+\chapter{Penrose tilings, phasons and random tilings}
+\label{ch:background}
+
+This chapter collects what the rest of the thesis uses. None of it is new. References are given to the equation or page
+where a statement was found, because conventions differ between authors.
+
+\section{The two rhombi and their arrows}
+
+All edges have length one. The thick rhombus has angles $72^\circ$ and $108^\circ$, the thin one $36^\circ$ and $144^\circ$. Each tile carries
+double arrows on the two edges that meet at one of its corners, and single arrows on the other two edges
+(\cref{fig:tiles}). In the thick tile the double arrows meet at a $72^\circ$ corner, in the thin tile at a $144^\circ$ corner,
+and they point to that corner~\cite[Fig.~1]{TangJaric1990}. The matching rule says that two tiles may share an
+edge only if they put the same kind of arrow on it, pointing the same way.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tiles}
+\caption[The two tiles and a piece of a Penrose tiling]{(a) The thick and the thin rhombus with their double and single arrows.
+(b) A piece of a Penrose tiling. Every shared edge satisfies the matching rule; the arrows are left out for clarity.}
+\label{fig:tiles}
+\end{figure}
+
+A tiling of the whole plane in which every shared edge obeys the rule is called a Penrose tiling. It has no translation symmetry~\cite[Sec.~16]{deBruijn1981b}.
+There are infinitely many Penrose tilings, and every finite piece of one occurs in every other one, so that no finite observation can tell
+them apart. This property is called local isomorphism~\cite{LevineSteinhardt1986}. Only eight kinds of vertex occur, with
+known frequencies~\cite{deBruijn1981b,SteurerDeloudi2009}. The ratio of thick to thin tiles is the golden mean
+$\tauG=(1+\sqrt5)/2$.
+
+\section{Five integers for every vertex}
+\label{sec:lift}
+
+Every edge of a rhombus tiling points along one of five directions,
+\begin{equation}
+  \epar{a}=\left(\cos\tfrac{2\pi a}{5},\,\sin\tfrac{2\pi a}{5}\right),\qquad a=0,\dots,4 .
+\end{equation}
+Choose one vertex as the origin and walk along edges to any other vertex, counting $+1$ for each step along $\epar{a}$ and $-1$ for each step
+against it. The result is five integers $\bfn=(n_0,\dots,n_4)$, and because every tile closes on itself they do not
+depend on the path taken. The position of the vertex is
+\begin{equation}
+  \bfr=\sum_{a}n_a\,\epar{a}.
+  \label{eq:position}
+\end{equation}
+The tiling is thus a surface made of unit squares in a five-dimensional cubic lattice, seen in projection~\cite{deBruijn1981a}. The three remaining combinations of
+the five integers do not show in the plane. They are~\cite[Eqs.~(2.8)--(2.10)]{TangJaric1990}
+\begin{equation}
+  \bfh=\sum_{a}n_a\,\eperp{a},\qquad \eperp{a}=\left(\cos\tfrac{4\pi a}{5},\,\sin\tfrac{4\pi a}{5}\right),
+  \qquad h_z=\sum_a n_a .
+  \label{eq:perp}
+\end{equation}
+The two components of $\bfh$ span what is called perpendicular space. The integer $h_z$ is the \emph{index} of the vertex. With a suitable origin
+the vertices of a Penrose tiling have index 1, 2, 3 or 4 and no other value~\cite[Sec.~5]{deBruijn1981a}.
+
+De Bruijn proved that Penrose tilings are the duals of regular pentagrids, that is, of five families of parallel
+lines whose offsets add up to zero (modulo one)~\cite{deBruijn1981a,SocolarSteinhardt1986}. Each crossing of two lines becomes a tile, and each region
+between lines becomes a vertex. In perpendicular space the
+statement takes a compact form. The point $\bfn$ is a vertex of the tiling exactly when $\bfh$ falls inside a pentagon, the \emph{window} of its
+index~\cite[Thm.~8.1]{deBruijn1981b}. The windows of index 1 and 4 are pentagons of circumradius 1, and those of index 2 and 3
+are larger by the factor $\tauG$ \cite[Example~7.11]{BaakeGrimm2013}. The top row of \cref{fig:perp} shows them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{perp}
+\caption[Vertices in perpendicular space]{The vertices of a 1,364-tile periodic cell in perpendicular space, sorted by index. Orange: the four windows. Top: the cell as
+generated, with the lowest possible energy. Every vertex lies in its window. Bottom: the same cell after
+equilibration at infinite temperature. The spread of the points measures the phason disorder.}
+\label{fig:perp}
+\end{figure}
+
+De Bruijn also gave the matching rule a form without arrows. Take an edge between a vertex of index 2 and one of index 3. The
+two rhombi on it must both be acute, or both be obtuse, at the same end~\cite[lemma before Thm.~5.1]{deBruijn1981a}. All other edges
+end at a vertex of index 1 or 4. They carry the double arrows, and the arrow points to that vertex. The index therefore fixes the arrows, a
+fact on which the whole model of \cref{ch:model} rests.
+
+\section{Phasons}
+\label{sec:phasons}
+
+A shift of the window in perpendicular space costs nothing, because it leads to another Penrose tiling. By the usual argument of
+broken symmetry a slowly varying shift must then cost little. The corresponding degrees of freedom are called
+phasons~\cite{SocolarLubenskySteinhardt1986}. In a tiling they are discrete. The window can move only if some
+vertices leave it and others enter, and each such exchange is a flip of three tiles in a hexagon.
+
+When the average of $\bfh$ grows linearly across the tiling, the tiling has a uniform phason strain
+$\mathsf{E}$, the slope of the best plane through $\bfh(\bfr)$~\cite[Eq.~(2.11)]{TangJaric1990}. What remains,
+\begin{equation}
+  \tilde{\bfh}=\bfh-\mathsf{E}\,\bfr ,
+  \label{eq:htilde}
+\end{equation}
+describes the fluctuations. Flips do not change the strain of a tiling with fixed boundary or fixed periods, because a flip only turns three tiles round and the strain is fixed by
+the numbers of tiles of each shape and orientation~\cite[Sec.~6.5]{Henley1999}.
+
+\subsection{Mismatches and worms}
+
+After a flip in a Penrose tiling two edges of the hexagon violate the rule. If the neighbouring hexagon can flip as well, one of the two mismatches moves one step on and no new one is made. A
+row of hexagons on which this can go on is called a worm. Along a worm
+a mismatch is free to move, and it disappears by meeting its partner or by leaving through the edge
+of the tiling~\cite{SocolarLubenskySteinhardt1986,TangJaric1990}. Flipping a complete worm turns one Penrose tiling into another.
+In the dual pentagrid worms belong to singular grids, in which more than two lines pass through one point~\cite[Secs.~11, 12]{deBruijn1981b}. Janot describes the
+same process in the language of alloys, as a random walk of mismatches that ends at a partner or at a
+boundary~\cite[pp.~312--313]{Janot2012}.
+
+\section{Periodic approximants}
+\label{sec:approximants}
+
+A simulation needs a finite tiling without edges. A Penrose tiling is not periodic, but a small uniform phason
+strain makes it so. The result is a periodic approximant: a cell in which the golden mean is replaced by a ratio of successive Fibonacci numbers. The larger the cell, the
+smaller the strain. Tang and Jari\'c give a family of nearly square cells whose sizes grow by about $\tauG^2$ from one to the next, starting with
+11, 29, 76, 199 and 521 tiles~\cite[Eqs.~(6.3)--(6.9)]{TangJaric1990}. The price of periodicity is two mismatches per cell that no
+rearrangement removes~\cite{TangJaric1990,EntinWohlman1988}. \Cref{sec:balance} gives a proof.
+
+\section{Random tilings}
+\label{sec:random}
+
+Drop the arrows, or raise the temperature until they do not matter. Every tiling is then equally likely. The number of tilings grows
+exponentially with the number of tiles, so there is an entropy per tile. Henley's random tiling hypothesis says that this entropy is highest at zero phason
+strain and falls quadratically round it~\cite[Eqs.~(5.1), (5.2)]{Henley1999}. The long-wavelength free energy is then the elastic energy of a surface,
+\begin{equation}
+  \beta F=\frac{K}{2}\int \dd^2r\,\left(|\nabla\tilde h_1|^2+|\nabla\tilde h_2|^2\right),
+  \label{eq:elastic}
+\end{equation}
+where $\tilde h_1,\tilde h_2$ are the two components of $\tilde{\bfh}$ and $K$ is the phason stiffness~\cite[Eq.~(2.26)]{TangJaric1990}. The hypothesis is an assumption that simulations support. It is
+proved only in special cases.
+
+Two consequences are used later. Each component is a sum of independent waves of mean square amplitude proportional to $1/(Kq^2)$. Summing over all waves between the
+tile size and the system size $L$ gives, for both components together,
+\begin{equation}
+  \mean{|\tilde{\bfh}|^2}=2\int\!\frac{\dd^2q}{(2\pi)^2}\,\frac{1}{Kq^2}=\frac{1}{\pi K}\ln L+\text{const}
+  =\frac{1}{2\pi K}\ln N+\text{const},
+  \label{eq:loglaw}
+\end{equation}
+since $N\propto L^2$~\cite[Eq.~(2.30)]{TangJaric1990}. The width grows without limit, but only logarithmically. The surface is rough. For the same reason the
+diffraction peaks of a two-dimensional random tiling are not true Bragg peaks: their height, taken per vertex, falls slowly with
+size~\cite[Sec.~11.6]{BaakeGrimm2013}. In three dimensions the integral converges, and a random tiling can have Bragg peaks.
+
+\section{Matching rules at finite temperature}
+\label{sec:locking}
+
+Between the two limits lies the matching-rule model at temperature $T$. At $T=0$ its energy rises linearly with the strain,
+like the energy of a surface with steps, because each unit of strain needs a number of mismatches~\cite{SocolarLubenskySteinhardt1986}. Such a phase is called
+locked. At high temperature the free energy is quadratic in the strain, \cref{eq:elastic}, and the phase is called unlocked. The question is where the change happens.
+
+In two dimensions the answer given by theory is: at $T=0$. The argument compares the energy of a wall between two shifted regions with the entropy
+the wall gains by wandering, and at any finite temperature the entropy wins~\cite[Sec.~5.3.3]{Henley1999}. The tiling is unlocked at
+every $T>0$. Its stiffness is finite but grows exponentially in $1/T$~\cite[Eq.~(5.11)]{Henley1999}. For the four-level model Tang and Jari\'c compare a tiling with its inflated copy, which looks like a tiling at the higher temperature $\beta-\ln\tauG$, and obtain~\cite[Eq.~(5.18)]{TangJaric1990}
+\begin{equation}
+  K(\beta)\simeq K_\infty\,e^{2\beta}
+  \label{eq:kbeta}
+\end{equation}
+when the temperature goes to zero, in units where one mismatch costs one unit of energy. Tang and Jari\'c found their simulations
+consistent with this. Strandburg and Dressel, with a model that also allows violations of the double arrows and
+with much shorter runs, had concluded that there is a transition at a finite temperature $T_1=0.5(1)$~\cite{StrandburgDressel1990}. The two models agree at low temperature, and
+the two papers differ mainly in how they read the same peak of the specific heat. Jeong and Steinhardt then stacked such layers to a three-dimensional
+crystal and found a transition between a locked and an unlocked phase at a finite temperature, stating that the single layer has
+none~\cite{JeongSteinhardt1993}.
+
+\draftnote{\Cref{eq:kbeta} and the wall argument are quoted, not derived. A derivation of \cref{eq:kbeta} from the worms was tried on 25 December 2026 and did not come out: long waves need worms that cross. The energy did come out, see \cref{sec:worms}.}
+
+\section{Flips as dynamics}
+\label{sec:dynamics}
+
+A flip is a natural elementary step for the approach to order. It is local, it keeps the plane covered, and in a region without holes any two tilings with the same boundary can be connected by
+flips~\cite[Thm.~5]{Kenyon1993}. If the region has a hole this is no longer true. Kenyon draws two tilings of one ring that no sequence
+of flips joins~\cite[Fig.~8]{Kenyon1993}. This is the first sign that a pore is more than a missing piece, and \cref{sec:holes} returns to it.
+
+On long wavelengths the flips let $\tilde{\bfh}$ relax by diffusion: a wave of wave number $q$ decays at a rate proportional to
+$q^2$~\cite[Sec.~6.5]{Henley1999}. Bodini, Fernique and Regnault proposed the cooling of a tiling by flips as a model of quasicrystal
+formation. From simulations they conjecture that the number of flips needed to order grows on average as the power 3/2 of the number of
+tiles~\cite{BodiniFerniqueRegnault2009}. For lozenge tilings, whose tiles have only three orientations, Fernique and Regnault proved that a rule which accepts only
+flips that do not raise the energy never gets stuck~\cite[Prop.~1]{FerniqueRegnault2010}. For Penrose tilings neither paper
+states a result. Whether, and why, such a quench gets stuck there is one of the questions of \cref{ch:annealing}.
+
+Growth is a different process. Tiles are added at a front and later moves are confined to it. Joseph and Elser showed for another tiling that a front that adds and removes tiles near equilibrium can
+grow well-ordered random tilings if it moves slowly~\cite{JosephElser1997}, and Socolar reviews rules by which a Penrose
+tiling can be grown tile by tile~\cite{Socolar1999}. \Cref{ch:front,ch:growth} are concerned with this case.
+
+\section{Clusters}
+
+An alternative to matching rules is to maximise the number of copies of one cluster. Jeong and Steinhardt showed that among all tilings by the two rhombi the Penrose
+tiling, and no other, has the highest density of a certain cluster of tiles, called C. If the area of a thin rhombus is taken as the unit of area, this density is
+$1/(3\tauG+1)\approx0.1708$~\cite{JeongSteinhardt1997}. An energy that only counts such clusters therefore has the Penrose tiling as its ground state;
+an earlier version used the vertex types~\cite{JeongSteinhardt1994}. The density of C
+clusters is used in \cref{ch:measures} as one of several measures of order.
+
+\section{Summary}
+
+A rhombus tiling is a surface in a five-dimensional lattice. Two hidden coordinates $\bfh$ measure how far the surface is
+from an ideal Penrose tiling, and one integer, the index, fixes the arrows. Flips change $\bfh$ locally, and each one makes, moves or removes mismatches. In two dimensions the matching-rule model
+is disordered on long scales at every temperature above zero, with a stiffness that grows exponentially as it is cooled.

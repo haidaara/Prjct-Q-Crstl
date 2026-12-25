@@ -1,0 +1,134 @@
+\chapter{Monte Carlo method and its tests}
+\label{ch:method}
+
+\section{Sampling the Boltzmann distribution}
+\label{sec:metropolis}
+
+\subsection{The rule}
+
+The program follows the rule of Tang and Jari\'c~\cite[Eq.~(6.1)]{TangJaric1990}. One \emph{attempt} is:
+\begin{enumerate}
+\item pick one of the $N$ vertices of the cell, all with equal probability;
+\item if a flip is not possible there, or would leave the four levels, or would move a pinned tile, do nothing;
+\item otherwise compute the change $\Delta E$ of the energy from the two edges of \cref{prop:twoedge} and flip with probability $\min(1,e^{-\beta\Delta E})$, the rule of Metropolis~\cite{Metropolis1953}.
+\end{enumerate}
+A \emph{sweep} is $N$ attempts. An attempt that changes nothing still counts, and the unchanged state is counted again in averages.
+
+This rule has the Boltzmann distribution as its stationary distribution. Take two states $X$ and $Y$ that differ by one flip. The probability of picking the right vertex is $1/N$ in both directions, so
+\begin{equation}
+  e^{-\beta E(X)}\,\tfrac1N\min\!\left(1,e^{-\beta(E(Y)-E(X))}\right)=e^{-\beta E(Y)}\,\tfrac1N\min\!\left(1,e^{-\beta(E(X)-E(Y))}\right),
+  \label{eq:balance}
+\end{equation}
+which is detailed balance~\cite[Eqs.~(2.12)--(2.17)]{NewmanBarkema1999}. If in addition the flips connect all states, the chain converges to the Boltzmann distribution from any start.
+
+\subsection{An error worth describing}
+\label{sec:oldengine}
+
+It looks more efficient to pick only among the vertices where a flip is possible, and to waste no attempt. If $F(X)$ is the number of such vertices, the chance of picking the right one is $1/F(X)$ in one direction and $1/F(Y)$ in the other. \Cref{eq:balance} no longer holds. The chain then
+has the stationary weight $F(X)\,e^{-\beta E(X)}$, which prefers tilings with many places to flip. An early program of this project did this. The size of the error was measured on the 29-tile cell at $\beta=1$: the biased rule gives the mean energy $4.049(8)$, its own stationary distribution predicts
+4.053, and the Boltzmann value is 4.249. The bias is small enough to pass unnoticed and large enough to spoil every comparison. It can be cured by the acceptance factor $F(X)/F(Y)$, or by the rejection-free scheme below, or by picking among all vertices, which is what is done here.
+
+\subsection{Rejection-free sampling}
+
+At low temperature almost every attempt fails. The scheme of Bortz, Kalos and Lebowitz avoids this~\cite{BKL1975}. If the state $X$ has $n_d$ vertices whose flip costs $d$, one attempt succeeds with probability
+\begin{equation}
+  Q(X)=\frac1N\sum_d n_d\min(1,e^{-\beta d}) .
+\end{equation}
+The number $m$ of attempts up to and including the first success is geometric, $P(m)=(1-Q)^{m-1}Q$. One can therefore draw $m$ directly, let the clock advance by $m$ attempts, and carry out a flip chosen from the classes with the right weights. The result has at every attempt number exactly the same distribution
+as the plain rule. Both forms are used. On the periodic cells the gain is modest, a factor of 2.4 at $\beta=4$ on 199 tiles, because the two forced mismatches of the cell can always move at no cost.
+
+Two independent implementations exist, one in Python and one compiled. Every move of the compiled one was compared with the geometry core on all 116,656 flips of the 29-tile cell.
+
+\subsection{Time}
+
+Outside equilibrium the result of a simulation depends on the moves and not only on the energy. Only a local rule can then be read as a dynamics~\cite[Ch.~9]{NewmanBarkema1999}. The flip rule is local, and all times in this thesis are numbers of attempted flips per vertex. They are not converted to seconds.
+
+\section{Do the flips reach every state?}
+\label{sec:ergodic}
+
+For a region without holes and without a restriction on the index, Kenyon's theorem says yes. It covers neither periodic cells nor the four-level rule. The question was answered by listing. On the cells of 11 and 29 tiles all four-level tilings were found by a search that does not use flips. The numbers are 20 and 13,888, and flips starting
+from one tiling reach exactly these. (Complete lists of small patches with a fixed boundary, without an energy, are studied in ref.~\cite{XieHan2026}.) The same holds for 12 small regions with fixed outline, with a pore or with pinned tiles. For larger cells the evidence is that chains with different starts agree.
+
+One exception was found. On supercells of the 11-tile cell some tilings cannot be reached from others, because two families of ribbons never cross there and their order is conserved. The cells used for results have ribbons in every pair of directions and are not affected.
+
+\section{Error bars}
+\label{sec:errors}
+
+Successive states of a chain are correlated. For $n$ readings of a quantity with variance $\sigma^2$ and normalised autocorrelation $\rho(t)$, the error of the mean is
+\begin{equation}
+  \Delta=\sqrt{\frac{2\tint}{n}}\;\sigma,\qquad \tint=\frac12+\sum_{t\ge1}\rho(t).
+  \label{eq:tint}
+\end{equation}
+Two routes to $\Delta$ are used. In \emph{blocking}, neighbouring readings are averaged in pairs again and again. The naive error of the block means rises and then stays constant, and this plateau is the error~\cite{FlyvbjergPetersen1989}. In the \emph{windowed sum}, \cref{eq:tint} is summed up to a window chosen from the data~\cite{Wolff2004}. The larger of the two is quoted. Quantities that are not plain means, such as the specific heat~\cite[Eq.~(2.17)]{LandauBinder2021}
+\begin{equation}
+  c=\frac{\beta^2}{N}\left(\mean{E^2}-\mean{E}^2\right),
+  \label{eq:cv}
+\end{equation}
+get their error by the jackknife over blocks.
+
+Both routes can fail in the same way: a slow motion that a run is too short to show does not appear in any estimate made from that run. The tools were therefore tested against exact answers. On a small cell the full table of transition probabilities is known, and $\tint$ follows from it by solving one linear system. These tests led to the
+following rules for all published numbers.
+\begin{itemize}
+\item A mean is taken over at least eight independent chains, half of them started from ordered and half from disordered tilings, and its error comes from the scatter of the chains and from their internal errors, whichever is larger. With eight chains one standard error means a factor 1.08, and a 95\% interval 2.43, by Student's distribution.
+\item Chains are never selected by whether their own error looks good. Such a selection biases the mean.
+\item An error taken from one chain alone needs a run of at least 800 times the slowest correlation time the quantity can feel.
+\item The start of a run is discarded for at least five times the slowest time.
+\end{itemize}
+
+\section{Tests against exact answers}
+\label{sec:exacttests}
+
+\subsection{The 29-tile cell}
+
+The number of states at each energy of the 29-tile cell is known (\cref{tab:levels}). Every thermal average on this cell is then a finite sum. For example, the mean energy is 6.561196, 4.248673 and 2.387839 at $\beta=0.5$, 1 and 2.
+
+\begin{table}[t]
+\centering
+\caption[Energy levels of the 29-tile cell]{The number of tilings of the 29-tile cell at each energy; 13,888 in all.}
+\label{tab:levels}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+energy & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20\\
+\midrule
+tilings & 32 & 356 & 1,478 & 3,038 & 3,706 & 2,916 & 1,626 & 618 & 110 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Agreement of averages is a weak test, because a wrong rule can give nearly right averages. The sampler was therefore tested in three steps, each of which rules out a different kind of error.
+\begin{enumerate}
+\item \emph{The rule is right.} The table of transition probabilities between all states was built and detailed balance was verified in rational arithmetic, with no sampling.
+\item \emph{The program follows the rule.} Whatever the chain did before, its next step from a given state is an independent draw from the table. Counts of next steps can therefore be tested by chi-square however correlated the chain is. No forbidden step ever occurred, and all tests passed.
+\item \emph{The outcome is the Boltzmann distribution.} In 20 runs, with samples spaced by five exact relaxation times, all 40 chi-square tests of states and levels passed. Three had a probability below 0.05, where two are expected.
+\end{enumerate}
+\Cref{fig:exact} shows the comparison for the energy and the specific heat at sixteen temperatures. The deviations have a root mean square of 0.91 and 0.74 standard errors.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{exact}
+\caption[Sampled against exact values on the 29-tile cell]{Measured minus exact value, in units of the measured error, for the 29-tile cell at sixteen temperatures. The grey band is one standard error.}
+\label{fig:exact}
+\end{figure}
+
+\subsection{A motion that the energy does not show}
+\label{sec:oddmode}
+
+The exact table also gives all relaxation times. At low temperature the slowest motion of the 29-tile cell takes 17, 125 and 917 sweeps at $\beta=2$, 3 and 4. It grows as $e^{2\beta}$, while the energy decorrelates in about one sweep. The motion is the passage between the two sets of lowest states that the half turn of \cref{sec:halfturn} exchanges. It is odd under the half turn and
+the energy is even, so the energy cannot feel it at all. An error analysis of the energy will never reveal it. It matters as soon as an odd quantity is measured, or an obstacle breaks the symmetry. \Cref{ch:annealing} finds the same exponential in the escape from traps.
+
+\section{Acceptance tests}
+\label{sec:gates}
+
+When the first results were complete, a separate campaign of 46 tests, called gates, was designed and run against the whole code. Each gate had written pass criteria before it ran. They covered wrong input, interrupted runs, random number generators, comparison with exact answers in new ensembles, the error tools, and deliberate damage: 38
+faulty copies of the program were made to see whether the tests notice, and 33 were noticed. The five gaps were closed by new tests. Separate programs, written without the project's code, reproduced the geometry, the energy and the exact tables.
+
+The campaign changed no conclusion. It did change numbers. One error bar in the project's records was found to be two times too small (the stiffness at infinite temperature, \cref{sec:infinite}). An exact table for a cell with pinned tiles was wrong and was recomputed. The rules of \cref{sec:errors} on independent chains and discarded starts come from it. Some gates failed as written, in most cases because a criterion was drawn too tightly or a prediction made beforehand was wrong. They are recorded as failed. \Cref{app:gates} lists them.
+
+\section{Reproducibility}
+
+Every chain draws its random numbers from a stream fixed by its seed and its label, so a run can be repeated exactly. Results were rebuilt from an empty directory on the final code, digit for digit. \Cref{app:repro} says how to repeat them.
+
+\section{Summary}
+
+The sampler uses the rule published in 1990 and has been verified against complete enumeration, step by step and not only in averages. Its error bars are tested against exact correlation times. The model has a slow motion that the energy cannot show, which must be kept in mind whenever an odd quantity or an obstacle is involved.

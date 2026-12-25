@@ -1,0 +1,29 @@
+\chapter{Corrections made during the work}
+\label{app:amendments}
+
+Numbers in the working records were corrected when a later test showed an error. The old values stay in the records with the date of the correction. \Cref{tab:amendments} lists those that concern quantities in this thesis. The text uses the corrected values throughout.
+
+\begin{table}[h]
+\centering
+\caption{Corrections that change a number quoted in the thesis}
+\label{tab:amendments}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+quantity & first value & corrected & reason\\
+\midrule
+$K$ at $\beta=0$, five cells & 0.766(4) & 0.766(8) & correlations left out of the error\\
+energy at infinite size, $\beta=2$ & 0.0497 & 0.0499(2) & a straight line in $1/N$ does not hold at low temperature\\
+energy against the published fit, $\beta=3$, 3.5 & 5\% and 15\% below & above by less than the published error & the same; a cell of 9,349 tiles was added\\
+slope of the width at $\beta\ge1.75$ & disagrees with Fig.~22 & agrees & wrong zero-temperature width subtracted\\
+stiffness at $\beta\ge2.5$ & appears to level off & still grows & small cells\\
+pinned 29-tile cell & 5,844 states & 6,624 states & shifted copies merged by mistake\\
+mismatches next to pinned tiles & half as many & 0.77 to 0.67 of the clean value & edges between two pinned tiles had been counted\\
+wall densities at $\beta=4$ & \cref{ch:obstacles}, first runs & long runs & start of the run not forgotten\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A published error was also found on the way: Eq.~(6.6) of ref.~\cite{TangJaric1990}, for the strain of the periodic cells, has the wrong sign as printed. It has no consequence for the results of that paper.
+
+\draftnote{The last sentence is an inference from the fact that the energy depends on the size of the strain and not on its sign. Confirm it before submission.}

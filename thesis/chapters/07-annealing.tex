@@ -1,0 +1,91 @@
+\chapter{Cooling and healing}
+\label{ch:annealing}
+
+\draftnote{Extended outline. All runs of this chapter are finished and checked (41,424 runs, 41 of 41 criteria met; \texttt{docs/m6/}). The numbers below are final. The
+text is a skeleton to be written out: the interpretation in \cref{sec:traps,sec:onestep} is one of the places marked for a deeper theoretical pass.}
+
+\section{Questions}
+
+A hot tiling holds many mismatches, a cold one two per cell. How does it get from one to the other when it is cooled, does it always arrive, and how long does it take? Slow cooling as a way to find low states goes back to Kirkpatrick, Gelatt and Vecchi~\cite{KirkpatrickGelattVecchi1983}. Here the lowest energy of a cell is known exactly (\cref{cor:cells}), so ``healed'' has a sharp meaning here: the energy is 2.
+
+\section{Cooling to zero temperature at once}
+\label{sec:traps}
+
+If only flips that do not raise the energy are accepted, many runs never arrive. \Cref{tab:traps} gives the share that stops above energy 2. It is zero on 29 tiles and rises to 65\% on 3,571.
+
+\begin{table}[t]
+\centering
+\caption[Runs stuck after a quench]{Quench from a random tiling to zero temperature: runs that stop above the lowest energy, with 95\% intervals, and median time of the others.}
+\label{tab:traps}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+tiles & runs & stuck & share & median time (sweeps)\\
+\midrule
+29 & 400 & 0 & 0 [0, 0.010] & 2.7\\
+76 & 400 & 48 & 0.120 [0.092, 0.156] & 9.5\\
+199 & 400 & 89 & 0.223 [0.184, 0.266] & 27.6\\
+521 & 400 & 164 & 0.410 [0.363, 0.459] & 80.3\\
+1,364 & 400 & 216 & 0.540 [0.491, 0.588] & 218.8\\
+3,571 & 200 & 130 & 0.650 [0.582, 0.713] & 640.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What a trap is.} All 48 stuck runs on 76 tiles were followed to the end by listing every state that can be reached without raising the energy. There are 8 such states at energy 4 and 32 at energy 6, and none has a flip that lowers the energy. Each trap holds, besides the two forced mismatches, one or two pairs of
+opposite sides, each pair on \emph{one} ribbon. By \cref{prop:balance} such a pair can only vanish by meeting. Its two members sit in two different worms that are not joined, so each can move freely and they never meet. Lozenge tilings have no such
+traps~\cite{FerniqueRegnault2010}.
+
+\emph{How deep it is.} In all 48 cases a way to energy 2 exists that never stands more than 2 above the trap: a new pair is created on another ribbon, and it opens the road for the first. The depth is that of one pair creation. That every trap of the model has this depth is an observation on 76 tiles and not a theorem.
+
+\section{One activated step}
+\label{sec:onestep}
+
+Points to make, with numbers:
+\begin{itemize}
+\item The passage between the two sets of lowest states takes 102(6), 254(10) and 663(35) sweeps at $\beta=3$, 3.5 and 4 on 76 tiles. The logarithm grows with slope 1.87(8), where one step of cost 2 gives 2.
+\item Runs caught in a trap leave it after times of the same order, 107(28), 152(38) and 891(238) sweeps. Both processes need one pair creation. Nothing makes their prefactors equal.
+\item Consequence: below some temperature that depends on the time available, healing stops, because no new pairs are created.
+\end{itemize}
+
+\section{Holding at one temperature}
+
+Too hot, and thermal pairs are always present. Too cold, and traps hold. In between there is a best temperature, which falls as the cell grows. Pilot runs gave $\beta=3$ on 76 and 199 tiles, 3.5 on 521 and 1,364, and 4 on 3,571. The median times there are 10.2, 36.4, 125, 346 and 1,156 sweeps (\cref{fig:hold}). At equilibrium the probability to find a large cell at exactly
+energy 2 is $\exp(-\Delta/2)$, where $\Delta$ is the mean energy above 2. This is the law for independent pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{m6/figures/hold_time_by_temperature.png}
+\caption[Time to heal at one temperature]{Median time to reach the lowest energy when a random tiling is held at one temperature. (Figure of the working record; to be redrawn in the style of the thesis.)}
+\label{fig:hold}
+\end{figure}
+
+\section{Cooling at a finite rate}
+
+With $\beta$ raised linearly from zero, slow cooling heals nearly every run. A schedule of 16 sweeps per tile leaves 400 of 400, 400 of 400, 397 of 400 and 100 of 100 runs at the lowest energy on 76, 521, 1,364 and 3,571 tiles. At 1/16 sweep per tile the shares are 0.890, 0.680, 0.575 and 0.41 (\cref{fig:cooling}). Spending half of the time at
+the maximum of the specific heat, or at the coldest steps, made no difference that 400 runs could show.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{m6/figures/cooling_rate.png}
+\caption[Mismatches left after cooling]{Mismatches left above the lowest energy after linear cooling, against the length of the schedule. (Figure of the working record; to be redrawn.)}
+\label{fig:cooling}
+\end{figure}
+
+\section{Healing after damage}
+
+After complete disorder the median healing time at the best temperature is 11.6, 32.0, 125, 398 and 1,167 sweeps on 76 to 3,571 tiles. It grows roughly as $N^{1.23}$, a description and not a law, because the temperature differs from size to size. Local damage heals faster: 175 sweeps for a disc of 10\% of 1,364 tiles, 252 for a disc of 30\%.
+
+\emph{A healed tiling is not the old tiling.} Healed cells have the average width of the lowest level, 0.83528(3) against $W_0^2=0.83531(8)$ on 1,364 tiles, and keep about ten vertices outside the window. They end in one of the two sets of lowest states, with even odds. Healing restores the order and not the arrangement.
+
+\section{Does the rule matter?}
+
+Replacing the Metropolis rule by the heat bath gives the same traps and times longer by a factor of 1.39 on 76 tiles and 1.76 on 521. The obstacles to healing belong to the energy and the flips, not to the acceptance rule.
+
+\section{Discussion (to be written)}
+
+\begin{itemize}
+\item Relation to the conjecture of Bodini, Fernique and Regnault on the number of flips~\cite{BodiniFerniqueRegnault2009}: not a test, because the boundary, the energy and the way of picking differ.
+\item Relation to the theorem on slow cooling~\cite{Hajek1988}: it needs the depth of the deepest trap of the model, and only a lower bound is known.
+\item No finite-temperature transition, so there is no critical slowing down to pass through. The time scale is set by pair creation, $e^{2\beta}$.
+\item What of this survives in three dimensions, where a locked phase exists~\cite{JeongSteinhardt1993}.
+\end{itemize}

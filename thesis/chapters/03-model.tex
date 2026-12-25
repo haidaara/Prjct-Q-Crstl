@@ -1,0 +1,361 @@
+\chapter{The model}
+\label{ch:model}
+
+This chapter defines the states, the energy and the moves, and proves four statements used in every later chapter:
+which edges a flip can change, what is conserved along a ribbon, how many mismatches a periodic cell must hold, and what a
+hole can and cannot do. The proofs use only the angles of the tiles and the index of the vertices.
+
+\section{States and moves}
+\label{sec:states}
+
+\subsection{A tiling as a set of integers}
+
+A vertex is stored as its five integers $\bfn$, and nothing else. A tile is a unit square of the lattice $\Zfive$. It is given by
+its lowest corner $\bfn$ and two directions $a<b$, and its corners are $\bfn$, $\bfn+\bfe_a$, $\bfn+\bfe_b$ and $\bfn+\bfe_a+\bfe_b$, with
+$\bfe_a$ the unit vectors of $\Zfive$. Positions in the plane are computed from \cref{eq:position} only when a picture or a Fourier transform needs them. No
+rounding error can therefore accumulate, however many moves are made, and two tilings are equal exactly when their integers are
+equal. The angle between $\epar{a}$ and $\epar{b}$ depends only on $b-a$ modulo 5: the tile is thick for
+$b-a\equiv\pm1$ and thin for $b-a\equiv\pm2$.
+
+\subsection{Flips}
+
+At a vertex $c$ where exactly three tiles meet, their three edges run along $s_x\bfe_x$ for three directions $x$ and signs $s_x=\pm1$. The three tiles are three
+faces of a cube of the lattice, and together they cover a hexagon. The flip replaces them by the three opposite faces of the cube,
+\begin{equation}
+  c\;\longrightarrow\;c'=c+\sum_{x}s_x\bfe_x .
+  \label{eq:flip}
+\end{equation}
+Each tile moves by one step along the direction it does not contain. The outline of the hexagon stays. Applying the rule again at $c'$
+restores the old state.
+
+Measure angles in units of $36^\circ$. The three angles at $c$ are taken from 1, 2, 3 and 4 and add up to 10, which leaves two possibilities. Angles 3, 3, 4 belong to
+two thick tiles and a thin one. This hexagon will be called \emph{long}. Angles 4, 4, 2 belong to two thin tiles and a thick one, the
+\emph{short} hexagon. They are the hexagons D and Q of de Bruijn~\cite{deBruijn1981b}. Two edges with equal signs enclose an angle of 2 or 4 units,
+two with opposite signs 1 or 3. A long hexagon therefore has two equal signs and one opposite, and its flip changes the index of
+the centre by $\pm1$. A short one has three equal signs, and the index changes by $\pm3$.
+
+\section{The energy}
+\label{sec:energy}
+
+\subsection{Bond energies and the four-level restriction}
+
+Every shared edge carries two arrows, one from each tile. Tang and Jari\'c write the energy as a sum over
+shared edges~\cite[Eqs.~(2.1), (2.2)]{TangJaric1990}: zero if both arrows are of the same kind and parallel, $\epsilon_{SS}$ for two
+single arrows that oppose each other, $\epsilon_{DD}$ for two opposing double arrows, and $\epsilon_{SD}$ for a single against a double arrow. In
+their four-vertex model, called the \emph{four-level model} here, $\epsilon_{DD}$ and $\epsilon_{SD}$ are infinite~\cite[Sec.~III\,A]{TangJaric1990}. This is the
+same as a restriction on the index: every vertex must have index 1, 2, 3 or 4. The corners of a tile then have indices
+$(1,2,2,3)$ or $(2,3,3,4)$. Its double arrows lie on the edges that end at the corner of index 1 or 4 and point to that corner, so two tiles
+always agree on them. Its single arrows lie on the edges between index 2 and index 3 and point to the end where the tile has its obtuse angle.
+
+The energy is the number of edges on which the single arrows disagree, times $\epsilon_{SS}$. I set $\epsilon_{SS}=1$ and call
+such an edge a \emph{mismatch}. At inverse temperature $\beta$, in these units, a tiling $X$ of energy $E(X)$ has the weight $e^{-\beta E(X)}$. By de Bruijn's lemma
+(\cref{sec:lift}) the energy can be read without arrows.
+
+\begin{lemma}[de Bruijn]
+\label{lem:arrow}
+An edge between a vertex of index 2 and a vertex of index 3, shared by two tiles, is a mismatch exactly when, at one given end of it, one of the two tiles is acute and the other obtuse.
+\end{lemma}
+
+The energy is thus a function of the positions of the tiles alone. No arrow has to be stored or carried along. The alternative, in which every tile keeps its
+own arrows when it moves, is a different model with other energies, and it is not used here.
+
+\subsection{Edges without a partner}
+\label{sec:openedges}
+
+At the rim of a finite patch, or on the wall of a pore, an edge belongs to one tile only. It carries an arrow but no pair, and it is given
+no energy. This is a choice. The simulations of 1990 used periodic cells and had no such edges. In the particle simulation of Wang et al.\ the obstacle is a body of frozen,
+liquid-like particles, which imposes no matching rule on its neighbours~\cite{Wang2025}, and the choice made here is the tiling form
+of that. An inclusion on which the crystal has grown in registry is represented by the opposite choice, tiles that are present and never move, called a \emph{pinned region}.
+
+\section{Periodic cells}
+\label{sec:cells}
+
+The cells of Tang and Jari\'c have the two period vectors~\cite[Eq.~(6.3)]{TangJaric1990}
+\begin{equation}
+  u=(P,0,-P,-Q,Q),\qquad v=(0,P,Q,-Q,-P).
+  \label{eq:periods}
+\end{equation}
+Both have component sum zero, so the index is the same at both ends of a period. The number of tiles spanned by directions $a$ and $b$ is $|u_av_b-u_bv_a|$. Summing over the ten
+pairs gives, for $P\ge Q\ge0$,
+\begin{equation}
+  N=4P^2+6PQ+Q^2 .
+  \label{eq:ntiles}
+\end{equation}
+Successive Fibonacci numbers $P=F_k$, $Q=F_{k-1}$ give the sequence of \cref{tab:cells}. On a periodic cell the number of vertices equals the number of
+tiles, and there are $2N$ edges.
+
+\begin{table}[t]
+\centering
+\caption[Periodic cells]{The periodic cells. The strain is the first component of $\mathsf{E}$, which for $P=F_k$, $Q=F_{k-1}$ has the size $\tauG^{-2k}$~\cite[Eq.~(6)]{JeongSteinhardt1993}. Every one of these cells must hold at least two mismatches (\cref{cor:cells}).}
+\label{tab:cells}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$k$ & $P$ & $Q$ & tiles $N$ & strain $\tauG^{-2k}$\\
+\midrule
+2 & 1 & 1 & 11 & 0.14590\\
+3 & 2 & 1 & 29 & 0.05573\\
+4 & 3 & 2 & 76 & 0.02129\\
+5 & 5 & 3 & 199 & 0.00813\\
+6 & 8 & 5 & 521 & 0.00311\\
+7 & 13 & 8 & 1,364 & 0.00119\\
+8 & 21 & 13 & 3,571 & 0.00045\\
+9 & 34 & 21 & 9,349 & 0.00017\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A cell is generated by de Bruijn's grid method with rational arithmetic. The result obeys the matching rule except on two edges (\cref{fig:cell}). Repeating a cell $k$ times in both directions gives a
+supercell of the same strain. Supercells separate the effect of size from that of strain in \cref{ch:equilibrium}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{cell}
+\caption[A periodic cell and its two mismatches]{The 199-tile cell and the two ribbons that must each carry a mismatch. Tiles on both ribbons are violet. Each of the two ribbons winds round the
+cell many times and contains 80 tiles. The mismatched edge at the bottom is the periodic image of the one at the top.
+(The sign of $D$ depends on the orientation chosen for the axes; the code uses the mirror image of the convention in the text.)}
+\label{fig:cell}
+\end{figure}
+
+\section{What a flip changes}
+\label{sec:twoedge}
+
+\begin{proposition}[Two-edge rule]
+\label{prop:twoedge}
+In the four-level model a flip changes the match of at most two shared edges. Let $m$ be the direction common to the two like tiles of the hexagon (the two thick
+tiles of a long one, the two thin tiles of a short one), and let $a,b$ be the other two directions. The two edges leave $c+s_a\bfe_a$ and $c+s_b\bfe_b$ along $s_m\bfe_m$. They
+are opposite sides of the hexagon, and each of them, if it is shared by two tiles, turns from matched to mismatched or back.
+\end{proposition}
+
+The two edges are drawn in blue in \cref{fig:flips}. For the proof it is assumed that the tile on the outside of an outline edge is not itself one of the three tiles of the hexagon. This can fail only on a
+cell so small that a hexagon touches its own periodic image.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{flips}
+\caption[The two flips and the two edges they change]{The flips of a long and of a short hexagon. Numbers are vertex indices. The edges in blue are the only ones whose match can change (\cref{prop:twoedge}).}
+\label{fig:flips}
+\end{figure}
+
+\begin{proof}
+Write $\theta_{xy}$ for the angle at $c$ of the tile with directions $x,y$. The outline of the hexagon has three near vertices $P_x=c+s_x\bfe_x$ and three far vertices
+$Q_{xy}=c+s_x\bfe_x+s_y\bfe_y$. At $Q_{xy}$ the hexagon has the angle $\theta_{xy}$. At $P_x$ two tiles meet, and the angle is $(5-\theta_{xy})+(5-\theta_{xz})=\theta_{yz}$, because the three angles
+at $c$ add up to 10.
+
+\emph{One outline edge.} Every outline edge joins some $P_x$ to some $Q_{xy}$. Before the flip the tile inside the hexagon on this edge has at $P_x$ the angle $5-\theta_{xy}$. After the flip it has there the
+angle $\theta_{yz}$. It changes between acute and obtuse exactly when the outline angles at the two ends of the edge, $\theta_{yz}$ at $P_x$ and $\theta_{xy}$ at $Q_{xy}$, are both acute or both obtuse. The
+tile outside does not move, and neither end changes its index. By \cref{lem:arrow} an edge between index 2 and index 3 therefore turns over exactly when the two outline angles at its ends are alike.
+
+\emph{Long hexagon.} All outline angles are 3 or 4 units, hence obtuse. The signs of $a$ and $b$ are equal and that of $m$ is opposite. Take $s_a=s_b=+1$, $s_m=-1$; the other case is its mirror image. Let $c$ have index $i$. The near vertices
+have index $i+1,i+1,i-1$ and the far ones $i+2,i,i$. Only $i=2$ keeps all of them between 1 and 4. The outline edges between index 2 and 3 are then $P_aQ_{am}$ and $P_bQ_{bm}$, both
+along $m$, and both turn over. The tiles at $c$, and after the flip at $c'$, are all obtuse there, so the edges inside the hexagon are matched before and after.
+
+\emph{Short hexagon.} The three signs are equal. Take them positive. Near vertices have index $i+1$, far ones $i+2$, and $c'$ has $i+3$, so $i=1$. All six outline edges join index 2 to index 3. All inner edges
+end at index 1 or 4 and are always matched. The thick tile has directions $a,b$ and the angle 2 at $c$. The outline angles are acute at $Q_{ab}$ and at $P_m$ and obtuse at the other four vertices. The
+only outline edges with two like ends are $P_aQ_{am}$ and $P_bQ_{bm}$, again along $m$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:steps}
+Away from open edges a flip changes the energy by $-2$, $0$ or $+2$. If one of the two edges is open the change is $\pm1$, and if both are open it is zero. Only mismatches on edges of one direction are created, moved or removed by one flip.
+\end{corollary}
+
+For the worms of a perfect Penrose tiling this behaviour was described by Tang and Jari\'c~\cite[pp.~4532--4533]{TangJaric1990} and by Ingersent~\cite[pp.~213--214]{Ingersent1999}. The proposition says that it
+holds in every state of the model, ordered or not, because the indices round a hexagon that can flip are always the same. It was also checked by counting, on all 116,656 flips between the 13,888 states of the 29-tile cell.
+
+The proof shows in passing which flips the four-level rule forbids: those of short hexagons whose centre has index 2 or 3. A long hexagon can always flip.
+
+\section{Ribbons and what is conserved on them}
+\label{sec:balance}
+
+\subsection{Definitions}
+
+A \emph{ribbon} of direction $a$ is a chain of tiles in which neighbours share an edge parallel to $\epar{a}$. The shared edges are its rungs. De Bruijn's rows, Kenyon's
+chains and the trails of Jeong and Steinhardt are the same object~\cite{deBruijn1981a,Kenyon1993,JeongSteinhardt1993}. A ribbon is the dual of one line of the grid. On a periodic cell all ribbons
+close on themselves. In a region with a rim or a pore a ribbon may instead start and end on an open edge.
+
+Inside the hexagon of a flip three ribbons cross in pairs, and the flip lets them cross in the other order. Nothing else happens to them. So flips never change which ribbons a given
+ribbon crosses, whether it closes, or on which open edges it ends~\cite{Kenyon1993}.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1cm}
+\begin{picture}(13,3.2)
+\thicklines
+\multiput(1,0.6)(2.2,0){6}{\line(0,1){1.6}}
+\put(1,0.6){\line(1,0){11}}
+\put(1,2.2){\line(1,0){11}}
+\put(2.1,1.4){\makebox(0,0){$q=+1$}}
+\put(4.3,1.4){\makebox(0,0){$q=-1$}}
+\put(6.5,1.4){\makebox(0,0){$q=+1$}}
+\put(8.7,1.4){\makebox(0,0){$q=+1$}}
+\put(10.9,1.4){\makebox(0,0){$q=-1$}}
+\put(3.2,0.25){\makebox(0,0){\small matched}}
+\put(5.4,0.25){\makebox(0,0){\small double}}
+\put(7.6,0.25){\makebox(0,0){\small mismatch}}
+\put(9.8,0.25){\makebox(0,0){\small double}}
+\put(0.2,2.75){\vector(1,0){2.4}}
+\put(2.75,2.75){\makebox(0,0)[l]{\small walking direction}}
+\end{picture}
+\caption[Tiles and rungs along a ribbon]{Schematic of a ribbon. Each tile has exactly one rung with single arrows, in front of it or behind it. Two tiles that meet at such a rung have leans that
+cancel if it is matched and add up to $\pm2$ if it is a mismatch. The rungs marked ``double'' carry double arrows and always match.}
+\label{fig:ribbon}
+\end{figure}
+
+Walk along a ribbon of direction $a$ in the direction $w_a$, which is $\epar{a}$ turned by a quarter turn. A tile on it, spanned by $a$ and $b$, has a back rung and a front rung. Its corners have indices
+$i,i+1,i+1,i+2$ with $i=1$ or 2, so exactly one of its two rungs joins index 2 to index 3 and carries a single arrow. Let $\sigma=+1$ if the tile's arrow on that rung points to the
+index-3 end, and $-1$ if it points to the index-2 end. Two tiles match on a rung when their $\sigma$ agree.
+
+\begin{definition}
+\label{def:lean}
+The \emph{lean} of a tile on a ribbon is $q=+\sigma$ if its single-arrow rung is in front and $q=-\sigma$ if it is behind. The \emph{lean sum} $D$ of a ribbon is the sum of $q$ over its tiles.
+\end{definition}
+
+The next lemma is a rule that Tang and Jari\'c read off from the six possible pairs of tiles at a single-arrow rung~\cite[pp.~4530--4531, Fig.~3(b)]{TangJaric1990}. In a row of direction 0 a tile with directions $(0,1)$ or $(0,3)$ matches one with $(0,2)$ or $(0,4)$, and every other pair is a mismatch.
+
+\begin{lemma}
+\label{lem:lean}
+The lean of a tile depends only on its two directions, not on its place or its index: $q=-1$ for $b-a\equiv1,3$ and $q=+1$ for $b-a\equiv2,4 \pmod 5$.
+\end{lemma}
+
+\begin{proof}
+Let $f=+1$ if $\epar{b}$ points forward, $\epar{b}\cdot w_a>0$, and $-1$ otherwise. Let $g=+1$ if the angle between $\epar{a}$ and $\epar{b}$ is obtuse and $-1$ otherwise. The tile has this angle at its lowest corner and at the opposite one.
+If $i=2$, the single-arrow rung is the one at the lowest corner, whose index-2 end is that corner. The arrow points to the obtuse end, so $\sigma=-g$. The rung is behind when $f=+1$, so $q=-\sigma f=gf$. If
+$i=1$, the single-arrow rung is the other one, and its index-3 end is the corner opposite to the lowest, so $\sigma=+g$. This rung is in front when $f=+1$, so $q=\sigma f=gf$. In both cases $q=gf$. For $b-a\equiv1,2,3,4$ one has $f=+,+,-,-$ and
+$g=-,+,+,-$.
+\end{proof}
+
+Since flips never change what a ribbon crosses, $D$ is fixed for every ribbon.
+
+\subsection{The balance law}
+
+Call a mismatch of \emph{side} $+1$ or $-1$ according to the $\sigma$ of the tile behind it.
+
+\begin{proposition}[Ribbon balance]
+\label{prop:balance}
+Let $n_+$ and $n_-$ be the numbers of mismatches of side $+1$ and $-1$ on a ribbon with lean sum $D$. If the ribbon is closed,
+\begin{equation}
+  2(n_+-n_-)=D .
+  \label{eq:closed}
+\end{equation}
+If it starts and ends on open edges,
+\begin{equation}
+  2(n_+-n_-)+\sigma_{\mathrm{out}}-\sigma_{\mathrm{in}}=D ,
+  \label{eq:open}
+\end{equation}
+where $\sigma_{\mathrm{in}}$ and $\sigma_{\mathrm{out}}$ are the values of $\sigma$ on its first and last rung, each taken as zero if that rung carries double arrows.
+\end{proposition}
+
+\begin{proof}
+Every shared single-arrow rung has behind it a tile whose single-arrow rung is in front, with lean $+\sigma_1$, and ahead of it a tile whose single-arrow rung is behind, with lean $-\sigma_2$. Every tile has one
+single-arrow rung, so the tiles of the ribbon are paired in this way, one pair for each shared single-arrow rung (\cref{fig:ribbon}). A pair contributes $\sigma_1-\sigma_2$ to $D$. This is zero if the rung is matched and
+$2\sigma_1$ if it is not. The only tiles left over are a first tile whose single-arrow rung is the open starting edge, with lean $-\sigma_{\mathrm{in}}$, and a last tile whose single-arrow rung is the open
+final edge, with lean $+\sigma_{\mathrm{out}}$.
+\end{proof}
+
+\Cref{eq:closed} is a conservation law. On a closed ribbon mismatches are created and removed only in pairs of opposite sides. A mismatch of side $+1$ can disappear only by meeting one of side $-1$ on the same ribbon. The
+analogy is with charges on a wire, where $D/2$ is the total charge. Parts of this picture are known. Socolar, Lubensky and Steinhardt state that a mismatch can only annihilate with another one on the same line~\cite{SocolarLubenskySteinhardt1986}, and Kl\'eman that the two mismatches made by a flip have opposite signs~\cite{Kleman2013}. The signed count on each ribbon as a conserved quantity was not found in the literature searched. \Cref{eq:open} says how the law fails at a surface: the net number changes by exactly one when the arrow on an open end edge turns over. This is the precise form of the older
+remark that a mismatch can leave a tiling through its surface~\cite{SocolarLubenskySteinhardt1986}.
+
+\subsection{Where the charge of a closed ribbon comes from}
+
+The charge $D/2$ can be read from the period on which the ribbon closes. Going once round a closed ribbon of direction $a$ moves a rung by a period $T=(T_0,\dots,T_4)$ of the cell, with $T_a=0$. A tile with directions $a$ and $b$ contributes the step $\pm\bfe_b$, so $|T_b|$ is the number of such tiles on the ribbon.
+
+\begin{proposition}
+\label{prop:drift}
+On a closed ribbon of direction $a$ with closing period $T$,
+\begin{equation}
+  n_+-n_-=\frac D2=T_{a+2}+T_{a+3}=-\frac{2}{\sqrt5}\;\epar{a}\cdot\sum_b T_b\,\epar{b} ,
+  \label{eq:drift}
+\end{equation}
+where the indices are taken modulo 5.
+\end{proposition}
+
+\begin{proof}
+In the notation of the proof of \cref{lem:lean} a tile $(a,b)$ has the step $f\bfe_b$ and the lean $gf$. Hence $D=\sum_b g(a,b)\,T_b=-(T_{a+1}+T_{a+4})+(T_{a+2}+T_{a+3})$. The components of a period add up to zero and $T_a=0$, so the first bracket is minus the second and $D=2(T_{a+2}+T_{a+3})$. For the last form use $\epar{a}\cdot\epar{a\pm1}=\cos72^\circ$, $\epar{a}\cdot\epar{a\pm2}=\cos144^\circ$ and $\cos72^\circ-\cos144^\circ=\sqrt5/2$.
+\end{proof}
+
+In an infinite Penrose tiling a ribbon of direction $a$ runs on average at right angles to $\epar{a}$. On a periodic cell it must close on a period, and the period may have a component along $\epar{a}$. \Cref{eq:drift} says that this drift, in units of $\sqrt5/2$ edge lengths, is the number of mismatches that the ribbon can never lose.
+
+\subsection{The least number of mismatches on a cell}
+
+\begin{corollary}
+\label{cor:cells}
+Every state of the cell $(P,Q)$, $P\ge Q\ge0$, has an even energy, and
+\begin{equation}
+  E\;\ge\;2\,\bigl|P^2-PQ-Q^2\bigr| .
+  \label{eq:emin}
+\end{equation}
+For successive Fibonacci numbers the right-hand side is 2. For a supercell of $k\times k$ such cells it is $2k^2$.
+\end{corollary}
+
+\begin{proof}
+All ribbons are closed. Add \cref{eq:closed} over the ribbons of one direction $a$. The sum $D_a$ of their lean sums is $\sum_b q(a,b)\,|u_av_b-u_bv_a|$. With \cref{eq:periods,lem:lean} this gives $D_0=D_1=D_3=0$ and
+\begin{equation}
+  D_2=2(P^2-PQ-Q^2)=-D_4 .
+  \label{eq:dsums}
+\end{equation}
+For example, the tiles on ribbons of direction 2 number $PQ$, $P^2$, $PQ+Q^2$ and $P^2-Q^2$ for $b=0,1,3,4$, with leans $-1,+1,-1,+1$. Directions 2 and 4 must each have at least $|D_a|/2$ mismatches, which is \cref{eq:emin}. The number of mismatches of direction $a$ has the parity of $D_a/2$, and
+$D_2/2+D_4/2=0$, so the total is even. For Fibonacci numbers $F_k^2-F_kF_{k-1}-F_{k-1}^2=(-1)^{k-1}$. A supercell has $kP$ and $kQ$ in place of $P$ and $Q$.
+\end{proof}
+
+\Cref{eq:emin} is the lower bound of Tang and Jari\'c, worked out for these cells. They count unlike pairs along the rows of tiles, sum over the five directions, and obtain a bound for the energy per tile that is linear in the strain~\cite[Eqs.~(3.1)--(3.3)]{TangJaric1990}. For the 54 cells with $P\le9$ their Eq.~(3.3) and \cref{eq:emin} give the same
+number in every direction (\path{thesis/check/check_model.py}). Their Appendix computes the energy of tilings made by projection and finds that these reach the bound. The generated cells do so in all 54 cases.
+
+\Cref{prop:drift} gives the same bound by a second route and adds how it is shared out. Let $m$ be the greatest common divisor of $P$ and $Q$. The shortest period without a component along $\bfe_2$ is $(Qu+Pv)/m$, so by \cref{eq:drift} every ribbon of direction 2 has $|D|/2=|P^2-PQ-Q^2|/m$. All of them have the same sign, because ribbons of one direction do not cross and are walked in the same sense. Comparison with \cref{eq:dsums}
+shows that there are exactly $m$ of them. The same holds for direction 4. A cell of \cref{tab:cells} therefore has one ribbon of direction 2 and one of direction 4, and each of the two carries one forced mismatch.
+
+The two forced mismatches of an approximant are well known~\cite{TangJaric1990,EntinWohlman1988}. What the ribbons add is their address: one sits on the ribbon of direction 2 and the other on that of direction 4, with opposite sides, in every state at every temperature.
+
+\draftnote{The proofs of this section were checked step by step by a second reader within the project on 25 December 2026, and the statements on every state of the 11- and 29-tile cells (\texttt{docs/theory/ribbon-charge.md}, pull request 21). Entin-Wohlman, Kl\'eman and Pavlovitch~(1988) has been read as an abstract only.}
+
+\subsection{Obstacles}
+\label{sec:obstaclebound}
+
+A pinned region consists of tiles, so every ribbon that enters it leaves it again and stays closed. \Cref{eq:closed} holds with the same $D$, and the energy cannot fall below the bound
+\cref{eq:emin} of the cell without the pinned region. A pore cuts ribbons open. For any layout of rims, pores and pinned regions \cref{prop:balance} gives
+\begin{equation}
+  E\;\ge\;\sum_{\text{ribbons}}\max\!\left(0,\ \left\lceil\frac{|D|-s}{2}\right\rceil\right),
+  \label{eq:bound}
+\end{equation}
+where $s=0,1,2$ is the number of open end edges of the ribbon that join index 2 to index 3. The bound uses the geometry of the walls only, and no knowledge of the state. It can be sharpened: a wall leaves only certain angles
+free, so the tile that sits on an open end edge, and with it $\sigma$ there, may be fixed. In \cref{ch:obstacles} one pore has bound 0 by \cref{eq:bound} and a true minimum of 1 for this reason. For small pores the simple bound is sharp: on the 29-tile cell the lowest energy equals \cref{eq:bound} for each of the 58 pores that consist of one tile, one hexagon or the tiles round one vertex, and the values 0, 1 and 2 all occur.
+
+\subsection{What a hole can hide}
+\label{sec:holes}
+
+Kenyon's theorem that flips connect all tilings of a region fails when the region has a hole~\cite{Kenyon1993}. The reason is visible in the five integers. The five edge vectors add up to zero, so $\bfn$ and
+$\bfn+h(1,1,1,1,1)$ lie at the same point of the plane for every integer $h$. In a region without holes the labels of the outline fix all others. Round a hole the labels of the wall can differ between two tilings by a shift $h$, and no flip changes
+$h$. Such a shift changes the index by $5h$.
+
+\begin{corollary}
+\label{cor:height}
+In the four-level model with fixed outer boundary or fixed periods, all tilings of a region with a hole have $h=0$.
+\end{corollary}
+
+The index has room for four values only, and $h\ne0$ would move it by at least five. The four-level model has therefore no hidden topological charge of this kind in a pore that is cut from a finished tiling. This does not prove that flips connect all states around a pore. It was
+true in every ring small enough to be listed, up to 187,880 tilings. A tiling that \emph{grows} round an obstacle has no fixed outer boundary when its fronts meet, and the question is open there (\cref{ch:growth}).
+
+The nearest published idea is the charge of a decapod, a hole of ten sides in a Penrose tiling. It is the sum of the single arrows round a closed loop, counted with their sense, and it decides whether the hole can be filled without mismatches~\cite[pp.~238--241]{Socolar1999}. That charge belongs to the loop, while \cref{eq:open} assigns one number to each ribbon.
+
+\section{A symmetry}
+\label{sec:halfturn}
+
+Turn a cell by $180^\circ$, that is, replace every vertex $\bfn$ by $(1,1,1,1,1)-\bfn$. Positions change sign, index $i$ becomes $5-i$, and the period lattice is mapped onto itself. Angles are kept, so by \cref{lem:arrow} the energy is unchanged. Each state has therefore a
+partner of the same energy, and any quantity that changes sign under the half turn has mean zero in equilibrium. The mean index minus $5/2$ is such a quantity.
+
+The symmetry has a practical side. The lowest-energy states of a cell form two sets, exchanged by the half turn, and going from one to the other requires new mismatches. At low temperature this is slow, and because the energy is
+the same in both sets, no measurement of the energy can show it. \Cref{ch:method,ch:annealing} return to this hidden slow motion.
+
+\section{The lowest energy level}
+\label{sec:lowest}
+
+On the cells of 29 to 3,571 tiles the two sets were listed by starting from the generated cell, and from its half turn, and following all flips that cost nothing. They contain 16, 49, 144, 400, 1,089 and 2,916 tilings each. These are the squares of
+$F-1$ for the Fibonacci numbers $F=5,8,13,21,34,55$. The natural reading is that each of the two forced mismatches can stand at $F-1$ places on its own closed worm, independently of the other. On 76 tiles a listing confirms it: each stands on 7
+edges, and $7\times7=49$. No proof for all cells is offered here. On the 29-tile cell the complete listing shows that there are no other states of energy 2.
+
+\draftnote{A proof of the count $(F-1)^2$ would give the exact zero-temperature entropy of every cell. It is on the project's list of open proofs.}
+
+\section{Summary}
+
+A state is a set of integers, a move is a step to the opposite corner of a cube, and the energy counts edges whose two tiles disagree about which end is acute. A flip can change two edges at most, both on one ribbon. On each closed ribbon the
+number of mismatches of one side minus the number of the other is fixed. This gives the lowest energy of every cell, separates pores from pinned regions, and shows in which places a mismatch can disappear: at a partner on its own ribbon, or at an open end of that ribbon.
