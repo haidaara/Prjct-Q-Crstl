@@ -60,7 +60,7 @@ records updated.
 | Pin ratio next to pinned tiles counts frozen edges (Independent review of M7, F2) | S1 for one M7 statement | DONE: M7 record, Section 4: on changeable edges 0.772(2), 0.704(6), 0.673(9) at beta 2, 3, 4 |
 | M5's random streams are named by seed and label only: chains of seed 0 to 7 use the same random numbers on every cell and at every temperature (R3, confirmed in src/sampler/streams.py) | S3, closed: G37 E2 passes 4 of 4 (1,000 seeds, beta 1): shared names +0.087(32) and +0.044(32), together +0.066(22), z 2.9; names with the cell -0.002(22). A small correlation is likely; formal fit errors across cells move by 10% at most; entry in the M5 record; seed names hold layout and temperature from M8 on; no core change | done; G37 line E still prints its record |
 | ChatGPT's review R4 of the error tool: the requote's replay of M5's lines and fits did not use the new combination rule; three holes (frozen branch of M5's combine, zero jackknife error, the specific heat's own flags); G24b never read `certified`; rule U3 too crude for groups of chains | S1 candidate for fit statistics, S2 for the holes | R4-1 replay through E6 and M5 amendment corrected; R4-2 changes E9 to E11 (diff read); R4-3 lines Z and K of G24b; R4-4 exact burn-in table G24c; record in error-tool-revision.md Section 12 |
-| Citations to confirm on the page before the report: Newman-Barkema Eq. 3.60 (entropy), Landau-Binder Eq. 2.13 against 2.14 and Sec. 5.9.6, Henley 1991 (1/N) | S3 | References notes do not settle them; ask through the coordinator at the end |
+| Citations to confirm on the page before the report: Newman-Barkema Eq. 3.60 (entropy), Landau-Binder Eq. 2.13 against 2.14 and Sec. 5.9.6, Henley 1991 (1/N) | S3 | DONE 25 December 2026 (References note 22, read on the page): Sec. 5.9.6 right; Landau-Binder 2.13/2.14 wrong, now Eqs. 2.16-2.17 (5th ed.); Newman-Barkema 3.60 does not exist, now Sec. 1.2, Eq. 1.9, and Sec. 3.5, Eqs. 3.45-3.47; Henley right for the isotropy, the 1/N form is ours. Corrected in stage4.md, G29, G31, G34; no verdict changes |
 
 ## ChatGPT reviews
 
@@ -84,4 +84,4 @@ gates/protocols/stage4.md and stage3.md, last sections). G46 is done (verdict in
 plus the records. Main moved while G46 ran; the repeat on the merged tree (row "G46 on M") passes on M2 = c8e80ec,
 which is what pull request 16 leaves on main. The campaign is complete. Final report:
 https://claude.ai/artifact/JHa6MhH1tRAC1zhqxSBvht. Open and not ours to run: G41 on Windows
-(haidar), ChatGPT reviews R2, C3, R1 (paused by haidar), four citations to confirm on the page (References).
+(haidar), ChatGPT reviews R2, C3, R1 (paused by haidar).

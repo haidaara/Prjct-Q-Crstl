@@ -16,8 +16,8 @@ keeps its own net mismatch (the bound `ribbons.lower_bound`; corrected 22 Dec, b
 after the ChatGPT thread computed the bound with the core: the first text said 2 everywhere).
 
 ## G29. Fluctuation equals response
-Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eq. 1.19; Landau and
-Binder Eq. 2.14).
+Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eqs. 1.18-1.19;
+Landau and Binder, 5th ed., Eqs. 2.16-2.17).
 Cells of 521 and 1,364 tiles; beta = 1, 1.5, 2, 2.5, 3. At each beta and at beta +- 0.05 and
 beta +- 0.10: 16 chains of the M5 length. Derivative from the five-point formula
 (-E(b+2h) + 8 E(b+h) - 8 E(b-h) + E(b-2h)) / 12h; the three-point value is reported beside it.
@@ -42,7 +42,8 @@ ln Z = -beta E0 + ln(number of lowest states). Hence
     integral from 0 to infinity of (<E> - E0) d beta = ln(Omega_all / Omega_0),
 and for any beta, with p0(beta) the measured share of time in the lowest level,
     ln Omega_all = ln Omega_0 - beta E0 - ln p0(beta) + integral from 0 to beta of <E>.
-(Newman and Barkema Sec. 1.2.1 and Eq. 3.60; thermodynamic integration.)
+(Newman and Barkema Sec. 1.2, Eq. 1.9, and Sec. 3.5, Eqs. 3.45-3.47 with footnote 13; Landau and
+Binder Sec. 5.8; thermodynamic integration.)
 Grid: beta = 0 to 6 in steps of 0.1 (rejection-free sampler from beta 3.5 up); integral by
 Simpson's rule, repeated on the grid of step 0.2: the two must differ by less than the
 statistical error, else halve the step. The tail beyond beta 6 is 0.5 x (<E> - E0) at beta 6.
@@ -101,8 +102,9 @@ the mirror that exchanges families 1 with 2 and 3 with 5 and keeps 4. If G16 lis
 symmetry of energy and measures, every quantity that is odd under it has mean zero at every
 size and temperature. (b) In the infinite tiling the 2 x 2 matrix M = <h h^T> - <h><h>^T of the
 perpendicular coordinate is a multiple of the unit matrix (a rank-two tensor that is unchanged
-by the five-fold rotation; Tang and Jaric Sec. II; Henley 1991, random tiling elasticity). On a
-periodic cell the strain of the cell breaks this, less and less as the cell grows.
+by the five-fold rotation; Tang and Jaric Sec. II; Henley 1991, Sec. 6.3.1, Eq. 6.12,
+and Sec. 5.2.3). On a periodic cell the strain of the cell breaks this, less and less as the
+cell grows; the 1/N form of line B is this project's assumption.
 Cells 76, 199, 521, 1,364, 3,571; beta 1 and 2; 16 chains each of the M5 length. Axes: along
 and across the mirror line in perpendicular space.
 - A. The off-diagonal element of M in these axes is zero: z line per cell and beta (ten lines).
@@ -293,7 +295,8 @@ Rule 4, for every gate of this stage (R3 finding 13):
 Per gate:
 - G29. B: the ten first-pass differences are judged with the calibrated rule above; on a
   rejection all ten are repeated together, not the rejected ones alone. The citation of the
-  energy form (Landau and Binder Eq. 2.13 or 2.14) is checked on the page before the report.
+  energy form was checked on the page on 25 December 2026: Landau and Binder, 5th ed.,
+  Eqs. 2.16-2.17 (not 2.13 or 2.14, as first written).
 - G30. A slope needs two levels above 100 counts, the fit test three. With two levels the fit
   line is UNJUDGED ("no degree of freedom"), not a pass. The planted-error line must be
   rejected by the slope itself, in the predicted direction.

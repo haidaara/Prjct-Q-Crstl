@@ -14,11 +14,14 @@ shown here, with the place where it is checked by the code.
 |---|---|---|
 | R. Kenyon, "Tiling a polygon with parallelograms", Algorithmica 9, 382 (1993) | [page] Lemmas 1, 2, Theorems 3, 5, Lemma 6, Corollary 7, Fig. 8 (as an image), Theorem 13 | ribbons, flips join all tilings of a region without holes, failure with a hole |
 | L.-H. Tang and M. V. Jaric, Phys. Rev. B 41, 4524 (1990) | [page] (M3 to M6) | the four-level model, worms (p. 4532), row counts of Sec. III |
-| J. E. S. Socolar, T. C. Lubensky and P. J. Steinhardt, Phys. Rev. B 34, 3345 (1986) | [extract] | a mismatch moves along its worm, meets a partner or leaves; jags round a dislocation |
-| H.-C. Jeong and P. J. Steinhardt, Phys. Rev. B 48, 9394 (1993) | [extract] | trails (ribbons) and their two orientations |
-| Wang et al. 2025, supplement Secs. 1.5 and 2.6 | [extract] | phason strain along a pore wall; local order from filtered Bragg peaks |
+| J. E. S. Socolar, T. C. Lubensky and P. J. Steinhardt, Phys. Rev. B 34, 3345 (1986) | [extract, confirmed] | a mismatch moves along its worm, meets a partner or leaves; jags round a dislocation |
+| H.-C. Jeong and P. J. Steinhardt, Phys. Rev. B 48, 9394 (1993) | [extract, confirmed] | trails (ribbons) and their two orientations |
+| Wang et al. 2025, supplement Secs. 1.5 and 2.6 | [extract, confirmed] | phason strain along a pore wall; local order from filtered Bragg peaks |
 | F. Chavanon and E. Remila, "Rhombus tilings: decomposition and space structure" (2006) | [web] | flips in zonotopes; no holes there |
 | N. Saldanha, C. Tomei et al., on domino tilings of regions with holes | [web] | flips join two tilings exactly when the flows across cuts agree |
+
+"Confirmed" (25 December 2026): the References thread has read these three in full (brain map
+notes 03 and 13), and they support what is taken from them here.
 
 A search for work on flips with pinned tiles or fixed inclusions in rhombus tilings found
 nothing. Section 4 below is therefore our own, and is labelled so.
@@ -119,11 +122,20 @@ What follows:
    mismatch walks along its worm and leaves through the surface" (Socolar, Lubensky and
    Steinhardt [extract]; Tang and Jaric p. 4532 [page]). A pore cuts closed ribbons open and
    so lets the forced mismatches of the cell leave: the lowest energy with a pore can be
-   below 2, and odd energies occur.
+   below 2, and odd energies occur. A mismatch made or removed at a wall costs 1, not 2, so
+   single mismatches are common near a wall down to low temperature.
 3. **A lower bound on the energy:** every state has at least the sum over ribbons of
    max(0, (|D| - s) / 2) mismatches, s the number of the ribbon's open end rungs that join
    index 2 to 3 (`ribbons.lower_bound`). It is 2 for every clean cell and every pinned
-   layout, and 0 for the pore layouts of M7.
+   layout, and 0 for the pore layouts of M7. *The bound is not sharp where the wall fixes the
+   end tile* (References note 21, added 25 December 2026). The arrow on an open end rung is
+   set by the tile that stands on it, and wall edges never move, so the tile must fit the
+   angles that the wall leaves there. With c_start and c_end the leans of the end tiles (0 at a
+   double-arrow end), a ribbon has at least the least value of |D - c_start - c_end| / 2 over the
+   end tiles that fit. For the radius-6 pore one family-2 ribbon (D = -2) ends where only a
+   36-degree corner fits; the tile there has lean +1, so |net| >= 1 and the lowest energy is 1.
+   For the other layouts of M7 the value is that of the simple bound. So the lowest energy
+   depends on the exact shape of the wall, not on the size of the pore.
 4. **Traps.** M6's traps are a +1 and a -1 mismatch on one ribbon in two worms that are not
    joined (References note 20). The balance shows why the pair costs nothing to keep and 2
    to remove by any path that must first create another pair. With a wall the pair has a

@@ -419,3 +419,23 @@ longer). The beta-4 numbers of Section 3.4, which carry no criterion, are supers
    standard error is not an interval; exact intervals and upper limits are in table 3 of
    `gates/records/G25_systematics.md`. Example: damage round the radius-6 pin, 0.08(6) from 4
    events: the exact 68.27% interval is 0.042 to 0.143.
+
+25 December 2026 (References thread, cross-check note 21). No criterion and no verdict
+changes. The original text above stays as it was.
+
+1. **Item 3.9.1 is closed: the radius-6 pore's lowest energy is 1.** One family-2 ribbon
+   (116 tiles, D = -2) ends at a rung where the wall leaves an angle of 36 degrees; only the
+   family-0 thin tile fits there, its lean is +1 and frozen, so the ribbon keeps |net| >= 1.
+   The ribbon bound of research note Sec. 3 is not sharp where the wall fixes the end tile;
+   with the wall angles taken into account it equals the lowest energy seen on all ten layouts
+   tested (References script `m7_sharper_bound.py`; Independent review script `wall_angles.py`;
+   both in the project files, not in this repository). A pore's lowest energy depends on the
+   exact shape of its wall, not on its size.
+2. **At a wall a flip at an open rung makes or removes one mismatch at cost 1.** On the
+   radius-10 pore at equilibrium the unpaired mismatches are 3.35, 1.49, 0.72 at beta 3, 4, 5
+   against paired 7.86, 1.12, 0.18 (References log `m7_wall_singles.log`). Slow reaching of the
+   lowest energy after fast cooling needs no trap.
+3. **Item 3.9.4:** the three sources read in extract were read in full by the References
+   thread (brain map notes 03 and 13) and support what M7 takes from them.
+4. **"Small pins slow most" holds also per free vertex:** about 3,470, 1,300, 490 sweeps for
+   radius 3, 6, 10 against 393 clean, at beta 3.5. No explanation is offered.
