@@ -12,9 +12,12 @@ records updated.
 | Gates | State | Who |
 | --- | --- | --- |
 | G01 | FAILS as written, 2 of 4 (S3), by the record made on 25 December 2026 (`G01.json`, `gates/g01_frozen_tree.py`). Until then this file said "passed" with no record, log or script behind it. What git shows: the frozen tree of 11 December (2d07e35) is five merges, each made again without a conflict and with the recorded tree; the final M7 head came in with one conflict, a compiled Python file tracked by mistake; 289 unit tests pass on 2d07e35 (run on 25 December, `logs/G01_tests_2d07e35.log`). What was not done: no pull request head was tagged, and no list of conflicts was written at the time. The content is covered by G02 and G46 | done |
-| G02, G07, G08, G10, G11, G13, G14, G17, G18, G19, G22, G40, G41 (Linux), G42, G43, G45 | passed | done |
-| G04, G05, G06, G09, G12 | PASS on the fixed code (door fixes merged 22 Dec, 424 unit tests) | done |
-| G15, G16, G44 | PASS on the fixed code (G15 amended: restored run against an uncut run; law line for cut calls) | done |
+| G02, G07, G08, G10, G11, G13, G14, G17, G18, G19, G22, G40, G41 (Linux), G45 | passed | done |
+| G42, G43 | pass as amended, 2 of 2 each; **fail as first written**: the line "every walk makes its flips" failed in both first runs (walks 64 and 101 of 200 stand on a layout with no allowed flip) and was eased on 11 December to accept such a walk (`G01-G46_first_forms.md`, row 55). That first form fails today in both gates | done |
+| G04, G09 | PASS on the fixed code (door fixes merged 22 Dec, 424 unit tests); no line changed | done |
+| G05, G06, G12 | pass on the fixed code **and on eased lines**; each **fails as first written** today. G05: three lines of the Python samplers ("no index rule" must be refused; such a tiling is a valid state for them), rows 7. G06: `linear_beta` with one step and `set_beta` with a list of one temperature, rows 8 and 9 (row 9 decided by the runner, accepted by the gates thread on 25 December). G12: line 7 (single ratios in 0.8 to 1.2; today 0.981 to 1.232) and line 9 (Wilson interval exactly inside 0 to 1; at k = 0 the lower end is 5.6e-17), rows 14 and 15. The door fixes alone did not make these pass (`G01-G46_first_forms.md`) | done |
+| G16, G44 | PASS on the fixed code; no line changed | done |
+| G15 | passes as amended, 5 of 5; **line C fails as first written** and would fail today by construction (a restored rejection-free run takes another path than a run never cut). Eased on 22 December after failed runs to "equals an uncut run whose calls also stop there", with a new line E on the law (rows 16 and 17) | done |
 | G03, G39 | fail on records only (S3), unchanged on the final core: G03 3 of 4 (numbers of the records not all traced by the script; traced by hand), G39 11 of 12 (M6's dry run meets 38 of 41 criteria with a tenth of the runs; production 41 of 41) | done |
 | G20, F1 | G20 FAILS as written, 45 of 46 (the census without flips finds 514 tilings on the 22-tile supercell, the flip listing 342). Finding 1 answered and closed (S3): F1 14 of 14, the blind fixture gave exactly the four predicted groups | done |
 | G21, F2 | G21 FAILS as written, 12 of 13 (23 slow modes without a monitor); F2 FAILS as written, 6 of 8 (the two blind lines on the 29-tile star at beta 2 and 3). Finding 2 CONFIRMED and RESTATED after ChatGPT's review R3: the position x of the tiling relative to an obstacle is the slowest coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps); energy and wall density are ASSOCIATED with x (F2 line C, 38 lines, z up to 16), which is ordinary equilibrium behaviour and no bias by itself. M7's window held 0.6 to 49 times of x (rule: 800). Long runs agree with M7's values (42 of 42; 8 of 102 requoted numbers move over 2 errors, none over 3; none of M7's 16 criteria changes). Class S3: M7's values stand, the long-run values are quoted beside them. Clean cell at beta 4 settled: the tiling does not move there (hot starts included), so a zone fixed in space is measured at one position (0.960(9) of the bulk in 80 chains); with the zone at a random place per chain the ratio is 1.006(8), as the shift symmetry demands (pre-stated test (c), M7_clean_ratio.txt); like for like at beta 4 uses the pooled clean value 0.9973(14). M7 record AMENDED (Section 4, 23 December). Burn-in judged with the exact table G24c: beta-4 numbers superseded by the long runs | done |
@@ -120,3 +123,30 @@ with the three lines as first written.
 One more of the same kind, found by the runner's table of my own amendments
 (`gates/records/G67_H.md`): I eased three lines of G62 after a trial had shown them
 failing. Taken back in `gates/protocols/m9.md`; G62 is recorded as failed as first written.
+
+## 25 December, 20:38 UTC: after the audit thread's check of the table of first forms
+
+The table `G01-G46_first_forms.md` (57 rows) was checked by me and then by the thread "Audit
+past checks for weakening" (`/mnt/project-files/audit-2025-12-25/gates-first-forms/check.md`).
+The audit found what my check had missed; each point below I looked up myself before writing it.
+1. **G05, G06, G12, G15, G42, G43 pass on fixes and on eased lines, not on fixes alone.** This
+   file and the final report said "pass on the fixed code" or "passed". The rows above now say
+   which first forms fail today. The easings are reasonable (each first form asked something
+   a correct program cannot or need not do); they had not been said.
+2. **G35 is 53 passed and 1 unjudged by its own protocol, INCOMPLETE, not 54 of 54.** The line
+   "A 199 tiles, beta 3.0: s_b" was judged with chains of 387 to 680 of the quantity's own
+   times and 0 of 16 trusted heat-bath chains, where the amendment of 23 December asks 800
+   slow times or UNJUDGED. I let it stand on 23 December at 20:19:59 with a reason written
+   after the record of 20:18:45 (the error comes from the scatter of 16 chains). That was an
+   easing after the result, mine. The line is run again with chains of at least 800 of its
+   own times (asked of the runner as G35y); until then G35 stands as incomplete in one line.
+3. My check file said that six rows "say what the row says". For row 53 that was wrong: the
+   commit gives the machine's arithmetic as the reason, the row said the revised kernel. I had
+   read the commit and not compared the reason. Rows 15, 26, 45, 53, 55 are corrected by the
+   runner and a row for G31's amount of data is added.
+4. Four more parts of the plan of 11 December that ran narrower, beside G20: G24 (no line
+   for the error bar of the width), G34 (no infinite temperature, no pass line for the two
+   routes to the stiffness), G33 (the control is a cooling run, not two zones), G11 (2e9
+   attempts and an extrapolation, not 1e10). Pass lines for G24P and G34P and the sentences
+   for G33 and G11 are in `gates/protocols/plan-gaps.md`.
+No verdict of a milestone changes by any of this.
