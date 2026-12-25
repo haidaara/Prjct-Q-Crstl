@@ -14,6 +14,8 @@ B. The list gates/records/G26P_seeds.txt: every run of scripts/m4 to scripts/m7,
    A run is (script, sampler, system, temperature or schedule, start, lengths, seed); the same run read by two scripts is one run. What is hashed is
    repr(seed) + "/" + the name of the stream, so two runs share their streams when repr(seed) is the same; the list does not ask whether the
    generators differ (Python's in M4, xoshiro in the kernel), it only says so.
+   For every pair of scripts that shares seeds the program says whether the numbers themselves are shared (same generator and the same way from seed to
+   stream) and whether a number of a record combines the two runs as if they were independent (``PAIRS``, read by the runner in the records named there).
    Lines: (1) no seed twice inside one condition (runs that are averaged together), M5 included; (2) no seed in two runs of different conditions or
    milestones, M5's plain numbers excepted (G37 E); (3) every place in the scripts that makes a sampler or a random stream (found in their syntax trees) is
    covered by the list or named here with the reason why it makes no result; (4) the stores hold the runs of the list.
@@ -179,7 +181,7 @@ def runs_m5():
              "addendum.py": [addendum.settings(b, s, late) for b in late for s in range(CHAINS)] + [addendum.cold_settings(s) for s in range(4)]}
     for script, settings in lists.items():
         for s in settings:
-            names.add(chain_name(s))
+            names.add(chain_name({"turned": False, "hot_start": 0, "phason": True, "schedule": None, "version": 1} | s))
             rows.append(("M5", script, f"{s['tiles']} tiles, beta {s['beta']}", "xoshiro", repr(s["seed"]), json.dumps(s, sort_keys=True)))
 
     def add(script, condition, generator, seed, run):
@@ -198,9 +200,12 @@ def runs_m5():
         add("exit_test.py, part 2", "quenches of 76 tiles", "xoshiro", ("m5-exit-2-quench", k), k)
     for k in range(8):
         add("ring_profile.py", "rings, 4,406 tiles", "Python mt19937", ("m5-rings", k), k)
-    exact = error_tools.exact_values(error_tools.FIXTURES)
-    for name, b, q in error_tools.FIXTURES:
-        tau = exact[(name, b, q)][2]
+    store = ROOT / "data/gates/g26p/exact.json"
+    if not store.exists():
+        exact = error_tools.exact_values(error_tools.FIXTURES)
+        store.parent.mkdir(parents=True, exist_ok=True)
+        store.write_text(json.dumps([float(exact[f][2]) for f in error_tools.FIXTURES]))
+    for (name, b, q), tau in zip(error_tools.FIXTURES, json.loads(store.read_text())):
         lengths = [("A", 100_000, range(24))]
         if (name, b) != ("patch36", 0.5):
             lengths += [("B", int(x * tau), range(1000, 1000 + (200 if name != "patch36" else 40))) for x in error_tools.LENGTHS if name != "patch36" or x <= 3000]
@@ -210,6 +215,27 @@ def runs_m5():
                 add("error_tools.py", f"part {part}, {name}, beta {b}, {q}, {n} sweeps", "Python mt19937" if python else "xoshiro",
                     ("m5-error-tools", k) if python else ("m5-error-tools", name, b, q, n, k), k)
     return rows, names
+
+
+CALIBRATION, SPEED, TOOLS = "M4 plateau_calibration.py", "M4 exit_test.py, part_speed", "M5 error_tools.py"
+OTHER_NUMBERS = "no number is shared: the seeds reach the generators in different ways"
+PAIRS = {            # (severity or "", does a number of a record combine the two runs as if they were independent?)
+    (CALIBRATION, CALIBRATION): ("S3", "the 15 kinds of series are made from the same 200 sets of Gaussian numbers. Every row of docs/m4/logs/plateau_calibration.log is an "
+                                       "average over the 200 seeds of one kind; no number of the record combines two rows. The rows are not independent of each other."),
+    (SPEED, SPEED): ("S3", "16 timing runs with seed 1, half Metropolis and half rejection-free, four temperatures on two systems; each gives its own time of a sweep "
+                           "and share of moves; no number combines two of them as independent."),
+    (TOOLS, TOOLS): ("S3", "the 36-tile patch at beta 1 and at beta 0.5 (part A) uses seeds 0 to 23 for both, and at beta 1 (part B) seeds 1000 to 1039 for three lengths, so the "
+                           "shorter runs are the beginnings of the longer ones. One pass line of part A pools all fixtures: rms z 1.17 over 192 runs, limit 2. Without the "
+                           "patch at beta 0.5 (rms z 1.54, 24 runs) the numbers of docs/m5/logs/error_tools.log give 1.11 over 168. A mean square stays right when "
+                           "runs are correlated, only its scatter grows; the line holds either way. Part B judges each length alone."),
+    (CALIBRATION, SPEED): ("", OTHER_NUMBERS), (CALIBRATION, "M5 chains"): ("", OTHER_NUMBERS), (SPEED, "M5 chains"): ("", OTHER_NUMBERS),
+}
+PAIRS = {tuple(sorted(k)): v for k, v in PAIRS.items()}
+CHAINS_OF_M5 = ("production.py", "production.py, pilot", "addendum.py", "addendum.py, pilot", "rerun_untrusted.py", "zero_temperature.py")
+
+
+def family(row):
+    return "M5 chains" if row[0] == "M5" and row[1] in CHAINS_OF_M5 else f"{row[0]} {row[1]}"
 
 
 def spec_rows(milestone, script, condition, specs):
@@ -292,17 +318,27 @@ def places():
 
 
 def compress(seeds):
-    """'text/0..399' for runs of numbers at the end of the seed's text."""
-    groups = defaultdict(list)
+    """The seeds with their last whole number written as ranges: 'text/0..399', ('text', 0..63), 0..15, 100."""
+    groups = defaultdict(set)
     for s in seeds:
-        head, _, tail = s.rstrip("')").rpartition("/") if "/" in s else s.rstrip(")").rpartition(", ") if "," in s else ("", "", s)
-        groups[head].append(int(tail) if tail.isdigit() else tail)
+        value = ast.literal_eval(s)
+        if isinstance(value, int):
+            groups["@"].add(value)
+        elif isinstance(value, tuple) and isinstance(value[-1], int):
+            groups[repr((*value[:-1], "@")).replace("'@'", "@")].add(value[-1])
+        elif isinstance(value, str) and "/" in value and value.rpartition("/")[2].isdigit():
+            groups[repr(value.rpartition("/")[0] + "/@")].add(int(value.rpartition("/")[2]))
+        else:
+            groups[s].add(None)
     out = []
-    for head, tails in groups.items():
-        t = sorted(tails, key=str) if any(isinstance(x, str) for x in tails) else sorted(tails)
-        whole = all(isinstance(x, int) for x in t) and len(t) > 1 and t == list(range(t[0], t[0] + len(t)))
-        sep = "/" if head.startswith(("'", '"')) else ", " if head else ""
-        out.append(f"{head}{sep}{t[0]}..{t[-1]}" if whole else "; ".join(f"{head}{sep}{x}" for x in t))
+    for text, numbers in groups.items():
+        ranges = []
+        for x in sorted(numbers - {None}):
+            if ranges and x == ranges[-1][1] + 1:
+                ranges[-1][1] = x
+            else:
+                ranges.append([x, x])
+        out.append(text.replace("@", ", ".join(str(x) if x == y else f"{x}..{y}" for x, y in ranges)))
     return "; ".join(out)
 
 
@@ -329,14 +365,22 @@ def part_b(gate):
     twice = [k for k, c in inside.items() if c > 1]
     gate.line("B no seed twice inside one condition", not twice, f"{len(rows):,} runs in {len({r[:3] for r in rows}):,} conditions; twice: {len(twice)} {twice[:3]}")
     shared = {s: list(runs.values()) for s, runs in across.items() if len(runs) > 1}
-    known = {s: w for s, w in shared.items() if s.isdigit() and {x[0] for x in w} == {"M5"}}
-    other = {s: w for s, w in shared.items() if s not in known}
-    kinds = defaultdict(list)
-    for s, w in other.items():
-        kinds[" + ".join(sorted({f"{m} {script} ({g})" for m, script, _, g in w}))].append(s)
-    gate.line("B no seed in two runs, M5's plain numbers excepted", not other,
-              f"{len(across):,} seeds; {len(known)} plain numbers of M5 alone (G37 E): {compress(known)}; others {len(other)}: "
-              + "; ".join(f"{k}: {len(v)} seeds {compress(v)[:80]}" for k, v in kinds.items()))
+    pairs = defaultdict(set)
+    for s, w in shared.items():
+        for i, x in enumerate(w):
+            for y in w[i + 1:]:
+                pairs[tuple(sorted((family(x), family(y))))].add(s)
+    known = pairs.pop(("M5 chains", "M5 chains"), set())
+    gate.line("B no seed in two runs, M5's plain numbers excepted", not pairs,
+              f"{len(across):,} seeds; M5's chains among themselves (G37 E): {compress(known)}; other pairs that share seeds {len(pairs)}: "
+              + "; ".join(f"{' with '.join(k)}: {compress(v)}" for k, v in pairs.items()))
+    if set(pairs) != set(PAIRS):
+        raise AssertionError(f"Pairs without a reading of the records: {set(pairs) ^ set(PAIRS)}")
+    for k, v in pairs.items():
+        severity, text = PAIRS[k]
+        print(f"  {' with '.join(k)} ({len(v)} seeds): {text}", flush=True)
+        if severity:
+            gate.finding(severity, f"{' with '.join(k)}, seeds {compress(v)}: {text}")
     found = places()
     gate.line("B every place that makes a sampler or a random stream is accounted for", set(found) == set(COVERED),
               f"{len(found)} places, {sum(map(len, found.values()))} calls; not accounted for {sorted(set(found) - set(COVERED))}; named but gone {sorted(set(COVERED) - set(found))}")
@@ -354,6 +398,7 @@ def part_b(gate):
     out += [f"scripts/{f}, {w}, {c}, line {', '.join(map(str, found[(f, w, c)]))}: {COVERED[(f, w, c)]}" for f, w, c in sorted(found) if COVERED.get((f, w, c), LISTED) != LISTED]
     out += ["", f"Seeds that stand in more than one run: {len(shared)}"]
     out += [f"{s}: {len(w)} runs: " + "; ".join(f"{k} x {n}" for k, n in Counter(f"{m} {script} ({g})" for m, script, _, g in w).items()) for s, w in shared.items()]
+    out += ["", "What the pairs mean for the records:"] + [f"{' with '.join(k)}, seeds {compress(v)}: {PAIRS[k][1]}" for k, v in pairs.items()]
     (RECORDS / "G26P_seeds.txt").write_text("\n".join(out) + "\n")
 
 
