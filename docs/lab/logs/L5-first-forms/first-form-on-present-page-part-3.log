@@ -1,0 +1,26 @@
+— 3. The ribbon view: a ribbon cannot cross a pore
+FAIL each of the 28 ribbons highlighted in turn: the coloured pixels are its tiles and no others (926 tiles, 37 px per edge); 2 wrong: [["2:0b",true,1,"8.6631,-2.4899,1,2"],["3:4a",true,1,"14.5172,-7.4697,3,4"]]
+PASS no ribbon is coloured inside the pore (1624 looks at the tiles taken out)
+PASS after 70972 flips all 32 ribbon ends sit on the same wall edges as at the start, one on each of the 32 (457 of the tiles have moved)
+PASS the card says so in words: "Ribbon 0:3 starts and ends on the wall of pore 1, 20 tiles long. After 70,972 flips it still ends at the same two edges.…"
+PASS a tap on a tile highlights ribbon 9, a second tap the other ribbon through it, 27
+PASS no page or console errors
+127.0.0.1 - - [25/Dec/2026 15:16:57] "POST /api/obstacle/layout HTTP/1.1" 500 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56788)
+Traceback (most recent call last):
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 288, in do_POST
+    return self._json(page.handle(self.path, self._body()))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 248, in _json
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+1 check(s) FAILED

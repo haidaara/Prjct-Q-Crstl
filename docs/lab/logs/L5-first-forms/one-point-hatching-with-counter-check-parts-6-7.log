@@ -1,0 +1,15 @@
+— 6. Touch
+PASS a tap places a pinned region
+PASS a tap highlights a ribbon of the tile under the finger
+PASS two fingers spread zoom in (22.5 to 67.4 px per edge) and highlight nothing else
+PASS one finger drags the tiling, also with a tool chosen, and places nothing
+PASS the main buttons are at least 30 px high for a finger
+— 7. What is painted, at two screen sizes
+PASS 1440x900: 23 of 23 mismatches are red, 0 of the 964 other edges (all 987 edges of the tiling looked at)
+FAIL 1440x900: the pore is dark at all 25 tiles taken out, 25 of 25 pinned tiles show their hatching and 1 of 452 free tiles
+PASS 1440x900: nothing overlaps, is cut or needs sideways scrolling; map 720 × 519
+PASS 1366x768: 23 of 23 mismatches are red, 0 of the 964 other edges (all 987 edges of the tiling looked at)
+FAIL 1366x768: the pore is dark at all 22 tiles taken out, 23 of 23 pinned tiles show their hatching and 4 of 451 free tiles
+PASS 1366x768: nothing overlaps, is cut or needs sideways scrolling; map 732 × 425
+PASS no page or console errors
+2 check(s) FAILED

@@ -5,8 +5,11 @@
 
 Run on the cloud container (Linux, headless Chromium through Playwright, Python 3.13 with numpy,
 M7's compiled sampler built with cc). Branch `claude/project-thread-qvdcm5`, from main 181eaa0 (M0 to
-M7, gates and L1 to L4). Logs: `logs/check-l5.log`, `logs/check-lab-L5.log`,
-`logs/check-l2-L5.log`, `logs/check-l3-L5.log`, `logs/check-l4-L5.log`; screenshots: `screens-L5/`.
+M7, gates and L1 to L4); all runs repeated the same afternoon with main bf44bc8 merged in. Logs:
+[check-l5](logs/check-l5.log), [check-lab](logs/check-lab-L5.log), [check-l2](logs/check-l2-L5.log),
+[check-l3](logs/check-l3-L5.log), [check-l4](logs/check-l4-L5.log), [unit tests](logs/pytest-L5.log),
+[planted errors](logs/planted-L5.log); screenshots: `screens-L5/`. Section 8 lists every line that
+differs from its first form.
 
 ## 1. The acceptance test (check-l5.cjs, parts 1 and 2)
 
@@ -43,19 +46,20 @@ state functions and measures with M7's `measure`, its check of the wall labels i
   the 32 edges of the wall.
 - A tap picks one ribbon of a tile, a second tap the other.
 
-## 3. The other checks (44 of 44 in all)
+## 3. The other checks (46 of 46 in all)
 
 | Part | What | Result |
 |---|---|---|
 | 4 | editor: tile by tile and back, ⇄, slider, Remove; too large, unknown kind and empty obstacles refused with a reason, the layout stays; locked during a run | pass |
 | 5 | a run steered on the way (walls heated, plan replaced) made again by the engine from its file; one changed number is found; the file shown without Python with the same counts; `front` refused | pass |
 | 6 | touch: tap places and highlights, two fingers zoom, one finger drags and places nothing | pass |
-| 7 | paint at 1440x900 and 1366x768: 23 of 23 mismatches red and none of the 964 other edges (all 987 edges looked at), pore dark, every pinned tile hatched, nothing cut off or overlapping | pass |
+| 7 | paint at 1440x900 and 1366x768: 23 of 23 mismatches red and none of the 964 other edges (all 987 edges looked at), pore dark, every pinned tile hatched and no free one, nothing cut off or overlapping | pass |
 | – | no page errors | 0 |
 
 ## 4. Unit tests and earlier stages
 
-- `pytest`: 531 passed, 2 skipped (515 before L5, 16 new in `tests/lab/test_l5.py`): all 16 M7
+- `pytest`: 530 passed, 2 skipped (16 new in `tests/lab/test_l5.py`; 531 before main was merged in, which
+  had taken out one test of the February engine): all 16 M7
   layouts built equal (tiles, invariants, bound, hot start, both schedules); four production runs of M7
   and one with damage equal at every stage; ends, lengths and balances after every reading; names;
   driving changes nothing; replay catches changes; refusals; the demo runs equal M7's runs.
@@ -93,3 +97,51 @@ agreed with the engine at 65 of 65 moments on five layouts. Corrected since:
 
 The hatching of pinned tiles was accepted at 90 %; all are now required. The research note's label
 argument cites M7's local fact about flips where it needs it.
+
+## 8. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks. `check-l5.cjs` was written and first run at 10:17 UTC; two pass
+lines were loosened **before the first commit** (b043f92), and this record did not say so until now.
+The logs of that first run survive except part 1's, which was overwritten (from memory: all of part 1
+passed). The first forms of the lines below come from the working session, not from a commit. As a
+test of the wording they were put back and run on today's page: they give the same 17 of 25 and 12 of
+23 for the hatching as the first run did.
+
+Three steps were taken: the loosened lines were brought back as near to their first form as the page
+allows; counter-checks were added; and `tools/planted_l5.py` now plants 19 errors, one at a time, in a
+copy of the lab. The line meant for each error must fail, and does, in 19 of 19
+([log](logs/planted-L5.log)). In the first round it was 16 of 18: "one finger drags" did not see a tap
+that the engine refused, and "one changed number" stopped the script instead of failing. Both are
+corrected.
+
+"b043f92" in the second column means that the first committed form is meant, "first run" the form of
+10:17.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| Part 3, highlighted ribbon | first run: each tile of the ribbon gold at 2 of 4 points or more, every other tile at none. **Failed** ([log](logs/L5-first-forms/first-run-parts-2-3.log)); still 2 tiles short on today's page ([log](logs/L5-first-forms/first-form-on-present-page-part-3.log)) | the same for all tiles except those at an open end of the ribbon, where 1 point of 4 is enough. From b043f92 until today 1 point was enough for **every** tile | **yes**, for 32 of 926 looks; 2 use it | the wall arrow and its label "start" or "end" cover the tile at the end. Other tiles: still none gold |
+| Part 7, mismatches red | first run: the pixel at 0.15 of the edge within 30 of the full red. **Failed**, 16 and 4 of 23 ([log](logs/L5-first-forms/first-run-parts-6-7.log)) | the same pixel, but clearly red (red more than 70 above green and blue). From b043f92 until today: any pixel within 1 px at 0.1 of the edge | **yes**, in colour; the place is as at first | most of the failure was the page's fault and was corrected there (faded copies painted over the cell's border; side marks covering the edge). Of what was left, 22 of 23 ([log](logs/L5-first-forms/first-form-on-present-page-part-7.log)), the missing pixel lies on the soft rim of the line, half red |
+| Part 7, no other edge red | first run: the middle of the two base edges of each tile, within 30 of the full red (951 edges) | the middle of all four edges, each edge once, by the wider colour rule above; the count must be every edge of the tiling (964 + 23 = 987) | no, stricter | independent review, finding 2 |
+| Part 7, hatching: how a tile is judged | first run: one pixel, blue above 170 and above green. **Failed**, 17 of 25 and 12 of 23 (same log) | six places on the two hatch lines, all purple (blue 15 above green and red) within 1 px. From b043f92 until today: one place | **yes** in place (1 px) and colour, stricter in number (6 for 1) | the hatch lines are 0.7 px wide and fall between pixels |
+| Part 7, hatching: which tiles | first run: 90 % of the pinned tiles it looked at; it passed over 10 and 12 of the 35 without saying so | every pinned tile that is not wholly under the name "pin 2" (31 and 30 of 35, the rest counted in the line), and **no** free tile (452). The 90 % stood until 03af6e2 | no, stricter | the counter-check showed that the loosened form took 1 and 4 free tiles for hatched, at the border of the pinned region ([log](logs/L5-first-forms/one-point-hatching-with-counter-check-parts-6-7.log)); hence six places |
+| Part 7, pore dark | first run: the middle of 25 and 22 of the 34 tiles taken out, the others passed over without saying so | four places on 31 and 30 tiles; the others lie wholly under the name and are counted in the line | no, stricter | same |
+| Part 7, nothing cut off | first run: buttons, table cells, the curve | also input fields narrower than 44 px | no, stricter | squeezed fields seen in a screenshot |
+| Part 1, moments of reading | b043f92: played for a fixed time | the moments must all differ; with pins the play lasts until 4 more readings are in | no, stricter | on a fast machine two moments could have been the same |
+| Part 1, "run to the end" | b043f92: pressed always; the script **stopped** on one Windows machine ([log](logs/L5-first-forms/windows-ziglang-d68f0ef-check-l5.log)) | pressed only if the plan is not finished yet (de59450) | no | a step, not a pass line: the button is off once the plan is finished |
+| Part 1, pores and pins together | b043f92: M7's check of the wall labels was switched off by the layout's kind "none" | it is on, and a line of its own says so (03af6e2) | no, stricter | independent review, finding 1 |
+| Part 1, hot start | first run: absent | a patch from M7's hot start (b043f92) | no, stricter | an error of the engine, found by a unit test |
+| Part 4, refusals | b043f92: any number of refused requests was left out of "no page errors" | exactly the three expected ones | no, stricter | found while writing this table |
+| Part 5, one changed number | b043f92: as now, but the script stopped when nothing was found | fails with "nothing found" | no | planted error |
+| Part 6, one finger drags | b043f92: the number of obstacles stays | also: the page sends the engine nothing | no, stricter | planted error |
+| `test_l5`, changed seed in a record | first run: `replay` answers "not equal" | `replay` refuses with "damage zone" | no | it notices earlier, at the recorded zone |
+| `test_l5`, hot start and production run on a round patch | first run: size taken from the tiles after the cut. **Failed**, no log kept | size as in M7's schedules, before the cut; new: hot start equal to M7's on all 16 layouts | no, stricter | two causes: the test's size was not M7's, and the engine's hot start was too long (Section 5, item 1; corrected in the engine) |
+| All other lines | as first committed (b043f92) | the same | no | |
+
+Behind the verdicts: acceptance test, ribbon view, editor, files, touch and paint 46 of 46
+([log](logs/check-l5.log)); unit tests 530 passed, 2 skipped ([log](logs/pytest-L5.log)); L1 105
+([log](logs/check-lab-L5.log)), L2 79 ([log](logs/check-l2-L5.log)), L3 37
+([log](logs/check-l3-L5.log)), L4 37 ([log](logs/check-l4-L5.log)). Windows with both compilers:
+[03af6e2](https://github.com/haidaara/Prjct-Q-Crstl/actions/runs/51773355882) passed,
+[d68f0ef](https://github.com/haidaara/Prjct-Q-Crstl/actions/runs/51771196267) is the one that stopped.
+The part of the acceptance test that carries the plan's sentence (parts 1 and 2: counts on the screen
+equal M7's) was never loosened.

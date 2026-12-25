@@ -76,6 +76,16 @@ async function playFor(page, speed, ms) {
   await page.evaluate(() => { if (window.L5.S.playing) document.getElementById("play").click(); });
   await page.evaluate(() => window.L5.queued(() => window.L5.render()));
 }
+// Play until at least k more readings are in, whatever the speed of the machine.
+async function playPast(page, speed, k) {
+  await page.selectOption("#speed", speed);
+  const n = await page.evaluate(() => window.L5.S.readings.length);
+  await page.evaluate((q) => new Promise((done) => {
+    const look = () => { if (window.L5.S.readings.length >= q) { if (window.L5.S.playing) document.getElementById("play").click(); done(); } else requestAnimationFrame(look); };
+    document.getElementById("play").click(); look();
+  }), n + k);
+  await page.evaluate(() => window.L5.queued(() => window.L5.render()));
+}
 async function toEnd(page) {
   if (await page.evaluate(() => window.L5.S.status.finished)) return;
   await page.click("#to-end");
@@ -107,7 +117,8 @@ function m7(spec) {
 }
 function compare(name, seen, script) {
   const keys = ["mismatches", "pairs", "unpaired", "net_changed", "bound", "with_pair", "closed_with_net", "open_with_net"];
-  let equal = true;
+  let equal = seen.every((s, k) => !k || s.reading > seen[k - 1].reading);      // the moments must differ
+  if (!equal) console.log("  the same moment was read twice:", seen.map((s) => s.reading).join(", "));
   seen.forEach((s, k) => {
     const m = script.stops[k], got = {...Object.fromEntries(keys.map((q) => [q, s[q]])), energy: s.energy, moves: s.moves, open: s.open, closed: s.closed, by_family: s.by_family};
     const want = {...Object.fromEntries(keys.map((q) => [q, m.ribbons[q]])), energy: m.energy, moves: m.moves, open: m.open, closed: m.closed, by_family: m.by_family};
@@ -172,7 +183,7 @@ function compare(name, seen, script) {
       await startRun(page, {seed: "check-l5/pin", read: 5});
       seen = [await screenCounts(page)];
       await playFor(page, "10", 1200); seen.push(await screenCounts(page));
-      await playFor(page, "max", 250); seen.push(await screenCounts(page));
+      await playPast(page, "max", 4); seen.push(await screenCounts(page));
       await toEnd(page); seen.push(await screenCounts(page));
       script = m7({...spec, obstacles: shapes, seed: "check-l5/pin", read_every: 5, stops: seen.map((s) => s.reading)});
       compare("pinned region, 521 tiles", seen, script);
@@ -250,16 +261,18 @@ function compare(name, seen, script) {
         const gold = (p) => [[219, 166, 58], [255, 223, 143]].some((c) => c.every((v, k) => Math.abs(v - p[k]) < 8));
         // four points of a tile clear of the route line; a mismatch, a wall arrow or a label can hide some
         const lit = (t) => [[0.3, 0.3], [0.7, 0.7], [0.3, 0.7], [0.7, 0.3]].filter(([u, v]) => gold(L.pixel(t[0] + u * e[t[2]][0] + v * e[t[3]][0], t[1] + u * e[t[2]][1] + v * e[t[3]][1]))).length;
-        let wrong = 0, tiles = 0, crossed = 0, holes = 0; const bad = [];
+        let wrong = 0, tiles = 0, crossed = 0, holes = 0, endTiles = 0, covered = 0; const bad = [];
         for (const r of S.info.ribbons) {
           L.focusRibbon(r.id);
-          S.frame.tiles.forEach((t) => { const mine = t[4] === r.id || t[5] === r.id, n = lit(t); if (mine ? n < 1 : n > 0) { wrong++; bad.push([r.name, mine, n, t.slice(0, 4).join()]); } tiles += mine; });
+          // the two tiles at the open ends lie under the wall arrow and its label "start" or "end"
+          const under = new Set(S.frame.ends.filter((q) => q[4] === r.id).map((q) => q[6]));
+          S.frame.tiles.forEach((t, k) => { const mine = t[4] === r.id || t[5] === r.id, n = lit(t); if (mine && under.has(k)) { endTiles++; covered += n === 1; } if (mine ? n < (under.has(k) ? 1 : 2) : n > 0) { wrong++; bad.push([r.name, mine, n, t.slice(0, 4).join()]); } tiles += mine; });
           for (const t of S.info.ideal) if (t[4] >= 0) { holes++; if (lit(t)) crossed++; }
           if (S.frame.tiles.filter((t) => t[4] === r.id || t[5] === r.id).length !== r.tiles) wrong++;
         }
-        return {ribbons: S.info.ribbons.length, open: S.info.ribbons.filter((r) => !r.closed).length, wrong, bad: bad.slice(0, 5), tiles, crossed, holes, zoom: S.cam.z};
+        return {endTiles, covered, ribbons: S.info.ribbons.length, open: S.info.ribbons.filter((r) => !r.closed).length, wrong, bad: bad.slice(0, 5), tiles, crossed, holes, zoom: S.cam.z};
       });
-      ok(audit.wrong === 0, `each of the ${audit.ribbons} ribbons highlighted in turn: the coloured pixels are its tiles and no others (${audit.tiles} tiles, ${audit.zoom.toFixed(0)} px per edge)${audit.wrong ? `; ${audit.wrong} wrong: ${JSON.stringify(audit.bad)}` : ""}`);
+      ok(audit.wrong === 0, `each of the ${audit.ribbons} ribbons highlighted in turn: the coloured pixels are its tiles and no others (${audit.tiles} tiles, ${audit.zoom.toFixed(0)} px per edge; ${audit.covered} of the ${audit.endTiles} end tiles show one of four points, the wall arrow or its label hides the rest)${audit.wrong ? `; ${audit.wrong} wrong: ${JSON.stringify(audit.bad)}` : ""}`);
       ok(audit.crossed === 0 && audit.holes > 0, `no ribbon is coloured inside the pore (${audit.holes} looks at the tiles taken out)`);
       const ends = await page.evaluate(() => {
         const S = window.L5.S, key = (q) => [q[4], q[5], q[2], q[0].toFixed(3), q[1].toFixed(3)].join();
@@ -314,8 +327,9 @@ function compare(name, seen, script) {
         const done = await page.evaluate((b) => window.L5.setLayout(b), body), text = await page.textContent("#tool-note");
         told.push(done === false && text.length > 10 && (await page.evaluate(() => JSON.stringify(window.L5.S.obstacles))) === before ? `${name}: "${text.trim()}"` : null);
       }
-      errors.splice(0, errors.length, ...errors.filter((e) => !/400/.test(e)));        // the browser logs each refusal
-      ok(told.every(Boolean), `refused with a reason, the layout stays: ${told.join("; ")}`);
+      const refusals = errors.filter((e) => /400/.test(e)).length;                    // the browser logs each refusal
+      errors.splice(0, errors.length, ...errors.filter((e) => !/400/.test(e)));
+      ok(told.every(Boolean) && refusals === told.length, `refused with a reason, the layout stays: ${told.join("; ")}`);
       await setPlan(page, [["quench", 0, 20]]); await startRun(page, {seed: "check-l5/edit", read: 5});
       const locked = await page.evaluate(() => [...document.querySelectorAll('[data-tool="pore"],[data-tool="pin"],[data-tool="erase"],#base,#m7')].every((b) => b.disabled));
       ok(locked, "during a run obstacles cannot be placed, moved or removed");
@@ -343,7 +357,8 @@ function compare(name, seen, script) {
       const rec = JSON.parse(fs.readFileSync(good, "utf8"));
       const changed = JSON.parse(JSON.stringify(rec)); changed.readings[5][2] += 1;
       const answer = await postJSON(base + "api/obstacle/replay", {record: changed});
-      ok(answer.ok === false && /readings\[5\]/.test(answer.differences[0]), `one changed number in the file is found: ${(answer.differences || [answer.error])[0].slice(0, 60)}…`);
+      const found = String((answer.differences || [])[0] || answer.error || "nothing found");
+      ok(answer.ok === false && /readings\[5\]/.test(found), `one changed number in the file is found: ${found.slice(0, 60)}…`);
       fs.writeFileSync(bad, JSON.stringify({...rec, events: rec.events.concat([{kind: "front", attempt: rec.final.attempt}])}));
       staticServer = spawn("python3", ["-m", "http.server", String(port + 1), "--bind", "127.0.0.1"], {cwd: LAB, stdio: "ignore"});
       await new Promise((r) => setTimeout(r, 800));
@@ -381,9 +396,10 @@ function compare(name, seen, script) {
       const s1 = await state();
       ok(s1.z > s0.z * 2 && s1.focus === s0.focus, `two fingers spread zoom in (${s0.z.toFixed(1)} to ${s1.z.toFixed(1)} px per edge) and highlight nothing else`);
       await tp.tap('[data-tool="pore"]'); await tp.evaluate(() => window.scrollTo(0, 0));
+      const asked = []; tp.on("request", (q) => { if (q.method() === "POST") asked.push(q.url()); });
       await touch("touchStart", [[cx, cy]]); for (let k = 1; k <= 5; k++) await touch("touchMove", [[cx + 15 * k, cy]]); await touch("touchEnd", []); await tp.waitForTimeout(300);
       const s2 = await state();
-      ok(Math.abs(s2.x - s1.x) * s1.z > 40 && s2.n === s0.n, "one finger drags the tiling, also with a tool chosen, and places nothing");
+      ok(Math.abs(s2.x - s1.x) * s1.z > 40 && s2.n === s0.n && asked.length === 0, `one finger drags the tiling, also with a tool chosen, and places nothing (${asked.length} requests to the engine)`);
       const small = await tp.evaluate(() => [...document.querySelectorAll(".tools button, .run-controls button, .zoom button, #start-run, #damage")].map((b) => [b.textContent, b.getBoundingClientRect().height]).filter((q) => q[1] < 30));
       ok(small.length === 0, `the main buttons are at least 30 px high for a finger${small.length ? ": " + JSON.stringify(small) : ""}`);
       await tctx.close();
@@ -400,8 +416,9 @@ function compare(name, seen, script) {
           const L = window.L5, S = L.S, e = S.info.basis, near = (p, c, d = 12) => c.every((v, k) => Math.abs(v - p[k]) < d);
           S.focus = null; L.render();
           const visible = (x, y) => { const c = document.getElementById("map").getBoundingClientRect(), [px, py] = L.screenOf(x, y); return px > c.left + 4 && px < c.right - 4 && py > c.top + 4 && py < c.bottom - 4; };
+          const isRed = (p) => p[0] > p[1] + 70 && p[0] > p[2] + 70;     // also at the soft edge of a line; no tile, wall or pin colour is
           let red = 0, marks = 0, other = 0, checked = 0, dark = 0, taken = 0;
-          for (const [x, y, f] of S.frame.mismatches) { const u = 0.1; if (!visible(x + e[f][0] * u, y + e[f][1] * u)) continue; marks++; const d = 1 / S.cam.z; red += [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => near(L.pixel(x + e[f][0] * u + a * d, y + e[f][1] * u + b * d), [255, 77, 77], 30))); }
+          for (const [x, y, f] of S.frame.mismatches) { const u = 0.15; if (!visible(x + e[f][0] * u, y + e[f][1] * u)) continue; marks++; red += isRed(L.pixel(x + e[f][0] * u, y + e[f][1] * u)); }
           // all four edges of every tile, each edge of the tiling once (a tile at the border of the cell
           // may show the periodic copy of an edge: compared after moving it by whole periods)
           const [a, b] = S.info.cell, det = a[0] * b[1] - a[1] * b[0], frac = (x, y) => [(x * b[1] - y * b[0]) / det, (a[0] * y - a[1] * x) / det], off = (v) => Math.abs(v - Math.round(v)) < 1e-3;
@@ -414,24 +431,38 @@ function compare(name, seen, script) {
               if (!visible(x + e[f][0] / 2, y + e[f][1] / 2) || seenEdges[f].some((q) => sameEdge(q, key))) continue;
               seenEdges[f].push(key);
               if (hotEdges.some((q) => sameEdge(q, key))) continue;
-              checked++; other += near(L.pixel(x + e[f][0] / 2, y + e[f][1] / 2), [255, 77, 77], 30);
+              checked++; other += isRed(L.pixel(x + e[f][0] / 2, y + e[f][1] / 2));
             }
           }
           const wallEdges = S.info.obstacles.filter((o) => o.kind === "pore").reduce((n, o) => n + o.wall_edges, 0);
           const edges = (4 * S.frame.tiles.length + wallEdges) / 2;       // a wall edge has one tile, every other two
-          const label = S.info.obstacles.map((o) => L.screenOf(...o.centre));
-          for (const t of S.info.ideal) if (t[4] === 0) { const x = t[0] + (e[t[2]][0] + e[t[3]][0]) / 2, y = t[1] + (e[t[2]][1] + e[t[3]][1]) / 2, q = L.screenOf(x, y); if (Math.abs(q[1] - label[0][1]) < 12 && Math.abs(q[0] - label[0][0]) < 40) continue; taken++; dark += near(L.pixel(x, y), [7, 18, 20]); }
-          let hatched = 0, held = 0;
-          for (const t of S.frame.tiles) if (t[6] === 1) { const x = t[0] + 0.25 * e[t[2]][0] + 0.3 * e[t[3]][0], y = t[1] + 0.25 * e[t[2]][1] + 0.3 * e[t[3]][1], q = L.screenOf(x, y); if (Math.abs(q[1] - label[1][1]) < 12 && Math.abs(q[0] - label[1][0]) < 40) continue; held++; const d = 1 / S.cam.z; hatched += [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => { const c = L.pixel(x + a * d, y + b * d); return c[2] > c[1] + 15; })); }
+          // what lies under the name of an obstacle ("pore 1": a box of 18 by about 45 px) cannot be seen; it is counted, not passed over
+          const label = S.info.obstacles.map((o) => L.screenOf(...o.centre)), named = (x, y) => { const q = L.screenOf(x, y); return label.some((l) => Math.abs(q[1] - l[1]) < 11 && Math.abs(q[0] - l[0]) < 26); };
+          let poreNamed = 0, pinNamed = 0;
+          for (const t of S.info.ideal) if (t[4] === 0) {
+            const points = [0.3, 0.7].flatMap((u) => [0.3, 0.7].map((v) => [t[0] + u * e[t[2]][0] + v * e[t[3]][0], t[1] + u * e[t[2]][1] + v * e[t[3]][1]])).filter((q) => !named(...q));
+            if (!points.length) { poreNamed++; continue; }
+            taken++; dark += points.every((q) => near(L.pixel(...q), [7, 18, 20]));
+          }
+          // hatching: two lines under a pixel wide, looked for within one pixel. A tile is hatched when both
+          // are there (one alone may be the border of the pinned region); no free tile may be hatched
+          let hatched = 0, held = 0, free = 0, wronglyHatched = 0;
+          const purple = (x, y) => { const d = 1 / S.cam.z; return [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => { const c = L.pixel(x + a * d, y + b * d); return c[2] > c[1] + 15 && c[2] > c[0] + 15; })); };
+          for (const t of S.frame.tiles) {
+            const points = [0.25, 0.75].map((u) => [0.35, 0.5, 0.65].map((v) => [t[0] + u * e[t[2]][0] + v * e[t[3]][0], t[1] + u * e[t[2]][1] + v * e[t[3]][1]]).filter((q) => visible(...q) && !named(...q)));
+            const all = points.flat(), shows = all.length > 0 && all.every((q) => purple(...q));
+            if (t[6] === 1) { if (all.length) { held++; hatched += shows; } else pinNamed++; } else if (points.every((q) => q.length)) { free++; wronglyHatched += shows; }
+          }
           const cards = [...document.querySelectorAll(".card, .map-wrap, .stat, .legend5")].filter((el) => el.offsetParent).map((el) => [el.className, el.getBoundingClientRect()]);
           const overlaps = [];
           cards.forEach(([a, r], i) => cards.slice(i + 1).forEach(([b, q]) => { if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1 && !(r.width === q.width && r.height === q.height)) overlaps.push(a + " / " + b); }));
           const map = document.getElementById("map").getBoundingClientRect(), seen = ["play", "to-end", "stat", "curve", "focus", "totals", "start-run"].filter((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.bottom > innerHeight + 1 || r.right > innerWidth + 1; });
           const cut = [...document.querySelectorAll("button, td, th, .stat")].filter((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 2).concat([...document.querySelectorAll("input[type=number], input[type=text], select")].filter((el) => el.offsetParent && el.clientWidth < 44)).map((el) => el.id || el.textContent.slice(0, 20));
-          return {marks, red, other, checked, edges, taken, dark, held, hatched, overlaps, seen, cut, wide: document.documentElement.scrollWidth - innerWidth, map: [Math.round(map.width), Math.round(map.height)]};
+          return {marks, red, other, checked, edges, taken, dark, held, hatched, free, wronglyHatched, poreNamed, pinNamed, pinned: S.info.obstacles[1].tiles.length, takenOut: S.info.obstacles[0].tiles.length, overlaps, seen, cut, wide: document.documentElement.scrollWidth - innerWidth, map: [Math.round(map.width), Math.round(map.height)]};
         });
         ok(p.marks > 5 && p.red === p.marks && p.other === 0 && p.checked + p.marks === p.edges, `${w}x${h}: ${p.red} of ${p.marks} mismatches are red, ${p.other} of the ${p.checked} other edges (all ${p.edges} edges of the tiling looked at)`);
-        ok(p.dark === p.taken && p.taken > 0 && p.hatched === p.held && p.held > 0, `${w}x${h}: the pore is dark at all ${p.taken} tiles taken out, ${p.hatched} of ${p.held} pinned tiles show their hatching`);
+        ok(p.dark === p.taken && p.taken > 0 && p.taken + p.poreNamed === p.takenOut, `${w}x${h}: the pore is dark at ${p.dark} of ${p.taken} tiles taken out (${p.poreNamed} more of the ${p.takenOut} lie under its name)`);
+        ok(p.hatched === p.held && p.held > 0 && p.held + p.pinNamed === p.pinned && p.wronglyHatched === 0 && p.free > 300, `${w}x${h}: ${p.hatched} of ${p.held} pinned tiles show their hatching (${p.pinNamed} more of the ${p.pinned} lie under the name) and ${p.wronglyHatched} of ${p.free} free tiles`);
         ok(p.wide <= 0 && !p.overlaps.length && !p.seen.length && !p.cut.length, `${w}x${h}: nothing overlaps, is cut or needs sideways scrolling; map ${p.map.join(" × ")}${p.overlaps.concat(p.seen, p.cut).length ? ": " + JSON.stringify([p.overlaps, p.seen, p.cut]) : ""}`);
         await shot(`7-${w}`);
         await page.click("#edit-again"); await page.waitForFunction(() => window.L5.S.mode === "edit");

@@ -1,0 +1,13 @@
+— 2. A production run of M7, made again on the page
+PASS pore_521: the page's plan is M7's own (18 stages, seed m7/p2/cool_fast_pore_521/0)
+PASS M7's production run m7/p2/cool_fast_pore_521/0: at 3 moments all 13 counts and all 28 ribbons (tiles, sides, net, D) on the screen equal M7's (energies 167, 32, 2; net sides changed 5, 8, 2)
+PASS pin_521: the page's plan is M7's own (18 stages, seed m7/p2/cool_fast_pin_521/0)
+PASS M7's production run m7/p2/cool_fast_pin_521/0: at 2 moments all 13 counts and all 23 ribbons (tiles, sides, net, D) on the screen equal M7's (energies 162, 2; net sides changed 0, 0)
+— 3. The ribbon view: a ribbon cannot cross a pore
+FAIL each of the 28 ribbons highlighted in turn: the coloured pixels are its tiles and no others (926 tiles, 37 px per edge)
+PASS no ribbon is coloured inside the pore (1624 looks at the tiles taken out)
+PASS after 70972 flips all 32 ribbon ends sit on the same wall edges as at the start, one on each of the 32 (457 of the tiles have moved)
+PASS the card says so in words: "Ribbon 0:3 starts and ends on the wall of pore 1, 20 tiles long. After 70,972 flips it still ends at the same two edges.…"
+PASS a tap on a tile highlights ribbon 9, a second tap the other ribbon through it, 27
+PASS no page or console errors
+1 check(s) FAILED
