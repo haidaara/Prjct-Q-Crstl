@@ -1,9 +1,11 @@
 {
  "gate": "G03",
  "title": "Claims of M1-M6 mapped to evidence; core lines the unit tests do not run",
- "commit": "e29a0d10b30029a1baa34aadb5340be37b14b063",
+ "commit": "497ad1db9b20724a8f65d2d2811f5b0e1ff3dccc",
  "passed": false,
  "lines_passed": 3,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "A M4-M6 summary numbers traced",
@@ -13,7 +15,7 @@
   {
    "name": "B M1-M3 exit-test numbers traced",
    "passed": true,
-   "detail": "407 tokens: 319 automatically, 85 by hand, 3 by gates/g03_trace_three.py (logs/G03_trace_three.log, 22 December)"
+   "detail": "434 tokens: 335 automatically, 96 by hand (11 of them new with the M2 amendment, G46), 3 by gates/g03_trace_three.py (logs/G03_trace_three.log, 22 December)"
   },
   {
    "name": "C claims without a number mapped",
@@ -23,7 +25,7 @@
   {
    "name": "D every unexecuted core line has a gate or is dead",
    "passed": false,
-   "detail": "unit tests: 289 pass, 54% of statements; legacy February engine (~3,450 lines) dead for the record; core 240 lines: 92 refusals (stage 1), most others mapped to exit tests or gates; about 20 lines in perp, stars, summary, torus, fourier, classes, rejection_free, variants, matching_rules with no known gate (G03_claims.md D)"
+   "detail": "unit tests: 477 pass, 56% of statements; legacy February engine (~3,450 lines) dead for the record; core 219 lines (240 before the door fixes): 96 refusals (stage 1), most others mapped to exit tests or gates; about 20 lines in perp, stars, summary, torus, fourier, classes, rejection_free, variants, matching_rules with no known gate (G03_claims.md D)"
   }
  ],
  "findings": [
@@ -36,5 +38,6 @@
    "text": "the legacy February engine (src/viz, src/obstacle_healing, src/utils, src/simulation, src/growth, src/obstacle, three legacy energies) still sits in src/: a candidate for removal or a legacy/ folder"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "on_the_merged_tree_M": "M: number traces unchanged (215 of 219, 335 of 434); core lines no unit test runs 237 (219 on T): the 18 new ones are the Windows branch of src/sampler/fast/__init__.py (_windows_commands 14, _compile_on_windows 4), which Linux cannot run. logs/g46/M/G03a.log"
 }

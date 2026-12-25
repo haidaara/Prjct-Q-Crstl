@@ -1,9 +1,11 @@
 {
  "gate": "G22",
  "title": "Start independence on 76 and 521 tiles",
- "commit": "0de31ed54f2ec2c78f61e1ddde024e5caa193ca4",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 24,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "(3, 2) beta 1.0: E/N agrees across starts",
@@ -58,12 +60,12 @@
   {
    "name": "(3, 2) beta 3.0: s_b(1,0) agrees across starts",
    "passed": true,
-   "detail": "23 starts; s_b(1,0): mean -0.00022, chi2 23.2/22, p 0.389, worst start grid ['-92/11', '-56 0.04131(0.01887), untrusted 0"
+   "detail": "23 starts; s_b(1,0): mean -0.00022, chi2 23.2/22, p 0.39, worst start grid ['-92/11', '-56 0.04131(0.01888), untrusted 0"
   },
   {
    "name": "(3, 2) beta 3.0: s_b(0,1) agrees across starts",
    "passed": true,
-   "detail": "23 starts; s_b(0,1): mean 0.00119, chi2 23.7/22, p 0.361, worst start grid ['-92/11', '-56 -0.03642(0.01926), untrusted 0"
+   "detail": "23 starts; s_b(0,1): mean 0.00119, chi2 23.7/22, p 0.361, worst start grid ['-92/11', '-56 -0.03642(0.01927), untrusted 0"
   },
   {
    "name": "(8, 5) beta 1.0: E/N agrees across starts",
@@ -78,7 +80,7 @@
   {
    "name": "(8, 5) beta 1.0: s_b(1,0) agrees across starts",
    "passed": true,
-   "detail": "23 starts; s_b(1,0): mean 0.00018, chi2 27.8/22, p 0.182, worst start grid ['-23/7', '-65/ -0.00947(0.00379), untrusted 0"
+   "detail": "23 starts; s_b(1,0): mean 0.00018, chi2 27.8/22, p 0.183, worst start grid ['-23/7', '-65/ -0.00947(0.00379), untrusted 0"
   },
   {
    "name": "(8, 5) beta 1.0: s_b(0,1) agrees across starts",
@@ -113,7 +115,7 @@
   {
    "name": "(8, 5) beta 3.0: W2 agrees across starts",
    "passed": true,
-   "detail": "23 starts; W2: mean 0.84124, chi2 24.7/22, p 0.313, worst start hot 0.84108(0.00008), untrusted 1"
+   "detail": "23 starts; W2: mean 0.84124, chi2 24.7/22, p 0.314, worst start hot 0.84108(0.00008), untrusted 1"
   },
   {
    "name": "(8, 5) beta 3.0: s_b(1,0) agrees across starts",
@@ -123,9 +125,9 @@
   {
    "name": "(8, 5) beta 3.0: s_b(0,1) agrees across starts",
    "passed": true,
-   "detail": "23 starts; s_b(0,1): mean 0.00970, chi2 27.4/22, p 0.000975, worst start grid ['-96/11', '-18 0.04062(0.01377), untrusted 2; REPEAT (4x length) s_b(0,1): mean 0.00003, chi2 37.7/22, p 0.0197, worst start grid ['-92/13', '32/ 0.02111(0.00708), untrusted 0"
+   "detail": "23 starts; s_b(0,1): mean 0.00970, chi2 27.4/22, p 0.000977, worst start grid ['-96/11', '-18 0.04062(0.01377), untrusted 2; REPEAT (4x length) s_b(0,1): mean 0.00003, chi2 37.7/22, p 0.0197, worst start grid ['-92/13', '32/ 0.02111(0.00708), untrusted 0"
   }
  ],
  "findings": [],
- "seconds": 1808.7
+ "seconds": 3237.4
 }

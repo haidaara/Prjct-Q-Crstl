@@ -32,5 +32,6 @@
    "text": "M6 has no committed unit-test log; '217 unit tests' was traceable only by recounting at the M6 head"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "repeated_on_the_fixed_tree_80668bd": "python gates/g40_trace_numbers.py: 60 of 60 numbers traced; draw and traces equal. logs/g46/G40.log"
 }

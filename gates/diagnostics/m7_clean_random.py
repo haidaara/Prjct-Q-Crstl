@@ -1,6 +1,6 @@
 """Test (c) on the clean cell of M7 at beta 4: a virtual wall at a random place in every chain.
 
-Asked by the gates thread (23 December 2026, 13:50 UTC), stated before the run. The hot starts of tests (a) are heated
+Asked by the gates thread (23 December 2026, 12:04 UTC), stated before the run. The hot starts of tests (a) are heated
 from one ideal tiling and x hardly moves, so all of them measure the wall zone at nearly one position of the tiling.
 Here 96 chains: clean layout, beta 4, hot start, length and analysis as in (a), new seed names; each chain has
 its virtual wall (disc of radius 6) centred on its own random vertex of the cell, drawn from the seed; the edge counts of

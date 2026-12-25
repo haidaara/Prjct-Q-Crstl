@@ -1,0 +1,2 @@
+[pass] every quantity equal by every route on every state: 2650 states; largest |label| after drift per cell [((1, 1), 79), ((2, 1), 204), ((3, 2), 126), ((5, 3), 76), ((8, 5), 20), ((13, 8), 22)]; W2 ratio compiled/own per cell [((1, 1), 6.25, 6.25), ((2, 1), 6.25, 6.25), ((3, 2), 6.25, 6.25), ((5, 3), 6.25, 6.25), ((8, 5), 6.25, 6.25), ((13, 8), 6.25, 6.25)]; differences 0: []
+G17 PASSED: 1 of 1 lines, 0 findings, 26.6 s

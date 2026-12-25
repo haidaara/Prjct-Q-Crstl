@@ -30,7 +30,7 @@ intercept of B by Student's law (Welch). a(N) is the ratio of the ensemble means
 chains. The fit of B is a line of its own (p from resampled chains, chi-square p beside it); if it fails, the
 intercept is UNJUDGED. C is a record of W2 and of W2 minus the width at zero temperature (M5's W0, the
 average over the lowest tilings), five and three sizes. No 1 / N law is assumed from symmetry.
-Start-up (gates thread, 23 December 2026, 15:55 UTC, before the run; rule U3 after G24c): at least 5 times of
+Start-up (gates thread, 23 December 2026, 13:03 UTC, before the run; rule U3 after G24c): at least 5 times of
 the slowest coordinate are dropped. M5's rule drops 30 of its slowest times or more; where the pilot's time of the
 off-diagonal element asks for more than that rule gives, the chains drop 5 times of it.
 

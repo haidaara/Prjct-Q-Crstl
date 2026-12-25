@@ -1,0 +1,12 @@
+76 tiles, beta 3.5: random 2.1072(0.0050), ordered 2.1095(0.0056), difference -0.0023(0.0075), z -0.31, p 0.769 on 6; at least 4 of 4 chains trusted
+76 tiles, beta 4.0: random 2.0423(0.0034), ordered 2.0426(0.0037), difference -0.0003(0.0050), z -0.05, p 0.962 on 6; at least 4 of 4 chains trusted; flags: rare
+199 tiles, beta 3.5: random 2.4394(0.0113), ordered 2.4375(0.0131), difference +0.0019(0.0173), z +0.11, p 0.918 on 6; at least 4 of 4 chains trusted
+199 tiles, beta 4.0: random 2.1540(0.0051), ordered 2.1613(0.0056), difference -0.0073(0.0076), z -0.97, p 0.369 on 6; at least 4 of 4 chains trusted
+521 tiles, beta 3.5: random 3.6002(0.0223), ordered 3.5368(0.0301), difference +0.0635(0.0375), z +1.69, p 0.146 on 6; at least 3 of 4 chains trusted
+521 tiles, beta 4.0: random 2.5856(0.0103), ordered 2.6016(0.0190), difference -0.0161(0.0216), z -0.74, p 0.493 on 5; at least 4 of 4 chains trusted
+1364 tiles, beta 3.5: random 7.1509(0.0384), ordered 7.2211(0.0378), difference -0.0702(0.0539), z -1.30, p 0.24 on 6; at least 4 of 4 chains trusted
+1364 tiles, beta 4.0: random 3.9705(0.0229), ordered 3.9470(0.0190), difference +0.0235(0.0297), z +0.79, p 0.46 on 6; at least 4 of 4 chains trusted
+3571 tiles, beta 3.5: random 17.9615(0.1100), ordered 17.8615(0.0714), difference +0.1000(0.1311), z +0.76, p 0.479 on 5; at least 3 of 4 chains trusted
+beta 3.5: sum of z / root 5 = +0.43; the same from normal scores of the Welch p +0.36
+beta 4: sum of z / root 4 = -0.49; the same from normal scores of the Welch p -0.45
+both: sum of z / root 9 = -0.01; the same from normal scores of the Welch p -0.03

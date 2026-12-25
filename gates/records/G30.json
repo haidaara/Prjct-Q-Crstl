@@ -1,0 +1,714 @@
+{
+ "gate": "G30",
+ "title": "Two temperatures, one density of states: histogram ratios on 199, 521 and 1,364 tiles",
+ "commit": "d4b6c11dc6be68debb6657d239abb180bb6d3d3a",
+ "passed": false,
+ "lines_passed": 39,
+ "lines_unjudged": 1,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "A slope, 199 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "slope -0.09869 +- 0.00142, z +0.93, p 0.354; 14 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 20.7 on 12, p 0.055; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 25.2 on 19, p 0.156; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "slope -0.09817 +- 0.00224, z +0.82, p 0.414; 9 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 7.8 on 7, p 0.346; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 10.0 on 10, p 0.437; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "slope -0.10079 +- 0.00506, z -0.16, p 0.875; 4 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 0.1 on 2, p 0.962; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 0.2 on 4, p 0.996; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "slope -0.21558 +- 0.01469, z -1.06, p 0.289; 2 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 4.0 and 4.2",
+   "passed": false,
+   "unjudged": "no degree of freedom",
+   "detail": "chi2 0.0 on 0, p nan; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "chi2 1.1 on 2, p 0.567; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 521 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "slope -0.09856 +- 0.00101, z +1.42, p 0.155; 19 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 521 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 19.2 on 17, p 0.317; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 521 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 31.3 on 29, p 0.352; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 521 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "slope -0.10078 +- 0.00139, z -0.56, p 0.576; 15 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 521 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 6.5 on 13, p 0.928; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 521 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 10.3 on 19, p 0.944; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 521 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "slope -0.10340 +- 0.00277, z -1.23, p 0.219; 7 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 521 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 2.9 on 5, p 0.715; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 521 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 4.6 on 8, p 0.799; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 521 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "slope -0.21579 +- 0.00761, z -2.08, p 0.0379; 3 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 521 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "chi2 0.0 on 1, p 0.928; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 521 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "chi2 5.3 on 3, p 0.153; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 1364 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "slope -0.10038 +- 0.00084, z -0.45, p 0.651; 25 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 1364 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 13.4 on 23, p 0.942; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 1364 tiles, beta 1.0 and 1.1",
+   "passed": true,
+   "detail": "chi2 27.3 on 43, p 0.97; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 1364 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "slope -0.09968 +- 0.00099, z +0.32, p 0.746; 20 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 1364 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 14.3 on 18, p 0.709; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 1364 tiles, beta 2.0 and 2.1",
+   "passed": true,
+   "detail": "chi2 22.2 on 30, p 0.845; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 1364 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "slope -0.10217 +- 0.00166, z -1.31, p 0.191; 12 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 1364 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 3.7 on 10, p 0.961; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 1364 tiles, beta 3.0 and 3.1",
+   "passed": true,
+   "detail": "chi2 9.1 on 15, p 0.874; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 1364 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "slope -0.19478 +- 0.00415, z +1.26, p 0.208; 5 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 1364 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "chi2 1.4 on 3, p 0.703; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 1364 tiles, beta 4.0 and 4.2",
+   "passed": true,
+   "detail": "chi2 3.4 on 5, p 0.633; pilot windows 16 of 16"
+  },
+  {
+   "name": "P 1364 tiles, made at beta 1.12, taken for 1.1: the slope must see it",
+   "passed": true,
+   "detail": "slope -0.11964 +- 0.00096, z -20.44, p 7.11e-93; 24 levels; the smallest error seen at this pair is 0.0032"
+  },
+  {
+   "name": "P 1364 tiles, made at beta 2.12, taken for 2.1: the slope must see it",
+   "passed": true,
+   "detail": "slope -0.11816 +- 0.00106, z -17.07, p 2.29e-65; 19 levels; the smallest error seen at this pair is 0.0035"
+  },
+  {
+   "name": "P 1364 tiles, made at beta 3.12, taken for 3.1: the slope must see it",
+   "passed": true,
+   "detail": "slope -0.11914 +- 0.00169, z -11.31, p 1.22e-29; 12 levels; the smallest error seen at this pair is 0.0056"
+  },
+  {
+   "name": "P 1364 tiles, made at beta 4.22, taken for 4.2: the slope must see it",
+   "passed": true,
+   "detail": "slope -0.22766 +- 0.00424, z -6.52, p 7.14e-11; 5 levels; the smallest error seen at this pair is 0.0140"
+  }
+ ],
+ "findings": [],
+ "seconds": 4177.7,
+ "rows": [
+  {
+   "tiles": 199,
+   "spacing": 24,
+   "b0": 1.0,
+   "b1": 1.1,
+   "slope": -0.098687827030411,
+   "slope_error": 0.001416268240406203,
+   "z": 0.9265003141020395,
+   "p_slope": 0.3541860339489685,
+   "levels": 14,
+   "chi2": 20.69804466481009,
+   "dof": 12,
+   "p_fit": 0.054980844603056536,
+   "chi2_B": 25.150806501135406,
+   "dof_B": 19,
+   "p_B": 0.15563788838540757,
+   "sees": 0.004659522510936408
+  },
+  {
+   "tiles": 199,
+   "spacing": 32,
+   "b0": 2.0,
+   "b1": 2.1,
+   "slope": -0.09817321341695437,
+   "slope_error": 0.0022385171308356854,
+   "z": 0.816069958939176,
+   "p_slope": 0.4144601244658676,
+   "levels": 9,
+   "chi2": 7.8470568731816295,
+   "dof": 7,
+   "p_fit": 0.3462734123866371,
+   "chi2_B": 10.044007665044195,
+   "dof_B": 10,
+   "p_B": 0.4366408631545563,
+   "sees": 0.007364721360449405
+  },
+  {
+   "tiles": 199,
+   "spacing": 34,
+   "b0": 3.0,
+   "b1": 3.1,
+   "slope": -0.10079391126118806,
+   "slope_error": 0.005057683384244006,
+   "z": -0.15697132478897508,
+   "p_slope": 0.8752674474126874,
+   "levels": 4,
+   "chi2": 0.07772985612394398,
+   "dof": 2,
+   "p_fit": 0.9618806234522419,
+   "chi2_B": 0.18522580437847594,
+   "dof_B": 4,
+   "p_B": 0.995967236940961,
+   "sees": 0.016639778334162778
+  },
+  {
+   "tiles": 199,
+   "spacing": 54,
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.21558422936171198,
+   "slope_error": 0.01469414572768732,
+   "z": -1.0605740306731375,
+   "p_slope": 0.2888835296845891,
+   "levels": 2,
+   "chi2": 4.1785185652750953e-29,
+   "dof": 0,
+   "p_fit": NaN,
+   "chi2_B": 1.1356230250274209,
+   "dof_B": 2,
+   "p_B": 0.5667644393194718,
+   "sees": 0.04834373944409129
+  },
+  {
+   "tiles": 521,
+   "spacing": 26,
+   "b0": 1.0,
+   "b1": 1.1,
+   "slope": -0.09855946567206895,
+   "slope_error": 0.0010124862891427693,
+   "z": 1.4227692200659579,
+   "p_slope": 0.15480306688883802,
+   "levels": 19,
+   "chi2": 19.202175095169594,
+   "dof": 17,
+   "p_fit": 0.31705170695814694,
+   "chi2_B": 31.293479429122403,
+   "dof_B": 29,
+   "p_B": 0.3517217574393465,
+   "sees": 0.0033310798912797113
+  },
+  {
+   "tiles": 521,
+   "spacing": 51,
+   "b0": 2.0,
+   "b1": 2.1,
+   "slope": -0.10077520060132772,
+   "slope_error": 0.001386041874460034,
+   "z": -0.5592908956157102,
+   "p_slope": 0.5759632078312679,
+   "levels": 15,
+   "chi2": 6.452499390464468,
+   "dof": 13,
+   "p_fit": 0.9281246312346455,
+   "chi2_B": 10.336114216242475,
+   "dof_B": 19,
+   "p_B": 0.9441614641343294,
+   "sees": 0.0045600777669735125
+  },
+  {
+   "tiles": 521,
+   "spacing": 107,
+   "b0": 3.0,
+   "b1": 3.1,
+   "slope": -0.1034019880694956,
+   "slope_error": 0.0027662361978339897,
+   "z": -1.2298255919575234,
+   "p_slope": 0.21876242258237483,
+   "levels": 7,
+   "chi2": 2.9036303018121186,
+   "dof": 5,
+   "p_fit": 0.7148402527920283,
+   "chi2_B": 4.601801020382805,
+   "dof_B": 8,
+   "p_B": 0.7991639449891541,
+   "sees": 0.009100917090873826
+  },
+  {
+   "tiles": 521,
+   "spacing": 104,
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.2157877629210439,
+   "slope_error": 0.007605321131884949,
+   "z": -2.0758837986280785,
+   "p_slope": 0.03790469949064148,
+   "levels": 3,
+   "chi2": 0.00815532618620267,
+   "dof": 1,
+   "p_fit": 0.9280433811536642,
+   "chi2_B": 5.268805095271322,
+   "dof_B": 3,
+   "p_B": 0.15313943702825722,
+   "sees": 0.025021506523901484
+  },
+  {
+   "tiles": 1364,
+   "spacing": 54,
+   "b0": 1.0,
+   "b1": 1.1,
+   "slope": -0.10038094630695919,
+   "slope_error": 0.0008432329787430473,
+   "z": -0.45176874785774623,
+   "p_slope": 0.6514355860746097,
+   "levels": 25,
+   "chi2": 13.434082322105212,
+   "dof": 23,
+   "p_fit": 0.9419402403937891,
+   "chi2_B": 27.311261468381307,
+   "dof_B": 43,
+   "p_B": 0.9701056089055622,
+   "sees": 0.002774236500064626
+  },
+  {
+   "tiles": 1364,
+   "spacing": 93,
+   "b0": 2.0,
+   "b1": 2.1,
+   "slope": -0.09967990909366119,
+   "slope_error": 0.000986986882897062,
+   "z": 0.3243112060409072,
+   "p_slope": 0.7457024365943667,
+   "levels": 20,
+   "chi2": 14.30971331302053,
+   "dof": 18,
+   "p_fit": 0.708689716160178,
+   "chi2_B": 22.237011689411815,
+   "dof_B": 30,
+   "p_B": 0.8452839149302805,
+   "sees": 0.003247186844731334
+  },
+  {
+   "tiles": 1364,
+   "spacing": 175,
+   "b0": 3.0,
+   "b1": 3.1,
+   "slope": -0.1021650983205246,
+   "slope_error": 0.0016570691738973865,
+   "z": -1.3065829445322763,
+   "p_slope": 0.19135439218035685,
+   "levels": 12,
+   "chi2": 3.680933151720894,
+   "dof": 10,
+   "p_fit": 0.9605949852322515,
+   "chi2_B": 9.071963956058292,
+   "dof_B": 15,
+   "p_B": 0.8737246899030634,
+   "sees": 0.005451757582122401
+  },
+  {
+   "tiles": 1364,
+   "spacing": 150,
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.1947752797755379,
+   "slope_error": 0.004151845408427187,
+   "z": 1.2584091435238463,
+   "p_slope": 0.20824382682546858,
+   "levels": 5,
+   "chi2": 1.412522848364827,
+   "dof": 3,
+   "p_fit": 0.7026019492665223,
+   "chi2_B": 3.435148447015968,
+   "dof_B": 5,
+   "p_B": 0.6332224047439521,
+   "sees": 0.013659571393725447
+  }
+ ],
+ "repeats": [],
+ "power": [
+  {
+   "b0": 1.0,
+   "b1": 1.1,
+   "slope": -0.11963637147324638,
+   "slope_error": 0.0009605983658578419,
+   "z": -20.441812281983687,
+   "p_slope": 7.105124143680525e-93,
+   "levels": 24,
+   "chi2": 25.86845829794273,
+   "dof": 22,
+   "p_fit": 0.25737261413070933,
+   "chi2_B": 616.9900237840715,
+   "dof_B": 44,
+   "p_B": 4.15617779629358e-102,
+   "sees": 0.0031603686236722998
+  },
+  {
+   "b0": 2.0,
+   "b1": 2.1,
+   "slope": -0.11815504313564305,
+   "slope_error": 0.0010632774052880439,
+   "z": -17.07460634952995,
+   "p_slope": 2.2936747755420723e-65,
+   "levels": 19,
+   "chi2": 17.728196230230157,
+   "dof": 17,
+   "p_fit": 0.40617900658712713,
+   "chi2_B": 370.9387827345711,
+   "dof_B": 29,
+   "p_B": 5.5271327483970195e-61,
+   "sees": 0.0034981826633976643
+  },
+  {
+   "b0": 3.0,
+   "b1": 3.1,
+   "slope": -0.11913870149507465,
+   "slope_error": 0.0016927597565746407,
+   "z": -11.30621248569992,
+   "p_slope": 1.2225369176252409e-29,
+   "levels": 12,
+   "chi2": 9.679354297200147,
+   "dof": 10,
+   "p_fit": 0.46906052216483773,
+   "chi2_B": 146.0637245461508,
+   "dof_B": 15,
+   "p_B": 1.4562242273573547e-23,
+   "sees": 0.005569179599130568
+  },
+  {
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.2276637253251789,
+   "slope_error": 0.004244370965696988,
+   "z": -6.5177444546570005,
+   "p_slope": 7.137244761045392e-11,
+   "levels": 5,
+   "chi2": 8.70002584558675,
+   "dof": 3,
+   "p_fit": 0.033556876175760385,
+   "chi2_B": 55.60440725475669,
+   "dof_B": 5,
+   "p_B": 9.802861849586005e-11,
+   "sees": 0.01396398047714309
+  }
+ ],
+ "starts": [
+  {
+   "tiles": 199,
+   "beta": 4.0,
+   "random": [
+    2.1612,
+    0.00404827645878092
+   ],
+   "ideal": [
+    2.1691,
+    0.004159354863970247
+   ],
+   "difference": [
+    -0.007899999999999796,
+    0.005804203233102089
+   ],
+   "z": -1.3610825952725292,
+   "p": 0.2224204017279348,
+   "sweeps": 270000
+  },
+  {
+   "tiles": 199,
+   "beta": 4.2,
+   "random": [
+    2.1046,
+    0.0034666511836456537
+   ],
+   "ideal": [
+    2.1116,
+    0.003860915262818732
+   ],
+   "difference": [
+    -0.007000000000000117,
+    0.005188866648482927
+   ],
+   "z": -1.3490421847797365,
+   "p": 0.22654042321870924,
+   "sweeps": 270000
+  },
+  {
+   "tiles": 521,
+   "beta": 4.0,
+   "random": [
+    2.5903,
+    0.007866654761076399
+   ],
+   "ideal": [
+    2.6005000000000003,
+    0.00774273777155607
+   ],
+   "difference": [
+    -0.010200000000000209,
+    0.01103785510545627
+   ],
+   "z": -0.9240925798127311,
+   "p": 0.39109643936519023,
+   "sweeps": 520000
+  },
+  {
+   "tiles": 521,
+   "beta": 4.2,
+   "random": [
+    2.3814,
+    0.006657641105278842
+   ],
+   "ideal": [
+    2.3948,
+    0.007848566748139437
+   ],
+   "difference": [
+    -0.013399999999999856,
+    0.01029194758472363
+   ],
+   "z": -1.301988752827455,
+   "p": 0.24187530319433176,
+   "sweeps": 520000
+  },
+  {
+   "tiles": 1364,
+   "beta": 4.0,
+   "random": [
+    3.9746,
+    0.02237885907130515
+   ],
+   "ideal": [
+    3.9727,
+    0.014659565771281096
+   ],
+   "difference": [
+    0.0019000000000000128,
+    0.02675287277912137
+   ],
+   "z": 0.07102041024479516,
+   "p": 0.9460452210229526,
+   "sweeps": 750000
+  },
+  {
+   "tiles": 1364,
+   "beta": 4.2,
+   "random": [
+    3.3399,
+    0.012214617279172363
+   ],
+   "ideal": [
+    3.3593,
+    0.013523682930326287
+   ],
+   "difference": [
+    -0.019400000000000084,
+    0.018223250952468788
+   ],
+   "z": -1.0645740461238546,
+   "p": 0.32842515005953093,
+   "sweeps": 750000
+  }
+ ],
+ "extension": {
+  "gate": "G30x",
+  "title": "Extension of G30: 199 tiles at beta 4.0 and 4.2, four times the states",
+  "commit": "79b363543460ff08e3c7466c8f427d1971ecf24d",
+  "passed": true,
+  "lines_passed": 3,
+  "lines_unjudged": 0,
+  "status": "PASSED",
+  "lines": [
+   {
+    "name": "A fit, 199 tiles, beta 4.0 and 4.2",
+    "passed": true,
+    "detail": "chi2 0.0 on 1, p 0.884"
+   },
+   {
+    "name": "starts, 199 tiles, beta 4.0: random and ideal starts have one mean energy",
+    "passed": true,
+    "detail": "random 2.1637(0.0021), ideal 2.1562(0.0024), difference +0.0075(0.0032), z +2.38, p 0.0242 on 30; at least 16 of 16 chains trusted"
+   },
+   {
+    "name": "starts, 199 tiles, beta 4.2: random and ideal starts have one mean energy",
+    "passed": true,
+    "detail": "random 2.1067(0.0020), ideal 2.1082(0.0017), difference -0.0015(0.0026), z -0.56, p 0.578 on 29; at least 15 of 16 chains trusted"
+   }
+  ],
+  "findings": [],
+  "seconds": 272.1,
+  "pair": {
+   "b0": 4.0,
+   "b1": 4.2,
+   "slope": -0.20075432826349285,
+   "slope_error": 0.007028340479898109,
+   "z": -0.107326653518016,
+   "p_slope": 0.914529840214752,
+   "levels": 3,
+   "chi2": 0.021272193914731265,
+   "dof": 1,
+   "p_fit": 0.8840398809648163,
+   "chi2_B": 0.007483361003109514,
+   "dof_B": 2,
+   "p_B": 0.9962653108623981,
+   "sees": 0.02312324017886478
+  },
+  "histograms": {
+   "4.0": {
+    "2": 147654,
+    "4": 11906,
+    "6": 429,
+    "8": 11
+   },
+   "4.2": {
+    "2": 151612,
+    "4": 8188,
+    "6": 195,
+    "8": 5
+   }
+  },
+  "starts": {
+   "4.0": {
+    "random": [
+     2.163725,
+     0.0021095824284528605
+    ],
+    "ideal": [
+     2.1562,
+     0.0023619201228379234
+    ],
+    "difference": [
+     0.007524999999999782,
+     0.003166860383582418
+    ],
+    "z": 2.376170430187183,
+    "p": 0.024164228397752473,
+    "dof": 29.62501479408002
+   },
+   "4.2": {
+    "random": [
+     2.106675,
+     0.0020214578072932166
+    ],
+    "ideal": [
+     2.10815,
+     0.0016671945167505394
+    ],
+    "difference": [
+     -0.001475000000000115,
+     0.0026202727383518236
+    ],
+    "z": -0.5629185002046406,
+    "p": 0.5778241147101203,
+    "dof": 28.951256754719733
+   }
+  },
+  "drop": {
+   "4.0": 14905,
+   "4.2": 22236
+  },
+  "chains": 32
+ }
+}

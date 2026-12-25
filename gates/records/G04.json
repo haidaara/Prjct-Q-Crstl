@@ -1,9 +1,11 @@
 {
  "gate": "G04",
  "title": "Cell generator: valid tiling or named refusal",
- "commit": "96286f53e737ab9b3ebf0c2f66f077794e08c177",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "cells with every call valid or refused",
@@ -12,5 +14,5 @@
   }
  ],
  "findings": [],
- "seconds": 165.1
+ "seconds": 59.2
 }

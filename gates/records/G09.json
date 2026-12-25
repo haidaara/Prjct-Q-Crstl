@@ -1,9 +1,11 @@
 {
  "gate": "G09",
  "title": "Damaged files are refused or load to a valid state",
- "commit": "6da12da7be719680cef42d52cfcc116c9c4dcb09",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 5,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "native, 76-tile cell: 1000 damaged copies",
@@ -32,5 +34,5 @@
   }
  ],
  "findings": [],
- "seconds": 1116.4
+ "seconds": 168.1
 }

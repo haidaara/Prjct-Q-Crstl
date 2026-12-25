@@ -1,9 +1,11 @@
 {
  "gate": "G20",
  "title": "Supercells with symmetric tilings: census, class weights, samplers",
- "commit": "f9fa563c0062dcf6c2011a635cde4a3fc8076408",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": false,
  "lines_passed": 45,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "C s2u: census without flips = flip listing",
@@ -250,14 +252,12 @@
    "text": "Line P failed on the design of the line, not the code: at beta 0 the k > 1 classes carry too little weight for p < 0.001 with 1,500 samples (p = 0.011); the same data reject the weights without 1/k at p 7e-5 to 4e-31 on 28 of the 36 sampler lines at beta >= 0.5. Amend line P (beta 1) next week."
   }
  ],
- "seconds": 360.2,
- "amendments": [
+ "seconds": 460.5,
+ "findings_printed": [
   {
-   "note": "line P at beta 1 instead of beta 0",
-   "commit": "4dbc80d9b77010e34174b6e14b7bb9e3c58439b2",
-   "lines_rerun": [
-    "P power: s2u fast beta 1 rejects weights without 1/k"
-   ]
+   "severity": "S3",
+   "text": "Listing.probabilities / level_probabilities weigh a class exp(-beta E) without 1/k; right on the seven Tang-Jaric cells (k = 1), wrong on a supercell. No milestone uses Listing on a supercell (M5's supercells use samplers only)."
   }
- ]
+ ],
+ "findings_from": "first-runs/G20_f9fa563.json: written by hand, they stand because the lines are the same"
 }

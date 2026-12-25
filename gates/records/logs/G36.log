@@ -1,0 +1,40 @@
+  g36_exact: 1 of 5 jobs, 0 s
+  g36_exact: 5 of 5 jobs, 0 s
+[pass] A 29 tiles, exact: local slopes go monotonically to 2: tau_slow 917.127, 6773.16, 50043.7, 369772, 2.73226e+06 sweeps; slopes 1.999477, 1.999929, 1.999990, 1.999999; largest residual 9e-14
+  g36_pilot: 1 of 72 jobs, 0 s
+  g36_pilot: 72 of 72 jobs, 1 s
+  g36_pilot: 1 of 72 jobs, 0 s
+  g36_pilot: 72 of 72 jobs, 3 s
+  g36_pilot: 1 of 56 jobs, 0 s
+  g36_pilot: 56 of 56 jobs, 9 s
+  g36_pilot: 1 of 32 jobs, 0 s
+  g36_pilot: 32 of 32 jobs, 20 s
+  g36_pilot: 1 of 16 jobs, 0 s
+  g36_pilot: 16 of 16 jobs, 38 s
+  pilot decay times, sweeps: {(76, 3.0): 112.0, (199, 3.0): 96.0, (76, 3.5): 384.0, (199, 3.5): 320.0, (199, 4.0): 640.0, (76, 4.5): 2048.0, (199, 4.5): 2048.0, (76, 4.0): 896.0, (76, 5.0): 7168.0}
+  g36: 1 of 144 jobs, 47 s
+  g36: 9 of 144 jobs, 143 s
+  g36: 14 of 144 jobs, 206 s
+  g36: 29 of 144 jobs, 271 s
+  g36: 144 of 144 jobs, 311 s
+B 76 tiles (record): tau of the odd quantity, sweeps: beta 3.0: 99.3(5.1), 104.7(8.6) on chains of 400 pilot times; beta 3.5: 272.1(13.2), 283.7(29.6) on chains of 400 pilot times; beta 4.0: 685.7(42.3), 741.9(91.7) on chains of 400 pilot times; beta 4.5: 1844.1(75.4), 1878.0(147.7) on chains of 400 pilot times; beta 5.0: 4858.7(338.1), 4727.9(524.2) on chains of 400 pilot times
+    line through all betas 1.9383(0.0345), chi2 0.4 on 3; 1.997 on 29 tiles
+B 199 tiles (record): tau of the odd quantity, sweeps: beta 3.0: 83.7(4.2), 78.6(7.5) on chains of 400 pilot times; beta 3.5: 217.3(11.4), 228.7(19.3) on chains of 400 pilot times; beta 4.0: 553.9(15.6), 522.3(41.8) on chains of 400 pilot times; beta 4.5: 1420.2(84.0), 1378.3(156.6) on chains of 400 pilot times
+    line through all betas 1.8865(0.0456), chi2 0.0 on 2; 1.997 on 29 tiles
+B 76 tiles, local slope of ln tau between beta 3.0 and 3.5 (record, warmer): 2.0160 +- 0.1409 on 30 degrees of freedom; 68% 1.873 to 2.159, 95% 1.728 to 2.304, 99.9% 1.502 to 2.530; window tau to 2 tau: 1.9940 +- 0.2648
+B 76 tiles, local slope of ln tau between beta 3.5 and 4.0 (record, warmer): 1.8486 +- 0.1568 on 28 degrees of freedom; 68% 1.689 to 2.008, 95% 1.528 to 2.170, 99.9% 1.273 to 2.424; window tau to 2 tau: 1.9228 +- 0.3233
+B 76 tiles, local slope of ln tau between beta 4.0 and 4.5 (record): 1.9786 +- 0.1481 on 26 degrees of freedom; 68% 1.828 to 2.130, 95% 1.674 to 2.283, 99.9% 1.430 to 2.527; window tau to 2 tau: 1.8575 +- 0.2930
+B 76 tiles, local slope of ln tau between beta 4.5 and 5.0 (record): 1.9376 +- 0.1615 on 24 degrees of freedom; 68% 1.773 to 2.102, 95% 1.605 to 2.271, 99.9% 1.334 to 2.541; window tau to 2 tau: 1.8466 +- 0.2719
+B 199 tiles, local slope of ln tau between beta 3.0 and 3.5 (record, warmer): 1.9087 +- 0.1445 on 30 degrees of freedom; 68% 1.762 to 2.056, 95% 1.614 to 2.204, 99.9% 1.382 to 2.436; window tau to 2 tau: 2.1366 +- 0.2548
+B 199 tiles, local slope of ln tau between beta 3.5 and 4.0 (record, warmer): 1.8716 +- 0.1190 on 23 degrees of freedom; 68% 1.750 to 1.993, 95% 1.625 to 2.118, 99.9% 1.423 to 2.320; window tau to 2 tau: 1.6519 +- 0.2327
+B 199 tiles, local slope of ln tau between beta 4.0 and 4.5 (record): 1.8832 +- 0.1310 on 21 degrees of freedom; 68% 1.749 to 2.017, 95% 1.611 to 2.155, 99.9% 1.385 to 2.382; window tau to 2 tau: 1.9409 +- 0.2779
+  g36_quench: 1 of 160 jobs, 2 s
+  g36_quench: 160 of 160 jobs, 62 s
+[pass] C final energies, compiled plain against the other three: chi2 0.8 on 2, p 0.658; stuck 0.1235
+[pass] C final energies, compiled rejection-free against the other three: chi2 0.4 on 2, p 0.818; stuck 0.1330
+[pass] C final energies, Python Metropolis against the other three: chi2 2.1 on 2, p 0.353; stuck 0.1365
+[pass] C final energies, compiled plain at beta 40 against the other three: chi2 2.6 on 2, p 0.269; stuck 0.1240
+[pass] C time to the last lowering move, infinity against beta 40: Kolmogorov-Smirnov p 0.0318
+[pass] C stuck share against M6's 48 of 400: 1034 of 8000 = 0.1293 against 0.12, p 0.646
+  record: the same against compiled plain: compiled rejection-free p 0.586, Python Metropolis p 0.274
+G36 PASSED: 7 of 7 lines, 0 findings, 443.8 s

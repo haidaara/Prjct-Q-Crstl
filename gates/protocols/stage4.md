@@ -369,3 +369,219 @@ Per gate:
   numbers of part 4 are superseded by the long runs (S1 for those; beta 2 and 3 stand, S3).
   This rests on G24c, not on line C. D and E are records. KS on 16 against 16 chains has little
   power (12.6% at a shift of one chain SD): on record.
+
+## Amendments and outcomes of 23 December, afternoon (commit times in git are the record)
+
+- G31 (amended by the runner before any chain of the gate was finished, commits 002c3a3 and
+  fd98b0d of 15:50 and 16:00 UTC; read and accepted by the gates thread). (a) The loops over
+  the readings run in C; the script first checks on every cell and at four temperatures that
+  the chain is the same number for number as with the loop in Python, and stops if not.
+  (b) On 76 and 199 tiles from beta 3.5 up every chain drops 5 exp(2 beta) sweeps where that
+  is more than M5's rule gives. Reason: rule U3 (five of the slowest times from every start).
+  A random start is a quench, and a share of quenches ends in one of M6's traps, whose way
+  out costs 2 and opens once in about exp(2 beta) sweeps. Measured on 200 quenches a point:
+  after M5's 2,000 sweeps 20 (76 tiles) and 28 (199 tiles) had not yet seen the lowest level
+  at beta 5, 33 and 40 at beta 6; after exp(2 beta) sweeps one on each cell at beta 6; after 2 exp(2 beta) sweeps none. Line B ends at
+  beta 4 and would hardly feel it; the entropy of line C integrates the energy to the
+  lowest temperatures and would. The cells of 11 to 29 tiles have no such trap (0 of 400
+  later than 18 sweeps). The time that matters here is that of the energy (an even
+  quantity): the half-turn mode of M4 does not enter. No judged line and no limit changes.
+- The same question for the other gates (runner's check, accepted): G29, G33, G35, F1b go to
+  beta 3 at most, where 2,000 sweeps are five trap lifetimes; G32 has no random start; G30
+  at beta 4.2 was already sampling and is not changed: the runner's bound is an excess of
+  0.1 to 0.25 in energy for about 2,000 of at least 270,000 sweeps on the random half. Added
+  as a record to G30, from its stored chains: the difference of the mean energy between the
+  random and the ordered starts at each temperature from beta 3.5 up, with its error.
+- G37 E2 (direct test of shared seed names; script and prediction committed before the run).
+  Outcome: PASSED 4 of 4 as written (each p above 0.001). Reading by the gates thread: the
+  prediction "zero" for the shared names is not confirmed and not refuted line by line
+  (+0.087(32), +0.044(32)); the two together give +0.066(22), z = 2.9, p = 0.003, while
+  the names that hold the cell give -0.002(22). The trial number of line E, +0.129(51), is
+  what prompted the test and is not pooled with it. Class S3: a small positive correlation
+  between cells is likely; it changes formal fit errors of M5 by 10% at most (entry in
+  docs/m5/exit-test.md, Section 4 item 8); rule for M8 on: a seed name holds layout and
+  temperature (already Rule 4 for the gates). No change of the core.
+
+- G30, first run (23 December, ended 17:00 UTC): INCOMPLETE, 39 pass, 0 fail, 1 unjudged of
+  40 (log G30.log). Slopes 12 of 12 (largest |z| 2.08), fits 11 of 11 judged (smallest p
+  0.055), line B 12 of 12 (smallest p 0.153), the planted temperature error is seen in all
+  four pairs (z -20.4 to -6.5). Unjudged: the fit on 199 tiles at beta 4.0 and 4.2, where
+  only two levels reach 100 counts in both histograms (the third level, energy 6, is
+  expected about 60 times in 40,000 states at beta 4.2). Record line of the starts (random
+  minus ideal, four chains each): five of six differences negative, -0.0079(58) and
+  -0.0070(52) on 199 tiles, sum of z-squared 7.4 on 6; sum of the six z over root 6 is -2.4.
+  That is the opposite sign of a slow start-up from traps (+0.0015 at most) and is not
+  resolved; it gets a judged line below.
+- G30 extension, fixed at 17:06 UTC before it is run; the first run stays as it is. Cell of
+  199 tiles, pair (4.0, 4.2), fresh seed names, the same layout of chains (half from the
+  ideal tiling, half from a random one), four times the states (160,000 per temperature),
+  the same spacing rule, and 5 exp(2 beta) sweeps dropped from every start (rule U3, as
+  G31). Judged: (1) "A fit": at least three levels with 100 counts in both histograms,
+  chi-square at p > 0.001; if there are still only two levels the line is waived on line B
+  of the same pair, which reweights all levels (written here in advance). (2) "starts":
+  random minus ideal mean energy at beta 4.0 and at 4.2, Student's law with Welch's degrees
+  of freedom, p > 0.001 each; prediction: no difference (the first run's -0.007 would stand
+  at about 3.5 errors of the extension). A failure of (2) is a finding for the gates thread
+  to class. Slope and line B of the extension are records. G30 is PASSED when (1) is judged
+  and passes or is waived as written, and (2) passes.
+- G30 extension, outcome (script 79b3635 at 17:11 UTC, result 4082c0e at 17:16 UTC, log
+  G30_extension.log): PASSED 3 of 3. The fit has three levels (chi-square 0.0 on 1, p 0.88),
+  no waiver used. Starts: +0.0075(32) at beta 4.0 (p 0.024 on 30) and -0.0015(26) at 4.2
+  (p 0.58); the first run's lean of -0.007 does not repeat (opposite sign at 4.0), so it
+  was chance. The runner used 32 chains of 5,000 states a temperature (the chain length of
+  the first run, four times the chains) in place of 8 of 20,000: accepted, it was committed
+  before the run and gives line 2 thirty degrees of freedom. Checks without any start: the
+  mean energy from G32's counted levels is 2.1619 and 2.1087; both runs together give
+  2.1615(14) and 2.1076(12). M5's stored chains at beta 3.5 and 4, random minus ordered
+  starts on nine points: signed sum of z over root 9 is -0.01 (M5_starts.txt).
+  **G30 is PASSED: 39 of 40 lines in the first run, the fortieth judged and passed in the
+  extension, the starts line passed.**
+- G35, outcome (bb029d5, log G35.log): PASSED 54 of 54, no repeat, no unjudged line. Weighed
+  by the gates thread at 20:19 UTC:
+  (1) Smallest p of the gate, 0.0022 (s_b on 199 tiles at beta 2, chi-square 17.2 on 7): one
+  such value among 30 lines A is expected 6% of the time, Fisher's sum over the 30 gives
+  0.72, and no single sampler is more than 2.3 errors from the exact mean 0. Chance.
+  (2) s_b on 199 tiles at beta 3 is judged although its chains hold 387 to 680 of its own
+  times: the length of 800 slowest times is the rule for the error of ONE chain; here the
+  error comes from the scatter of 16 chains after a burn-in of more than 20 of s_b's times
+  (rule U3 as amended), so the line stands as printed.
+  (3) The energy time of the compiled plain sampler on 521 tiles lies below the other three
+  at beta 2 and 3 (7.50(16) against 7.91 to 8.39; 9.85(22) against 10.35 to 10.54), about two
+  errors of the plain group each time; the three comparisons at one temperature share that
+  group. All six cells and temperatures: sum of z-squared 9.9 on 6, p 0.13. Not a finding.
+  Because two temperatures lean the same way it gets a direct test, fixed here before it is
+  run ("G35x"): 521 tiles, beta 2 and 3, compiled plain against compiled general, 64 chains
+  each, fresh seed names, same reading interval and duration as G35; tau_E compared by Welch
+  and Student, p > 0.001 each. Prediction: equal (the first run's lean of 6% would stand at
+  about four errors). A failure is a finding for the gates thread to class; the equilibrium
+  lines of G35 are not touched by it.
+- G36, outcome (6d4a695, log G36.log): PASSED 7 of 7. A: exact local slopes on 29 tiles
+  1.999477, 1.999929, 1.999990, 1.999999 between beta 4 and 8. B (record): times of the odd
+  quantity on 76 tiles 99.3(5.1), 272(13), 686(42), 1,844(75), 4,859(338) sweeps at beta 3 to
+  5 (M6: 103(5), 259(11), 658(35)) and on 199 tiles 83.7(4.2), 217(11), 554(16), 1,420(84) at
+  beta 3 to 4.5; local slopes 1.85 to 2.02 with errors 0.12 to 0.16, every 99.9% interval
+  holds 2; lines through all temperatures 1.938(35) and 1.887(46). The runs cannot show the
+  slopes rising to 2; they do not contradict a barrier of 2. C: final energies agree among the
+  four samplers (p 0.27 to 0.82), stuck share 1,034 of 8,000 against M6's 48 of 400 (p 0.65),
+  zero temperature against beta 40 in the time of the last lowering move p 0.032.
+- G35x, outcome (script 8127cbc before the run, result 836e050, log G35_extension.log):
+  PASSED 2 of 2. Energy time on 521 tiles, general against plain, 64 chains each: 7.819(84)
+  against 7.948(122) at beta 2 (p 0.39), 10.365(171) against 10.610(221) at beta 3 (p 0.38).
+  The sign is opposite to the first run at both temperatures: the lean was chance. Closed
+  at 20:36 UTC.
+- G34, first round, weighed at 21:41 UTC while the gate's own repeat runs (the script is left
+  to finish as committed; nothing is changed in mid-run). Lines A pass ten of ten (largest
+  |z| 1.59): the exact mirror holds. B at beta 1 passes (fit p 0.12, a_inf -0.00004(13)).
+  B at beta 2: the adequacy line of the fit a_inf + A / N FAILS (chi-square 531 on 3) and no
+  repeat can save it, so the intercept at beta 2 is UNJUDGED, as the protocol says. a(N) at
+  beta 2: -0.00208(20), +0.00203(12), -0.00096(8), +0.00004(8), -0.00028(9) on 76 to 3,571
+  tiles. Reading by the gates thread: the form of line B was my assumption and it is wrong
+  at beta 2. The sign of a alternates from one cell to the next, as the strain of
+  successive cells does (the cells approach the golden ratio from alternate sides) and as
+  the ideal tilings' own a does (+0.0152, -0.0257, +0.0066, -0.0046, -0.0002); a term linear
+  in that strain is allowed by symmetry. a times N is not constant either (-0.16, +0.40,
+  -0.50, +0.06, -1.0), so the first-round data give no law of approach, only a bound: |a|
+  is 0.002 on the two smallest cells and at most 0.001 from 521 tiles on. Class S3: no
+  number of M2 to M7 uses the isotropy of M (W2 is its trace). The gate will read "FAILS as
+  written, one line; one line unjudged"; the statement that survives is the bound. Fixed now
+  for the repeat (fresh seeds, 64 chains, beta 2): record whether the signs -, +, -, ., -
+  repeat (prediction: yes on 76, 199, 521 and 3,571 tiles; 1,364 open) and the value on
+  3,571 tiles against zero (first round 3.1 errors). No new judged line, no new fit.
+  Added after the runner's axis check (b3abd7c, gates/diagnostics/g34_axes.py): the two
+  perpendicular axes are the same vectors on all five cells (difference 1e-16) and the mirror
+  is exact on each, so the alternation is not made by the axes. The strain of the cells in
+  the mirror axes is diagonal and alternates: +0.0557, -0.0213, +0.0081, -0.0031, +0.0012
+  (first component), shrinking by 0.382 per cell, that is as 1 / N. a has the opposite sign
+  of the strain on 76, 199, 521 and 3,571 tiles, but a over the strain is not one number
+  (-0.04, -0.10, -0.12, -0.01(3), -0.24(8)): a response linear in the strain alone does not
+  describe beta 2 either. Nothing is fitted.
+- G34, outcome (4093929, log G34.log), weighed at 23:24 UTC: FAILED as written, 12 pass, 1 fail,
+  1 unjudged of 14. Fail: the size law a_inf + A / N at beta 2 (chi-square 531 on 3, repeat
+  2,273 on 3). Unjudged: its intercept. The records fixed before the repeat: (1) all five
+  signs come again on fresh seeds, and the open one, 1,364 tiles, is positive (+0.00013(4)
+  over both rounds), so the sign alternates on all five cells; (2) a on 3,571 tiles is
+  -0.00014(4) over both rounds, 3.8 errors from zero. Values over both rounds (80 chains):
+  -0.00208(8), +0.00208(5), -0.00069(4), +0.00013(4), -0.00014(4). The two rounds differ by
+  3.4 errors on 521 tiles (one of five comparisons, p 0.002); the runner found no dependence
+  on the start, on halves of the chains, or excess scatter: taken as chance, on record.
+  Verdict: the mirror symmetry (a) holds; isotropy (b) holds at beta 1 within 0.0001 in the
+  limit of the fit; at beta 2 the anisotropy is below 0.001 from 521 tiles on, alternates
+  with the cell, and is still resolved at 0.00014 on the largest cell; no law of approach
+  is claimed. Class S3, closed: a wrong assumption of this protocol, not a fault of the code
+  or of a recorded number. Line C (stiffness by two routes) is judged separately below.
+- G34 line C (records in G34.log), weighed at 23:25 UTC. K from the slope of W2 against ln N:
+  beta 1: 2.489(4) on five sizes (chi-square 36.8 on 3), 2.539(10) on three; with W0 taken
+  out 2.534(4) and 2.545(10). Beta 2: 10.31(2) and 10.40(5); with W0 taken out 11.05(3)
+  (chi-square 288 on 3) and 10.50(5). K from single waves on 3,571 tiles rises towards long
+  waves: 2.54 to 2.60 at beta 1 and 10.34 to 11.27 at beta 2 for q-squared from 0.054 to
+  0.014. Two things are in that rise. (i) The same wave is stiffer when it is the longest
+  wave of its cell than on the next larger cell: at beta 2 by 12% (q-squared 0.257: 7.84 on
+  199 tiles, 7.02 on 521), 4% (0.098: 10.01 and 9.61) and 3% (0.0375: 10.96 and 10.68); at
+  beta 1 by under 1%. So the longest wave of a cell reads high. (ii) Beyond that K still
+  grows with the wavelength on one cell (beta 2, 3,571 tiles: 10.33, 10.68, 11.12 at
+  q-squared 0.054, 0.0375, 0.020). The two routes do not contradict each other; neither is
+  yet the long-wave K at beta 2. To quote: K(beta 1) = 2.54 to 2.60, K(beta 2) = 10.4 to
+  11.3, the range being the systematic error. Fig. 22 of Tang and Jaric at beta 2, 0.80(5),
+  stands for K = 10.9 (10.2 to 11.6): every value above lies inside. Class S3 (record): M5
+  already puts a systematic error of about 20% on its low-temperature stiffness; entry
+  added to docs/m5/exit-test.md.
+- G31, outcome (3ef45b3, log G31.log), weighed at 00:02 UTC: PASSED 5 of 5, no repeat, no
+  unjudged line. A: the integral against the same sum over the exact energies, z -0.91 (11
+  tiles), -0.49 (29 tiles), +0.25 (22-tile supercell). B: one constant from four
+  temperatures, p 0.96 (76 tiles) and 0.44 (199 tiles); mesh bias not resolved. C (record,
+  flag "rare" at the coldest temperatures): ln Omega_all = 27.224(6) on 76 tiles and
+  74.749(9) on 199, shifted copies merged. Comparison with the literature (gates thread):
+  Tang and Jaric's 0.393(2) per tile is the infinite-size integral of the energy. Per cell
+  the same integral is (ln Omega_all - ln Omega_0) / N = 0.2979 and 0.3472 (Omega_0 = 98 and
+  288), still far from the limit because of terms in ln N / N; counting placed tilings
+  instead, (ln Omega_all + ln N) / N = 0.41519(8) and 0.40222(5), and the straight line in
+  1 / N through these two cells ends at 0.394. Two points give no error, so this is
+  "consistent with 0.393(2) and with M5's 0.3914", not a measurement of the limit. The
+  runner's check of the start-up amendment on the finished chains (integral from beta 4.5 to
+  6 against G32's counted levels: z -1.1 and -2.1; random minus ordered starts z -0.6 and
+  +0.1) shows no trace of trapped starts.
+- G29, outcome (a9674cb, log G29.log), weighed at 00:19 UTC: PASSED 11 of 11, no repeat, no
+  unjudged line, no flag. Specific heat from the fluctuations against the five-point slope of
+  the energy on 521 and 1,364 tiles at beta 1 to 3: largest |z| 1.89 (521 tiles, beta 3:
+  0.1320(7) against 0.1403(43), p 0.067); all ten together chi-square 7.8 on 10, p 0.50.
+  Power, from the errors of the slope side (0.4% to 3% of c): a disagreement of 1.3% (1,364
+  tiles, beta 1) to 10% (521 tiles, beta 3) would be seen at 3.3 errors (corrected by the runner: 1.9% to 11% with both errors combined).
+- G37, outcome (031cac7, log G37.log), weighed at 00:49 UTC: PASSED 13 of 13, nothing unjudged.
+  A: 3,000 random splittings end where one call ends. B: share at the lowest energy 0.977 to
+  0.985 for 9 to 129 steps (17 against 129: z 0.18). C: the line e_inf + a / N holds on 521,
+  1,364 and 3,571 tiles at beta 1 (p 0.030) and 2 (p 0.20) and predicts the 9,349-tile cell
+  (z +0.17 and +2.24, p 0.040). D: means equal where read together, six error ratios within
+  15%. E (record): unchanged, see G37 E2. Records of C for M5: one line through all five
+  cells fails at every temperature (chi-square on 3: 36.6, 1,947, 4,030 at beta 1, 2, 3); at
+  beta 3 not even the three large cells follow a / N (269 on 1). Infinite-size energy from
+  the three large cells: 0.160103(36) at beta 1 and 0.049925(30) at beta 2. Entry added to
+  docs/m5/exit-test.md. (Runner's correction to G29: with both errors combined the test
+  sees a disagreement of 1.9% to 11% of c, not 1.3% to 10%.)
+- F1b, outcome (b20fc9e, log F1b.log), weighed at 01:57 UTC: PASSED 36 of 36, no repeat, nothing
+  unjudged. Bounds 8, 18, 8 and one list of ribbons per cell; grid starts 4 and 6 on 684
+  tiles are one start. B: every run reaches the lowest energy on 684 and 796 tiles; on 304
+  tiles 284 of 288 (four heated starts miss once in 32; the cap of 2,432 sweeps is below one
+  trap life of 2,981, so these are M6's traps). A: 27 of 27, smallest p 0.033. On record:
+  five of the 27 resampled p lie between 0.033 and 0.043, four of them on W2 (304 tiles at
+  beta 2, 684 at beta 1, 796 at beta 1 and 2), where 1.4 are expected below 0.05; by the
+  chi-square law the same lines stand at 0.07 to 0.24, and the runner's F test on the chain
+  means gives 0.022 to 0.93 (Fisher over the nine W2 lines 0.064) with no difference between
+  grid and heated starts (|t| at most 1.5). Not a finding. Because the question of the gate
+  is exactly whether starts differ, one direct test is fixed here before it is run
+  ("F1bx"): the four W2 conditions named above, the same starts, fresh seed names, the same
+  lengths. For every start the deviation of its W2 from the mean of its cell and temperature
+  is taken in the first run and in the new run; judged: the correlation of the two
+  deviations over all starts of the four conditions together (about 70), Student's law,
+  p > 0.001. Prediction: zero (a start that truly sat high would sit high again). A failure
+  is a finding for the gates thread to class.
+- F1bx, outcome (script 1928a40 before the run, log F1bx.log), weighed at 02:45 UTC: PASSED 1 of
+  1. Correlation of the deviations of W2 between the first run and the new run over 71
+  starts: +0.223 with error 0.122, p 0.068 on 66 degrees of freedom. Per condition +0.34,
+  +0.16, +0.32, +0.10 (all positive, none resolved). The new run alone shows no spread
+  between starts (chi-square law p 0.71 to 0.98). Reading: a dependence of W2 on the start
+  is not shown; if there is one, its size is at most 0.6 of the error of one start (3e-5 to
+  1.8e-4 in W2), which no quoted number resolves. The energy shows nothing (F test, Fisher
+  0.49). Closed, record only.
+- G39 for M6 (runner, 24 December): the dry run repeats the committed dry log digit for
+  digit, 240 of 240 lines (38 of 41 lines pass in both; the three misses ask for lower 95%
+  bounds that the dry run's 20 to 40 runs cannot reach; the production log has 41 of 41).

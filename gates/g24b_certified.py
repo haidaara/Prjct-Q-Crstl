@@ -19,7 +19,7 @@ Choices of the runner, fixed before the run:
   125 are G24b's). Lines S and U use all groups of a condition.
 - Beside the shares of line G stand, as a record, those of the interval of Sec. 12, max(t(7, q) x scatter error,
   z(q) x internal error) with q = 0.683 and 0.954.
-- The chains are read by the loop in C of `chain_loop.py` (added 23 December 2026, 13:45 UTC, the run was 5% done): the same
+- The chains are read by the loop in C of `chain_loop.py` (added 23 December 2026, 13:36 UTC, the run was 5% done): the same
   series as `stage3_chains.chain`, number for number, checked on every fixture before the run starts.
 - A failed line S or U is repeated as in G24b: fresh seeds, four times the chains, p > 0.01.
 

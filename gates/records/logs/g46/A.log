@@ -1,0 +1,23 @@
+...................s..s................................................. [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+........................................................................ [ 90%]
+...............................................                          [100%]
+============================= slowest 12 durations =============================
+33.38s call     tests/m5/test_fast.py::test_tail_step_finds_a_slow_mode_that_wolffs_window_cuts
+20.34s call     tests/m4/test_sampler.py::test_both_samplers_have_the_exact_law_at_a_given_attempt_number
+17.72s setup    tests/m5/test_fast.py::test_moves_of_500_states_of_the_29_tile_cell
+17.69s call     tests/doors/test_state_names.py::test_clean_cells_are_still_named_by_their_shift_class[cell1-13888]
+17.63s call     tests/m6/test_annealing.py::test_free_plateau_and_way_down_on_the_29_tile_cell
+16.16s call     tests/lab/test_lab_session.py::test_local_energy_change_equals_full_recount[reference-4406-1.0]
+15.79s call     tests/m4/test_sampler.py::test_rejection_free_time_averages_match_the_exact_values
+11.59s call     tests/m4/test_sampler.py::test_a_temperature_change_cuts_the_wait_exactly
+11.09s call     tests/lab/test_lab_session.py::test_teaching_sampler_matches_exact_energy_on_11_tile_cell
+10.16s call     tests/doors/test_state_names.py::test_a_pore_cell_has_the_same_listing_by_either_name[pore: one hexagon (3 tiles) removed]
+8.84s call     tests/m4/test_sampler.py::test_old_rule_sampled_shows_the_predicted_bias_and_both_cures_remove_it
+8.19s call     tests/m5/test_fast.py::test_tail_step_leaves_a_single_time_alone
+=========================== short test summary info ============================
+SKIPPED [2] tests/doors/test_arguments.py:97: compiled samplers only
+477 passed, 2 skipped in 278.08s (0:04:38)

@@ -1,9 +1,11 @@
 {
  "gate": "G06",
  "title": "Argument fuzz of samplers and schedules",
- "commit": "0313a6b9ac98289232116bbc190356c2b1af2dc2",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 57,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "FastSampler.set_beta: (a) outside the domain is refused",
@@ -292,5 +294,5 @@
   }
  ],
  "findings": [],
- "seconds": 6.9
+ "seconds": 4.0
 }

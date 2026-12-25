@@ -1,0 +1,18 @@
+  K1: caught by tests/m7 (1 failed, 1 passed in 1.47s)
+  K2: caught by tests/m7 (1 failed, 9 passed in 1.69s)
+  K3: caught by tests/m7 (1 failed, 6 passed in 1.31s)
+  K4: caught by tests/m7 (1 failed in 1.35s)
+  K5: caught by tests/m7 (1 failed, 26 passed in 7.11s)
+  K6: caught by tests/m7 (1 failed, 15 passed in 2.28s)
+  O1: caught by tests/m7 (1 failed, 6 passed in 1.44s)
+  O2: caught by tests/m7 (1 failed, 27 passed in 6.30s)
+  O3: caught by tests/m7 (1 failed, 28 passed in 6.66s)
+  O4: caught by tests/m7 (1 failed, 22 passed in 3.55s)
+[pass] A every broken copy caught: K1: caught (tests/m7 (1 failed, 1 passed in 1.47s)); K2: caught (tests/m7 (1 failed, 9 passed in 1.69s)); K3: caught (tests/m7 (1 failed, 6 passed in 1.31s)); K4: caught (tests/m7 (1 failed in 1.35s)); K5: caught (tests/m7 (1 failed, 26 passed in 7.11s)); K6: caught (tests/m7 (1 failed, 15 passed in 2.28s)); O1: caught (tests/m7 (1 failed, 6 passed in 1.44s)); O2: caught (tests/m7 (1 failed, 27 passed in 6.30s)); O3: caught (tests/m7 (1 failed, 28 passed in 6.66s)); O4: caught (tests/m7 (1 failed, 22 passed in 3.55s))
+  rerun damage_patch_pin: 100 runs, differing keys []
+  rerun damage_pin_4s: 100 runs, differing keys []
+  rerun damage_pin_m: 100 runs, differing keys []
+  rerun damage_pore_ell: 100 runs, differing keys []
+  rerun damage_pore_m: 100 runs, differing keys []
+[pass] B 5% rerun equals the M7 exit-test numbers: layouts ['patch_pin', 'pin_4s', 'pin_m', 'pore_ell', 'pore_m'], 500 runs; differing: none
+G44 PASSED: 2 of 2 lines, 0 findings, 235.8 s

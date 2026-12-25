@@ -449,3 +449,45 @@ done after a result had been seen:
    - *Two addendum lines* (six-cell against five-cell slope at beta 3 and 3.5) would turn
      from fail to pass with the scaled errors, only because those fits are poor (chi-square
      287 and 78 on 4). They stay as recorded: failed.
+   - *Random numbers shared between cells.* The core names a random stream by seed and
+     label only, so the chains of seed 0 to 7 of this record draw the same random numbers on
+     every cell and at every temperature. Gate G37 E2 measured what that does (1,000 seeds,
+     beta 1, correlation of the chain means of the energy between two cells): with the shared
+     names +0.087(32) for 76 and 199 tiles and +0.044(32) for 521 and 1,364 tiles, together
+     +0.066(22); with names that hold the cell -0.023(32) and +0.020(32). Each line passes
+     the gate's limit (p above 0.001); the two shared lines together stand at z = 2.9
+     (p = 0.003), so a small positive correlation is likely and is expected (the same
+     uniform number decides the acceptance of attempt k on both cells). Its size: with a
+     correlation of 0.07 between all cells, the formal error of a value extrapolated across
+     cells is too small by up to about 10% and that of a slope too large by about 4%. The fit
+     errors of this record are already replaced by larger ones above; no value and no
+     verdict is touched. From M8 on a seed name holds the layout and the temperature.
+   - *Stiffness at low temperature depends on the route* (gate G34, line C, new chains on the
+     same five cells). From the slope of the width against ln N on the three largest cells:
+     K = 2.54 at beta 1 and 10.4 to 10.5 at beta 2. From single waves of the 3,571-tile cell:
+     2.54 to 2.60 and 10.3 to 11.3, rising towards long waves. A wave reads stiffer when it
+     is the longest wave of its cell than the same wave on the next larger cell (by 3% to
+     12% at beta 2, under 1% at beta 1), and beyond that K still grows with the wavelength.
+     **To quote: K = 2.54 to 2.60 at beta 1 and 10.4 to 11.3 at beta 2;** the range is the
+     systematic error and neither route has reached the long-wave limit at beta 2. Fig. 22
+     at beta 2 (0.80(5), that is K = 10.2 to 11.6) holds every one of these values. The
+     perpendicular fluctuations are isotropic to 0.1% from 521 tiles on at beta 1 and 2;
+     the small remainder alternates in sign from one cell to the next.
+   - *Entropy, cell by cell* (gate G31, new chains, beta 0 to 6 in steps of 0.1). The sum
+     rule is confirmed against the exact counts on the 11- and 29-tile cells and a 22-tile
+     supercell (z -0.9, -0.5, +0.3). On the large cells it gives the number of tilings
+     itself: ln Omega = 27.224(6) on 76 tiles and 74.749(9) on 199 (shifted copies counted
+     once). Counting placed tilings, the entropy per tile is 0.41519(8) and 0.40222(5); a
+     straight line in 1/N through the two ends at 0.394, beside this record's 0.3914 and the
+     published 0.393(2). Two cells give no error for the limit, so the statement of Section
+     3.3 stays: consistent, not a confirmation.
+   - *Infinite-size energy from the large cells only* (gate G37, line C, this record's own
+     chains). A straight line in 1/N through 521, 1,364 and 3,571 tiles is a good fit at
+     beta 1 and 2 and predicts the 9,349-tile cell of the addendum (difference +0.000008(48)
+     and +0.000068(30)). It gives 0.160103(36) at beta 1 and 0.049925(30) at beta 2; the
+     9,349-tile cell alone has 0.159977(37) and 0.049840(16). Beside them: Eq. 6.11 gives
+     0.15999 and 0.04999 (published error 0.0005), and the four-cell line of Section 3.3
+     gave 0.04970 at beta 2. **At beta 2 the value to quote is 0.0499(2):** the large cells
+     sit at the upper end of the range of the two forms given above, next to the published
+     fit. At beta 3 no straight line holds even on the three large cells (chi-square 269 on
+     1); the value there keeps the error from the difference of the two forms.

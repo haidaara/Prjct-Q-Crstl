@@ -1,0 +1,28 @@
+{
+ "gate": "G28",
+ "title": "Ledger of constants, step 1: extraction",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
+ "passed": false,
+ "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "every row stands in the code where the ledger says",
+   "passed": false,
+   "detail": "84 rows; lost: ['src/sampler/errors.py: math.sqrt(2 * tau * g0 / n)']"
+  },
+  {
+   "name": "no constant appears with two different values, and every independent value agrees",
+   "passed": false,
+   "detail": "wrong: ['plateau rule: same default in mean_with_error']"
+  },
+  {
+   "name": "no row without a source",
+   "passed": true,
+   "detail": "0: []"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}

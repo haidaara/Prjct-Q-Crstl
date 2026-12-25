@@ -1,0 +1,5 @@
+[pass] plain: six builds give the same state: 9 runs; differing from gcc -O0: none
+[pass] general: six builds give the same state: 9 runs; differing from gcc -O0: none
+[pass] open plain: six builds give the same state: 9 runs; differing from gcc -O0: none
+[pass] open rejection-free: six builds give the same state: 9 runs; differing from gcc -O0: none
+G08 PASSED: 4 of 4 lines, 0 findings, 477.5 s

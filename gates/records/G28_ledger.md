@@ -33,7 +33,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | --- | --- | --- | --- | --- | --- |
 | `src/energy/matching_rules.py:56` | kinds of bad edges and their weights | E = e_s n_s + e_d n_d + e_m n_m | Tang and Jaric 1990 Eqs. 2.1, 2.2 | the four-level model has e_s = 1 only | - |
 | `src/sampler/fast/kernel.c:70` | single-arrow edge is bad when the two tiles show an acute and an obtuse corner | corner of 3 or 4 x 36 degrees = obtuse | de Bruijn 1981, lemma before Theorem 5.1; Tang and Jaric 1990 Sec. III A | same rule in kernel_open.c and in checks.single_arrow_violations (2.5 separates 2 from 3) | yes |
-| `src/sampler/fast/__init__.py:41` | largest energy change of a flip in the tables | 12 | edges of a hexagon: 6 outline + 6 inner (3 before, 3 after) | 12 edges in the energy of a hexagon and its outline: abs(dE) <= 12; 25 = 2 x 12 + 1; Python and C agree | yes |
+| `src/sampler/fast/__init__.py:47` | largest energy change of a flip in the tables | 12 | edges of a hexagon: 6 outline + 6 inner (3 before, 3 after) | 12 edges in the energy of a hexagon and its outline: abs(dE) <= 12; 25 = 2 x 12 + 1; Python and C agree | yes |
 | `scripts/m3/exit_test.py:355` | energy of the reference in the February engine | 705.18727857 | M0 baseline record (docs/m0) | found in docs/ | yes |
 
 ## Perpendicular space, spectrum, order
@@ -56,7 +56,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | Line | What | As coded | Source named | Independent value, other places | Agrees |
 | --- | --- | --- | --- | --- | --- |
 | `src/sampler/metropolis.py:57` | Metropolis acceptance | min(1, exp(-beta dE)) | Tang and Jaric 1990 Eq. 6.1; Newman and Barkema Eq. 3.7 | one time unit (sweep) = N attempts, N vertices (their p. 4538) | - |
-| `src/sampler/fast/__init__.py:127` | heat-bath acceptance | 1/(1 + exp(beta dE)) | this project (M6 part 7); two-state heat bath, Newman and Barkema Sec. 4.2 | obeys detailed balance: a(d)/a(-d) = exp(-beta d) | - |
+| `src/sampler/fast/__init__.py:189` | heat-bath acceptance | 1/(1 + exp(beta dE)) | this project (M6 part 7); two-state heat bath, Newman and Barkema Sec. 4.2 | obeys detailed balance: a(d)/a(-d) = exp(-beta d) | - |
 | `src/sampler/rejection_free.py:110` | waiting time of the rejection-free form | 1 + floor(ln u / ln(1 - q)) | Bortz, Kalos, Lebowitz 1975 Eq. 5, App. B; Newman and Barkema Sec. 2.4 | same formula in kernel_open.c | yes |
 | `src/sampler/variants.py:70` | cure of the old selection rule | min(1, F_old/F_new exp(-beta dE)) | Newman and Barkema Eq. 2.17; Hastings 1970 |  | - |
 | `src/sampler/fast/kernel.c:43` | increment of splitmix64 | 0x9e3779b97f4a7c15 | Blackman and Vigna 2018 (reference code); Steele, Lea, Flood 2014 | 2^64 / tau made odd = 0x9e3779b97f4a7c15; the same in both kernels | yes |
@@ -67,18 +67,18 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 
 | Line | What | As coded | Source named | Independent value, other places | Agrees |
 | --- | --- | --- | --- | --- | --- |
-| `src/sampler/errors.py:116` | Wolff's window parameter | S = 1.5 | Wolff 2004 Sec. 3.3 (his default) | 1.5: a choice, nothing to recompute | - |
-| `src/sampler/errors.py:168` | automatic window | exp(-W/tau) - tau/sqrt(W n) < 0 | Wolff 2004 Eqs. 51, 52 |  | - |
-| `src/sampler/errors.py:212` | error of tau_int | sqrt(4/n (W + 1/2 - tau)) tau | Wolff 2004 Eq. 42 |  | - |
-| `src/sampler/errors.py:210` | bias correction of the subtracted mean | C (1 + (2W + 1)/n) | Wolff 2004 Eq. 49 (docstring: to be confirmed on the page) |  | - |
-| `src/sampler/errors.py:184` | tail step: a tail counts above two noise widths | 2 sqrt(2 tau h/n), windows in thirds, six rounds, factor 10 | this project: scripts/m5/error_tools.py | calibrated in M5: a choice, nothing to recompute | - |
-| `src/sampler/errors.py:214` | error of a mean | sqrt(2 tau_int variance/n) | Wolff Eq. 23; Newman and Barkema Eq. 3.40; Landau and Binder Eq. 4.48 |  | - |
-| `src/sampler/errors.py:47` | relative error of a blocking estimate | 1/sqrt(2(n' - 1)) | Flyvbjerg and Petersen 1989 Eq. 28 |  | - |
-| `src/sampler/errors.py:54` | plateau rule | at least 32 blocks, three equal levels | this project: scripts/m4/plateau_calibration.py | same default in mean_with_error | yes |
-| `src/sampler/errors.py:262` | jackknife error | sqrt((g - 1)/g sum (p - mean)^2) | Landau and Binder Eqs. 5.78, 5.79; Flyvbjerg and Petersen Sec. IX |  | - |
-| `src/sampler/errors.py:290` | specific heat per tile | beta^2 (<E^2> - <E>^2)/N | Newman and Barkema Eq. 1.37; Tang and Jaric 1990 Eq. 6.13 | against the exact tables: G18, G27 | - |
-| `src/sampler/errors.py:275` | number of jackknife blocks | 32 | this project: specific_heat's docstring (error uncertain by 13%) | same default in weighted_mean; M4 part 6 calls it with 40 | yes |
-| `src/sampler/errors.py:413` | smallest expectation of a chi-square cell | 5 | Cochran 1954; Numerical Recipes Sec. 14.3 | same in grouped_chi2 | yes |
+| `src/sampler/errors.py:136` | Wolff's window parameter | S = 1.5 | Wolff 2004 Sec. 3.3 (his default) | 1.5: a choice, nothing to recompute | - |
+| `src/sampler/errors.py:195` | automatic window | exp(-W/tau) - tau/sqrt(W n) < 0 | Wolff 2004 Eqs. 51, 52 |  | - |
+| `src/sampler/errors.py:239` | error of tau_int | sqrt(4/n (W + 1/2 - tau)) tau | Wolff 2004 Eq. 42 |  | - |
+| `src/sampler/errors.py:237` | bias correction of the subtracted mean | C (1 + (2W + 1)/n) | Wolff 2004 Eq. 49 (docstring: to be confirmed on the page) |  | - |
+| `src/sampler/errors.py:211` | tail step: a tail counts above two noise widths | 2 sqrt(2 tau h/n), windows in thirds, six rounds, factor 10 | this project: scripts/m5/error_tools.py | calibrated in M5: a choice, nothing to recompute | - |
+| `src/sampler/errors.py:241` | error of a mean | sqrt(2 tau_int Gamma(0)/n), Gamma(0) = variance + C/n (corrected for the subtracted mean) | Wolff Eq. 23, bias of Gamma Eq. 49; Newman and Barkema Eq. 3.40; Landau and Binder Eq. 4.48; this project: gates/protocols/error-tool-revision.md, E1 |  | - |
+| `src/sampler/errors.py:63` | relative error of a blocking estimate | 1/sqrt(2(n' - 1)) | Flyvbjerg and Petersen 1989 Eq. 28 |  | - |
+| `src/sampler/errors.py:70` | plateau rule | at least 32 blocks, three equal levels | this project: scripts/m4/plateau_calibration.py | same default in mean_with_error | yes |
+| `src/sampler/errors.py:316` | jackknife error | sqrt((g - 1)/g sum (p - mean)^2) | Landau and Binder Eqs. 5.78, 5.79; Flyvbjerg and Petersen Sec. IX |  | - |
+| `src/sampler/errors.py:350` | specific heat per tile | beta^2 (<E^2> - <E>^2)/N | Newman and Barkema Eq. 1.37; Tang and Jaric 1990 Eq. 6.13 | against the exact tables: G18, G27 | - |
+| `src/sampler/errors.py:329` | number of jackknife blocks | 32 | this project: specific_heat's docstring (error uncertain by 13%) | same default in weighted_mean; M4 part 6 calls it with 40 | yes |
+| `src/sampler/errors.py:598` | smallest expectation of a chi-square cell | 5 | Cochran 1954; Numerical Recipes Sec. 14.3 | same in grouped_chi2 | yes |
 | `src/annealing/survival.py:26` | 95% point of the normal law | 1.959963984540054 | definition | inverse of the normal law at 0.975 = 1.95996398454005 | yes |
 | `src/annealing/survival.py:37` | Wilson interval | (p + z^2/2n +- z sqrt(p(1-p)/n + z^2/4n^2))/(1 + z^2/n) | Wilson 1927 (docstring: Wilson's score interval) | two more copies, scripts/m6/figures.py and scripts/m7/figures.py, same z | yes |
 | `src/annealing/survival.py:76` | survival curve | product of (1 - d/n at risk) | Kaplan and Meier 1958 |  | - |
@@ -126,5 +126,5 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | `scripts/m6/parts.py:21` | holding temperatures | 2.5 to 4 | M6 pilot (docs/m6/exit-test.md Sec. 1) | M7's HOLD_BETA = 3.5 is the same | yes |
 | `scripts/m6/parts.py:24` | lengths in units of N sweeps | quench 8, settle 2, cap 8 | M6 pilot | same three numbers in scripts/m7/parts.py | yes |
 | `scripts/m6/parts.py:27` | range of the odd-mode readings | 300, 750, 2400 sweeps | M6 pilot, about three decay times | ratio to the measured times 102, 254, 663: 2.9, 3.0, 3.6: a choice, nothing to recompute | - |
-| `src/annealing/schedules.py:133` | their waiting time | 2,000 sweeps | Tang and Jaric 1990 p. 4539 | quoted: a choice, nothing to recompute | - |
+| `src/annealing/schedules.py:145` | their waiting time | 2,000 sweeps | Tang and Jaric 1990 p. 4539 | quoted: a choice, nothing to recompute | - |
 | `scripts/m7/parts.py:23` | temperatures of the equilibrium runs | 2, 3, 4 | M7 design | same in scripts/m7/exact_small.py | yes |

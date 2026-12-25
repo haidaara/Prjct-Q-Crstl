@@ -1,9 +1,11 @@
 {
  "gate": "G17",
  "title": "Compiled measures against M2/M3 functions and own code, after label drift",
- "commit": "9902bf23b1bdcfaad922cf5602fa010a6c270095",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "every quantity equal by every route on every state",
@@ -12,5 +14,5 @@
   }
  ],
  "findings": [],
- "seconds": 26.7
+ "seconds": 26.6
 }

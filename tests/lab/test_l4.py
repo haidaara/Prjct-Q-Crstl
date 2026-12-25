@@ -25,6 +25,10 @@ from src.lab.console import (AnnealRun, array_hash, check_events, compare, prese
 from src.lab.session import dumps, open_source  # noqa: E402
 from src.measures.perp import window_report  # noqa: E402
 from src.measures.violations import violation_census  # noqa: E402
+from src.sampler import fast  # noqa: E402
+
+# The console makes its runs with M5's compiled sampler.
+needs_compiler = pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
 
 
 def drive(run, rng, steer=True):
@@ -55,6 +59,7 @@ def plan_json():
         preset("quench", sweeps=60)["stages"]
 
 
+@needs_compiler
 @pytest.mark.parametrize("cell,seed,start,rule", [(29, 3, "ideal", "metropolis"), (199, 7, "hot", "metropolis"),
                                                   (76, 5, "half-turn", "heat_bath")])
 def test_lab_driven_run_equals_the_scripted_run(cell, seed, start, rule):
@@ -71,6 +76,7 @@ def test_lab_driven_run_equals_the_scripted_run(cell, seed, start, rule):
     assert again["ok"], again["differences"]
 
 
+@needs_compiler
 def test_brush_at_the_start_equals_one_uncut_m6_anneal():
     """Disc damage then the plan, as one M6 schedule run in one call (no cuts at all)."""
     run = AnnealRun(cell=199, seed=11, stages=plan_json())
@@ -91,6 +97,7 @@ def test_brush_at_the_start_equals_one_uncut_m6_anneal():
     assert array_hash(s) == array_hash(run.sampler)
 
 
+@needs_compiler
 def test_healing_time_is_m6s_first_passage_after_the_damage():
     run = AnnealRun(cell=76, seed=4, stages=[{"beta": 3.0, "sweeps": 400}])
     run.brush({"mode": "disc", "x": 0.0, "y": 0.0, "fraction": 1.0}, hot_beta=0.0, sweeps=30)
@@ -106,6 +113,7 @@ def test_healing_time_is_m6s_first_passage_after_the_damage():
     assert run.passages[1]["energy_before_damage"] == 2                  # healed before the damage
 
 
+@needs_compiler
 def test_stage_cut_by_a_brush_keeps_its_own_start_and_late_mean():
     """Independent review L4, F1: hold at beta 3 for 1,000 sweeps on 76 tiles, a brush at
     sweep 700 for 200 sweeps. The hold began at 0 and its late mean holds only its own readings."""
@@ -127,6 +135,7 @@ def test_stage_cut_by_a_brush_keeps_its_own_start_and_late_mean():
     assert all(r[7] is None for r in run.readings if r[0] > 900 * n)   # the brush ended at sweep 900
 
 
+@needs_compiler
 def test_brush_after_a_plan_that_ended_hot_rests_at_that_beta():
     """Independent review L4, F2: rest beta after a finished plan ending at beta 0 is 0, not inf."""
     run = AnnealRun(cell=29, seed=2, stages=[{"beta": 0.0, "sweeps": 5}])
@@ -138,6 +147,7 @@ def test_brush_after_a_plan_that_ended_hot_rests_at_that_beta():
     assert math.isinf(fresh.queue[0]["beta"])
 
 
+@needs_compiler
 def test_replay_catches_a_changed_reading_and_refuses_unknown_kinds():
     run = AnnealRun(cell=29, seed=1, stages=[{"beta": 2.0, "sweeps": 50}])
     run.advance(50)
@@ -157,6 +167,7 @@ def test_replay_catches_a_changed_reading_and_refuses_unknown_kinds():
             check_events(bad)
 
 
+@needs_compiler
 def test_frame_counts_are_the_engines():
     run = AnnealRun(cell=199, seed=2, start="hot", hot_sweeps=5, stages=[{"beta": 1.5, "sweeps": 10}])
     run.advance(10)
@@ -186,6 +197,7 @@ def test_frame_counts_are_the_engines():
         assert (-1e-6 <= frac).all() and (frac <= 1 + 1e-6).all()
 
 
+@needs_compiler
 def test_compare_removes_a_shift_of_the_whole_tiling():
     a = AnnealRun(cell=76, seed=1, start="hot", hot_sweeps=4, stages=[])
     b = AnnealRun(cell=76, seed=1, start="hot", hot_sweeps=4, stages=[])
@@ -211,6 +223,7 @@ def test_presets_are_m6_schedules():
     assert [st["beta"] for st in heat] == list(reversed(S.TANG_JARIC_BETAS))
 
 
+@needs_compiler
 def test_paint_zone_is_every_vertex_within_the_radius_of_a_point():
     run = AnnealRun(cell=199, seed=1, stages=[])
     pos = run.positions(reduced=False)
@@ -225,6 +238,7 @@ def test_paint_zone_is_every_vertex_within_the_radius_of_a_point():
         run.brush({"mode": "disc", "x": 0, "y": 0, "fraction": 0}, 0.0, 5)
 
 
+@needs_compiler
 def test_bad_input_is_refused():
     with pytest.raises(ValueError):
         AnnealRun(cell=3571)
@@ -244,6 +258,7 @@ def test_bad_input_is_refused():
     assert run.stage_log[0]["stage"]["beta"] == "inf" and math.isinf(run.sampler.beta) is False
 
 
+@needs_compiler
 def test_peak_ratios_of_the_ideal_cell_are_one_and_fall_with_q_perp_when_hot():
     from src.lab.console import peaks, spot_phase
     ideal = AnnealRun(cell=521, seed=1, stages=[])
@@ -270,6 +285,7 @@ def test_peak_ratios_of_the_ideal_cell_are_one_and_fall_with_q_perp_when_hot():
         spot_phase(ideal, m, radius=40)
 
 
+@needs_compiler
 @pytest.mark.parametrize("label", ["A", "B"])
 def test_the_committed_demo_runs_replay_on_this_core(label):
     rec = json.loads((ROOT / "lab-studio" / "runs" / f"anneal-demo-{label}.json").read_text(encoding="utf-8"))
@@ -277,6 +293,7 @@ def test_the_committed_demo_runs_replay_on_this_core(label):
     assert result["ok"], result["differences"]
 
 
+@needs_compiler
 def test_a_zone_replays_with_either_of_two_equally_near_vertices_and_no_other():
     """On another computer rounding may pick another of the vertices at the disc's rim."""
     run = AnnealRun(cell=199, seed=3, stages=[{"beta": 2.0, "sweeps": 10}])

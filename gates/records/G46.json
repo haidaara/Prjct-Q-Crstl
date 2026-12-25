@@ -1,0 +1,253 @@
+{
+ "gate": "G46",
+ "fixed_tree": "80668bd",
+ "tree_with_the_skip_mark": "7e5856e",
+ "verdict": "gates/protocols/g46.md",
+ "columns": [
+  "gate",
+  "recorded",
+  "on the fixed tree",
+  "result",
+  "cause or note"
+ ],
+ "rows": [
+  [
+   "G02",
+   "3 of 3",
+   "2 of 3 on T, 3 of 3 on T2",
+   "differs",
+   "one test had no skip mark (7e5856e, tests/ only)"
+  ],
+  [
+   "G03",
+   "3 of 4",
+   "3 of 4",
+   "text moved",
+   "27 new tokens in the M2 record since its amendment, 11 of them traced by hand; coverage 219 unrun core lines (240 before)"
+  ],
+  [
+   "G04",
+   "1 of 1",
+   "1 of 1",
+   "equal",
+   ""
+  ],
+  [
+   "G05",
+   "44 of 44",
+   "44 of 44",
+   "equal",
+   ""
+  ],
+  [
+   "G06",
+   "57 of 57",
+   "57 of 57",
+   "equal",
+   ""
+  ],
+  [
+   "G07",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G08",
+   "4 of 4",
+   "4 of 4",
+   "equal",
+   ""
+  ],
+  [
+   "G09",
+   "5 of 5",
+   "5 of 5",
+   "equal",
+   ""
+  ],
+  [
+   "G10",
+   "4 of 4",
+   "4 of 4",
+   "equal",
+   ""
+  ],
+  [
+   "G11",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G12",
+   "14 of 14",
+   "14 of 14",
+   "text moved",
+   "error of line 4 in its fifth digit: the corrected variance in tau_int (E1)"
+  ],
+  [
+   "G13",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G14",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G15",
+   "5 of 5",
+   "5 of 5",
+   "equal",
+   ""
+  ],
+  [
+   "G16",
+   "4 of 4",
+   "4 of 4",
+   "equal",
+   ""
+  ],
+  [
+   "G17",
+   "1 of 1",
+   "1 of 1",
+   "equal",
+   ""
+  ],
+  [
+   "G18",
+   "257 of 257",
+   "257 of 257",
+   "text moved",
+   "25 texts without the words \"(amendment 1)\" that the recorded ones carry; every number equal"
+  ],
+  [
+   "G19",
+   "13 of 13",
+   "13 of 13",
+   "equal",
+   ""
+  ],
+  [
+   "G20",
+   "45 of 46",
+   "45 of 46",
+   "equal",
+   ""
+  ],
+  [
+   "G21",
+   "12 of 13",
+   "12 of 13",
+   "text moved",
+   "two z values in the third digit: E1"
+  ],
+  [
+   "G22",
+   "24 of 24",
+   "24 of 24",
+   "text moved",
+   "errors of single starts and p values in the last printed digit: E1"
+  ],
+  [
+   "G24G",
+   "1 of 1",
+   "1 of 1",
+   "equal",
+   ""
+  ],
+  [
+   "G27",
+   "23 of 23",
+   "23 of 23",
+   "equal",
+   ""
+  ],
+  [
+   "G28",
+   "3 of 3",
+   "1 of 3; 3 of 3 with the corrected ledger",
+   "differs",
+   "two ledger rows quoted code from before the error tool revision (ledger b529436)"
+  ],
+  [
+   "G38",
+   "5 of 8",
+   "4 of 8",
+   "differs",
+   "the error of e of M5 part 3 moved by 7.5 parts in ten million, and the errors of the three M4 lines in the fourth digit: E1; all values equal"
+  ],
+  [
+   "G39 (part D)",
+   "11 of 12",
+   "11 of 12",
+   "equal",
+   "M6 dry run 38 of 41 as in its committed log; the texts differ in run times only"
+  ],
+  [
+   "G40",
+   "4 of 4",
+   "4 of 4",
+   "equal",
+   "the script traces 60 of 60; draw and traces equal"
+  ],
+  [
+   "G41 (Linux)",
+   "2 of 2",
+   "2 of 2 on T2",
+   "equal",
+   "Python 3.11.18 and 3.12.3: 477 passed, 2 skipped each"
+  ],
+  [
+   "G42",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G43",
+   "2 of 2",
+   "2 of 2",
+   "equal",
+   ""
+  ],
+  [
+   "G44",
+   "2 of 2",
+   "2 of 2",
+   "text moved",
+   "running times only (the same on T2)"
+  ],
+  [
+   "G45",
+   "5 of 5",
+   "5 of 5",
+   "equal",
+   "5 of 5 comparisons, the same event counts"
+  ],
+  [
+   "F1",
+   "14 of 14",
+   "14 of 14",
+   "equal",
+   ""
+  ],
+  [
+   "F2",
+   "6 of 8",
+   "6 of 8",
+   "equal",
+   ""
+  ]
+ ]
+}

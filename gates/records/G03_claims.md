@@ -32,6 +32,19 @@ Coverage: `pytest --cov=src` on the merged tree, 289 of 289 tests passed (`logs/
 - M1 "1,063 random shift sets": the sum of the parts in the References note (300 + 300 + 300 + 120 + 40 + 3). Recounted with the core on 1,063 fresh shift sets: energy 2 in every one.
 - M2 "patch size: 0.093": 2 pi x 0.89 / 60 = 0.0932 (formula in `docs/m2/research-note.md`, section 8). The 60 is a rounded patch side: the measured sides are 61.3 and 61.8, which give 0.091, the measured peak width.
 
+**G46, 24 December 2026, on the fixed tree.** The amendment of the M2 record (items 10 and 11) brought 27 more tokens: 434 in all, 335 traced automatically. The 11 new ones that the script cannot trace, by hand:
+
+| Token (M2 record) | Where it comes from |
+| --- | --- |
+| 0.2076 and 0.767 | item 7 of the same record, quoted again; traced above (reviewer values) |
+| 46.7% of the sets | `G25_systematics.md`, table of the closure test, "m2 slope": 0.467 of 0.683, 4,000 sets |
+| 68.3% | the share that one error claims, 0.683 in the same row |
+| 1.97 times too wide | `logs/G25.log`, "B m2 slope", repeat: pull width 1.967 |
+| 0.760 (to 0.772) | `docs/m5/exit-test.md`, Section 4, item 8 |
+| 68.27% and 95.45% | the shares of one and two standard errors (definition) |
+| 1.20 and 3.31 | `errors.student_factor(3, 0.6827)` = 1.197 and `student_factor(3, 0.9545)` = 3.307 |
+| 0.620 | `G25_systematics.md`, "m2 K of one wave": 0.620 of 0.683 |
+
 ## C. Claims without a number (11 sentences)
 
 All 11 sentences were mapped:
@@ -90,5 +103,7 @@ The other 148 lines, by function:
 - `stars.py:61-62`, `summary.py:59-60`, `torus.py:87`, `fourier.py:178`
 - `classes.py:80, 135`, `rejection_free.py:198, 205`, `variants.py:61`
 - `matching_rules.py:269, 275, 335-336` (forbidden-plan returns)
+
+**G46, 24 December 2026** (`pytest --cov=src` on commit 7e5856e, 477 passed and 2 skipped): 56% of 8,419 statements. 3,445 lines of the legacy engine and 219 core lines do not run (before: 3,445 and 240). 96 of the 219 are refusals (`raise`). Core lines that are new in this list: refusals of the door fixes and the error tool (schedules, survival, arguments, approximant, json_io, classes, streams, errors, fast), the fallback of `errors._autocovariance` without numpy (dead), the flag "disagree" of `errors.combine_specific_heat`, and the clean-up after a failed compiler run. The list above without a known gate is as it was.
 
 Proposal: one coverage run over the gate and exit-test scripts (`coverage run` on G13/G14, G18, G39, G42) would settle these lines. It was not run here.

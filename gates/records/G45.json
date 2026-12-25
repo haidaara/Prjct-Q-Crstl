@@ -37,5 +37,7 @@
    "text": "amendment 1: a 50,000-flip saved run is about 130 MB of JSON; passing it through page.evaluate crashed the page (first run); loaded through the page's own Load run input it replays"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "repeated_on_the_fixed_tree_80668bd": "5 of 5 comparisons equal, the same event counts. logs/g46/G45.log",
+ "on_the_merged_tree_M": "M: 5 of 5; 50 of 50 states equal on both tilings, both saved runs replay. The event counts moved (197,347 to 198,101 and 295,659 to 294,127) because the lab's engine uses M4's MetropolisSampler since lab stage L3. Check: `python gates/diagnostics/g46_lab_counts.py` makes both counts again with MetropolisSampler alone; output in records/G46_lab_counts.txt (equal). logs/g46/M/G45.log"
 }

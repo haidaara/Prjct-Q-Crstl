@@ -1,0 +1,4 @@
+[pass] every row stands in the code where the ledger says: 84 rows; lost: []
+[pass] no constant appears with two different values, and every independent value agrees: wrong: []
+[pass] no row without a source: 0: []
+G28 PASSED: 3 of 3 lines, 0 findings, 0.0 s

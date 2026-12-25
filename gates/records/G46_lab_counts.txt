@@ -1,0 +1,3 @@
+cell-199, T = 2.0: 198101 attempts for 50000 flips; G45 on M: 198101 events
+reference-4406, T = 1.0: 294127 attempts for 50000 flips; G45 on M: 294127 events
+equal

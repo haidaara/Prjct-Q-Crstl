@@ -1,24 +1,26 @@
 {
  "gate": "G38",
  "title": "A random 5% of M4-M6 exit-test conditions rerun from their seeds",
- "commit": "4fa8366e3e1a4818ce227202d8b8ec6ab0f82692",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": false,
- "lines_passed": 5,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0)",
    "passed": false,
-   "detail": "differ: [('error', 0.0007315185201428699, 0.0007321614551209786), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158"
+   "detail": "differ: [('error', 0.0007315185201428699, 0.0007322548472875958), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158"
   },
   {
    "name": "M4 big run seed 6029 (rejection_free, (5, 3), beta 1.0)",
    "passed": false,
-   "detail": "differ: [('error', 0.0005836703421696846, 0.0005844573438946954), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733"
+   "detail": "differ: [('error', 0.0005836703421696846, 0.000584578058803635), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733"
   },
   {
    "name": "M4 big run seed 6042 (metropolis, reference, beta 1.0)",
    "passed": false,
-   "detail": "differ: [('error', 0.0010485967288924175, 0.000576574793226633), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703"
+   "detail": "differ: [('error', 0.0010485967288924175, 0.0005791360225396928), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703"
   },
   {
    "name": "M4 kernel job ('rejection_free', 'patch36', 1.0, 4015)",
@@ -32,8 +34,8 @@
   },
   {
    "name": "M5 part 3, 29 tiles, beta 2.25: 8 chains",
-   "passed": true,
-   "detail": "differ: []; e 0.07724185344827586"
+   "passed": false,
+   "detail": "differ: [('e_error', 1.6622776631468806e-05, 1.662278913497898e-05)]; e 0.07724185344827586"
   },
   {
    "name": "M6 part 3 condition p3_hold_76_3.5 (200 runs)",
@@ -48,17 +50,27 @@
  ],
  "findings": [
   {
-   "severity": "S1",
-   "text": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0): differ: [('error', 0.0007315185201428699, 0.0007321614551209786), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158 (for the Fable thread to weigh)"
-  },
-  {
-   "severity": "S1",
-   "text": "M4 big run seed 6029 (rejection_free, (5, 3), beta 1.0): differ: [('error', 0.0005836703421696846, 0.0005844573438946954), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733 (for the Fable thread to weigh)"
-  },
-  {
-   "severity": "S1",
-   "text": "M4 big run seed 6042 (metropolis, reference, beta 1.0): differ: [('error', 0.0010485967288924175, 0.000576574793226633), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703 (for the Fable thread to weigh)"
+   "severity": "S3",
+   "text": "Four lines equal to 1e-12, four differ in the error of the mean only (values and specific heat equal): three M4 runs and M5 part 3 on 29 tiles at beta 2.25 (1.6622776631e-05 to 1.6622789135e-05). Cause: the corrected variance in tau_int (E1, 288bf18). A known change of an error, REQUOTE.md; decision of the gates thread in gates/protocols/g46.md, third difference."
   }
  ],
- "seconds": 1450.3
+ "seconds": 838.7,
+ "findings_printed": [
+  {
+   "severity": "S1",
+   "text": "M4 big run seed 6010 (rejection_free, (3, 2), beta 1.0): differ: [('error', 0.0007315185201428699, 0.0007322548472875958), ('tau_int', 2.090023773926305, 2.0936992513505)]; mean 0.14652613589638158 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "M4 big run seed 6029 (rejection_free, (5, 3), beta 1.0): differ: [('error', 0.0005836703421696846, 0.000584578058803635), ('tau_int', 3.3843313584165577, 3.3934641516901656)]; mean 0.15417664494346733 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "M4 big run seed 6042 (metropolis, reference, beta 1.0): differ: [('error', 0.0010485967288924175, 0.0005791360225396928), ('tau_int', 4.6536816522193805, 5.5467905263402875)]; mean 0.15204664094416703 (for the Fable thread to weigh)"
+  },
+  {
+   "severity": "S1",
+   "text": "M5 part 3, 29 tiles, beta 2.25: 8 chains: differ: [('e_error', 1.6622776631468806e-05, 1.662278913497898e-05)]; e 0.07724185344827586 (for the Fable thread to weigh)"
+  }
+ ]
 }

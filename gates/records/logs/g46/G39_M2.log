@@ -1,0 +1,3 @@
+[pass] M2: scripts/m2/exit_test.py runs and every line passes: exit 0; 0 FAIL marks; 124 s
+[pass] M2: reproduces the committed log digit for digit (times masked): 110 lines vs 110 committed; differing 0; first []
+G39 PASSED: 2 of 2 lines, 0 findings, 124.5 s

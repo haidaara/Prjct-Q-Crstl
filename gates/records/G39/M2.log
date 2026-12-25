@@ -106,7 +106,7 @@ c_cluster_ratio                                     0.9023                      
 ==============================================================================
 PART 4. All tilings of the 29-tile cell, up to a shift
 ==============================================================================
-tilings: 13888  (114 s)
+tilings: 13888  (108 s)
 energy  tilings  inside on edge  mean W2  min W2  max W2 mean excess  foreign C clusters    peak
      2       32      24       4   0.8162  0.7944  0.8448     -0.0408   0.1315      3.625  0.5856
      4      356       0     184   0.8527  0.8097  0.9459      0.0492   0.2588      1.663  0.5705

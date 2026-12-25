@@ -1,0 +1,4 @@
+{'name': 'mean index, 76 tiles, beta 3.0', 'new': 2.4997176002810426, 'new_error': 0.0002098851784864256, 'dof': 7, 'flags': [], 'Q': 0.5654140351497916, 'slow_times': 1000.0, 'errors_from_2.5': -1.3454962422496481}
+{'name': 'mean index, 76 tiles, beta 3.5', 'new': 2.4999661542810045, 'new_error': 0.0002364488636923433, 'dof': 7, 'flags': [], 'Q': 0.8103303287059014, 'slow_times': 1000.046332046332, 'errors_from_2.5': -0.1431418128508734}
+{'name': 'mean index, 76 tiles, beta 4.0', 'new': 2.499501520362893, 'new_error': 0.00026041937405733466, 'dof': 7, 'flags': [], 'Q': 0.19094940539812041, 'slow_times': 1000.0196374622357, 'errors_from_2.5': -1.914141906343194}
+index: 3 rows; error changed by more than 10% in 0; flagged 0; {}

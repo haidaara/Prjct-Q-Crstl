@@ -1,0 +1,15 @@
+[pass] 1. NaN in the input is refused by every tool: 11 of 11 refuse; not: []
+[pass] 1. +inf in the input is refused by every tool: 11 of 11 refuse; not: []
+[pass] 1. -inf in the input is refused by every tool: 11 of 11 refuse; not: []
+[pass] 2. constant series: finite numbers, error 0: {'blocking': 'ok', 'tau_int': 'ok', 'mean_with_error': 'ok', 'specific_heat': 'ok', 'weighted_mean': 'ok'}
+[pass] 3. trend or step: never trusted: trusted in 0 (ramp), 0 (step at the middle), 0 (step in the last eighth) of 100 series each
+[pass] 4. alternating series: finite, error not above naive: ok: error 0.0004940455650597671, naive 0.015626907697949846
+[pass] 5. series of 1 to 64 values: 0 bad results (e.g. []); trusted 0 times
+[pass] 6. heavy tails: finite or refused: 0 bad results; e.g. []
+[pass] 7. independent values: error / (sigma/sqrt n): mean 1.015, from 0.981 to 1.232; trusted 199 of 200
+[pass] 8. AR(1), tau_int 9.5: mean error / exact = 1.024 (spread 0.071)
+[pass] 9. wilson: not refused: []; bounds in order (tolerance 1e-12): True
+[pass] 10. survival tools: none finished -> inf: ok; all tied -> 4: ok; one run: ok; unequal lengths refused: ok; no runs refused: ok; negative time refused: ok; early-censored runs kept: ok
+[pass] 11. combine_runs with a zero error is refused: refused: An error is zero or negative: such a run has no weight.
+[pass] 12. a count in a cell of zero expectation gives probability 0: pooled_chi2, 5 counts where 0 expected: p = 0; pooled_chi2, totals equal: p = 0; grouped_chi2, 5 counts where 0 expected: p = 0
+G12 PASSED: 14 of 14 lines, 0 findings, 849.4 s

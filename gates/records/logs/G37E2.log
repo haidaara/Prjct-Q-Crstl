@@ -1,0 +1,20 @@
+  g37_shared: 1 of 320 jobs, 17 s
+  g37_shared: 13 of 320 jobs, 87 s
+  g37_shared: 25 of 320 jobs, 158 s
+  g37_shared: 37 of 320 jobs, 228 s
+  g37_shared: 49 of 320 jobs, 298 s
+  g37_shared: 61 of 320 jobs, 369 s
+  g37_shared: 73 of 320 jobs, 439 s
+  g37_shared: 92 of 320 jobs, 500 s
+  g37_shared: 115 of 320 jobs, 561 s
+  g37_shared: 142 of 320 jobs, 623 s
+  g37_shared: 202 of 320 jobs, 686 s
+  g37_shared: 225 of 320 jobs, 747 s
+  g37_shared: 259 of 320 jobs, 807 s
+  g37_shared: 308 of 320 jobs, 869 s
+  g37_shared: 320 of 320 jobs, 885 s
+[pass] 76 and 199 tiles, the same seed name: correlation +0.0874 +- 0.032, z +2.77, p 0.00568
+[pass] 76 and 199 tiles, names with the cell: correlation -0.0235 +- 0.032, z -0.74, p 0.458
+[pass] 521 and 1364 tiles, the same seed name: correlation +0.0441 +- 0.032, z +1.39, p 0.163
+[pass] 521 and 1364 tiles, names with the cell: correlation +0.0201 +- 0.032, z +0.63, p 0.526
+G37E2 PASSED: 4 of 4 lines, 0 findings, 884.9 s

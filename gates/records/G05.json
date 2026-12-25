@@ -1,9 +1,11 @@
 {
  "gate": "G05",
  "title": "Samplers refuse states outside the model",
- "commit": "96286f53e737ab9b3ebf0c2f66f077794e08c177",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 44,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "overlapping cell (P < Q)",
@@ -227,5 +229,5 @@
   }
  ],
  "findings": [],
- "seconds": 0.2
+ "seconds": 0.1
 }

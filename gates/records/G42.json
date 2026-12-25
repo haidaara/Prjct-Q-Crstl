@@ -1,9 +1,11 @@
 {
  "gate": "G42",
  "title": "Pores, pins, rims, zones: invariants, class lists, energies after every move",
- "commit": "c5a900bae066ff5f5eef8546811050065eff80a5",
+ "commit": "80668bdcbe9384b0a4332addb2a8f01bbf2b0094",
  "passed": true,
  "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
  "lines": [
   {
    "name": "0 violations after every move",
@@ -26,5 +28,7 @@
    "text": "amendment 1 applied (see the script docstring); walks 64 and 101 lie on layouts with no allowed flip (cell 76 with three obstacles)"
   }
  ],
- "seconds": 0.0
+ "seconds": 0.0,
+ "findings_printed": [],
+ "findings_from": "first-runs/G42_c5a900b.json: written by hand, they stand because the lines are the same"
 }

@@ -30,6 +30,10 @@ Choices of the runner where the text leaves one open (22 December 2026, fixed be
   the correlation has variance (1/n) sum over all t of rho(t)^2 (Bartlett), so
   n_eff = n / sum rho^2, from the mean correlation function of the 64 chains. One-sided.
 
+Amendment (gates thread, 23 December 2026, before the run; stage3.md, last section): the errors of B are the scatter of
+16 chains, so its p is taken from Student's law with Welch's degrees of freedom, pass at p > 0.001, repeat at p > 0.01.
+The limit |z| < 3.29 is withdrawn (at 30 degrees of freedom it has p 0.0026).
+
   python gates/g26_generators.py
 """
 import json
@@ -44,6 +48,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.stats import chi2
+from scipy.stats import t as student
 
 import stage3_chains as S
 import g18_exact_counts as G
@@ -131,8 +136,9 @@ def line_b(pool, trees, betas, tag, scale):
             m, e = zip(*((v.mean(), v.std(ddof=1) / math.sqrt(len(v))) for v in
                          (np.array([r[q] for r in rows[(name, b)]]) for name in ("xoshiro", "pcgkernel"))))
             z = (m[0] - m[1]) / math.hypot(*e)
-            result[(b, q)] = {"p": math.erfc(abs(z) / math.sqrt(2)),
-                              "text": f"{m[0]:.6g}({e[0]:.2g}) against {m[1]:.6g}({e[1]:.2g}), z {z:+.2f}"}
+            dof = (e[0] ** 2 + e[1] ** 2) ** 2 / ((e[0] ** 4 + e[1] ** 4) / (16 * scale - 1))         # Welch
+            result[(b, q)] = {"p": float(2 * student.sf(abs(z), dof)),
+                              "text": f"{m[0]:.6g}({e[0]:.2g}) against {m[1]:.6g}({e[1]:.2g}), z {z:+.2f}, p {2 * student.sf(abs(z), dof):.3g} on {dof:.0f} degrees of freedom"}
     return result
 
 
