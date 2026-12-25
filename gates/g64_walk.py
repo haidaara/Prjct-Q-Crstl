@@ -138,7 +138,11 @@ def judge(rows):
             theirs = np.array([m[r][c] for _, m in rows], dtype=float)
             events = THEIRS * mean / (1 + c)
             few = events < FEW
-            chi, dof = float(((theirs - mean)[~few] ** 2 / var[~few]).sum()), int((~few).sum())
+            sure = ~few & (var == 0)                       # every own copy gives the same number (all of two pairs met long ago): no error to divide by, so M9's number must be that number
+            open_ = ~few & ~sure                           # first count on the production (25 December, 22:13 UTC): 0 / 0 here, the line had no number
+            chi, dof = float(((theirs - mean)[open_] ** 2 / var[open_]).sum()), int(open_.sum())
+            if (abs(theirs - mean)[sure] > 1e-9).any():
+                chi = float("inf")
             a, b = float(events[few].sum()), float(THEIRS * theirs[few].sum() / (1 + c))
             if a >= FEW:
                 chi, dof = chi + float((theirs - mean)[few].sum() ** 2 / var[few].sum()), dof + 1
