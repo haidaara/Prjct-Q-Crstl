@@ -48,10 +48,12 @@ def main(folder, head, gate_id="G48", suites=None):
     mine = json.loads((folder / "A47/gates/records/G47.json").read_text())
     theirs = json.loads(git("show", f"{head}:gates/records/G47.json"))
     differ = [a["name"] + ": " + b["detail"] + " (record: " + a["detail"] + ")" for a, b in zip(theirs["lines"], mine["lines"]) if a != b]
-    plain = lambda t: re.sub(r"\d+ kills|in [\d.]+s", "", t)                                   # noqa: E731
+    # the line leaves out "times and counts that depend on random pieces". How many stores the 40 kills are spread over depends on the speed of the machine: a store that
+    # ends before its 40 kills is begun again. Found on fa0ac03, 25 December, 18:12 UTC (11 on the builder's machine, 1 and 2 on this one, which was busy)
+    plain = lambda t: re.sub(r"\d+ kills( over \d+ stores)?|in [\d.]+s", "", t)                # noqa: E731
     same = all(a["name"] == b["name"] and plain(a["detail"]) == plain(b["detail"]) for a, b in zip(theirs["lines"], mine["lines"]))
     g.line("A the builder's gate in a fresh clone", mine["passed"] and mine["lines_passed"] == 8 and same and len(mine["lines"]) == len(theirs["lines"]),
-           f"{mine['lines_passed']} of 8; lines that differ only in times and in the count of kills: " + "; ".join(differ))
+           f"{mine['lines_passed']} of 8; lines that differ only in times and in the counts of kills and of stores they fell on: " + "; ".join(differ))
     equal = all(git("rev-parse", f"{head}:{k}") == git("rev-parse", f"{MAIN}:{k}") for k in KERNELS)
     a, b = libraries(head), libraries(BUILT)
     g.line("B kernels of M5 to M7 unchanged", equal and a == b and len(a) == 2,
@@ -79,7 +81,12 @@ def main(folder, head, gate_id="G48", suites=None):
             marks[path] = bool(re.search(r"^pytestmark = pytest\.mark\.skipif\(not .*available\(\)", text, re.M))
     g.line("E a skip mark on every test of M8 that builds a sampler", bool(marks) and all(marks.values()),
            "; ".join(f"{k}: mark on the whole file {v}" for k, v in marks.items()) + ". Tests of these files that need no compiler are skipped with them")
+    path = ROOT / "gates/records" / f"{gate_id}.json"
+    old = json.loads(path.read_text()) if gate_id != "G48" and path.exists() else None
     g.close()
+    if old:                                                                                    # an earlier count on the same head is kept beside this one
+        kept = old.pop("earlier counts", [])
+        path.write_text(json.dumps(json.loads(path.read_text()) | {"earlier counts": [*kept, old]}, indent=1))
 
 
 if __name__ == "__main__":
