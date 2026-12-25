@@ -212,6 +212,14 @@ lengths along its own edges, however long it is, and a stretch that drifts by x 
 least (2 / sqrt 5) |x| - 1 mismatches of one side. This needs no periodic cell and no zero-sum
 periods. The credit for the use on pieces and the bound by the drift is M8's.
 
+Prior art for Theorem 4' (References, brain map note 25, addendum of 25 December 2026). No
+source read states the inequality for any piece of a ribbon in every state. Its content is
+older: Socolar, Lubensky and Steinhardt (1986), Sec. IV, Eq. 18 and Fig. 9, count one jag,
+which is a mismatch, each time the phason coordinate of a grid line changes by one, for
+ideal grids with slowly varying phases and without signs; Tang and Jaric's Eq. 3.3 is the
+averaged form. Theorem 4' should be presented as the exact form of that jag count at the
+level of the tiling, valid in every state, and both must be cited.
+
 **Corollary 4a (all closed ribbons of one family have the same charge; proved).** Closed
 ribbons of one family on a periodic cell do not cross each other, are walked in the same
 sense, and so have the same closing vector: the shortest vector t of L with t_a = 0 and
