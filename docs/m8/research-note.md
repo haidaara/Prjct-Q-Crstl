@@ -329,9 +329,11 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
 **What came out** (3,320 runs; the record with every number is `docs/m8/exit-test.md`, Section 3):
 
 * The slower the front, the fewer mismatches at equal distance behind it. Compared with uniform cooling of the same local history
-  it leaves **more** just behind it, 2.15(0.24) times as many at v = 0.003 (cold side 6), 1.39(0.09) at 0.01, 1.15(0.03) at 0.1 and
-  1.02(0.01) at 1. The factor at v = 0.003 depends on where and when
-  it is read, about 2.1 to 2.7; the excess and its order with the speed do not.
+  it leaves **more** just behind it: with the control read at the same distance from the seed line 2.55(0.28) times as many at v = 0.003 (cold side 6),
+  1.65(0.10) at 0.01, 1.17(0.04) at 0.1 and 1.01(0.01) at 1; with the control read over the whole free part, as the protocol has it, 2.15(0.24), 1.39(0.09),
+  1.15(0.03) and 1.02(0.01). The factor at v = 0.003 also depends on the part of the way that is read, about 2.1 to 2.7; the excess and its order
+  with the speed do not. It sits close behind the front: for v = 0.01 and faster there is none from 30 edge lengths on, and at most about 10% between 10 and 30, once front
+  and control are read at the same place.
 * The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
   above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. This is at equal total time; a place behind the front has then been
   cold for about half as long as in the control. With the cold side at beta 4 slow fronts end worse.
