@@ -4,6 +4,9 @@ At beta 0 on 521, 1,364 and 3,571 tiles, chains as G34 as amended (1,000 slow ti
 - A. The off-diagonal element of the mode tensor is zero and the two diagonal ones agree: z lines.
 - B. The fit of the size law a(N) = a_inf + A / N holds, and a_inf = 0: two lines, as G34 B (there with five cells, here with the three of the text: one degree of freedom).
 - C. The stiffness from the slope of the mode power against the stiffness from the growth of the width with ln N: agree, Welch, p > 0.001, with the usual repeat. No prediction.
+- D (gates thread, 25 December 2026, 21:06 UTC, 06d4ce a948d4a, before the run). On each cell q^2 times the power of the six shortest waves is one constant: chi-square of the six values about their
+  weighted mean, p > 0.001 by the resampled law of stage 4 (`fit_test`), three lines. The spread per cell is printed beside the line. Its prediction: holds on 3,571 tiles, unsure on 521. Class: S3 if
+  a cell fails and the spread falls with the size, S1 for the stiffness from modes if it does not.
 
 Choices of the runner (25 December 2026, before the run; the text leaves them open):
 - "Mode tensor" has two readings and both are judged, so A has twelve lines, not six. (1) The literal one: the tensor of the modes themselves, T = the mean over the six shortest waves of
@@ -17,7 +20,9 @@ Choices of the runner (25 December 2026, before the run; the text leaves them op
   ln N (same), C is UNJUDGED as in G34 B, not passed.
 - Pilot: eight chains of 10,000 readings per cell find the integrated time of every quantity judged; the slowest of them and of M5's slowest is "the slow time": 1,000 of them per chain and at least 10,000
   readings; at least 5 of them, or M5's rule where it is longer, are dropped. A line is UNJUDGED where fewer than 12 of 16 chains are trusted. The repeat has new seeds and four times the chains.
-- Beside, not judged: K of each of the six waves (flat? equal in all directions?) with the chi-square of one constant; W2.
+- D's law draws the six waves apart; what the waves of one state share is printed (largest correlation of two powers over all readings). Spread: the rms deviation of the six values from their weighted
+  mean, over the mean; and what is left of it when the mean squared error is taken off (0 if nothing).
+- Beside, not judged: K of each of the six waves; W2.
 
   python gates/g34p_infinite_temperature.py [WORKERS]
 """
@@ -117,20 +122,27 @@ def point(width, modes, name, slow):
     out |= {k: mean_of([s[k] for s in b], f"{name}: {k}", slow) for k in ("T off", "T difference", "1/K of T", "slope")}
     out["a"] = ratio([s["W2"] for s in a], f"{name}: a of M", slow, [r["M"][:, :2].mean(axis=0) for r in width])
     out["a of T"] = ratio([s["1/K of T"] for s in b], f"{name}: a of T", slow, [tensor(r).mean(axis=(0, 1))[:2] for r in modes])
-    waves = []
-    for i in range(MODES):
-        p = mean_of([r["T"][:, i, :2].sum(axis=1) * q2[i] / (2 * area) for r in modes], f"{name}: wave {i + 1}", slow)
-        waves.append([float(q2[i]), 1 / p.value, p.error / p.value ** 2, p.value, p.error])
-    line, w = np.linalg.solve((x.T / e ** 2) @ x, (x.T / e ** 2) @ y.mean(axis=0)), np.array([1 / v[4] ** 2 for v in waves])
-    one = float((w * [v[3] for v in waves]).sum() / w.sum())
-    out["waves"], out["straight"] = waves, errors.chi2_probability(float((((y.mean(axis=0) - x @ line) / e) ** 2).sum()), MODES - 2)
-    out["flat"] = errors.chi2_probability(float((w * (np.array([v[3] for v in waves]) - one) ** 2).sum()), MODES - 1)
+    out |= {f"wave {i + 1}": mean_of([r["T"][:, i, :2].sum(axis=1) * q2[i] / (2 * area) for r in modes], f"{name}: wave {i + 1}", slow) for i in range(MODES)}
+    line = np.linalg.solve((x.T / e ** 2) @ x, (x.T / e ** 2) @ y.mean(axis=0))
+    out["straight"] = errors.chi2_probability(float((((y.mean(axis=0) - x @ line) / e) ** 2).sum()), MODES - 2)
+    out["q2"], out["shared"] = [float(v) for v in q2], float(np.mean([abs(np.corrcoef(r["T"][:, :, :2].sum(axis=2).T) - np.eye(MODES)) for r in modes], axis=0).max())
     out["readings"] = len(width[0]["M"])
     return out
 
 
 def why(m):
     return m.why or ("" if m.trusted >= 0.75 * m.chains else "too few trusted chains")
+
+
+def flat(r, name):
+    """Line D of one cell: (fit of one constant to q^2 power / 2A of the waves, text, reason not to judge)."""
+    waves = [r[f"wave {i + 1}"] for i in range(MODES)]
+    f = fit_test([[1]] * MODES, waves, f"G34P D {name}")
+    one, v = f["parameters"][0].value, np.array([w.value for w in waves])
+    spread, noise = float(((v - one) ** 2).mean()), float(np.mean([w.error ** 2 for w in waves]))
+    text = (f"{fit_text(f)}; one constant {one:.5f}, K {1 / one:.4f}; spread {math.sqrt(spread) / one:.2%}, of the errors {math.sqrt(noise) / one:.2%}, left {math.sqrt(max(0.0, spread - noise)) / one:.2%}; "
+            f"largest correlation of two waves {r['shared']:.3f}; K of each (q^2: K) " + ", ".join(f"{q:.4f}: {1 / w.value:.4f}({w.error / w.value ** 2:.4f})" for q, w in zip(r["q2"], waves)))
+    return f["p"], text, ", ".join(sorted({why(w) for w in waves} - {""}))
 
 
 def routes(rows):
@@ -171,6 +183,8 @@ if __name__ == "__main__":
         lines = [(n, k) for n in CELLS for k in ("T off", "T difference", "M off", "M difference")]
         size, c = fit_test([[1, 1 / n] for n in CELLS], [rows[n]["a"] for n in CELLS], "G34P B"), routes(rows)
         again = [(n, k) for n, k in lines if rejected(Sum([(1, rows[n][k])]).p, why(rows[n][k]))]
+        constant = {n: flat(rows[n], str(n)) for n in CELLS}
+        again += [(n, "waves") for n in CELLS if rejected(constant[n][0], constant[n][2])]
         all_cells = size["p"] <= P_LINE or size["parameters"][0].p <= P_LINE or rejected(c[0].p, c[2])
         more = measure(CELLS if all_cells else sorted({n for n, _ in again}), 1000, 4 * CHAINS) if again or all_cells else {}
 
@@ -195,12 +209,13 @@ if __name__ == "__main__":
     x = routes(more) if rejected(c[0].p, c[2]) else None
     verdict(gate, "C the stiffness from the slope of the mode power equals that from the growth of the width", c[0].p, c[1], c[2], x and (x[0].p, x[1], x[2]))
     for n in CELLS:
+        verdict(gate, f"D {n} tiles: q^2 times the power of the six shortest waves is one constant", *constant[n], flat(more[n], f"{n} again") if (n, "waves") in again else None)
+    for n in CELLS:
         r = rows[n]
-        print(f"  beside: {n} tiles, W2 {r['W2'].value:.5f}({r['W2'].error:.5f}), slope of the power 1/K {r['slope'].value:.5f}({r['slope'].error:.5f}), straight line in 1/q^2 p {r['straight']:.3g}; K of each wave (q^2: K) "
-              + ", ".join(f"{v[0]:.4f}: {v[1]:.4f}({v[2]:.4f})" for v in r["waves"]) + f"; one constant p {r['flat']:.3g}", flush=True)
+        print(f"  beside: {n} tiles, W2 {r['W2'].value:.5f}({r['W2'].error:.5f}), slope of the power 1/K {r['slope'].value:.5f}({r['slope'].error:.5f}), straight line in 1/q^2 p {r['straight']:.3g}", flush=True)
     gate.close()
 
     def plain(rows):
-        return {str(n): {k: v[:5] if k not in ("waves", "straight", "flat", "readings") else v for k, v in r.items()} for n, r in rows.items()}
+        return {str(n): {k: v if k in ("q2", "straight", "shared", "readings") else v[:5] for k, v in r.items()} for n, r in rows.items()}
 
     add_to_record("G34P", rows=plain(rows), repeats=plain(more), slow_times_in_readings=slow, readings=readings, stiffness=[float(c[0].value), float(c[0].error), c[1]])
