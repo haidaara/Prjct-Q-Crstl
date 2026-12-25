@@ -1,7 +1,7 @@
 # M1 design: geometry core (one page)
 
 Package `src/lattice/`, pure Python, no dependency beyond the standard library (tests use numpy).
-The old engines are not changed; they stay as the referee.
+The old engines were the referee of M1. They were removed from `main` on 25 December 2026 (tag `m0-december-baseline`).
 
 ## Data
 

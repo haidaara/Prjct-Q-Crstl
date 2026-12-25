@@ -33,8 +33,10 @@ is a fixed number, set by the ribbons it crosses.
 2. With a pore the best state has fewer mismatches (none, or one), because the two that are
    forced in a closed cell can leave through the wall. But reaching it is slow. With a small
    pore only 5 of 100 quick coolings get there.
-3. Mismatches avoid pinned tiles: right next to them there are half as many as usual. They
-   do not avoid a pore wall.
+3. Mismatches avoid pinned tiles: next to them there are a quarter to a third fewer than
+   usual on the edges that can change. (The first count said "half as many", but it included
+   edges between two pinned tiles, which can never hold a mismatch.) They do not avoid a pore
+   wall.
 4. Damage next to a pore and anneal again, and the tiling often ends with **fewer**
    mismatches than the perfect start had. So "healed" cannot mean "back where it started".
 5. A hole can in principle carry a twist that no flip removes (Kenyon's example, 786

@@ -37,5 +37,4 @@ about 25 millionths of a second, against roughly half a second in the old progra
 ```
 python -m pytest tests/m1 -q
 python scripts/m1/benchmark.py
-python scripts/m1/compare_with_old_engine.py --flips 300
 ```

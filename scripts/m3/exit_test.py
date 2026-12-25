@@ -3,6 +3,9 @@
 Run:  python scripts/m3/exit_test.py            (about 3 minutes)
       python scripts/m3/exit_test.py --listing  (only the full listing of the 29-tile cell, 9 minutes)
 Log:  docs/m3/logs/exit_test.log (and exit_test_listing.log)
+
+Part 10 compared with the old energy, which was removed on 25 December 2026. The full run of
+10 December with that part is docs/m3/logs/exit_test_with_old_energy.log (20 of 20 lines).
 """
 import random
 import sys
@@ -292,7 +295,7 @@ def listing_29():
     line(f"  ({time.time() - t0:.0f} s)")
 
 
-# ------------------------------------------------------------------ refusals, weights, legacy, pores
+# ------------------------------------------------------------------ refusals, weights, pores
 def refusals():
     line()
     line("9. Refusals: the counter gives no number outside the model, a forbidden move is not repaired")
@@ -345,25 +348,10 @@ def refusals():
             and by_cost == {8: 2142, 7: 51, 6: 43, 5: 22}, f"{dict(sorted(by_cost.items()))}")
 
 
-def legacy():
+def old_energy():
     line()
-    line("10. The retired energy through the same interface")
-    from src.energy.legacy_adapter import LegacyEnergy
-    state = load_reference(pins=True)
-    old = LegacyEnergy()
-    value = old.total(state)
-    verdict("legacy energy of the reference reproduces the M0 record 705.18727857", abs(value - 705.18727857) < 1e-6,
-            f"{value:.9f}; new energy of the same state: {FOUR.total(state)}")
-    costs = Counter()
-    rng = random.Random(3)
-    flippable = [v for v in state.slot_vert if state.can_flip(v) is DONE]
-    lowered = 0
-    for vertex in rng.sample(flippable, 12):
-        delta = old.flip_delta(state, vertex)
-        lowered += delta < 0
-        costs[FOUR.flip_delta(state, vertex)] += 1
-    line(f"  12 random single flips from the perfect tiling: the legacy energy falls in {lowered}, "
-         f"the new energy rises in all ({dict(costs)})")
+    line("10. The retired energy through the same interface: not run, the old energy was removed on")
+    line("    25 December 2026 (passed on 10 December: docs/m3/logs/exit_test_with_old_energy.log)")
 
 
 def pores():
@@ -435,7 +423,7 @@ def main():
         local_change()
         periodic_cells()
         refusals()
-        legacy()
+        old_energy()
         pores()
         speed()
     line()

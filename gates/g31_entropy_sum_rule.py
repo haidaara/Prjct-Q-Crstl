@@ -5,7 +5,8 @@ ln(number of lowest states). Hence
     integral from 0 to infinity of (<E> - E0) d beta = ln(Omega_all / Omega_0),
 and for any beta, with p0(beta) the measured share of time in the lowest level,
     ln Omega_all = ln Omega_0 - beta E0 - ln p0(beta) + integral from 0 to beta of <E>.
-(Newman and Barkema Sec. 1.2.1 and Eq. 3.60.) Grid: beta = 0 to 6 in steps of 0.1 (rejection-free
+(Newman and Barkema Sec. 1.2, Eq. 1.9, and Sec. 3.5, Eqs. 3.45-3.47 with footnote 13; Landau and
+Binder Sec. 5.8; thermodynamic integration.) Grid: beta = 0 to 6 in steps of 0.1 (rejection-free
 sampler from beta 3.5 up); Simpson's rule, repeated on the grid of step 0.2: the two must differ by less
 than the statistical error, else halve the step. The tail beyond beta 6 is 0.5 x (<E> - E0) at beta 6.
 - A (exact). 11- and 29-tile cells, and the 22-tile supercell s2u of G20 (weights 1/k): the integral

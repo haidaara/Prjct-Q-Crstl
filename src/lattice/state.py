@@ -34,7 +34,7 @@ from math import cos, pi, sin
 
 N_FAMILIES = 5
 
-# Physical (parallel) space: same convention as src/tilings/penrose_lift.py, edge length 1.
+# Physical (parallel) space: same convention as the stored tilings (data/sample_example), edge length 1.
 E_PAR = tuple((cos(2 * pi * a / 5), -sin(2 * pi * a / 5)) for a in range(5))
 # Perpendicular space: Tang and Jaric Eq. 2.9 (unit vectors, no prefactor), mirrored in y in
 # the same way as E_PAR so that the pair has the handedness of their Eqs. 2.5-2.7.
