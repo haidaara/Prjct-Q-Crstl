@@ -1,0 +1,39 @@
+Side check of the exact statement (research note, Section 6): mismatches on a ribbon measure the
+stiffness of the tiling.
+cell (21, 13), 10 lengths, 8 chains of 150 samples
+beta 0
+    2 rungs,   1.79 edge lengths: <net^2> = 0.3837(0.0002), wave sum 0.2786
+    3 rungs,   2.58 edge lengths: <net^2> = 0.4986(0.0004), wave sum 0.3930
+    5 rungs,   4.18 edge lengths: <net^2> = 0.6862(0.0010), wave sum 0.5441
+    8 rungs,   6.59 edge lengths: <net^2> = 0.8591(0.0019), wave sum 0.6846
+   12 rungs,   9.82 edge lengths: <net^2> = 0.9944(0.0032), wave sum 0.8023
+   18 rungs,  14.67 edge lengths: <net^2> = 1.1147(0.0049), wave sum 0.9097
+   26 rungs,  21.16 edge lengths: <net^2> = 1.2016(0.0082), wave sum 0.9862
+   36 rungs,  29.28 edge lengths: <net^2> = 1.2549(0.0105), wave sum 1.0188
+   48 rungs,  39.02 edge lengths: <net^2> = 1.2567(0.0105), wave sum 0.9921
+   60 rungs,  48.76 edge lengths: <net^2> = 1.2168(0.0098), wave sum 0.8794
+  slope 1.0492(0.0302) from 12 rungs on: K = 4 / (5 slope) = 0.762(0.022); from waves and width 0.766(8)
+beta 1
+    2 rungs,   1.76 edge lengths: <net^2> = 0.1598(0.0002), wave sum 0.2737
+    3 rungs,   2.54 edge lengths: <net^2> = 0.2053(0.0002), wave sum 0.3877
+    5 rungs,   4.12 edge lengths: <net^2> = 0.2783(0.0003), wave sum 0.5395
+    8 rungs,   6.55 edge lengths: <net^2> = 0.3417(0.0005), wave sum 0.6825
+   12 rungs,   9.78 edge lengths: <net^2> = 0.3868(0.0006), wave sum 0.8012
+   18 rungs,  14.65 edge lengths: <net^2> = 0.4247(0.0006), wave sum 0.9093
+   26 rungs,  21.14 edge lengths: <net^2> = 0.4503(0.0008), wave sum 0.9860
+   36 rungs,  29.26 edge lengths: <net^2> = 0.4661(0.0024), wave sum 1.0188
+   48 rungs,  39.00 edge lengths: <net^2> = 0.4680(0.0022), wave sum 0.9922
+   60 rungs,  48.75 edge lengths: <net^2> = 0.4575(0.0017), wave sum 0.8796
+  slope 0.3166(0.0103) from 12 rungs on: K = 4 / (5 slope) = 2.527(0.082); from waves and width 2.54 to 2.60
+beta 2
+    2 rungs,   1.75 edge lengths: <net^2> = 0.0496(0.0001), wave sum 0.2710
+    3 rungs,   2.53 edge lengths: <net^2> = 0.0666(0.0002), wave sum 0.3864
+    5 rungs,   4.09 edge lengths: <net^2> = 0.0960(0.0003), wave sum 0.5376
+    8 rungs,   6.54 edge lengths: <net^2> = 0.1268(0.0004), wave sum 0.6820
+   12 rungs,   9.77 edge lengths: <net^2> = 0.1520(0.0004), wave sum 0.8009
+   18 rungs,  14.64 edge lengths: <net^2> = 0.1731(0.0006), wave sum 0.9092
+   26 rungs,  21.13 edge lengths: <net^2> = 0.1865(0.0006), wave sum 0.9859
+   36 rungs,  29.25 edge lengths: <net^2> = 0.1943(0.0007), wave sum 1.0188
+   48 rungs,  39.00 edge lengths: <net^2> = 0.1954(0.0010), wave sum 0.9922
+   60 rungs,  48.75 edge lengths: <net^2> = 0.1933(0.0009), wave sum 0.8796
+  slope 0.1640(0.0027) from 12 rungs on: K = 4 / (5 slope) = 4.877(0.081); from waves and width not given

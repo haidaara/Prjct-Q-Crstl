@@ -1,0 +1,220 @@
+PART 1. Checks of the machine
+  [criterion 1.1a] recount holds in 352 of 352 runs: PASS
+  [criterion 1.1b] ribbon_count holds in 352 of 352 runs: PASS
+  [criterion 1.1c] invariants holds in 352 of 352 runs: PASS
+  [criterion 1.1d] nets holds in 352 of 352 runs: PASS
+  [criterion 1.1e] strip holds in 352 of 352 runs: PASS
+  [criterion 1.1f] bound holds in 352 of 352 runs: PASS
+  [criterion 1.1g] tiles holds in 352 of 352 runs: PASS
+  cooling beta 0 to 5 over 10 sweeps, 1,364 tiles: excess 407.20(3.19), References 404.2(2.5), z = +0.7; continuous ramp 162.45(3.13)
+  cooling beta 0 to 5 over 30 sweeps, 1,364 tiles: excess 184.30(2.19), References 188.0(2.2), z = -1.2; continuous ramp 82.65(2.26)
+  cooling beta 0 to 5 over 100 sweeps, 1,364 tiles: excess 27.60(1.37), References 25.9(1.2), z = +0.9; continuous ramp 27.20(1.76)
+  cooling beta 0 to 5 over 300 sweeps, 1,364 tiles: excess 3.25(0.44), References 4.3(0.53), z = -1.5; continuous ramp 4.70(0.78)
+  cooling beta 0 to 5 over 1000 sweeps, 1,364 tiles: excess 0.60(0.23), References 0.47(0.12), z = +0.5; continuous ramp 0.35(0.12)
+  cooling beta 0 to 5 over 3000 sweeps, 1,364 tiles: excess 0.25(0.11), References 0.4(0.1), z = -1.0; continuous ramp 0.60(0.18)
+  [criterion 1.2] the rate scan of the References is repeated (largest |z| 1.5, six rates): PASS
+
+PART 2. Mismatches behind the front against its speed (ramp 10, 9,349 tiles)
+  mismatches per 1,000 tiles; near 0-10, mid 10-30, far 30-55 edge lengths behind the cold end
+  cold side beta = 6; equilibrium there 0.065
+     v      | near: front, uniform, quench | mid: front, uniform, quench | far: front, uniform, quench
+    0.003   | 7.80(0.09) 3.13(0.75) 9.51(1.44) | 5.47(0.74) 2.59(0.60) 6.44(1.46) | 5.64(1.16) 2.54(0.56) 5.59(1.58)
+    0.01    | 11.54(0.87) 6.60(2.21) 14.70(1.84) | 8.83(1.15) 5.39(2.22) 6.96(1.75) | 9.43(0.73) 5.10(2.33) 5.60(1.23)
+    0.03    | 18.08(3.01) 11.43(1.46) 26.77(1.57) | 11.54(2.54) 9.03(1.19) 9.37(1.35) | 10.59(3.16) 8.41(1.05) 8.18(1.23)
+    0.1     | 26.17(2.23) 23.95(2.59) 57.70(2.47) | 16.05(2.22) 15.62(2.08) 18.93(2.27) | 14.92(2.58) 11.42(1.20) 12.33(2.21)
+    0.3     | 49.17(0.58) 45.30(1.87) 102.23(3.19) | 30.59(2.28) 28.15(1.85) 35.87(2.17) | 22.56(2.08) 19.64(1.74) 21.49(1.16)
+    1       | 96.77(3.17) 89.47(2.09) 175.48(2.43) | 61.90(3.78) 56.11(2.02) 74.59(1.43) | 40.54(3.10) 39.11(2.48) 45.42(0.95)
+    3       | 169.35(3.79) 161.14(2.86) 251.31(3.33) | 114.51(1.16) 111.81(3.57) 140.56(2.46) | 73.82(3.01) 78.45(3.46) 91.98(2.63)
+    10      | 257.16(0.90) 257.25(2.46) 321.27(4.15) | 197.98(3.69) 198.49(1.54) 226.96(3.35) | 150.18(2.70) 152.74(1.94) 166.41(1.77)
+     front / uniform at equal time (paired z)
+    0.003   | 2.49(0.65) z +5.6 | 2.11(0.39) z +4.8 | 2.22(0.44) z +3.1
+    0.01    | 1.75(0.72) z +2.2 | 1.64(0.90) z +1.7 | 1.85(1.05) z +2.7
+    0.03    | 1.58(0.25) z +2.6 | 1.28(0.19) z +1.4 | 1.26(0.32) z +0.8
+    0.1     | 1.09(0.13) z +0.8 | 1.03(0.14) z +0.2 | 1.31(0.09) z +2.5
+    0.3     | 1.09(0.04) z +2.5 | 1.09(0.02) z +4.2 | 1.15(0.09) z +1.7
+    1       | 1.08(0.04) z +2.2 | 1.10(0.08) z +1.4 | 1.04(0.10) z +0.4
+    3       | 1.05(0.01) z +3.5 | 1.02(0.03) z +0.8 | 0.94(0.06) z -1.0
+    10      | 1.00(0.01) z -0.0 | 1.00(0.01) z -0.2 | 0.98(0.01) z -1.2
+  cold side beta = 4; equilibrium there 2.221
+     v      | near: front, uniform, quench | mid: front, uniform, quench | far: front, uniform, quench
+    0.003   | 11.94(0.64) 4.30(0.99) 9.51(1.44) | 6.91(1.22) 3.12(0.63) 6.44(1.46) | 6.46(1.73) 2.47(0.23) 5.59(1.58)
+    0.01    | 12.53(0.75) 8.13(2.07) 14.70(1.84) | 7.49(0.90) 6.24(1.47) 6.96(1.75) | 6.42(0.57) 5.21(1.22) 5.60(1.23)
+    0.03    | 17.41(0.96) 13.17(1.45) 26.77(1.57) | 10.33(1.34) 8.82(1.66) 9.37(1.35) | 8.62(1.24) 6.85(1.54) 8.18(1.23)
+    0.1     | 28.05(1.67) 25.34(2.44) 57.70(2.47) | 16.54(1.04) 16.04(1.91) 18.93(2.27) | 13.71(1.70) 12.24(1.61) 12.33(2.21)
+    0.3     | 52.46(3.56) 45.89(2.14) 102.23(3.19) | 29.04(2.38) 29.58(2.47) 35.87(2.17) | 20.87(3.85) 21.08(1.62) 21.49(1.16)
+    1       | 102.66(2.98) 95.87(2.18) 175.48(2.43) | 60.51(2.28) 60.03(1.30) 74.59(1.43) | 39.84(3.41) 41.03(1.27) 45.42(0.95)
+    3       | 167.50(3.38) 163.11(3.60) 251.31(3.33) | 114.05(3.41) 112.07(4.48) 140.56(2.46) | 76.34(3.73) 78.98(4.08) 91.98(2.63)
+    10      | 258.46(3.83) 254.96(2.70) 321.27(4.15) | 197.68(1.33) 196.71(2.62) 226.96(3.35) | 145.78(2.92) 154.09(2.59) 166.41(1.77)
+     front / uniform at equal time (paired z)
+    0.003   | 2.78(0.85) z +5.4 | 2.22(0.84) z +2.2 | 2.62(0.88) z +2.1
+    0.01    | 1.54(0.47) z +1.7 | 1.20(0.37) z +0.6 | 1.23(0.33) z +0.8
+    0.03    | 1.32(0.18) z +2.3 | 1.17(0.32) z +0.7 | 1.26(0.40) z +0.8
+    0.1     | 1.11(0.16) z +0.7 | 1.03(0.13) z +0.2 | 1.12(0.14) z +0.9
+    0.3     | 1.14(0.07) z +2.2 | 0.98(0.05) z -0.4 | 0.99(0.16) z -0.1
+    1       | 1.07(0.01) z +5.9 | 1.01(0.05) z +0.2 | 0.97(0.11) z -0.3
+    3       | 1.03(0.01) z +4.6 | 1.02(0.03) z +0.5 | 0.97(0.05) z -0.7
+    10      | 1.01(0.02) z +0.8 | 1.00(0.01) z +0.5 | 0.95(0.02) z -2.2
+  [criterion 2.1a] cold 6: at equal distance the density falls at each step from v = 1 to 0.03, near and mid (smallest z +4.0): PASS
+  [criterion 2.2a] cold 6: far behind the front it is lower at v = 0.01 than at v = 1 (z +13.1): PASS
+  [criterion 2.3a] cold 6: at v = 0.03, 0.01 and 0.003 there are more mismatches just behind the front than in its matched uniform cooling at equal time (smallest z +2.2): FAIL
+  [criterion 2.4a] cold 6: this excess goes away with speed: front / uniform just behind the front is 2.49(0.65) at v = 0.003 and 1.08(0.04) at v = 1 (z +2.2); at v = 10 near and mid are within 5% of 1 (largest 0.3%): FAIL
+  [criterion 2.1b] cold 4: at equal distance the density falls at each step from v = 1 to 0.03, near and mid (smallest z +3.0): FAIL
+  [criterion 2.2b] cold 4: far behind the front it is lower at v = 0.01 than at v = 1 (z +10.3): PASS
+  [criterion 2.3b] cold 4: at v = 0.03, 0.01 and 0.003 there are more mismatches just behind the front than in its matched uniform cooling at equal time (smallest z +1.7): FAIL
+  [criterion 2.4b] cold 4: this excess goes away with speed: front / uniform just behind the front is 2.78(0.85) at v = 0.003 and 1.07(0.01) at v = 1 (z +2.0); at v = 10 near and mid are within 5% of 1 (largest 1.4%): FAIL
+
+PART 3. Which number decides: Pe = v w / (2 D beta_c) with D = 1.2, cold 6
+    Pe 0.0021 (v 0.003, w 10): front / uniform near 2.49(0.65), mid 2.11(0.39)
+    Pe 0.0021 (v 0.01, w 3): front / uniform near 2.67(0.44), mid 1.25(0.16)
+    Pe 0.0069 (v 0.01, w 10): front / uniform near 1.75(0.72), mid 1.64(0.90)
+    Pe 0.0208 (v 0.03, w 10): front / uniform near 1.58(0.25), mid 1.28(0.19)
+    Pe 0.0208 (v 0.01, w 30): front / uniform near 1.57(0.25), mid 2.21(0.46)
+    Pe 0.0208 (v 0.1, w 3): front / uniform near 1.39(0.06), mid 1.27(0.07)
+    Pe 0.0694 (v 0.1, w 10): front / uniform near 1.09(0.13), mid 1.03(0.14)
+    Pe 0.2083 (v 0.3, w 10): front / uniform near 1.09(0.04), mid 1.09(0.02)
+    Pe 0.2083 (v 0.1, w 30): front / uniform near 1.19(0.21), mid 1.11(0.30)
+    Pe 0.6944 (v 1, w 10): front / uniform near 1.08(0.04), mid 1.10(0.08)
+    Pe 2.0833 (v 3, w 10): front / uniform near 1.05(0.01), mid 1.02(0.03)
+    Pe 6.9444 (v 10, w 10): front / uniform near 1.00(0.01), mid 1.00(0.01)
+  [criterion 3.1] the ratio front / uniform just behind the front falls with Pe (rank correlation -0.98 over 12 conditions, at most -0.8): PASS
+    instant front (w = 0) at v = 0.01: mid 11.83(1.03), quench at equal time 6.96(1.75), z = +2.9
+    instant front (w = 0) at v = 0.1: mid 19.46(1.77), quench at equal time 18.93(2.27), z = +0.2
+  Charges: mismatches between the strip and 36 edge lengths from it when the front has just passed that line
+  (controls: at time 18.5 / v), and of these the unpaired ones, whose partner on the same ribbon lies outside
+    cold 6 v 0.003 : front 43.0(8.4), unpaired 14.0(1.0), by family 11.5/0.5/15.8/8.2/7.0; uniform 18.0(4.0), unpaired 4.5(0.6), by family 5.2/0.0/7.8/2.8/2.2
+    cold 6 v 0.01  : front 49.2(5.9), unpaired 19.8(3.5), by family 19.0/0.0/12.2/6.5/11.5; uniform 27.5(12.4), unpaired 14.5(7.9), by family 6.2/0.0/7.8/6.2/7.2
+    cold 6 v 0.03  : front 68.0(13.6), unpaired 24.5(3.0), by family 19.0/1.0/17.2/16.0/14.8; uniform 46.8(8.0), unpaired 25.2(5.0), by family 12.8/0.0/11.5/10.8/11.8
+    cold 6 v 0.1   : front 95.2(9.4), unpaired 50.2(10.6), by family 24.5/5.5/25.2/19.8/20.2; uniform 75.8(9.6), unpaired 33.8(7.0), by family 19.5/5.0/18.5/16.0/16.8
+    cold 6 v 0.3   : front 163.0(9.3), unpaired 45.5(6.6), by family 37.2/19.5/37.0/33.0/36.2; uniform 130.0(16.9), unpaired 39.0(7.3), by family 32.0/18.0/30.0/25.8/24.2
+    cold 6 v 1     : front 327.2(13.9), unpaired 53.2(9.2), by family 67.8/55.5/66.2/68.8/69.0; uniform 267.8(7.0), unpaired 48.2(5.0), by family 52.8/52.5/56.8/55.2/50.5
+    cold 6 v 3     : front 594.5(3.0), unpaired 58.0(2.9), by family 112.5/115.5/128.0/128.8/109.8; uniform 537.0(8.8), unpaired 54.0(2.7), by family 107.0/105.5/107.0/111.8/105.8
+    cold 6 v 10    : front 1021.0(9.0), unpaired 67.0(2.4), by family 200.8/199.0/214.0/213.0/194.2; uniform 971.0(10.9), unpaired 62.0(5.3), by family 194.2/188.5/199.8/201.0/187.5
+    cold 4 v 0.003 : front 44.5(7.1), unpaired 14.5(1.7), by family 14.5/2.0/10.8/8.5/8.8; uniform 18.2(4.7), unpaired 5.2(0.5), by family 4.0/1.5/5.2/3.0/4.5
+    cold 4 v 0.01  : front 49.0(6.5), unpaired 22.0(4.1), by family 13.2/0.5/15.8/9.8/9.8; uniform 37.2(11.9), unpaired 9.8(2.9), by family 10.2/1.0/11.2/6.8/8.0
+    cold 4 v 0.03  : front 67.0(4.1), unpaired 39.5(1.2), by family 17.8/4.0/21.0/12.5/11.8; uniform 48.0(11.8), unpaired 18.5(4.3), by family 10.8/2.5/13.2/9.8/11.8
+    cold 4 v 0.1   : front 101.2(7.5), unpaired 43.2(5.4), by family 25.0/10.5/21.8/20.5/23.5; uniform 74.5(9.5), unpaired 36.0(6.5), by family 17.8/6.5/17.8/16.0/16.5
+    cold 4 v 0.3   : front 168.0(16.1), unpaired 52.5(10.3), by family 41.2/27.0/37.2/30.8/31.8; uniform 141.0(7.2), unpaired 42.5(6.7), by family 31.2/25.0/31.8/27.5/25.5
+    cold 4 v 1     : front 326.0(14.1), unpaired 61.0(5.3), by family 73.0/60.0/66.5/59.5/67.0; uniform 281.0(11.0), unpaired 50.0(7.0), by family 56.8/56.0/61.5/53.5/53.2
+    cold 4 v 3     : front 601.2(25.6), unpaired 68.8(4.5), by family 110.2/117.5/128.5/127.2/117.8; uniform 548.0(23.3), unpaired 55.5(4.5), by family 110.0/108.0/112.2/117.8/100.0
+    cold 4 v 10    : front 993.5(13.6), unpaired 67.5(5.4), by family 199.2/190.0/199.8/214.2/190.2; uniform 968.5(12.7), unpaired 63.0(4.4), by family 197.8/190.0/199.8/201.0/180.0
+
+PART 4. The long-range order that is left (ramp 10, 9,349 tiles)
+  mean square drift of the rows 34 to 49 edge lengths from the seed line; waves as 1/K after settling: along the front line (1,0), across it (0,1) (0,2) (0,3)
+    cold 6 v 0.003  front    drift 0.146(0.052)  (1,0) 0.009(0.002)  (0,1) 0.086(0.023) (0,2) 0.064(0.018) (0,3) 0.051(0.019)  settled energy 36.5(4.0)
+    cold 6 v 0.003  uniform  drift 0.070(0.023)  (1,0) 0.006(0.001)  (0,1) 0.037(0.016) (0,2) 0.020(0.002) (0,3) 0.025(0.010)  settled energy 21.0(4.2)
+    cold 6 v 0.01   front    drift 0.256(0.101)  (1,0) 0.005(0.002)  (0,1) 0.240(0.100) (0,2) 0.078(0.028) (0,3) 0.109(0.018)  settled energy 55.5(9.3)
+    cold 6 v 0.01   uniform  drift 0.232(0.196)  (1,0) 0.012(0.004)  (0,1) 0.236(0.188) (0,2) 0.076(0.065) (0,3) 0.077(0.069)  settled energy 41.5(21.1)
+    cold 6 v 0.03   front    drift 0.433(0.275)  (1,0) 0.011(0.005)  (0,1) 0.390(0.233) (0,2) 0.087(0.030) (0,3) 0.089(0.045)  settled energy 69.5(21.2)
+    cold 6 v 0.03   uniform  drift 0.298(0.117)  (1,0) 0.013(0.003)  (0,1) 0.333(0.069) (0,2) 0.123(0.043) (0,3) 0.115(0.027)  settled energy 69.0(9.7)
+    cold 6 v 0.1    front    drift 0.554(0.295)  (1,0) 0.016(0.003)  (0,1) 0.480(0.321) (0,2) 0.230(0.119) (0,3) 0.135(0.034)  settled energy 80.0(23.3)
+    cold 6 v 0.1    uniform  drift 0.453(0.229)  (1,0) 0.015(0.003)  (0,1) 0.330(0.140) (0,2) 0.158(0.028) (0,3) 0.077(0.026)  settled energy 73.5(12.9)
+    cold 6 v 0.3    front    drift 0.920(0.368)  (1,0) 0.015(0.011)  (0,1) 0.415(0.177) (0,2) 0.154(0.025) (0,3) 0.089(0.040)  settled energy 75.5(14.5)
+    cold 6 v 0.3    uniform  drift 0.557(0.272)  (1,0) 0.010(0.006)  (0,1) 0.520(0.224) (0,2) 0.147(0.023) (0,3) 0.080(0.038)  settled energy 77.5(17.6)
+    cold 6 v 1      front    drift 0.769(0.269)  (1,0) 0.020(0.011)  (0,1) 0.284(0.111) (0,2) 0.181(0.074) (0,3) 0.042(0.015)  settled energy 66.5(12.7)
+    cold 6 v 1      uniform  drift 0.702(0.226)  (1,0) 0.013(0.005)  (0,1) 0.363(0.144) (0,2) 0.107(0.024) (0,3) 0.061(0.023)  settled energy 68.0(13.3)
+    cold 6 v 3      front    drift 0.820(0.285)  (1,0) 0.012(0.008)  (0,1) 0.438(0.141) (0,2) 0.107(0.023) (0,3) 0.087(0.041)  settled energy 73.5(12.9)
+    cold 6 v 3      uniform  drift 0.797(0.316)  (1,0) 0.005(0.001)  (0,1) 0.359(0.174) (0,2) 0.070(0.024) (0,3) 0.054(0.017)  settled energy 66.0(14.7)
+    cold 6 v 10     front    drift 0.888(0.303)  (1,0) 0.015(0.011)  (0,1) 0.401(0.249) (0,2) 0.127(0.067) (0,3) 0.127(0.067)  settled energy 75.0(18.3)
+    cold 6 v 10     uniform  drift 0.874(0.340)  (1,0) 0.008(0.003)  (0,1) 0.365(0.213) (0,2) 0.144(0.084) (0,3) 0.079(0.043)  settled energy 66.5(20.2)
+    cold 4 v 0.003  front    drift 0.078(0.054)  (1,0) 0.005(0.002)  (0,1) 0.028(0.017) (0,2) 0.024(0.013) (0,3) 0.009(0.003)  settled energy 19.5(5.6)
+    cold 4 v 0.003  uniform  drift 0.014(0.005)  (1,0) 0.004(0.001)  (0,1) 0.002(0.001) (0,2) 0.006(0.003) (0,3) 0.010(0.003)  settled energy 8.0(1.2)
+    cold 4 v 0.01   front    drift 0.078(0.024)  (1,0) 0.004(0.001)  (0,1) 0.072(0.028) (0,2) 0.025(0.013) (0,3) 0.030(0.010)  settled energy 27.0(3.7)
+    cold 4 v 0.01   uniform  drift 0.103(0.056)  (1,0) 0.009(0.003)  (0,1) 0.057(0.032) (0,2) 0.018(0.013) (0,3) 0.006(0.003)  settled energy 22.0(9.2)
+    cold 4 v 0.03   front    drift 0.217(0.083)  (1,0) 0.007(0.003)  (0,1) 0.082(0.026) (0,2) 0.015(0.004) (0,3) 0.013(0.006)  settled energy 29.5(6.3)
+    cold 4 v 0.03   uniform  drift 0.174(0.119)  (1,0) 0.006(0.002)  (0,1) 0.074(0.044) (0,2) 0.016(0.010) (0,3) 0.018(0.010)  settled energy 28.5(10.9)
+    cold 4 v 0.1    front    drift 0.444(0.115)  (1,0) 0.009(0.003)  (0,1) 0.224(0.074) (0,2) 0.047(0.015) (0,3) 0.025(0.007)  settled energy 52.0(10.2)
+    cold 4 v 0.1    uniform  drift 0.445(0.232)  (1,0) 0.009(0.003)  (0,1) 0.360(0.223) (0,2) 0.124(0.090) (0,3) 0.026(0.004)  settled energy 60.5(18.6)
+    cold 4 v 0.3    front    drift 0.607(0.283)  (1,0) 0.005(0.002)  (0,1) 0.392(0.201) (0,2) 0.092(0.058) (0,3) 0.059(0.032)  settled energy 65.5(21.2)
+    cold 4 v 0.3    uniform  drift 0.589(0.236)  (1,0) 0.010(0.006)  (0,1) 0.233(0.101) (0,2) 0.086(0.011) (0,3) 0.080(0.031)  settled energy 57.5(12.2)
+    cold 4 v 1      front    drift 0.760(0.223)  (1,0) 0.012(0.005)  (0,1) 0.289(0.121) (0,2) 0.048(0.016) (0,3) 0.067(0.049)  settled energy 62.0(12.8)
+    cold 4 v 1      uniform  drift 0.673(0.202)  (1,0) 0.008(0.002)  (0,1) 0.226(0.106) (0,2) 0.048(0.024) (0,3) 0.050(0.011)  settled energy 55.0(13.3)
+    cold 4 v 3      front    drift 0.740(0.232)  (1,0) 0.009(0.004)  (0,1) 0.262(0.112) (0,2) 0.077(0.037) (0,3) 0.062(0.042)  settled energy 59.5(12.9)
+    cold 4 v 3      uniform  drift 0.842(0.297)  (1,0) 0.011(0.003)  (0,1) 0.290(0.141) (0,2) 0.102(0.072) (0,3) 0.048(0.021)  settled energy 61.0(16.6)
+    cold 4 v 10     front    drift 0.836(0.283)  (1,0) 0.014(0.013)  (0,1) 0.354(0.228) (0,2) 0.100(0.062) (0,3) 0.050(0.033)  settled energy 63.5(21.9)
+    cold 4 v 10     uniform  drift 0.907(0.341)  (1,0) 0.009(0.001)  (0,1) 0.356(0.161) (0,2) 0.056(0.017) (0,3) 0.051(0.018)  settled energy 63.5(18.1)
+  the finished cell at equal total time, whole cell, mismatches per 1,000 tiles: held 1,000 sweeps at the cold side, then settled
+    cold 6 v 0.003  held front 3.96(0.47) uniform 2.30(0.43) z +3.2; settled front 3.90(0.43) uniform 2.25(0.45) z +3.3
+    cold 6 v 0.01   held front 5.99(0.99) uniform 4.44(2.26) z +0.7; settled front 5.94(0.99) uniform 4.44(2.26) z +0.6
+    cold 6 v 0.03   held front 7.75(2.29) uniform 7.38(1.04) z +0.2; settled front 7.43(2.27) uniform 7.38(1.04) z +0.0
+    cold 6 v 0.1    held front 8.82(2.56) uniform 8.02(1.33) z +0.6; settled front 8.56(2.50) uniform 7.86(1.38) z +0.6
+    cold 6 v 0.3    held front 8.56(1.40) uniform 8.56(2.01) z +0.0; settled front 8.08(1.55) uniform 8.29(1.88) z -0.3
+    cold 6 v 1      held front 7.33(1.34) uniform 7.70(1.22) z -0.5; settled front 7.11(1.36) uniform 7.27(1.42) z -0.2
+    cold 6 v 3      held front 8.45(1.25) uniform 7.65(1.63) z +2.0; settled front 7.86(1.38) uniform 7.06(1.57) z +1.5
+    cold 6 v 10     held front 8.56(1.77) uniform 7.65(2.03) z +0.9; settled front 8.02(1.96) uniform 7.11(2.16) z +0.9
+    cold 4 v 0.003  held front 3.85(0.49) uniform 2.62(0.33) z +2.4; settled front 2.09(0.59) uniform 0.86(0.12) z +2.4
+    cold 4 v 0.01   held front 4.97(0.28) uniform 3.37(0.83) z +2.6; settled front 2.89(0.40) uniform 2.35(0.98) z +0.4
+    cold 4 v 0.03   held front 5.24(0.95) uniform 4.60(1.28) z +0.4; settled front 3.16(0.68) uniform 3.05(1.16) z +0.1
+    cold 4 v 0.1    held front 7.65(1.12) uniform 7.75(1.77) z -0.1; settled front 5.56(1.09) uniform 6.47(1.99) z -0.4
+    cold 4 v 0.3    held front 9.15(2.16) uniform 7.92(1.05) z +1.1; settled front 7.01(2.27) uniform 6.15(1.31) z +0.8
+    cold 4 v 1      held front 8.13(1.39) uniform 8.66(1.26) z -2.9; settled front 6.63(1.37) uniform 5.88(1.42) z +2.1
+    cold 4 v 3      held front 8.61(1.26) uniform 8.24(2.02) z +0.4; settled front 6.36(1.38) uniform 6.52(1.78) z -0.3
+    cold 4 v 10     held front 7.81(2.31) uniform 8.72(2.05) z -1.3; settled front 6.79(2.34) uniform 6.79(1.93) z +0.0
+  [criterion 4.1a] cold 6: the tiling drifts less from the seed behind the front of v = 0.003 than behind v = 1 (z +2.3): FAIL
+  [criterion 4.1b] cold 4: the tiling drifts less from the seed behind the front of v = 0.003 than behind v = 1 (z +3.0): FAIL
+  [criterion 4.2] no suppression: in none of 32 comparisons does the finished cell of the front hold fewer mismatches than that of its uniform cooling (lowest z -2.9 at cold 4, v = 1, held): PASS
+  [criterion 4.3] at v = 0.003 the cold side at beta 4 leaves fewer mismatches after settling than at beta 6 (z +2.0): FAIL
+
+PART 5. Which cold temperature leaves the best tiling (ramp 10, 9,349 tiles)
+    v 0.01  front    cold 2   : energy after settling 37.0(9.1), drift 0.136(0.072)
+    v 0.01  front    cold 2.5 : energy after settling 39.0(7.5), drift 0.145(0.087)
+    v 0.01  front    cold 3   : energy after settling 23.0(7.7), drift 0.084(0.058)
+    v 0.01  front    cold 3.5 : energy after settling 20.5(2.4), drift 0.051(0.008)
+    v 0.01  front    cold 4   : energy after settling 27.0(3.7), drift 0.059(0.012)
+    v 0.01  front    cold 5   : energy after settling 58.0(8.2), drift 0.344(0.085)
+    v 0.01  front    cold 6   : energy after settling 55.5(9.3), drift 0.232(0.093)
+    v 0.01  uniform  cold 2   : energy after settling 34.5(5.9), drift 0.094(0.014)
+    v 0.01  uniform  cold 2.5 : energy after settling 25.0(0.6), drift 0.032(0.008)
+    v 0.01  uniform  cold 3   : energy after settling 12.5(1.5), drift 0.015(0.007)
+    v 0.01  uniform  cold 3.5 : energy after settling 10.5(1.0), drift 0.015(0.008)
+    v 0.01  uniform  cold 4   : energy after settling 22.0(9.2), drift 0.085(0.048)
+    v 0.01  uniform  cold 5   : energy after settling 37.0(15.8), drift 0.156(0.117)
+    v 0.01  uniform  cold 6   : energy after settling 41.5(21.1), drift 0.225(0.189)
+    v 0.1   front    cold 2   : energy after settling 38.5(10.5), drift 0.133(0.066)
+    v 0.1   front    cold 2.5 : energy after settling 57.0(13.3), drift 0.290(0.097)
+    v 0.1   front    cold 3   : energy after settling 49.5(12.6), drift 0.268(0.113)
+    v 0.1   front    cold 3.5 : energy after settling 53.5(10.8), drift 0.244(0.091)
+    v 0.1   front    cold 4   : energy after settling 52.0(10.2), drift 0.227(0.064)
+    v 0.1   front    cold 5   : energy after settling 49.0(10.3), drift 0.143(0.076)
+    v 0.1   front    cold 6   : energy after settling 80.0(23.3), drift 0.457(0.308)
+    v 0.1   uniform  cold 2   : energy after settling 58.0(9.2), drift 0.206(0.043)
+    v 0.1   uniform  cold 2.5 : energy after settling 44.5(11.1), drift 0.162(0.065)
+    v 0.1   uniform  cold 3   : energy after settling 50.0(13.6), drift 0.218(0.123)
+    v 0.1   uniform  cold 3.5 : energy after settling 40.0(14.4), drift 0.142(0.081)
+    v 0.1   uniform  cold 4   : energy after settling 60.5(18.6), drift 0.372(0.226)
+    v 0.1   uniform  cold 5   : energy after settling 66.5(9.7), drift 0.236(0.114)
+    v 0.1   uniform  cold 6   : energy after settling 73.5(12.9), drift 0.340(0.207)
+  [criterion 5.1a] front of v = 0.01: a cold side at beta 3 to 4 (mean of three) leaves less mismatches after settling than beta 6 (z +4.3): PASS
+  [criterion 5.1b] front of v = 0.01: a cold side at beta 3 to 4 (mean of three) leaves less drift after settling than beta 6 (z +2.2): FAIL
+
+PART 6. Steady state, and cells of other breadths (cold 6, ramp 10)
+    v 0.01  breadth   34.1: near 16.86(1.04), mid 12.57(1.43); later / earlier travel 1.33(0.17), 1.21(0.09); longest wave along the line, 1/K 0.023(0.004) (uniform 0.007(0.002))
+    v 0.01  breadth   55.2: near 11.54(0.87), mid 8.83(1.15); later / earlier travel 0.76(0.03), 0.68(0.14); longest wave along the line, 1/K 0.008(0.003) (uniform 0.009(0.003))
+    v 0.01  breadth   89.4: near 9.07(0.95), mid 5.33(1.01); later / earlier travel 0.63(0.05), 0.86(0.13); longest wave along the line, 1/K 0.003(0.000) (uniform 0.002(0.000))
+    v 0.01  breadth  144.6: near 10.93(0.79), mid 5.44(0.76); later / earlier travel 0.59(0.06), 0.72(0.05); longest wave along the line, 1/K 0.004(0.001) (uniform 0.002(0.001))
+    v 0.1   breadth   34.1: near 25.06(0.93), mid 18.11(1.98); later / earlier travel 0.71(0.15), 0.91(0.13); longest wave along the line, 1/K 0.052(0.018) (uniform 0.028(0.006))
+    v 0.1   breadth   55.2: near 26.17(2.23), mid 16.05(2.22); later / earlier travel 1.02(0.11), 0.96(0.05); longest wave along the line, 1/K 0.063(0.027) (uniform 0.010(0.004))
+    v 0.1   breadth   89.4: near 27.97(2.97), mid 16.35(2.65); later / earlier travel 1.00(0.09), 0.95(0.03); longest wave along the line, 1/K 0.231(0.106) (uniform 0.033(0.017))
+    v 0.1   breadth  144.6: near 27.52(1.90), mid 16.10(2.42); later / earlier travel 0.92(0.08), 0.91(0.07); longest wave along the line, 1/K 0.175(0.084) (uniform 0.135(0.084))
+  [criterion 6.1] steady state at v = 0.1: later and earlier part of the way agree within 15% beyond three standard errors (8 comparisons, largest change beyond the errors 0%): PASS
+  [criterion 6.2] at v = 0.1 breadths of 34 to 145 agree with 55 within 10% beyond three standard errors (largest difference beyond the errors 0%): PASS
+  [criterion 6.3] no growth instability: the longest wave along the line never exceeds that of the hot tiling, 1/K = 1.31 (largest 0.231(0.106)): PASS
+
+PART 7. The heat-bath rule, and one still slower front
+    v 0.01 : near front 9.96(0.61) uniform 10.37(1.30) (z -0.3); mid front 6.94(1.52) uniform 8.93(1.51) (z -1.9)
+    v 0.1  : near front 35.84(2.64) uniform 32.00(0.92) (z +2.1); mid front 21.57(2.72) uniform 20.07(1.48) (z +1.0)
+  [criterion 7.1] heat bath, v = 0.01: more mismatches just behind the front than in its matched uniform cooling (z -0.3): FAIL
+    v 0.001, cold 6: near 7.18(0.73), mid 4.18(0.59), far 3.05(0.55), drift 0.062(0.029), energy after settling 18.0(4.1)
+    v 0.001, cold 4: near 9.90(0.76), mid 5.36(0.67), far 3.18(0.08), drift 0.011(0.006), energy after settling 5.5(1.0)
+
+PART 8. Mismatches that the frozen drift of the ribbons makes unavoidable (research note, Section 6)
+  region between the strip and 36 edge lengths from it when the front has just passed that line (controls: at
+  time 18.5 / v); every ribbon cut where it leaves the region; means per run
+    cold 6 v 1      front    mismatches 327.2(13.9), unpaired 53.2(9.2), forced by the drift at least 25.5(8.5); per piece: drift squared 1.305(0.376), net side squared 0.903(0.276)
+    cold 6 v 1      uniform  mismatches 267.8(7.0), unpaired 48.2(5.0), forced by the drift at least 18.5(3.4); per piece: drift squared 0.990(0.151), net side squared 0.728(0.136)
+    cold 6 v 3      front    mismatches 594.5(3.0), unpaired 58.0(2.9), forced by the drift at least 26.8(2.1); per piece: drift squared 1.428(0.075), net side squared 0.991(0.081)
+    cold 6 v 3      uniform  mismatches 537.0(8.8), unpaired 54.0(2.7), forced by the drift at least 18.8(1.3); per piece: drift squared 1.145(0.102), net side squared 0.929(0.096)
+    cold 6 v 10     front    mismatches 1021.0(9.0), unpaired 67.0(2.4), forced by the drift at least 31.5(2.5); per piece: drift squared 1.766(0.161), net side squared 1.339(0.114)
+    cold 6 v 10     uniform  mismatches 971.0(10.9), unpaired 62.0(5.3), forced by the drift at least 27.0(2.7); per piece: drift squared 1.559(0.133), net side squared 1.130(0.171)
+  [criterion 8.1] on every cut piece of every ribbon |net side + 2 x drift / sqrt 5| is at most 1 (24 runs, largest 1.000000): PASS
+
+CRITERIA: 18 of 28 passed; failed: 2.3a, 2.4a, 2.1b, 2.3b, 2.4b, 4.1a, 4.1b, 4.3, 5.1b, 7.1

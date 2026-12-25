@@ -1,0 +1,5 @@
+Whole test suite on the final version, 25 December 2026, src and tests as in 9df7ac1; three parts side by side
+tests/m7 tests/m8: 57 passed in 22.32s
+tests/doors tests/m1 to m6 tests/model_choice: 416 passed, 2 skipped in 295.13s (0:04:55)
+tests/lab: 69 passed in 95.78s (0:01:35)
+The two skips: tests/doors/test_arguments.py line 97, 'compiled samplers only' (the case for the Python reference sampler).

@@ -1,0 +1,112 @@
+F  hot starts per condition
+   88 conditions, 3320 runs; conditions that use a hot start twice: none
+   hot energies distinct across the 40 w55 starts: 32 values; same start, same energy in every condition: True
+   seven checks true in 3320 of 3320 runs
+
+A  near zone (0-10), cold 6 and 4: front | uniform | quench | front/uniform (jackknife) | paired z
+   c6 v 0.003     8.93    4.14   10.46  2.15(0.24)  z +9.6
+   c6 v 0.01     10.93    7.85   15.79  1.39(0.09)  z +5.6
+   c6 v 0.03     15.34   11.17   28.93  1.37(0.06)  z +7.2
+   c6 v 0.1      27.47   23.93   59.30  1.15(0.03)  z +4.7
+   c6 v 0.3      49.99   47.06  105.63  1.06(0.02)  z +3.6
+   c6 v 1        98.23   96.41  180.64  1.02(0.01)  z +2.0
+   c6 v 3       167.24  166.23  256.03  1.01(0.01)  z +1.0
+   c6 v 10      258.11  257.88  325.33  1.00(0.01)  z +0.2
+   c4 v 0.003    10.80    4.87     nan  2.22(0.12)  z +22.7
+   c4 v 0.01     12.82    8.49     nan  1.51(0.08)  z +9.5
+   c4 v 0.03     17.68   12.78     nan  1.38(0.06)  z +8.4
+   c4 v 0.1      29.56   25.67     nan  1.15(0.03)  z +5.9
+   c4 v 0.3      52.06   50.23     nan  1.04(0.02)  z +2.2
+   c4 v 1       101.08   99.06     nan  1.02(0.01)  z +2.3
+   c4 v 3       171.87  170.70     nan  1.01(0.01)  z +1.0
+   c4 v 10      261.14  260.99     nan  1.00(0.00)  z +0.1
+
+B  control profile by distance y from the seed line (end.by_y = unit bins of y, both sides); density in window / whole free part
+   uniform c6 v 0.003  end     : window/free 0.869(0.027); y 7-20 over y 20-68: 2.00
+   uniform c6 v 0.003  held    : window/free 0.829(0.028); y 7-20 over y 20-68: 2.40
+   uniform c6 v 0.003  settled : window/free 0.842(0.027); y 7-20 over y 20-68: 2.28
+   uniform c6 v 0.01   end     : window/free 0.857(0.028); y 7-20 over y 20-68: 2.06
+   uniform c6 v 0.01   held    : window/free 0.853(0.025); y 7-20 over y 20-68: 2.03
+   uniform c6 v 0.01   settled : window/free 0.867(0.026); y 7-20 over y 20-68: 1.93
+   uniform c6 v 0.1    end     : window/free 0.906(0.021); y 7-20 over y 20-68: 1.62
+   uniform c6 v 0.1    held    : window/free 0.883(0.021); y 7-20 over y 20-68: 1.76
+   uniform c6 v 0.1    settled : window/free 0.884(0.023); y 7-20 over y 20-68: 1.79
+   uniform c6 v 1      end     : window/free 1.001(0.009); y 7-20 over y 20-68: 1.01
+   uniform c6 v 1      held    : window/free 0.852(0.023); y 7-20 over y 20-68: 2.00
+   uniform c6 v 1      settled : window/free 0.867(0.023); y 7-20 over y 20-68: 1.90
+   uniform c4 v 0.003  end     : window/free 0.979(0.020); y 7-20 over y 20-68: 1.19
+   uniform c4 v 0.003  held    : window/free 0.985(0.027); y 7-20 over y 20-68: 1.24
+   uniform c4 v 0.003  settled : window/free 0.890(0.030); y 7-20 over y 20-68: 1.83
+   uniform c4 v 0.01   end     : window/free 0.927(0.019); y 7-20 over y 20-68: 1.47
+   uniform c4 v 0.01   held    : window/free 0.914(0.024); y 7-20 over y 20-68: 1.62
+   uniform c4 v 0.01   settled : window/free 0.797(0.030); y 7-20 over y 20-68: 2.69
+   uniform c4 v 0.1    end     : window/free 0.899(0.018); y 7-20 over y 20-68: 1.64
+   uniform c4 v 0.1    held    : window/free 0.889(0.017); y 7-20 over y 20-68: 1.68
+   uniform c4 v 0.1    settled : window/free 0.869(0.021); y 7-20 over y 20-68: 1.85
+   uniform c4 v 1      end     : window/free 0.984(0.009); y 7-20 over y 20-68: 1.09
+   uniform c4 v 1      held    : window/free 0.877(0.022); y 7-20 over y 20-68: 1.83
+   uniform c4 v 1      settled : window/free 0.864(0.025); y 7-20 over y 20-68: 1.94
+
+C  head start of the control in the finished-cell comparison (4.2)
+   uniform c6 v 0.003 : free-part mismatches at 31.5/v   30.9, at 63.5/v   29.9: control would hold 1.04x as many at the mean cold time of a front place; held E front 43.2 uniform 31.4
+   uniform c6 v 0.01  : free-part mismatches at 31.5/v   55.7, at 63.5/v   53.8: control would hold 1.04x as many at the mean cold time of a front place; held E front 60.5 uniform 57.0
+   uniform c6 v 0.03  : free-part mismatches at 31.5/v   73.2, at 63.5/v   68.5: control would hold 1.07x as many at the mean cold time of a front place; held E front 75.0 uniform 70.3
+   uniform c6 v 0.1   : free-part mismatches at 31.5/v  105.3, at 63.5/v   88.6: control would hold 1.19x as many at the mean cold time of a front place; held E front 85.5 uniform 83.5
+   uniform c4 v 0.003 : free-part mismatches at 31.5/v   23.9, at 63.5/v   20.4: control would hold 1.18x as many at the mean cold time of a front place; held E front 26.3 uniform 22.8
+   uniform c4 v 0.01  : free-part mismatches at 31.5/v   48.4, at 63.5/v   35.9: control would hold 1.35x as many at the mean cold time of a front place; held E front 45.3 uniform 34.2
+   uniform c4 v 0.03  : free-part mismatches at 31.5/v   73.0, at 63.5/v   62.3: control would hold 1.17x as many at the mean cold time of a front place; held E front 70.0 uniform 60.5
+   uniform c4 v 0.1   : free-part mismatches at 31.5/v  107.9, at 63.5/v   88.2: control would hold 1.22x as many at the mean cold time of a front place; held E front 79.7 uniform 76.0
+
+D  charges in the region y <= 40: per run means; corr = sum(net x)/sqrt(sum net^2 sum x^2); slope = sum(net x)/sum x^2 (ideal -0.894)
+   c6 v 0.003  front  : mismatches  42.6, unpaired  21.2, pieces 103.9, forced  4.3, sum net^2  21.3, (2/sqrt5)^2 sum x^2  36.3, corr -0.63, slope -0.43, worst 1.0000
+   c6 v 0.003  uniform: mismatches  24.7, unpaired   6.7, pieces  95.0, forced  0.7, sum net^2   6.7, (2/sqrt5)^2 sum x^2  14.8, corr -0.44, slope -0.26, worst 1.0000
+   c6 v 0.01   front  : mismatches  48.1, unpaired  21.6, pieces  97.0, forced  3.5, sum net^2  22.8, (2/sqrt5)^2 sum x^2  31.4, corr -0.67, slope -0.51, worst 1.0000
+   c6 v 0.01   uniform: mismatches  43.0, unpaired  13.6, pieces  97.3, forced  1.8, sum net^2  13.6, (2/sqrt5)^2 sum x^2  25.6, corr -0.53, slope -0.34, worst 1.0000
+   c6 v 0.03   front  : mismatches  61.8, unpaired  26.2, pieces  95.0, forced  4.6, sum net^2  27.0, (2/sqrt5)^2 sum x^2  32.9, corr -0.66, slope -0.54, worst 1.0000
+   c6 v 0.03   uniform: mismatches  54.2, unpaired  18.5, pieces  95.9, forced  2.6, sum net^2  18.6, (2/sqrt5)^2 sum x^2  27.7, corr -0.61, slope -0.44, worst 1.0000
+   c6 v 0.1    front  : mismatches 100.5, unpaired  36.3, pieces  94.7, forced 10.6, sum net^2  41.8, (2/sqrt5)^2 sum x^2  52.9, corr -0.78, slope -0.62, worst 1.0000
+   c6 v 0.1    uniform: mismatches  80.5, unpaired  25.9, pieces  95.8, forced  4.8, sum net^2  27.3, (2/sqrt5)^2 sum x^2  34.5, corr -0.69, slope -0.55, worst 1.0000
+   c6 v 1      front  : mismatches 348.7, unpaired  51.4, pieces  91.8, forced 19.4, sum net^2  70.7, (2/sqrt5)^2 sum x^2  80.0, corr -0.87, slope -0.73, worst 1.0000
+   c6 v 1      uniform: mismatches 302.5, unpaired  42.3, pieces  92.8, forced 13.8, sum net^2  53.1, (2/sqrt5)^2 sum x^2  62.1, corr -0.84, slope -0.69, worst 1.0000
+
+E  criterion 3.1 again, reading the fronts only while a hot part is left
+   as committed (Y 30-68): rank correlation of front/uniform with Pe -0.72 (line: <= -0.8)
+     v 0.003 w 10  Pe 0.002: ratio 2.69(0.28)
+     v 0.01  w 10  Pe 0.007: ratio 1.53(0.09)
+     v 0.03  w 10  Pe 0.021: ratio 1.48(0.09)
+     v 0.1   w 10  Pe 0.069: ratio 1.15(0.05)
+     v 0.3   w 10  Pe 0.208: ratio 1.08(0.02)
+     v 0.01  w 3   Pe 0.002: ratio 2.82(0.15)
+     v 0.1   w 3   Pe 0.021: ratio 1.38(0.03)
+     v 0.01  w 30  Pe 0.021: ratio 1.32(0.15)
+     v 0.1   w 30  Pe 0.208: ratio 1.06(0.04)
+   Y 30 to 38 only: rank correlation of front/uniform with Pe -0.98 (line: <= -0.8)
+     v 0.003 w 10  Pe 0.002: ratio 2.46(0.26)
+     v 0.01  w 10  Pe 0.007: ratio 1.54(0.09)
+     v 0.03  w 10  Pe 0.021: ratio 1.45(0.07)
+     v 0.1   w 10  Pe 0.069: ratio 1.17(0.04)
+     v 0.3   w 10  Pe 0.208: ratio 1.07(0.02)
+     v 0.01  w 3   Pe 0.002: ratio 2.70(0.14)
+     v 0.1   w 3   Pe 0.021: ratio 1.35(0.02)
+     v 0.01  w 30  Pe 0.021: ratio 1.32(0.15)
+     v 0.1   w 30  Pe 0.208: ratio 1.06(0.04)
+   Y + w < 68.75: rank correlation of front/uniform with Pe -0.98 (line: <= -0.8)
+
+G  claim 4.2 again: finished cell front / uniform, paired z, and the advantage not excluded at 3 errors (1 - (r - 3e))
+   c6 v 0.003  settled ratio 1.36(0.20) z +2.2 not excluded 24%
+   c6 v 0.01   settled ratio 1.06(0.10) z +0.6 not excluded 23%
+   c6 v 0.03   settled ratio 1.06(0.07) z +1.0 not excluded 13%
+   c6 v 0.1    settled ratio 1.02(0.05) z +0.3 not excluded 14%
+   c6 v 0.3    settled ratio 1.01(0.03) z +0.3 not excluded 9%
+   c6 v 1      settled ratio 1.03(0.04) z +0.8 not excluded 9%
+   c6 v 3      settled ratio 0.98(0.04) z -0.6 not excluded 13%
+   c6 v 10     settled ratio 1.02(0.03) z +0.7 not excluded 6%
+   c4 v 0.003  settled ratio 1.73(0.21) z +3.9 not excluded 0%
+   c4 v 0.01   settled ratio 1.46(0.16) z +3.3 not excluded 3%
+   c4 v 0.03   settled ratio 1.26(0.09) z +3.5 not excluded 0%
+   c4 v 0.1    settled ratio 1.08(0.05) z +1.8 not excluded 6%
+   c4 v 0.3    settled ratio 1.08(0.05) z +1.6 not excluded 8%
+   c4 v 1      settled ratio 0.99(0.03) z -0.2 not excluded 10%
+   c4 v 3      settled ratio 1.01(0.03) z +0.5 not excluded 7%
+   c4 v 10     settled ratio 1.00(0.03) z +0.1 not excluded 9%
+   lowest z -0.9; advantage not excluded at three errors: 24% in all, 13% for v >= 0.3
