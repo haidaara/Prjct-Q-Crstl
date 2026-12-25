@@ -439,3 +439,39 @@ changes. The original text above stays as it was.
    thread (brain map notes 03 and 13) and support what M7 takes from them.
 4. **"Small pins slow most" holds also per free vertex:** about 3,470, 1,300, 490 sweeps for
    radius 3, 6, 10 against 393 clean, at beta 3.5. No explanation is offered.
+
+## 5. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by comparing Sections 1 and 2 and `scripts/m7` with the protocol commit 3921a46.
+**Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why, and what had been seen |
+|---|---|---|---|---|
+| 4.2 | the first line of the criterion: in the clean cell the zone has the bulk density | not asked; the zone with the pin is compared with the same zone of the clean cell | **yes**, the first form had failed | Changed after the dry run, before the protocol (Section 1, item 6): 0.967(8) at beta 2, from the normaliser. The production runs give 0.991(5) and 0.966(17) at beta 2 and 3, both within three errors of 1, and the long runs 0.9973(14) |
+| 2.4 and 2.5, the exact table they read | `exact_small.log`, one state name per shift class | the criteria are the same and pass on both tables; the right one is `exact_small_absolute_names.log` | no | Independent review F1, door fix 13. The first table had too few states with pinned tiles. The script still reads the first log |
+| All other lines | as committed in 3921a46 | the same | no | `exit_test.py`, `parts.py` and `common.py` have not changed since |
+
+**Unit tests.** "243 in all" had no log. The tests were run again on commit 9227268, the version of this record: 243 passed, none skipped, every
+test named in `logs/unit_tests.log`.
+
+### 5.1 How small a difference the "equal" lines could see
+
+Asked for by the same audit. No line, limit or verdict changes. The last column is the true difference that would have failed the line in four
+runs out of five; in brackets, in one run out of two. Script `scripts/visible_difference.py`, log `logs/visible_difference.log`. The 900 runs of 1.3 and
+6.1 were made again from their seeds and give the committed p values.
+
+| Line | Measured | Smallest visible difference |
+|---|---|---|
+| 1.1 M6's code repeats M6's counts | equal | one run |
+| 1.2 stuck share of the two samplers, 521 tiles | 41.0% against 38.5% | 28% or 55% against 41% (31% or 52%) |
+| 1.2 the same, 1,364 tiles | 54.0% against 52.0% | 40% or 67% against 54% (43% or 64%) |
+| 1.3 times to heal, 521 and 1,364 tiles | p = 0.062, 0.044 | times longer by 29% and 24% (22% and 17%) |
+| 1.4 healed share after cooling | 97.3% against 97.0% | 91% against 97% (93%); a better share could not be seen |
+| 3.2 clean row against part 1 | 98% against 97% | 87% against 97% (90%); a better share could not be seen |
+| 4.1 hot and ideal starts, energy at beta 2, seven layouts | at most 1.3% apart | 1.5 to 2.1% (1.1 to 1.6%) |
+| 4.1 the same at beta 3 | at most 2.6% apart | 4.2 to 6.6% (3.3 to 5.2%) |
+| 6.1 clean control against part 1 | p = 0.584 | times longer by 29% (22%) |
+
+So 1.2 and 1.3 show that M7's sampler agrees with M6's only to about a quarter. The sharper evidence that the two are the same process is
+elsewhere: the attempt-by-attempt form repeats M6's sampler draw for draw (Section 2.1, a unit test), and with 1,000 runs per sampler the mean
+times agree within 2(4)% on 521 and 0(2)% on 1,364 tiles (Section 3.8).

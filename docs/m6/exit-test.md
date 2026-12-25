@@ -440,3 +440,44 @@ Notes for whoever quotes these numbers:
   local slopes at lower temperature.
 * Shares of stuck and healed runs: the Wilson intervals hold the truth in 93 to 96% of the
   sets where they claim 95%.
+
+## 5. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by comparing Sections 1 and 2 and `scripts/m6` with the protocol commit 55b1ba2.
+**Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why, and what had been seen |
+|---|---|---|---|---|
+| 4.1 on 76, 521, 1,364 tiles | lower end of the interval at least 0.95 | at least 0.90 | **yes** | Changed after the dry run, before the protocol. The first dry log (in 55b1ba2) shows all four lines failing in the first form: with 40 and 20 runs even 40 of 40 gives only 0.912. **The production data pass the first form too: 0.990, 0.990, 0.978** |
+| 4.1 on 3,571 tiles | at least 0.90 | at least 0.85 | **yes** | As above. **Production: 0.963, passes the first form** |
+| 1.3 | trap listing wanted on more than one size | 76 tiles only; 199 and 521 reported | **yes** in scope | Changed before the protocol: on larger cells the plateaus are too large to list. 2 of 89 and 21 of 40 runs stay undecided there. The exact first wording is not in the history |
+| Heat-bath schedules (part 7, no line) | other lengths | the same lengths as with Metropolis | no | Before the protocol; first form not in the history |
+| All other lines | as committed in 55b1ba2 | the same | no | `exit_test.py` and `parts.py` have not changed since |
+
+Two corrections to Section 4. It says that the changes made before the protocol are described "in the commit message of `55b1ba2`"; that
+message does not mention them. And the dry-run log in `logs/` is the one made again on 22 December with the present limits (38 of 41); the
+first one, with the first limits (36 of 41), is in the history at 55b1ba2.
+
+**Unit tests.** "217 in all" had no log. The tests were run again on commit 1ec73c9, the version of this record: 217 passed, none skipped, every
+test named in `logs/unit_tests.log`.
+
+### 5.1 How small a difference the "equal" lines could see
+
+Asked for by the same audit. No line, limit or verdict changes. The last column is the true difference that would have failed the line in four
+runs out of five; in brackets, in one run out of two. Script `scripts/visible_difference.py`, log `logs/visible_difference.log`. The runs of 6.2
+and 8.2 were made again from their seeds (2,400 runs): the smallest p of 6.2 is again 0.148, and part 8 repeats the committed log digit for digit.
+
+| Line | Measured | Smallest visible difference |
+|---|---|---|
+| 1.1 all quenches on 29 tiles heal | 400 of 400 | a stuck share of 0.4% (0.2%) |
+| **1.2 stuck share on 76 tiles against M5's 3 of 20** | 12.0% against 15% | **a share of 42% (33%) or more in M5's runs; no smaller share, not even zero, could have failed it** |
+| 1.5 both end sets equally often, 76, 199, 521 tiles | p = 0.96, 0.73, 0.011 | a split of 61 to 39, 62 to 38, 63 to 37 (59 to 41, 59 to 41, 61 to 39) |
+| 2.1 three odd quantities, one decay time | 0.4 errors | below 30%, 23%, 31% at beta 3, 3.5, 4 (24%, 18%, 24%) |
+| 2.2 decay times against the References thread | 7%, 5%, 11% apart | 25%, 24%, 24% (20% each) |
+| 6.2 healing after damage and from a hot start | smallest p = 0.148 | times longer by 24 to 40%, by size (20 to 29%) |
+| 8.1 final width against W0 | -0.00003 | 0.00033 (0.00026), or 0.03% of what the hot start has above W0 |
+| 8.2 odd quantities average to zero | at most 2.7 errors | 0.22 to 0.26 for the torus quantities (0.18 to 0.21), where the ideal cell has 0.97 |
+
+So 1.2 is a check that nothing is badly wrong, not evidence that the two shares are equal; 2.1, 2.2, 6.2 and 8.2 show equality only to
+about a quarter. 1.1 and 8.1 are sharp. The one-sided lines (3.1, 4.2, 6.3, 7.1) ask for something else and are not in the table; Section 4 says
+what little power 4.2, 6.3 and 7.1 have.

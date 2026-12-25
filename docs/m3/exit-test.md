@@ -52,3 +52,14 @@ callable through the same interface" was met on 10 December and stays as recorde
 `logs/exit_test_with_old_energy.log` (20 of 20 lines). The exit test no longer runs that part, and `logs/exit_test.log`
 is the run without it: 19 of 19 lines, every other line equal digit for digit apart from running times. To repeat the
 old line, use commit 181eaa0.
+
+## Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by going through the history of `scripts/m3` and `tests/m3`. **Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| 10, the old energy through the same interface | reproduces 705.18727857 to 1e-6 | not run; one unit test removed with it | **yes**, one line fewer (19, was 20) | Old engine removed (amendment above). First log kept: `logs/exit_test_with_old_energy.log` |
+| 11, zero-energy states | the number of tiles moved | also the flips that lead there, for the window test | no | Addition of 10 December (4abaa19); no limit changed |
+
+No other limit, count or seed of this exit test has changed since its first commit (dce58cd).

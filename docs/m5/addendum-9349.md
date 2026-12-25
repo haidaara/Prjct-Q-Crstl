@@ -131,3 +131,22 @@ beta = 3.5 on cells up to 9,349 tiles, at a rate that agrees with Fig. 22 of Tan
 including its rise between beta = 2.5 and 3. There is no new result beyond their figure: the
 apparent levelling is withdrawn. Whether the product levels off between 3 and 3.5 (1.130(9)
 against 1.150(17) from the three largest cells) is not decided.
+
+## 3. How small a difference the "equal" lines could see (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026. No line, limit or verdict changes. A line that says "these agree" fails only when
+the difference is above its limit; the table gives the true difference that would have failed it in four runs out of five (in
+brackets: in one run out of two). Script `scripts/visible_difference.py`, log `logs/visible_difference.log`.
+
+| Line | beta 2.5 | beta 3 | beta 3.5 |
+|---|---:|---:|---:|
+| ideal and random starts, energy | 0.4% (0.4%) | 0.8% (0.6%) | 1.1% (0.9%) |
+| ideal and random starts, width above W0 | 2.7% (2.2%) | 2.1% (1.7%) | 1.9% (1.6%) |
+| six-cell against five-cell slope | 5% (4%) | 5% (5%), failed | 8% (7%), failed |
+| local slope against Fig. 22 | 26% (18%) | **78% (55%)** | **104% (73%)** |
+
+The first two rows use errors that the log gives to one or two digits. **The numbers of the third row are lower bounds:** they use the formal errors of
+the slopes, and the five-cell fits behind them are rejected by chi-square (178, 119 and 17 on 3), so the true errors are larger. **The comparison with Fig. 22 at beta 3 and 3.5 could hardly fail:** the
+published error bars are 0.30 and 0.40 on 1.10. The sentence of Section 2 that the width grows "at a rate that agrees with Fig. 22 of
+Tang and Jarić" is to be read as consistent with their figure at these two temperatures, not as a confirmation of its values. Only beta 2.5
+is a real comparison, to about a quarter.

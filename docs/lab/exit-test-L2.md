@@ -112,3 +112,17 @@ format and new event kinds before L3), A12 (one arrow per edge by default), and 
 Checks after these changes: check-l2 79/79, check-lab 85/85. After merging L1 1f78744 (its own
 review fixes, paint checks, sweeps on the energy axis, 0.15 s prefetch): check-l2 79/79,
 check-lab 105/105, pytest tests/lab 33.
+
+## Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks. Found by comparing `check-l2.cjs` and `tests/lab/test_panels.py` with their first versions.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| After Pause the screen, the engine and the panels are at the same move | compared as soon as the panels show the move on screen (61ae759) | the check first waits until the pause has finished (31249b0) | **yes, slightly** | The engine's last batch can still be on its way. A page that shows an old panel for a moment after Pause passes now |
+| The same line, speed chosen | the last entry of the list, 3,000 picks/s | 3,000 by name | no | L3 added faster movie speeds after it |
+| Format of a saved run | `qlab-run/2` | `qlab-run/3` | no | L3 changed the format |
+| Pause and 1366x768 lines | not there | added | no, stricter | Claude lab review A1 to A3 |
+| All other lines | as first committed | the same | no | |
+
+The L2 check does not use L1's painted-pixel check, so the change described in the L1 record does not touch it.

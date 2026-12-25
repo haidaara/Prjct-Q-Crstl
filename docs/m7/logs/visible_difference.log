@@ -1,0 +1,89 @@
+M7. Log read: docs/m7/logs/exit_test.log
+Beside each "equal" line of the first run: the smallest visible difference. "half": a true
+difference of this size fails the line in one run out of two; "80%": in four runs out of five.
+
+  1.1 (three lines) compares counts of the same runs, seed by seed: one run that ends otherwise fails it.
+
+  [PASS] 1.2 521 tiles: stuck share of the two samplers
+        measured: 164/400 against 154/400
+        smallest visible difference: 80%: 41.0% against 28.1% or 54.6%; half: 41.0% against 30.8% or 51.6%
+
+  [PASS] 1.3 521 tiles: times to heal of the two samplers
+        measured: rank test p = 0.062 (runs made again from their seeds, as in the log)
+        smallest visible difference: 80%: all times longer by the factor 1.29; half: all times longer by the factor 1.22
+
+  [PASS] 1.2 1364 tiles: stuck share of the two samplers
+        measured: 216/400 against 208/400
+        smallest visible difference: 80%: 54.0% against 40.4% or 67.2%; half: 54.0% against 43.4% or 64.4%
+
+  [PASS] 1.3 1364 tiles: times to heal of the two samplers
+        measured: rank test p = 0.044 (runs made again from their seeds, as in the log)
+        smallest visible difference: 80%: all times longer by the factor 1.24; half: all times longer by the factor 1.17
+
+  [PASS] 1.4 healed share after cooling of the two samplers
+        measured: 389/400 against 388/400
+        smallest visible difference: 80%: 97.2% against 91.0% or none; half: 97.2% against 92.6% or 99.8%
+
+  [PASS] 3.2 clean row of the table against part 1 (other seeds)
+        measured: 388/400 against 98/100
+        smallest visible difference: 80%: 97.0% against 87.1% or none; half: 97.0% against 90.1% or none
+
+  [PASS] 4.1 clean, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 66.89(0.27) against 66.55(0.20)
+        smallest visible difference: 80%: 1.29 (1.9%); half: 1.00 (1.5%)
+
+  [PASS] 4.1 clean, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 15.16(0.16) against 14.91(0.12)
+        smallest visible difference: 80%: 0.76 (5.1%); half: 0.59 (4.0%)
+
+  [PASS] 4.1 pore_s, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 64.84(0.19) against 64.99(0.30)
+        smallest visible difference: 80%: 1.37 (2.1%); half: 1.07 (1.6%)
+
+  [PASS] 4.1 pore_s, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 15.34(0.17) against 15.28(0.17)
+        smallest visible difference: 80%: 0.90 (5.9%); half: 0.71 (4.6%)
+
+  [PASS] 4.1 pore_m, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 58.67(0.16) against 58.64(0.18)
+        smallest visible difference: 80%: 0.94 (1.6%); half: 0.73 (1.2%)
+
+  [PASS] 4.1 pore_m, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 14.24(0.14) against 14.08(0.12)
+        smallest visible difference: 80%: 0.70 (5.0%); half: 0.55 (3.9%)
+
+  [PASS] 4.1 pore_l, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 46.36(0.14) against 45.95(0.18)
+        smallest visible difference: 80%: 0.87 (1.9%); half: 0.68 (1.5%)
+
+  [PASS] 4.1 pore_l, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 11.57(0.12) against 11.28(0.09)
+        smallest visible difference: 80%: 0.57 (5.0%); half: 0.44 (3.9%)
+
+  [PASS] 4.1 pin_m, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 57.65(0.26) against 57.78(0.15)
+        smallest visible difference: 80%: 1.17 (2.0%); half: 0.91 (1.6%)
+
+  [PASS] 4.1 pin_m, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 12.83(0.15) against 12.66(0.15)
+        smallest visible difference: 80%: 0.84 (6.6%); half: 0.65 (5.2%)
+
+  [PASS] 4.1 patch, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 72.73(0.16) against 72.85(0.23)
+        smallest visible difference: 80%: 1.07 (1.5%); half: 0.83 (1.1%)
+
+  [PASS] 4.1 patch, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 18.98(0.16) against 18.92(0.13)
+        smallest visible difference: 80%: 0.80 (4.2%); half: 0.62 (3.3%)
+
+  [PASS] 4.1 patch_pore, beta 2.0: hot and ideal starts give the same mean energy
+        measured: 64.20(0.21) against 63.41(0.16)
+        smallest visible difference: 80%: 1.03 (1.6%); half: 0.80 (1.3%)
+
+  [PASS] 4.1 patch_pore, beta 3.0: hot and ideal starts give the same mean energy
+        measured: 17.20(0.12) against 17.27(0.15)
+        smallest visible difference: 80%: 0.75 (4.4%); half: 0.59 (3.4%)
+
+  [PASS] 6.1 clean control: time to energy 2 against part 1
+        measured: rank test p = 0.584 (runs made again from their seeds, as in the log)
+        smallest visible difference: 80%: all times longer by the factor 1.29; half: all times longer by the factor 1.22

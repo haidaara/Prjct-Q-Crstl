@@ -122,3 +122,15 @@ zone if it is a correct zone of that brush up to such ties, and compares widths 
 within 1e-9. Tilings, energies, counts and hashes are still compared exactly. A NEW disc brushed
 with the same settings on the two systems can still differ in which of the tied vertices it
 takes; the record says which.
+
+## 9. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks. Found by comparing `check-l4.cjs` and `tests/lab/test_l4.py` with their first versions (0542adb, 2f347ab).
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| Replay of a record: widths and positions | equal digit by digit | equal within 1e-9; a brushed disc may differ in vertices at equal distance from its centre | **yes** | Section 8: the last digit of the cosines differs between Linux and Windows. Tilings, energies, counts and hashes are still exact |
+| Same healing time as the script | the whole record of the passage equal | its three numbers (from, at, moves) equal | no | The record gained a fourth field that the script does not have, the energy before the damage |
+| Text on the screen after healing | "healed in ... sweeps" | "E = 2 reached ... sweeps after the damage (E was 2 before the damage: a repair)" | no, stricter | Independent review: the first text did not say what had healed |
+| Two-finger zoom | fingers at the vertex's first place on screen | place looked up again after the button click | no | The click can scroll the page |
+| All other lines | as first committed | the same | no | |

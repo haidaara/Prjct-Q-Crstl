@@ -1,6 +1,7 @@
 # M2 exit test (10 December 2026)
 
-Record: `docs/m2/logs/exit_test.log` (`scripts/m2/exit_test.py`), `unit_tests.log` (43 tests),
+Record: `docs/m2/logs/exit_test.log` (`scripts/m2/exit_test.py`), `unit_tests.log` (43 tests at this
+first record, 47 since the fixes of the same day: corrected 25 December, see Section 7),
 `infinite_temperature_width.log`, `spectrum_methods.log`, `derive_c_cluster.log`.
 
 The plan's exit test, line by line.
@@ -209,3 +210,54 @@ Two error bars do.
 11. K of one wave is the mean of four chains, so its error has three degrees of freedom: a
     68.27% interval is 1.20 quoted errors wide on each side and a 95.45% interval 3.31, not
     1 and 2. Measured coverage of one quoted error: 0.620.
+
+## 7. The lines, judged by the script (25 December 2026)
+
+An audit of past checks found that `scripts/m2/exit_test.py` printed numbers and could not fail: the verdict above was read
+off by hand. It also found "43 tests" in the first lines of this record, where the committed log says 47. The count was 43 at the
+first record (9dae115), 46 after the first corrections (841d49d) and 47 in the log since b81e767.
+
+The script now judges 64 lines and returns 1 when one fails. Log: `logs/exit_test_judged.log`. Its numbers equal those of
+the first run, `logs/exit_test.log`, line for line apart from one running time. `tests/m2/test_exit_lines.py` shows that the
+lines fail on a flipped or scrambled tiling, on a wrong cell, on a wrong listing and on changed records.
+
+**Result: 63 of 64 lines pass, one fails.**
+
+* **Failed: 5.2 on 76 tiles.** K from the two longest waves (vertex sum) is 0.695, outside the published 0.740 +- 0.032 (0.708 to
+  0.772). Section 4 says that the longest Fourier modes "land inside the published error bar"; that holds for the four larger cells
+  only. The cause was found on 10 December (Corrections, item 8): the vertex sum reads low above |q| = 0.5, and the longest wave of this
+  cell has |q| = 0.82. The Independent review's value with the interpolated surface is 0.744. The line stays failed.
+* The halves of the 3,571-tile run differ by +0.0213(0.0159), 1.3 errors, when the error is taken from the four differences,
+  chain by chain. Section 4 says "about three standard errors" and the note of 10 December "about four times that error"; both
+  used the error of the mean of the whole run. The line passes, but with four chains it would have seen only a difference
+  of about 0.06, so it does not show that the run was stationary. The remark that M5 runs this cell longer stands.
+
+**Where the limits come from.** The plan gave no numbers, so limits had to be chosen now, with the results known. To keep
+that choice small they are taken from places that are older than the first run of the script or independent of it:
+
+| Lines | Limit | Source |
+| --- | --- | --- |
+| 1.1, 1.2, 1.7, 2.1, 2.2, 2.4, 2.5, 3.1h to 3.4h | exact: 0 violations, 4 values, 0 outside, 2 violations, ratio at most 1 | the plan's words |
+| 1.4 to 1.6, 1.9 to 1.12, 2.3 | the tolerances of the unit tests | `tests/m2/test_measures.py`, committed (40c9e38) before the first log (d843c68). That test covers 76 and 521 tiles; 2.3 judges 76 tiles and more |
+| 1.3 | 0.01, as for the star frequencies | **chosen now**, by analogy; largest difference 0.0044 |
+| 3.1a to 3.4f | the limits of `test_scrambled_cell_is_worse_on_every_measure` | same commit; written there for the 521-tile cell, used here for four states |
+| 3.1g to 3.4g | 0.32 +- 0.03 | Henley's value, quoted in Section 3 |
+| 4.1 | the ten counts of the pilot's own listing | `docs/model-choice/logs/small_cells.json` |
+| 4.2, 4.3 | 24 tilings; each level against the one below | **chosen now**: the statements of Section 2, which were themselves read off the first run. These two lines show that the result repeats, not that it was predicted |
+| 5.1, 5.2, 5.4 | 0.740 +- 0.032 | Tang and Jaric, Table I |
+| 5.3 | three errors | **chosen now**, the level used in M7 and M9 |
+
+**Not judged.** W2 of a generated cell against the value of its strained windows (table of Section 2): no limit was ever set and
+none is made up here. With 0.01, the limit of 1.6, the cells of 11, 29 and 76 tiles would miss (by 0.108, 0.020 and 0.013).
+The peak heights of the cells of 11 and 29 tiles against the window transform: line 2.3 leaves them out. With the limit of 76 tiles, 0.03, the
+11-tile cell would miss (0.627 against 0.574, by 0.053) and the 29-tile cell would pass (by 0.012).
+The hand example (Section 5) and the shift rule (Section 6) are unit tests.
+
+### Every line that differs from its first form
+
+| Line | First form | Present form | Looser? | Why |
+| --- | --- | --- | --- | --- |
+| All lines of the script | numbers printed, verdict read by hand | 64 judged lines, exit code | no, stricter | Audit of 25 December |
+| C clusters on 11 tiles (Section 2) | ratio 0.38 counted | a cluster needs 13 different tiles; ratio 0 | no, stricter | Review F1, 10 December |
+| Unit test of the local strain on a whole cell | a disc of radius 1,000 round the cell gives strain 0 | the average over all tiles equals the cell's strain to 1e-12, and a disc wider than half the cell is refused | no | Review F2: a disc uses one image per tile, so the old call was wrong |
+| Error of K from the slope (Section 4) | 0.766 +- 0.004 | 0.766 +- 0.008 | not a limit | Gate G25. The wider error enters no line: 5.1 asks for the value itself to be inside the published bar |

@@ -1,0 +1,59 @@
+M6. Log read: docs/m6/logs/exit_test.log
+Beside each "equal" line of the first run: the smallest visible difference. "half": a true
+difference of this size fails the line in one run out of two; "80%": in four runs out of five.
+
+  [PASS] 1.1 every quench on 29 tiles heals, as the listing says
+        measured: 400 of 400
+        smallest visible difference: 80%: a stuck share of 0.4%; half: a stuck share of 0.17%
+
+  [PASS] 1.2 the stuck share on 76 tiles agrees with M5's 3 of 20
+        measured: share here 0.120, p = 0.73
+        smallest visible difference: 80%: a true share of 41.9% or more in M5's runs; below: none; half: a true share of 32.8% or more in M5's runs; below: none
+        With 20 runs the line fails only from 7 stuck runs on. No smaller share, not even zero, could have failed it.
+
+  [PASS] 1.5 76 tiles: healed quenches end in the two sets equally often
+        measured: A 177, B 175, neither 0, p = 0.958
+        smallest visible difference: 80%: a split of 61.2% to 38.9%; half: a split of 59.0% to 41.0%
+
+  [PASS] 1.5 199 tiles: healed quenches end in the two sets equally often
+        measured: A 152, B 159, neither 0, p = 0.734
+        smallest visible difference: 80%: a split of 61.7% to 38.4%; half: a split of 59.4% to 40.6%
+
+  [PASS] 1.5 521 tiles: healed quenches end in the two sets equally often
+        measured: A 98, B 138, neither 0, p = 0.011
+        smallest visible difference: 80%: a split of 63.4% to 36.5%; half: a split of 60.8% to 39.2%
+
+  [PASS] 2.1 the set indicator and the two torus quantities give the same decay time
+        measured: largest difference 0.4 errors
+        smallest visible difference: 80%: beta 3.0: 31 (30%); beta 3.5: 58 (23%); beta 4.0: 207 (31%); half: beta 3.0: 24 sweeps (24%); beta 3.5: 45 sweeps (18%); beta 4.0: 162 sweeps (24%)
+        For the pair with the largest error. The three share their runs, so they scatter less against each other than assumed here; the true 80% value lies between the two columns.
+
+  [PASS] 2.2 the decay times agree with the References thread's
+        measured: beta 3.0: 102(6) vs 95; beta 3.5: 254(10) vs 241; beta 4.0: 663(35) vs 744
+        smallest visible difference: 80%: beta 3.0: 24 (25%); beta 3.5: 57 (24%); beta 4.0: 179 (24%); half: beta 3.0: 19 sweeps (20%); beta 3.5: 48 sweeps (20%); beta 4.0: 149 sweeps (20%)
+        The error of the References thread's own numbers is not known here and is left out.
+
+  [PASS] 6.2 healing after full damage takes as long as healing from a hot start (rank test on each size)
+        measured: smallest p = 0.148
+        smallest visible difference: 80%: all times longer by the factor 76: 1.32, 199: 1.29, 521: 1.32, 1364: 1.24, 3571: 1.40; half: all times longer by the factor 76: 1.24, 199: 1.22, 521: 1.27, 1364: 1.20, 3571: 1.29 (tiles: factor)
+        Runs made again from their seeds: smallest p = 0.148, as in the log.
+
+  [PASS] 8.1 'hold': the final width of healed runs is the zero-temperature average
+        measured: healed runs (199 of 200): final width 0.83528(0.00003) against the zero-temperature average 0.83531(0.00008) of M5, -0.4 errors
+        smallest visible difference: 80%: 0.00033 (0.033%); half: 0.00026 (0.026%)
+        In brackets: share of the width a hot start has above the zero-temperature value, 1.02.
+
+  [PASS] 8.2 'quench': the odd quantities average to zero at every reading
+        measured: largest 2.4
+        smallest visible difference: 80%: odd (1,0) 0.22 to 0.25; odd (0,1) 0.22 to 0.25; index - 2.5 0.0016 to 0.0083; half: odd (1,0) 0.18 to 0.21; odd (0,1) 0.18 to 0.21; index - 2.5 0.0013 to 0.0069
+        A mean that differs from zero at one reading (smallest to largest over its 31 readings). For comparison: the ideal cell has odd (1,0) = +0.97. Runs made again: largest 2.4, as in the log.
+
+  [PASS] 8.2 'hold': the odd quantities average to zero at every reading
+        measured: largest 2.7
+        smallest visible difference: 80%: odd (1,0) 0.23 to 0.26; odd (0,1) 0.23 to 0.25; index - 2.5 0.0018 to 0.0075; half: odd (1,0) 0.19 to 0.21; odd (0,1) 0.19 to 0.21; index - 2.5 0.0015 to 0.0062
+        A mean that differs from zero at one reading (smallest to largest over its 31 readings). For comparison: the ideal cell has odd (1,0) = +0.97. Runs made again: largest 2.7, as in the log.
+
+  [PASS] 8.2 'cool': the odd quantities average to zero at every reading
+        measured: largest 2.7
+        smallest visible difference: 80%: odd (1,0) 0.23 to 0.25; odd (0,1) 0.23 to 0.25; index - 2.5 0.0019 to 0.009; half: odd (1,0) 0.19 to 0.21; odd (0,1) 0.19 to 0.21; index - 2.5 0.0015 to 0.0075
+        A mean that differs from zero at one reading (smallest to largest over its 31 readings). For comparison: the ideal cell has odd (1,0) = +0.97. Runs made again: largest 2.7, as in the log.
