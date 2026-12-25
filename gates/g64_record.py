@@ -5,7 +5,9 @@ What a run stores: ``classes`` {M, Z, F: [pieces, mismatches a flip can change, 
 at zero temperature), ``points`` (mismatches near the obstacle, away from the seed line and along the front, from its centre), ``cold`` (classes and net number
 gone alone through doors at 0 .. 5,000 sweeps at zero temperature), ``walk`` (walk model: gone through doors, in pairs, at 0.3 .. 10,000).
 Every mean is over runs; every error a jackknife over hot starts (all runs of one hot start left out together, in all conditions that share it); conditions
-with hot starts of their own (fitting walls): errors added in squares.
+with hot starts of their own (fitting walls): errors added in squares. Two errors were traced on the dry store (25 December, 16:25 UTC): in 2.5 M9's program
+leaves out the k-th hot starts of both conditions together although they are different starts, and in 4.2 it adds squares although the speeds share their starts. With M9's
+two recipes this program gives its errors to all digits; both are printed, and the verdict of the line with both.
 
 Readings of the text where it leaves a choice:
   forced per edge length  (sum of least over the classes - 4) / perimeter; "the mean" = mean of the six forms' values.
@@ -143,6 +145,10 @@ def own(store):
     for kind in ("pore", "pin"):
         a = s(lambda m: m(f"{kind}_fit", settled), f"{kind}_fit")
         out["2.5"][kind] = (a[0] - ghost[0], math.hypot(a[1], ghost[1]))
+        fit, free = s.runs[f"{kind}_fit"], s.runs["ghost"]             # M9's recipe: the k-th hot starts of the two conditions left out together
+        gone = np.array([s.value(lambda m: m(f"{kind}_fit", settled), h) - s.value(lambda m: m("ghost", settled), i)
+                         for h, i in zip(sorted(fit, key=str), sorted(free, key=str), strict=True)])
+        out.setdefault("2.5 M9's recipe", {})[kind] = (a[0] - ghost[0], math.sqrt((len(gone) - 1) / len(gone) * ((gone - gone.mean()) ** 2).sum()))
     out["2.6"] = {"class M, pore - ghost": s(lambda m: m("pore", excess("M")) - m("ghost", excess("M")), "pore")}
 
     out["3.1"] = {f: s(lambda m: m(f, last(unpaired)) / m(f, last(least)) - 1, f) for f in FRONTS}
@@ -168,6 +174,7 @@ def own(store):
         return of
     out["4.1"] = {v: s(share(v), f"doors_r6_{v}") for v in SPEEDS}
     out["4.2"] = {f"{b} - {a}": s(lambda m: share(b)(m) - share(a)(m), "doors_r6_quench") for a, b in zip(SPEEDS, SPEEDS[1:])}
+    out["4.2 M9's recipe"] = {k: (out["4.2"][k][0], math.hypot(out["4.1"][a][1], out["4.1"][b][1])) for k, a, b in zip(out["4.2"], SPEEDS, SPEEDS[1:])}
     out["4.3"] = {f"{v}, {'both' if len(rr) > 1 else rr[0]}": s(model(v, rr), f"doors_r6_{v}") for v in SPEEDS for rr in ((6,), (10,), (6, 10))}
 
     def left(kind, t):
@@ -323,6 +330,9 @@ def close(folder, prefix=""):
         g.line("C 3.2, 4.1, 5.1 against M9's numbers", all(good(k) for k in ("3.2", "4.1", "5.1")), "largest relative differences; " + "; ".join(say(k) for k in ("3.2", "4.1", "5.1")))
         for k in c:
             print("  beside", say(k), "" if good(k) else "   DIFFERENT")
+        for k in ("2.5", "4.2"):
+            again = compare({k: n[f"{k} M9's recipe"]}, json.loads(theirs.read_text()), verdicts(n | {k: n[f"{k} M9's recipe"]}))[k]
+            print(f"  beside {k} with M9's recipe for the error: values {again[0]:.1e}, errors {again[1]:.1e}, verdicts {'pass' if again[2] else 'fail'} and {'pass' if again[3] else 'fail'}")
     made = OUT / "remake.json"
     if made.exists():
         d = json.loads(made.read_text())
