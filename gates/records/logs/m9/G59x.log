@@ -1,0 +1,41 @@
+sha256 of the list ded96d2270a304dc6526f3f1528df624227522c4eca66b17a93641997beb3f85
+  files that import scripts/m9/common.py at e333931: ['scripts/m9/exit_test.py', 'scripts/m9/production.py', 'tests/m9/test_runs.py']
+  x1: 1 failed, 11 passed in 182.10s (0:03:02) (184 s)
+  clean: 12 passed in 188.83s (0:03:08) (191 s)
+  x2: 2 failed, 10 passed in 189.97s (0:03:09) (192 s)
+  x3: 1 failed, 11 passed in 173.18s (0:02:53) (175 s)
+  x5: 2 failed, 10 passed in 168.96s (0:02:48) (171 s)
+  x4: 1 failed, 11 passed in 172.36s (0:02:52) (174 s)
+  x6: 73 passed in 422.12s (0:07:02) (424 s)
+  x7: 73 passed in 419.30s (0:06:59) (421 s)
+  x8: 73 passed in 419.64s (0:06:59) (422 s)
+  x11: 73 passed in 432.32s (0:07:12) (434 s)
+  x10: 73 passed in 440.04s (0:07:20) (442 s)
+  x9: 73 passed in 448.56s (0:07:28) (451 s)
+  x12: 2 failed, 10 passed in 121.77s (0:02:01) (123 s)
+  x14: 73 passed in 311.93s (0:05:11) (313 s)
+  x13: 73 passed in 319.51s (0:05:19) (320 s)
+[pass] the copy without a fault passes tests/m9/test_runs.py: 12 passed in 188.83s (0:03:08)
+[pass] x1 caught: doors_sum: what went out alone is not compared with the doors: 1 failed, 11 passed in 182.10s (0:03:02); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] x2 caught: judge: of two pairs of counts only the first is compared: 2 failed, 10 passed in 189.97s (0:03:09); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_check_can_fail
+[pass] x3 caught: floor: pieces between two walls of a pore are left out: 1 failed, 11 passed in 173.18s (0:02:53); test_runs.py::test_every_violation_is_counted
+[pass] x4 caught: pieces, turnstile: a piece that was not there at first is compared with itself: 1 failed, 11 passed in 172.36s (0:02:52); test_runs.py::test_every_violation_is_counted
+[pass] x5 caught: pieces, turnstile, floor: only pieces with a door are tested: 2 failed, 10 passed in 168.96s (0:02:48); test_runs.py::test_every_check_can_fail, test_runs.py::test_every_violation_is_counted
+[FAIL] x6 caught: still: no vertex counts as lying on the rim of a pore: 73 passed in 422.12s (0:07:02); ; all of tests/m9 was run
+  finding S2: x6 (still: no vertex counts as lying on the rim of a pore) survives tests/m9 of e333931
+[FAIL] x7 caught: walls alone: the energy is compared with itself: 73 passed in 419.30s (0:06:59); ; all of tests/m9 was run
+  finding S2: x7 (walls alone: the energy is compared with itself) survives tests/m9 of e333931
+[FAIL] x8 caught: a run: the end is compared with a layout read at the end: 73 passed in 419.64s (0:06:59); ; all of tests/m9 was run
+  finding S2: x8 (a run: the end is compared with a layout read at the end) survives tests/m9 of e333931
+[FAIL] x9 caught: a long anneal: the end is compared with a layout read at the end: 73 passed in 448.56s (0:07:28); ; all of tests/m9 was run
+  finding S2: x9 (a long anneal: the end is compared with a layout read at the end) survives tests/m9 of e333931
+[FAIL] x10 caught: a run: the checks are written as passed whatever the numbers say: 73 passed in 440.04s (0:07:20); ; all of tests/m9 was run
+  finding S2: x10 (a run: the checks are written as passed whatever the numbers say) survives tests/m9 of e333931
+[FAIL] x11 caught: walls alone: the check is written as passed whatever the numbers say: 73 passed in 432.32s (0:07:12); ; all of tests/m9 was run
+  finding S2: x11 (walls alone: the check is written as passed whatever the numbers say) survives tests/m9 of e333931
+[pass] x12 caught: doors_free: a passage at an end that is no door is dropped before it is counted: 2 failed, 10 passed in 121.77s (0:02:01); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_violation_is_counted
+[FAIL] x13 caught: pieces, at the place of v1: a piece whose doors have changed is not counted: 73 passed in 319.51s (0:05:19); ; all of tests/m9 was run
+  finding S2: x13 (pieces, at the place of v1: a piece whose doors have changed is not counted) survives tests/m9 of e333931
+[FAIL] x14 caught: pieces, at the place of v1: a piece with another number of tiles is not counted: 73 passed in 311.93s (0:05:11); ; all of tests/m9 was run
+  finding S2: x14 (pieces, at the place of v1: a piece with another number of tiles is not counted) survives tests/m9 of e333931
+G59x FAILED: 7 of 15 lines, 8 findings, 1980.4 s
