@@ -1,0 +1,33 @@
+{
+ "gate": "G01",
+ "title": "One frozen tree: merges, conflicts, tags, unit tests (record made on 25 December 2026)",
+ "commit": "0a6c800345af43721e2cf60fd11ed75558136426",
+ "passed": false,
+ "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the merges of the frozen tree, made again",
+   "passed": true,
+   "detail": "5 of 6 merges give the recorded tree without a conflict; heads merged: M5 (pull request 10): 69e3b7e (2026-12-11T11:44:41+00:00); model choice pilot (pull request 4): fd04e59 (2026-12-10T23:24:11+00:00); lab L2 with L1 in its history (pull requests 7 and 6): 31249b0 (2026-12-10T19:27:34+00:00); M0 (pull request 2): 9f42949 (2026-12-10T11:03:23+00:00); M2 (pull request 5): f70bb20 (2026-12-10T23:24:28+00:00); final M7 head, merged by the runner: 9227268 (2026-12-11T17:05:15+00:00)"
+  },
+  {
+   "name": "every conflict listed",
+   "passed": false,
+   "detail": "no list was written on 11 December. Listed now from the replay: 9a5ffbf (final M7 head, merged by the runner): CONFLICT (modify/delete): scripts/m7/__pycache__/rings.cpython-313.pyc deleted in 92272680160de4c03f0225dc4600653a97c4688b and modified in 0a196eb095bdac8da1af6a73475089d0c33d75f6.  Version 0a196eb095bdac8da1af6a73475089d0c33d75f6 of scripts/m7/__pycache__/rings.cpython-313.pyc left in tree.. The one conflict is a compiled Python file that was tracked by mistake; the merge commit removed it"
+  },
+  {
+   "name": "every pull request head tagged",
+   "passed": false,
+   "detail": "not done: the repository's tags are ['m0-december-baseline', 'm0-february-main']; the heads are named by their hashes in the line above"
+  },
+  {
+   "name": "all unit tests on 2d07e35 without a failure",
+   "passed": true,
+   "detail": "run on 25 December 2026 in a checkout of 2d07e35: 289 passed in 229.03s (0:03:49). No log of a run on this tree was kept on 11 December; the first kept run is G02 on ad5b9f7 (289 passed, gates/records/first-runs/G02_ad5b9f7.json)"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.9
+}

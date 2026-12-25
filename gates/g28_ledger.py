@@ -18,6 +18,8 @@ function gained the argument slow_time. No value in the code is touched; the fir
 
 Amendment, 25 December 2026: the February engine was removed from main. Two rows named its files: the
 tolerance of json_io now names its own reason, and the February energy is read from the M0 record.
+Amendment 2, 25 December 2026 (audit of past checks, fix 7): the tolerance row is checked by this script again
+(`legacy_tolerance`): between 25 December and this amendment it only pointed to a unit test.
 """
 import json
 import math
@@ -75,6 +77,29 @@ def same_vectors(have, mult):
     want = vectors(mult)
     d = max(abs(a - b) for x, y in zip(have, want) for a, b in zip(x, y))
     return d < 2e-15, f"cos 72 = (tau - 1)/2, cos 144 = -tau/2 and powers: largest difference {d:.1e}"
+
+
+def legacy_tolerance():
+    """The row of the tolerance for the February files, checked here and not only by a unit test (asked for by the
+    audit of 25 December 2026: since the old engine left main the row had no check of its own). The stored corners
+    carry six decimals. Compared: every stored corner with the exact one, projected from the tile's lattice point
+    without rounding. The worst distance must be below the tolerance, and above a hundredth of it, or the tolerance
+    would say nothing about these files. (The unit test test_legacy_round_trip compares the stored corners with
+    corners rounded again, which agree to 1e-14: that line of the test cannot see the tolerance.)"""
+    from src.lattice import json_io
+    from src.lattice.state import project, step
+    data = json.loads((ROOT / "data/sample_example/processed/penrose_tiling_energy_initialized.json").read_text(encoding="utf-8"))
+    state = json_io.from_legacy(data)
+    worst, decimals = 0.0, 0
+    for serial, old in enumerate(data["tiles"]):
+        base, i, j = state.face(serial)
+        upper = step(step(base, i, 1), j, 1)
+        exact = np.array([project(upper), project(step(upper, j, -1)), project(base), project(step(upper, i, -1))])
+        stored = np.array(old["vertices"])
+        worst = max(worst, float(np.linalg.norm(stored[:, None] - exact[None], axis=2).min(axis=1).max()))
+        decimals = max(decimals, max(len(repr(float(x)).partition(".")[2]) for x in stored.ravel()))
+    ok = json_io.LEGACY_TOLERANCE == 2e-6 and len(data["tiles"]) == 4406 and decimals <= 6 and 2e-8 < worst <= json_io.LEGACY_TOLERANCE
+    return ok, f"4,406 tiles, corners stored with {decimals} decimals; worst stored corner {worst:.2e} from the exact one (rounding allows 7.1e-07), below 2e-6"
 
 
 def check(value, want, how, digits=15):
@@ -251,7 +276,7 @@ ROWS = [
         ("src/lattice/checks.py", "VERTEX_TYPES = {", "frequencies of the eight vertex stars", "tau^-2, tau^-3, tau^-4, tau^-5, tau^-5/sqrt 5, tau^-6, tau^-7, tau^-7/sqrt 5", f"Steurer and Deloudi Fig. 1.7; {DB} Fig. 7", star_table),
         ("src/measures/stars.py", "PENROSE_RINGS = {", "atlas of the eight stars as rings", "eight rings", f"{DB} Fig. 7; read off the reference tiling (scripts/m2/exit_test.py)", ring_angles),
         ("src/lattice/state.py", "self.index_range = (1, 4) if value", "four index levels", "1 <= index <= 4", f"{DB} Sec. 5; {TJ} Sec. III A", lambda: (all(any("target < 1 || target > 4" in l for l in text_of("src/sampler/fast/" + f)) for f in ("kernel.c", "kernel_open.c")), "both kernels refuse target < 1 or > 4")),
-        ("src/lattice/json_io.py", "LEGACY_TOLERANCE", "tolerance for the February files", "2e-6", f"{OURS}: the files round corners to six decimals", lambda: (None, "worst corner of the 4,406-tile file is below it: tests/m1, test_legacy_round_trip")),
+        ("src/lattice/json_io.py", "LEGACY_TOLERANCE", "tolerance for the February files", "2e-6", f"{OURS}: the files round corners to six decimals", legacy_tolerance),
     ]),
     ("Energy", [
         ("src/energy/matching_rules.py", "KINDS = (", "kinds of bad edges and their weights", "E = e_s n_s + e_d n_d + e_m n_m", f"{TJ} Eqs. 2.1, 2.2", lambda: (None, "the four-level model has e_s = 1 only")),

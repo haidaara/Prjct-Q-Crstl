@@ -25,7 +25,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | `src/lattice/checks.py:16` | frequencies of the eight vertex stars | tau^-2, tau^-3, tau^-4, tau^-5, tau^-5/sqrt 5, tau^-6, tau^-7, tau^-7/sqrt 5 | Steurer and Deloudi Fig. 1.7; de Bruijn 1981 Fig. 7 | frequencies add up to 1; mean number of edges 4 (4 by Euler) | yes |
 | `src/measures/stars.py:76` | atlas of the eight stars as rings | eight rings | de Bruijn 1981 Fig. 7; read off the reference tiling (scripts/m2/exit_test.py) | every ring closes (angles add up to 10 x 36 degrees); edge counts equal those of VERTEX_TYPES | yes |
 | `src/lattice/state.py:178` | four index levels | 1 <= index <= 4 | de Bruijn 1981 Sec. 5; Tang and Jaric 1990 Sec. III A | both kernels refuse target < 1 or > 4 | yes |
-| `src/lattice/json_io.py:19` | tolerance for the February files | 2e-6 | src/tilings/penrose_lift.py VERTEX_TOLERANCE | equal there | yes |
+| `src/lattice/json_io.py:19` | tolerance for the February files | 2e-6 | this project: the files round corners to six decimals | 4,406 tiles, corners stored with 6 decimals; worst stored corner 5.87e-07 from the exact one (rounding allows 7.1e-07), below 2e-6 | yes |
 
 ## Energy
 
@@ -34,7 +34,7 @@ is right is judged in step 2 by the gates thread and by ChatGPT.
 | `src/energy/matching_rules.py:56` | kinds of bad edges and their weights | E = e_s n_s + e_d n_d + e_m n_m | Tang and Jaric 1990 Eqs. 2.1, 2.2 | the four-level model has e_s = 1 only | - |
 | `src/sampler/fast/kernel.c:70` | single-arrow edge is bad when the two tiles show an acute and an obtuse corner | corner of 3 or 4 x 36 degrees = obtuse | de Bruijn 1981, lemma before Theorem 5.1; Tang and Jaric 1990 Sec. III A | same rule in kernel_open.c and in checks.single_arrow_violations (2.5 separates 2 from 3) | yes |
 | `src/sampler/fast/__init__.py:47` | largest energy change of a flip in the tables | 12 | edges of a hexagon: 6 outline + 6 inner (3 before, 3 after) | 12 edges in the energy of a hexagon and its outline: abs(dE) <= 12; 25 = 2 x 12 + 1; Python and C agree | yes |
-| `scripts/m3/exit_test.py:355` | energy of the reference in the February engine | 705.18727857 | M0 baseline record (docs/m0) | found in docs/ | yes |
+| `baseline/m0/reference_energy.py:20` | energy of the reference in the February engine | 705.187278569786 | M0 baseline record (docs/m0) | found in docs/ | yes |
 
 ## Perpendicular space, spectrum, order
 
