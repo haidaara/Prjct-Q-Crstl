@@ -1,0 +1,24 @@
+{
+ "gate": "G52",
+ "title": "The matched control: same history, same place",
+ "commit": "7178f3d46e11cd67469f6b8c09e2c5d7a3ddcc88",
+ "passed": false,
+ "lines_passed": 1,
+ "lines_unjudged": 1,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "A the same history",
+   "passed": true,
+   "detail": "10,000 pairs, 5,777 of them inside the ramp; largest difference front - control 8.5e-14, from the formula 8.5e-14"
+  },
+  {
+   "name": "B the same place",
+   "passed": false,
+   "unjudged": "waits for the store of M8",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}

@@ -99,22 +99,39 @@ def line_b(gate):
 
 
 def close():
+    """Lines whose part is not there yet are marked unjudged."""
     gate = Gate("G55", "The record counted again, the strength of the negative claim, seeds")
-    read = lambda p: json.loads((OUT / f"{p}.json").read_text())                               # noqa: E731
+    read = lambda p: json.loads((OUT / f"{p}.json").read_text()) if (OUT / f"{p}.json").exists() else None      # noqa: E731
     a = read("remake")
-    gate.line("A four conditions made again from their seeds", all(r["count"] == 0 and r["runs"] == T.RUNS for r in a.values()) and len(a) == 4,
-              f"{sum(r['runs'] for r in a.values())} runs with 40 hot starts of their own, {sum(r['count'] for r in a.values())} fields differ")
-    line_b(gate)
+    if a is None:
+        gate.unjudged("A four conditions made again from their seeds", "not run yet")
+    else:
+        gate.line("A four conditions made again from their seeds", all(r["count"] == 0 and r["runs"] == T.RUNS for r in a.values()) and len(a) == 4,
+                  f"{sum(r['runs'] for r in a.values())} runs with 40 hot starts of their own, {sum(r['count'] for r in a.values())} fields differ")
+    if (LOGS / "results.json").exists():
+        line_b(gate)
+    else:
+        own = read("own")
+        gate.unjudged("B 2.3, 2.4 and 4.2 recounted", "waits for M8's log and results.json; the runner's verdicts: " + ", ".join(
+            f"{n}{'ab'[i]} {'pass' if own[n][f'{c:g}']['verdict'] else 'fail'}" for n in ("2.3", "2.4") for i, c in enumerate(COLD))
+            + f", 4.2 {'pass' if own['4.2']['verdict'] else 'fail'}")
     c = read("strength")
     worst = max(c.values(), key=lambda r: r["three errors"])
     gate.line("C strength of the negative claim", len(c) == 32 and worst["three errors"] <= 0.10,
               f"three errors of front / uniform at most {worst['three errors']:.3f}; largest suppression not excluded {max(r['not excluded'] for r in c.values()):.3f}; "
               f"{sum(r['three errors'] > 0.10 for r in c.values())} of 32 above 0.10")
-    d = read("seeds")
-    gate.line("D seeds", not d["faults"], "; ".join(f"{k} {v}" for k, v in d.items() if k != "faults") + (f"; faults {d['faults'][:3]}" if d["faults"] else ""))
-    e = read("exit")
-    gate.line("E the exit test run again", e["exit"] == 0 and e["log equal"] and e["results equal"] and not e["runs made that were missing"],
-              f"{e['lines']} lines, log equal: {e['log equal']}, results.json equal: {e['results equal']}, runs missing in the store: {len(e['runs made that were missing'])}")
+    for name, r in c.items():
+        print(f"  {name:20s} front / uniform {r['ratio']:.4f}({r['three errors'] / 3:.4f}), three errors {r['three errors']:.3f}, not excluded below {r['not excluded']:.3f}")
+    d, e = read("seeds"), read("exit")
+    if d is None:
+        gate.unjudged("D seeds", "waits for the full store")
+    else:
+        gate.line("D seeds", not d["faults"], "; ".join(f"{k} {v}" for k, v in d.items() if k != "faults") + (f"; faults {d['faults'][:3]}" if d["faults"] else ""))
+    if e is None:
+        gate.unjudged("E the exit test run again", "waits for the full store and the final head")
+    else:
+        gate.line("E the exit test run again", e["exit"] == 0 and e["log equal"] and e["results equal"] and not e["runs made that were missing"],
+                  f"{e['lines']} lines, log equal: {e['log equal']}, results.json equal: {e['results equal']}, runs missing in the store: {len(e['runs made that were missing'])}")
     gate.close()
 
 

@@ -1,0 +1,38 @@
+[UNJUDGED] A four conditions made again from their seeds: not run yet; 
+[UNJUDGED] B 2.3, 2.4 and 4.2 recounted: waits for M8's log and results.json; the runner's verdicts: 2.3a pass, 2.3b pass, 2.4a pass, 2.4b pass, 4.2 pass; 
+[FAIL] C strength of the negative claim: three errors of front / uniform at most 0.617; largest suppression not excluded 0.243; 22 of 32 above 0.10
+  c6 v0.003 held       front / uniform 1.3758(0.2010), three errors 0.603, not excluded below 0.227
+  c6 v0.003 settled    front / uniform 1.3567(0.1998), three errors 0.599, not excluded below 0.243
+  c6 v0.01 held        front / uniform 1.0605(0.0953), three errors 0.286, not excluded below 0.225
+  c6 v0.01 settled     front / uniform 1.0593(0.0968), three errors 0.290, not excluded below 0.231
+  c6 v0.03 held        front / uniform 1.0661(0.0650), three errors 0.195, not excluded below 0.129
+  c6 v0.03 settled     front / uniform 1.0616(0.0650), three errors 0.195, not excluded below 0.133
+  c6 v0.1 held         front / uniform 1.0240(0.0496), three errors 0.149, not excluded below 0.125
+  c6 v0.1 settled      front / uniform 1.0152(0.0524), three errors 0.157, not excluded below 0.142
+  c6 v0.3 held         front / uniform 1.0089(0.0319), three errors 0.096, not excluded below 0.087
+  c6 v0.3 settled      front / uniform 1.0098(0.0339), three errors 0.102, not excluded below 0.092
+  c6 v1 held           front / uniform 1.0321(0.0371), three errors 0.111, not excluded below 0.079
+  c6 v1 settled        front / uniform 1.0297(0.0388), three errors 0.116, not excluded below 0.087
+  c6 v3 held           front / uniform 0.9713(0.0329), three errors 0.099, not excluded below 0.127
+  c6 v3 settled        front / uniform 0.9773(0.0354), three errors 0.106, not excluded below 0.129
+  c6 v10 held          front / uniform 1.0167(0.0263), three errors 0.079, not excluded below 0.062
+  c6 v10 settled       front / uniform 1.0196(0.0280), three errors 0.084, not excluded below 0.064
+  c4 v0.003 held       front / uniform 1.1560(0.0643), three errors 0.193, not excluded below 0.037
+  c4 v0.003 settled    front / uniform 1.7279(0.2058), three errors 0.617, not excluded below -0.111
+  c4 v0.01 held        front / uniform 1.3246(0.0998), three errors 0.299, not excluded below -0.025
+  c4 v0.01 settled     front / uniform 1.4563(0.1628), three errors 0.488, not excluded below 0.032
+  c4 v0.03 held        front / uniform 1.1580(0.0588), three errors 0.176, not excluded below 0.018
+  c4 v0.03 settled     front / uniform 1.2580(0.0855), three errors 0.256, not excluded below -0.002
+  c4 v0.1 held         front / uniform 1.0487(0.0432), three errors 0.130, not excluded below 0.081
+  c4 v0.1 settled      front / uniform 1.0841(0.0493), three errors 0.148, not excluded below 0.064
+  c4 v0.3 held         front / uniform 1.0445(0.0431), three errors 0.129, not excluded below 0.085
+  c4 v0.3 settled      front / uniform 1.0788(0.0515), three errors 0.155, not excluded below 0.076
+  c4 v1 held           front / uniform 0.9880(0.0278), three errors 0.083, not excluded below 0.095
+  c4 v1 settled        front / uniform 0.9930(0.0300), three errors 0.090, not excluded below 0.097
+  c4 v3 held           front / uniform 0.9867(0.0233), three errors 0.070, not excluded below 0.083
+  c4 v3 settled        front / uniform 1.0144(0.0292), three errors 0.088, not excluded below 0.073
+  c4 v10 held          front / uniform 0.9966(0.0244), three errors 0.073, not excluded below 0.077
+  c4 v10 settled       front / uniform 1.0042(0.0302), three errors 0.091, not excluded below 0.087
+[UNJUDGED] D seeds: waits for the full store; 
+[UNJUDGED] E the exit test run again: waits for the full store and the final head; 
+G55 FAILED: 0 pass, 1 fail, 4 unjudged of 5 lines, 0 findings, 0.0 s
