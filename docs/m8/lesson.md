@@ -30,12 +30,13 @@ when it grows from a seed. For defects that form at a phase transition this is k
    together there is no hot part left to send them. The runs fit this picture; they do not prove it.
    The count agrees: at the slowest speed half of the mismatches just behind the front have no partner on their piece of ribbon
    behind the line. After uniform cooling it is about a quarter.
-   They stay close to the line: some distance behind it the difference is gone, except for the slowest front.
+   They stay close to the line: from 30 edge lengths behind it the difference is gone (speeds from 0.01 on).
+   The slowest front reaches further back: with the milder cold side it still has about 1.6 times as many there.
 4. **Once the fronts have crossed the whole cell, most of the difference is gone.** At no speed is the front clearly better. The
    runs could have missed an advantage of up to 24% in the worst case, and of up to 13% at high speed. With the milder cold side,
    slow fronts end clearly worse.
 5. **Very cold is not best.** A cold side that is a little warmer (beta 4 instead of 6) leaves about a quarter of the
-   mismatches at the slowest speed. The best of the values tried lies between beta 3 and 3.5. A bit of heat opens the traps in which pairs get stuck (M6).
+   mismatches at the slowest speed. At a speed of 0.01, where seven values were tried, beta 3 and 3.5 did best. A bit of heat opens the traps in which pairs get stuck (M6).
 
 ## The one line that can be proved
 
@@ -63,7 +64,9 @@ are the same thing, counted along a ribbon. The runs obey it in every piece of e
   can teach more than a passed one: here it showed where the cell ends.
 * **Compare at the same place, not only at the same time.** My comparison averaged the cooled cell over its whole breadth, while the front was read
   where it stood. Near the pinned seed a cooled cell holds more mismatches, so far behind the front I seemed to see an effect that was only the
-  place. Both reviews asked about it; close to the front the effect became larger, far behind it vanished.
+  place. Both reviews asked about it; close to the front the effect became larger, far behind it
+  the effect vanished, except for the slowest front with the milder cold side. That exception came out only when the slowest speed was read
+  as well, by my program and by the one of the gate runner.
 * **"Nothing was found" needs a number.** "The front is not better" is worth only as much as the smallest advantage the runs
   could have seen. That number stands beside the claim.
 

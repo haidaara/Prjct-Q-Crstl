@@ -83,7 +83,7 @@ def fig_ratio(r):
     for col, cold in enumerate(P.COLD):
         for z, color, marker in (("near", BLUE, "o"), ("mid", ORANGE, "s"), ("far", GREEN, "^")):
             name = lambda v: f"uniform_w55_v{v:g}_w10_c{cold:g}"      # noqa: E731
-            here = {v: place[f"far/{name(v)}"] if z == "far" else place[name(v)][z] for v in (P.SPEEDS[1:] if z == "far" else P.SPEEDS)}
+            here = {v: place[f"far/{name(v)}"] if z == "far" else place[name(v)][z] for v in P.SPEEDS}
             for ax, points in ((axes[0, col], {v: r["speed"][f"{cold:g}/{v:g}"][z]["ratio"] for v in P.SPEEDS}), (axes[1, col], {v: q["ratio_place"] for v, q in here.items()})):
                 m, e = np.array(list(points.values())).T
                 ax.errorbar(list(points), m, yerr=e, color=color, marker=marker, capsize=2, label=ZONE_WORD[z], markeredgecolor="white", markeredgewidth=0.8)
