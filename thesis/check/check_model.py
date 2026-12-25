@@ -11,15 +11,18 @@ For every cell (P, Q) with P >= Q >= 0, P > 0, up to a limit:
     so gcd(P, Q) ribbons in directions 2 and 4 with |D| / 2 = |s| / gcd(P, Q)
   the bound of Tang and Jaric, Phys. Rev. B 41, 4524 (1990), Eq. 3.3, direction by direction
 and for a random walk of flips on small cells: the net side of every ribbon stays D / 2.
+It also counts the worms used in Section 6.2 (function worms) and gives the energy of one worm.
 """
 import random
 import sys
-from math import cos, gcd, pi, sin, sqrt
+from collections import Counter, defaultdict
+from math import cos, exp, gcd, pi, sin, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from src.energy.matching_rules import toggled_edges  # noqa: E402
 from src.lattice.approximant import fibonacci_cell, make_approximant  # noqa: E402
 from src.lattice.state import FlipStatus  # noqa: E402
 from src.measures.ribbons import lower_bound, state_ribbons  # noqa: E402
@@ -64,6 +67,34 @@ def tang_jaric_bound(p, q):
         cross = cos(2 * pi * a / 5) * w[1] - sin(2 * pi * a / 5) * w[0]
         terms.append(4 * abs(area) / (5 * sqrt(5)) * abs(cross))
     return terms
+
+
+def worms(state):
+    """Number of worms by length. Two hexagons are neighbours on a worm if their flips turn
+    over the same edge; a worm is a connected chain of them."""
+    on_edge = defaultdict(list)
+    root = {}
+    for centre in list(state.flippable_vertices()):
+        root[centre] = centre
+        for edge in toggled_edges(state, state.flip_plan(centre)[1]):
+            on_edge[edge].append(centre)
+
+    def find(x):
+        while root[x] != x:
+            x = root[x]
+        return x
+
+    for chain in on_edge.values():
+        assert len(chain) <= 2
+        root[find(chain[0])] = find(chain[-1])
+    return dict(sorted(Counter(Counter(find(x) for x in root).values()).items()))
+
+
+def worm_energy(h, beta):
+    """Mean number of mismatches on one worm of h hexagons, Eq. (6.5) of the thesis."""
+    x = exp(-beta)
+    r = (1 - x) / (1 + x)
+    return x * (h + 1) * (1 - r ** h) / ((1 + x) * (1 + r ** (h + 1)))
 
 
 def main(limit=9):

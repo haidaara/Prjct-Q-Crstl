@@ -80,7 +80,50 @@ then for $\beta\to\infty$
 \end{equation}
 On the 29-tile cell $\Omega_0=32$ and $\Omega_1=356$ (\cref{tab:levels}). The law was confirmed with counted coefficients on 29, 76 and 199 tiles.
 
-\draftnote{The factor $2\beta-1.3838$ in \cref{eq:tjlow} is an empirical fit. Tang and Jari\'c motivate its form by the worms. An argument for the term $2\beta e^{-2\beta}$ from the length of the worms belongs here, together with the stiffness law of \cref{sec:stiffness}. It is on the list for a deeper theoretical pass.}
+\subsection{Where the factor $\beta$ comes from}
+\label{sec:worms}
+
+The leading term of \cref{eq:tjlow} is not a constant times $e^{-2\beta}$ but grows with $\beta$. Tang and Jari\'c explain the form by inflation. Each inflation step lowers $\beta$ by $\ln\tauG$ and adds the same amount to the free energy, so about $\beta/\ln\tauG$ steps contribute before the tiling is hot~\cite[Eqs.~(5.13)--(5.17)]{TangJaric1990}. Their argument leaves
+the prefactor open, and they fit it. The worms give the same picture with a definite number.
+
+A worm of $h$ hexagons is a chain of $h$ units with two positions each and $h+1$ links. A flip of one hexagon turns over the two links at its ends (\cref{prop:twoedge}). A link between unlike neighbours is a mismatch, and their number on the worm is even. With $x=e^{-\beta}$ the partition sum and the mean energy of one worm are
+\begin{equation}
+  Z_h=\tfrac12\left[(1+x)^{h+1}+(1-x)^{h+1}\right],\qquad
+  E_h=x\,(h+1)\,\frac{(1+x)^h-(1-x)^h}{(1+x)^{h+1}+(1-x)^{h+1}} .
+  \label{eq:oneworm}
+\end{equation}
+For $hx\ll1$ this is $E_h\simeq h(h+1)\,x^2$, one pair in any of $h(h+1)/2$ places. For $hx\gg1$ it is $E_h\simeq(h+1)x$. The chain picture is that of Jeong and Steinhardt~\cite{JeongSteinhardt1993}.
+
+The worms of the generated cells were counted. Apart from a few worms of other lengths they have 1, 3, 6, 11, 19, 32, 53 and 87 hexagons, that is $h_k=F_{k+3}-2$ on level $k$, and their number falls by about $\tauG^2$ from one level to the next. The cell of 9,349 tiles has 1,042 worms of one hexagon, 397 of three and 152 of six. Per tile this is
+$2\tauG^{-2k-4}$. If the worms are taken as independent, the energy per tile is $\sum_k2\tauG^{-2k-4}E_{h_k}$. Every level with $h_kx\ll1$ contributes the same amount, $\tfrac25\tauG^2x^2$, and the levels stop doing so when $h_kx\approx1$, after about $\beta/\ln\tauG$ of them. The sum is, at low temperature,
+\begin{equation}
+  e\simeq\left(\frac{2\tauG^2}{5\ln\tauG}\,\beta-2.53\right)e^{-2\beta},\qquad \frac{2\tauG^2}{5\ln\tauG}=2.176 ,
+  \label{eq:wormsum}
+\end{equation}
+where the constant comes from the numerical sum. No number is fitted. In the notation of Tang and Jari\'c it sets their open constant to $A=\tauG^4/5=1.37$.
+
+\begin{table}[t]
+\centering
+\caption[Thermal mismatches from independent worms]{Thermal mismatches of a cell, $Ne-2$: sum over independent worms, measured value, and their ratio.}
+\label{tab:worms}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\beta=2.5$} & \multicolumn{3}{c}{$\beta=3$} & \multicolumn{3}{c}{$\beta=3.5$}\\
+tiles & worms & runs & ratio & worms & runs & ratio & worms & runs & ratio\\
+\midrule
+1,364 & 30.4 & 30.6 & 0.99 & 14.1 & 13.0 & 1.08 & 6.0 & 5.2 & 1.16\\
+3,571 & 80.1 & 85.7 & 0.93 & 37.8 & 38.5 & 0.98 & 16.9 & 15.9 & 1.06\\
+9,349 & 209.3 & 230.2 & 0.91 & 98.8 & 106.6 & 0.93 & 44.8 & 46.2 & 0.97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:worms} compares the sum with the runs. On the largest cell it gives 91 to 97\% of the measured number. \Cref{eq:wormsum} is an approximation and not a theorem, for two reasons. The lengths and numbers of the worms are counted and not proved. And the worms are not independent: they cross, and a flipped hexagon takes a tile from the worms that cross its own.
+
+The rise of the ratio with $\beta$ in \cref{tab:worms} must not be read as convergence. It is seen on every cell and goes through 1 on the smaller ones. The count leaves out the two forced mismatches, which occupy long worms, and this matters more the fewer thermal pairs there are. The extreme case is known exactly: on 199 tiles and for $\beta\to\infty$ the worms give $748\,e^{-2\beta}$, and counted states in \cref{eq:lowT} give
+$484.8\,e^{-2\beta}$. The size of the error in the infinite tiling at low temperature is therefore not known from these data.
+
+\draftnote{The argument is in \texttt{docs/theory/worm-energy.md} (pull request 21); the worm counts and the table were repeated with separate code. Still open: a proof of the worm lengths, the effect of crossing worms, and a derivation of the stiffness law, \cref{eq:kbeta}, which stays Tang and Jari\'c's.}
 
 \section{Specific heat and entropy}
 

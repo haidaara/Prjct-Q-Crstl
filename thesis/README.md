@@ -45,6 +45,7 @@ python check/check_thesis.py              # every number of the text against the
 - **Checked by a second reader within the project:** the proofs of Chapter 3 (25 December 2026). The same
   statements stand in `docs/theory/ribbon-charge.md` with other names. The lower bound for the cells is
   Tang and Jarić's (1990, Sec. III); the exact signed balance for each ribbon and its use with walls is ours.
-- **To deepen:** the theory behind the stiffness law and the term 2β e^(-2β) (Sections 2.6 and 6.2), the
-  depth of the traps (7.2, 7.3), and the picture of a wall as source and sink (8.4).
+- **To deepen:** a derivation of the stiffness law (Section 2.6; tried, not found), the crossing of worms
+  neglected in Section 6.2.4, the depth of the traps (7.2, 7.3), and the picture of a wall as source and
+  sink (8.4).
 - **To redraw:** the figures of Chapters 7 and 8 in the style of the others.

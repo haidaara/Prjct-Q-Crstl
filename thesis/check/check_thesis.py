@@ -19,7 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 THESIS = ROOT / "thesis"
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from check_model import fibonacci_cell, make_approximant, worm_energy, worms  # noqa: E402
 from scripts.m5.targets import published_specific_heat  # noqa: E402
 
 TAU = (1 + math.sqrt(5)) / 2
@@ -31,7 +33,7 @@ RECORDS = {
            "docs/theory/*.md"),
     "04": ("docs/m2/*.md", "docs/m5/*.md"),
     "05": ("docs/m3/*.md", "docs/m4/*.md", "docs/m5/*.md", *GATES),
-    "06": ("docs/m5/*.md", "scripts/m5/targets.py"),
+    "06": ("docs/m5/*.md", "scripts/m5/targets.py", "docs/theory/worm-energy.md"),
     "07": ("docs/m6/*.md",),
     "08": ("docs/m7/*.md",),
     "A": ("docs/m3/*.md", "docs/m4/*.md", "docs/m7/*.md", *GATES),
@@ -46,7 +48,11 @@ ELSEWHERE = {
            "9349": "computed", "10.9": "drawing", "2.75": "drawing"},
     "04": {"0.384": "constant of the published fit, 0.3841"},
     "06": {"356": "number of states at energy 4, Table 5.1", "13888": "Table 5.1",
-           "0.184": "computed", "0.242": "computed", "0.264": "computed", "0.266": "computed"},
+           "0.184": "computed", "0.242": "computed", "0.264": "computed", "0.266": "computed",
+           "1.37": "computed", "2.176": "computed", "2.53": "computed", "1042": "computed", "397": "computed",
+           "152": "computed", "748": "computed", "484.8": "computed",
+           **{x: "Table 6.2, computed" for x in ("30.4 30.6 14.1 13.0 80.1 85.7 37.8 38.5 16.9 15.9 "
+                                                 "209.3 230.2 98.8 106.6 44.8 46.2").split()}},
     "A": {},
     "D": {"0.0497": "0.04970 in docs/m5/exit-test.md"},
 }
@@ -175,6 +181,40 @@ def check_computed():
     near("published maximum", 0.268, published_specific_heat(peak), 3)
 
 
+def check_worms():
+    """Section 6.2: worm counts, the sum over levels, and Table 6.2 against the stored energies."""
+    fib = [0, 1]
+    while len(fib) < 40:
+        fib.append(fib[-1] + fib[-2])
+    count = {k: worms(make_approximant(*fibonacci_cell(k))) for k in (5, 7, 8, 9)}
+    report([count[9][h] for h in (1, 3, 6)] == [1042, 397, 152], f"worms of the 9349-tile cell: {count[9]}")
+    levels = {fib[k + 3] - 2 for k in range(1, 9)}
+    report(levels == {1, 3, 6, 11, 19, 32, 53, 87} and levels <= set(count[9]), "worm lengths F_(k+3) - 2")
+    near("worms, limit of low temperature, 199 tiles", 748, sum(n * h * (h + 1) for h, n in count[5].items()), 0)
+    record = json.loads((ROOT / "gates/records/G32.json").read_text())
+    levels = record["counts"]["199 up to 6"]["levels"]
+    near("the same from counted states", 484.8, 2 * levels["4"] / levels["2"], 1)
+    slope = 2 * TAU ** 2 / (5 * math.log(TAU))
+    near("slope of the worm sum", 2.176, slope, 3)
+    near("constant A", 1.37, TAU ** 4 / 5, 2)
+    beta = 8
+    total = sum(2 * TAU ** (-2 * k - 4) * worm_energy(fib[k + 3] - 2, beta) for k in range(1, 36))
+    near("constant of the worm sum", -2.53, total * math.exp(2 * beta) - slope * beta, 2)
+
+    energy = {r["beta"]: r["e_cells"] for r in
+              json.loads((ROOT / "docs/m5/logs/exit_test.json").read_text())["part5"]["rows"]}
+    largest = {2.5: 0.024842, 3.0: 0.011618, 3.5: 0.005159}            # docs/m5/addendum-9349.md
+    for row in table("chapters/06-equilibrium.tex", "tab:worms"):
+        n, values = int(row[0]), [float(c) for c in row[1:]]
+        cell = count[{1364: 7, 3571: 8, 9349: 9}[n]]
+        expected = []
+        for beta in (2.5, 3.0, 3.5):
+            theory = sum(m * worm_energy(h, beta) for h, m in cell.items())
+            runs = n * (largest[beta] if n == 9349 else energy[beta][str(n)][0]) - 2
+            expected += [round(theory, 1), round(runs, 1), round(theory / runs, 2)]
+        report(values == expected, f"Table 6.2, {n} tiles" + ("" if values == expected else f": {values}, computed {expected}"))
+
+
 # ---- 4. citations
 def check_citations():
     bib = (THESIS / "references.bib").read_text(encoding="utf-8")
@@ -199,6 +239,7 @@ if __name__ == "__main__":
     check_numbers()
     check_tables()
     check_computed()
+    check_worms()
     check_citations()
     print(f"\n{len(problems)} problem(s)")
     sys.exit(1 if problems else 0)
