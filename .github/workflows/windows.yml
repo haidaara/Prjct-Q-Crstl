@@ -53,3 +53,6 @@ jobs:
       - name: Annealing console, page and engine (check-l4)
         if: always()
         run: node lab-studio/tools/check-l4.cjs
+      - name: Obstacle page against M7's scripts (check-l5)
+        if: always()
+        run: node lab-studio/tools/check-l5.cjs

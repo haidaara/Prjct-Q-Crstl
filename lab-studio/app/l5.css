@@ -1,0 +1,63 @@
+/* L5: the obstacle editor and the ribbon view (obstacles.html) */
+.ob{display:grid;grid-template-columns:300px minmax(0,1fr) 370px;gap:12px;padding:12px;height:calc(100vh - 62px);min-height:640px}
+.setup,.reading{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}
+.setup label{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted)}
+.setup input[type=number],.setup input[type=text]{width:100%;background:#0f2a30;border:1px solid #3a6670;border-radius:6px;padding:3px 6px}
+.setup select{width:100%}
+.setup .card,.reading .card{flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 6px}
+.tools button{padding:8px 2px;font-size:13px}
+.tools button.on{background:#2f6f63;border-color:#4fa08f;font-weight:600}
+.setup label.slide{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:6px;margin-top:6px}
+.slide input[type=range]{width:100%;height:28px}
+.slide output{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+#obstacle-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+#obstacle-list li{display:flex;align-items:center;gap:5px;background:#0f2a30;border-radius:6px;padding:3px 4px 3px 8px;font-size:12.5px}
+#obstacle-list li.on{outline:1px solid #ffd166}
+#obstacle-list li>button.what{flex:1;text-align:left;background:none;border:0;padding:4px 0}
+#obstacle-list li>button{padding:5px 9px}
+.preset{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px;gap:6px;align-items:end;margin:8px 0 4px}
+.preset #preset{grid-area:1/1}
+.preset button{grid-row:1;padding-left:4px;padding-right:4px}
+.preset label{grid-row:2}
+.preset #hold-T-wrap{grid-column:1}.preset #hold-sweeps-wrap{grid-column:2/4}
+.views{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.run-controls{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 10px}
+.run-controls label{display:flex;gap:6px;align-items:center;font-size:13px}
+.stat{font-size:13px;min-height:20px;padding:0 4px}
+.stat b{font-variant-numeric:tabular-nums}
+.map-wrap{position:relative;flex:1;min-height:300px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#10292e}
+#map{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#map.place{cursor:crosshair}
+.zoom button{min-width:38px;min-height:36px}
+.legend5{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;color:var(--muted);align-items:center}
+.legend5 .sw{vertical-align:middle;margin-right:4px}
+.sw.pore{background:#071214;border:1px solid #d9e3e0}.sw.pin{background:repeating-linear-gradient(45deg,#427a82 0 3px,#cfc6ff 3px 4px);border:1px solid #9887ef}.sw.hi{background:#ffd166}.sw.sib{background:#8a7435}
+.curve5{padding:5px 10px}
+.curve5 #curve{height:150px;touch-action:pan-y}
+.curve5 .sw{margin:0 3px 0 6px}
+#curve-tip{color:var(--ink);font-variant-numeric:tabular-nums}
+.kf{display:flex;gap:8px;align-items:center;padding:2px 6px}.kf input{flex:1;height:28px}
+.reading h2 button,.reading h2 select{float:right;font-weight:400;font-size:12px;padding:3px 8px}
+.reading th{font-weight:600;color:var(--muted);text-align:left;font-size:12px;padding:2px 4px;position:sticky;top:0;background:var(--panel)}
+.reading td{font-size:12.5px;font-variant-numeric:tabular-nums}
+#focus p{margin:0 0 6px;font-size:13px}
+#focus .eq{font-variant-numeric:tabular-nums;background:#0f2a30;border-left:3px solid #ffd166;border-radius:4px;padding:6px 9px;margin:6px 0;font-size:14px}
+#focus dl{font-size:12.5px}
+#totals td.n{white-space:nowrap}
+.listcard{display:flex;flex-direction:column;min-height:240px}
+.reading .listcard{flex:1 0 240px}
+.scroll{overflow-y:auto;flex:1;min-height:0}
+#ribbons tbody tr{cursor:pointer}
+#ribbons tbody td{padding:5px 4px}
+#ribbons tbody tr:hover{background:#1d434c}
+#ribbons tbody tr.on{background:#5c4a17}
+#ribbons tbody tr.changed td.net{color:#ffb36b;font-weight:700}
+.bad{color:var(--bad)}.good{color:var(--ok)}
+@media (max-width:1400px){.ob{grid-template-columns:270px minmax(0,1fr) 330px;gap:8px;padding:8px}.curve5 #curve{height:120px}}
+@media (max-width:1100px){.ob{grid-template-columns:1fr 1fr;height:auto}.views{grid-column:1 / span 2;grid-row:1}.map-wrap{flex:none;height:62vh}.setup,.reading{overflow:visible}}
+@media (max-width:700px){.ob{grid-template-columns:minmax(0,1fr)}.views{grid-column:1}.map-wrap{height:56vh}}
+.small:empty{display:none}
+.reading #totals td{padding:2px 0}

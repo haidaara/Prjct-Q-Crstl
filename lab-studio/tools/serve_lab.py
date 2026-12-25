@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +24,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.lab import console as anneal_console  # noqa: E402
+from src.lab import obstacle_lab  # noqa: E402
 from src.lab.histogram import StateHistogram  # noqa: E402
 from src.lab.session import LabSession, dumps, open_source, sources  # noqa: E402
 from src.lattice.json_io import provenance  # noqa: E402
@@ -163,6 +165,62 @@ class Console:
 CONSOLE = Console()
 
 
+class Obstacles:
+    """The obstacle editor and ribbon view of stage L5: one layout or one run (src/lab/obstacle_lab.py)."""
+
+    def __init__(self):
+        self.run = None
+
+    def layout(self, data):
+        """A layout with its ribbons, before any move. Nothing is kept here: the page holds the list."""
+        layout = obstacle_lab.Layout(data.get("base", "cell-521"), data.get("obstacles", []))
+        frame = obstacle_lab.draw_frame(layout, obstacle_lab.OpenSampler(layout.state, 0.0, seed="layout"))
+        return {"info": layout.info(), "frame": frame,
+                "obstacles": [{"kind": ob["kind"], "shape": ob["shape"]} for ob in layout.obstacles]}
+
+    def answer(self, new_readings):
+        return {"status": self.run.status(), "readings": new_readings, "frame": self.run.frame()}
+
+    def handle(self, path, data):
+        if path == "/api/obstacle/m7":
+            return {"layouts": obstacle_lab.m7_layouts()}
+        if path == "/api/obstacle/layout":
+            return self.layout(data)
+        if path == "/api/obstacle/cooling":
+            return {"stages": obstacle_lab.m7_cooling(int(data["size"]), data["schedule"])}
+        if path == "/api/obstacle/replay":
+            result = obstacle_lab.replay(data["record"])
+            return {"ok": result["ok"], "differences": result["differences"], "final": result["run"].status()}
+        if path == "/api/obstacle/start":
+            self.run = obstacle_lab.ObstacleRun(
+                data.get("base", "cell-521"), data.get("obstacles", []), data.get("seed", "lab-1"),
+                data.get("start", "hot"), data.get("hot_sweeps"), data.get("read_every", 10), data.get("stages", []))
+            return dict(self.answer(list(self.run.readings)), info=self.run.info())
+        if self.run is None:
+            raise ValueError("No run has been started.")
+        if path == "/api/obstacle/advance":
+            pieces, seconds = max(0, min(5000, int(data.get("pieces", 1)))), float(data.get("seconds", 30))
+            first, stop = len(self.run.readings), time.monotonic() + min(seconds, 30)
+            while pieces > 0 and not self.run.finished and time.monotonic() < stop:
+                self.run.advance(1)     # one piece at a time: the time limit never cuts a piece
+                pieces -= 1
+            return self.answer(self.run.readings[first:])
+        if path == "/api/obstacle/plan":
+            self.run.set_plan(data["stages"])
+            return self.answer([])
+        if path == "/api/obstacle/damage":
+            zone, slots = self.run.damage(float(data["reach"]), int(data["sweeps"]), data["rest_beta"])
+            return dict(self.answer([]), zone=zone, vertices=len(slots))
+        if path == "/api/obstacle/record":
+            return self.run.record(provenance(seeds=[self.run.config["seed"]],
+                                              model="four-level with pores and pins, M7 sampler (lab L5)",
+                                              note="saved from the lab's obstacle editor"))
+        raise KeyError(path)
+
+
+OBSTACLES = Obstacles()
+
+
 def measures(session):
     try:
         from src.measures.summary import measure_all
@@ -222,10 +280,12 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         lab = LAB_STATE
-        if self.path.startswith("/api/anneal/"):
+        pages = {"/api/anneal/": CONSOLE, "/api/obstacle/": OBSTACLES}
+        page = next((p for prefix, p in pages.items() if self.path.startswith(prefix)), None)
+        if page is not None:
             with lab.lock:
                 try:
-                    return self._json(CONSOLE.handle(self.path, self._body()))
+                    return self._json(page.handle(self.path, self._body()))
                 except KeyError as error:
                     return self._json({"error": f"unknown request or missing field {error}"}, 400)
                 except (ValueError, TypeError) as error:

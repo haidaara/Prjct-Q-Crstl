@@ -1,0 +1,37 @@
+2026-12-25T10:39:31.8702172Z ##[group]Run node lab-studio/tools/check-l5.cjs
+2026-12-25T10:39:31.8702483Z [36;1mnode lab-studio/tools/check-l5.cjs[0m
+2026-12-25T10:39:31.8751802Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T10:39:31.8752060Z env:
+2026-12-25T10:39:31.8752262Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-25T10:39:31.8752567Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-25T10:39:31.8752868Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-25T10:39:31.8753139Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-25T10:39:31.8753408Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-25T10:39:31.8758567Z   PATH: C:\Program Files\PowerShell\7;C:\hostedtoolcache\windows\node\22.24.0\x64;C:\Users\runneradmin\AppData\Roaming\Python\Python313\Scripts;C:\hostedtoolcache\windows\Python\3.13.17\x64\Scripts;C:\hostedtoolcache\windows\Python\3.13.17\x64;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-25T10:39:31.8763832Z ##[endgroup]
+2026-12-25T10:39:32.7928919Z — 1. Counts on the screen = counts computed in M7
+2026-12-25T10:39:33.0594497Z PASS two pores placed by hand: [["pore",["disc",0.3,0.3,3.2]],["pore",["ellipse",0.7,0.72,4.5,1.8,54]]]
+2026-12-25T10:39:36.8553500Z PASS driven by hand: counts read after readings 0, 3, 6, 21, 90 of 90
+2026-12-25T10:39:37.7529713Z PASS two pores, 521 tiles: at 5 moments all 13 counts and all 37 ribbons (tiles, sides, net, D) on the screen equal M7's (energies 162, 58, 32, 14, 0; net sides changed 8, 6, 6, 1, 2)
+2026-12-25T10:39:37.7546548Z PASS all 90 energies of the curve equal M7's
+2026-12-25T10:40:09.9883178Z FAIL the check stopped: page.click: Timeout 30000ms exceeded.
+2026-12-25T10:40:09.9883485Z Call log:
+2026-12-25T10:40:09.9883944Z [2m  - waiting for locator('#to-end')[22m
+2026-12-25T10:40:09.9884368Z [2m    - locator resolved to <button disabled id="to-end">Run to the end</button>[22m
+2026-12-25T10:40:09.9884700Z [2m  - attempting click action[22m
+2026-12-25T10:40:09.9885017Z [2m    2 × waiting for element to be visible, enabled and stable[22m
+2026-12-25T10:40:09.9885323Z [2m      - element is not enabled[22m
+2026-12-25T10:40:09.9885536Z [2m    - retrying click action[22m
+2026-12-25T10:40:09.9885752Z [2m    - waiting 20ms[22m
+2026-12-25T10:40:09.9886030Z [2m    2 × waiting for element to be visible, enabled and stable[22m
+2026-12-25T10:40:09.9886343Z [2m      - element is not enabled[22m
+2026-12-25T10:40:09.9886564Z [2m    - retrying click action[22m
+2026-12-25T10:40:09.9886802Z [2m      - waiting 100ms[22m
+2026-12-25T10:40:09.9887201Z [2m    58 × waiting for element to be visible, enabled and stable[22m
+2026-12-25T10:40:09.9887485Z [2m       - element is not enabled[22m
+2026-12-25T10:40:09.9887707Z [2m     - retrying click action[22m
+2026-12-25T10:40:09.9887928Z [2m       - waiting 500ms[22m
+2026-12-25T10:40:09.9888055Z 
+2026-12-25T10:40:09.9888276Z     at toEnd (D:\a\Prjct-Q-Crstl\Prjct-Q-Crstl\lab folder with spaces\lab-studio\tools\check-l5.cjs:79:14)
+2026-12-25T10:40:09.9888733Z     at D:\a\Prjct-Q-Crstl\Prjct-Q-Crstl\lab folder with spaces\lab-studio\tools\check-l5.cjs:174:13
+2026-12-25T10:40:10.0201292Z 1 check(s) FAILED

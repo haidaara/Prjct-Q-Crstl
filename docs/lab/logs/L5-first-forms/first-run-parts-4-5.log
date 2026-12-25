@@ -1,0 +1,75 @@
+— 4. The editor
+PASS three taps cut three tiles into one pore: serials 27, 172, 243
+PASS a second tap puts a tile back
+PASS ⇄ turns the pore into a pinned region (2 tiles pinned)
+PASS the slider changes the chosen pore: 16 tiles at radius 2, 47 at 3.5
+PASS a tap with Remove takes the pore away
+127.0.0.1 - - [25/Dec/2026 10:17:51] "POST /api/obstacle/layout HTTP/1.1" 400 -
+127.0.0.1 - - [25/Dec/2026 10:17:51] "POST /api/obstacle/layout HTTP/1.1" 400 -
+127.0.0.1 - - [25/Dec/2026 10:17:52] "POST /api/obstacle/layout HTTP/1.1" 400 -
+PASS refused with a reason, the layout stays: most of the tiling: "The obstacles hold 461 of 521 tiles; at most 60% are allowed."; an unknown kind: "An obstacle is a pore or a pin, not 'front'."; an empty obstacle: "Obstacle 2 holds no tile: no free tile centre lies inside it."
+PASS during a run obstacles cannot be placed, moved or removed
+— 5. Saved runs
+PASS the engine makes the run again from its record: "Replay: the engine made the run again from its record. All 40 readings, 40 pictures and the final state agree (hash efd7f07d8e5aa784)."
+PASS one changed number in the file is found: readings[5]: recorded [1840, 2.5, 12, 4, 3, 4, 9861, None], …
+PASS without Python the saved run shows the same counts and 17 ribbons (E = 4, 40 pictures, 0.3 MB)
+PASS each of its 40 pictures shows the energy of its own reading
+PASS a run holding the kind "front" is refused: "Load: Event of kind front is not known here: the run is refused."
+PASS no page or console errors
+127.0.0.1 - - [25/Dec/2026 10:17:56] "POST /api/obstacle/layout HTTP/1.1" 500 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36520)
+Traceback (most recent call last):
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 288, in do_POST
+    return self._json(page.handle(self.path, self._body()))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 248, in _json
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/http/server.py", line 687, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 294, in do_POST
+    return self._json({"error": f"{type(error).__name__}: {error}"}, 500)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 247, in _json
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/user/Prjct-Q-Crstl/lab-studio/tools/serve_lab.py", line 236, in end_headers
+    super().end_headers()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 553, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 557, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+All L5 acceptance checks passed.

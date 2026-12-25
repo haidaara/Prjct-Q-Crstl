@@ -1,6 +1,6 @@
 # Qcrystal Lab Studio (live lab)
 
-The live lab of the master plan, stages L1 to L4. L1: the tiling drawn live from the M1 core,
+The live lab of the master plan, stages L1 to L5. L1: the tiling drawn live from the M1 core,
 flips by click, and a Monte Carlo microscope that shows every pick, the energy change, the
 acceptance probability, the random number and the outcome, with one sentence saying why.
 L2: the arrows on every edge, vertex index colours, the perpendicular-space (window) panel and
@@ -17,6 +17,11 @@ against sweeps building up, healing times, the phason field, perpendicular space
 peaks against |Q⊥|² and the phase map of a chosen spot. Every move is made by M6's annealing
 runner on M5's compiled sampler (periodic cells of 11 to 1,364 tiles); a saved run is a script
 that the engine makes again exactly. Lesson: `docs/lab/lesson-L4.md`.
+L5: **obstacles and ribbons** (button "Obstacles and ribbons (L5)" at the top, or `obstacles.html`):
+tap the tiling to cut pores or pin regions (disc, ellipse, tile by tile, or one of M7's 16
+layouts), run M7's sampler on it, and highlight any ribbon to see where it ends, what it crosses
+and which mismatches it carries. Every ribbon number comes from M7's measure. Lesson:
+`docs/lab/lesson-L5.md`.
 
 ## Start
 
@@ -27,7 +32,8 @@ Double-click **`Start Lab.cmd`** (Windows), or from the repository folder:
 It starts the Python engine on this computer only (127.0.0.1, port 8766) and opens the page.
 Needs Python 3.10 or later; numpy only for the "Order measures (M2)" panel.
 
-The annealing console (L4) also needs numpy and a C compiler, which it runs once, on first use.
+The annealing console (L4) and the obstacle page (L5) also need numpy and a C compiler, which they
+run once, on first use.
 On Windows, install both for the Python that starts the lab (no administrator needed):
 
     py -3 -m pip install numpy ziglang
@@ -75,10 +81,13 @@ stretch of 12,000 attempts.
 - Engine: `src/lab/session.py`, `src/lab/panels.py`, `src/lab/microscope.py`, `src/lab/histogram.py`.
   Formats and requests: `docs/lab/design.md` (L1), `docs/lab/design-L3.md` (format 3, movie, histogram).
   Annealing console: `src/lab/console.py`, run format `qlab-anneal/1`, `docs/lab/design-L4.md`.
+  Obstacles and ribbons: `src/lab/obstacle_lab.py`, run format `qlab-obstacles/1`, `docs/lab/design-L5.md`.
 - Acceptance checks: `node lab-studio/tools/check-lab.cjs` (L1), `check-l2.cjs` (L2) and
   `check-l3.cjs` (L3; `--only 3` runs one part, `--shots DIR` saves screenshots) and `check-l4.cjs`
-  (L4, the acceptance test against `tools/l4_scripted.py`, an M6-only script), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`.
+  (L4, the acceptance test against `tools/l4_scripted.py`, an M6-only script) and `check-l5.cjs` (L5,
+  against `tools/l5_scripted.py`, M7's scripts only), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`. `tools/planted_l5.py` plants 37 errors one at a time and shows that `check-l5.cjs` notices each.
 - `tools/record_demo.py` records the demonstration run; `tools/build_preview.py RUN OUT.html`
   makes a one-file page that replays a run anywhere. For L4: `tools/record_anneal_demo.py DIR`
-  and `tools/build_preview_l4.py A.json [B.json] OUT.html`.
+  and `tools/build_preview_l4.py A.json [B.json] OUT.html`. For L5: `tools/record_obstacle_demo.py DIR`
+  and `tools/build_preview_l5.py OUT.html RUN.json "title" ...`.
 - `app/geometry.js` is a copy of the learning studio's camera; the learning studio is untouched.
