@@ -54,7 +54,7 @@ import numpy as np
 from scipy.interpolate import RectBivariateSpline
 from scipy.special import exp1
 
-from common import Gate
+from common import ROOT, Gate
 
 import m8_hot_starts as H
 from src.lattice.approximant import make_approximant
@@ -387,6 +387,13 @@ def close():
             print(f"  residuals of net^2 by |r| from 5 on, over their scatter between the chains: "
                   + " ".join(f"{x:+.4f}/{y:.4f}" for x, y in zip(m["residuals"], m["residual_scatter"])))
     g.close()
+    if (STORE / "d.json").exists():                                          # part D has no pass line: reported beside the lines
+        d, path = json.loads((STORE / "d.json").read_text()), ROOT / "gates/records/G54.json"
+        table = {name: {"M5's K": K_M5[float(name.split("/")[1])], **{what: [m["K"][k], m["errors"][k]] for k, what in enumerate(
+            ("from (4/5) <w^2>", "from <net^2>, one constant per kind of cut rungs", "from <net^2>, one constant"))}, "largest |b|": m["largest b"]} for name, m in d.items()}
+        path.write_text(json.dumps(json.loads(path.read_text()) | {"part D, reported": table}, indent=1))
+        for name, m in table.items():
+            print(f"  D {name}: " + "; ".join(f"{k} {v[0]:.4f}({v[1]:.4f})" if isinstance(v, list) else f"{k} {v:.4g}" for k, v in m.items()))
 
 
 if __name__ == "__main__":
