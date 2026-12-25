@@ -130,7 +130,8 @@ def named(g, parts, name, what, words):
 
 
 def main(m):
-    g, parts = Gate({"m8": "G57", "m9": "G67"}[m], f"Records and sources of M{m[1:]}"), record(m)
+    last = subprocess.run(["git", "log", "-1", "--no-merges", "--format=%h", "--", f"docs/{m}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    g, parts = Gate({"m8": "G57", "m9": "G67"}[m], f"Records and sources of M{m[1:]}, last commit of docs/{m}: {last}"), record(m)
     if not parts:
         print("no Section 3 and no summary yet: the lines on the record fail for want of a record")
     numbers(g, m, parts)

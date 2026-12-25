@@ -1,7 +1,7 @@
 {
  "gate": "G57",
- "title": "Records and sources of M8",
- "commit": "68aecffbf3ab35392a85179624c4a70da5b365a8",
+ "title": "Records and sources of M8, last commit of docs/m8: 97526c8",
+ "commit": "6b16316c8899de61d13d484b715ccdfff0edd796",
  "passed": false,
  "lines_passed": 5,
  "lines_unjudged": 3,
@@ -52,5 +52,5 @@
   }
  ],
  "findings": [],
- "seconds": 0.6
+ "seconds": 0.8
 }
