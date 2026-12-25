@@ -156,9 +156,9 @@ def line_a(g, workers, turn=""):
         with Pool(workers) as pool:
             for k, mean in pool.imap_unordered(one_a, [(k, c, tag, copies) for k, c in enumerate(cases)], chunksize=8):
                 x, y, xx, xy, yy = cases[k][3]
-                table[k] = f"{k},{' '.join(map(str, cases[k][0]))},{cases[k][1][0]} {cases[k][1][1]},{cases[k][2]:g},{x:.7f},{mean[0]:.5f},{y:.7f},{mean[1]:.5f},{xx - x * x:.6g},{yy - y * y:.6g}"
+                table[k] = f"{k},{' '.join(map(str, cases[k][0]))},{cases[k][1][0]} {cases[k][1][1]},{cases[k][2]:g},{x:.7f},{mean[0]:.5f},{y:.7f},{mean[1]:.5f},{xx - x * x:.12g},{yy - y * y:.12g},{xy - x * y:.12g}"
                 total += against(mean, np.array([x, y]), np.array([[xx - x * x, xy - x * y], [xy - x * y, yy - y * y]]), copies)
-        TABLE.with_stem("G63_a" + "".join("_" + x for x in tag.split("/") if x)).write_text(f"case,sides,doors,T,exact gone,measured gone,exact paired,measured paired,variance gone,variance paired ({copies} copies)\n"
+        TABLE.with_stem("G63_a" + "".join("_" + x for x in tag.split("/") if x)).write_text(f"case,sides,doors,T,exact gone,measured gone,exact paired,measured paired,variance gone,variance paired,covariance ({copies} copies)\n"
                                                                   + "\n".join(table[k] for k in sorted(table)) + "\n")
         return stats.chi2.sf(total[0], total[1]), total
 

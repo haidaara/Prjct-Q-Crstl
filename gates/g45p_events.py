@@ -3,7 +3,7 @@
 The mix of G45: Monte Carlo trials of the lab's engine (src/lab/session.py) on cell-199 at T = 2 and on the reference patch of 4,406 tiles at T = 1, seed 11, without
 the drawing details, as the page asks for them in bulk. An event is one trial, kept or refused.
 
-core  50,000 events on each source, compared after every event with a second copy of the tiling that only the Python core touches: when the event says that the
+core  50,000 events on each source, and on until 10,000 of them have changed the tiling, compared after every event with a second copy of the tiling that only the Python core touches: when the event says that the
       tiling changed, the copy is flipped at the event's vertex by src/lattice, and its energy and its mismatched edges are counted anew over the whole tiling by
       src/energy (M3) and by src/measures (M2). Compared: the energy (the engine's, the event's, the sampler's), the set of mismatched edges, the hash of the tiling
       (SHA-256 of all faces in their order) and the engine's own checksum. The recount is made whenever the copy has changed; after a refused event the copy is
@@ -26,7 +26,7 @@ from src.energy.matching_rules import MatchingRuleEnergy
 from src.lab.session import LabSession, checksum, open_source
 from src.measures.violations import violation_census
 
-SOURCES, SEED, EVENTS, PLANT = (("cell-199", 2.0), ("reference-4406", 1.0)), 11, 50_000, 150
+SOURCES, SEED, EVENTS, KEPT, PLANT = (("cell-199", 2.0), ("reference-4406", 1.0)), 11, 50_000, 10_000, 150
 OUT = ROOT / "data" / "gates" / "g45p"
 
 
@@ -34,7 +34,7 @@ def digest(state):
     return hashlib.sha256(repr([state.face(s) for s in range(len(state.tile_base))]).encode()).hexdigest()
 
 
-def core(source, temperature, events=EVENTS, seed=SEED, plant=0):
+def core(source, temperature, events=EVENTS, seed=SEED, plant=0, kept=KEPT):
     t0 = time.time()
     s = LabSession(open_source(source, ROOT), name=source, seed=seed, temperature=temperature)
     twin, model = s.state.copy(), MatchingRuleEnergy.four_level()
@@ -45,7 +45,9 @@ def core(source, temperature, events=EVENTS, seed=SEED, plant=0):
         return c["counts"], set(c["single"]), set(m2["single"]), digest(twin), checksum(twin)
 
     known, wrong, flips, dearest = recount(), [], 0, 0.0
-    for k in range(1, events + 1):
+    k = 0
+    while k < events or flips < kept:
+        k += 1
         ev = s.trial(detail=False)
         if ev["changed"]:
             flips += 1
@@ -62,7 +64,7 @@ def core(source, temperature, events=EVENTS, seed=SEED, plant=0):
             wrong.append([k, bad])
         if k % 5000 == 0:
             print(f"  {source}: {k} events, {flips} flips, {len(wrong)} differ, {time.time() - t0:.0f} s", flush=True)
-    return {"source": source, "temperature": temperature, "events": events, "flips": flips, "differ": len(wrong), "first": wrong[:10], "dearest recount": dearest,
+    return {"source": source, "temperature": temperature, "events": k, "flips": flips, "differ": len(wrong), "first": wrong[:10], "dearest recount": dearest,
             "energies": s.energy, "last hash": digest(twin), "seconds": round(time.time() - t0, 1)}
 
 
@@ -78,14 +80,14 @@ def close():
         g.line(f"{part}: a planted difference is seen at once", all(r["differ"] and r["first"][0][0] == PLANT for r in planted), "; ".join(f"{r['source']}: first at event {(r['first'] or [[None]])[0][0]}" for r in planted))
         for r in rows:
             n = r["events"] if part == "core" else r["flips"]
-            g.line(f"{what}, {r['source']}", r["differ"] == 0 and n >= EVENTS, "; ".join(f"{k} {v}" for k, v in r.items() if k != "source"))
+            g.line(f"{what}, {r['source']}", r["differ"] == 0 and n >= EVENTS and r["flips"] >= KEPT, "; ".join(f"{k} {v}" for k, v in r.items() if k != "source"))
     g.close()
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == "core":
-        (OUT / "core_plant.json").write_text(json.dumps([core(*x, events=200, seed=99, plant=PLANT) for x in SOURCES], indent=1))
+        (OUT / "core_plant.json").write_text(json.dumps([core(*x, events=200, seed=99, plant=PLANT, kept=0) for x in SOURCES], indent=1))
         (OUT / "core.json").write_text(json.dumps([core(*x) for x in SOURCES], indent=1))
     elif sys.argv[1] == "page":
         for name, more in (("page_plant", ["100", "--plant"]), ("page", [])):

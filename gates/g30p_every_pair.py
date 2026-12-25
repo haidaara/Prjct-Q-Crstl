@@ -7,8 +7,9 @@ Lines of each pair, p > 0.001 (one repeat with four times the states, p > 0.01):
   slope  of ln(P_b1 / P_b0) against E over the levels with 100 counts in both, against -(b1 - b0)
   fit    chi-square of that straight line
   B      chi-square of the counts at b1 against the histogram at b0 reweighted, over all levels, the ends pooled to 5 expected counts
-Not judged, and counted: a pair whose B has fewer than three levels after pooling, or whose pilot found no window in more than a quarter of its chains. A slope
-or fit without enough levels above 100 counts is waived on B and printed. Last line: not more than a fifth of the 26 pairs unjudged.
+Not judged, and counted: every line of a pair whose B has fewer than three levels after pooling, or whose pilot found no window in more than a quarter of its
+chains; and a slope or a fit that has fewer than three levels with 100 counts in both histograms (gates thread, 15:05 UTC, before the run: unjudged, never passed).
+Last line: not more than a fifth of the 26 pairs unjudged (a pair counts as unjudged if its B is).
 
 Data: new chains, seeds G30P/<cell>/<pair>/<beta>/<chain>. M5's stored chains are not used here, although they hold the energies: chains of one seed number share
 their random numbers at neighbouring temperatures (G37 E), and the lines need two independent histograms. A temperature that belongs to two pairs is run twice.
@@ -87,11 +88,9 @@ def main(workers):
     for k in keys:
         name, reason = f"{k[0]} tiles, beta {k[1][0]} and {k[1][1]}", why(k, rows[k])
         unjudged += bool(reason)
-        for line, (p, detail, waive) in G.parts(rows[k]).items():
-            if line != "B" and waive:
-                print(f"  waived on B: {line}, {name}: {waive}")
-            else:
-                verdict(gate, f"{line}, {name}", p, f"{detail}; pilot windows {found[k][0]} of {found[k][1]}", reason, G.parts(again[k])[line] if k in again else None)
+        for line, (p, detail, _) in G.parts(rows[k]).items():
+            few = "" if line == "B" or rows[k]["levels"] >= 3 else "fewer than three levels above 100 counts"
+            verdict(gate, f"{line}, {name}", p, f"{detail}; pilot windows {found[k][0]} of {found[k][1]}", reason or few, G.parts(again[k])[line] if k in again else None)
     gate.line("not more than a fifth of the pairs unjudged", 5 * unjudged <= len(keys), f"{unjudged} of {len(keys)}")
     gate.close()
     add_to_record("G30P", rows=[dict(tiles=k[0], spacing=spacing[k], **rows[k]) for k in keys], repeats=[dict(tiles=k[0], **again[k]) for k in bad])

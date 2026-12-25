@@ -1,9 +1,9 @@
 {
  "gate": "G37P",
  "title": "M5's numbers from halves and quarters of its chains",
- "commit": "6a2019135044e0ffc102dd4733bd67f433b80c99",
+ "commit": "09e5e8602e077478119c233cb52eb117f36af848",
  "passed": true,
- "lines_passed": 40,
+ "lines_passed": 46,
  "lines_unjudged": 0,
  "status": "PASSED",
  "lines": [
@@ -158,6 +158,36 @@
    "detail": "13 temperatures; smallest p 0.18 at beta 3.0 (difference 0.000127(8.56e-05))"
   },
   {
+   "name": "304 tiles, beta 1, three quantities, halves",
+   "passed": true,
+   "detail": "energy difference -2.93e-05(0.000224), p 0.9; specific heat difference 0.00165(0.00186), p 0.405; width difference 0.000227(0.00113), p 0.847"
+  },
+  {
+   "name": "304 tiles, beta 1, three quantities, quarters",
+   "passed": true,
+   "detail": "energy difference -5e-05(0.000346), p 0.889; specific heat difference 0.00311(0.00233), p 0.224; width difference 4.8e-05(0.00102), p 0.964"
+  },
+  {
+   "name": "684 tiles, beta 1, three quantities, halves",
+   "passed": true,
+   "detail": "energy difference -2e-05(0.000212), p 0.928; specific heat difference -0.00223(0.00226), p 0.357; width difference 0.000257(0.00103), p 0.809"
+  },
+  {
+   "name": "684 tiles, beta 1, three quantities, quarters",
+   "passed": true,
+   "detail": "energy difference -0.00017(0.000276), p 0.557; specific heat difference -0.00387(0.00273), p 0.199; width difference 0.000434(0.00127), p 0.742"
+  },
+  {
+   "name": "796 tiles, beta 1, three quantities, halves",
+   "passed": true,
+   "detail": "energy difference -4.36e-05(0.000142), p 0.768; specific heat difference 0.00381(0.00239), p 0.155; width difference -0.00171(0.000963), p 0.119"
+  },
+  {
+   "name": "796 tiles, beta 1, three quantities, quarters",
+   "passed": true,
+   "detail": "energy difference -8.23e-05(0.00017), p 0.644; specific heat difference 0.000828(0.0029), p 0.784; width difference -0.00159(0.00137), p 0.286"
+  },
+  {
    "name": "76 tiles, all lines together, halves",
    "passed": true,
    "detail": "sum of squares 61.9 on 39, p 0.0112; by flipping whole seeds 0.0625"
@@ -209,5 +239,5 @@
   }
  ],
  "findings": [],
- "seconds": 24.8
+ "seconds": 3.6
 }

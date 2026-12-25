@@ -1,7 +1,8 @@
 """G36P. Every stuck state, searched (gates/protocols/plan-gaps.md).
 
 1,000 quenches to zero temperature on 76 tiles and 200 on 199 tiles, seeds gates/G36P/<cell>/<k>: M6's own quench (a random tiling after max(200, N) sweeps at
-beta 0, then 8 N sweeps in which no move may raise the energy, compiled Metropolis, stopped at energy 2). Every end state above the lowest energy 2 is searched
+beta 0, then 8 N sweeps in which no move may raise the energy, compiled Metropolis, stopped at the lowest energy). The lowest energy of each cell is not assumed: it is the
+lowest level of the complete count in gates/records/G32.json, printed with M5's record beside it (docs/m5/exit-test.md, part 2). Every end state above it is searched
 breadth first through all tilings that moves of no cost reach (gates/g36p_plateau.c, the runner's own; M6 used its own search in Python), up to 2,000,000 of
 them, and at each one every flip is tried.
 Lines, per cell: no stuck state has a way down, that is no move in its plateau lowers the energy. A plateau of more than 2,000,000 tilings without a lowering move
@@ -12,6 +13,7 @@ of stuck runs with M6's (48 of 400; 199 tiles as in its log), and a check of the
 Run:  python gates/g36p_stuck_states.py [WORKERS]        every stuck run: gates/records/logs/plan/G36P.csv
 """
 import ctypes
+import json
 import math
 import subprocess
 import sys
@@ -27,7 +29,9 @@ from scripts.m5.common import start_state
 from scripts.m6.common import hot_sweeps
 from src.sampler.fast import FastSampler
 
-RUNS, LIMIT, CAP, LOWEST = {76: 1000, 199: 200}, 2_000_000, 8, 2
+RUNS, LIMIT, CAP = {76: 1000, 199: 200}, 2_000_000, 8
+COUNTS = json.loads((ROOT / "gates" / "records" / "G32.json").read_text())["counts"]
+LOWEST = {n: min(int(e) for e in COUNTS[f"{n} up to 4"]["levels"]) for n in RUNS if COUNTS[f"{n} up to 4"]["complete"]}
 TABLE = ROOT / "gates" / "records" / "logs" / "plan" / "G36P.csv"
 LIB = None
 
@@ -60,24 +64,29 @@ def quench(job):
     s.run(hot_sweeps(tiles))
     s.set_beta(math.inf)
     end = s.attempts + CAP * tiles * s.n
-    while s.energy > LOWEST and s.run_until(s.energy - 1, end - s.attempts):
+    while s.energy > LOWEST[tiles] and s.run_until(s.energy - 1, end - s.attempts):
         pass
     if s.verify() != s.energy:
         raise AssertionError("energy recount failed")
-    if s.energy == LOWEST:
-        return tiles, k, LOWEST, None, None
+    if s.energy < LOWEST[tiles]:
+        raise AssertionError(f"energy {s.energy} below the lowest of the exact count")
+    if s.energy == LOWEST[tiles]:
+        return tiles, k, int(s.energy), None, None
     found, again = plateau(s), None
     if found[4]:                                                             # the same plateau from other states of it: moves of no cost only
         again = []
         for _ in range(3):
             s.run(50)
-            again.append(plateau(s)[0] if s.energy > LOWEST else -1)
+            again.append(plateau(s)[0] if s.energy > LOWEST[tiles] else -1)
     return tiles, k, int(s.energy), found, again
 
 
 def main(workers):
     g, rows = Gate("G36P", "Every stuck state searched for a way down"), []
     library()
+    m5 = " ".join((ROOT / "docs/m5/exit-test.md").read_text().split())
+    at = m5.index("The lowest energy is 2")
+    print(f"  lowest energy by the complete count of G32: {LOWEST}; levels {', '.join(f'{n}: ' + str(COUNTS[f'{n} up to 4']['levels']) for n in RUNS)}; docs/m5/exit-test.md: \"{m5[at:at + 60]}..\"")
     jobs = [(n, k) for n, m in RUNS.items() for k in range(m)]
     with Pool(workers) as pool:
         for i, r in enumerate(pool.imap_unordered(quench, jobs, chunksize=1), 1):

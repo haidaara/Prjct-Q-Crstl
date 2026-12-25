@@ -1,11 +1,14 @@
 """G37P. Halves and quarters of M5's chains (gates/protocols/plan-gaps.md).
 
 For energy, specific heat and width W2 at every point of M5's scan (five cells of 76 to 3,571 tiles, fourteen temperatures from beta 0 to 4; 3,571 tiles
-to 3.5): the value from the first half of every chain against the second half, and from the first quarter against the last quarter.
+to 3.5; and the cells of 304, 684 and 796 tiles at beta 1): the value from the first half of every chain against the second half, and from the first quarter against the last quarter.
 
 Lines (per cell). For each quantity, temperature and split: the eight differences, their mean over their scatter, Student's law with 7 degrees of
 freedom, p > 0.001 each. "All together": the lines of one cell turned into normal scores of the same p, squares summed, chi-square, p > 0.001; halves and
 quarters are two sums, because they use the same readings.
+
+Added after the first run (gates thread, 15:05 UTC): the points of 304, 684 and 796 tiles stood in the table but in no line; now one line per cell and split for their
+three quantities. The first record is logs/plan/G37P_first.json and .log; nothing else changed.
 
 Data: M5's own chains, made on 23 December with M5's settings and seeds (their exit test repeats December's digit for digit); no new chain. Specific heat
 of a piece: beta^2 times the variance of its energies over the number of tiles; pieces of equal length have the same bias, which leaves the difference.
@@ -88,6 +91,10 @@ def main(workers):
                     text += f"; beta {k[1]} again with {4 * CHAINS} new chains: difference {r[0]:.3g}({r[1]:.3g}), p {r[3]:.3g}"
                     bad = bad if r[3] <= P_REPEAT else [x for x in bad if x != k]
                 g.line(f"{n} tiles, {q}, {split}", not bad, f"{len(mine)} temperatures; smallest p {mine[worst][3]:.3g} at beta {worst[1]} (difference {mine[worst][0]:.3g}({mine[worst][1]:.3g})){text}")
+    for n, split in itertools.product((304, 684, 796), SPLITS):
+        mine = {k: r for k, r in lines.items() if (k[0], k[3]) == (n, split)}
+        g.line(f"{n} tiles, beta 1, three quantities, {split}", len(mine) == 3 and min(r[3] for r in mine.values()) > P_LINE,
+               "; ".join(f"{k[2]} difference {r[0]:.3g}({r[1]:.3g}), p {r[3]:.3g}" for k, r in mine.items()))
     signs = np.array(list(itertools.product((1, -1), repeat=CHAINS)))
     for n, split in itertools.product(BASIC, SPLITS):
         mine = [r for k, r in lines.items() if (k[0], k[3]) == (n, split)]
