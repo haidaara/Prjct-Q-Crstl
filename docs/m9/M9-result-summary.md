@@ -14,7 +14,7 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 
 | Question | Answer |
 |---|---|
-| Mismatches a pore forces, per edge length of a wall cut from a hot tiling | 0.715(0.038), the same for six sizes and shapes within 7% |
+| Mismatches a pore forces, per edge length of a wall cut from a hot tiling | 0.715(0.038), six sizes and shapes lie within 7% of their mean |
 | The same, wall made at beta 2 | 5.7(0.5) times less |
 | A wall that fits the ideal tiling, against no pore | 1.5(0.9) fewer; more than 1.3 additional ones are excluded |
 | Unpaired mismatches at the end, other speeds and histories over the normal case | 0.996(0.003) to 1.002(0.004) |
@@ -43,7 +43,7 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 ## 3. Conclusions drawn from theory
 
 * **Lemma (note, Section 3, with proof):** a ribbon end at a rigid wall has a fixed kind of arrow. At a double arrow nothing ever passes; at a single one mismatches pass one at a time with alternating sides. So the net side of a piece moves by at most the number of its free ends. It held on all 123,668 pieces.
-  The Independent review listed every tiling round walls of 3 to 55 tiles with its own program and found no exception; larger walls rest on the proof and the counts of the runs. The References thread checked the proof (its note 28) and knows no earlier statement (its note 25); that covers its own reading notes only, and three likely sources are unread.
+  The Independent review listed the tilings round 113 walls of 3 to 55 tiles, nearly all drawn at random, with its own program and found no exception (for two walls it checked 40,000 of the tilings); other and larger walls rest on the proof and the counts of the runs. The References thread checked the proof (its note 28) and knows no earlier statement (its note 25); that covers its own reading notes only, and three likely sources are unread.
 * The walk model has no fitted number and gives the shares to within 0.05, always a little above, as predicted. It is read at the loss of the tilings, which is taken from them; it says by which door, not how many. Why it lies above is open: traps, or a door step slower than others, would both do it.
 
 ## 4. Method
