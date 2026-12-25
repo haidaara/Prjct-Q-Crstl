@@ -130,6 +130,12 @@ def close():
     if e is None:
         gate.unjudged("E the exit test run again", "waits for the full store and the final head")
     else:
+        used, last = OUT / "exit_tree", "97526c8"                  # M8's final head: the same files as in the tree of the run?
+        blob = lambda where, at, f: subprocess.run(["git", "rev-parse", f"{at}:{f}"], cwd=where, capture_output=True, text=True, check=True).stdout.strip()   # noqa: E731
+        files = ["src", "tests", "docs/m8/logs/exit_test.log", "docs/m8/logs/results.json"] + [f"scripts/m8/{n}.py" for n in ("exit_test", "common", "parts")]
+        pairs = {f: (blob(used, "HEAD", f), blob(ROOT, last, f)) for f in files}
+        print("  git objects of the run and of", last, {f: (a[:10], b[:10]) for f, (a, b) in pairs.items()})
+        gate.line(f"E the files of the run are those of the final head {last}", all(a == b for a, b in pairs.values()), ", ".join(f"{f} {b[:10]}" for f, (a, b) in pairs.items()))
         gate.line("E the exit test run again", e["exit"] == 0 and e["log equal"] and e["results equal"] and not e["runs made that were missing"],
                   f"{e['lines']} lines, log equal: {e['log equal']}, results.json equal: {e['results equal']}, runs missing in the store: {len(e['runs made that were missing'])}")
     gate.close()
