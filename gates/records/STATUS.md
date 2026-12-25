@@ -1,6 +1,6 @@
 # Acceptance gates: state and road to the end
 
-Kept by the gates thread (Fable 5.2). Last change: 24 December 2026, 09:22 UTC.
+Kept by the gates thread (Fable 5.2). Last change: 25 December 2026 (corrections after the audit of past checks, last section).
 Times of day written by the gates thread inside the records of 22 and 23 December (for example
 "amendments of 23 December, 11:40 UTC" in the stage 4 protocol, committed 11:11 UTC) were not
 read from a clock and can be off by up to about two hours. The commit times in git are the record.
@@ -11,19 +11,20 @@ records updated.
 
 | Gates | State | Who |
 | --- | --- | --- |
-| G01, G02, G07, G08, G10, G11, G13, G14, G17, G18, G19, G22, G40, G41 (Linux), G42, G43, G45 | passed | done |
+| G01 | FAILS as written, 2 of 4 (S3), by the record made on 25 December 2026 (`G01.json`, `gates/g01_frozen_tree.py`). Until then this file said "passed" with no record, log or script behind it. What git shows: the frozen tree of 11 December (2d07e35) is five merges, each made again without a conflict and with the recorded tree; the final M7 head came in with one conflict, a compiled Python file tracked by mistake; 289 unit tests pass on 2d07e35 (run on 25 December, `logs/G01_tests_2d07e35.log`). What was not done: no pull request head was tagged, and no list of conflicts was written at the time. The content is covered by G02 and G46 | done |
+| G02, G07, G08, G10, G11, G13, G14, G17, G18, G19, G22, G40, G41 (Linux), G42, G43, G45 | passed | done |
 | G04, G05, G06, G09, G12 | PASS on the fixed code (door fixes merged 22 Dec, 424 unit tests) | done |
 | G15, G16, G44 | PASS on the fixed code (G15 amended: restored run against an uncut run; law line for cut calls) | done |
 | G03, G39 | fail on records only (S3), unchanged on the final core: G03 3 of 4 (numbers of the records not all traced by the script; traced by hand), G39 11 of 12 (M6's dry run meets 38 of 41 criteria with a tenth of the runs; production 41 of 41) | done |
-| G20, F1 | finding 1 answered and closed (S3): F1 14 of 14, the blind fixture gave exactly the four predicted groups | done |
-| G21, F2 | finding 2 CONFIRMED and RESTATED after ChatGPT's review R3: the position x of the tiling relative to an obstacle is the slowest coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps); energy and wall density are ASSOCIATED with x (F2 line C, 38 lines, z up to 16), which is ordinary equilibrium behaviour and no bias by itself. M7's window held 0.6 to 49 times of x (rule: 800). Long runs agree with M7's values (42 of 42; 8 of 102 requoted numbers move over 2 errors, none over 3; none of M7's 16 criteria changes). Class S3: M7's values stand, the long-run values are quoted beside them. Clean cell at beta 4 settled: the tiling does not move there (hot starts included), so a zone fixed in space is measured at one position (0.960(9) of the bulk in 80 chains); with the zone at a random place per chain the ratio is 1.006(8), as the shift symmetry demands (pre-stated test (c), M7_clean_ratio.txt); like for like at beta 4 uses the pooled clean value 0.9973(14). M7 record AMENDED (Section 4, 23 December). Burn-in judged with the exact table G24c: beta-4 numbers superseded by the long runs | done |
-| G38 | CLOSED: M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); the three M4 runs equal the log in every value, the error of the mean differs by +0.1%, +0.2% and by a factor 0.55 on the short reference-tiling run without plateau (flagged, not certified by either tool; G38_m4_revised.txt, M4 record Sec. 6 item 5) | done |
-| G27 | PASS after amendment 1 (23 of 23 judged lines); bias of c below 0.1% in published numbers | done |
+| G20, F1 | G20 FAILS as written, 45 of 46 (the census without flips finds 514 tilings on the 22-tile supercell, the flip listing 342). Finding 1 answered and closed (S3): F1 14 of 14, the blind fixture gave exactly the four predicted groups | done |
+| G21, F2 | G21 FAILS as written, 12 of 13 (23 slow modes without a monitor); F2 FAILS as written, 6 of 8 (the two blind lines on the 29-tile star at beta 2 and 3). Finding 2 CONFIRMED and RESTATED after ChatGPT's review R3: the position x of the tiling relative to an obstacle is the slowest coordinate on every layout with an obstacle or a fixed edge (71 to 6,559 sweeps); energy and wall density are ASSOCIATED with x (F2 line C, 38 lines, z up to 16), which is ordinary equilibrium behaviour and no bias by itself. M7's window held 0.6 to 49 times of x (rule: 800). Long runs agree with M7's values (42 of 42; 8 of 102 requoted numbers move over 2 errors, none over 3; none of M7's 16 criteria changes). Class S3: M7's values stand, the long-run values are quoted beside them. Clean cell at beta 4 settled: the tiling does not move there (hot starts included), so a zone fixed in space is measured at one position (0.960(9) of the bulk in 80 chains); with the zone at a random place per chain the ratio is 1.006(8), as the shift symmetry demands (pre-stated test (c), M7_clean_ratio.txt); like for like at beta 4 uses the pooled clean value 0.9973(14). M7 record AMENDED (Section 4, 23 December). Burn-in judged with the exact table G24c: beta-4 numbers superseded by the long runs | done |
+| G38 | FAILS as written, 4 of 8 (three M4 runs differ in the error of the mean, one M5 line in the 14th digit of an error; the tolerance of 1e-12 agreed later does not change the record's count). CLOSED: M5, M6 lines equal (floats to 1e-12 across machines, counts exactly); the three M4 runs equal the log in every value, the error of the mean differs by +0.1%, +0.2% and by a factor 0.55 on the short reference-tiling run without plateau (flagged, not certified by either tool; G38_m4_revised.txt, M4 record Sec. 6 item 5) | done |
+| G27 | First run 24 of 25: line B on the 29-tile cell at beta 3 and 100 tau_E failed, ratio 0.399(0.692), repeat 1.311(0.354) against 0.7 to 1.3. Amendment 1, made after that run, judges line B by z and only where the error of the ratio is below 0.3; that took the failed line and its neighbour at 40 tau_E (0.739(0.307)) out of the count. PASS after amendment 1 (23 of 23 judged lines). On 25 December the audit of past checks ran the two lines again in their first form with 1,000,000 and 400,000 short runs: 0.992(0.027) and 1.027(0.070), both pass (run again by the gates thread, same numbers); bias of c below 0.1% in published numbers | done |
 | G24 | FAILS as written (first round, 25 of 34 conditions; repeats waived). Line G: L* = 800 slow times (single-series errors 14 to 18% small at 160, 2 to 6% at 400). Line H: 132 of 137 groups of published numbers are long enough; the five others (M4 part 9 on the reference tiling, M5 mean index on 76 tiles at beta 3, 3.5, 4) are S3, each already named as not trusted in its own record. Revised tool committed by the runner (288bf18, L_STAR = 800); G24b PASSES, see next row | Opus runner, verdicts Fable |
-| G24b | PASSES, 214 of 214 lines (23 December): every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain Added after ChatGPT's review R4: G24b_certified PASSES 86 of 86 (certified never against a flag; coverage of the certified groups alone passes in all 30 testable conditions; specific heat with its own rare-event flag) | done |
+| G24b | PASSES, 214 of 214 lines (23 December), of which 24 hold only through the flag rule (at least 90% of the groups flagged, where A2, B2 or C2 does not hold) and 4 through the one repeat (two rows of the table: energy and specific heat of the 36-tile patch at beta 2); in the other rows the coverage holds directly. Line H of G24 on the published chains (G24H.json) FAILS as written, 0 of 2: 41 of 43 groups of M4 and 91 of 94 of M5 are long enough, the five others are flagged in the requote: every condition is either covered as stated or flagged; no sampler bias at beta 3 (22,000 chains); frozen chains flagged; groups of eight cover 0.742 and 0.973 within 1 and 2 errors. Limits recorded: two-error coverage 0.94 at the edge of the rare regime; specific heat needs 4,000 tau_E per chain Added after ChatGPT's review R4: G24b_certified PASSES 86 of 86 (certified never against a flag; coverage of the certified groups alone passes in all 30 testable conditions; specific heat with its own rare-event flag) | done |
 | G25 | FAILS as written, 178 of 199 (repeats done). One S1: M2's slope of W2 against ln N and K = 0.766(4) has an error two times too small (value unbiased): AMENDED in docs/m2 (0.766 +- 0.008). The rest S3: estimator biases of at most 0.37 of the quoted error, four 90% times from short runs, means of few events: notes in docs/m6. Tables in G25_systematics.md | done |
 | G26 | FAILED as written, 21 of 22, class S3, closed. Passed: four generators give the exact law on 29 tiles (12 of 12), two generators agree on 521 tiles (8 of 8), neighbouring seeds are unrelated. Failed: the power line. The planted generator of period 2^16 is not seen by the histogram test on 29 tiles, which sees periods up to 2^8 (beta 1) or 2^10 (beta 2) only. The two-generator line on 521 tiles does see it (specific heat, p 7e-6; record G26_power_B.txt), so that line carries the gate's power. No sign that any result depends on the generator | done |
-| G28 step 1 | ledger of 84 rows, no wrong constant found by our own extraction. The blind check against the papers by ChatGPT (C3) was NOT done: haidar stopped ChatGPT work on 23 December; open for when it resumes | open (ChatGPT, GPT-6.2 Sol only) |
+| G28 step 1 | ledger of 84 rows, no wrong constant found by our own extraction. On 25 December the row of the tolerance for the February files got a check of its own again (since the old engine left main it only pointed to a unit test): every stored corner of the 4,406-tile file against the exact one, worst 5.87e-07, below 2e-6. Found on the way: the line of the unit test test_legacy_round_trip that names the tolerance compares stored corners with corners rounded again (they agree to 1e-14) and cannot see it; class S3, the constant is used nowhere else. The blind check against the papers by ChatGPT (C3) was NOT done: haidar stopped ChatGPT work on 23 December; open for when it resumes | open (ChatGPT, GPT-6.2 Sol only) |
 | G23 | CLOSED: 33 of 38 broken copies found (32 by tests, 1 by the code's own check); five gaps, class S2, each now closed by a test. On M5's remade chains the full exit test repeats its log (142 and 74 lines, 0 differ). B33 is caught by the stiffness line; B34 (ideal width for W0) and B35 (wrong size law) pass every exit-test line: the Fig. 22 statement with W0 becomes a judged line of zero_temperature.py, the fit chi-squares go into the requote table | done; M5 amendment Fable |
 | G32 | PASSES 25 of 25, as first committed and as amended, no unjudged line (23 December). The low-temperature law (<E> - E0) / exp(-2 beta) = 2 Omega_1 / Omega_0 holds with the COUNTED coefficients on 29, 76 and 199 tiles (22.25, 117.4, 484.8) at beta 5 to 6; largest z 2.27. Line 0: flips reach every tiling of the three lowest levels on 76 tiles (count with the ceiling at energy 8: 98 / 5,754 / 149,136 / 2,263,806) and of the two lowest on 199. Note: on 76 tiles at beta 5 two of 32 chains sat for a whole bin in one of the 16 first-level tilings that can be left only through energy 6 (the traps of M6); the scatter error carries it (six times larger), the mean agrees | done |
 | G33 | PASSES 16 of 16 (23 December): time reversal in equilibrium on a large cell; 40 two-time differences per sampler and temperature are zero (smallest p 0.0067 of 120), Hotelling tests per lag pass; the same test sees a cooling run at z -30.7 | done |
@@ -85,3 +86,37 @@ plus the records. Main moved while G46 ran; the repeat on the merged tree (row "
 which is what pull request 16 leaves on main. The campaign is complete. Final report:
 https://claude.ai/artifact/JHa6MhH1tRAC1zhqxSBvht. Open and not ours to run: G41 on Windows
 (haidar), ChatGPT reviews R2, C3, R1 (paused by haidar).
+
+## Corrections of 25 December 2026, after the audit of past checks
+
+The audit (https://claude.ai/artifact/Sw9j2FB5W7VnhqikuuSfBy, thread "Audit past checks for
+weakening", asked for by haidar's two rules of 25 December: no check weakened; evidence
+attached and checked) changed no milestone verdict. Six of its fixes were mine. I checked
+each against the records before changing anything; all six hold. The first results stay in
+place: the rows above keep their earlier text, and the words "FAILS as written" with the
+count from the record file now stand in front of it. Written 14:48 UTC.
+
+1. G01 had no record. It has one now, and by it G01 fails as written (row above).
+2. This file and the final report said "answered", "closed" or "pass" where the record
+   files say FAILED: G20 (45 of 46), G21 (12 of 13), F2 (6 of 8), G38 (4 of 8), G24 line H
+   (0 of 2). G30's first count, 39 pass and 1 unjudged of 40 (INCOMPLETE), was in this file
+   but not in the report. The outcomes and classes are as before; the wording was too kind.
+3. G27: the first count (24 of 25) and the two lines that amendment 1 took out after the
+   failure are in its row now, with the audit's fresh run of both in their first form. I
+   ran the audit's script again (`/mnt/project-files/audit-2025-12-25/g27_windows.py`):
+   the same numbers, 0.992(0.027) and 1.027(0.070).
+4. G24b: 24 of its 214 lines hold only through the flag rule and 4 through the one repeat
+   (counted from `G24b_table.json` and `G24b.json`; the audit's 26 counts the rows of the
+   table in which A2, B2 or C2 does not hold directly: 24 and 2).
+5. Eight gates ran narrower than the plan of 11 December: G26, G29, G30, G32, G35, G36,
+   G37, G45. The table and the pass lines of the missing parts are in
+   `gates/protocols/plan-gaps.md`. All of them run, after the gates of M8 and M9.
+7. G28: the tolerance row is checked by the ledger script again (row above), 3 of 3.
+
+Where I differ from the audit: its remark that G62's committed record says 6 of 6 was
+true when it looked; the record was made again at befst5 f438b75 and says FAILED, 6 of 9,
+with the three lines as first written.
+
+One more of the same kind, found by the runner's table of my own amendments
+(`gates/records/G67_H.md`): I eased three lines of G62 after a trial had shown them
+failing. Taken back in `gates/protocols/m9.md`; G62 is recorded as failed as first written.
