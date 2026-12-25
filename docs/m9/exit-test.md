@@ -53,6 +53,8 @@ v = 0.03 in part b, 80 for pore, pin and ghost in part c.
 **Tests.** No committed test of M9 was removed, skipped or given a wider tolerance later (`git log -p -- tests/m9`). Two were made weaker *before* their first commit, because what they asserted is false. The random ragged
 holes first asked that every door is used; in 2 of 8 holes some never are, so the test asks that every used end is a door and that at least 70% of the doors are used, and the note says "necessary, not
 sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
+Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
+planted in their counting had passed all tests before the second was written), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
 
 **Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
@@ -133,6 +135,8 @@ Class F at zero temperature behind the front. Share = lost alone through a door 
 
 * **7.1** Straight front, uniform cooling and heat bath leave as many mismatches at the end as the normal case at the same places, within 20%.
 * **7.2** Heat bath leaves as many unpaired mismatches as Metropolis, within 10%.
+* After uniform cooling a place has been cold for longer than a place behind a front when both runs have had the same total time (M8). So 3.2 and 7.1 for uniform cooling compare what is left after a hold of 30,000 sweeps, and
+  are no test of what the front does while it passes.
 * Reported: flips stopped behind the front; long anneals against the floor and against what the front left.
 
 **How a line is judged.** An equality "within X" passes if the difference is at most X *and* three standard errors are at most X. "Beyond

@@ -141,3 +141,48 @@ def test_every_check_can_fail():
         assert [k for k, ok in C.judge(spoilt).items() if not ok] == [name]
     out = got["evidence"]["doors_sum"]
     assert not C.judge({"doors_sum": [*out[:2], out[2] + 1, out[3]]})["doors_sum"]
+
+
+@needs_compiler
+def test_every_violation_is_counted():
+    """The numbers behind the checks: one thing is made wrong at a time, and the count of violations rises by
+    one in the check it belongs to and in no other (a lost piece counts in two)."""
+    s, shape, names = C.layout(spec(seed="m9/test/run/3"))
+    reader = C.Reader(s, shape, names)
+    C.cool(s, spec())
+    clean = reader.evidence(s)
+    assert all(C.judge(clean).values())
+    first, doors, still, pieces = dict(reader.first), set(reader.doors), reader.still.copy(), s.pieces()
+
+    def failed(*want):
+        got = reader.evidence(s)
+        assert {k for k, ok in C.judge(got).items() if not ok} == set(want)
+        assert all(got[k][0] == 1 for k in want)
+        assert all(got[k] == clean[k] for k in clean if k not in want)
+        reader.first, reader.doors, reader.still = dict(first), set(doors), still.copy()
+
+    reader.still[3, 1] += 1
+    failed("still")
+    reader.doors = doors - {next(iter(s.doors()))}
+    got = reader.evidence(s)["doors_free"]
+    assert got[0] == 1 and not C.judge({"doors_free": got})["doors_free"]
+    reader.doors = set(doors)
+    for p in (next(p for p in pieces if any(p.free)), next(p for p in pieces if p.ends and not any(p.free))):
+        key = p.family, p.ends
+        reader.first[key] = first[key]._replace(least=first[key].least + 1)
+        failed("pieces")
+        reader.first[key] = first[key]._replace(net=p.net + sum(p.free) + 1)
+        got = reader.evidence(s)["turnstile"]
+        assert got[0] == 1 and got[2] >= sum(p.free) + 1
+        reader.first[key] = first[key]._replace(net=p.net + sum(p.free))
+        assert reader.evidence(s)["turnstile"][0] == 0
+        del reader.first[key]
+        got = reader.evidence(s)
+        assert got["pieces"][0] == got["turnstile"][0] == 1
+        reader.first = dict(first)
+    shut = next(i for i, p in enumerate(pieces) if p.ends and not any(p.free) and "pin" not in (p.start, p.end))
+    wrong = [*pieces]
+    wrong[shut] = wrong[shut]._replace(least=abs(wrong[shut].net) + 1)
+    s.pieces = lambda: wrong
+    got = reader.evidence(s)
+    assert got["floor"][0] == 1 and not C.judge(got)["floor"]
