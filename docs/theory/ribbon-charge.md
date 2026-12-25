@@ -292,6 +292,18 @@ leave every end arrow free. Part B samples states; it does not list them.
 | Jeong and Steinhardt, Phys. Rev. B 48, 9394 (1993) [read] | a worm as a chain of spins | the charge and its value from the cell |
 | Kenyon, Algorithmica 9, 382 (1993) [read on the page] | ribbons, their invariance, the height of a hole, for unmarked tilings | matching rules |
 
-The first three must be read on the page, with Grunbaum and Shephard's section on holes in
-Penrose tilings, before any of this is called new in a paper. The References thread has been
-asked to do so (25 December 2026).
+| Socolar, in DiVincenzo and Steinhardt (eds.), ch. 8, pp. 238-241 [read by the References thread] | the decapod *charge*: the signed circulation of single arrows round a loop that encloses a hole, zero when the inside can be filled without defects | a law per ribbon; a balance with open ends; an energy bound |
+| Socolar, Lubensky and Steinhardt, Phys. Rev. B 34, 3345 (1986) [read] | a mismatch annihilates only with one on the same Ammann line | signs counted per line; the value from the cell; walls |
+
+Reading by the References thread, 25 December 2026 (brain map note 25). The forced count of
+two mismatches per Fibonacci cell is prior art (Entin-Wohlman et al. 1988, abstract only,
+paywalled; Kleman 2013 parts I and II, read) and must be cited, not claimed. Kleman has the
+opposite signs of the two mismatches of a flip, but no signed count along a line and no
+balance law. The decapod charge of Socolar is the nearest idea and must be cited: it is a
+charge of a hole, read on a loop round it, where the charge here is a charge of a ribbon,
+read along it. Against all sources read, the balance law per ribbon with open ends
+(Theorem 2), the closed formula (Theorem 4) and the bound with pores and pins (Theorem 5)
+were not found. Xie and Han (arXiv 2612.38759) use no matching-rule energy; arXiv
+2603.13553 never counts violations. Still to read before writing a paper: Grunbaum and
+Shephard on holes in Penrose tilings (no online copy at AUB), Frenkel, Henley and Siggia,
+Phys. Rev. B 34, 3649 (1986), Misirpashaev (1995), and Entin-Wohlman et al. in full.
