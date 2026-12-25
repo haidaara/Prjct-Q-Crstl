@@ -1,12 +1,17 @@
 {
  "gate": "G67_wang",
  "title": "G67 D: the statements of M9's Section 3.11 about Wang et al., beside the paper and the References thread's notes",
- "commit": "884acc9a5dcb4e68faa5cc3ed13c1e296e2dd59e",
+ "commit": "f2e569a4c23bcf47ec4a9b0375f8728bea4d18e4",
  "passed": false,
- "lines_passed": 2,
+ "lines_passed": 3,
  "lines_unjudged": 1,
  "status": "INCOMPLETE",
  "lines": [
+  {
+   "name": "C what 3.2 says of the Independent review stands in its report",
+   "passed": true,
+   "detail": "113 walls, 112 drawn at random, 2 with 40,000 of the listed tilings checked"
+  },
   {
    "name": "D every passage stands on the page or in the note named",
    "passed": true,
@@ -20,10 +25,10 @@
   {
    "name": "D the record's words say what the passages say",
    "passed": false,
-   "unjudged": "read by the gates thread from this log; remarks in rows 2, 4 and 5",
+   "unjudged": "read by the gates thread from this log; rows 2, 4 and 5 have a remark",
    "detail": ""
   }
  ],
  "findings": [],
- "seconds": 6.4
+ "seconds": 5.4
 }

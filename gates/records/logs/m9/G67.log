@@ -57,6 +57,8 @@ A. logs of docs/m9/logs: 95,794 characters, 2,373 numbers in JSON files
    exit-test.md         1,200  verbatim in a log
    exit-test.md         1,200  verbatim in a log
    exit-test.md           1.2  verbatim in a log
+   exit-test.md           113  JSON number 1.130491552173289 x100
+   exit-test.md        40,000  NOT FOUND:  with a program of its own; for two of the walls it checked 40,000 of the listed tilings, for the others a
    exit-test.md           3.3  number of a heading
    exit-test.md          0.63  verbatim in a log
    exit-test.md          0.06  verbatim in a log
@@ -579,6 +581,8 @@ A. logs of docs/m9/logs: 95,794 characters, 2,373 numbers in JSON files
    exit-test.md        12,600  NOT FOUND: and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,50
    exit-test.md        12,500  verbatim in a log
    exit-test.md        12,481  verbatim in a log
+   exit-test.md           3.1  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
    exit-test.md           3.7  verbatim in a log
    exit-test.md          3.10  JSON number 0.030978014012270072 x100
    exit-test.md          17.6  verbatim in a log
@@ -646,6 +650,8 @@ A. logs of docs/m9/logs: 95,794 characters, 2,373 numbers in JSON files
    M9-result-su           7.1  verbatim in a log
    M9-result-su          0.06  verbatim in a log
    M9-result-su       123,668  verbatim in a log
+   M9-result-su           113  JSON number 1.130491552173289 x100
+   M9-result-su        40,000  NOT FOUND: wn program and found no exception (for two walls it checked 40,000 of the tilings); other and larger walls
    M9-result-su          0.05  verbatim in a log
    M9-result-su           2.3  verbatim in a log
    M9-result-su           3.1  verbatim in a log
@@ -701,8 +707,8 @@ A. logs of docs/m9/logs: 95,794 characters, 2,373 numbers in JSON files
    research-not           1.9  verbatim in a log
    research-not          17.6  verbatim in a log
    research-not           2.9  verbatim in a log
-[FAIL] A as first written: every number of the record stands in a log, digit for digit: 695 of 702 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 288,000, 109.5, 83.4, 5.40, 3.11, 166203, 12,600
-[FAIL] A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph: 701 of 702; found in no log: 12,600; beside: only a part of a longer number none
+[FAIL] A as first written: every number of the record stands in a log, digit for digit: 699 of 708 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 288,000, 109.5, 83.4, 5.40, 40,000, 3.11, 166203, 12,600, 40,000
+[FAIL] A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph: 705 of 708; found in no log: 40,000, 12,600, 40,000; beside: only a part of a longer number none
 A. only in after_the_fact, beside_wang, dead_doors: 0.9197 in exit-test.md, Section 3 on, marked: , `after_the_fact.log`, G): the pore that fits -1.45, error 0.9197 against 0.9191 here; the pin that fits 
 A. only in after_the_fact, beside_wang, dead_doors: 0.8557 in exit-test.md, Section 3 on, marked:  error 0.9197 against 0.9191 here; the pin that fits -1.80, 0.8557 against 0.9053; the steps of 4.2 0.1359
 A. only in after_the_fact, beside_wang, dead_doors: 0.0188 in exit-test.md, Section 3 on, marked: 053; the steps of 4.2 0.1359, 0.0118 both ways, and 0.1653, 0.0188 against 0.0195. No verdict depends on t
@@ -732,7 +738,7 @@ A. only in after_the_fact, beside_wang, dead_doors: 1.55 in exit-test.md, Sectio
 A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, number of a heading: 3), P4 and 6.2 are predictions that could have failed.  ### 3.10 Open points  1. **The pairs that stay.*
 A. only in after_the_fact, beside_wang, dead_doors: 142 in exit-test.md, Section 3 on, the word stands later in the sentence:  not known. In the best of the three anneals of each layout 142 of the 180 pairs, 79%, are on ribbons t
 A. only in after_the_fact, beside_wang, dead_doors: 0.613 in exit-test.md, Section 3 on, marked:  window of 3 edge lengths; the ideal tiling of the cell has 0.613. *Strain* is the mean phason strain in 
-A. only in after_the_fact, beside_wang, dead_doors: 0.088 in exit-test.md, Section 3 on, marked:  in the end to "negligible levels" of disorder. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 
+A. only in after_the_fact, beside_wang, dead_doors: 0.088 in exit-test.md, Section 3 on, marked:  still lies a little lower on the meeting line. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 
 A. only in after_the_fact, beside_wang, dead_doors: 0.0058 in exit-test.md, Section 3 on, marked: n.** Right after the front the order on the meeting line is 0.0058 lower than at the sides, but without a 
 A. only in after_the_fact, beside_wang, dead_doors: 0.0012 in exit-test.md, Section 3 on, marked: as well: the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would
 A. only in after_the_fact, beside_wang, dead_doors: 0.0016 in exit-test.md, Section 3 on, marked: : the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would have b
@@ -773,22 +779,22 @@ A. only in after_the_fact, beside_wang, dead_doors: 0.0024 in exit-test.md, Sect
 A. only in after_the_fact, beside_wang, dead_doors: 0.0335 in exit-test.md, Section 3 on, marked:  0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0026) for uniform cooling.  **What th
 A. only in after_the_fact, beside_wang, dead_doors: 0.0026 in exit-test.md, Section 3 on, marked: (0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0026) for uniform cooling.  **What this comp
 A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, marked: ide nothing either.  Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on th
-A. only in after_the_fact, beside_wang, dead_doors: 12,500 in exit-test.md, Section 3 on, marked: a 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now
-A. only in after_the_fact, beside_wang, dead_doors: 12,481 in exit-test.md, Section 3 on, marked: printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given w
+A. only in after_the_fact, beside_wang, dead_doors: 12,500 in exit-test.md, Section 3 on, marked: a 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); nine numbers of 3.1, the seve
+A. only in after_the_fact, beside_wang, dead_doors: 12,481 in exit-test.md, Section 3 on, marked: printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); nine numbers of 3.1, the seven errors
 A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, marked: hecks of the lemma. The range "18 to 22 above the floor" in 3.10 gave way to the 17.6(2.9) of 3.4. No ot
 A. only in after_the_fact, beside_wang, dead_doors: 0.115 in lesson.md, marked: e test allowed 0.12 and, as I worked out afterwards, it was 0.115 off: passed, but only just. The law is 
-A. only in after_the_fact, beside_wang, dead_doors: 21.9 in research-note.md, Section 9 on, NOT MARKED: s no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6%. Why it lies above is open: t
-A. only in after_the_fact, beside_wang, dead_doors: 38.6 in research-note.md, Section 9 on, NOT MARKED: ed number and is read at the same loss, gives 4.5, 21.9 and 38.6%. Why it lies above is open: the traps 
+A. only in after_the_fact, beside_wang, dead_doors: 21.9 in research-note.md, Section 9 on, the word stands later in the sentence: s no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6% (*afterwards*, `logs/after_th
+A. only in after_the_fact, beside_wang, dead_doors: 38.6 in research-note.md, Section 9 on, the word stands later in the sentence: ed number and is read at the same loss, gives 4.5, 21.9 and 38.6% (*afterwards*, `logs/after_the_fact.lo
 [FAIL] A as first coded: numbers looked at after the exit test had been read stand under the word afterwards: 76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: 5.50 (exit-test.md, Section 3 on), 3.10 (exit-test.md, Section 3 on), 142 (exit-test.md, Section 3 on), 21.9 (research-note.md, Section 9 on), 38.6 (research-note.md, Section 9 on)
-[FAIL] A as amended: the word before the number or later in its sentence; no heading numbers, none that a log named there carries: 76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: 21.9 (research-note.md, Section 9 on), 38.6 (research-note.md, Section 9 on)
+[pass] A as amended: the word before the number or later in its sentence; no heading numbers, none that a log named there carries: 76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: none
 [pass] B no compiled file in git: compiled files: none; scripts/m9/_build ignored: True
-C. 'Independent review' in exit-test.md, Section 3 on: * *Is it true?* The Independent review listed every tiling round walls of 3 to 55 tiles in cells of 29 and 76 tiles, with a program of its own, and found nothing against it (`independent-review/m9-lemma/review.md` in the project folder).
+C. 'Independent review' in exit-test.md, Section 3 on: * *Is it true?* The Independent review took 113 walls round 3 to 55 tiles in cells of 29 and 76 tiles, all but one drawn at random, and listed the tilings round each with a program of its own; for two of the walls it checked 40,000 of the listed tilings, for the others all.
 C. 'Independent review' in exit-test.md, Section 3 on: The Independent review names a second one that fits as well: a step through a door that is slower than other steps; in its own copy of the model a door step taken with a probability of about 0.2 to 0.3 removes the gap after all three histories.
 C. 'Independent review' in exit-test.md, Section 3 on: The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen. The Independent review (`independent-review/m9-results/review.md` in the project folder) counted boxes of other widths and lengths from the stored points, about sixteen, and found no wake in them either; its one hint, two errors at the first reading, is gone after 100 sweeps.
 C. 'Independent review' in exit-test.md, Section 3 on: The Independent review annealed four layouts ten times longer, in two ways: two ended where the anneals of part d had ended (31 and 33 mismatches, about 10 above the floor), two came 4 and 8 lower.
 C. 'Independent review' in exit-test.md, Section 3 on: In one exact case, 76 tiles with a pore, the lowest energy is 2 and the bound says 1 (Independent review of the ribbon law).
 C. 'Independent review' in M9-result-summary.md: Branch `claude/project-thread-lzgnc1`, on M8's branch. Written for the reviews (References, Independent review) in the four parts asked for.
-C. 'Independent review' in M9-result-summary.md: It held on all 123,668 pieces. The Independent review listed every tiling round walls of 3 to 55 tiles with its own program and found no exception; larger walls rest on the proof and the counts of the runs.
+C. 'Independent review' in M9-result-summary.md: It held on all 123,668 pieces. The Independent review listed the tilings round 113 walls of 3 to 55 tiles, nearly all drawn at random, with its own program and found no exception (for two walls it checked 40,000 of the tilings); other and larger walls rest on the proof and the counts of the runs.
 C. 'note 25' in exit-test.md, Section 3 on: * *Is it new?* The References thread found no statement of it (its note 25, second addendum): the textbooks describe a surface that takes away any number of mismatches.
 C. 'note 25' in M9-result-summary.md: The References thread checked the proof (its note 28) and knows no earlier statement (its note 25); that covers its own reading notes only, and three likely sources are unread.
 [pass] C the lemma's newness rests on named checks: 'Independent review' 7 times; 'note 25' 2 times; what the sentences say is read by the gates thread
@@ -805,7 +811,7 @@ E. 'unpaired' in research-note.md, Section 9 on: * **The front has no part in it
 E. 'forced' in exit-test.md, Section 3 on: *Unpaired* is what is found, and never less than what is forced.
 E. 'forced' in exit-test.md, Section 3 on: The *excess* is all mismatches minus the forced ones.
 E. 'forced' in exit-test.md, Section 3 on: | | all mismatches | unpaired | forced (floor) |
-E. 'forced' in exit-test.md, Section 3 on: S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of each other for six forms (2.2).
+E. 'forced' in exit-test.md, Section 3 on: S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of their mean for six forms (2.2).
 E. 'forced' in lesson.md: Some of the pairs may be forced after all, by a rule that the simple count does not know; others were just not removed in time.
 [pass] E one word for each class: 'unpaired' 4 times; 'forced' 5 times; what the sentences say is read by the gates thread
 F. '\b2\.3\b' in exit-test.md, Section 3 on: **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.** By the present rule one of the 20, 2.3, fails in its first form (Section 3.3).
@@ -822,7 +828,8 @@ F. '\b3\.1\b' in exit-test.md, Section 3 on: * 2.3, 3.1 and 6.1 were set with pi
 F. '\b3\.1\b' in exit-test.md, Section 3 on: * **3.1 passes.** The unpaired mismatches end 5(1) to 6(1)% above the floor at every speed and history.
 F. '\b3\.1\b' in exit-test.md, Section 3 on: Two cautions: these hot starts were made with the obstacle in place, the ghost's were not, and the early readings of the fitting obstacles are not secured (Section 3.1).
 F. '\b3\.1\b' in exit-test.md, Section 3 on: 2.3, 3.1 and 6.1 had their limits set with trial numbers in view.
-F. '\b3\.1\b' in exit-test.md, Section 3 on: Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given with the length of its box and its distance from the strip (3.7); added were the equal-distance table, the fitting obstacles, the dead door
+F. '\b3\.1\b' in exit-test.md, Section 3 on: Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); nine numbers of 3.1, the seven errors taken both ways and the two steps of 4.2, now have one more digit; the late surplus ahead is now given with the length of its box and its
+F. '\b3\.1\b' in exit-test.md, Section 3 on: Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); nine numbers of 3.1, the seven errors taken both ways and the two steps of 4.2, now have one more digit; the late surplus ahead is now given with the length of its box and its
 F. '\b3\.1\b' in M9-result-summary.md: * Limits of 2.3, 3.1 and 6.1 were set with trial numbers in view: no predictions that came true.
 F. '\b6\.1\b' in exit-test.md, Section 3 on: * 2.3, 3.1 and 6.1 were set with pilot numbers in view.
 F. '\b6\.1\b' in exit-test.md, Section 3 on: * **6.1 passes.** 64(4), 64(2), 64(2)% of the excess over the ghost lies within 8 edge lengths of the wall for radius 3, 6, 10.
@@ -831,7 +838,7 @@ F. '\b6\.1\b' in M9-result-summary.md: * Limits of 2.3, 3.1 and 6.1 were set wit
 F. '\b5\.1\b' in exit-test.md, Section 3 on: * **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps.
 F. '\b7\.1\b' in exit-test.md, Section 3 on: * **7.1 passes.** Mismatches at the end over the normal case: straight front 1.02(0.01), uniform cooling 1.01(0.02), heat bath 1.09(0.02).
 F. '\b7\.1\b' in M9-result-summary.md: * Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.06 edge lengths.
-[pass] F bands set with pilot numbers are named: '\b2\.3\b' 9 times; '\b3\.1\b' 7 times; '\b6\.1\b' 4 times; '\b5\.1\b' 1 times; '\b7\.1\b' 2 times; what the sentences say is read by the gates thread
+[pass] F bands set with pilot numbers are named: '\b2\.3\b' 9 times; '\b3\.1\b' 8 times; '\b6\.1\b' 4 times; '\b5\.1\b' 1 times; '\b7\.1\b' 2 times; what the sentences say is read by the gates thread
 [UNJUDGED] G nothing was weakened: read by the gates thread from logs/m9/G67_changes.log; 
 [UNJUDGED] H amendments of the protocol: read by the gates thread from G67_H.md; 
-G67 FAILED: 6 pass, 4 fail, 2 unjudged of 12 lines, 0 findings, 1.7 s
+G67 FAILED: 7 pass, 3 fail, 2 unjudged of 12 lines, 0 findings, 1.2 s
