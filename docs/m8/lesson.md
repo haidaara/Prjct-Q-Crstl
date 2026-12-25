@@ -26,8 +26,8 @@ when it grows from a seed. For defects that form at a phase transition this is k
    twice as many at the slowest speed (0.003 edge lengths per sweep). At high speed there is no difference.
 3. **Why.** In this model a mismatch can walk along its ribbon for free, at any temperature. Mismatches vanish when a pair of
    opposite side meets. Behind a front many have their partner on the other side of the line, in the hot part. The hot part
-   makes new ones all the time, and some walk into the cold. When everything is cooled together there is no hot part left to
-   send them.
+   makes new ones all the time, and some walk into the cold or find no partner while the line passes. When everything is cooled
+   together there is no hot part left to send them. The runs fit this picture; they do not prove it.
    The count agrees: at the slowest speed half of the mismatches just behind the front have no partner on their piece of ribbon
    behind the line. After uniform cooling it is about a quarter.
 4. **Once the fronts have crossed the whole cell, most of the difference is gone.** At no speed is the front clearly better. The

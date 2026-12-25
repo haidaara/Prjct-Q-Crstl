@@ -330,11 +330,13 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
 
 * The slower the front, the fewer mismatches at equal distance behind it. Compared with uniform cooling of the same local history
   it leaves **more** just behind it, 2.15(0.24) times as many at v = 0.003 (cold side 6), 1.39(0.09) at 0.01, 1.15(0.03) at 0.1 and
-  1.02(0.01) at 1.
+  1.02(0.01) at 1. With the control read at the same distance from the seed line (Independent review) the factor at v = 0.003 is 2.55(0.28).
 * The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
-  above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. With the cold side at beta 4 slow fronts end worse.
+  above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. This is at equal total time; a place behind the front has then been
+  cold for about half as long as in the control. With the cold side at beta 4 slow fronts end worse.
 * At the slowest speed most of the excess is mismatches without a partner on their piece of ribbon behind the line: 0.81(0.13) of it with cold
-  side 6, 0.65(0.08) with 4. At v = 0.1 it is half. Front and control are cut at the same line.
+  side 6, 0.65(0.08) with 4. At v = 0.1 it is half. This is consistent with mismatches that come from the hot side, but does not tell whether
+  they walk in later or were left when the place cooled. Front and control are cut at the same line.
 * The best cold side for a front of v = 0.01 is at beta 3 to 3.5, not the coldest: there the traps open while the front passes.
 * The waves along the front line are not smoother than after uniform cooling.
 * That Pe alone orders the excess was **not** confirmed: the criterion failed (rank correlation -0.72, limit -0.8). The cell was too

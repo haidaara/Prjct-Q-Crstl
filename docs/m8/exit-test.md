@@ -225,8 +225,21 @@ All zones and the cold side 4 are in the log; figures `density_against_speed.png
 * **2.4 passes.** The excess goes away with speed: 2.15(0.24) at v = 0.003 against 1.02(0.01) at v = 1; at v = 10 front and control are within
   0.4%. For cold side 4: 2.22(0.12), 1.02(0.01), 0.1%.
 
-By the plan's own rule the front has an effect of its own only where it differs from the matched cooling. It has one for v up to 0.3, and
-it is an excess.
+**The control at the same place** (Independent review, 480 controls made again digit for digit, log `independent-review/place_compare.log`; no
+criterion rests on it). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
+the pinned strip a slowly cooled cell holds up to twice as many mismatches as further out, which raises the control. At the same time and the same place the
+excess is larger:
+
+| v | cold side 6, as committed | at the same place | cold side 4, as committed | at the same place |
+|---|---|---|---|---|
+| 0.003 | 2.15(0.24) | 2.55(0.28) | 2.22(0.12) | 2.55(0.12) |
+| 0.01 | 1.39(0.09) | 1.65(0.10) | 1.51(0.08) | 1.68(0.08) |
+| 0.03 | 1.37(0.06) | 1.55(0.08) | 1.38(0.06) | 1.52(0.05) |
+| 0.1 | 1.15(0.03) | 1.17(0.04) | 1.15(0.03) | 1.16(0.03) |
+| 1 | 1.02(0.01) | 1.01(0.01) | 1.02(0.01) | 1.01(0.01) |
+
+By the plan's own rule the front has an effect of its own only where it differs from the matched cooling. It has one for v up to 0.1 with both cold
+sides and at 0.3 with cold side 6 (z +3.6; with cold side 4 z +2.2), and it is an excess.
 
 ### 3.3 What decides (part 3): 3.1 FAILS
 
@@ -238,8 +251,9 @@ Reported: at speeds up to 0.1 a third to a half of the mismatches behind the fro
 0.1, cold side 6; after uniform cooling 0.27 and 0.32). Front and control are counted alike: the region from the strip to 36 edge lengths, every ribbon cut
 where it leaves the region, the control at time 18.5 / v. A mismatch whose partner lies across that line counts as single in both. Most of the excess over uniform cooling at v = 0.003 is such unpaired mismatches: 14.5(1.8) of 17.9(3.5) with cold side 6, a part of 0.81(0.13), and
 13.8(1.2) of 21.1(2.4) with cold side 4, a part of 0.65(0.08). At 0.01 and 0.03 the parts are 1.58(1.03) and 1.03(0.45) with cold side 6 and 1.11(0.32)
-and 0.92(0.20) with 4; at 0.1 they are 0.52(0.12) and 0.47(0.09) (`after_the_fact.log`, looked at after the exit test). This is what one expects
-if the excess is fed through the front line from the hot side; it does not prove it.
+and 0.92(0.20) with 4; at 0.1 they are 0.52(0.12) and 0.47(0.09) (`after_the_fact.log`, looked at after the exit test). This is consistent
+with an excess that comes from the hot side. It does not tell two ways apart: mismatches that walk in after the place is cold, and more of them left
+because the place cooled next to a warmer neighbour.
 
 ### 3.4 The order that is left (part 4)
 
@@ -247,7 +261,10 @@ if the excess is fed through the front line from the hot side; it does not prove
   at v = 1 (cold side 6), and 0.036(0.006) against 0.978(0.114) (cold side 4). Figure `drift_from_the_seed.png`.
 * **4.2 passes:** in none of the 32 comparisons does the finished cell of the front hold fewer mismatches by three standard errors; the lowest z is
   -0.9. **Strength of this:** at three standard errors the runs exclude an advantage of the front above 24% in all comparisons, and above 13% for v = 0.3
-  and faster. A smaller advantage would not have been seen. This is no statement that front and uniform cooling are equal: with cold side 4 the slow
+  and faster. A smaller advantage would not have been seen. **What it compares:** two finished cells after the same
+  total time. In that time a place behind the front has been cold for about half as long as a place of the control, and over the other half the control
+  loses 4 to 19% of its mismatches (cold side 6) or 17 to 35% (cold side 4; `independent-review/m8_own.log`, part C, v up to 0.1). So 4.2 bounds the
+  outcome in practice, not the front's own effect; the direct test of that is 2.3, at equal time since the cold arrived. This is no statement that front and uniform cooling are equal: with cold side 4 the slow
   fronts end worse (after settling 1.26(0.13) against 0.73(0.05) at v = 0.003, z +3.9; 3.29(0.36) against 2.26(0.28) at 0.01, z +3.3; 6.08(0.44) against
   4.83(0.43) at 0.03, z +3.5). Figure `finished_cell.png`.
 * **4.3 passes** (z +10.0): at v = 0.003 the cold side 4 leaves 11.8(1.3) mismatches in the cell after settling, the cold side 6 leaves 42.6(2.8).
@@ -281,7 +298,8 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 
 ### 3.9 Open points
 
-1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the strip. Gate G52 B measures what that does.
+1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. The Independent review has measured what
+   that does (Section 3.2): it hides a part of the excess. Gate G52 B measures the same by another hand.
 2. Criterion 3.1 (Section 5).
 3. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
 4. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
@@ -314,6 +332,10 @@ was changed:
 6. *Wording after the References review* (`brain-map/27-m8-record-crosscheck.md` in the project folder; no criterion, no verdict): that single
    mismatches are "the frozen drift and nothing else" was more than the statement and the numbers carry; the drift forces the smaller part of them.
    The share of single mismatches in the excess is given with its paired error in place of "about as large as". Four wordings of sources corrected.
+7. *After the Independent review* (passes; `independent-review/m8/review.md` in the project folder, two of its logs in `docs/m8/logs/independent-review/`; no
+   criterion, no verdict): the place-matched ratio is reported beside the committed one (Section 3.2). Section 2 calls 4.2 "the direct test of the
+   expectation that a slow front suppresses defects". That is wrong and is left there because the protocol is not edited: 4.2 compares two finished
+   cells after equal total time; the direct test is 2.3 (Section 3.4). "Fed from the hot side" is now "consistent with".
 
 **Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
 easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are
