@@ -87,7 +87,7 @@ GROUP_V = {
     "v9": (C, "len(set(used) - self.doors)", "len(self.doors - self.doors)", "doors_free: a passage at an end that is no door is not counted"),
     "v10": (C, "for r, f in zip(p.ends, p.free) if f}", "for r, f in zip(p.ends, p.free)}", "doors_free: every end of a piece counts as a door"),
     "v11": (C, "else v[0] == 0 for", "else v[0] < 1 for", "judge: a negative count passes"),
-    "v12": (C, "\"recount\": [int(s.verify()), int(s.energy)]", "\"recount\": [int(s.energy), int(s.energy)]", "recount: the energy is compared with itself"),
+    "v12": (C, 'return {"recount": [int(s.verify()), int(s.energy)]', 'return {"recount": [int(s.energy), int(s.energy)]', "recount: the energy is compared with itself"),
     "v13": (C, "[len(s.tiles()), int(s.n_tiles)]", "[int(s.n_tiles), int(s.n_tiles)]", "tiles: the number is compared with itself"),
     "v14": (C, "int(sum(a for a, _ in used.values())), int(table.get(1, 0)),", "int(table.get(1, 0)), int(table.get(1, 0)),", "doors_sum: what came in is not compared with the doors"),
     "v15": (C, "[int(sum(sum(map(abs, p.sides)) for p in pieces) + self.frozen_edges), int(s.energy)]", "[int(s.energy), int(s.energy)]", "count: the pieces are not counted"),
