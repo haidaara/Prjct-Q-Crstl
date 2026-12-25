@@ -23,7 +23,7 @@ from pathlib import Path
 
 from common import ROOT, Gate
 
-M9_HEAD, FIRST, PRODUCTION = "e3f3d49", "baf1549", "fb09a80"
+M9_HEAD, FIRST, PRODUCTION = "e3f3d49", "baf1549", "db9bd1a"
 K, S, L, M = "src/sampler/fast/kernel_arrival.c", "src/sampler/fast/arrival.py", "src/lattice/arrival.py", "src/measures/forced.py"
 WC, WP, C = "scripts/m9/walk_model.c", "scripts/m9/walk_model.py", "scripts/m9/common.py"
 ROW, ROW1 = "((1 - b) * t[(long long)i * p->g2 + j] + b * t[(long long)i * p->g2 + j1])", "((1 - b) * t[(long long)i1 * p->g2 + j] + b * t[(long long)i1 * p->g2 + j1])"
