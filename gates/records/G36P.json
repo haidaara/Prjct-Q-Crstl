@@ -1,0 +1,33 @@
+{
+ "gate": "G36P",
+ "title": "Every stuck state searched for a way down",
+ "commit": "e73b8f64b03c6446ef813611e99f92b92d134402",
+ "passed": true,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "76 tiles, no stuck state has a way down",
+   "passed": true,
+   "detail": "126 of 1000 runs stuck (0.126); a way down in 0; plateau above 2,000,000 states in 0"
+  },
+  {
+   "name": "76 tiles, the search finds the same plateau from three other states of it",
+   "passed": true,
+   "detail": "126 plateaus; different in runs none"
+  },
+  {
+   "name": "199 tiles, no stuck state has a way down",
+   "passed": true,
+   "detail": "42 of 200 runs stuck (0.210); a way down in 0; plateau above 2,000,000 states in 0"
+  },
+  {
+   "name": "199 tiles, the search finds the same plateau from three other states of it",
+   "passed": true,
+   "detail": "42 plateaus; different in runs none"
+  }
+ ],
+ "findings": [],
+ "seconds": 4066.0
+}
