@@ -1,0 +1,117 @@
+Sections 3 to 3.10 of docs/m9/exit-test.md, 4c3a77d against 695ae90
+
+Files that differ:
+ docs/m9/exit-test.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Sections 1 and 2 of the exit test equal: True 
+
+==================== 3: 8 units before, 8 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.1: 38 units before, 39 now; 1 went, 2 came
+numbers fewer: none
+numbers more:  0.135, 0.16, 0.27, 0.29, 4.1, 5.50, 6.10, 92.1
+
+- A second part of the gate, with 40 more long hot starts, is still running.
+  (no successor in this section)
+    40: still in the section
+
++ The second part of the gate, 40 further hot starts of that length judged alone (`gates/records/logs/m9/G65b.log`), passes: 92.1(4.1) at the first reading (p = 0.16) and 6.10(0.29) against 5.50(0.27) at the end (p = 0.135).
+
++ It does not remove the caution: at the first reading both parts lie above the runs here.
+
+==================== 3.2: 15 units before, 15 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.3: 25 units before, 25 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.4: 20 units before, 20 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.5: 28 units before, 28 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.6: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.7: 54 units before, 54 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.8: 5 units before, 5 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.9: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.10: 18 units before, 18 now; 1 went, 1 came
+numbers fewer: none
+numbers more:  3.1
+
+- Not secured by the gates: readings of fitting obstacles before the end of the hold (a second part of G65 still runs), a fault of the walk model of about 0.05 mismatches per run, and the numbers of Section 3.11, which are in a log and were not made again by another hand.
++ Not secured by the gates: readings of fitting obstacles before the end of the hold (the second part of G65 passes and does not remove this caution, Section 3.1), a fault of the walk model of about 0.05 mismatches per run, and the numbers of Section 3.11, which are in a log and were not made again by another hand.
+
+==================== 3.11: 39 units before, 39 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 4: 8 units before, 8 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== M9-result-summary.md: 70 units before, 70 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== lesson.md: 64 units before, 64 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== research-note.md: 207 units before, 207 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== VERDICTS
+  3  = **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.**
+  3.1  = 34 of 34 lines
+  3.1  = **Limits that hold for every number below.**
+  3.3  = **2.1, 2.2 pass.**
+  3.3  = **2.3 passes, narrowly.**
+  3.3  = **It holds only in the form set after the pilot:**
+  3.3  = by the present rule, the one of the committed text, it fails
+  3.3  = **2.4 passes.**
+  3.3  = **2.5 passes.**
+  3.3  = **2.6 passes.**
+  3.4  = **3.1 passes.**
+  3.4  = **3.2 passes.**
+  3.4  = **3.3 passes.**
+  3.5  = **4.1, 4.2 pass.**
+  3.5  = **4.3 passes in all nine lines.**
+  3.6  = **5.1 and 5.3 pass.**
+  3.6  = **5.3 at 3,000 sweeps was announced as an expected failure and passes.**
+  3.6  = **5.2 passes.**
+  3.7  = **6.1 passes.**
+  3.7  = **6.2 passes.**
+  3.8  = **7.1 passes.**
+  3.8  = **Heat bath was announced as an expected failure and passes.**
+  3.8  = **7.2 passes.**
+  3.9  = | P1, the scar follows the wall | holds; the number per edge length was predicted 20% too low, from trial numbers |
+  3.9  = | P2, the front has no part in it | holds within 1.5% |
+  3.9  = | P3, doors serve a minority | holds, with a model that has no fitted number |
+  3.9  = | P4, doors neither speed up nor slow down | holds within the limits of Section 3.6 |
+  3.9  = | P5, at the wall and not on the seam | holds; no wake found, limit about a third |
+
+COUNT, Sections 3 to 3.10, units: 229 the same, 2 went, 3 came
+Numbers that went:
+  none
+Verdicts word for word the same: True
