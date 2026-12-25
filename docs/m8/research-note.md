@@ -128,8 +128,8 @@ distance. For v = 0.1 it is 12 edge lengths, for v = 0.01 it is 120, more than t
 on our cell (69). Behind a slow front there is therefore no place that is "far away" from the
 warm side. What a slow front leaves can only be judged on the finished cell.
 
-So the expected suppression by a slow front should be seen in the long waves along the front
-line, and **not** in the count of mismatches. This contradicts the usual reading of the
+So the expected suppression by a slow front should be seen, if anywhere, in the long waves along the front
+line, and **not** in the count of mismatches. (The runs of Section 7 did not find it in the waves either.) This contradicts the usual reading of the
 Kibble-Zurek picture for fronts. The reason is that there is no finite-temperature transition
 and no small set of choices to inherit: the order here is a continuous displacement, and the
 defects are not frozen boundaries between choices but thermal pairs that a warm region makes
@@ -143,21 +143,20 @@ and the drift they hold are frozen in. The cold temperature then matters as much
 ## 5. What the pilot runs showed
 
 Pilot runs have seeds `m8/pilot/...`; they are not results. Cell of 9,349 tiles, H = 137.5,
-W = 55.2 edge lengths. Densities in this section are mismatches per 1,000 square edge lengths (the exit test counts
-per 1,000 tiles: divide by 1.231, the number of tiles per unit area); errors in
-brackets.
+W = 55.2 edge lengths. Densities are mismatches per 1,000 tiles, errors in brackets (the first version of this
+section counted by area; converted with 1.231 tiles per unit area).
 
 *Instant front (w = 0), no seed, 8 runs per speed.* At equal time since it passed, the density
-is that of the uniform quench at every speed tried (0.003 to 0.1). No suppression.
+agrees with that of the uniform quench within the errors of 8 runs at every speed tried (0.003 to 0.1).
 
 *Ramped fronts against the matched control, no seed, beta_c = 6, 12 runs each.* First column:
 within a quarter of theta behind the cold end.
 
 | theta | front w = 3 | front w = 10 | front w = 30 | uniform |
 |---|---|---|---|---|
-| 30 | 106 | 77 | 74 | 74 |
-| 120 | 74 | 37 | 32 | 30 |
-| 480 | 64 | 22 | 11.5 | 10 |
+| 30 | 86 | 63 | 60 | 60 |
+| 120 | 60 | 30 | 26 | 24 |
+| 480 | 52 | 18 | 9.3 | 8 |
 
 The narrow front leaves more, and the front approaches the control as it widens. The values of
 Pe are, from the top, 0.02, 0.23, 2.1; 0.005, 0.06, 0.5; 0.001, 0.014, 0.13. The order of the excess
@@ -166,7 +165,7 @@ follows Pe.
 *The hot start matters for the control.* These runs began after 1,500 hot sweeps. The References
 thread repeated the table with 20 hot sweeps: the same fronts, but only half the mismatches in
 the uniform control (note 24). The reason is the memory of the ideal tiling. At theta = 120 the control gives
-14.2(0.8), 23.7(1.0), 33.9(0.9), 33.5(1.4) after 20, 200, 2,000 and 20,000 hot sweeps, while the
+11.5(0.6), 19.3(0.8), 27.5(0.7), 27.2(1.1) after 20, 200, 2,000 and 20,000 hot sweeps, while the
 fronts of w = 3 and 10 stay where they are. After 20 sweeps the long waves of the hot tiling have
 not grown yet, so uniform cooling only has to repair short distances; a front that takes 13,000 sweeps to
 cross the cell gives them the time. For the production runs the hot start is five times the
@@ -176,19 +175,20 @@ sweeps (pilot, four chains of 160,000).
 *Long waves after the whole cell is cold (24 runs), theta = 120.* 1/K of the longest wave along
 the front line: 0.013(2), 0.024(4), 0.034(7) for w = 3, 10, 30 against 0.062(8) after uniform
 cooling. Across the front, third wave, theta = 480: 0.173(34), 0.142(40), 0.061(14) against
-0.040(9). Smoother along, rougher across.
+0.040(9). Smoother along, rougher across. **Not confirmed:** in the production runs, with a seed and hot starts of 72,000 sweeps, the wave
+along the front line is not smaller behind the front than after uniform cooling (Section 7).
 
 *With a pinned seed, w = 10 (8 runs per point).* Density 10 to 20 and 40 to 55 behind the cold
 end, and the mean square drift of a row 40 edge lengths from the seed:
 
 | v | density at 10-20 | at 40-55 | drift, beta_c = 6 | density at 10-20 | at 40-55 | drift, beta_c = 4 |
 |---|---|---|---|---|---|---|
-| 1 | 87 | 52 | 0.83 | 90 | 51 | 0.78 |
-| 0.3 | 42 | 25 | 0.73 | 46 | 26 | 0.72 |
-| 0.1 | 22 | 16 | 0.57 | 22 | 17 | 0.60 |
-| 0.03 | 13.5(1.6) | 13(2) | 0.39 | 12.3(1.0) | 11(1) | 0.21 |
-| 0.01 | 12.1(2.2) | 10.5(1.5) | 0.39 | 10.3(0.5) | 10.5(1.2) | 0.21 |
-| 0.003 | 6.1(0.7) | 9.2(1.7) | 0.16 | 7.7(0.5) | 5.0(0.5) | 0.02 |
+| 1 | 71 | 42 | 0.83 | 73 | 41 | 0.78 |
+| 0.3 | 34 | 20 | 0.73 | 37 | 21 | 0.72 |
+| 0.1 | 18 | 13 | 0.57 | 18 | 14 | 0.60 |
+| 0.03 | 11.0(1.3) | 10.6(1.6) | 0.39 | 10.0(0.8) | 8.9(0.8) | 0.21 |
+| 0.01 | 9.8(1.8) | 8.5(1.2) | 0.39 | 8.4(0.4) | 8.5(1.0) | 0.21 |
+| 0.003 | 5.0(0.6) | 7.5(1.4) | 0.16 | 6.3(0.4) | 4.1(0.4) | 0.02 |
 
 (The left three columns are for beta_c = 6.) The density falls as the front slows. Far behind a slow and very cold front it stops falling:
 what is left does not heal. With the warmer cold side the slowest front follows the seed.
@@ -270,29 +270,38 @@ difference of the perpendicular-space height h of the tiling between them, taken
 ribbon's own direction, in units of sqrt 5 / 2 and up to 1. In words: a mismatch is one step of
 the phason field along its ribbon, up or down. An ideal stretch has steps that cancel to within 1.
 
-**What follows for a tiling in equilibrium.** If the long waves of h have the elastic free
-energy (K / 2) [(grad h_1)^2 + (grad h_2)^2] (Tang and Jaric Eq. 2.26), the mean square of the difference
-of one component over a distance r is (1 / K) (2 / A) times the sum over q of (1 - cos q.r) / q^2, about
-ln(r) / (pi K). Then
+**An expectation that did not hold on our cells.** If the long waves of h have the elastic free energy
+(K / 2) [(grad h_1)^2 + (grad h_2)^2] (Tang and Jaric Eq. 2.26), the mean square of the difference of one
+component over a distance r grows as ln(r) / (pi K). The end term m / (2 sqrt 5) + (s_in - s_out) / 2 stays
+bounded, so <net^2> should approach a slope of 4 / (5 pi K) against ln r for very long pieces. I first
+wrote that counting mismatches in this way measures K. It does not on these cells:
 
-    <net^2> = (4 / (5 pi K)) ln r + constant,
+* gate G54 C (another hand, own program): K = 0.675(4) and 0.686(6) at beta 0 on 3,571 and 9,349 tiles, against
+  0.766(8) from waves and width, 10 to 12% too low; <net^2> is not a straight line in ln r, with dips every four
+  to five edge lengths far outside the errors;
+* my own check (`scripts/m8/charge_stiffness.py`, log `docs/m8/logs/charge_stiffness.log`, 3,571 tiles): 0.762(22) at beta 0,
+  which only looked right because its error is large, and 4.88(8) at beta 2, half of the known 10.4 to 11.3.
 
-with no other number. Counting mismatches with their sides along single ribbons measures the
-stiffness. Two more readings. The mismatches of a ribbon screen each other: their net
-side grows with the logarithm of the length, where independent signs would give the length itself.
-And pairs that lie a distance r apart occur with a density 2 / (5 pi K r^2) per unit of length along the
-ribbon (second derivative of the formula above, for pairs that do not overlap). The check is
-`scripts/m8/charge_stiffness.py`; numbers in the exit test, Section 3.
+The end term is not small beside a logarithm, and it is not independent of the height difference. What
+stands is the exact statement and its bound. What can be said of screening is only the bound itself: the net
+side of a piece follows the height difference of its ends within 1, however many mismatches it holds.
 
 The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of all ribbons of a
-199-tile cell at three temperatures. It is a corollary of the balance law, not a new law. What I did
-not find in the sources read is the use for pieces, the bound by the drift in the plane, and the link
-to the stiffness. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
-elasticity looked at through a reader) gave nothing on it either; that is no proof of absence, and the
-References thread is asked to check; the credit given in the M7 note and in pull request 21 (Tang and Jaric for the pairing of
-shapes along a row) holds here too.
+199-tile cell at three temperatures, and by gate G54 A on every piece in all 13,888 states of the 29-tile
+cell (6,582,912 pieces; the bound 1 is reached).
 
-## 7. What M8 measures because of this
+**What is new here and what is not.** It is a corollary of the balance law, not a new law. The References thread (note 25 and its
+addendum) names two older results that hold the same content in part, and they are to be cited wherever the statement is used:
+
+* Socolar, Lubensky and Steinhardt (1986, Sec. IV, Eq. 18, Fig. 9) count jags in the rows of a tiling, one jag for each unit by which
+  the phason coordinate changes along the row, for ideal grids and without signs.
+* Tang and Jaric (1990, Fig. 3b, Eqs. 3.1 to 3.3) pair the shapes along a row and bound the mismatches of a whole set of rows from
+  the tile counts.
+
+What was not found in the sources read is the exact form with a sign, for any piece of a ribbon in any state, and the bound by the drift in the
+plane. It is Theorem 4' in the note of pull request 21, with its proof checked there by another hand.
+
+## 7. What M8 measures because of this, and what came out
 
 1. Mismatch density behind the front at equal distance and at equal time since it passed, for
    speeds from 0.003 to 1, with the matched uniform cooling and the instant quench from the
@@ -305,6 +314,20 @@ shapes along a row) holds here too.
 6. The heat-bath rule at one speed, to see that the sign of the effect is not a property of
    the Metropolis rule.
 
+**What came out** (3,320 runs; the record with every number is `docs/m8/exit-test.md`, Section 3):
+
+* The slower the front, the fewer mismatches at equal distance behind it. Compared with uniform cooling of the same local history
+  it leaves **more** just behind it, 2.15(0.24) times as many at v = 0.003 (cold side 6), 1.39(0.09) at 0.01, 1.15(0.03) at 0.1 and
+  1.02(0.01) at 1.
+* The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
+  above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. With the cold side at beta 4 slow fronts end worse.
+* At the slowest speeds the excess is about as large as the excess of mismatches without a partner on their piece of ribbon. These are
+  the ones that Section 6 ties to the drift of the ribbon where it crosses the line.
+* The best cold side for a front of v = 0.01 is at beta 3 to 3.5, not the coldest: there the traps open while the front passes.
+* The waves along the front line are not smoother than after uniform cooling.
+* That Pe alone orders the excess was **not** confirmed: the criterion failed (rank correlation -0.72, limit -0.8). The cell was too
+  short for the widest ramp. A follow-up with lines fixed before its runs is in Section 5 of the record.
+
 ## 8. Sources and how they were read
 
 | Source | Read |
@@ -312,6 +335,7 @@ shapes along a row) holds here too.
 | Tang and Jarić, Phys. Rev. B 41, 4524 (1990) | on the page, earlier milestones |
 | Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer |
 | Joseph and Elser, Mater. Sci. Eng. A 294-296, 254 (2000) | whole paper, text layer |
+| Socolar, Lubensky and Steinhardt, Phys. Rev. B 34, 3345 (1986) | by the References thread (note 25) |
 | References thread, note 24 (`brain-map/24-m8-research-crosscheck.md`), check of the first version of this note | whole |
 | Henley, in *Quasicrystals: The State of the Art* (1991), Secs. 6.5, 6.6, 11.8 | by the References thread (brain map 13, 20, 23) |
 | del Campo and Zurek, arXiv:1310.1600 | extract; Eq. 37 as quoted there |
@@ -323,6 +347,5 @@ shapes along a row) holds here too.
 | Achim, Schmiedeberg and Löwen, arXiv:1405.5434 | extract |
 | Gómez-Ruiz and del Campo, arXiv:1805.00525 (quantum chain, front against speed of sound) | extract |
 | Han et al., Nature Communications 12, 5790 (2021) | extract |
-| Zurek and Dorner 2008 | **not read** (page could not be opened) |
 
 Before the paper, the extracts in this table must be read on the page.

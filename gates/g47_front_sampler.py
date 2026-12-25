@@ -16,10 +16,11 @@ D. No warning from gcc and clang (-Wall -Wextra -Wshadow); tests/m8 and 3e7 atte
 E. Six builds (gcc, clang at -O0, -O2, -O3) give the same state, streams and counters in all 24 cases (as G08).
 F. A history cut at 200 random moments, and one put back from a snapshot half way, end in the state of the uncut
    run (as G15), for the front and the ramp.
-G. The M8 store, started 40 times and killed (SIGKILL of the whole group) after 0.3 to 2 seconds each time unless it
-   has finished by then, at least 10 kills, and then left to finish, holds every seed once with the numbers of an
-   uninterrupted run (as G10). (The first text said "killed 40 times"; the code asked for one kill or more. Text and
-   code made equal after the gates thread's remark of 25 December; the runs so far had 20, 40 and 19 kills.)
+G. The M8 store, killed 40 times (SIGKILL of the whole group) and left to finish, holds every seed once with the
+   numbers of an uninterrupted run (as G10). A store that finishes before the 40 kills are reached is thrown away and
+   begun again; every finished store is compared. (The first code asked for one kill or more while this text said 40:
+   the runs of 25 December had 20, 40 and 19 kills. Found by the gates thread. The code now does what the text said;
+   the pass line is the first text's.)
 H. In a fresh clone without a C compiler every test of tests/m8 passes or is skipped; none fails (as G02).
 
 What is tested elsewhere: the law of the moves against an exact calculation, the equality with the kernel of M5
@@ -218,16 +219,6 @@ def line_g(gate):
     base = Path(tempfile.mkdtemp(prefix="g47_store_"))
     env = dict(os.environ, OMP_NUM_THREADS="1")
     subprocess.run([PY, str(CHILD), "store", str(base / "whole")], env=env, check=True, capture_output=True)
-    rng, kills = random.Random("G47/kills"), 0
-    for _ in range(40):
-        p = subprocess.Popen([PY, str(CHILD), "store", str(base / "killed")], env=env, start_new_session=True,
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(rng.uniform(0.3, 2.0))
-        if p.poll() is None:
-            os.killpg(p.pid, signal.SIGKILL)
-            kills += 1
-        p.wait()
-    last = subprocess.run([PY, str(CHILD), "store", str(base / "killed")], env=env, capture_output=True, text=True)
 
     def read(folder):
         rows, torn = {}, 0
@@ -240,12 +231,31 @@ def line_g(gate):
             r.pop("seconds")
             rows.setdefault(r["seed"], []).append(r)
         return rows, torn
-    (whole, _), (killed, torn) = read("whole"), read("killed")
-    same = whole.keys() == killed.keys() and all(all(x == whole[k][0] for x in killed[k]) for k in whole)
-    once = all(len(v) == 1 for v in killed.values())
+    whole, _ = read("whole")
+    rng, kills, stores, torn, bad = random.Random("G47/kills"), 0, 0, 0, []
+    while kills < 40:
+        folder = f"killed{stores}"
+        finished = False
+        while not finished:
+            p = subprocess.Popen([PY, str(CHILD), "store", str(base / folder)], env=env, start_new_session=True,
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if kills < 40:
+                time.sleep(rng.uniform(0.3, 2.0))
+                if p.poll() is None:
+                    os.killpg(p.pid, signal.SIGKILL)
+                    kills += 1
+            finished = p.wait() == 0
+            if not finished and p.returncode != -signal.SIGKILL:
+                bad.append(f"{folder}: exit code {p.returncode}")
+                break
+        got, t = read(folder)
+        torn += t
+        stores += 1
+        if got.keys() != whole.keys() or any(len(v) != 1 or v[0] != whole[k][0] for k, v in got.items()):
+            bad.append(folder)
     shutil.rmtree(base, ignore_errors=True)
-    gate.line("G killed store", last.returncode == 0 and same and once and kills >= 10,
-              f"{kills} kills, {torn} torn lines skipped, {len(killed)} seeds, equal to the uninterrupted run: {same}, each once: {once}")
+    gate.line("G killed store", not bad and kills == 40,
+              f"{kills} kills over {stores} stores, {torn} torn lines skipped; stores that differ from the uninterrupted run or hold a seed twice: {bad or 'none'}")
 
 
 def line_h(gate):
