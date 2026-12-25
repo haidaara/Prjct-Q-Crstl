@@ -312,3 +312,21 @@ which is the condition the first text of G35 named and the one that was let thro
   counted**, and G35 stays incomplete. No reason written after the record lets it pass;
 - the record prints, per sampler, the trusted count and the length in the quantity's own
   times, before and after a lengthening.
+
+### 25 December, 20:53 UTC: the table of first forms corrected; G20P step one; G35y's program
+
+- `gates/records/G01-G46_first_forms.md` at befst5 763b4cf: rows 15, 26, 45, 53 and 55 corrected
+  and row 58 (G31) added, as the audit asked; read by me; `first_forms.py check` run by me on
+  7bbb451: 87 commit times, 65 files, none missing.
+- G35y: program `gates/g35y_odd_quantity.py` committed before its run (7bbb451) with the rule of
+  20:40. The runner's choices, accepted: chains of 2,500 of the quantity's own times (Python
+  samplers 1,400), the time measured chain by chain, a lengthened chain must repeat the first
+  one reading by reading. It also made G35P stricter before its run: a line is unjudged where
+  fewer than three in four chains of one of its samplers are trusted. Accepted.
+- **G20P, step one (the runner's report; its record is judged when the lines have run): the
+  listing of the 44-tile supercell is within reach.** By flips 200,358 states; without flips
+  226,740. So line C of G20 will fail there as written, as it does on the cell "suv": 26,382
+  tilings are not reached by flips from the others. That is the known fact that flips do not
+  join all four-level tilings of a supercell (F1b C, the record of G20), now on a third cell;
+  it bears on the open question of ergodicity, not on a milestone number. The remark in G20's
+  docstring that 44 tiles hold about a million states was wrong.
