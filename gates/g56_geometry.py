@@ -7,7 +7,7 @@ Lines: density near and mid for Y from 38 to 68, and the ratio front / uniform (
 readings 0 to 9), each over the production value of w55 "within 10% beyond three standard errors". Set and production are
 independent samples; each ratio front / uniform has its jackknife error over its own pairs.
 
-Run:  python gates/g56_geometry.py run [WORKERS] | close
+Run:  python gates/g56_geometry.py run [WORKERS [SETS]] | close          (SETS: strip8,tall; one of them alone for another machine)
 """
 import math
 import sys
@@ -36,8 +36,8 @@ def jobs(which, kind):
              "cold": 6.0, "rule": "metropolis"} for k in range(T.RUNS)]
 
 
-def run(workers):
-    for which in SETS:
+def run(workers, sets=tuple(SETS)):
+    for which in sets:
         one.module = module(which)
         one.module.cell(SETS[which][0])
         for kind in KINDS:
@@ -68,6 +68,6 @@ def close():
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+        run(int(sys.argv[2]) if len(sys.argv) > 2 else 4, *([sys.argv[3].split(",")] if len(sys.argv) > 3 else []))
     else:
         close()
