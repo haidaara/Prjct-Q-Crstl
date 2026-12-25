@@ -1,5 +1,10 @@
 M9's dry store of 76d3c58 (/mnt/project-files/m9/store/dry, copied at 18:36 UTC, 25 December 2026) against that of 20214ce, against the runner's own states of 24 runs, and every run counted from its state file alone:
 {'runs': 152, 'runs there': 152, 'same seeds': True, 'fields that differ': 0, 'first': []}
+files {'runs': 152, 'files': 152, 'without a run': 0, 'checksum wrong': []}
+own states {'runs': 24, 'arrays compared': 288, 'that differ': 0, 'first': []}
+every run from its file {'runs': 152, 'checks': 1376, 'numbers': 3568, "that differ from M9's": 0, 'checks that fail': 0, 'first': [], 'pieces': 13116, 'largest move of net': 2}
+
+In the first comparison 4 arrays of one run on walls alone differed (start coord, edges, sect, idx): the runner had kept its end in place of its start. The two runs on walls alone were made again.
 
 The 24 runs made again on 76d3c58:
 pore {'runs': 8, 'of': 8, 'count': 0, 'differences': [], 'checks': 80, 'numbers': 208, 'checks that fail': [], 'failing': 0, "numbers that differ from M9's": [], 'differing': 0, 'largest': {'recount': 87, 'tiles': 9213, 'still': 0, 'doors_free': 0, 'doors_sum': 7240, 'count': 87, 'pieces': 0, 'closed': 0, 'turnstile': 1, 'floor': 0}, 'walls': 0, 'passages at doors': 91062, 'pieces': 758}
