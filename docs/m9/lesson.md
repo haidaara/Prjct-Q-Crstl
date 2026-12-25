@@ -29,12 +29,17 @@ So a hole can never collect mismatches of one kind. Whatever surplus a ribbon ha
 
 ## What is not understood
 
-After a long wait there are still pairs of mismatches that ought to be able to vanish, some of them on ribbons that never touch the hole. Even the best tiling found for a hole has more mismatches than the simple count demands. These runs do not tell why.
+After a long wait there are still pairs of mismatches that ought to be able to vanish, about four in five of them on ribbons that never touch the hole. Even the best tiling found for a hole has more mismatches than the simple count demands. These runs do not tell why. Some of the pairs may be forced after all, by a rule that the simple count does not know; others were just not removed in time.
+
+## Beside the real experiment
+
+Wang and co-workers watched a real quasicrystal grow round pores and imitated it with a million particles. In their simulation a line of poor order appears where the two arms close behind the pore, and then fades. I looked for that line afterwards and did not find it. The likely reason: their crystal *grows*, tile by tile, and two arms have to join.
+My tiling is already whole, and only the cold arrives from two sides. Two other things that they saw are here as well: the order rises slowly everywhere, and the tiling is strained along the wall of the pore. In theirs the wall is loose and disordered; in mine it is rigid, and the strain stays.
 
 ## What went wrong on the way
 
 * **Small trials can shout.** Eight trial runs said that an open door makes the repair twice as slow, "2.2 give or take 0.2". With 80 runs it is 0.97. The "give or take" was itself a guess from only four starting tilings. I had written the line down as an expected failure and left it in; it passed.
-* **A predicted number was off.** I expected 0.6 per edge length and measured 0.72. The test allowed 0.12 and it was 0.115 off: passed, but only just. The law is right, my number was not.
+* **A predicted number was off.** I expected 0.6 per edge length and measured 0.72. The test allowed 0.12 and, as I worked out afterwards, it was 0.115 off: passed, but only just. The law is right, my number was not.
 * **Tests can sleep.** Before the real runs, mistakes were planted in the programs on purpose, twice and independently. Many of them passed all tests. New tests were written until each was caught. This also turned up two real slips: a check that would not have noticed a ribbon piece that had gone, and a line of the analysis that did not do what the text said. Both were put right before the real runs.
 
 ## Try it yourself

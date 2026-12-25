@@ -176,7 +176,7 @@ Most at risk:
 
 ## 3. Record (25 December 2026)
 
-Log `logs/exit_test.log`, all digits `logs/results.json`. **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too.** One of them, 2.3, passes narrowly (Section 3.3).
+Log `logs/exit_test.log`, all digits `logs/results.json`. **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.** By the present rule one of the 20, 2.3, fails in its first form (Section 3.3). In its present form 2.3 passes narrowly.
 Errors in brackets are one standard error over the hot starts. What was looked at after the exit test had been read is marked *afterwards*; it is in `scripts/m9/after_the_fact.py`, log `logs/after_the_fact.log`, and decides nothing.
 Figures: `figures/`, numbers `logs/figures.log`.
 
@@ -191,13 +191,19 @@ Figures: `figures/`, numbers `logs/figures.log`.
 
 **Which runs share their hot starts.** The 40 hot starts of the cell with its strip serve all of part a and b, all of part c with a cut wall, and (0 to 19) part d. The fitting pore and the fitting pin have 40 each of their own.
 Run k takes start k mod 40 and place k. So the 40 hot starts are the independent units; 80 or 160 runs are not 80 or 160 independent samples. For most lines the jackknife pairs what shares a start. Two do not fit exactly: 2.5 pairs the
-fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner took both errors the other way too, with a program of its own (gate G64, `G64_own.log`):
-the pore that fits -1.45, error 0.920 against 0.919 here; the pin that fits -1.80, 0.856 against 0.905; the steps of 4.2 0.136, 0.012 both ways, and 0.165, 0.019 against 0.020. No verdict depends on the choice.
+fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. Both errors taken the other way too (*afterwards*, `after_the_fact.log`, G):
+the pore that fits -1.45, error 0.9197 against 0.9191 here; the pin that fits -1.80, 0.8557 against 0.9053; the steps of 4.2 0.1359, 0.0118 both ways, and 0.1653, 0.0188 against 0.0195. No verdict depends on the choice. The gate runner found the same numbers with a program of its own (gate G64).
+The hot starts of the fitting obstacles were made with the obstacle already in place, those of the ghost without; while they relax, a difference between them can come from that alone (Section 3.7).
+
+**Unit.** Mismatches are counted per cell of 9,349 tiles, 55.2 by 137.5 edge lengths, unless a box or a length is named: one per cell is 0.132 per 1,000 square edge lengths (`after_the_fact.log`, first line). Edges that no flip can change are left out.
+**Forced** is what the lemma and the wall demand, the *floor* in tables and logs: a lower bound, ribbon by ribbon. *Unpaired* is what is found, and never less than what is forced. The *excess* is all mismatches minus the forced ones.
 
 **Limits that hold for every number below.**
 
 * This cell only: 9,349 tiles, 55.2 by 137.5 edge lengths. M8 found 6 to 16% higher densities in a taller cell at the same ratios; so ratios may be carried to other cells, densities not.
 * Longer hot starts (gate G53) do not exclude differences of 20 to 40% in densities at slow speeds. Statements between pore, pin and ghost rest on the same starts and are the safer ones.
+* The readings of the pin that fits before the end of the hold are not secured against the length of its hot start. Gate G65 made 20 hot starts of 288,000 sweeps (`gates/records/logs/m9/G65.log` on the gate runner's branch): the first reading is 109.5(7.4) mismatches from them against 83.4(4.5) here (p = 0.005), the end agrees, 5.40 against 5.50. Only the end enters
+  the exit test (2.5); no earlier reading of a fitting obstacle should be quoted as a number of the model. A second part of the gate, with 40 more long hot starts, is still running.
 * The arrival table rounds the kink on the meeting line by up to 0.06 edge lengths (gate G62, failed as first written in three lines, class S3). All conditions share the table.
 * The lemma's check on full listings (gate G61) covers walls of one to three tiles; larger walls are covered by the ten checks of the runs themselves.
 * 2.3, 3.1 and 6.1 were set with pilot numbers in view. If they hold, that is no prediction that came true.
@@ -207,6 +213,13 @@ the pore that fits -1.45, error 0.920 against 0.919 here; the pin that fits -1.8
 Each of the ten checks held in every run it applies to: 1,440 for the recount, 1,280 for the nine that need a run with pieces (1.1). The numbers behind them, summed over the runs: 318,627 mismatches counted afresh and 318,627 kept by the sampler; 21,890 doors
 used, none of them outside the 24,597 that the wall angles allow; 4,963,177 mismatches in and 4,972,986 out through doors, the same by door and by energy; none of 123,668 pieces moved beyond its doors, largest move of a net side 2.
 All ten tile orientations are present in 1,200 of 1,200 layouts (1.2).
+
+The lemma behind the doors (research note, Section 3). Two checks by others, and what each can say:
+
+* *Is it true?* The Independent review listed every tiling round walls of 3 to 55 tiles in cells of 29 and 76 tiles, with a program of its own, and found nothing against it (`independent-review/m9-lemma/review.md` in the project folder). That rules out an exception on such walls. It cannot rule one out for larger walls;
+  there stand the proof, which the References thread checked step by step (its note 28), and the counts above.
+* *Is it new?* The References thread found no statement of it (its note 25, second addendum): the textbooks describe a surface that takes away any number of mismatches. That search went through its own notes on what it had read and opened nothing new. It rules out the sources in those notes, not the rest of the literature;
+  three likely places are unread (Kalugin and Katz 1993, Misirpashaev 1995, Kleman 2003). So: no earlier statement known, not: none exists.
 
 So the exact half of the door prediction held without exception: no mismatch ever left alone from a ribbon that misses the pore or ends at a shut wall.
 
@@ -225,7 +238,7 @@ Forced mismatches per edge length of wall, (floor - 4) / perimeter, 40 walls eac
 | ellipse, long side across | 0.67(0.04) | 0.29(0.02) | 0.11(0.01) | 0.07(0.01) |
 
 * **2.1, 2.2 pass.** The number follows the length of the wall. The six larger forms lie between 0.93(0.03) and 1.06(0.03) of their mean.
-* **2.3 passes, narrowly.** The mean is 0.715(0.038). It is 0.115 above the 0.60 of the protocol, at a tolerance of 0.12, and three errors are 0.114, at the same tolerance. That is 3.0 errors off the value that had been set after the trial runs. **It holds only in the form set
+* **2.3 passes, narrowly.** The mean is 0.715(0.038). (Margins and both rules: *afterwards*, `after_the_fact.log`, D.) It is 0.115 above the 0.60 of the protocol, at a tolerance of 0.12, and three errors are 0.114, at the same tolerance. That is 3.0 errors off the value that had been set after the trial runs. **It holds only in the form set
   after the pilot:** in the first form, 0.55 +- 0.11, it is 0.165 off, and three errors (0.114) exceed the band, so by the present rule, the one of the committed text, it fails. By the rule of its time, which added three errors to the band, it holds; that is what Section 8 of the log prints.
   The law (proportional to the wall) is confirmed, the predicted number was about 20% too low. **To be quoted: 0.715(0.038), never 0.6.**
 * **2.4 passes.** A wall from a hot tiling forces 5.7(0.5) times as much as one made at beta 2.
@@ -236,7 +249,7 @@ Forced mismatches per edge length of wall, (floor - 4) / perimeter, 40 walls eac
 
 Per cell at the end of the hold (30,000 sweeps at the cold side), settled; the variants stand at the first 40 of the 80 places:
 
-| | all mismatches | unpaired | floor |
+| | all mismatches | unpaired | forced (floor) |
 |---|---|---|---|
 | pore, radius 6, v = 0.3 (80 runs) | 55.0(3.9) | 31.5(1.6) | 29.8 |
 | same region pinned | 67.5(4.3) | 36.8(1.5) | 40.8 |
@@ -265,14 +278,25 @@ Class F, zero temperature behind the front, both radii together:
 
 * **4.1, 4.2 pass.** Alone through a door goes a minority, and a larger one the slower the front.
 * **4.3 passes in all nine lines.** The model without a fitted number gives the share to within 0.05. It lies above the tiling every time, as predicted; for radius 6 at v = 0.03 by less than two errors.
+* **Why does the model lie above?** *Afterwards, asked by the References thread; `scripts/m9/dead_doors.py`, log `logs/dead_doors.log`.* The model lets every door turn that the wall angle allows. A door whose last tile can never flip is shut all the same. For radius 6 with 40 layouts, 18 of 787 doors turned in none of the 560 runs from the same tilings, 2.3%; for radius 10, 33 of 1,332.
+  With those doors shut the model still lies above the tilings:
+
+| both radii, model minus tiling | quench | v = 0.3 | v = 0.03 |
+|---|---|---|---|
+| all doors as in 4.3 | +0.009(0.001) | +0.047(0.008) | +0.048(0.014) |
+| doors that never turn shut | +0.008(0.001) | +0.041(0.008) | +0.038(0.015) |
+
+  So such doors explain about a tenth to a fifth of the gap. For the rest there is no tested reason. The research note (P3) names traps, which stop long walks to a door more than short ones to a neighbour. The Independent review names a second one that fits as well: a step through a door that is slower than other steps;
+  in its own copy of the model a door step taken with a probability of about 0.2 to 0.3 removes the gap after all three histories. The two can be told apart: traps make the share fall with the distance of a mismatch from its door, a slow door lowers it by one factor everywhere. Not done.
+* **What "no fitted number" means.** *Afterwards, `after_the_fact.log`, I.* No rate is fitted, but the model is read where it has lost as many mismatches as the tilings did, and that loss is taken from the tilings. Left to run on, it loses more and its share rises: 0.47 against 0.38 for radius 10 at v = 0.03, 0.30 against 0.23 at v = 0.3. It says by which door, not how many.
 * *Afterwards:* of all mismatches that the cell loses at zero temperature 0.3 to 0.7% go alone through a door after a quench, 1.6 to 2.8% at v = 0.3, 4.5 to 6.8% at v = 0.03.
 
 ### 3.6 How fast (part 5, P4)
 
-* **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps. None differs from 1 by three errors. With three errors
+* **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps. None differs from 1 by three errors. With three errors (*afterwards*, from the values and errors above)
   the runs allow 0.78 to 1.05, 0.78 to 1.16 and 0.70 to 1.19; an effect inside these limits would not have been seen.
 * **5.3 at 3,000 sweeps was announced as an expected failure and passes.** The trial value 2.20(0.20) came from eight runs on four hot starts; its error was far too small. The research note had asked whether open doors slow the repair. Beyond 16% at that time they do not.
-* **5.2 passes.** Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,600 at beta 5. The first step is small, 10^0.13(0.04), and only 3.4 errors away from none.
+* **5.2 passes.** (Times in sweeps: *afterwards*, `after_the_fact.log`, F.) Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,500 at beta 5. The first step is small, 10^0.13(0.04), and only 3.4 errors away from none.
 
 ### 3.7 Where (part 6, P5)
 
@@ -297,7 +321,31 @@ Class F, zero temperature behind the front, both radii together:
 | 30,000 | 0.71 | 0.14 | +0.57(0.10) | 0.29 |
 
   Up to 3,000 sweeps none is found; the smallest that would have been seen is 0.8 to 0.9 mismatches at first, a third of what is there without a pore, and half of it at 3,000. With three errors the runs exclude an addition above 1.3 at first, half of what is there, and above 0.6 after 1,000 sweeps, a third. Late, when the cell without a pore is nearly clean, a small surplus stands out. It is there on the side of the seed too
-  (+0.86(0.19) at the end, 8 to 16 before the wall), so it is the outer part of the scar and not a wake. The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen.
+  (+0.86(0.19) at the end, 8 to 16 before the wall), in a box that reaches towards the strip and is half as long (8 against 16 edge lengths); per length that box holds three times as much. At the same distance from the wall the two sides are equal (next table). So it looks like the outer part of the scar and not a wake. The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen.
+  The Independent review (`independent-review/m9-results/review.md` in the project folder) counted boxes of other widths and lengths from the stored points, about sixteen, and found no wake in them either; its one hint, two errors at the first reading, is gone after 100 sweeps.
+  That argument is weak by itself: the box ahead lies only 4 to 12 edge lengths from the edge of the pinned strip (radius 3: 7 to 15, radius 10: 0 to 8), so the strip may add to it. The next table does not have this fault.
+* **The same distance ahead and behind.** *Afterwards; the comparison is the References thread's (its note 28), counted again here, `after_the_fact.log`, H.* Mismatches 0 to 8 edge lengths from the wall, obstacle minus ghost, behind minus ahead. The box ahead is 12 to 20 from the strip (radius 3: 15 to 23, radius 10: 8 to 16).
+
+| sweeps after the front | pore, radius 6 | pinned, radius 6 | pore, radius 3 | pore, radius 10 |
+|---|---|---|---|---|
+| 0 | +0.01(0.44) | -0.20(0.43) | -0.05(0.37) | +1.97(1.02) |
+| 100 | +0.66(0.47) | +0.01(0.42) | +0.35(0.45) | +1.85(0.78) |
+| 1,000 | +0.39(0.47) | -0.01(0.48) | +0.10(0.44) | +0.80(1.06) |
+| 10,000 | +0.09(0.53) | +0.20(0.53) | +0.00(0.46) | +0.77(0.93) |
+| 30,000 | +0.81(0.54) | +0.42(0.51) | +0.65(0.44) | +0.67(0.96) |
+
+  The scar is as strong ahead of the obstacle as behind it. None of the 28 differences (seven readings, four obstacles) reaches three errors; the largest in errors is 2.4, radius 10 after 100 sweeps. With radius 6 and 3 a difference of 1.1 to 1.6 mismatches would have been seen, against a scar of 1.6 to 6.5 on each side; with radius 10 only one of 2.3 to 3.2, against 3.7 to 7.6.
+* **An obstacle that fits does make a difference between ahead and behind, for a while.** *Afterwards, same log.* Obstacle minus ghost within 8 of the wall:
+
+| sweeps after the front | 0 | 100 | 300 | 1,000 | 3,000 | 10,000 | 30,000 |
+|---|---|---|---|---|---|---|---|
+| pore that fits, behind | +1.08(0.39) | +1.18(0.40) | +1.07(0.38) | +1.30(0.32) | +0.92(0.24) | +0.10(0.16) | -0.10(0.08) |
+| ahead | -1.38(0.25) | -1.67(0.25) | -1.50(0.26) | -0.88(0.23) | -1.05(0.29) | -0.25(0.16) | +0.02(0.06) |
+| pin that fits, behind | +1.18(0.34) | +1.00(0.37) | +0.95(0.41) | +1.02(0.34) | +0.65(0.30) | -0.05(0.13) | -0.10(0.07) |
+| ahead | -1.42(0.27) | -1.62(0.28) | -1.55(0.30) | -1.20(0.22) | -1.18(0.27) | -0.25(0.14) | +0.00(0.05) |
+
+  Ahead there are fewer mismatches than without an obstacle, right behind there are more, and after 10,000 sweeps neither is left. So "no wake" holds for walls cut from the hot tiling and, for walls that fit, only at the end. A likely reason, not tested: between the ideal strip and an ideal wall the tiling is held in place on both sides
+  and comes out of the front cleaner, and behind the wall it has to leave that place again. Two cautions: these hot starts were made with the obstacle in place, the ghost's were not, and the early readings of the fitting obstacles are not secured (Section 3.1). The numbers are therefore a lead, not a result.
 
 ### 3.8 Controls (part 7)
 
@@ -319,11 +367,43 @@ Class F, zero temperature behind the front, both radii together:
 
 ### 3.10 Open points
 
-1. The pairs that stay: 18 to 22 above the floor even in the best state found. Is there a sharper bound that counts them, as ribbon by ribbon counting cannot? (Lead: 2.6, the ribbons that miss the pore.)
+1. **The pairs that stay.** The 17.6(2.9) above the floor (Section 3.4) mixes two things: pairs that the layout forces, which the floor cannot see, and pairs that no run removed. How much is which is not known. In the best of the three anneals of each layout 142 of the 180 pairs, 79%, are on ribbons that miss the pore (*afterwards*,
+   `after_the_fact.log`, I). The Independent review annealed four layouts ten times longer, in two ways: two ended where the anneals of part d had ended (31 and 33 mismatches, about 10 above the floor), two came 4 and 8 lower. A sharper bound has to tie the ribbons that miss the pore to its wall through the tiles that
+   they share with others. In one exact case, 76 tiles with a pore, the lowest energy is 2 and the bound says 1 (Independent review of the ribbon law). The References thread knows no such bound in what it has read; its lead is to cut the ribbons where they cross and to ask for one common lift of all crossing tiles.
 2. One cell, one distance from the seed, one wall made at one moment. A pore in a real melt has a wall that forms while the front passes; by the lemma, what it then forces is what the tiling was like at that moment. That was not simulated.
 3. Gates G64 to G67 on this record.
+
+### 3.11 Beside Wang et al.
+
+*Everything in this section was looked at afterwards. It decides nothing, and no line of the exit test rests on it.* The master plan asks for each finding of Wang et al. (Phys. Rev. Lett. 135, 166203 (2025)) with the number of M9 beside it, or the statement that a tile model cannot say.
+
+Their numbers come from particles with a liquid, sound-like (phonon) strain and a growing crystal; ours from a full tiling that is cooled by a passing front, with flips as the only move. So patterns can be compared, values and times cannot. Page numbers are those of the Letter and of its supplement (S);
+values marked *read off* were read from their figures by the References thread (its note 13).
+
+**What was measured.** *Order* is the local positional order of M7, made after their supplement 2.6: ten Bragg peaks, window of 3 edge lengths; the ideal tiling of the cell has 0.613. *Strain* is the mean phason strain in a disc of 5 edge lengths beyond that of the cell; the ideal tiling has 0.064. Both are read on circles round the pore of radius 6
+in bins of 4 degrees, as theirs: *near* is 4 edge lengths from the wall, *outside* the mean over 8, 12, 16 and 20. The meeting line is the sector within 14 degrees of the direction away from the seed, the sides are 60 to 120 degrees from it. *Ghost* is the same front without a pore, read at the same places. The readings are taken at the cold side (beta 4), not settled.
+Production had stored the first and last tiling only, so the 80 runs with the pore and the 80 ghosts were carried out again from their own seeds. All 160 had the stored energies, settled counts and last tilings. Program `scripts/m9/beside_wang.py`, log `logs/beside_wang.log`; numbers marked K are in `logs/after_the_fact.log`, K.
+
+| Wang et al. | where | M9 |
+|---|---|---|
+| **No lasting boundary.** The front of the crystal has a groove behind the pore; it closes and the front becomes convex again, so no grain boundary is left | p. 2, Fig. 1(b); p. 3; S, Fig. S6 | **A tile model cannot say** whether a boundary or a groove forms: there is no liquid, and the tiling is whole at every moment. What it can say: the meeting line keeps no seam of mismatches, 0.93(0.06) of those beside it at once, 1.00(0.06) after 1,000 sweeps (6.2) |
+| **The positional order drops on the meeting line and recovers**, in the end to "negligible levels" of disorder. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 3, Fig. 2(e) | **Not seen.** Right after the front the order on the meeting line is 0.0058 lower than at the sides, but without a pore it is 0.0045 lower as well: the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would have been seen (K). Later the pore's part has the other sign, +0.0021(0.0005) after 3,000 sweeps: the sides stay lower than the meeting line |
+| **The recovery looks logarithmic, and it is incomplete.** "Logarithmiclike" is their word; that it is incomplete is read off their figure: 0.110 at the end against 0.125 without a pore, 12% lower | p. 5, Fig. 4(a) | **Incomplete, yes; logarithmic, only in part.** At the end the order is 5.4(0.4)% lower than without a pore near the wall and 0.5(0.1)% lower outside (K). Outside, all round, each threefold longer wait from 300 to 10,000 sweeps adds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002); on the meeting line the gain is over after 3,000. Near the wall the order does not recover: it falls from 0.5849(0.0016) after 300 sweeps to 0.5791(0.0025) at the end |
+| **Orientational disorder lasts longer than positional disorder** | p. 3, Fig. 2(f); p. 5, Fig. 4(b) | **A tile model cannot say.** Every edge lies in one of ten fixed directions, before and after |
+| **Little dependence on size, shape and distance of the pore**: correlations below 0.4 | p. 5; S, Figs. S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of each other for six forms (2.2). Loss of order near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a larger pore does leave more, since its wall is longer. The distance from the seed was not varied |
+| **The order rises slowly in the whole sample**, not only at the pore | S, p. 11, with Fig. 2(e) | **Seen, and without a pore too.** After the front has passed, the order outside rises from 0.6006(0.0006) to 0.6095(0.0003) with a pore and from 0.6027(0.0006) to 0.6123(0.0001) without. It is small beside what the front itself does, 0.435 to 0.60 |
+| **Phason strain is raised along the wall of the pore** | S, p. 4, with Fig. 2(a) to (d) | **Seen, and it stays.** Near the wall the strain is 0.0365(0.0023) above the ghost right after the front and 0.0566(0.0042) at the end; outside 0.0026(0.0006) and 0.0034(0.0005). A pore that fits has 0.0045(0.0006) near its wall at the end, so nearly all of it comes from the wall that does not fit |
+| **The potential energy on the meeting line sinks below its surroundings, with more long bonds** | p. 3 and 4, Figs. 2(g), 3(b) | **A tile model cannot say.** There are no bond lengths, and flips do not change how many tiles of each kind there are |
+
+**Speed of the front.** They vary the pore and look at the groove and at how long the line is where the arms join, not at the speed itself. In M9 it changes nothing: loss of order near the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0026) for uniform cooling.
+
+**What this comparison says.** Two of their patterns are found, the slow rise everywhere and the strain at the wall. The one that gives their paper its subject, a line of lower order where the fronts meet, is not. The reason lies in the models: in theirs two arms of a growing crystal close round the pore and join there, in ours the tiling is already joined and only the cold arrives from two sides.
+Growth by attachment is what route 8a leaves out; a front at which tiles attach (route 8b) could show such a line. This reason is a reading, not a test. The other difference is the wall. Ours is cut from a hot tiling and is rigid, and the misfit written into it cannot heal (Section 3.3); theirs is made of frozen particles in a liquid-like order (p. 2), which, as we read it, ask for no matching. So M9 neither confirms nor contradicts their main result.
 
 ## 4. Amendments after a production result was seen
 
 None. `git diff 54c2970 -- src scripts/m9/common.py scripts/m9/parts.py scripts/m9/production.py scripts/m9/exit_test.py scripts/m9/walk_model.c scripts/m9/walk_model.py` is empty. Added since: `two_machines.py` and `figures.py` (committed before part c was complete), `after_the_fact.py`
-(written afterwards, decides nothing).
+(written afterwards, decides nothing), and after the first record `dead_doors.py` (Section 3.5) and `beside_wang.py` (Section 3.11), which decide nothing either.
+
+Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given with the length of its box and its distance from the strip (3.7);
+added were the equal-distance table, the fitting obstacles, the dead doors, what the pairs that stay may be, the unit, and the limits of the two checks of the lemma. The range "18 to 22 above the floor" in 3.10 gave way to the 17.6(2.9) of 3.4. No other number was changed and no verdict.
