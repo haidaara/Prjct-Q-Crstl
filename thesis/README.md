@@ -42,8 +42,9 @@ python check/check_thesis.py              # every number of the text against the
   layout now follows one public set of thesis guidelines as an example.
 - **To read:** the sources listed as partly read or not read in `SOURCES.md`. The claim of novelty
   in Section 1.4 depends on them.
-- **To check by a second reader:** the proofs of Chapter 3, first of all Corollary 3.7. Its closed form
-  2|P² - PQ - Q²| was written for the thesis and is not in the project's records.
+- **Checked by a second reader within the project:** the proofs of Chapter 3 (25 December 2026). The same
+  statements stand in `docs/theory/ribbon-charge.md` with other names. The lower bound for the cells is
+  Tang and Jarić's (1990, Sec. III); the exact signed balance for each ribbon and its use with walls is ours.
 - **To deepen:** the theory behind the stiffness law and the term 2β e^(-2β) (Sections 2.6 and 6.2), the
   depth of the traps (7.2, 7.3), and the picture of a wall as source and sink (8.4).
 - **To redraw:** the figures of Chapters 7 and 8 in the style of the others.

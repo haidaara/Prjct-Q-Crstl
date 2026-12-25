@@ -210,6 +210,8 @@ index-3 end, and $-1$ if it points to the index-2 end. Two tiles match on a rung
 The \emph{lean} of a tile on a ribbon is $q=+\sigma$ if its single-arrow rung is in front and $q=-\sigma$ if it is behind. The \emph{lean sum} $D$ of a ribbon is the sum of $q$ over its tiles.
 \end{definition}
 
+The next lemma is a rule that Tang and Jari\'c read off from the six possible pairs of tiles at a single-arrow rung~\cite[pp.~4530--4531, Fig.~3(b)]{TangJaric1990}. In a row of direction 0 a tile with directions $(0,1)$ or $(0,3)$ matches one with $(0,2)$ or $(0,4)$, and every other pair is a mismatch.
+
 \begin{lemma}
 \label{lem:lean}
 The lean of a tile depends only on its two directions, not on its place or its index: $q=-1$ for $b-a\equiv1,3$ and $q=+1$ for $b-a\equiv2,4 \pmod 5$.
@@ -251,8 +253,28 @@ final edge, with lean $+\sigma_{\mathrm{out}}$.
 \end{proof}
 
 \Cref{eq:closed} is a conservation law. On a closed ribbon mismatches are created and removed only in pairs of opposite sides. A mismatch of side $+1$ can disappear only by meeting one of side $-1$ on the same ribbon. The
-analogy is with charges on a wire, where $D/2$ is the total charge. \Cref{eq:open} says how the law fails at a surface: the net number changes by exactly one when the arrow on an open end edge turns over. This is the precise form of the older
+analogy is with charges on a wire, where $D/2$ is the total charge. Parts of this picture are known. Socolar, Lubensky and Steinhardt state that a mismatch can only annihilate with another one on the same line~\cite{SocolarLubenskySteinhardt1986}, and Kl\'eman that the two mismatches made by a flip have opposite signs~\cite{Kleman2013}. The signed count on each ribbon as a conserved quantity was not found in the literature searched. \Cref{eq:open} says how the law fails at a surface: the net number changes by exactly one when the arrow on an open end edge turns over. This is the precise form of the older
 remark that a mismatch can leave a tiling through its surface~\cite{SocolarLubenskySteinhardt1986}.
+
+\subsection{Where the charge of a closed ribbon comes from}
+
+The charge $D/2$ can be read from the period on which the ribbon closes. Going once round a closed ribbon of direction $a$ moves a rung by a period $T=(T_0,\dots,T_4)$ of the cell, with $T_a=0$. A tile with directions $a$ and $b$ contributes the step $\pm\bfe_b$, so $|T_b|$ is the number of such tiles on the ribbon.
+
+\begin{proposition}
+\label{prop:drift}
+On a closed ribbon of direction $a$ with closing period $T$,
+\begin{equation}
+  n_+-n_-=\frac D2=T_{a+2}+T_{a+3}=-\frac{2}{\sqrt5}\;\epar{a}\cdot\sum_b T_b\,\epar{b} ,
+  \label{eq:drift}
+\end{equation}
+where the indices are taken modulo 5.
+\end{proposition}
+
+\begin{proof}
+In the notation of the proof of \cref{lem:lean} a tile $(a,b)$ has the step $f\bfe_b$ and the lean $gf$. Hence $D=\sum_b g(a,b)\,T_b=-(T_{a+1}+T_{a+4})+(T_{a+2}+T_{a+3})$. The components of a period add up to zero and $T_a=0$, so the first bracket is minus the second and $D=2(T_{a+2}+T_{a+3})$. For the last form use $\epar{a}\cdot\epar{a\pm1}=\cos72^\circ$, $\epar{a}\cdot\epar{a\pm2}=\cos144^\circ$ and $\cos72^\circ-\cos144^\circ=\sqrt5/2$.
+\end{proof}
+
+In an infinite Penrose tiling a ribbon of direction $a$ runs on average at right angles to $\epar{a}$. On a periodic cell it must close on a period, and the period may have a component along $\epar{a}$. \Cref{eq:drift} says that this drift, in units of $\sqrt5/2$ edge lengths, is the number of mismatches that the ribbon can never lose.
 
 \subsection{The least number of mismatches on a cell}
 
@@ -276,24 +298,27 @@ For example, the tiles on ribbons of direction 2 number $PQ$, $P^2$, $PQ+Q^2$ an
 $D_2/2+D_4/2=0$, so the total is even. For Fibonacci numbers $F_k^2-F_kF_{k-1}-F_{k-1}^2=(-1)^{k-1}$. A supercell has $kP$ and $kQ$ in place of $P$ and $Q$.
 \end{proof}
 
-The two forced mismatches of an approximant are well known~\cite{TangJaric1990,EntinWohlman1988}. What the ribbons add is their address: one sits on the ribbons of direction 2 and the other on those of direction 4, with opposite sides, in every state at every temperature. The
-bound is reached by the tilings made with the grid method; this was checked for the 54 cells with $P\le9$ (\texttt{thesis/check/check\_model.py}). In terms of the strain, \cref{eq:emin} is Tang and Jari\'c's
-statement that the energy at $T=0$ is linear in the strain~\cite[Eq.~(3.3)]{TangJaric1990}.
+\Cref{eq:emin} is the lower bound of Tang and Jari\'c, worked out for these cells. They count unlike pairs along the rows of tiles, sum over the five directions, and obtain a bound for the energy per tile that is linear in the strain~\cite[Eqs.~(3.1)--(3.3)]{TangJaric1990}. For the 54 cells with $P\le9$ their Eq.~(3.3) and \cref{eq:emin} give the same
+number in every direction (\path{thesis/check/check_model.py}). Their Appendix computes the energy of tilings made by projection and finds that these reach the bound. The generated cells do so in all 54 cases.
 
-\draftnote{\Cref{eq:emin} was put in this closed form while writing the chapter, on 25 December 2026. It is not in the records of the project and has been
-checked only by the script named above. An independent reader should go through \cref{sec:twoedge,sec:balance} as a referee would before they are used in a paper.}
+\Cref{prop:drift} gives the same bound by a second route and adds how it is shared out. Let $m$ be the greatest common divisor of $P$ and $Q$. The shortest period without a component along $\bfe_2$ is $(Qu+Pv)/m$, so by \cref{eq:drift} every ribbon of direction 2 has $|D|/2=|P^2-PQ-Q^2|/m$. All of them have the same sign, because ribbons of one direction do not cross and are walked in the same sense. Comparison with \cref{eq:dsums}
+shows that there are exactly $m$ of them. The same holds for direction 4. A cell of \cref{tab:cells} therefore has one ribbon of direction 2 and one of direction 4, and each of the two carries one forced mismatch.
+
+The two forced mismatches of an approximant are well known~\cite{TangJaric1990,EntinWohlman1988}. What the ribbons add is their address: one sits on the ribbon of direction 2 and the other on that of direction 4, with opposite sides, in every state at every temperature.
+
+\draftnote{The proofs of this section were checked step by step by a second reader within the project on 25 December 2026, and the statements on every state of the 11- and 29-tile cells (\texttt{docs/theory/ribbon-charge.md}, pull request 21). Entin-Wohlman, Kl\'eman and Pavlovitch~(1988) has been read as an abstract only.}
 
 \subsection{Obstacles}
 \label{sec:obstaclebound}
 
-A pinned region consists of tiles, so every ribbon that enters it leaves it again and stays closed. \Cref{eq:closed} holds with the same $D$, and the energy of the cell cannot fall below its value
-without the pinned region. A pore cuts ribbons open. For any layout of rims, pores and pinned regions \cref{prop:balance} gives
+A pinned region consists of tiles, so every ribbon that enters it leaves it again and stays closed. \Cref{eq:closed} holds with the same $D$, and the energy cannot fall below the bound
+\cref{eq:emin} of the cell without the pinned region. A pore cuts ribbons open. For any layout of rims, pores and pinned regions \cref{prop:balance} gives
 \begin{equation}
-  E\;\ge\;\sum_{\text{ribbons}}\max\!\left(0,\ \frac{|D|-s}{2}\right),
+  E\;\ge\;\sum_{\text{ribbons}}\max\!\left(0,\ \left\lceil\frac{|D|-s}{2}\right\rceil\right),
   \label{eq:bound}
 \end{equation}
 where $s=0,1,2$ is the number of open end edges of the ribbon that join index 2 to index 3. The bound uses the geometry of the walls only, and no knowledge of the state. It can be sharpened: a wall leaves only certain angles
-free, so the tile that sits on an open end edge, and with it $\sigma$ there, may be fixed. In \cref{ch:obstacles} one pore has bound 0 by \cref{eq:bound} and a true minimum of 1 for this reason.
+free, so the tile that sits on an open end edge, and with it $\sigma$ there, may be fixed. In \cref{ch:obstacles} one pore has bound 0 by \cref{eq:bound} and a true minimum of 1 for this reason. For small pores the simple bound is sharp: on the 29-tile cell the lowest energy equals \cref{eq:bound} for each of the 58 pores that consist of one tile, one hexagon or the tiles round one vertex, and the values 0, 1 and 2 all occur.
 
 \subsection{What a hole can hide}
 \label{sec:holes}
@@ -309,6 +334,8 @@ In the four-level model with fixed outer boundary or fixed periods, all tilings 
 
 The index has room for four values only, and $h\ne0$ would move it by at least five. The four-level model has therefore no hidden topological charge of this kind in a pore that is cut from a finished tiling. This does not prove that flips connect all states around a pore. It was
 true in every ring small enough to be listed, up to 187,880 tilings. A tiling that \emph{grows} round an obstacle has no fixed outer boundary when its fronts meet, and the question is open there (\cref{ch:growth}).
+
+The nearest published idea is the charge of a decapod, a hole of ten sides in a Penrose tiling. It is the sum of the single arrows round a closed loop, counted with their sense, and it decides whether the hole can be filled without mismatches~\cite[pp.~238--241]{Socolar1999}. That charge belongs to the loop, while \cref{eq:open} assigns one number to each ribbon.
 
 \section{A symmetry}
 \label{sec:halfturn}

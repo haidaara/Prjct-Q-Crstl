@@ -27,7 +27,8 @@ TAU = (1 + math.sqrt(5)) / 2
 # Chapter or appendix -> where its numbers must be found.
 GATES = ("gates/protocols/*.md", "gates/records/*.md")
 RECORDS = {
-    "03": ("docs/m1/*.md", "docs/m3/*.md", "docs/m4/*.md", "docs/m6/*.md", "docs/m7/*.md"),
+    "03": ("docs/m1/*.md", "docs/m3/*.md", "docs/m4/*.md", "docs/m6/*.md", "docs/m7/*.md",
+           "docs/theory/*.md"),
     "04": ("docs/m2/*.md", "docs/m5/*.md"),
     "05": ("docs/m3/*.md", "docs/m4/*.md", "docs/m5/*.md", *GATES),
     "06": ("docs/m5/*.md", "scripts/m5/targets.py"),

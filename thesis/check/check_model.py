@@ -7,11 +7,14 @@ For every cell (P, Q) with P >= Q >= 0, P > 0, up to a limit:
   number of ribbons       P, P, gcd(P, Q), Q, gcd(P, Q) in the five directions
   lean sums per direction D   = (0, 0, 2 s, 0, -2 s), s = P^2 - P Q - Q^2
   mismatches of the generated tiling = lower bound 2 |s|
+  each ribbon of direction a: D / 2 from the period on which it closes (Proposition 3.7),
+    so gcd(P, Q) ribbons in directions 2 and 4 with |D| / 2 = |s| / gcd(P, Q)
+  the bound of Tang and Jaric, Phys. Rev. B 41, 4524 (1990), Eq. 3.3, direction by direction
 and for a random walk of flips on small cells: the net side of every ribbon stays D / 2.
 """
 import random
 import sys
-from math import gcd
+from math import cos, gcd, pi, sin, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +33,39 @@ def lean_sums(state):
     return sums
 
 
+def closing_charge(p, q, a):
+    """D / 2 of a ribbon of direction a from its closing period, up to the sense of walking."""
+    u, v = (p, 0, -p, -q, q), (0, p, q, -q, -p)
+    m, n = v[a], -u[a]                      # m u + n v has no component a
+    g = gcd(m, n)
+    period = [(m * x + n * y) // g for x, y in zip(u, v)]
+    drift = sum(t * cos(2 * pi * (b - a) / 5) for b, t in enumerate(period))
+    charge = period[(a + 2) % 5] + period[(a + 3) % 5]
+    assert abs(charge + 2 / sqrt(5) * drift) < 1e-9, (p, q, a)
+    return charge
+
+
+def tang_jaric_bound(p, q):
+    """N times Eq. 3.3 with energy 1 per mismatch, one term for each direction."""
+    u, v = (p, 0, -p, -q, q), (0, p, q, -q, -p)
+
+    def image(t, k):                        # k = 1: position in the plane, k = 2: perpendicular space
+        return (sum(x * cos(2 * pi * k * b / 5) for b, x in enumerate(t)),
+                sum(x * sin(2 * pi * k * b / 5) for b, x in enumerate(t)))
+
+    (rx, ry), (sx, sy) = image(u, 1), image(v, 1)
+    hu, hv = image(u, 2), image(v, 2)
+    area = rx * sy - ry * sx
+    terms = []
+    for a in range(5):
+        c, s = cos(4 * pi * a / 5), sin(4 * pi * a / 5)
+        x, y = c * hu[0] + s * hu[1], c * hv[0] + s * hv[1]
+        w = ((sy * x - ry * y) / area, (-sx * x + rx * y) / area)      # E^T e_perp
+        cross = cos(2 * pi * a / 5) * w[1] - sin(2 * pi * a / 5) * w[0]
+        terms.append(4 * abs(area) / (5 * sqrt(5)) * abs(cross))
+    return terms
+
+
 def main(limit=9):
     cells = 0
     for p in range(1, limit + 1):
@@ -43,8 +79,13 @@ def main(limit=9):
             table = state_ribbons(state)
             assert len(table) == 2 * p + q + 2 * gcd(p, q), (p, q, len(table))
             assert violation_counts(state)["single"] == lower_bound(table) == 2 * abs(s), (p, q)
+            assert all(abs(r.lean_sum) == 2 * abs(closing_charge(p, q, r.family)) for r in table), (p, q)
+            assert all(sum(r.family == a for r in table) == gcd(p, q) for a in (2, 4)), (p, q)
+            published = tang_jaric_bound(p, q)
+            assert all(abs(x - abs(y) / 2) < 1e-9 for x, y in zip(published, d)), (p, q, published)
             cells += 1
     print(f"{cells} cells (P, Q), P up to {limit}: tiles 4P^2+6PQ+Q^2, lean sums and lowest energy 2|P^2-PQ-Q^2| confirmed")
+    print("  the charge of every ribbon follows from its closing period; Tang and Jaric's Eq. 3.3 gives the same bound")
     rng = random.Random(20261225)
     moves = 0
     for k in (3, 4, 5):

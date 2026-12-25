@@ -71,18 +71,20 @@ the stiffness is read, turned out to matter a great deal, and is worked out here
 
 \emph{Known in part, and proved here for every state of the model.} A flip changes the match on exactly two edges
 (\cref{prop:twoedge}). For a perfect worm this was observed by Tang and Jari\'c and by
-Ingersent~\cite{TangJaric1990,Ingersent1999}. That a periodic cell must hold at least two mismatches was also known~\cite{TangJaric1990,EntinWohlman1988}.
+Ingersent~\cite{TangJaric1990,Ingersent1999}. That a periodic cell must hold at least two mismatches was also known~\cite{TangJaric1990,EntinWohlman1988}, and so was the lower bound on the energy of a strained tiling. Tang and Jari\'c
+obtained it by counting tiles along rows~\cite[Sec.~III]{TangJaric1990}. Mismatches with opposite signs, which can annihilate only on their own line, are described in
+refs.~\cite{SocolarLubenskySteinhardt1986,Kleman2013}.
 
-\emph{Added.} Each mismatch sits on one ribbon of tiles and has a side. On a ribbon that closes on itself, the number of
-mismatches on one side minus the number on the other never changes. On a ribbon that ends at a wall it changes only when the arrow on
-an end edge turns over (\cref{prop:balance}). Kl\'eman described mismatches as defects that come with opposite signs~\cite{Kleman2013}. The count along each ribbon was not found in the literature searched. This balance explains why a rapidly cooled tiling gets stuck, gives a lower bound on the
+\emph{Added.} The counting along rows is turned into an exact balance for each single row, called a ribbon here. Each mismatch sits on one ribbon and has a side. On a ribbon that closes on itself, the number of
+mismatches on one side minus the number on the other never changes, and its value follows from the period on which the ribbon closes (\cref{prop:drift}). On a ribbon that ends at a wall it changes only when the arrow on
+an end edge turns over (\cref{prop:balance}). This balance was not found in the literature searched. It explains why a rapidly cooled tiling gets stuck, gives a lower bound on the
 energy of a tiling with any arrangement of pores and pinned regions, and separates the two kinds of obstacle: a pore can absorb
 mismatches and a pinned region cannot. The measurements of \cref{ch:annealing,ch:obstacles} show what this does to
 cooling and healing.
 
 \draftnote{The claim of novelty rests on a literature search made in December 2026, which is not complete. Before submission
-read in full: Entin-Wohlman, Kl\'eman and Pavlovitch (1988); Kl\'eman (2013), part II; Gr\"unbaum and Shephard on
-holes in Penrose tilings; Xie and Han (2026). See \texttt{thesis/SOURCES.md}. The wording ``was not found in the literature searched'' is the
+read in full: Entin-Wohlman, Kl\'eman and Pavlovitch (1988); Frenkel, Henley and Siggia (1986) on topological constraints; Misirpashaev (1995); Gr\"unbaum and Shephard on
+holes in Penrose tilings. See \texttt{thesis/SOURCES.md}. The wording ``was not found in the literature searched'' is the
 strongest that is safe today.}
 
 \section{Scope and limits}

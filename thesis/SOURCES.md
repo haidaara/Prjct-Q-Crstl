@@ -8,7 +8,7 @@ they quote copyrighted text). PDFs are never committed.
 
 | Entry | What was read | Used for |
 |---|---|---|
-| TangJaric1990 | whole paper; equations and figures checked on the page image | the model, the cells, every target of Chapter 6 |
+| TangJaric1990 | whole paper; equations and figures checked on the page image; Sec. III and the Appendix again on 25 December 2026 | the model, the cells, the counting along rows and the lower bound of Chapter 3, every target of Chapter 6 |
 | StrandburgTangJaric1989, StrandburgDressel1990 | whole papers | stiffness of the random tiling; the second 1990 simulation |
 | JeongSteinhardt1993 | whole paper | locked and unlocked phases, surface estimator, worm as a spin chain |
 | JeongSteinhardt1994, JeongSteinhardt1997 | whole papers | clusters |
@@ -25,15 +25,15 @@ they quote copyrighted text). PDFs are never committed.
 | Henley1999, Ingersent1999, Socolar1999 | the three chapters | random tiling theory; matching rules; growth rules |
 | NewmanBarkema1999 | Ch. 1 to 3, 9, 10 and parts of 11 | Monte Carlo method |
 | LandauBinder2021 | parts of Ch. 2, 4, 5, 7, 10 | Monte Carlo practice |
+| Kleman2013 | arXiv text of part I, and of part II (1303.5773) | the two mismatches of a flip have opposite signs |
+| XieHan2026 | arXiv text; the initials of the authors are still missing in the entry | listing of all tilings of small patches |
 
 **Only partly read: finish before submission**
 
 | Entry | State | What to do |
 |---|---|---|
 | Shechtman1984 | bibliographic data and a NIST summary page | read the letter (3 pages) |
-| EntinWohlman1988 | abstract and a damaged copy | read in full: nearest earlier work to Chapter 3 |
-| Kleman2013 | part I on arXiv | read part II too: signs of mismatches |
-| XieHan2026 | abstract only; author initials missing | read in full: listing of small Penrose tilings, two days old when found |
+| EntinWohlman1988 | abstract only | read in full: nearest earlier work to Chapter 3 |
 | Wolff2004, KirkpatrickGelattVecchi1983, Hajek1988 | text extracts, not the page image | check the quoted equations on the page |
 
 **Not read: cited for priority only**
@@ -42,7 +42,9 @@ they quote copyrighted text). PDFs are never committed.
 |---|---|
 | Metropolis1953 | read, or cite through Newman and Barkema |
 
-**To find and read:** Penrose's own 1974 paper; Hastings 1970; Grünbaum and Shephard, *Tilings and
+**To find and read:** Frenkel, Henley and Siggia, Phys. Rev. B 34, 3649 (1986), on topological constraints
+(the most likely place for an earlier conserved quantity under flips); Misirpashaev, J. Phys. I France 5, 399
+(1995); Penrose's own 1974 paper; Hastings 1970; Grünbaum and Shephard, *Tilings and
 Patterns*, on holes in Penrose tilings; the published volume and page of Bodini, Fernique and Regnault.
 
 **Citations found to be wrong during the project and not to be used:** Newman and Barkema "Eq. 3.60" (does
