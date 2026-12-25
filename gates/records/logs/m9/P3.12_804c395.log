@@ -1,0 +1,62 @@
+...................s..s................................................. [ 11%]
+...................................F.................................... [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+........................................................................ [ 93%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+___________ test_forked_workers_build_at_once[src.sampler.fast.open] ___________
+
+module = <module 'src.sampler.fast.open' from '/tmp/w/m9/head804/src/sampler/fast/open.py'>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-104/test_forked_workers_build_at_o1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f26791d61b0>
+
+    @pytest.mark.skipif(not hasattr(os, "fork"), reason="needs fork")
+    @pytest.mark.parametrize("module", [fast, fast_open])
+    def test_forked_workers_build_at_once(module, tmp_path, monkeypatch):
+        source = tmp_path / module.SOURCE.name
+        shutil.copy(module.SOURCE, source)
+        monkeypatch.setattr(module, "SOURCE", source)
+        monkeypatch.setattr(module, "HERE", tmp_path)
+        context = multiprocessing.get_context("fork")
+        for _ in range(2):          # before the fix nearly every round failed
+            shutil.rmtree(tmp_path / "_build", ignore_errors=True)
+            barrier, queue = context.Barrier(4), context.Queue()
+            workers = [context.Process(target=_load, args=(module, barrier, queue)) for _ in range(4)]
+            for w in workers:
+                w.start()
+>           results = [queue.get(timeout=120) for _ in workers]
+                       ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/doors/test_kernel_build.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <multiprocessing.queues.Queue object at 0x7f26791d5e80>, block = True
+timeout = 119.99998531900019
+
+    def get(self, block=True, timeout=None):
+        if self._closed:
+            raise ValueError(f"Queue {self!r} is closed")
+        if block and timeout is None:
+            with self._rlock:
+                res = self._recv_bytes()
+            self._sem.release()
+        else:
+            if block:
+                deadline = time.monotonic() + timeout
+            if not self._rlock.acquire(block, timeout):
+                raise Empty
+            try:
+                if block:
+                    timeout = deadline - time.monotonic()
+                    if not self._poll(timeout):
+>                       raise Empty
+E                       _queue.Empty
+
+/usr/lib/python3.12/multiprocessing/queues.py:114: Empty
+=========================== short test summary info ============================
+FAILED tests/doors/test_kernel_build.py::test_forked_workers_build_at_once[src.sampler.fast.open]
+1 failed, 613 passed, 2 skipped in 3381.36s (0:56:21)

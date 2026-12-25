@@ -268,6 +268,15 @@ def line_i(gate, folder, head):
     gate.line(f"I Windows workflow on {head}", good, "; ".join(found) or "no run of the workflow on this commit")
 
 
+def failed_suite():
+    """The whole suite on 804c395, Python 3.12: kept on the word of the gates thread, 25 December, with the repeats of the test that failed in it."""
+    logs = RECORDS / "logs/m9"
+    text, alone = (logs / "P3.12_804c395.log").read_text(), (logs / "build10_alone.log").read_text()
+    return {"log": "logs/m9/P3.12_804c395.log", "last line": text.strip().splitlines()[-1], "failed": re.findall(r"^FAILED (.*)$", text, re.M),
+            "its file alone, one run after another, logs/m9/build10_alone.log": f"{len(re.findall('^4 passed', alone, re.M))} runs passed, {len(re.findall('failed', alone))} failed",
+            "remark": "the test starts processes that build the kernel at the same time and waits 120 s for them; the machine had other programs on every core. The test was not changed"}
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "again":
         path = RECORDS / "G58.json"
@@ -284,7 +293,8 @@ if __name__ == "__main__":
                             "(14 lines in two test files, nothing taken out)")
         ok = g.close()
         path.write_text(json.dumps(json.loads(path.read_text()) | {"commit of the other lines": old.get("commit of the other lines", old["commit"]),
-                                                                   "first count of line I": first}, indent=1))
+                                                                   "first count of line I": first,
+                                                                   "a suite that failed, on 804c395": failed_suite()}, indent=1))
         sys.exit(0 if ok else 1)
     if sys.argv[1] == "doors":
         g = Gate("G58a", f"Doors of M9's sampler, first count, M9 head {sys.argv[2]}")
