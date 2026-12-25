@@ -261,3 +261,39 @@ within reach of the present lister with a ceiling. If it is: the lines of G20 on
 written at 297b252, with line P at beta 0 as first written and at beta 1 beside it. If it is not:
 recorded as "not run: the listing is out of reach", with the number of states where it stopped,
 and the plan's cell is not met. Lowest priority, after M9's gates.
+
+### 25 December, 20:38 UTC: four more gaps, found by the audit thread's check of the table of first forms
+
+Source: `/mnt/project-files/audit-2025-12-25/gates-first-forms/check.md`. Pass lines fixed
+here before any run; all at the lowest priority, after M9's gates.
+
+**G24P. The error bar of the width.** The plan asks coverage of the error bars of energy,
+specific heat, width and the odd quantity; G24, G24b and the certified part have no line for the
+width W2, and the stiffness rests on it. As G24b's certified lines (R, Z, K, S, U as they stand
+at d46ede9), for W2 on the conditions of G24b that have an exact value of W2 (29 tiles at beta 1,
+2, 3 from the exact chain), 1,000 chains each at the certified length: coverage of the stated
+error within the limits G24b uses for the energy. A condition whose chains the tool does not
+trust is unjudged and counted.
+
+**G34P. Elasticity at infinite temperature.** The plan asks, at beta 0: mode power flat in the
+wave vector and equal in all directions, and the stiffness from the modes equal to that from
+the width; G34 ran at beta 1 and 2 and kept the two routes as a record. At beta 0 on 521, 1,364
+and 3,571 tiles, chains as G34 as amended (1,000 slow times of the quantity itself, else
+unjudged): (A) the off-diagonal element of the mode tensor is zero and the two diagonal ones
+agree, z lines; (B) the fit of the size law, as G34 B, two lines; (C) new: the stiffness from the
+slope of the mode power against the stiffness from the growth of the width with ln N agree,
+Welch, p > 0.001, with the usual repeat. No prediction is made for C: at beta 1 the two routes
+differed in M2's record on small cells (vertex sum reads low). A failure of C is a finding on
+how the stiffness is quoted, class decided when the numbers are in and before M10 uses them.
+
+**G33, a sentence, no run.** The plan's control (two zones at different temperatures must
+fail detailed balance) was replaced by a cooling run, which the gate sees (z -30.7). It is a
+substitute with the same purpose; the plan's control itself was not run.
+
+**G11, a sentence, no run.** The plan asks 1e10 attempts on the 11-tile cell; the gate ran
+2e9 and extrapolated. The claim it supports is bounded by what was run.
+
+**G35y. One line of G35 again.** "A 199 tiles, beta 3.0: s_b" with every sampler's chains
+at least 800 of the quantity's own times long (heat bath 77.5 sweeps, Hastings 78.0), 16 chains
+each (Python samplers 8), fresh seeds: the line as written in G35 A, p > 0.001. Until its
+record is in, G35 stands as 53 passed and 1 unjudged.
