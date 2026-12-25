@@ -46,4 +46,5 @@ at the start; net side of every piece within its number of doors; shut pieces no
 
 ## Limits
 
+The arrival table has a grid step of 0.25: up to 0.12 edge lengths of error at the line where the arms meet (`exit-test.md`, Section 2.1).
 See `research-note.md`, Section 7.

@@ -64,6 +64,9 @@ All values and errors with all digits, the verdicts and the first forms are in `
 
 * Sampler `ArrivalSampler`: uniform pick over all vertices, Metropolis acceptance, temperature of a flip read at the centre of its
   hexagon. Time is the count of attempts.
+* The arrival map is a table with a grid step of 0.25 edge lengths, read bilinearly, so the kink where the two arms meet is rounded. Against a table four times finer (disc of radius 6,
+  production cell) the error outside the disc is at most 0.12 edge lengths, 1.2% of the ramp, and above 0.02 at 0.1% of the places. On the meeting line as 6.2 reads it, 5 to 30 behind the obstacle, it is
+  at most 0.06, 0.0006 in the mean. Inside the disc, where only the ghost has tiles that flip, the map has a jump, which is spread over one grid step. All conditions share this table. (Named by gate G62.)
 * Cell w55 of M8: 9,349 tiles, 55.2 by 137.5 edge lengths, tiles within 4 of the seed line pinned, floor 4 without an obstacle.
 * Hot starts: 72,000 sweeps at beta 0 (five times the slowest time, M8). 40 starts, shared by all conditions with a cut wall, and 40 each for the
   fitting pore and the fitting pinned region.
