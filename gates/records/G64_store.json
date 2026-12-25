@@ -1,0 +1,53 @@
+{
+ "gate": "G64_store",
+ "title": "The runner's copy of M9's store is what the two machines wrote",
+ "commit": "b3f4a62446be1ad1cb39ff1009f9de9feb02f626",
+ "passed": true,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "machine-1: the released commit, a clean tree before and after",
+   "passed": true,
+   "detail": "54c2970, before 2026-12-25T19:55:58+00:00, after 2026-12-25T20:58:08+00:00; Intel(R) Xeon(R) Processor @ 2.30GHz; Python 3.13.18; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  {
+   "name": "machine-1: every file of the manifest is in the copy with its SHA-256",
+   "passed": true,
+   "detail": "772 files {'runs': 12, 'states': 720, 'hot': 40}; wrong or missing: none"
+  },
+  {
+   "name": "machine-1: the kernels built there are those of the runner's tree",
+   "passed": true,
+   "detail": "4 of 6 byte for byte equal (kernel-a4c4d1c850e6dc49.so, kernel_arrival-277febdc-e502fe66acfd7855.so, kernel_open-277febdc45e81a1b.so, walk_model-39bffe9a74e4b3fa.so); not in the runner's tree, so not compared: kernel_arrival-277febdc-633b8255d0068629.so, kernel_front-a4c4d1c8-23e14904925acf25.so"
+  },
+  {
+   "name": "machine-2: the released commit, a clean tree before and after",
+   "passed": true,
+   "detail": "54c2970, before 2026-12-25T19:56:41+00:00, after 2026-12-25T21:53:21+00:00; Intel(R) Xeon(R) Processor @ 2.10GHz; Python 3.13.18; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  {
+   "name": "machine-2: every file of the manifest is in the copy with its SHA-256",
+   "passed": true,
+   "detail": "855 files {'runs': 15, 'states': 720, 'hot': 120}; wrong or missing: none"
+  },
+  {
+   "name": "machine-2: the kernels built there are those of the runner's tree",
+   "passed": true,
+   "detail": "2 of 2 byte for byte equal (kernel_arrival-277febdc-e502fe66acfd7855.so, kernel_open-277febdc45e81a1b.so); not in the runner's tree, so not compared: none"
+  },
+  {
+   "name": "no file of the copy without a manifest",
+   "passed": true,
+   "detail": "1587 files, 1587 named; difference none"
+  },
+  {
+   "name": "every run that the released program asks for is there once",
+   "passed": true,
+   "detail": "27 conditions, 1440 runs; anneal_3000 20, anneal_30000 60, doors_r10_quench 40, doors_r10_v0.03 160, doors_r10_v0.3 40, doors_r6_quench 40, doors_r6_v0.03 160, doors_r6_v0.3 40, ghost 80, pin 80, pin_fit 40, pore 80, pore_c3 40, pore_c5 40, pore_fit 40, pore_freeze 40, pore_heatbath 40, pore_r10 40, pore_r3 40, pore_straight 40, pore_uniform 40, pore_v0.03 40, pore_v1 40, walls_b0 40, walls_b1 40, walls_b2 40, walls_b3 40"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.8
+}
