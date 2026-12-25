@@ -17,13 +17,14 @@ F. The run_profile part cut at 200 random moments, and a snapshot put back half 
 G. ``advance`` of ArrivalSampler against ``advance`` of OpenSampler: 1,000 random cases (pore, pin, both or neither; one to three
    zones; beta from 0 to infinity; both rules; with and without a target): state, time, energy, counters, streams, class
    lists.
-H. The door ledger by another count, in two parts. (1) At the end of every history of C, on every wall end: its arrow sign
-   now equals the sign at the start times (-1)^(came in + left), and all that came in (left) are the flips of energy change
-   +1 (-1). (2) 60 histories flip by flip on small cells: a ledger filled only from the wall ends whose sign turned equals
-   the sampler's name by name; no flip turns two ends, none turns one at an even energy change. The unnamed counter is 0.
-   (The protocol asks for "sign now minus sign at the start = twice (came in - left) with the sign of the balance law"; that
-   cannot hold as written, because mismatches pass a door with alternating sides: +1 leaves and then -1 leaves gives came
-   in - left = -2 and no change of the sign.)
+H. The door ledger by another count, in two parts. (1) At the end of every history of C, on every wall end that is not the end of a
+   neck: its arrow sign now equals the sign at the start times (-1)^(came in + left); on the two ends of a neck the difference of
+   the signs stands and nothing is booked; every end in the ledger is flagged as a door; all that came in (left) are the flips of
+   energy change +1 (-1). (2) 60 histories flip by flip on small cells, 15 of them with a neck. A flip turns no end (even change of
+   energy), or one end flagged as a door (+1 or -1), or the two ends of one neck (even change), and a ledger filled from the
+   second kind alone equals the sampler's name by name. The unnamed counter is 0. (A neck: two tiles between two walls with no
+   single-arrow rung between them; found from the tiles alone, g58_child.necks. Both parts as corrected in the protocol at 13:48
+   and 13:54 UTC, before the run.)
 I. In a clone without a C compiler tests/m9 pass or are skipped. The whole suite on Python 3.11, 3.12 and 3.13 is run beforehand
    (logs P3.11.log ... in the folder given); the Windows workflow on the M9 head is read from GitHub.
 
@@ -113,8 +114,8 @@ def line_c_h(gate):
     r = child("ledger")
     flips = json.loads(r.stdout) if r.returncode == 0 else {}
     gate.line("H door ledger, second count", good and r.returncode == 0,
-              f"parity on {total.get('wall ends', 0):,} wall ends with {total.get('passages', 0):,} passages; flip by flip {flips.get('histories')} histories, "
-              f"{flips.get('flips')} flips, {flips.get('passages')} passages, ledgers equal: {r.returncode == 0} {r.stderr[-300:]}")
+              f"parity on {total.get('wall ends', 0):,} wall ends with {total.get('passages', 0):,} passages and {total.get('necks', 0):,} necks; flip by flip {flips.get('histories')} histories, "
+              f"{flips.get('flips')} flips, {flips.get('passages')} passages, {flips.get('neck flips')} turns of a neck, ledgers equal: {r.returncode == 0} {r.stderr[-300:]}")
 
 
 def line_d(gate):

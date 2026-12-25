@@ -92,6 +92,35 @@ def wall_signs(s, reduce):
     return {k: R.sigma(v[0][1], v[0][2], rung_at_base=v[0][3]) for k, v in seen.items() if len(v) == 1 and v[0][0] == 2}
 
 
+def necks(faces, reduce, offset=0):
+    """Pairs of wall ends {(lower vertex, family), (lower vertex, family)} of all necks: two tiles that share an edge of family a and
+    whose other a-edges both carry a single arrow and belong to one tile only. No single-arrow rung lies between the two tiles
+    (the lower index goes 2, 1 or 3, 2), so both ends can turn in one flip and nothing passes."""
+    on = {}
+    for t, (base, i, j) in enumerate(faces):
+        for a, b in ((i, j), (j, i)):
+            far = list(base)
+            far[b] += 1
+            for low in (base, tuple(far)):
+                on.setdefault((reduce(tuple(low)), a), []).append((t, sum(low) + offset))
+    rungs = {}
+    for key, tiles in on.items():
+        for t, level in tiles:
+            rungs.setdefault((t, key[1]), []).append((key, level, len(tiles)))
+    out = set()
+    for key, tiles in on.items():
+        if len(tiles) == 2 and tiles[0][1] != 2:
+            ends = [next(r for r in rungs[(t, key[1])] if r[0] != key) for t, _ in tiles]
+            if all(level == 2 and many == 1 for _, level, many in ends):
+                out.add(frozenset(r[0] for r in ends))
+    return out
+
+
+def flagged(s):
+    """Wall ends that M9 calls doors."""
+    return {(tuple(r[0]), r[1]) for p in s.pieces() if p.ends is not None for r, f in zip(p.ends, p.free) if f}
+
+
 def digest(s):
     h = hashlib.sha256()
     for a in (s.nb, s.sect, s.idx, s.coord, *(s.streams[k] for k in sorted(s.streams)), s._counts, s._doors):
@@ -187,7 +216,7 @@ def random_profile(rng, reach):
 
 def fuzz(attempts, events, seed):
     rng = random.Random(f"G58/fuzz/{seed}")
-    tried = moved = pieces = histories = ends = passages = 0
+    tried = moved = pieces = histories = ends = passages = narrow = 0
     t0 = time.time()
     while tried < attempts or moved < events:
         cell, kind = rng.choice(("long", "square")), rng.choice(KINDS)
@@ -226,8 +255,14 @@ def fuzz(attempts, events, seed):
             assert set(np.unique(s.idx)) <= {1, 2, 3, 4}
             assert np.array_equal(s.coord[still], held)
         walls, ledger = wall_signs(s, reduce), s.doors()                    # doors() raises if the unnamed counter is not 0
-        assert walls.keys() == before.keys() and set(ledger) <= set(walls)
+        assert walls.keys() == before.keys() and set(ledger) <= flagged(s) <= set(walls)
+        pairs = necks(s.faces(), reduce, s.index_offset)
+        for one, two in pairs:
+            assert walls[one] - walls[two] == before[one] - before[two] and not {one, two} & set(ledger), (one, two)
+        narrow += len(pairs)
         for edge, sign in walls.items():
+            if any(edge in pair for pair in pairs):
+                continue
             came, left = ledger.get(edge, (0, 0))
             assert sign == before[edge] * (-1) ** (came + left), (edge, before[edge], sign, came, left)
             passages += came + left
@@ -236,20 +271,39 @@ def fuzz(attempts, events, seed):
         ends += len(walls)
         histories += 1
     print(json.dumps({"histories": histories, "pieces": pieces, "attempts": tried, "events": moved, "wall ends": ends, "passages": passages,
-                      "seconds": round(time.time() - t0)}))
+                      "necks": narrow, "seconds": round(time.time() - t0)}))
 
 
 # ---------------------------------------------------------------- line H (second count)
+def neck_layout(rng):
+    """The 76-tile cell with a random connected hole of 25 to 45 tiles that leaves at least one neck."""
+    for _ in range(3000):
+        test = make_approximant(3, 2)
+        hole, size = {rng.randrange(len(test.tile_base))}, rng.randint(25, 45)
+        while len(hole) < size:
+            hole.add(rng.choice([u for t in hole for u in test.neighbours(t) if u not in hole]))
+        for t in hole:
+            test.remove_tile(t)
+        try:
+            O.check_layout(test)
+        except ValueError:
+            continue
+        s = ArrivalSampler(test, 0.0, seed="look")
+        if necks(s.faces(), PeriodReducer(*s.periods), s.index_offset):
+            return test
+    raise RuntimeError("no layout with a neck")
+
+
 def ledger():
     """Attempt by attempt on the 29-, 76- and 199-tile cells: after every accepted flip the arrow signs of all wall ends are made
-    anew; the ends that turned must number |energy change| mod 2, and a ledger filled from them alone (energy change -1: left, +1: came in)
-    must equal the sampler's, name by name."""
-    flips = turned = histories = 0
+    anew. A flip turns no end (even energy change), or one end that is flagged as a door (energy change +1 or -1), or the two ends of one neck
+    (even change). A ledger filled from the second kind alone (-1: left, +1: came in) must equal the sampler's, name by name."""
+    flips = turned = histories = both = 0
     for number in range(60):
         rng = random.Random(f"G58/ledger/{number}")
         state = make_approximant(*rng.choice([(2, 1), (3, 2), (5, 3)]))
-        tiles = None
-        for _ in range(200):                                 # a random corner star as a pore, sometimes a second one pinned
+        tiles = neck_layout(rng) if number >= 45 else None   # 45 histories round a pore of one corner star, 15 with a neck
+        for _ in range(0 if tiles else 200):                 # a random corner star as a pore, sometimes a second one pinned
             test = state.copy()
             v = rng.choice(list(test.slot_vert))
             for t in list(test.vert_tiles[v]):
@@ -268,7 +322,7 @@ def ledger():
             raise RuntimeError("no layout")
         s = ArrivalSampler(tiles, 0.0, seed=f"G58/ledger/{number}", arrival=A.arrival_map(tiles.periods), rule=rng.choice(["metropolis", "heat_bath"]))
         reduce = PeriodReducer(*s.periods)
-        now, own = wall_signs(s, reduce), {}
+        now, own, pairs, doors_ = wall_signs(s, reduce), {}, necks(s.faces(), reduce, s.index_offset), flagged(s)
         profile = rng.choice([flat(0.0), flat(1.0), uniform_ramp(3.0, 30.0), moving_front(4.0, 0.2, 3.0, -3.0)])
         for step in range(1500):
             accepted, energy = s.moves, s.energy
@@ -281,7 +335,11 @@ def ledger():
             new = wall_signs(s, reduce)
             turns = [k for k in new if new[k] != now[k]]
             delta = s.energy - energy
-            assert len(turns) == abs(delta) % 2 and (len(turns) == 0 or abs(delta) == 1), (delta, turns)
+            if len(turns) == 2:
+                assert frozenset(turns) in pairs and delta % 2 == 0, (delta, turns)
+                both += 1
+                turns = []
+            assert len(turns) == abs(delta) % 2 and (len(turns) == 0 or abs(delta) == 1 and turns[0] in doors_), (delta, turns)
             for k in turns:
                 came, left = own.get(k, (0, 0))
                 own[k] = (came + (delta == 1), left + (delta == -1))
@@ -290,7 +348,7 @@ def ledger():
             turned += len(turns)
         assert own == s.doors(), (own, s.doors())
         histories += 1
-    print(json.dumps({"histories": histories, "flips": flips, "passages": turned}))
+    print(json.dumps({"histories": histories, "flips": flips, "passages": turned, "neck flips": both}))
 
 
 # ---------------------------------------------------------------- line E

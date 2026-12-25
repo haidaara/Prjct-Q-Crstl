@@ -13,12 +13,13 @@ B. 2 net + exit - entry = D in every state for every piece. At a pinned end the 
    on edges between fixed tiles add up to the energy of the listing.
 C. Sum of least, plus the mismatches no flip can change, is not above the lowest energy of the listing. Reported: how often it is
    reached.
-D. A wall end whose sign differs between two states is flagged as a door. The signs of ``pieces`` equal the runner's own.
+D. A wall end whose sign differs between two states is flagged as a door, or is an end of a neck (two tiles between two walls, no
+   single-arrow rung between them; found by g58_child.necks from the tiles alone). The signs of ``pieces`` equal the runner's own.
    Reported: flagged doors that never turn.
 E. The number of values of net of a piece over a listing is at most its number of doors + 1; pieces of class M and Z (as
    scripts/m9/common.class_of) have one value.
-F. Every flip between two listed states: the energy change is odd exactly when one wall end turns, even when none turns; none
-   turns two.
+F. Every flip between two listed states turns no wall end (even energy change), or one end flagged as a door (odd change), or the two
+   ends of one neck (even change). (Corrected 25 December, before the run: "none turns two" was false.)
 A listing beyond 2e6 states is left out and counted; more than a tenth left out: INCOMPLETE.
 
 Run:  python gates/g61_floor_and_doors.py [WORKERS]
@@ -33,6 +34,7 @@ import numpy as np
 
 import m8_tools as T
 from common import Gate
+from g58_child import necks
 
 from src.energy.matching_rules import MatchingRuleEnergy
 from src.lattice import obstacles as O
@@ -132,19 +134,24 @@ def one(job):
                 nets.setdefault((p.family, p.ends), (set(), p))[0].add(p.net)
         out["energy"] += sum(sum(map(abs, p.sides)) for p in now) + still != listing.energies[i]
         walls.append(wall)
+        if i == 0:
+            pairs = necks(faces, reduce)
     names = sorted(walls[0])
     table = np.array([[w[k] for k in names] for w in walls], dtype=int).reshape(len(walls), len(names))
     turning = {k for c, k in enumerate(names) if len(set(table[:, c])) > 1}
     doors = {(tuple(r[0]), r[1]) for _, p in nets.values() for r, f in zip(p.ends, p.free) if f}
-    out["D"] = len(turning - doors)
-    out |= {"wall ends": len(names), "doors": len(doors), "doors that never turn": len(doors - turning)}
+    narrow = {k for pair in pairs for k in pair}
+    out["D"] = len(turning - doors - narrow) + len(doors & narrow)
+    out |= {"wall ends": len(names), "doors": len(doors), "doors that never turn": len(doors - turning), "necks": len(pairs), "neck flips": 0}
     for values, p in nets.values():
         out["E"] += len(values) > sum(p.free) + 1 or (class_of(p) != "F" and len(values) != 1)
     for i, moves in enumerate(listing.moves):
         for j, d in moves:
-            turned = int((table[i] != table[j]).sum())
+            turned = [names[c] for c in np.nonzero(table[i] != table[j])[0]]
+            neck = len(turned) == 2 and frozenset(turned) in pairs
             out["flips"] += 1
-            out["F"] += not (turned <= 1 and turned == d % 2)
+            out["neck flips"] += neck
+            out["F"] += not (d % 2 == 0 if neck or not turned else len(turned) == 1 and d % 2 == 1 and turned[0] in doors)
     out["seconds"] = round(time.time() - t0, 1)
     return out
 
@@ -173,10 +180,10 @@ def main(workers):
         "C floor": (all(r["floor"] <= r["lowest"] for r in kept), f"above the lowest energy in {sum(r['floor'] > r['lowest'] for r in kept)} layouts; reached in "
                     f"{sum(r['floor'] == r['lowest'] for r in kept)} of {len(kept)} (pores {sum(r['floor'] == r['lowest'] for r in kept if r['job'][0] == 'pore')}, pins "
                     f"{sum(r['floor'] == r['lowest'] for r in kept if r['job'][0] == 'pin')}); largest gap {max(r['lowest'] - r['floor'] for r in kept)}"),
-        "D door flags": (total("D") == 0 and total("D signs") == 0, f"{total('wall ends')} single-arrow wall ends, {total('doors')} flagged as doors; ends that turn without a flag: {total('D')}; "
+        "D door flags": (total("D") == 0 and total("D signs") == 0, f"{total('wall ends')} single-arrow wall ends, {total('doors')} flagged as doors; {total('necks')} necks; ends that turn and are neither: {total('D')}; "
                          f"signs that differ from the runner's: {total('D signs')}; flagged doors that never turn: {total('doors that never turn')}"),
         "E turnstile": (total("E") == 0, f"pieces with too many values of net: {total('E')}; classes M, Z, F: " + ", ".join(str(sum(r["classes"][c] for r in kept)) for c in "MZF")),
-        "F parity of the flips": (total("F") == 0, f"{total('flips'):,} flips, broken {total('F')}")}
+        "F parity of the flips": (total("F") == 0, f"{total('flips'):,} flips, {total('neck flips'):,} of them turn a neck; broken {total('F')}")}
     for name, (good, text) in lines.items():
         if share > len(rows) / 10:
             g.unjudged(name, f"{share} of {len(rows)} listings pass the limit", text)
