@@ -9,19 +9,27 @@ Lines (Welch, p > 0.001, against M8's store): 3 for the hot starts, 4 for each f
 quench: 21. Drift: M8's own rows (5 edge lengths, relative to the strip, the ideal tiling's taken out), mean square over
 both sides; rows 6 to 8 are 34 to 49 from the seed line, 9 to 11 the outermost three. For the front it is read when the fronts
 meet, for the uniform cooling after settling.
+Beside each line (gates thread, 16:33 UTC, 25 December 2026, after the 21 lines had passed; no line changes): the relative difference that three errors do not exclude.
+And one reported number J, because 18 of the 21 differences are positive: the mean over the 21 lines of (long - production) / error of the difference. The lines share their
+hot starts, so its error comes from leaving out start k in every line at once, once for the long set and once for the production set, the two variances
+added; the errors of the lines are taken anew each time, so J is always the whole number of a set of runs. p from Student's t with 78 degrees of freedom, two-sided. Written
+before J was computed; below p 0.01 the gates thread writes a second part with lines of its own. J with the errors of the lines held fixed is printed too and decides nothing.
 A line with p < 0.001 is made again once with fresh seeds and 4 times the runs only if the gates thread says so.
 
 Run:  python gates/g53_long_hot.py run [WORKERS] | close
 """
 import json
+import math
 import os
 import sys
 
 import numpy as np
+from scipy import stats
 
 import m8_hot_starts as H
 import m8_tools as T
 from common import P_LINE, Gate
+from stage4_tools import add_to_record
 
 OUT = T.STORE / "G53"
 CONDITIONS = {"front_w55_v0.01_w10_c6": ("front", 0.01), "uniform_w55_v0.01_w10_c6": ("uniform", 0.01),
@@ -80,10 +88,14 @@ def close():
     g = T.geometry(C)
     gate = Gate("G53", "Hot starts four times as long")
 
+    pairs = []
+
     def line(name, mine, theirs):
+        pairs.append((np.asarray(mine, float), np.asarray(theirs, float)))
         p = T.welch(mine, theirs)
         (a, da), (b, db) = T.mean_error(mine), T.mean_error(theirs)
-        gate.line(name, p > P_LINE, f"p {p:.4f}; long starts {a:.4g}({da:.2g}), production {b:.4g}({db:.2g}), difference {(a - b) / np.hypot(da, db):+.2f} errors")
+        gate.line(name, p > P_LINE, f"p {p:.4f}; long starts {a:.4g}({da:.2g}), production {b:.4g}({db:.2g}), difference {(a - b) / np.hypot(da, db):+.2f} errors; "
+                                        f"three errors are {3 * np.hypot(da, db) / b:.0%} of production")
 
     mine = np.array([hot_quantities(C, H.path("g53", k)) for k in range(T.RUNS)])
     theirs = np.array([hot_quantities(C, hot_file("w55", k)) for k in range(T.RUNS)])
@@ -107,7 +119,29 @@ def close():
             quantities = {"density at readings 0 to 9": lambda r: T.control_zone(r, g, T.NEAR), "energy after settling": lambda r: r["settled"]["E"]}
         for what, get in quantities.items():
             line(f"{kind} v {v:g}: {what}", [get(r) for r in ours], [get(r) for r in rows[name][1]])
+    j = lean(np.array([a for a, _ in pairs]), np.array([b for _, b in pairs]))
+    print("  J, reported: " + ", ".join(f"{k} {v:.4g}" if isinstance(v, float) else f"{k} {v}" for k, v in j.items()))
     gate.close()
+    add_to_record("G53", **{"J, reported": j})
+
+
+def lean(a, b):
+    """J, its error and p; ``a`` and ``b`` hold the 40 runs of the long and of the production set, one row per line."""
+    def of(x, y, scale=None):
+        s = np.sqrt(x.var(axis=1, ddof=1) / x.shape[1] + y.var(axis=1, ddof=1) / y.shape[1]) if scale is None else scale
+        return (x.mean(axis=1) - y.mean(axis=1)) / s
+
+    def error(scale):
+        n, parts = a.shape[1], []
+        for x in (a, b):
+            left = np.array([of(np.delete(a, k, 1) if x is a else a, np.delete(b, k, 1) if x is b else b, scale).mean() for k in range(n)])
+            parts.append((n - 1) / n * ((left - left.mean()) ** 2).sum())
+        return math.sqrt(sum(parts)), [math.sqrt(x) for x in parts]
+    z = of(a, b)
+    whole, parts = error(None)
+    fixed, _ = error(np.sqrt(a.var(axis=1, ddof=1) / a.shape[1] + b.var(axis=1, ddof=1) / b.shape[1]))
+    return {"lines": len(z), "positive": int((z > 0).sum()), "J": float(z.mean()), "error": whole, "error from the long set": parts[0], "error from production": parts[1],
+            "J / error": float(z.mean() / whole), "p": float(2 * stats.t.sf(abs(z.mean() / whole), 2 * a.shape[1] - 2)), "error with the lines' errors held fixed": fixed}
 
 
 if __name__ == "__main__":
