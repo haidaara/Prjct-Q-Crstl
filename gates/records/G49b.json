@@ -1,0 +1,98 @@
+{
+ "gate": "G49b",
+ "title": "Sixteen planted faults in the front sampler and its run script",
+ "commit": "8449a87286bcd4de6c63d01092b28470fffe8b74",
+ "passed": true,
+ "lines_passed": 17,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m8",
+   "passed": true,
+   "detail": "28 passed in 40.59s"
+  },
+  {
+   "name": "K1 caught: the reverse move reads another place",
+   "passed": true,
+   "detail": "2 failed, 26 passed in 39.41s; test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath]"
+  },
+  {
+   "name": "K2 caught: the clock stands still inside a call",
+   "passed": true,
+   "detail": "4 failed, 24 passed in 31.75s; test_front.py::test_a_run_cut_in_pieces_is_the_same_run, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K3 caught: the clock starts again with every call",
+   "passed": true,
+   "detail": "4 failed, 24 passed in 36.19s; test_front.py::test_a_run_cut_in_pieces_is_the_same_run, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K4 caught: one front instead of two mirrors",
+   "passed": true,
+   "detail": "4 failed, 24 passed in 25.34s; test_front.py::test_a_flip_and_its_reverse_read_the_same_temperature, test_front.py::test_flip_temperature_is_the_formula_at_the_hexagon_centre, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath]"
+  },
+  {
+   "name": "K5 caught: profile shifted by one ramp width",
+   "passed": true,
+   "detail": "5 failed, 23 passed in 26.94s; test_front.py::test_a_flip_and_its_reverse_read_the_same_temperature, test_front.py::test_an_endlessly_wide_front_is_its_matched_uniform_cooling, test_front.py::test_flip_temperature_is_the_formula_at_the_hexagon_centre, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath]"
+  },
+  {
+   "name": "K6 caught: cold and hot exchanged at the clips",
+   "passed": true,
+   "detail": "5 failed, 23 passed in 25.74s; test_front.py::test_flip_temperature_is_the_formula_at_the_hexagon_centre, test_front.py::test_front_far_away_or_long_past_is_a_flat_temperature, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K7 caught: uniform cooling half as fast",
+   "passed": true,
+   "detail": "3 failed, 25 passed in 28.80s; test_front.py::test_an_endlessly_wide_front_is_its_matched_uniform_cooling, test_front.py::test_flip_temperature_is_the_formula_at_the_hexagon_centre, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K8 caught: heat bath always accepts at delta = 0",
+   "passed": true,
+   "detail": "2 failed, 26 passed in 36.21s; test_front.py::test_flat_profile_repeats_run_general_move_for_move[heat_bath], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath]"
+  },
+  {
+   "name": "K9 caught: Metropolis at twice the temperature",
+   "passed": true,
+   "detail": "3 failed, 25 passed in 31.60s; test_front.py::test_flat_profile_repeats_run_general_move_for_move[metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K10 caught: pinned vertices may flip",
+   "passed": true,
+   "detail": "4 failed, 24 passed in 44.78s; test_front.py::test_pinned_strip_stays_and_ribbons_keep_their_net_side, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[ramp-profile1-metropolis]"
+  },
+  {
+   "name": "K11 caught: every edge is looked at from both ends",
+   "passed": true,
+   "detail": "5 failed, 23 passed in 41.12s; test_front.py::test_a_run_is_read_at_the_right_times[front], test_front.py::test_a_run_is_read_at_the_right_times[quench], test_front.py::test_a_run_is_read_at_the_right_times[uniform], test_front.py::test_charges_count_every_mismatch_of_the_region_once, test_front.py::test_mismatch_places_agree_with_the_energy_of_m3"
+  },
+  {
+   "name": "F1 caught: breadth in place of height in the profile",
+   "passed": true,
+   "detail": "2 failed, 26 passed in 40.75s; test_front.py::test_flip_temperature_is_the_formula_at_the_hexagon_centre, test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath]"
+  },
+  {
+   "name": "F2 caught: the strip pins one side and everything below it",
+   "passed": true,
+   "detail": "1 failed, 27 passed in 21.74s; test_front.py::test_pinned_strip_stays_and_ribbons_keep_their_net_side"
+  },
+  {
+   "name": "F3 caught: run_to counts from now, not from the start",
+   "passed": true,
+   "detail": "8 failed, 20 passed in 42.15s; test_front.py::test_a_run_cut_in_pieces_is_the_same_run, test_front.py::test_a_run_is_read_at_the_right_times[front], test_front.py::test_a_run_is_read_at_the_right_times[quench], test_front.py::test_a_run_is_read_at_the_right_times[uniform], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front-profile0-metropolis], test_front.py::test_runs_have_the_exact_distribution_of_a_small_cell[front_heat_bath-profile2-heat_bath] and 2 more"
+  },
+  {
+   "name": "F4 caught: a mismatch sits at the end of its edge",
+   "passed": true,
+   "detail": "1 failed, 27 passed in 36.78s; test_front.py::test_charges_count_every_mismatch_of_the_region_once"
+  },
+  {
+   "name": "A1 caught: the control is read one cooling time too early",
+   "passed": true,
+   "detail": "1 failed, 27 passed in 25.73s; test_front.py::test_a_run_is_read_at_the_right_times[uniform]"
+  }
+ ],
+ "findings": [],
+ "seconds": 317.8
+}
