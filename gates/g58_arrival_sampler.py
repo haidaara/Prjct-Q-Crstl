@@ -32,6 +32,8 @@ First count of line B: record G58a.json (M9 head e3f3d49); the whole gate runs o
 
 Run:  python gates/g58_arrival_sampler.py FOLDER_WITH_LOGS [HEAD]
       python gates/g58_arrival_sampler.py doors HEAD                 line B alone, record G58a.json
+      python gates/g58_arrival_sampler.py again FOLDER HEAD       line I once more (after a fix, or when a suite had not ended); G58.json keeps the first
+                                                                  values of line I under "first count of line I"
 """
 import json
 import math
@@ -48,7 +50,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import ROOT, Gate
+from common import RECORDS, ROOT, Gate
 from g47_front_sampler import PY, code_of, git, tree_with
 from g48_tree import BUILT, KERNELS, MAIN, REPO, libraries
 from src.sampler.fast.arrival import ArrivalSampler, flat, moving_front, uniform_ramp
@@ -252,6 +254,8 @@ def line_i(gate, folder, head):
     for name in ("P3.11", "P3.12", "P3.13"):
         text = (folder / f"{name}.log").read_text() if (folder / f"{name}.log").exists() else "not run"
         last = text.strip().splitlines()[-1]
+        if last != "not run" and " in " not in last:
+            raise SystemExit(f"{name}.log has not ended yet")
         gate.line(f"I whole suite, Python {name[1:]}", " passed" in last and "failed" not in last and "error" not in last, last)
     full = git("rev-parse", head).strip()
     runs = json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs?head_sha={full}&per_page=50"], capture_output=True, text=True, check=True).stdout)
@@ -265,6 +269,17 @@ def line_i(gate, folder, head):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "again":
+        path = RECORDS / "G58.json"
+        old = json.loads(path.read_text())
+        g = Gate("G58", old["title"] + f"; line I on {sys.argv[3]}")
+        g.lines = [x for x in old["lines"] if not x["name"].startswith("I ")]
+        first = old.get("first count of line I", []) + [x | {"commit": old["commit"]} for x in old["lines"] if x["name"].startswith("I ")]
+        line_i(g, Path(sys.argv[2]), sys.argv[3])
+        ok = g.close()
+        path.write_text(json.dumps(json.loads(path.read_text()) | {"commit of the other lines": old.get("commit of the other lines", old["commit"]),
+                                                                   "first count of line I": first}, indent=1))
+        sys.exit(0 if ok else 1)
     if sys.argv[1] == "doors":
         g = Gate("G58a", f"Doors of M9's sampler, first count, M9 head {sys.argv[2]}")
         line_b(g)

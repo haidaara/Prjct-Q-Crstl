@@ -1,0 +1,14 @@
+[pass] A nothing older has changed: 42 files of main bf44bc8: code changed in none, words only in none; kernel.c, kernel_open.c and both libraries those of c8e80ec: True; kernel_front.c that of 9df7ac1: True; new files ['src/lattice/arrival.py', 'src/lattice/long_cells.py', 'src/measures/forced.py', 'src/sampler/fast/arrival.py', 'src/sampler/fast/front.py', 'src/sampler/fast/kernel_arrival.c', 'src/sampler/fast/kernel_front.c']
+[pass] B doors: 68 bad arguments; not refused: none; table in place of a map refused by AttributeError
+[pass] C fuzz: 2334 histories, 10507 pieces, 200,300,677 attempts, 178,283,870 rejection-free events, nothing broken: True 
+[pass] H door ledger, second count: parity on 12,532 wall ends with 1,588,990 passages and 0 necks; flip by flip 60 histories, 16891 flips, 2150 passages, 201 turns of a neck, ledgers equal: True 
+[pass] D warnings and sanitizers: warnings {'kernel_arrival.c gcc': 0, 'kernel_arrival.c clang': 0, 'walk_model.c gcc': 0, 'walk_model.c clang': 0}; {"histories": 334, "pieces": 1546, "attempts": 30188300, "events": 28182875, "wall ends": 1778, "passages": 228679, "necks": 0, "seconds": 1306}; tests: ['71 passed in 863.25s (0:14:23)']
+[pass] E six builds: 64 cases; differing from gcc -O0: none
+[pass] F cuts and snapshots: 48 runs; different from the uncut run: none
+[pass] G rejection-free loop against M7's: 1,000 cases, 18,250,445 accepted flips, target reached in 177; different: none
+[FAIL] I tests/m9 without a compiler: 14 failed, 5 passed, 52 skipped in 13.52s
+[pass] I whole suite, Python 3.11: 613 passed, 2 skipped in 1375.90s (0:22:55)
+[pass] I whole suite, Python 3.12: 613 passed, 2 skipped in 1310.19s (0:21:50)
+[FAIL] I whole suite, Python 3.13: ...........................................................
+[pass] I Windows workflow on fb09a80: run 51795403103: windows (gcc) success, windows (ziglang) success
+G58 FAILED: 11 of 13 lines, 0 findings, 4544.4 s
