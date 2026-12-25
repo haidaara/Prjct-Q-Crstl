@@ -176,3 +176,40 @@ Programs on befst5 a6c048d, none has run on its own seeds. Accepted, with three 
   met, and the final report says so. Reported only, not a line: a sample on 521 tiles
   against the count taken up to energy 4, with the known shortfall of that count on 76
   and 199 tiles (0.3%) beside it.
+
+### 25 December, 18:51 UTC: G26P judged: fails as written, 15 of 17; three notes of class S3
+
+Opened: `gates/records/G26P.json`, `logs/plan/G26P.log` and `G26P_first.log` (the first
+run, 12 of 14, kept) on befst5 7512bde.
+- **A as I wrote it passes, 6 of 6, and proves less than I meant.** Correlation of pick and
+  acceptance number at lags -2 to 2 on 20 x 10,000,000 pairs: z -0.14, -0.28, 0.15, 0.91,
+  1.23 (smallest p 0.218; over the seeds the smallest p is 0.014 at lag +1); table of
+  eight: chi-square 2.49 on 7, p 0.928. The runner planted the fault the line was written
+  for, one stream used for both jobs, and the lags do not see it (z 1 and 1): the vertex
+  is a remainder by 76 and the acceptance number the upper 53 bits of the 64, so one and
+  the same number gives the two without correlation. **My line had no power against a
+  shared stream; my error in the design.** The planted line stays failed in the record.
+  Two lines were added after that run, both stricter: a fault the lags can see is seen
+  (z 31.3 and 34.3), and the two streams are compared number by number: among the first
+  10,000,000 numbers of each, for 20 seeds, no value in common (chance 0.22), while the
+  pick stream moved by 1 and by 5,000,000 places is found whole. Limit: an overlap that
+  begins beyond 10,000,000 numbers is not looked for; the two streams are filled from
+  different seeds by splitmix64 (`src/sampler/fast/kernel.c`, line 40), read by me.
+- **B: no seed twice inside one condition** holds (271,305 runs in 654 conditions).
+  **B: no seed in two runs fails**, as expected before the run: six pairs of scripts
+  share seeds beside M5's chains. Three share no number (the seeds reach the generators
+  in different ways). Three share streams, each class S3 by the rule fixed at 15:28, since
+  no error or test of a record treats the runs as independent:
+  M4's 16 timing runs with seed 1; M4's plateau calibration, whose 15 kinds of series come
+  from the same 200 sets of numbers, so its rows are not independent of each other and no
+  number combines two rows; M5's error tools, where the 36-tile patch at beta 1 and at
+  beta 0.5 uses the same 24 seeds. This last is the nearest case: one pass line pools all
+  192 runs, rms z 1.17 against the limit 2. From `docs/m5/logs/error_tools.log` I formed
+  it again from the eight fixtures (0.99, 1.12, 1.14, 1.00, 0.76, 0.80, 1.69, 1.54):
+  1.17 with all, 1.11 without the patch at beta 0.5. A root mean square needs no
+  independence for its value, and the line holds either way. No number of M4 to M7 changes.
+- Stores against the list: M4 117 files, M5 768 chains, M6 133 conditions, M7 104
+  conditions, all the same names; 49 places that make a stream, all accounted for.
+- Outcome: **fails as written, 15 of 17** (first run 12 of 14); one failed line is the
+  planted fault that shows the weakness of my line A, the other the expected sharing of
+  seeds. Closed with the three notes; nothing to amend in a record of M4 to M7.
