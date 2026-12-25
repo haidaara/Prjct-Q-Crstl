@@ -11,6 +11,9 @@ pass on the L3 page: `check-lab.cjs` **105 of 105** (`logs/check_lab.log`), `che
 **79 of 79** (`logs/check_l2.log`). Engine tests: `python -m pytest tests/lab -q`: **50
 passed** (`logs/unit_tests.log`), 17 of them new in `tests/lab/test_l3.py`.
 
+**Correction, 25 December 2026 (section 9):** the limit on the drawing time had been raised from 20 to 40 ms before this record was
+written, and smoothness on haidar's own computer is still unmeasured, so one of the plan's three lines is open.
+
 Two of the three acceptance lines are met here. The third (smoothness **on haidar's
 computer**) cannot be measured in the cloud container and is still open; section 2 gives what
 was measured here.
@@ -114,3 +117,31 @@ final checksum are unchanged; only the minimax window numbers of the panels diff
 points, `outside`, `fraction`, `on_edge`). `test_the_committed_demo_run_replays_on_this_core`
 now guards it. A run saved by the lab before door fix 11 still plays on
 the page, but `replay_run` refuses it for the same reason when it holds panel keyframes.
+
+## 9. Corrections after the audit of past checks (25 December 2026)
+
+1. **The limit on the drawing time was loosened, and section 2 did not say so.** The first version of the check (d2ee399, 11 December
+   18:05 UTC) asked that the **last** map draw take **under 20 ms**. The version behind this record (e1d9917, 19:36 UTC the same day)
+   asks that the **typical** draw, the median over the frames read, take **under 40 ms**. Both the number and the quantity changed, and
+   both changes make the line easier: a slow last frame no longer counts. The commit message does not name the change either. No log
+   of a run with the first form was kept, so whether it had failed is not known. The frame rate asked for, 8 per second, did not
+   change.
+   How the numbers stand against the first number: the typical draw is under 20 ms in every run on record (9 to 19 ms in section 2; 10.1 ms
+   in `logs/check-l3-L4.log`; the run of 25 December below). The slowest draw of a stretch is above it (28.7 ms in
+   `logs/check-l3-L4.log`). The last draw, which the first form asked for, is no longer printed. The limit in the script is left at 40 ms.
+2. **Smoothness on haidar's own computer is still unmeasured.** It is one of the three acceptance lines of the plan. All numbers of
+   section 2 come from a browser without a graphics card in the cloud container and cannot stand in for it. **L3 is therefore not
+   fully accepted: two lines met, one open.** To close it: run the movie on the 4,406-tile patch in Edge at 10,000 attempts/s and
+   write down the line the page prints under the controls. The plan gives no number for "smooth"; it must be fixed before that run.
+3. **The log named at the top was never in the repository.** `logs/check_l3.log` was left out by the rule for `*.log` files. The nearest
+   committed run is `logs/check-l3-L4.log` (37 lines, on the L4 page, the same evening). A run on main (bf44bc8) of 25 December is
+   added: `logs/check-l3-main-25dec.log`, 37 of 37 lines pass; at 10,000 attempts/s 45 frames/s, typical draw 8.7 ms, slowest 26.1 ms.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| Map drawn fast enough in the movie | last draw under 20 ms | typical draw under 40 ms | **yes**, in both | Reason given in the script only: a browser without a graphics card, where a full repaint costs about 120 ms |
+| Frame rate in the movie | at least 8 per second | the same | no | |
+| Tile centres in their colour | centres within 3 px of the tile's own outline not judged | centres within 2.5 px not judged | no, stricter | More tiles are judged, at 1366x768 too |
+| Arrows | a point on the chevron's axis | a point on each chevron's arm | no | The axis of an open chevron is not painted |
+| Histogram | bars at their counts | bars at their counts, and every exact tick white at its height | no, stricter | |
+| Smoothness on haidar's computer | asked by the plan | open | not judged | see 2 |
