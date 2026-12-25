@@ -230,3 +230,23 @@ Opened on befst5 b53b639: `G36P.json`, `logs/plan/G36P.log`, `G32P.json`.
   level above would hold about 290,000,000 states and the listing was stopped at 2,000,001. 1,364
   tiles: stopped at 200,001 states already at energy 4. A sample against the count up to energy 4 on
   521 tiles is running, reported only, as accepted at 15:28.
+
+### 25 December, 20:16 UTC: G45P passes 6 of 6; G30P: no line fails, 75 of 79, four unjudged
+
+Opened on befst5 e49a104: `G45P.json`, `G30P.json` (every line read by program, the smallest p and
+the six lines of the two pairs concerned by eye).
+- **G45P passes, 6 of 6.** The lab's engine against a copy that only the core flips, at every event:
+  199 tiles, 50,000 events with 12,566 kept flips; the patch of 4,406 tiles, 62,987 events with
+  10,000 kept flips (the run went on until 10,000, as the condition of 15:05 asks); none differs.
+  The page's own model against the engine: 198,101 and 294,127 events with 50,000 flips each, none
+  differs, 500 whole states equal. A planted difference is seen at the first event after it in all
+  four. Strength: an event-by-event equality has none to state; its limit is the two layouts and
+  the two temperatures (2 and 1) it ran at.
+- **G30P: 75 of 79 lines pass, 4 are unjudged and counted, none fails.** 13 neighbouring pairs on
+  76 and 199 tiles, new chains with seeds of their own. Unjudged by the condition of 15:05 (fewer
+  than three levels above 100 counts): slope and fit of the pairs beta 3.0/3.5 and 3.5/4.0 on 76
+  tiles, where the histograms hold two levels. Their reweighting lines judge these two pairs and
+  pass (chi-square 0.1 on 2, p 0.97; 1.3 on 2, p 0.52), so no pair is unjudged (0 of 26, limit a
+  fifth). Smallest p of all lines 0.0149 (slope, 199 tiles, beta 0 and 0.25), then 0.0215 and 0.038;
+  with 76 lines a smallest p near 1 in 76 is what chance gives. By the rule the record stands as
+  incomplete in four lines, not as passed in 79.
