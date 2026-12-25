@@ -78,7 +78,7 @@ the front arrives:
 | Z (shut) | at the wall, no door | only in pairs | never changes |
 | F (free) | at least one door | in pairs, or alone through a door | moves by at most the number of doors |
 
-For a pore of radius 6 cut from a hot tiling about 40% of the ends at the wall are doors (pilot).
+For a pore of radius 6 cut from a hot tiling about 35% of the ends at the wall are doors, for radius 10 about 39% (pilot, 12 places each).
 
 **Consequences.**
 
@@ -90,7 +90,8 @@ For a pore of radius 6 cut from a hot tiling about 40% of the ends at the wall a
    front changes neither. No speed, temperature or shape of the front can lower it.
 3. The front can only decide about the rest, the excess over the floor.
 
-A flip that turns exactly one door changes the energy by +1 or -1, all others by -2, 0 or +2. So each
+A flip that turns exactly one door changes the energy by +1 or -1, all others by -2, 0 or +2. One flip never turns ends
+of two different pieces: the two edges it changes (M3) are the parallel pair of one ribbon with the two flipped tiles between them. So each
 mismatch that is lost can be booked to its door by counting flips. At a temperature above zero doors swing all the
 time (cost 1, against 2 for a pair), and the net count through them wanders by tens within 30,000 sweeps while the
 pieces lose a few mismatches (pilot). A share can only be read at zero temperature, where every loss is final.
@@ -136,16 +137,18 @@ Most mismatches leave in pairs even on the ribbons that end at the pore.
 open) and when they end at the same region pinned (door shut), at 0, 100, 1,000, 10,000, 30,000 sweeps: 10.2, 8.0, 5.5, 2.2, 2.5
 and 6.5, 7.0, 4.5, 2.5, 2.0. No difference is visible.
 
-*The dry run* (4 hot starts of full length, 140 runs; `logs/exit_test_dry.log`) repeats these numbers and adds four things.
+*The dry run* (4 hot starts of full length, 152 runs; `logs/exit_test_dry.log`) repeats these numbers and adds four things.
 
 * The scar of a hot wall comes out at 0.65(0.04) per edge length; the two pilots together give about 0.6. Walls made at beta 1, 2 and 3
   give 0.28, 0.17 and 0.08.
-* The floor is not what the tiling reaches. Pores of radius 6 have a floor of 21.2; long anneals without a front end at 36.8, the front
-  with its hold at 42.2. The unpaired mismatches are 12% above the floor. The rest are pairs.
-* A cut wall also keeps pairs on ribbons that miss the pore: 15 at the end, against 3.5 without an obstacle and 1 for a pore that fits. The floor knows
+* The floor is not what the tiling reaches. Pores of radius 6 have a floor of 21.2; the best of three long anneals without a front ends at 36.8, the front
+  with its hold at 42.2. The unpaired ones, 23.2 and 23.8, are close to the floor and to each other. The rest are pairs.
+* A cut wall also keeps pairs on ribbons that miss the pore: 15 at the end, against 4 without an obstacle and 1 for a pore that fits. The floor knows
   nothing of these.
-* When the two arms have just met there may be somewhat more mismatches on the meeting line than beside it (3.5 against 2.3 per run), also without an obstacle. After
-  1,000 sweeps there is no difference.
+* When the two arms have just met there may be somewhat more mismatches on the meeting line than beside it (3.9 against 3.1 per run without an obstacle). Eight runs cannot tell
+  whether anything of it is left after 1,000 sweeps (2.8 against 2.0).
+* On ribbons that end at the pore, more excess is left after 3,000 sweeps than on the same ribbons when the region is pinned: the fraction is 2.2(0.2) times
+  as large. Open doors may slow the repair rather than help it. This is not predicted below, only that they do not speed it up; the production runs will show whether it is real.
 
 ## 5. The predictions, written before any production run
 
@@ -173,7 +176,7 @@ speed of the walkers. The model leaves out the traps, which in the tiling stop l
 more than walks to a near neighbour, so the model should lie at or above the tiling.
 
 **P4. How fast.** An open door does not make the excess leave noticeably faster than a shut one: on the same pieces, the fraction left behind
-a pore after 1,000 and after 10,000 sweeps is more than two thirds of the fraction left when the same region is pinned. *Why:* by P3 doors serve a minority. The time
+a pore after 1,000 and after 3,000 sweeps is more than two thirds of the fraction left when the same region is pinned. *Why:* by P3 doors serve a minority. The time
 scale is that of the traps and grows with beta. Nothing is claimed about the other side: some doors never turn (Section 3), so behind a pore a
 remainder of the excess may stay longer.
 

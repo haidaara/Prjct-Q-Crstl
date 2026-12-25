@@ -103,7 +103,7 @@ def no_part(c, d):
         v, e = jack(lambda x: x[:, 2].sum() / x[:, 1].sum() - 1, end[name])
         line("3.1", v + 3 * e <= 0.20, f"{name}: unpaired above the floor by {100 * v:.0f}({100 * e:.0f})%, predicted below 20%")
     for name in same[1:]:
-        v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end[name], end["pore"])
+        v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end[name], end["pore"][:len(end[name])])      # same places
         equal("3.2", v, 1, 0.10, e, f"{name} over pore, unpaired: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
     found = {}
     for r in d["anneal_30000"]:
@@ -167,7 +167,7 @@ def how_fast(c):
             if x.any():
                 print(f"   {name:16s} {k} " + " ".join(f"{m:6.1f}({s:.1f})" for m, s in zip(
                     x.mean(axis=0), x.std(axis=0, ddof=1) / len(x) ** 0.5)))
-    for t in (1000, 10000):
+    for t in (1000, 3000):
         i = C.HOLD.index(t)
         ratio = lambda x, y, i=i: (x[:, i].sum() / x[:, 0].sum()) / (y[:, i].sum() / y[:, 0].sum())   # noqa: E731
         v, e = jack(ratio, ex("pore", "F"), ex("pin", "F"))
@@ -222,9 +222,9 @@ def where(c):
 def controls(c, d, end):
     print("\n7. Controls")
     for name in ("pore_straight", "pore_uniform"):
-        v, e = jack(lambda x, y: x[:, 0].mean() / y[:, 0].mean(), end[name], end["pore"])
+        v, e = jack(lambda x, y: x[:, 0].mean() / y[:, 0].mean(), end[name], end["pore"][:len(end[name])])
         equal("7.1", v, 1, 0.20, e, f"{name} over pore, mismatches at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.20")
-    v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end["pore_heatbath"], end["pore"])
+    v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end["pore_heatbath"], end["pore"][:len(end["pore_heatbath"])])
     equal("7.2", v, 1, 0.10, e, f"heat bath over Metropolis, unpaired at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
     first = {n: np.array([class_table(r)[0, 0] for r in c[n]]) for n in ("pore", "pore_freeze", "pore_uniform")}
     print("   just after the front: " + ", ".join(f"{n} {x.mean():.1f}({x.std(ddof=1) / len(x) ** 0.5:.1f})" for n, x in first.items()))
