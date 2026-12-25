@@ -203,7 +203,7 @@ The hot starts of the fitting obstacles were made with the obstacle already in p
 * This cell only: 9,349 tiles, 55.2 by 137.5 edge lengths. M8 found 6 to 16% higher densities in a taller cell at the same ratios; so ratios may be carried to other cells, densities not.
 * Longer hot starts (gate G53) do not exclude differences of 20 to 40% in densities at slow speeds. Statements between pore, pin and ghost rest on the same starts and are the safer ones.
 * The readings of the pin that fits before the end of the hold are not secured against the length of its hot start. Gate G65 made 20 hot starts of 288,000 sweeps (`gates/records/logs/m9/G65.log` on the gate runner's branch): the first reading is 109.5(7.4) mismatches from them against 83.4(4.5) here (p = 0.005), the end agrees, 5.40 against 5.50. Only the end enters
-  the exit test (2.5); no earlier reading of a fitting obstacle should be quoted as a number of the model. A second part of the gate, with 40 more long hot starts, is still running.
+  the exit test (2.5); no earlier reading of a fitting obstacle should be quoted as a number of the model. The second part of the gate, 40 further hot starts of that length judged alone (`gates/records/logs/m9/G65b.log`), passes: 92.1(4.1) at the first reading (p = 0.16) and 6.10(0.29) against 5.50(0.27) at the end (p = 0.135). It does not remove the caution: at the first reading both parts lie above the runs here.
 * The arrival table rounds the kink on the meeting line by up to 0.12 edge lengths, and by up to 0.06 on the strip that 6.2 reads (Section 2.1; gate G62, failed as first written in three lines, class S3). All conditions share the table.
 * The lemma's check on full listings (gate G61) covers walls of one to three tiles; larger walls are covered by the ten checks of the runs themselves.
 * 2.3, 3.1 and 6.1 were set with pilot numbers in view. If they hold, that is no prediction that came true.
@@ -372,7 +372,7 @@ Class F, zero temperature behind the front, both radii together:
    they share with others. In one exact case, 76 tiles with a pore, the lowest energy is 2 and the bound says 1 (Independent review of the ribbon law). The References thread knows no such bound in what it has read; its lead is to cut the ribbons where they cross and to ask for one common lift of all crossing tiles.
 2. One cell, one distance from the seed, one wall made at one moment. A pore in a real melt has a wall that forms while the front passes; by the lemma, what it then forces is what the tiling was like at that moment. That was not simulated.
 3. The gates cleared M9 on commit d57bdb5 (`gates/protocols/m9.md`, "Verdict of the gates on M9"). Lines that failed as first written, all closed: G59, planted faults that passed the first tests (class S2); G62 A to C, the arrival table (S3); G64, 2 of 24, line 6.1 (hence "more than half") and line 2.3 in its first form (S3); G67 A, G, H, the records (S3).
-   Not secured by the gates: readings of fitting obstacles before the end of the hold (a second part of G65 still runs), a fault of the walk model of about 0.05 mismatches per run, and the numbers of Section 3.11, which are in a log and were not made again by another hand.
+   Not secured by the gates: readings of fitting obstacles before the end of the hold (the second part of G65 passes and does not remove this caution, Section 3.1), a fault of the walk model of about 0.05 mismatches per run, and the numbers of Section 3.11, which are in a log and were not made again by another hand.
 
 ### 3.11 Beside Wang et al.
 
