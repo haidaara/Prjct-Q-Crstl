@@ -201,7 +201,7 @@ window.L5 = (() => {
     } catch (e) { stop(); note("run-note", e.message, true); return; }
     const ms = performance.now() - t0;
     if (speed === "max") S.chunk = Math.max(1, Math.min(2000, Math.round(S.chunk * (ms < 90 ? 1.6 : 0.7))));
-    $("frame-time").textContent = `${Math.round(ms)} ms per picture`;
+    $("frame-time").textContent = `${Math.round(ms)} ms`;
     if (S.playing) S.timer = setTimeout(tick, speed === "max" ? 0 : Math.max(0, 1000 / Number(speed) - ms));
   }
   async function stepOnce() {
@@ -282,7 +282,7 @@ window.L5 = (() => {
     const cam = S.cam, P = (x, y) => G.project(cam, x, y), e = S.info.basis, R = S.info.ribbons, {hi, sib} = focusSet();
     const [wx0, wy1] = G.world(cam, 0, 0), [wx1, wy0] = G.world(cam, g.w, g.h);
     const seen = (x, y) => x > wx0 - 2 && x < wx1 + 2 && y > wy0 - 2 && y < wy1 + 2;
-    const copies = $("show-copies").checked ? shifts() : [[0, 0]];
+    const copies = $("show-copies").checked ? shifts().reverse() : [[0, 0]];      // the cell itself last, on top of its copies
     const poly = (path, t, sx, sy) => { const q = corners(t); q.forEach(([x, y], k) => { const p = P(x + sx, y + sy); k ? path.lineTo(p[0], p[1]) : path.moveTo(p[0], p[1]); }); path.closePath(); };
     const edge = (path, x, y, f) => { const a = P(x, y), b = P(x + e[f][0], y + e[f][1]); path.moveTo(a[0], a[1]); path.lineTo(b[0], b[1]); };
     const single = S.focus && S.focus.type === "ribbon" ? R[S.focus.id] : null;
@@ -292,8 +292,8 @@ window.L5 = (() => {
     const ob = S.focus && S.focus.type === "obstacle" ? S.focus.k : -1;
     const onWall = new Set(ob >= 0 ? S.frame.ends.filter((q) => (q[5] ? R[q[4]].end : R[q[4]].start) === ob).map((q) => q[6]) : []);
     const lit = (t, k) => (ob >= 0 ? t[6] === ob || onWall.has(k) : hi.has(t[4]) || hi.has(t[5]));
-    copies.forEach(([sx, sy], n) => {
-      const home = n === 0;
+    copies.forEach(([sx, sy]) => {
+      const home = !sx && !sy;
       ctx.globalAlpha = home ? 1 : 0.4;
       const fills = {}, outline = new Path2D(), hatch = new Path2D();
       for (let k = 0; k < S.frame.tiles.length; k++) {
@@ -339,7 +339,7 @@ window.L5 = (() => {
       const red = new Path2D();
       for (const [x, y, f] of S.frame.mismatches) if (seen(x + sx, y + sy)) edge(red, x + sx, y + sy, f);
       ctx.strokeStyle = C.red; ctx.lineWidth = Math.max(2.4, cam.z * 0.14); ctx.stroke(red);
-      if (cam.z > 11) for (const [x, y, f, side, rid] of S.frame.mismatches) {
+      if (cam.z > 18) for (const [x, y, f, side, rid] of S.frame.mismatches) {
         if (!seen(x + sx, y + sy) || (hi && ob < 0 && !hi.has(rid))) continue;
         const p = P(x + sx + e[f][0] / 2, y + sy + e[f][1] / 2), r = Math.max(6, Math.min(11, cam.z * 0.26));
         ctx.fillStyle = "#3a0d0d"; ctx.strokeStyle = C.red; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); ctx.stroke();

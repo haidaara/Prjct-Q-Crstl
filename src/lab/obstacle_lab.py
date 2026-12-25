@@ -183,6 +183,9 @@ class Layout:
         except ValueError as error:
             raise ValueError(f"This layout is not allowed: {error} Move or remove an obstacle.") from None
         self.state, self.index_offset, self.n = state, state.index_offset, state.n_vertices
+        # M7's hot start (scripts/m7/common.hot_sweeps): the tiles of the whole cell, but on a
+        # patch the tiles left after the pores were cut
+        self.hot_sweeps = max(200, self.size if self.periods else self.counts["tiles"])
         # which obstacle (or the rim) an open rung belongs to
         self.place = {(self.reduce(low), f): "rim" for low, f in rim}
         for k, edges in enumerate(self.wall_edges):
@@ -488,7 +491,7 @@ class ObstacleRun:
         if start == "ideal":
             hot_sweeps = 0
         elif hot_sweeps is None:
-            hot_sweeps = max(200, layout.size)                          # M7's hot start
+            hot_sweeps = layout.hot_sweeps
         if not isinstance(hot_sweeps, int) or not 0 <= hot_sweeps <= 100_000:
             raise ValueError("The hot start lasts a whole number of sweeps, at most 100,000.")
         self.config = {"base": base, "seed": seed, "start": start, "hot_sweeps": hot_sweeps,
