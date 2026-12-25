@@ -234,10 +234,12 @@ The rank correlation of front / uniform (near) with Pe is -0.72 over the 12 cond
 ramp break the order: 0.83(0.09) at v = 0.01 and 0.97(0.04) at v = 0.1, while other widths at the same Pe give 1.37(0.06) and 1.34(0.02), and
 1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, and its test are in Section 5.
 
-Reported: a third to a half of the mismatches behind the front have no partner on their piece of ribbon behind the line (0.50 at v = 0.003, 0.36 at
-0.1, cold side 6; after uniform cooling 0.27 and 0.32). At the three lowest speeds the excess over uniform cooling is about as large as the excess of
-such unpaired mismatches: 17.9(3.5) and 14.5(1.8), 5.1(3.3) and 8.0(2.4), 7.5(3.5) and 7.8(2.2) mismatches (`after_the_fact.log`). This is what one expects
-if the excess is fed through the front line from the hot side.
+Reported: at speeds up to 0.1 a third to a half of the mismatches behind the front have no partner on their piece of ribbon behind the line (0.50 at v = 0.003, 0.36 at
+0.1, cold side 6; after uniform cooling 0.27 and 0.32). Front and control are counted alike: the region from the strip to 36 edge lengths, every ribbon cut
+where it leaves the region, the control at time 18.5 / v. A mismatch whose partner lies across that line counts as single in both. Most of the excess over uniform cooling at v = 0.003 is such unpaired mismatches: 14.5(1.8) of 17.9(3.5) with cold side 6, a part of 0.81(0.13), and
+13.8(1.2) of 21.1(2.4) with cold side 4, a part of 0.65(0.08). At 0.01 and 0.03 the parts are 1.58(1.03) and 1.03(0.45) with cold side 6 and 1.11(0.32)
+and 0.92(0.20) with 4; at 0.1 they are 0.52(0.12) and 0.47(0.09) (`after_the_fact.log`, looked at after the exit test). This is what one expects
+if the excess is fed through the front line from the hot side; it does not prove it.
 
 ### 3.4 The order that is left (part 4)
 
@@ -274,7 +276,8 @@ runs, no control): near 7.61(0.26) with cold side 6 and 10.12(0.18) with 4; afte
 ### 3.8 Drift and unavoidable mismatches (part 8)
 
 **8.1 passes:** the bound of the research note, Section 6, holds on every cut piece in all 3320 runs; the largest value is 1.000000, so it is reached. What the drift alone
-makes unavoidable is a small part: at v = 0.003, cold side 6, at least 4.3(0.8) of the 42.6(1.9) mismatches in the region behind the front.
+makes unavoidable is a small part, also of the unpaired ones: at v = 0.003, cold side 6, at least 4.3(0.8) of the 42.6(1.9) mismatches in the region behind the front, of
+which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 
 ### 3.9 Open points
 
@@ -307,6 +310,9 @@ was changed:
    more. Record: `gates/records/G47.json`.
 5. *Research note, Section 6:* the sentence that mismatches on a ribbon measure the stiffness is withdrawn (gate G54 C). No criterion
    rested on it.
+6. *Wording after the References review* (`brain-map/27-m8-record-crosscheck.md` in the project folder; no criterion, no verdict): that single
+   mismatches are "the frozen drift and nothing else" was more than the statement and the numbers carry; the drift forces the smaller part of them.
+   The share of single mismatches in the excess is given with its paired error in place of "about as large as". Four wordings of sources corrected.
 
 **Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
 easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are

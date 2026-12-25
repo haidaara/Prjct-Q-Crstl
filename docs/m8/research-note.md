@@ -21,11 +21,12 @@ gives larger patches and fewer defects (del Campo and Zurek 2014, extract).
 
 **A front that moves.** When the temperature is not uniform, the part that is already ordered
 can hand its choice of order to its neighbour. Whether it does depends on two speeds: the
-speed v of the front, and the speed s at which a choice of order can spread, s = (correlation
-length) / (relaxation time) at the moment of freezing. For v above s every place chooses for
-itself and the result is that of uniform cooling. For v below s the choice is inherited and
-defects are strongly suppressed (del Campo and Zurek 2014, Eq. 37; Dziarmaga, Laguna and Zurek
-1999; extracts). So the common expectation is: **a slow front leaves fewer defects than
+speed v of the front, and the speed s at which a choice of order can spread; an upper bound for it is
+s = (correlation length) / (relaxation time) at the moment of freezing. For v above s every place chooses for
+itself and the result is that of uniform cooling. For v below s the choice can be inherited and the formation of
+defects is suppressed (del Campo and Zurek 2014, Sec. 9, Eqs. 37 to 39, read on the page by the References thread;
+Dziarmaga, Laguna and Zurek 1999, extract). Their case is a continuous transition at a finite temperature, with defects
+that are topological. So the common expectation is: **a slow front leaves fewer defects than
 uniform cooling at the same local rate.**
 
 **When the transition is at zero temperature.** Krapivsky (2010, extract) cools the
@@ -37,12 +38,13 @@ disordered side meet at a sharp transition. The first part of the expectation ab
 therefore fail here, and Section 4 says how.
 
 **Growth of random tilings.** Joseph and Elser (1997, 2000; read) let a square-triangle tiling
-grow at a fluctuating surface. Slower growth gives a stiffer tiling, up to the equilibrium
-value; the strain left by growth vanishes with the speed; the distance between tears in the
-grown tiling follows 1/distance ~ D (mu - mu_max), that is speed over diffusion constant.
+grow at a fluctuating surface. Slower growth gives a stiffer tiling, which comes near the equilibrium
+value and stays below it; the strain left by growth vanishes with the speed; the distance between tears in the
+grown tiling is of the order D / v, with D the diffusion constant of the phasons (1997, Eq. 3 and its derivation; the form printed in
+2000, Eq. 3, has D as a factor).
 They measure stiffness only from waves along the front, because along the growth direction the
-sample records "the statistics of a one-dimensional random walk". When the number of allowed
-levels is restricted they meet a growth instability. Our model has four levels, so the plan
+sample records "the statistics of a one-dimensional random walk". In a ten-fold rectangle-triangle tiling with a restricted
+number of levels and periodic boundaries they meet a growth instability (2000, p. 255). Our model has four levels, so the plan
 asks for a check of it.
 
 **Phason waves relax slowly.** A phason wave of wave number p relaxes at the rate D p^2
@@ -129,11 +131,12 @@ on our cell (69). Behind a slow front there is therefore no place that is "far a
 warm side. What a slow front leaves can only be judged on the finished cell.
 
 So the expected suppression by a slow front should be seen, if anywhere, in the long waves along the front
-line, and **not** in the count of mismatches. (The runs of Section 7 did not find it in the waves either.) This contradicts the usual reading of the
-Kibble-Zurek picture for fronts. The reason is that there is no finite-temperature transition
-and no small set of choices to inherit: the order here is a continuous displacement, and the
-defects are not frozen boundaries between choices but thermal pairs that a warm region makes
-all the time.
+line, and **not** in the count of mismatches. (The runs of Section 7 did not find it in the waves either.)
+
+This does not contradict Kibble and Zurek; their expectation is about another object. First, mismatches are not topological
+defects: they are thermal excitations, which a warm region makes all the time in pairs and which flips move and remove. The topological
+defects of a tiling, dislocations and tears, cannot arise from flips. Second, there is no transition at a finite temperature and no small
+set of choices to inherit: the order here is a continuous displacement.
 
 **What stays behind.** Far behind the front the free pairs are gone and the trapped ones
 remain. They live 0.23 exp(2 beta_c) sweeps. If the cold side is warm enough to open traps
@@ -255,9 +258,10 @@ What it says for a front:
 * Behind the front the ribbons are held at the seed. At the front they join the hot tiling, whose
   ribbons wander. If the ribbon crosses the front line at a distance x from where the seed would have it,
   the cold piece behind the front holds that charge, within 1, and no flip inside the piece can remove
-  it. It leaves only across the front line. So the mismatches that are single (|net| per piece)
-  are the frozen drift of the ribbons, and nothing else. Pairs (+1 and -1 on the same piece)
-  are the part that annealing at rest can still remove, or that sits in traps.
+  it, as long as the cut rungs stay where they are. It leaves only across the front line. So a drift by x forces at least
+  (2 / sqrt 5) |x| - 1 single mismatches on the piece. The other single ones (up to 1 per piece) lie within the slack of the bound; summed over the many
+  pieces behind the line they are the larger part (Section 3.8 of the record: at v = 0.003 the drift forces 4.3(0.8) of 21.2(1.5) single
+  mismatches). Pairs (+1 and -1 on the same piece) are the part that annealing at rest can still remove, or that sits in traps.
 * In the finished periodic cell the ribbons close, so the charge of each is fixed by the cell, and
   the sections cut by the two meeting fronts exchange the rest where they meet.
 
@@ -321,8 +325,8 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
   1.02(0.01) at 1.
 * The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
   above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. With the cold side at beta 4 slow fronts end worse.
-* At the slowest speeds the excess is about as large as the excess of mismatches without a partner on their piece of ribbon. These are
-  the ones that Section 6 ties to the drift of the ribbon where it crosses the line.
+* At the slowest speed most of the excess is mismatches without a partner on their piece of ribbon behind the line: 0.81(0.13) of it with cold
+  side 6, 0.65(0.08) with 4. At v = 0.1 it is half. Front and control are cut at the same line.
 * The best cold side for a front of v = 0.01 is at beta 3 to 3.5, not the coldest: there the traps open while the front passes.
 * The waves along the front line are not smoother than after uniform cooling.
 * That Pe alone orders the excess was **not** confirmed: the criterion failed (rank correlation -0.72, limit -0.8). The cell was too
@@ -333,12 +337,12 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
 | Source | Read |
 |---|---|
 | Tang and Jarić, Phys. Rev. B 41, 4524 (1990) | on the page, earlier milestones |
-| Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer |
+| Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer; checked by the References thread, note 27 |
 | Joseph and Elser, Mater. Sci. Eng. A 294-296, 254 (2000) | whole paper, text layer |
 | Socolar, Lubensky and Steinhardt, Phys. Rev. B 34, 3345 (1986) | by the References thread (note 25) |
 | References thread, note 24 (`brain-map/24-m8-research-crosscheck.md`), check of the first version of this note | whole |
 | Henley, in *Quasicrystals: The State of the Art* (1991), Secs. 6.5, 6.6, 11.8 | by the References thread (brain map 13, 20, 23) |
-| del Campo and Zurek, arXiv:1310.1600 | extract; Eq. 37 as quoted there |
+| del Campo and Zurek, arXiv:1310.1600 | Sec. 9 on the page by the References thread (`brain-map/27-m8-record-crosscheck.md`, Sec. 1) |
 | Dziarmaga, Laguna and Zurek, cond-mat/9810396 | extract |
 | Volovik, cond-mat/9905320 | extract |
 | Krapivsky, arXiv:1001.0741 | extract |

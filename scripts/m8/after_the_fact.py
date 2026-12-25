@@ -58,8 +58,8 @@ def main():
             f, u = (X.get(kind, v, cold=cold) for kind in ("front", "uniform"))
             all_, single = (np.array([sum(a["charges"][k]) - sum(b["charges"][k]) for a, b in zip(f, u)], dtype=float) for k in ("count", "unpaired"))
             share = [np.mean([sum(r["charges"]["unpaired"]) for r in runs]) / np.mean([sum(r["charges"]["count"]) for r in runs]) for runs in (f, u)]
-            out[f"excess/{cold:g}/{v:g}"] = {"all": X.mean_err(all_), "unpaired": X.mean_err(single), "share": share}
-            say(f"   cold {cold:g} v {v:<6g} excess {X.pm(all_, 1)}, of it unpaired {X.pm(single, 1)}; unpaired share of all: front {share[0]:.2f}, uniform {share[1]:.2f}")
+            out[f"excess/{cold:g}/{v:g}"] = {"all": X.mean_err(all_), "unpaired": X.mean_err(single), "part": X.ratio(single, all_), "share": share}
+            say(f"   cold {cold:g} v {v:<6g} excess {X.pm(all_, 1)}, of it unpaired {X.pm(single, 1)}; unpaired part of the excess " + "{:.2f}({:.2f})".format(*X.ratio(single, all_)) + f"; unpaired share of all: front {share[0]:.2f}, uniform {share[1]:.2f}")
     say("\n3. the finished cell after settling, mismatches, front against matched uniform cooling (paired over hot starts)")
     for v in P.COLD_SPEEDS:
         for cold in sorted(set(P.COLD_SCAN) | set(P.COLD)):
