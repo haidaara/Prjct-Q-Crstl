@@ -61,6 +61,9 @@ Changed after the protocol was first committed (40c802a), before any production 
   exchanged, and harm done in the middle of a run must be in its stored verdict. Reason: faults planted there by the gate runner (groups v and x) and by this thread passed all earlier tests.
 * The rest of the run script (`test_by_hand.py`): every kind of run is written out a second time with the numbers of this protocol, and what the script stores must be the same to the last digit. Reason: 18 of 22 faults planted there by this
   thread had passed all tests.
+* The layouts (`test_layouts.py`): which tiles are pinned, removed or left, the place, the drawing of another place, the hot starts, the store and the production script, worked out from the geometry. Reason: of the 15
+  faults of the gate runner's group y three had passed all tests, two of them here (half of the strip pinned; no strip beside a ghost). The third (the walk model of a run holding only its last piece) is answered in `test_by_hand.py`, where
+  the place, the number of doors, the stored positions and the walk model of a run are now compared too.
 * The analysis (`test_exit.py`): errors, shares and half times on cases solved by hand; every verdict against a second table of the rules of Section 2, on 400 sets of values near the limits. Reason: no test had read this script; of 29 planted
   faults 25 passed the first draft of these tests, none the present ones.
 
@@ -70,6 +73,7 @@ None of these tests found an error in the scripts, and no stored number of the d
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
 All values and errors with all digits, the verdicts and the first forms are in `logs/results.json` (`results_dry.json`).
 The tiling at the start and at the end of every run and the book of its doors are kept in `data/m9/states`, with their SHA-256 in the run, so that another program can count everything again (gate G64, line H).
+The stored `position` (place of the tiling relative to the wall, in the perpendicular plane; no line uses it) has its second component with the opposite sign to `E_PERP` of the core, which is mirrored.
 
 ## 2. Protocol
 

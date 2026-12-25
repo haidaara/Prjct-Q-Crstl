@@ -9,6 +9,7 @@ import pytest
 
 from scripts.m9 import common as C
 from scripts.m9 import parts as P
+from scripts.m9 import walk_model
 from src.lattice import arrival as A
 from src.sampler import fast
 from src.sampler.fast.arrival import ArrivalSampler, moving_front, uniform_ramp
@@ -133,6 +134,11 @@ def test_a_held_run(change):
     do = spec(**change)
     s, centre, names = start(do["kind"], do["form"][1], do["path"] == "bent", do.get("rule", "metropolis"))
     assert got["hot_energy"] == s.energy and got["tiles"] == len(s.tiles()) and got["orientations"] == 10
+    assert (got["seed"], got["hot"], got["place"]) == ("m9/test/hand", "test", "test")
+    assert np.allclose(np.array(got["centre"]) @ np.array(C.BASE.periods, float) @ C.O._E, centre)
+    assert got["doors"] == sum(sum(p.free) for p in s.pieces() if p.ends)
+    shape = ("disc", *got["centre"], do["form"][1])
+    assert got["position_hot"] == C.Reader(s, shape).position(s)
     v, cold, last = do["v"], do["cold"], s.arrival.table.max()
     s.begin()
     if do["history"] == "front":
@@ -145,7 +151,7 @@ def test_a_held_run(change):
     for h, t in zip(got["hold"], HOLD, strict=True):
         s.advance((t - now) * s.n)
         now, snap = t, s.snapshot()
-        assert (h["t"], h["E"]) == (t, s.energy)
+        assert (h["t"], h["E"], h["position"]) == (t, s.energy, C.Reader(s, shape).position(s))
         s.set_beta(math.inf)
         s.advance(300 * s.n)
         assert h["settled"] == s.energy - frozen
@@ -162,6 +168,11 @@ def test_a_run_at_zero_temperature():
     s.begin()
     s.run_to(s.arrival.table.max() + 6, moving_front(4.0, 1.0, 10.0, start=-6.0))
     assert got["cold"][0] == {"t": 0, "classes": classes(s, names), "door": 0}
+    model = np.zeros((10, 2))                          # the walk model from the same mismatches, 50 copies of every piece with a door
+    for i, p in enumerate(s.pieces()):
+        if True in p.free:
+            model += walk_model.walk(p, (0.3, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000), f"m9/test/hand/walk/{i}", copies=50)
+    assert got["walk"] == np.round(model, 3).tolist() and model[-1].sum() > 5
     before = dict(s.moves_by_delta)
     s.set_beta(math.inf)
     now = 0
