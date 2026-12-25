@@ -1,6 +1,7 @@
 """M9 exit test: criteria and tables from the stored runs (docs/m9/exit-test.md, Section 2).
 ``python scripts/m9/exit_test.py`` after production, ``--dry`` for the dry run. Prints the record and
 returns 1 if a criterion fails."""
+import hashlib
 import math
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ from scripts.m9 import walk_model  # noqa: E402,F401
 
 CLEAN_FLOOR = 4                              # ribbon bound of the cell without an obstacle
 WALK_TIMES = 10                              # readings of the walk model in relax_cold
-LINES = []
+LINES, FIRST = [], []
 
 
 def line(name, ok, text):
@@ -24,10 +25,24 @@ def line(name, ok, text):
 
 
 def equal(name, v, ref, tol, e, text):
-    """An equality line: |v - ref| <= tol, a miss of three errors allowed, and three errors not above tol.
-    Without the second half a line would pass the more easily the less it knows."""
+    """An equality line: |v - ref| <= tol, and three errors not above tol. Without the second half a line would
+    pass the more easily the less it knows."""
     strong = 3 * e <= tol
-    line(name, strong and abs(v - ref) <= tol + 3 * e, text + ("" if strong else "  [too weak: three errors exceed the band]"))
+    line(name, strong and abs(v - ref) <= tol, text + ("" if strong else "  [too weak: three errors exceed the band]"))
+
+
+def first_form(name, ok, text):
+    """A line in the form of the first commit of the analysis (baf1549), kept beside the line that replaced it."""
+    FIRST.append((name, bool(ok)))
+    print(f"  {'holds' if ok else 'FAILS'}  {name:5s} {text}")
+
+
+def store_files(data):
+    """What the verdicts rest on: number of runs and SHA-256 of every file of the store."""
+    print("   file of the store                 runs  sha256")
+    for name, runs in data.items():
+        path = C.stored(name)[0]
+        print(f"   {path.name:32s} {len(runs):5d}  {hashlib.sha256(path.read_bytes()).hexdigest()}")
 
 
 def jack(f, *arrays):
@@ -48,15 +63,31 @@ def class_table(r, classes="MZF"):
     return np.array([[sum(h["classes"][c][i] for c in classes) for i in (1, 2, 3)] for h in r["hold"]], float)
 
 
+MEANING = {                                  # sums over all runs of the numbers in Reader.evidence
+    "recount": "mismatches counted afresh {0}, kept by the sampler {1}",
+    "tiles": "tiles counted {0}, expected {1}",
+    "still": "{0} of {1} vertices at walls, pins and strip have moved",
+    "doors_free": "{0} doors used that are none by the wall angles, {1} used, {2} doors in all",
+    "doors_sum": "in {0} by door and {1} by energy, out {2} and {3}",
+    "count": "ribbon by ribbon {0}, by the sampler {1}",
+    "pieces": "{0} of {1} pieces changed",
+    "turnstile": "{0} of {1} pieces moved beyond their doors, largest move of a net side {top}",
+    "floor": "{0} of {1} pieces are shut and below their floor"}
+
+
 def machine(data):
     print("\n1. The machine")
     names = {}
     for runs in data.values():
         for r in runs:
-            for k, ok in r["checks"].items():
-                names.setdefault(k, []).append(ok)
+            again = C.judge(r["evidence"])                 # judged again from the numbers
+            if again != r["checks"]:
+                raise AssertionError(f"Stored verdict and stored numbers disagree in {r['seed']}.")
+            for k, numbers in r["evidence"].items():
+                names.setdefault(k, []).append((again[k], numbers))
     for k, v in names.items():
-        line("1.1", all(v), f"{k}: {sum(v)} of {len(v)} runs")
+        total = np.array([n for _, n in v]).sum(axis=0)
+        line("1.1", all(ok for ok, _ in v), f"{k}: {sum(ok for ok, _ in v)} of {len(v)} runs; {MEANING[k].format(*total, top=max(n[-1] for _, n in v))}")
     ten = [r["orientations"] for runs in data.values() for r in runs if "orientations" in r]
     line("1.2", min(ten) == 10, f"all ten tile orientations present in {ten.count(10)} of {len(ten)} layouts")
 
@@ -120,10 +151,7 @@ def by_door(b):
     print("   condition            lost  through doors   share        model at equal loss")
     tab = {}
     for name, runs in b.items():
-        lost = np.array([r["cold"][0]["classes"]["F"][1] - r["cold"][-1]["classes"]["F"][1] for r in runs], float)
-        door = np.array([r["cold"][-1]["door"] for r in runs], float)
-        walk = np.array([np.vstack([[0, 0], r["walk"]]) for r in runs])          # runs x times x (door, pairs)
-        tab[name] = (lost, door, walk)
+        tab[name] = lost, door, walk = losses(runs)
         s, m = share(lost, door), model_share(lost, walk)
         print(f"   {name:18s}{lost.sum():7.0f}{door.sum():10.0f}      {s:6.3f}          {m:6.3f}")
     pooled = {}
@@ -137,13 +165,23 @@ def by_door(b):
         line("4.2", w - v > 3 * e, f"share larger for {hi} than for {lo}: by {w - v:.3f}({e:.3f})")
     for tag, x in pooled.items():
         v, e = jack(lambda lost, door, walk: model_share(lost, walk) - share(lost, door), *x)
-        equal("4.3", v, 0.05, 0.10, e, f"{tag}: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
+        equal("4.3", v, 0.05, 0.10, e, f"{tag}, both radii: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
+    for name, x in tab.items():
+        v, e = jack(lambda lost, door, walk: model_share(lost, walk) - share(lost, door), *x)
+        equal("4.3", v, 0.05, 0.10, e, f"{name}: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
     print("   mismatches left, class by class, at " + ", ".join(map(str, C.COLD_TIMES)) + " sweeps (floor)")
     for name, runs in b.items():
         for k in C.CLASSES:
             x = np.array([[h["classes"][k][1] for h in r["cold"]] for r in runs], float).mean(axis=0)
             floor = np.mean([r["cold"][0]["classes"][k][2] for r in runs])
             print(f"   {name:18s} {k} " + " ".join(f"{v:7.1f}" for v in x) + f"   ({floor:.1f})")
+
+
+def losses(runs):
+    """Per run: mismatches of class F lost, those lost alone through doors, the walk model (times x (door, pairs))."""
+    lost = np.array([r["cold"][0]["classes"]["F"][1] - r["cold"][-1]["classes"]["F"][1] for r in runs], float)
+    door = np.array([r["cold"][-1]["door"] for r in runs], float)
+    return lost, door, np.array([np.vstack([[0, 0], r["walk"]]) for r in runs])
 
 
 def share(lost, door):
@@ -167,11 +205,12 @@ def how_fast(c):
             if x.any():
                 print(f"   {name:16s} {k} " + " ".join(f"{m:6.1f}({s:.1f})" for m, s in zip(
                     x.mean(axis=0), x.std(axis=0, ddof=1) / len(x) ** 0.5)))
-    for t in (1000, 3000):
+    for t in (1000, 3000, 10000):
         i = C.HOLD.index(t)
         ratio = lambda x, y, i=i: (x[:, i].sum() / x[:, 0].sum()) / (y[:, i].sum() / y[:, 0].sum())   # noqa: E731
         v, e = jack(ratio, ex("pore", "F"), ex("pin", "F"))
         line("5.1", v - 3 * e > 1 / 1.5, f"fraction left at {t} sweeps, door open over shut: {v:.2f}({e:.2f}), predicted above 0.67")
+        line("5.3", v <= 1.5 and 3 * e <= 0.5, f"the same, other side: {v:.2f}({e:.2f}), first predicted below 1.5" + ("" if 3 * e <= 0.5 else "  [too weak: three errors exceed 0.5]"))
     allx = {n: sum(ex(n, k) for k in C.CLASSES) for n in ("pore_c3", "pore", "pore_c5")}
     half = {}
     for n, x in allx.items():
@@ -194,6 +233,16 @@ def log_half(x):
     return logs[k - 1] + (logs[k] - logs[k - 1]) * (m[k - 1] - 0.5) / (m[k - 1] - m[k])
 
 
+def seam(pts, r=6.0):
+    """Mismatches on the meeting line behind the obstacle, and on two strips beside it (same area)."""
+    out = []
+    for p in pts:
+        deep = (p[:, 0] > r + 5) & (p[:, 0] < r + 30)
+        out.append([(deep & (np.abs(p[:, 1]) < 5)).sum(),
+                    (deep & (np.abs(p[:, 1]) >= 9) & (np.abs(p[:, 1]) < 14)).sum()])
+    return np.array(out, float)
+
+
 def where(c):
     print("\n6. Where")
     at = lambda name, i: [np.array(r["hold"][i]["points"], float).reshape(-1, 2) for r in c[name]]   # noqa: E731
@@ -202,26 +251,19 @@ def where(c):
         v, e = jack(lambda x, g: np.divide(*(x.mean(axis=0) - g.mean(axis=0))), count(at(name, -1)), count(at("ghost", -1)))
         line("6.1", v - 3 * e > 0.5, f"{name}: {100 * v:.0f}({100 * e:.0f})% of the excess over the ghost lies within 8 of the wall, predicted above 50%")
 
-    def seam(pts, r=6.0):
-        """Mismatches on the meeting line behind the obstacle, and on two strips beside it (same area)."""
-        out = []
-        for p in pts:
-            deep = (p[:, 0] > r + 5) & (p[:, 0] < r + 30)
-            out.append([(deep & (np.abs(p[:, 1]) < 5)).sum(),
-                        (deep & (np.abs(p[:, 1]) >= 9) & (np.abs(p[:, 1]) < 14)).sum()])
-        return np.array(out, float)
     for name in ("ghost", "pore_fit", "pore"):
         for i, t in enumerate(C.HOLD):
             if t in (0, 1000, C.HOLD[-1]):
                 x = seam(at(name, i))
                 print(f"   {name:9s} {t:6d} sweeps: on the meeting line {x[:, 0].mean():.2f}, beside it {x[:, 1].mean():.2f} per run")
-    v, e = jack(lambda x: x[:, 0].sum() / max(x[:, 1].sum(), 1), seam(at("ghost", C.HOLD.index(1000))))
-    line("6.2", v + 3 * e < 2, f"ghost, 1,000 sweeps after the arms met: meeting line over the strips beside it {v:.2f}({e:.2f}), predicted below 2")
+    for t in (0, 1000):
+        v, e = jack(lambda x: x[:, 0].sum() / max(x[:, 1].sum(), 1), seam(at("ghost", C.HOLD.index(t))))
+        line("6.2", v + 3 * e < 2, f"ghost, {t:,} sweeps after the arms met: meeting line over the strips beside it {v:.2f}({e:.2f}), predicted below 2")
 
 
 def controls(c, d, end):
     print("\n7. Controls")
-    for name in ("pore_straight", "pore_uniform"):
+    for name in ("pore_straight", "pore_uniform", "pore_heatbath"):
         v, e = jack(lambda x, y: x[:, 0].mean() / y[:, 0].mean(), end[name], end["pore"][:len(end[name])])
         equal("7.1", v, 1, 0.20, e, f"{name} over pore, mismatches at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.20")
     v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end["pore_heatbath"], end["pore"][:len(end["pore_heatbath"])])
@@ -242,11 +284,45 @@ def controls(c, d, end):
               f"behind the front {front.mean():.1f}")
 
 
+def as_first_written(a, b, c, end):
+    """The lines that were changed after the first dry run, in the form and with the rule of baf1549 (a miss of three
+    errors allowed). None of these lines was dropped: each is
+    judged above as well, by the present rule."""
+    print("\n8. Lines as first written (commit baf1549), before the dry runs were seen")
+    big = [f for f in P.WALL_FORMS if C.perimeter(f) > 18]
+    x = np.array([[(sum(v[0] for v in w["classes"].values()) - CLEAN_FLOOR) / C.perimeter(f)
+                   for f, w in zip(P.WALL_FORMS, r["walls"]) if f in big] for r in a[f"walls_b{P.WALL_BETAS[0]:g}"]])
+    v, e = jack(np.mean, x)
+    first_form("2.3", abs(v - 0.55) <= 0.11 + 3 * e, f"mean {v:.3f}({e:.3f}), predicted 0.55 +- 0.11")
+    for name in ("pore", "pore_v0.03", "pore_v1", "pore_straight", "pore_uniform"):
+        v, e = jack(lambda x: x[:, 2].sum() / x[:, 1].sum() - 1, end[name])
+        first_form("3.1", v <= 0.15 + 3 * e, f"{name}: unpaired above the floor by {100 * v:.0f}({100 * e:.0f})%, allowed 15%")
+    for name, runs in b.items():
+        v, e = jack(lambda lost, door, walk: model_share(lost, walk) - share(lost, door), *losses(runs))
+        first_form("4.3", -0.05 - 3 * e <= v <= 0.15 + 3 * e, f"{name}: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
+    ex = lambda name: np.array([[h["classes"]["F"][1] - h["classes"]["F"][2] for h in r["hold"]] for r in c[name]], float)   # noqa: E731
+    for t in (1000, 3000, 10000):
+        i = C.HOLD.index(t)
+        v, e = jack(lambda x, y, i=i: (x[:, i].sum() / x[:, 0].sum()) / (y[:, i].sum() / y[:, 0].sum()), ex("pore"), ex("pin"))
+        first_form("5.1", 1 / 1.5 - 3 * e <= v <= 1.5 + 3 * e, f"fraction left at {t} sweeps, door open over shut: {v:.2f}({e:.2f}), allowed 0.67 to 1.5"
+                   + (" (this time was not in the first form)" if t == 3000 else ""))
+    points = lambda name: [np.array(r["hold"][-1]["points"], float).reshape(-1, 2) for r in c[name]]   # noqa: E731
+    for name, radius in (("pore_r3", 3.0), ("pore", 6.0), ("pore_r10", 10.0)):
+        x, g = (np.array([((np.hypot(*p.T) - radius < 8).sum(), len(p)) for p in points(n)], float) for n in (name, "ghost"))
+        v, e = jack(lambda x, g: np.divide(*(x.mean(axis=0) - g.mean(axis=0))), x, g)
+        first_form("6.1", v >= 0.6, f"{name}: {100 * v:.0f}({100 * e:.0f})% of the excess within 8 of the wall, predicted 60% or more")
+    v, e = jack(lambda x: x[:, 0].sum() / max(x[:, 1].sum(), 1), seam([np.array(r["hold"][0]["points"], float).reshape(-1, 2) for r in c["ghost"]]))
+    first_form("6.2", v + 3 * e < 2, f"ghost, fronts just met: meeting line over the strips beside it {v:.2f}({e:.2f}), predicted below 2")
+    v, e = jack(lambda x, y: x[:, 0].mean() / y[:, 0].mean(), end["pore_heatbath"], end["pore"][:len(end["pore_heatbath"])])
+    first_form("7.1", abs(v - 1) <= 0.20 + 3 * e, f"pore_heatbath over pore, mismatches at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.20")
+
+
 def main(argv):
     if "--dry" in argv:
         P.DRY, C.STORE_PREFIX = True, "dry_"
     a, b, c, d = (load(p) for p in P.PARTS)
     print(f"M9 exit test{' (dry run, pilot seeds)' if P.DRY else ''}: {sum(len(r) for x in (a, b, c, d) for r in x.values())} runs")
+    store_files({**a, **b, **c, **d})
     machine({**a, **b, **c, **d})
     scar(a, c)
     end = no_part(c, d)
@@ -254,8 +330,11 @@ def main(argv):
     how_fast(c)
     where(c)
     controls(c, d, end)
+    as_first_written(a, b, c, end)
     bad = [n for n, ok in LINES if not ok]
     print(f"\n{len(LINES) - len(bad)} of {len(LINES)} lines pass" + (f"; failed: {', '.join(bad)}" if bad else ""))
+    bad_first = [n for n, ok in FIRST if not ok]
+    print(f"of the {len(FIRST)} lines in their first form {len(FIRST) - len(bad_first)} hold" + (f"; not: {', '.join(bad_first)}" if bad_first else ""))
     return 1 if bad else 0
 
 

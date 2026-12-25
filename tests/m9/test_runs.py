@@ -118,3 +118,17 @@ def test_perimeter():
     x, y = a * np.cos(t), b * np.sin(t)
     assert C.perimeter(("ellipse", a, b, 0.0)) == pytest.approx(np.hypot(np.diff(x), np.diff(y)).sum(), rel=1e-3)
     assert C.perimeter(("disc", 3.0)) == pytest.approx(6 * math.pi)
+
+
+def test_every_check_can_fail():
+    """The checks are judged from stored numbers. Each number that must agree or vanish is spoilt in turn, and
+    exactly the check it belongs to fails."""
+    got = C.one_run(spec(seed="m9/test/run/2", history="none", then="cold"))
+    assert got["checks"] == C.judge(got["evidence"]) and all(got["checks"].values())
+    assert set(got["evidence"]) == {"recount", "tiles", "still", "doors_free", "doors_sum", "count", "pieces", "turnstile", "floor"}
+    assert got["evidence"]["pieces"][1] == got["evidence"]["pieces"][2] > 50 and got["evidence"]["still"][1] > 50
+    for name, numbers in got["evidence"].items():
+        spoilt = {**got["evidence"], name: [numbers[0] + 1, *numbers[1:]]}
+        assert [k for k, ok in C.judge(spoilt).items() if not ok] == [name]
+    out = got["evidence"]["doors_sum"]
+    assert not C.judge({"doors_sum": [*out[:2], out[2] + 1, out[3]]})["doors_sum"]

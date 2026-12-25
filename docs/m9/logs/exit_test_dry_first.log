@@ -1,0 +1,172 @@
+M9 exit test (dry run, pilot seeds): 140 runs
+
+1. The machine
+  PASS  1.1   recount: 140 of 140 runs
+  PASS  1.1   tiles: 124 of 124 runs
+  PASS  1.1   still: 124 of 124 runs
+  PASS  1.1   doors_free: 124 of 124 runs
+  PASS  1.1   doors_sum: 124 of 124 runs
+  PASS  1.1   count: 124 of 124 runs
+  PASS  1.1   pieces: 124 of 124 runs
+  PASS  1.1   turnstile: 124 of 124 runs
+  PASS  1.1   floor: 124 of 124 runs
+  PASS  1.2   all ten tile orientations present in 108 of 108 layouts
+
+2. The scar: forced mismatches per edge length of wall, (floor - 4) / perimeter
+   wall made at beta                0               1               2               3
+   ('disc', 2.0)                   0.676(0.240)    0.279(0.100)    0.040(0.051)    0.159(0.065)
+   ('disc', 3.0)                   0.729(0.066)    0.225(0.059)    0.172(0.076)   -0.013(0.033)
+   ('disc', 6.0)                   0.769(0.131)    0.279(0.072)    0.199(0.062)    0.073(0.033)
+   ('disc', 10.0)                  0.657(0.137)    0.251(0.036)    0.143(0.052)    0.064(0.015)
+   ('disc', 14.0)                  0.594(0.066)    0.287(0.074)    0.159(0.046)    0.117(0.041)
+   ('ellipse', 12.0, 4.0, 0.0)     0.655(0.079)    0.281(0.071)    0.168(0.057)    0.150(0.082)
+   ('ellipse', 12.0, 4.0, 90.0)    0.468(0.072)    0.351(0.081)    0.187(0.040)    0.094(0.044)
+  FAIL  2.1   ('disc', 3.0) over the mean of all: 1.13(0.11), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.1   ('disc', 6.0) over the mean of all: 1.19(0.20), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.1   ('disc', 10.0) over the mean of all: 1.02(0.15), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.1   ('disc', 14.0) over the mean of all: 0.92(0.11), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.2   ('ellipse', 12.0, 4.0, 0.0) over the mean of all: 1.01(0.09), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.2   ('ellipse', 12.0, 4.0, 90.0) over the mean of all: 0.72(0.11), allowed 1 +- 0.25  [too weak: three errors exceed the band]
+  FAIL  2.3   mean 0.645(0.044), predicted 0.55 +- 0.11  [too weak: three errors exceed the band]
+  FAIL  2.4   wall of a hot tiling over wall made at beta 2: 3.76(1.20), predicted above 1.5
+  FAIL  2.5   pore_fit minus ghost at the end: -2.8(1.9), allowed +- 3  [too weak: three errors exceed the band]
+  FAIL  2.5   pin_fit minus ghost at the end: 2.0(1.8), allowed +- 3  [too weak: three errors exceed the band]
+
+3. The front has no part in the scar (end of the hold, settled)
+   condition          mismatches     unpaired        floor
+   pore                42.2(12.7)    23.8(6.0)    21.2(5.4)
+   pin                 51.0(14.1)    29.5(4.9)    32.0(5.8)
+   ghost                7.5(2.2)     4.0(0.0)     4.0(0.0)
+   pore_fit             4.8(0.5)     3.8(0.2)     3.5(0.3)
+   pin_fit              9.5(1.9)     4.0(0.0)     4.0(0.0)
+   pore_v0.03          40.2(11.0)    23.2(6.0)    21.2(5.4)
+   pore_v1             42.5(12.4)    24.0(6.1)    21.2(5.4)
+   pore_straight       39.8(12.4)    23.8(5.9)    21.2(5.4)
+   pore_uniform        42.8(13.3)    23.8(6.2)    21.2(5.4)
+   pore_freeze         41.8(13.6)    23.8(6.0)    21.2(5.4)
+   pore_r3             33.8(7.9)    15.8(3.4)    15.2(3.6)
+   pore_r10            86.2(12.9)    52.8(6.0)    51.2(6.1)
+   pore_c3             43.0(10.8)    23.5(6.1)    21.2(5.4)
+   pore_c5             59.2(21.3)    23.2(5.9)    21.2(5.4)
+   pore_heatbath       53.2(16.0)    23.2(5.9)    21.2(5.4)
+  FAIL  3.1   pore: unpaired above the floor by 12(3)%, predicted below 15%
+  PASS  3.1   pore_v0.03: unpaired above the floor by 9(2)%, predicted below 15%
+  FAIL  3.1   pore_v1: unpaired above the floor by 13(4)%, predicted below 15%
+  FAIL  3.1   pore_straight: unpaired above the floor by 12(2)%, predicted below 15%
+  FAIL  3.1   pore_uniform: unpaired above the floor by 12(3)%, predicted below 15%
+  PASS  3.2   pore_v0.03 over pore, unpaired: 0.98(0.01), allowed 1 +- 0.10
+  PASS  3.2   pore_v1 over pore, unpaired: 1.01(0.01), allowed 1 +- 0.10
+  PASS  3.2   pore_straight over pore, unpaired: 1.00(0.02), allowed 1 +- 0.10
+  PASS  3.2   pore_uniform over pore, unpaired: 1.00(0.02), allowed 1 +- 0.10
+
+4. By which door (zero temperature behind the front, class F)
+   condition            lost  through doors   share        model at equal loss
+   doors_r6_v0.03         72        14       0.194           0.381
+   doors_r6_v0.3          76        10       0.132           0.217
+   doors_r10_v0.03        66        24       0.364           0.324
+   doors_r10_v0.3         90         8       0.089           0.154
+   doors_r6_quench      1623        47       0.029           0.044
+   doors_r10_quench     1746        60       0.034           0.042
+  PASS  4.1   quench: share alone through a door 0.032(0.005), predicted below 0.1
+  PASS  4.1   v0.3: share alone through a door 0.108(0.016), predicted below 0.25
+  PASS  4.1   v0.03: share alone through a door 0.275(0.053), predicted below 0.5
+  PASS  4.2   share larger for v0.3 than for quench: by 0.077(0.017)
+  PASS  4.2   share larger for v0.03 than for v0.3: by 0.167(0.056)
+  PASS  4.3   quench: model minus tiling +0.011(0.003), allowed -0.05 to +0.15
+  FAIL  4.3   v0.3: model minus tiling +0.074(0.033), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+  FAIL  4.3   v0.03: model minus tiling +0.083(0.060), allowed -0.05 to +0.15  [too weak: three errors exceed the band]
+   mismatches left, class by class, at 0, 1, 10, 100, 1000, 5000 sweeps (floor)
+   doors_r6_v0.03     M    74.6    72.2    69.6    65.2    56.9    53.6   (2.3)
+   doors_r6_v0.03     Z    28.2    27.8    27.5    26.2    24.5    23.8   (15.9)
+   doors_r6_v0.03     F    14.4    14.0    13.2    12.5    11.1     9.9   (5.2)
+   doors_r6_v0.3      M   181.2   179.2   167.2   124.8    69.2    62.2   (2.2)
+   doors_r6_v0.3      Z    39.0    39.0    37.0    29.5    19.5    19.0   (13.0)
+   doors_r6_v0.3      F    32.5    32.2    31.0    23.2    15.8    13.5   (6.0)
+   doors_r10_v0.03    M    56.7    55.7    53.1    50.3    45.7    43.9   (1.4)
+   doors_r10_v0.03    Z    51.9    51.6    50.8    49.3    47.4    45.9   (32.9)
+   doors_r10_v0.03    F    20.2    19.8    18.7    17.6    16.6    16.1   (9.4)
+   doors_r10_v0.3     M   151.0   149.5   136.0    97.0    57.5    53.0   (1.5)
+   doors_r10_v0.3     Z    96.0    94.5    90.5    76.5    63.5    57.5   (39.5)
+   doors_r10_v0.3     F    38.8    38.8    35.0    25.5    17.8    16.2   (10.2)
+   doors_r6_quench    M  2490.8  1808.8   708.8   182.2    70.8    64.2   (2.2)
+   doors_r6_quench    Z   402.0   306.5   126.5    43.0    21.0    19.0   (13.0)
+   doors_r6_quench    F   418.8   310.5   122.2    30.8    15.0    13.0   (6.0)
+   doors_r10_quench   M  1843.0  1350.5   548.0   149.5    54.0    48.0   (1.5)
+   doors_r10_quench   Z   919.5   673.5   285.5    96.5    60.5    57.5   (39.5)
+   doors_r10_quench   F   452.5   338.2   133.5    35.2    18.0    16.0   (10.2)
+
+5. How fast: excess over the floor, settled copies, at 0, 100, 300, 1000, 3000, 10000, 30000 sweeps
+   pore             M   88.5(9.3)   79.0(8.3)   69.5(6.9)   59.5(8.7)   47.5(8.8)   28.5(9.2)   15.0(5.4)
+   pore             Z    8.5(3.5)    7.5(2.6)    6.5(2.8)    5.0(1.7)    5.5(1.5)    2.5(1.3)    3.0(1.7)
+   pore             F   11.2(2.5)   10.8(1.8)    9.5(0.9)    7.0(1.1)    6.5(0.6)    2.2(0.9)    3.0(1.2)
+   pin              M   90.5(8.8)   84.0(9.6)   78.0(11.4)   66.0(12.8)   50.0(11.9)   37.5(11.3)   15.5(6.7)
+   pin              Z   11.0(2.4)    9.0(1.7)    9.0(2.4)    6.5(1.7)    4.0(0.8)    2.5(1.3)    3.0(1.7)
+   pin              F    9.5(2.6)    7.5(2.2)    7.5(2.2)    5.0(1.7)    3.0(0.6)    2.0(0.8)    0.5(0.5)
+   ghost            M  121.5(8.3)  111.0(10.2)   95.0(13.1)   78.5(7.9)   50.0(12.4)   29.0(10.7)    3.5(2.2)
+   pore_fit         M   74.5(19.3)   69.5(20.1)   61.5(19.5)   48.0(17.6)   32.5(9.3)   12.5(6.8)    1.0(0.6)
+   pore_fit         Z   16.5(7.4)   16.5(7.8)   14.5(6.5)   11.5(5.5)    6.5(3.4)    2.5(2.5)    0.0(0.0)
+   pore_fit         F    9.0(1.8)    7.5(1.7)    5.0(1.8)    3.5(1.3)    2.5(1.3)    1.5(1.0)    0.2(0.2)
+   pin_fit          M  103.0(15.5)   82.5(15.7)   75.5(12.8)   52.0(14.3)   33.0(13.8)   10.0(6.7)    5.5(1.9)
+   pore_v0.03       M   51.5(5.3)   51.5(5.3)   49.5(4.8)   43.0(5.8)   36.5(8.5)   22.0(6.4)   13.0(3.1)
+   pore_v0.03       Z    3.5(1.0)    3.5(1.0)    3.5(1.0)    3.5(1.0)    3.0(1.7)    3.0(1.7)    3.0(1.7)
+   pore_v0.03       F    8.5(3.9)    7.8(3.1)    7.5(2.9)    6.0(1.8)    4.2(0.9)    2.5(0.9)    3.0(1.2)
+   pore_v1          M   92.5(5.3)   87.5(8.5)   73.0(6.6)   63.5(7.6)   50.0(10.3)   32.5(10.9)   15.5(5.2)
+   pore_v1          Z   11.0(1.3)   11.0(1.7)    8.0(2.3)    6.5(0.5)    4.0(1.8)    3.0(1.0)    3.0(1.7)
+   pore_v1          F   13.5(1.7)   13.2(1.0)    9.5(1.2)    8.0(0.9)    5.8(1.0)    3.5(1.0)    2.8(1.0)
+   pore_straight    M   94.0(1.6)   86.5(3.0)   78.0(5.9)   64.0(6.5)   50.5(9.5)   30.5(11.9)   13.0(5.6)
+   pore_straight    Z    9.5(2.5)    8.0(1.6)    8.5(1.5)    7.0(1.0)    4.0(1.2)    2.5(1.3)    2.5(1.9)
+   pore_straight    F   12.5(3.7)   11.0(2.7)   11.5(2.6)    9.0(1.5)    7.2(0.5)    3.2(1.2)    3.0(0.9)
+   pore_uniform     M   74.0(9.4)   68.0(10.6)   65.5(7.5)   56.0(11.9)   47.5(10.2)   34.0(12.6)   16.5(5.6)
+   pore_uniform     Z    8.0(1.8)    8.0(1.4)    7.5(1.9)    5.5(1.7)    3.5(1.0)    3.5(1.5)    2.5(1.9)
+   pore_uniform     F   11.0(1.7)   12.0(2.1)    9.5(1.8)    7.2(0.8)    5.8(0.2)    3.8(0.9)    2.5(1.0)
+   pore_freeze      M   98.0(7.1)   86.0(6.4)   76.5(4.6)   70.5(3.2)   47.5(6.9)   31.5(10.6)   15.0(6.5)
+   pore_freeze      Z   12.0(0.8)   12.5(2.6)   10.0(1.8)    8.0(1.4)    4.5(1.0)    3.0(1.0)    3.0(1.7)
+   pore_freeze      F   12.2(2.6)   10.2(2.1)    9.2(2.1)    9.5(2.0)    5.8(0.9)    5.0(0.4)    2.5(0.9)
+   pore_r3          M   97.5(7.0)   96.0(8.8)   81.5(7.7)   70.0(6.1)   60.0(9.6)   41.5(9.3)   15.0(4.9)
+   pore_r3          Z    5.5(1.5)    5.5(1.5)    5.5(1.5)    4.0(1.4)    3.0(1.3)    1.5(0.5)    1.5(0.5)
+   pore_r3          F    4.8(1.3)    5.0(1.0)    4.8(0.8)    2.0(0.0)    1.2(0.5)    1.8(0.2)    2.0(0.4)
+   pore_r10         M   62.5(6.8)   61.0(6.1)   55.0(7.3)   45.0(7.6)   40.0(8.5)   33.5(8.5)   22.0(6.5)
+   pore_r10         Z   20.5(2.2)   20.5(1.7)   18.5(1.0)   16.5(1.7)   14.0(2.2)   12.5(1.0)    9.0(0.6)
+   pore_r10         F   11.8(2.5)   11.5(2.2)    8.8(1.8)    6.5(0.5)    5.2(1.0)    4.8(1.4)    4.0(1.9)
+   pore_c3          M   84.0(5.6)   85.5(5.0)   77.5(9.5)   54.5(9.5)   39.0(10.1)   25.5(6.7)   15.0(4.4)
+   pore_c3          Z   10.0(1.4)    9.5(1.0)    7.5(1.0)    4.5(1.3)    3.5(1.0)    3.0(1.3)    3.0(1.0)
+   pore_c3          F   11.2(1.2)    9.2(1.9)   10.2(2.3)    6.2(0.2)    4.5(0.9)    2.5(1.0)    3.8(1.9)
+   pore_c5          M   84.5(5.7)   79.5(5.0)   73.5(4.1)   65.5(6.4)   56.0(5.9)   45.5(12.1)   32.0(13.6)
+   pore_c5          Z    9.0(0.6)    9.0(1.7)    9.5(1.5)    8.0(0.0)    6.0(1.4)    5.0(1.3)    2.5(1.3)
+   pore_c5          F   11.8(1.2)   11.5(2.6)   11.2(2.6)    7.5(1.2)    6.2(0.6)    5.8(0.9)    3.5(1.5)
+   pore_heatbath    M  119.0(10.5)  107.5(15.2)   99.5(13.0)   81.0(11.4)   66.5(13.7)   44.5(12.8)   27.5(9.2)
+   pore_heatbath    Z   13.5(3.3)   11.5(2.2)   11.5(2.4)    9.0(1.9)    5.0(1.7)    3.5(1.7)    2.5(1.3)
+   pore_heatbath    F   17.5(1.3)   14.5(0.3)   14.5(0.6)   11.0(1.2)    8.5(1.3)    4.8(0.9)    2.0(0.8)
+  FAIL  5.1   fraction left at 1000 sweeps, door open over shut: 1.18(0.22), allowed 0.67 to 1.5
+  FAIL  5.1   fraction left at 10000 sweeps, door open over shut: 0.95(0.38), allowed 0.67 to 1.5
+   pore_c3  half of the excess has gone after 10^3.33(0.25) sweeps
+   pore     half of the excess has gone after 10^3.58(0.13) sweeps
+   pore_c5  half of the excess has gone after 10^4.09(0.34) sweeps
+  FAIL  5.2   pore heals later than pore_c3: by 10^0.25(0.18)
+  FAIL  5.2   pore_c5 heals later than pore: by 10^0.51(0.25)
+
+6. Where
+  FAIL  6.1   pore_r3: 69(7)% of the excess over the ghost lies within 8 of the wall, predicted 60% or more
+  FAIL  6.1   pore: 69(7)% of the excess over the ghost lies within 8 of the wall, predicted 60% or more
+  PASS  6.1   pore_r10: 75(2)% of the excess over the ghost lies within 8 of the wall, predicted 60% or more
+   ghost          0 sweeps: on the meeting line 3.50, beside it 2.25 per run
+   ghost       1000 sweeps: on the meeting line 2.25, beside it 2.50 per run
+   ghost      30000 sweeps: on the meeting line 0.50, beside it 0.00 per run
+   pore_fit       0 sweeps: on the meeting line 3.50, beside it 1.75 per run
+   pore_fit    1000 sweeps: on the meeting line 1.50, beside it 1.25 per run
+   pore_fit   30000 sweeps: on the meeting line 0.25, beside it 0.25 per run
+   pore           0 sweeps: on the meeting line 3.50, beside it 3.25 per run
+   pore        1000 sweeps: on the meeting line 1.25, beside it 1.25 per run
+   pore       30000 sweeps: on the meeting line 1.25, beside it 0.25 per run
+  FAIL  6.2   ghost, fronts just met: meeting line over the strips beside it 1.56(0.81), predicted below 2
+
+7. Controls
+  FAIL  7.1   pore_straight over pore, mismatches at the end: 0.94(0.13), allowed 1 +- 0.20  [too weak: three errors exceed the band]
+  PASS  7.1   pore_uniform over pore, mismatches at the end: 1.01(0.06), allowed 1 +- 0.20
+  PASS  7.1   pore_heatbath over pore, mismatches at the end: 1.26(0.06), allowed 1 +- 0.20
+   just after the front: pore 129.5(14.0), pore_freeze 143.5(11.5), pore_uniform 114.2(14.7)
+   the pore tilings that a front left (end of the hold) against long anneals of the same layout:
+   anneal_3000    lowest found 73.8, floor 21.2, reached in 0 of 4; behind the front 42.2
+   anneal_30000   lowest found 36.8, floor 21.2, reached in 0 of 4; behind the front 42.2
+
+24 of 48 lines pass; failed: 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.4, 2.5, 2.5, 3.1, 3.1, 3.1, 3.1, 4.3, 4.3, 5.1, 5.1, 5.2, 5.2, 6.1, 6.1, 6.2, 7.1
