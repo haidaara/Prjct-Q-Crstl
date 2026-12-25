@@ -24,6 +24,10 @@ What is tested elsewhere: the law of the moves against an exact calculation, the
 for one temperature, six planted faults (tests/m8, docs/m8/exit-test.md Section 1); the slowest time and the length
 of the hot start (as G24c; exit test Section 1 item 3).
 
+First run (25 December 2026, 12:09 UTC): 7 of 8. Line B found that a number given as text ("4" for the width of the
+strip) was converted instead of refused; the same helper served speed, width and start of a front and the clock. Fixed
+in front.py (no change for a number); three more cases of this kind added to the list; all lines run again.
+
   python gates/g47_front_sampler.py          about four minutes on four cores
 """
 import ast
@@ -95,6 +99,8 @@ def line_b(gate):
         "strip text": lambda: FrontSampler(cell, 0.0, seed_strip="4"),
         "beta nan": lambda: FrontSampler(cell, nan),
         "beta negative": lambda: FrontSampler(cell, -1.0),
+        "strip bool": lambda: FrontSampler(cell, 0.0, seed_strip=True), "speed text": lambda: moving_front(6.0, "0.1", 10.0, 0.0),
+        "time text": lambda: f.run_to("2", front),
         "flat nan": lambda: flat(nan), "flat negative": lambda: flat(-0.1), "flat text": lambda: flat("6"),
         "ramp cold inf": lambda: uniform_ramp(inf, 10.0), "ramp duration negative": lambda: uniform_ramp(6.0, -1.0),
         "ramp duration nan": lambda: uniform_ramp(6.0, nan), "ramp duration inf": lambda: uniform_ramp(6.0, inf),

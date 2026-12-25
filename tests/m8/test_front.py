@@ -256,6 +256,13 @@ def test_equal_pairs_give_the_cell_of_m1():
 
 
 # ---------------------------------------------------------------- refusals
+def test_text_and_booleans_are_not_numbers():
+    for call in (lambda: FrontSampler(cell199(), 0.0, seed_strip="4"), lambda: moving_front(6.0, "0.1", 10.0, 0.0),
+                 lambda: moving_front(6.0, 0.1, True, 0.0), lambda: FrontSampler(cell199(), 0.0).run_to("2", flat(1.0))):
+        with pytest.raises(TypeError):
+            call()
+
+
 def test_wrong_calls_are_refused():
     f = FrontSampler(cell199(), 0.0, seed="doors")
     with pytest.raises(NotImplementedError):

@@ -19,12 +19,13 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import math
+import numbers
 from collections import namedtuple
 from pathlib import Path
 
 import numpy as np
 
-from ...lattice.arguments import finite, temperature, whole
+from ...lattice.arguments import WrongType, temperature, whole
 from ...lattice.obstacles import tile_centres
 from . import MAX_DELTA, SOURCE as BASE_SOURCE, FastSampler, build_library
 
@@ -35,6 +36,15 @@ N_COUNTS = 4 + 2 * MAX_DELTA + 1 + 1
 
 # kind: number in the kernel; start, speed, ramp, hot, cold: see kernel_front.c
 Profile = namedtuple("Profile", "kind start speed ramp hot cold")
+
+
+def _number(value, name):
+    """A finite real number as a float; text and bool are refused, not converted."""
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, numbers.Real):
+        raise WrongType(f"{name} must be a number, not {value!r}.")
+    if not math.isfinite(value):
+        raise ValueError(f"{name} = {value}: it must be finite.")
+    return float(value)
 
 
 def flat(beta):
@@ -57,7 +67,7 @@ def moving_front(cold, speed, ramp, start, hot=0.0):
 
 
 def _checked(p):
-    start, speed, ramp = finite((p.start, p.speed, p.ramp), "start, speed, ramp")
+    start, speed, ramp = _number(p.start, "start"), _number(p.speed, "speed"), _number(p.ramp, "ramp")
     hot, cold = temperature(p.hot, "hot"), temperature(p.cold, "cold")
     if not math.isfinite(hot) or not math.isfinite(cold):
         raise ValueError("hot and cold must be finite here; use flat(math.inf) for zero temperature.")
@@ -107,7 +117,7 @@ class FrontSampler(FastSampler):
         normal = np.array([-u[1], u[0]]) / self.breadth
         self.height = float(abs(v @ normal))
         self.axis = self._epar @ normal
-        self.seed_strip = finite([seed_strip], "seed_strip")[0]
+        self.seed_strip = _number(seed_strip, "seed_strip")
         if not 0 <= self.seed_strip < self.height / 2:
             raise ValueError("seed_strip must be zero or positive and leave room for the fronts.")
         self.frozen = np.zeros(self.n, dtype=np.int32)
@@ -152,7 +162,7 @@ class FrontSampler(FastSampler):
     def run_to(self, sweeps, profile):
         """Go on under ``profile`` until its clock stands at ``sweeps`` (rounded to a whole
         number of attempts)."""
-        target = self._begin + int(round(finite([sweeps], "sweeps")[0] * self.n))
+        target = self._begin + int(round(_number(sweeps, "sweeps") * self.n))
         self.run_profile(target - self.attempts, profile)
 
     def run_attempts(self, attempts):
