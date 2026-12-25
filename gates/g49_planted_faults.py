@@ -7,7 +7,11 @@ tests as they stand at the M8 head.
 seen when that script does not end with 8 passed lines; its line A compares the core with an older tree, so it is read
 line by line.
 
+``again``: the same sixteen against the tests of the M8 head 9df7ac1, which added one for the fault that had survived
+(record G49b.json; the first count stays in G49.json).
+
 Run:  python gates/g49_planted_faults.py [WORKERS]       tests/m8, record gates/records/G49.json
+      python gates/g49_planted_faults.py again [WORKERS] the same with the later tests, record gates/records/G49b.json
       python gates/g49_planted_faults.py beside          the builder's gate, gates/records/logs/G49_beside.json
 """
 import json
@@ -24,7 +28,7 @@ from pathlib import Path
 
 from common import RECORDS, ROOT, Gate
 
-M8_HEAD = "769cff5"
+M8_HEAD, LATER_HEAD = "769cff5", "9df7ac1"
 KERNEL, FRONT, RUNS = "src/sampler/fast/kernel_front.c", "src/sampler/fast/front.py", "scripts/m8/common.py"
 FAULTS = {
     "K1": (KERNEL, "half = after ? -0.5 : 0.5;", "half = after ? 0.5 : 0.5;", "the reverse move reads another place"),
@@ -99,12 +103,12 @@ def beside():
         shutil.rmtree(tree, ignore_errors=True)
 
 
-def main(workers):
-    g = Gate("G49", "Sixteen planted faults in the front sampler and its run script")
-    changed = subprocess.run(["git", "diff", "--name-only", M8_HEAD, "HEAD", "--", "src", "scripts", "tests"], cwd=ROOT,
+def main(workers, gate="G49", head=M8_HEAD):
+    g = Gate(gate, "Sixteen planted faults in the front sampler and its run script")
+    changed = subprocess.run(["git", "diff", "--name-only", head, "HEAD", "--", "src", "scripts", "tests"], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout.split()
     if changed:
-        raise SystemExit(f"This tree is not that of the M8 head {M8_HEAD}: {changed}")
+        raise SystemExit(f"This tree is not that of the M8 head {head}: {changed}")
     base = Path(tempfile.mkdtemp(prefix="g49_"))
     with ThreadPool(workers) as pool:
         results = dict(pool.imap_unordered(with_tests, [(base, n) for n in ("clean", *FAULTS)]))
@@ -119,4 +123,9 @@ def main(workers):
 
 
 if __name__ == "__main__":
-    beside() if sys.argv[1:] == ["beside"] else main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+    if sys.argv[1:2] == ["beside"]:
+        beside()
+    elif sys.argv[1:2] == ["again"]:
+        main(int(sys.argv[2]) if len(sys.argv) > 2 else 4, "G49b", LATER_HEAD)
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
