@@ -104,3 +104,12 @@ The 500-flip comparison with the old engine was rerun after these changes: ident
 | extra | Found by the Master plan thread while rechecking: a periodic file holding two full copies of a tiling, one shifted, passed every local test | Fixed. A periodic cell must hold exactly \|u_i v_j - u_j v_i\| tiles of each orientation, pores counted. `test_doubled_periodic_cell_is_refused` (11, 29 and 76 cells). |
 
 The comparison with the old engine was rerun on 250 flips after the F1 change: identical.
+
+## The old engine is no longer on main (25 December 2026)
+
+The old engine was the referee of two lines above. It was removed from `main`; no result of this record changes.
+
+- `scripts/m1/compare_with_old_engine.py` is kept as the record of the comparison and runs on commit 181eaa0, the last
+  one with both engines.
+- `scripts/m1/benchmark.py` measures the new core and compares it with the recorded 135.1 ms of the old engine
+  (`logs/benchmark.log`), so its ratio is no longer taken on one machine.

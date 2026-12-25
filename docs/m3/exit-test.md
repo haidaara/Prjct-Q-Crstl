@@ -1,7 +1,7 @@
 # M3 exit test (10 December 2026)
 
 Run: `python scripts/m3/exit_test.py` (about 3 minutes) and `python scripts/m3/exit_test.py --listing` (9 minutes).
-Logs: `logs/exit_test.log` (20 of 20 lines pass), `logs/exit_test_listing.log` (5 of 5), `logs/unit_tests.log`
+Logs: `logs/exit_test_with_old_energy.log` (20 of 20 lines pass; see the amendment at the end), `logs/exit_test_listing.log` (5 of 5), `logs/unit_tests.log`
 (34 tests), `logs/second_flip_table.log`. Convention with every count: shared edges only; open edges (rim, pore)
 cost nothing.
 
@@ -44,3 +44,11 @@ the neighbours' double arrows, two mixed edges, cost 2 with unit weights and inf
 - No sampler: thermal acceptance is M4.
 - No preset for Strandburg and Dressel's model (not reproducible from the paper).
 - No surface term for open edges (no source), no vertex-atlas energy (M8b).
+
+## Amendment of 25 December 2026: the old energy removed
+
+The February engine, its energy and the adapter `LegacyEnergy` were removed from `main`. The line "The legacy energy is
+callable through the same interface" was met on 10 December and stays as recorded; its log is now
+`logs/exit_test_with_old_energy.log` (20 of 20 lines). The exit test no longer runs that part, and `logs/exit_test.log`
+is the run without it: 19 of 19 lines, every other line equal digit for digit apart from running times. To repeat the
+old line, use commit 181eaa0.

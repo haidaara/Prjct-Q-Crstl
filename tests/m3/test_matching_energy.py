@@ -328,12 +328,6 @@ def test_the_stored_pore_file_has_energy_zero():
     assert walls["pore", "S"] == 106 and walls["pore", "D"] == 116
 
 
-# ------------------------------------------------------------------ the retired energy
-def test_legacy_energy_through_the_adapter(reference):
-    from src.energy.legacy_adapter import LegacyEnergy
-    assert LegacyEnergy().total(reference) == pytest.approx(705.18727857, abs=1e-6)
-
-
 def test_star_of_five_thick_tiles_by_hand():
     """Five thick rhombi round a vertex of index 1: ten open edges, five shared double-arrow
     edges, all matched. Turning one tile's arrows by hand makes two mixed edges."""

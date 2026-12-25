@@ -1,8 +1,8 @@
 """G29. Fluctuation equals response (gates/protocols/stage4.md)
 
-Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eq. 1.19; Landau and Binder
-Eq. 2.14). Cells of 521 and 1,364 tiles; beta = 1, 1.5, 2, 2.5, 3. At each beta and at beta +- 0.05
-and +- 0.10: 16 chains of the M5 length. Derivative from the five-point formula
+Law: beta^2 (<E^2> - <E>^2) = - beta^2 d<E>/d beta (Newman and Barkema Eqs. 1.18-1.19;
+Landau and Binder, 5th ed., Eqs. 2.16-2.17). Cells of 521 and 1,364 tiles; beta = 1, 1.5, 2, 2.5, 3.
+At each beta and at beta +- 0.05 and +- 0.10: 16 chains of the M5 length. Derivative from the five-point formula
 (-E(b+2h) + 8 E(b+h) - 8 E(b-h) + E(b-2h)) / 12h; the three-point value is reported beside it.
 - A. z of (fluctuation value at beta) minus (response value), per cell and beta: ten lines.
 - B. All ten z^2 summed, as a chi-square with 10 degrees of freedom.
