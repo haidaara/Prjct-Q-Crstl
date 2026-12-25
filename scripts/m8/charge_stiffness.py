@@ -1,15 +1,15 @@
-"""Side check of the exact statement (research note, Section 6): mismatches on a ribbon measure the
-stiffness of the tiling.
+"""Side check that FAILED as a way to measure the stiffness (research note, Section 6).
 
 The net side of a piece of a ribbon is 2 / sqrt 5 times the difference of the perpendicular-space
-height of its two ends along the ribbon's own direction, within 1. In a tiling with elastic
-free energy (K / 2) [(grad h_1)^2 + (grad h_2)^2] that difference has the mean square
+height of its two ends along the ribbon's own direction, within 1. With the elastic free energy
+(K / 2) [(grad h_1)^2 + (grad h_2)^2] that difference has the mean square
 
     (1 / K) (2 / A) sum over q of (1 - cos q.r) / q^2     (one component, cell of area A),
 
-which grows as ln(r) / (pi K). So <net^2> of pieces of length r must grow with slope 4 / (5 K)
-against that sum. No other number enters. K counted in this way is compared with K from the waves
-and the width (M2, M5): 0.766(8) at beta 0, 2.54 to 2.60 at beta 1.
+so <net^2> of long pieces should have the slope 4 / (5 K) against that sum. On cells of 3,571 to 24,476
+tiles it does not: the bounded end term is not small beside a logarithm (gate G54 C: 10 to 12% off
+at beta 0; here half the known K at beta 2). Kept as the evidence for that sentence. Known K from the
+waves and the width (M2, M5): 0.766(8) at beta 0, 2.54 to 2.60 at beta 1, 10.4 to 11.3 at beta 2.
 
 Equilibrium runs, eight chains, seeds "m8/side/charge/...". Not part of the exit test.
 
