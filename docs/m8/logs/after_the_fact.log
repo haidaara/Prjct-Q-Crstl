@@ -22,14 +22,14 @@ nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_th
 
 2. between the strip and 36 edge lengths from it when the front has just passed that line: front minus uniform,
    all mismatches and those without a partner on their piece of ribbon (paired over hot starts)
-   cold 6 v 0.003  excess 17.9(3.5), of it unpaired 14.5(1.8); unpaired share of all: front 0.50, uniform 0.27
-   cold 6 v 0.01   excess 5.1(3.3), of it unpaired 8.0(2.4); unpaired share of all: front 0.45, uniform 0.32
-   cold 6 v 0.03   excess 7.5(3.5), of it unpaired 7.8(2.2); unpaired share of all: front 0.43, uniform 0.34
-   cold 6 v 0.1    excess 19.9(3.0), of it unpaired 10.3(2.2); unpaired share of all: front 0.36, uniform 0.32
-   cold 4 v 0.003  excess 21.1(2.4), of it unpaired 13.8(1.2); unpaired share of all: front 0.43, uniform 0.20
-   cold 4 v 0.01   excess 10.4(3.0), of it unpaired 11.5(1.5); unpaired share of all: front 0.39, uniform 0.21
-   cold 4 v 0.03   excess 13.5(2.8), of it unpaired 12.5(2.0); unpaired share of all: front 0.43, uniform 0.31
-   cold 4 v 0.1    excess 22.9(3.4), of it unpaired 10.9(1.9); unpaired share of all: front 0.34, uniform 0.31
+   cold 6 v 0.003  excess 17.9(3.5), of it unpaired 14.5(1.8); unpaired part of the excess 0.81(0.13); unpaired share of all: front 0.50, uniform 0.27
+   cold 6 v 0.01   excess 5.1(3.3), of it unpaired 8.0(2.4); unpaired part of the excess 1.58(1.03); unpaired share of all: front 0.45, uniform 0.32
+   cold 6 v 0.03   excess 7.5(3.5), of it unpaired 7.8(2.2); unpaired part of the excess 1.03(0.45); unpaired share of all: front 0.43, uniform 0.34
+   cold 6 v 0.1    excess 19.9(3.0), of it unpaired 10.3(2.2); unpaired part of the excess 0.52(0.12); unpaired share of all: front 0.36, uniform 0.32
+   cold 4 v 0.003  excess 21.1(2.4), of it unpaired 13.8(1.2); unpaired part of the excess 0.65(0.08); unpaired share of all: front 0.43, uniform 0.20
+   cold 4 v 0.01   excess 10.4(3.0), of it unpaired 11.5(1.5); unpaired part of the excess 1.11(0.32); unpaired share of all: front 0.39, uniform 0.21
+   cold 4 v 0.03   excess 13.5(2.8), of it unpaired 12.5(2.0); unpaired part of the excess 0.92(0.20); unpaired share of all: front 0.43, uniform 0.31
+   cold 4 v 0.1    excess 22.9(3.4), of it unpaired 10.9(1.9); unpaired part of the excess 0.47(0.09); unpaired share of all: front 0.34, uniform 0.31
 
 3. the finished cell after settling, mismatches, front against matched uniform cooling (paired over hot starts)
    v 0.01  cold 2    front 44.8(2.2), uniform 34.4(1.7), ratio 1.30(0.10), z +3.4
@@ -46,3 +46,16 @@ nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_th
    v 0.1   cold 4    front 65.8(4.2), uniform 60.6(4.1), ratio 1.08(0.05), z +1.8
    v 0.1   cold 5    front 74.5(5.3), uniform 74.5(5.7), ratio 1.00(0.06), z +0.0
    v 0.1   cold 6    front 83.3(5.4), uniform 82.1(5.0), ratio 1.02(0.05), z +0.3
+
+4. follow-up runs (docs/m8/logs/followup_pe.log), conditions of equal Pe: difference of the ratios front / uniform, error
+   paired over the hot starts (jackknife); in brackets the one that line F2 used
+   whole free part: v 0.003 w 10 minus v 0.01 w 3: +0.02(0.21) [0.27], z +0.1
+   whole free part: v 0.03 w 10 minus v 0.01 w 30: -0.09(0.16) [0.17], z -0.6
+   whole free part: v 0.03 w 10 minus v 0.1 w 3: +0.12(0.09) [0.09], z +1.3
+   whole free part: v 0.01 w 30 minus v 0.1 w 3: +0.21(0.14) [0.14], z +1.5
+   whole free part: v 0.3 w 10 minus v 0.1 w 30: -0.01(0.06) [0.06], z -0.1
+   control at the same place: v 0.003 w 10 minus v 0.01 w 3: -0.53(0.20) [0.29], z -2.6
+   control at the same place: v 0.03 w 10 minus v 0.01 w 30: +0.23(0.15) [0.17], z +1.5
+   control at the same place: v 0.03 w 10 minus v 0.1 w 3: +0.21(0.09) [0.10], z +2.3
+   control at the same place: v 0.01 w 30 minus v 0.1 w 3: -0.02(0.14) [0.14], z -0.1
+   control at the same place: v 0.3 w 10 minus v 0.1 w 30: -0.08(0.06) [0.06], z -1.4

@@ -30,15 +30,22 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 ## 1. Physics
 
 * **A slow front leaves more mismatches just behind it than uniform cooling with the same local history.** The effect goes away with
-  speed. It holds for both cold sides and for the heat-bath rule (z +4.7).
+  speed. It holds for both cold sides and for the heat-bath rule (z +4.7). At v = 0.01 and below there is no steady state on this cell, so
+  the numbers there belong to its height. Its size at v = 0.003 depends on where and when it is read: a factor of about 2.1 to 2.7
+  (record 3.2, with the readings of the Independent review).
 * **Why, as far as the data say:** mismatches move at no cost at every temperature, and the hot side keeps making them. At v = 0.003 half of
   the mismatches behind the front (0.50, against 0.27 after uniform cooling) have no partner on their piece of ribbon behind the
-  line, and this excess of single mismatches is about as large as the whole excess: 14.5(1.8) of 17.9(3.5).
+  line. These single mismatches are most of the excess: a part of 0.81(0.13) with cold side 6 and 0.65(0.08) with 4. That is consistent with an excess
+  that comes from the hot side; it does not tell mismatches that walk in later from more of them left when the place cooled.
 * **The finished cell** of a front is in none of 32 comparisons better by three standard errors than that of uniform cooling. The runs exclude an
-  advantage above 24% at three standard errors (13% for v = 0.3 and faster), not a smaller one. With the cold side at beta 4 slow
+  advantage above 24% at three standard errors (13% for v = 0.3 and faster), not a smaller one. This compares outcomes after equal total time, in which a place behind the front has been cold for about half as long as in the control;
+  the direct test of suppression is the excess above. With the cold side at beta 4 slow
   fronts end worse: 1.26(0.13) against 0.73(0.05) at v = 0.003.
 * **The coldest cold side is not the best.** At v = 0.01 the front leaves 27.4(1.7) mismatches in the cell at beta 3 and 59.9(4.1) at beta 6.
-* Not confirmed: that Pe = v w / (2 D beta_c) alone orders the excess (3.1), and the pilot's smoother waves along the front line.
+* **One number orders the excess**, Pe = v w / (2 D beta_c), as long as a hot part is left ahead of the front. The criterion for this, 3.1, failed: the cell was too
+  short for the widest ramp. A follow-up with new hot starts, read only while hot tiling is left and with lines fixed before its runs, passes: rank correlation -0.97 (limit
+  -0.8), equal Pe gives equal ratios within the errors (largest z 1.5 of five). That Pe alone fixes the size is not shown (record, Section 5).
+* Not confirmed: the pilot's smoother waves along the front line.
 
 ## 2. Computation
 
@@ -51,7 +58,7 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 * Runs are deterministic from text seeds; the store resumes after a kill (G47 line G).
 * Known weak points: hot starts are shared by all conditions (differences are paired; two different conditions are not
   independent of each other); the control is read over the whole free part and the front at places 20 to 68 edge lengths from the
-  strip for the nearest zone (gate G52 measures what that does); wide cells have 20 runs; the cell is too short for the ramp of 30 edge
+  strip for the nearest zone (this changes the size of the excess, not its sign, record 3.2); wide cells have 20 runs; the cell is too short for the ramp of 30 edge
   lengths and for a steady state at v = 0.01 and below.
 
 ## 3. Conclusions drawn from theory
@@ -60,11 +67,12 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
   ribbon along its own edges times -2 / sqrt 5, up to 1. A piece without mismatches drifts at most 1.12 edge lengths. It
   is a corollary of M7's balance law. Checked by a gate on every piece of all 13,888 tilings of the 29-tile cell (listing: `docs/m4/logs/exit_test.log`) and on every cut piece
   of the 3,320 runs (largest value 1.000000, limit 1).
-* What it says for a front: the single mismatches in the cold are the frozen drift of the ribbons that cross into the hot part. No flip
-  behind the line removes them.
+* What it says for a front: where a ribbon has drifted by x when it crosses into the hot part, at least (2 / sqrt 5) |x| - 1 single mismatches are
+  forced on its cold piece, and no flip behind the line removes them. That is the smaller part of the single ones (4.3(0.8) of 21.2(1.5) at
+  v = 0.003); the others lie within the slack of 1 per piece.
 * **Withdrawn:** that the squared signed count measures the stiffness K. A gate and my own check at beta 2 disagree with it.
-* The usual expectation that a slow front suppresses defects rests on a transition at a temperature above zero and on a small set of
-  choices to inherit. This model has neither. That is an argument, not a proof.
+* The usual expectation that a slow front suppresses defects is about topological defects at a transition above zero temperature, with a small
+  set of choices to inherit. Mismatches are thermal excitations, and this model has no such transition. That is an argument, not a proof.
 
 ## 4. Method
 
@@ -82,3 +90,5 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 2. Is the reading "the excess is fed from the hot side" supported by the count of single mismatches, or is there another cause?
 3. Section 6 of the note: is the statement new in this form? Please try to break the proof.
 4. Is the reason given for the failure of 3.1 sound, and is the follow-up a fair test of it?
+
+Both reviews answered questions 1 to 3 and the first half of 4 on 25 December (record, Section 4, items 6 and 7).

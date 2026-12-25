@@ -1,7 +1,7 @@
 {
  "gate": "G47",
  "title": "The front sampler of M8",
- "commit": "3e19ad6dcd5fce84420fa53cec0b9153ac6f2365",
+ "commit": "96683b39f3c9e438f4b6ef7fca1cf8c23d484d83",
  "passed": true,
  "lines_passed": 8,
  "lines_unjudged": 0,
@@ -25,7 +25,7 @@
   {
    "name": "D warnings and sanitizers",
    "passed": true,
-   "detail": "0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.53s']"
+   "detail": "0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['28 passed in 20.69s']"
   },
   {
    "name": "E six builds",
@@ -40,14 +40,14 @@
   {
    "name": "G killed store",
    "passed": true,
-   "detail": "40 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True"
+   "detail": "40 kills over 11 stores, 0 torn lines skipped; stores that differ from the uninterrupted run or hold a seed twice: none"
   },
   {
    "name": "H no compiler",
    "passed": true,
-   "detail": "25 skipped in 0.13s"
+   "detail": "28 skipped in 0.16s"
   }
  ],
  "findings": [],
- "seconds": 268.1
+ "seconds": 276.4
 }
