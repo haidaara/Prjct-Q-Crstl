@@ -1,12 +1,27 @@
 {
  "gate": "G62",
  "title": "The way of the front round an obstacle",
- "commit": "55bcd2c3dd0facd949dd706077a5febb1772afc4",
- "passed": true,
+ "commit": "f23198aeb378afa285e281a9e26d055e549a3498",
+ "passed": false,
  "lines_passed": 6,
  "lines_unjudged": 0,
- "status": "PASSED",
+ "status": "FAILED",
  "lines": [
+  {
+   "name": "A as first written, every table point",
+   "passed": false,
+   "detail": "largest difference 0.058, deeper than 1.2 inside the disc, where no way leads and no flip reads"
+  },
+  {
+   "name": "B as first written, random points of the shadow",
+   "passed": false,
+   "detail": "5,000 points a shape and place, read by bilinear interpolation: largest difference 0.119, beyond 0.02 in up to 1%: the kink on the axis where the two arms meet is rounded by the table's spacing of 0.25"
+  },
+  {
+   "name": "C as first written, every table point",
+   "passed": false,
+   "detail": "way minus straight way down to -13.87, all inside the obstacle, where a point takes the value of the nearest outline point"
+  },
   {
    "name": "A disc against the closed formula",
    "passed": true,
@@ -39,5 +54,5 @@
   }
  ],
  "findings": [],
- "seconds": 147.5
+ "seconds": 179.0
 }
