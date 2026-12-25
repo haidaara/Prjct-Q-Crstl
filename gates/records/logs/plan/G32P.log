@@ -1,0 +1,8 @@
+  521 tiles up to energy 6: {'levels': {'2': 800, '4': 150186, '6': 1849015}, 'from_each_start': [2000001, 0], 'complete': False, 'stopped_at': 2000001, 'seconds': 135.9}
+  1364 tiles up to energy 4: {'levels': {'2': 1089, '4': 198912}, 'from_each_start': [200001, 0], 'complete': False, 'stopped_at': 200001, 'seconds': 58.7}
+  1364 tiles up to energy 6: {'levels': {'2': 549, '4': 39265, '6': 160187}, 'from_each_start': [200001, 0], 'complete': False, 'stopped_at': 200001, 'seconds': 32.7}
+  521 tiles up to energy 4: {'levels': {'2': 800, '4': 706038}, 'from_each_start': [706838, 0], 'complete': True, 'stopped_at': None, 'seconds': 233.6}
+  Omega_2 / Omega_0 as a share of r^2 / 2: 29: 0.746, 76: 0.882, 199: 0.938
+[UNJUDGED] 521 tiles, beta 5, 5.5 and 6: the measured coefficient against the counted one: not run: the count is out of reach; Omega_0 800, Omega_1 at least 706038 (r 882.5); the listing up to energy 6 would hold about 2.9e+08 states; up to energy 6 it was stopped at 2,000,001 states, {'2': 800, '4': 150186, '6': 1849015}, 136 s
+[UNJUDGED] 1364 tiles, beta 5, 5.5 and 6: the measured coefficient against the counted one: not run: the count is out of reach; the listing up to energy 4 was stopped at 200,001 states, {'2': 1089, '4': 198912}; up to energy 6 it was stopped at 200,001 states, {'2': 549, '4': 39265, '6': 160187}, 33 s
+G32P INCOMPLETE: 0 pass, 0 fail, 2 unjudged of 2 lines, 0 findings, 4432.0 s
