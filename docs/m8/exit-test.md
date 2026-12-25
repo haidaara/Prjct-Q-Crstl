@@ -225,7 +225,7 @@ All zones and the cold side 4 are in the log; figures `density_against_speed.png
 * **2.4 passes.** The excess goes away with speed: 2.15(0.24) at v = 0.003 against 1.02(0.01) at v = 1; at v = 10 front and control are within
   0.4%. For cold side 4: 2.22(0.12), 1.02(0.01), 0.1%.
 
-**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 560 of them for the far zone, all with the stored counts digit for
+**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 640 of them once more for the far zone, all with the stored counts digit for
 digit; the Independent review had found the same numbers for 480 of them with a program of its own, `independent-review/place_compare.log`). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
 the pinned strip a slowly cooled cell holds up to twice as many mismatches as further out, which raises the control. At the same time and the same place the
 excess is larger:
@@ -249,14 +249,18 @@ The affected criteria in both forms (asked for by gate G52 B; the first form is 
 | 7.1: heat bath, z of the excess (at least 3) | +4.71: pass | +7.42: pass |
 | 4.2: whole finished cells | pass | the same numbers: place is the same already |
 
-**The excess sits close behind the front.** Further back the same reading takes the apparent excess away:
+**How far back the excess reaches.** From v = 0.01 on it sits close behind the front. The slowest front is different.
 
-* *10 to 30 behind:* it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
-  (1.08(0.03) with both, z +2.7 and +3.1).
-* *30 to 55 behind:* the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
+* *10 to 30 behind,* ramp 10: it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
+  (1.08(0.03) with both, z +2.7 and +3.1). Behind the sharper ramp of 3 it is larger: 1.31(0.10) at 0.01 and 1.16(0.04) at 0.1 (z +3.5 and +5.0).
+* *30 to 55 behind,* ramp 10 only: the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
   with cold side 6 (z +4.4) and 1.35(0.06) with 4 (z +6.3). At the same place it is 0.98(0.04) and 1.07(0.05); for v from 0.01 to 10 none of the 14 comparisons
-  differs from 1 by three errors. The ratios of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
-  control's place, not of the front. No criterion used them. At v = 0.003 the far zone was not read again.
+  differs from 1 by three errors. These runs exclude an excess above 35% at v = 0.01 and above 21% for v = 0.03 and faster (three standard errors), not a smaller one. At
+  these speeds the ratios above 1 of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
+  control's place, not of the front. No criterion used them.
+* *30 to 55 behind at v = 0.003:* here the place is not the reason. With cold side 4 the excess is there at the same place too: 4.61(0.25) against 2.80(0.10) mismatches per
+  1,000 tiles, 1.65(0.11) (z +6.7; as committed 1.77(0.10)). With cold side 6 it is 1.23(0.19) (z +1.4; as committed 1.85(0.26)), too uncertain to tell. The gate runner found
+  the same numbers with its own program. An earlier version of this record (7f887d7) named no speed when it called the far-zone ratios an effect of the place; that was wrong here.
 
 So the size of the excess at the slowest speed depends on where and when it is read. With the front read from Y = 30 to 68 it is 2.15 against the whole free part and 2.55
 at the same place; early on the way, Y = 30 to 37, it is 2.71 and 2.16 on the same runs, and 2.51 and 2.10 on the new runs of Section 5 (cold side 6,
@@ -367,7 +371,7 @@ was changed:
    cells after equal total time; the direct test is 2.3 (Section 3.4). "Fed from the hot side" is now "consistent with".
 8. *The affected criteria with the control at the same place* (asked for by the gates thread for G52 B): both forms stand in Section 3.2. One verdict differs between them:
    3.1 fails as committed and would pass at the same place. The committed form decides: 3.1 stays failed. The same reading showed that the excess in the far zone,
-   which the log prints and no criterion uses, comes from the control's place.
+   which the log prints and no criterion uses, comes from the control's place for v = 0.01 and faster. At v = 0.003 with cold side 4 it is real.
 
 **Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
 easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are

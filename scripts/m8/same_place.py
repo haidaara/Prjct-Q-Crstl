@@ -5,7 +5,7 @@ the front lies where the front has it. The References thread and the Independent
 same criteria in both forms. This program decides nothing: the verdicts of the exit test stay as they were read.
 
 The controls are made again from their seeds and hot starts up to 30 / v after the cooling, with the mismatches kept by
-unit bins of the distance y from the seed line (up to 55 / v for the far zone, speeds from 0.01 on). Their number in the whole free part has to equal the stored one digit for digit. The
+unit bins of the distance y from the seed line (up to 55 / v for the far zone). Their number in the whole free part has to equal the stored one digit for digit. The
 front's bin k (k to k + 1 behind the cold end) read at Y covers Y - k - 1 to Y - k; the control is read in the same bin of y
 at the same time since the cold arrived, (k + 1/2) / v, for every Y and k that the exit test uses.
 
@@ -29,7 +29,6 @@ from scripts.m8 import parts as P  # noqa: E402
 from src.sampler.fast.front import uniform_ramp  # noqa: E402
 
 READINGS = 30             # near (0 to 10) and mid (10 to 30)
-WORKERS_FAR = 2
 CONTROLS = [(v, P.RAMP, cold, "metropolis") for cold in P.COLD for v in P.SPEEDS] + [(v, w, 6.0, "metropolis") for w in P.OTHER_RAMPS for v in P.RAMP_SPEEDS] \
     + [(v, P.RAMP, 6.0, "heat_bath") for v in P.RAMP_SPEEDS]
 
@@ -97,9 +96,9 @@ def main():
     say("  far (30 to 55 behind the front, where the front's bins lie 7 to 38 from the seed line), ramp 10:")
     say("         v       cold  front          whole free part  same place     as committed           at the same place")
     for cold in P.COLD:
-        for v in P.SPEEDS[1:]:
+        for v in P.SPEEDS:
             name = P.name_of("uniform", "w55", v, P.RAMP, cold, "metropolis")
-            again = C.run_condition(f"same_place_far_{name}", [{**q, "readings": X.FAR[1]} for q in specs[name]], workers=WORKERS_FAR, runner=by_place)
+            again = C.run_condition(f"same_place_far_{name}", [{**q, "readings": X.FAR[1]} for q in specs[name]], runner=by_place)
             stored, front = X.get("uniform", v, cold=cold), X.get("front", v, cold=cold)
             equal_far += sum(a["inside"] == b["inside"][:X.FAR[1]] and a["hot"] == b["hot"] for a, b in zip(again, stored))
             total_far += len(again)
