@@ -49,6 +49,7 @@ M8: the uniform control read at the place of the front (scripts/m8/same_place.py
          0.1     10   6     heat_bath    21.96(0.64)     22.22(0.46)     22.53(0.60)     0.99(0.03) z  -0.5     0.97(0.03) z  -0.9
   far (30 to 55 behind the front, where the front's bins lie 7 to 38 from the seed line), ramp 10:
          v       cold  front          whole free part  same place     as committed           at the same place
+         0.003   6     6.79(0.53)     3.68(0.44)       5.52(0.72)     1.85(0.26) z  +4.6     1.23(0.19) z  +1.4
          0.01    6     8.45(0.69)     6.57(0.46)       9.61(0.97)     1.29(0.11) z  +2.8     0.88(0.09) z  -1.2
          0.03    6     10.27(0.78)    8.50(0.47)       11.76(0.92)    1.21(0.09) z  +2.4     0.87(0.07) z  -1.7
          0.1     6     14.76(0.96)    11.53(0.53)      15.09(1.06)    1.28(0.06) z  +4.4     0.98(0.04) z  -0.5
@@ -56,6 +57,7 @@ M8: the uniform control read at the place of the front (scripts/m8/same_place.py
          1       6     43.88(1.19)    43.11(0.66)      42.53(1.21)    1.02(0.03) z  +0.7     1.03(0.02) z  +1.8
          3       6     82.44(1.44)    84.16(0.66)      82.97(1.03)    0.98(0.02) z  -1.2     0.99(0.01) z  -0.5
          10      6     159.09(1.52)   158.54(0.64)     156.49(1.56)   1.00(0.01) z  +0.3     1.02(0.01) z  +1.6
+         0.003   4     4.61(0.25)     2.61(0.06)       2.80(0.10)     1.77(0.10) z  +7.9     1.65(0.11) z  +6.7
          0.01    4     7.53(0.53)     5.09(0.35)       6.91(0.62)     1.48(0.10) z  +5.5     1.09(0.09) z  +1.1
          0.03    4     11.78(0.84)    8.19(0.45)       11.40(0.84)    1.44(0.08) z  +5.4     1.03(0.05) z  +0.6
          0.1     4     16.07(0.89)    11.88(0.52)      15.06(0.93)    1.35(0.06) z  +6.3     1.07(0.05) z  +1.5
@@ -63,7 +65,7 @@ M8: the uniform control read at the place of the front (scripts/m8/same_place.py
          1       4     44.51(1.08)    44.60(0.57)      44.06(1.16)    1.00(0.02) z  -0.1     1.01(0.02) z  +0.6
          3       4     83.05(1.07)    84.79(0.71)      83.80(1.24)    0.98(0.01) z  -1.5     0.99(0.01) z  -0.8
          10      4     156.14(1.49)   159.34(0.88)     158.05(1.23)   0.98(0.01) z  -2.3     0.99(0.01) z  -1.5
-    controls made again: 560 of 560 give the stored counts digit for digit
+    controls made again: 640 of 640 give the stored counts digit for digit
   the criteria: as committed, and with the control at the same place
     2.3a cold 6, smallest z of the excess at v = 0.03, 0.01, 0.003, near (at least 3): committed +5.62 PASS; same place +8.26 PASS
     2.4a cold 6, z of the fall from v = 0.003 to 1 (at least 3), largest |ratio - 1| at v = 10 (at most 0.05): committed +4.79, +0.00 PASS; same place +5.44, +0.00 PASS

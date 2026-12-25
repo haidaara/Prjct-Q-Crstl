@@ -34,8 +34,9 @@ differ because a slowly cooled cell holds more mismatches near the pinned strip.
 ## 1. Physics
 
 * **A slow front leaves more mismatches just behind it than uniform cooling with the same local history.** The effect goes away with
-  speed. It holds for both cold sides and for the heat-bath rule (z +4.7). It sits close behind the front: from 30 edge lengths on there is none for v = 0.01 and faster, once both are
-  read at the same place (the log's far-zone ratios above 1 come from the control's place). At v = 0.01 and below there is no steady state on this cell, so
+  speed. It holds for both cold sides and for the heat-bath rule (z +4.7). For v = 0.01 and faster it sits close behind the front: from 30 edge lengths on none is found once both are
+  read at the same place (an excess above 35% is excluded at v = 0.01, above 21% for faster fronts; the log's far-zone ratios above 1 at these speeds come from the control's place).
+  At v = 0.003 it reaches further: 30 to 55 behind the front it is still 1.65(0.11) with cold side 4; with cold side 6 it is 1.23(0.19), too uncertain to tell. At v = 0.01 and below there is no steady state on this cell, so
   the numbers there belong to its height. Its size at v = 0.003 depends on where and when it is read: a factor of about 2.1 to 2.7
   (record 3.2, with the readings of the Independent review).
 * **Why, as far as the data say:** mismatches move at no cost at every temperature, and the hot side keeps making them. At v = 0.003 half of
