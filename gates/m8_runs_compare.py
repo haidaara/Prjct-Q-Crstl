@@ -1,4 +1,4 @@
-"""Runs made on another machine (G56 tall, G51 finer staircase): two of each condition made again here and compared field by field, every row recounted
+"""Runs made on another machine (G56 tall, G51 finer staircase, G54 part D): two of each condition made again here and compared field by field, every row recounted
 (gates/protocols/m8.md, 17:15 UTC, 25 December 2026). The program and the seeds are the runner's, committed before the runs.
 
 Before a row is used: 1. the file has every seed of the condition once and no other, and its checksum stands in the sender's list; 2. two seeds per condition, drawn by the system's
@@ -9,9 +9,11 @@ too; 3. every row is counted again as far as a row allows. States are not stored
         strip, recount and more; made on the other machine).
   G51   sweeps equal those of the runs made here with the same way of cooling; the mismatches behind the edge at no reading more than the energy of the hot start allows, at the last
         reading not more than the energy; energy even.
+  G54   200 energies, all even; net^2 = (4/5) w^2 + cross + b^2 in the sum over every kind and distance; as many ribbon pieces in every chain of a cell as the sums say, whole
+        numbers in the columns of the pieces and of net^2; the largest |b| not above the bound of the statement, 1.
 One difference stops the gate: nothing is taken over and the runs have to be made here. Record: gates/records/logs/m8/runs_<name>.json.
 
-Run:  python gates/m8_runs_compare.py g56|g51 FOLDER [WORKERS]           FOLDER holds SHA256SUMS and, in it or below, the .jsonl files
+Run:  python gates/m8_runs_compare.py g56|g51|g54 FOLDER [WORKERS]           FOLDER holds SHA256SUMS and, in it or below, the .jsonl files
 """
 import hashlib
 import json
@@ -24,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 import g51_second_front as S
+import g54_ribbon_pieces as P
 import g56_geometry as G
 import m8_hot_starts as H
 import m8_tools as T
@@ -37,12 +40,32 @@ def conditions(name):
         G.one.module = G.module("tall")
         G.one.module.cell("tall")
         return {f"tall_{kind}.jsonl": (G.jobs("tall", kind), G.one, G.OUT) for kind in G.KINDS}
+    if name == "g54":
+        jobs = [(t, b, k) for t in P.CELLS for b in (0.0, 1.0) for k in range(P.CHAINS)]
+        return {"chains_by_kind.jsonl": ([{"seed": named({"job": j})["seed"], "job": j} for j in jobs], chain, P.STORE)}
     return {f"more_{how}_0.3.jsonl": ([{"seed": f"gates/m8/G51/{how}/0.3/{k}/{r}", "hot": k, "how": how, "v": 0.3} for r in range(1, 21) for k in range(T.RUNS)], S.one_a, S.OUT)
             for how in ("stair", "fine")}
 
 
+def named(row):
+    """The chains of G54 carry their job in place of a seed."""
+    return row if "seed" in row else {"seed": "{}/{:g}/{}".format(*row["job"])} | row
+
+
+def chain(job):
+    return named(P.chain_by_kind(job["job"]))
+
+
 def recount(name, rows):
     """Names of what is wrong in the rows, with their seeds."""
+    if name == "g54":
+        bad = []
+        for r in rows:
+            t = np.array(r["kinds"])
+            wrong = {"energies": len(r["energy"]) != P.STATES or any(e % 2 for e in r["energy"]), "whole numbers": (t[..., :2] != np.rint(t[..., :2])).any(),
+                     "net^2 is not the sum of its parts": np.abs(t[..., 1] - t[..., 2:5].sum(axis=-1)).max() > 1e-6 * t[..., 1].max(), "largest b": r["largest b"] > 1 + 1e-9}
+            bad += [f"{r['seed']}: {k}" for k, x in wrong.items() if x]
+        return bad
     bad, sweeps = [], {json.dumps(r["sweeps"]) for r in rows}
     if name == "g56":
         energies = {k: hot_energy(k) for k in range(T.RUNS)}
@@ -81,9 +104,9 @@ if __name__ == "__main__":
     record, stop = {}, []
     for file, (jobs, work, out) in conditions(name).items():
         text = next(folder.rglob(file)).read_bytes()
-        rows, seeds, digest = [json.loads(x) for x in text.splitlines()], [j["seed"] for j in jobs], hashlib.sha256(text).hexdigest()
+        rows, seeds, digest = [named(json.loads(x)) for x in text.splitlines()], [j["seed"] for j in jobs], hashlib.sha256(text).hexdigest()
         theirs = {r["seed"]: r for r in rows}
-        here = {r["seed"]: r for r in map(json.loads, (out / file).read_text().splitlines())} if (out / file).exists() else {}
+        here = {named(r)["seed"]: named(r) for r in map(json.loads, (out / file).read_text().splitlines())} if (out / file).exists() else {}
         faults = [] if digest in listed else ["checksum not in the sender's list"]
         faults += [] if sorted(theirs) == sorted(seeds) and len(rows) == len(seeds) else [f"{len(rows)} rows, {len(theirs)} seeds, {len(seeds)} asked for"]
         chosen = random.SystemRandom().sample([j for j in jobs if j["seed"] not in here] or jobs, 2)
