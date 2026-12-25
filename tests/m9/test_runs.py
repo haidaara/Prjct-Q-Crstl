@@ -18,10 +18,12 @@ Ends = namedtuple("Ends", "free start end")
 @pytest.fixture(scope="module", autouse=True)
 def short(tmp_path_factory):
     """Hot starts of 60 sweeps in a folder of their own, short holds."""
-    old = C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES
+    old, states = (C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES), C.STATES
+    C.STATES = tmp_path_factory.mktemp("states")
     C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = 60, tmp_path_factory.mktemp("hot"), (0, 20, 60), (0, 1, 10, 100)
     yield
     C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = old
+    C.STATES = states
 
 
 def spec(**change):
@@ -263,3 +265,64 @@ def test_a_piece_that_is_gone_is_missed():
     for change in ({"net": pieces[ring].net + 1}, {"lean_sum": pieces[ring].lean_sum + 1}, {"tiles": pieces[ring].tiles[1:]}):
         got, ok = with_pieces([p._replace(**change) if i == ring else p for i, p in enumerate(pieces)])
         assert got["closed"] == [1, *clean["closed"][1:]] and not ok["closed"]
+
+
+@needs_compiler
+def test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched():
+    """A piece is the same only with its lean, least number, doors and length; still must stand the vertices at the
+    wall of a pore and those of the pinned strip, each for itself (found by the gate runner's second set of faults)."""
+    s, shape, names = C.layout(spec(seed="m9/test/run/6"))
+    reader = C.Reader(s, shape, names)
+    first = dict(reader.first)
+    for key, p in list(first.items())[::40]:
+        for change in ({"lean_sum": p.lean_sum + 1}, {"least": p.least + 1}, {"tiles": p.tiles[1:]},
+                       {"free": (not p.free[0], p.free[1])}, {"free": (p.free[0], not p.free[1])}):
+            reader.first = {**first, key: p._replace(**change)}
+            got = reader.evidence(s)
+            assert got["pieces"][0] == 1 and not C.judge(got)["pieces"]
+    reader.first = first
+    away = np.hypot(*C.O.wrap(s.positions() - reader.centre, C.BASE.periods).T)
+    strip = np.abs(C.O.wrap(s.positions() - reader.centre + 30 * C.E_ACROSS, C.BASE.periods) @ C.E_ACROSS)
+    wall, pinned, free = np.argsort(away)[:5], np.argsort(strip)[:5], np.flatnonzero((away > 20) & (strip > 20))[:5]
+    period = np.array(C.BASE.periods[0], dtype=np.int32)
+    assert away.min() > 5
+    for vertex, moved in [(v, 1) for v in (*wall, *pinned)] + [(v, 0) for v in free]:
+        s.coord[vertex] += period                 # the next image: the same place to everything but this check
+        assert reader.evidence(s)["still"][0] == moved
+        s.coord[vertex] -= period
+    assert all(C.judge(reader.evidence(s)).values())
+
+
+@needs_compiler
+@pytest.mark.parametrize("what", ["hold", "cold", "anneal"])
+def test_harm_done_during_a_run_is_in_its_stored_verdict(what, monkeypatch):
+    """A vertex of the wall moves (by a whole period, which nothing else notices) after the start: the run must say so."""
+    plain, period, calls = C.ArrivalSampler.advance, np.array(C.BASE.periods[0], dtype=np.int32), []
+
+    def advance(s, attempts):
+        calls.append(attempts)
+        if len(calls) == 3:                       # in a held run the second time at the cold side, not in a copy that settles
+            middle = C.O.shape_centre(where[0], C.BASE.periods)
+            s.coord[np.argmin(np.hypot(*C.O.wrap(s.positions() - middle, C.BASE.periods).T))] += period
+        return plain(s, attempts)
+    where, layout = [], C.layout
+
+    def noted(do):
+        got = layout(do)
+        where.append(got[1])
+        return got
+    monkeypatch.setattr(C, "layout", noted)
+    monkeypatch.setattr(C.ArrivalSampler, "advance", advance)
+    got = C.carry_out(spec(what="anneal", sweeps=81) if what == "anneal" else spec(then=what))
+    assert got["evidence"]["still"][0] == 1
+    assert [k for k, ok in got["checks"].items() if not ok] == ["still"]
+
+
+@needs_compiler
+def test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict(monkeypatch):
+    do = {"what": "walls", "seed": "m9/test/w", "hot": "test", "wall_beta": 0.0, "forms": (("disc", 3.0),)}
+    good = C.carry_out(do)
+    assert good["checks"] == {"recount": True} and good["evidence"] == {"recount": [good["energy"], good["energy"]]}
+    monkeypatch.setattr(C.ArrivalSampler, "verify", lambda s: s.energy + 1)
+    bad = C.carry_out(do)
+    assert bad["checks"] == {"recount": False} and bad["evidence"] == {"recount": [good["energy"] + 1, good["energy"]]}

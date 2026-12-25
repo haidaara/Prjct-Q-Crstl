@@ -54,12 +54,22 @@ v = 0.03 in part b, 80 for pore, pin and ghost in part c.
 **Tests.** No committed test of M9 was removed, skipped or given a wider tolerance later (`git log -p -- tests/m9`). Two were made weaker *before* their first commit, because what they asserted is false. The random ragged
 holes first asked that every door is used; in 2 of 8 holes some never are, so the test asks that every used end is a door and that at least 70% of the doors are used, and the note says "necessary, not
 sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
-Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the checks; five of six faults
-planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), `test_a_piece_that_is_gone_is_missed`, and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+Changed after the protocol was first committed (40c802a), before any production run, only by addition (two lists of checks gained the name of the tenth):
+
+* A skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+* The ten checks (`test_runs.py`): every violation is caused once and must be counted, each side of every comparison is changed alone, pieces and closed ribbons are removed, doubled and
+  exchanged, and harm done in the middle of a run must be in its stored verdict. Reason: faults planted there by the gate runner (groups v and x) and by this thread passed all earlier tests.
+* The rest of the run script (`test_by_hand.py`): every kind of run is written out a second time with the numbers of this protocol, and what the script stores must be the same to the last digit. Reason: 18 of 22 faults planted there by this
+  thread had passed all tests.
+* The analysis (`test_exit.py`): errors, shares and half times on cases solved by hand; every verdict against a second table of the rules of Section 2, on 400 sets of values near the limits. Reason: no test had read this script; of 29 planted
+  faults 25 passed the first draft of these tests, none the present ones.
+
+None of these tests found an error in the scripts, and no stored number of the dry runs changed.
 
 **Evidence.** Each run stores the numbers behind its ten checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
 All values and errors with all digits, the verdicts and the first forms are in `logs/results.json` (`results_dry.json`).
+The tiling at the start and at the end of every run and the book of its doors are kept in `data/m9/states`, with their SHA-256 in the run, so that another program can count everything again (gate G64, line H).
 
 ## 2. Protocol
 
