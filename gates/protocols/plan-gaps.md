@@ -330,3 +330,25 @@ which is the condition the first text of G35 named and the one that was let thro
   join all four-level tilings of a supercell (F1b C, the record of G20), now on a third cell;
   it bears on the open question of ergodicity, not on a milestone number. The remark in G20's
   docstring that 44 tiles hold about a million states was wrong.
+
+### 25 December, 21:06 UTC: G34P, the runner's three choices accepted, and a line D added, all before its run
+
+Program `gates/g34p_infinite_temperature.py` committed before its run; it runs after M9's gates.
+- Accepted: (1) both tensors are judged in A, that of the six shortest waves themselves and
+  G34's M of the whole width, 12 lines; B uses M's a(N) as in G34. (2) C: power / 2A against
+  1/q^2 over the six shortest waves gives 1/K, the three cells joined to one constant; from the
+  width 1/K = 2 pi times the slope of W2 against ln N; the two routes from different chains
+  (16 each per cell); if the cells' slopes differ or W2 is no straight line in ln N
+  (p <= 0.001), C is unjudged, not passed. (3) The slow time is the slowest of every judged
+  quantity in a pilot and of M5's; 1,000 of them per chain.
+- **Line D, added now (the plan's words "flat in the wave vector, equal in all directions"
+  had no line in my text):** on each cell, q^2 times the power of the six shortest waves is one
+  constant: chi-square of the six values about their weighted mean, p > 0.001 by the resampled
+  law of stage 4, three lines. Prediction, before any number: holds on 3,571 tiles; unsure on
+  521, where the waves are shorter and corrections of order q^2 to the continuum law are
+  expected (M2 found the vertex sum reading low above |q| = 0.5). Class, fixed now: if a cell
+  fails and the spread of the six values falls with the size of the cell, S3, a limit of the
+  continuum law to be stated where the stiffness from modes is quoted; if it does not fall, S1
+  for that stiffness.
+- G24P stopped once at its own check before any number (the runner's loop lost 1.6e-12 of
+  the width in a long chain); the loop is corrected, the limit stays, all chains start again.
