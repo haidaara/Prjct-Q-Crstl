@@ -4,8 +4,9 @@
 mirror that exchanges families 1 with 2 and 3 with 5 and keeps 4; energy and measures do not see it
 (G16). Every quantity that is odd under it has mean zero at every size and temperature. (b) In the
 infinite tiling the 2 x 2 matrix M = <h h^T> - <h><h>^T of the perpendicular coordinate is a multiple of
-the unit matrix (five-fold rotation; Tang and Jaric Sec. II; Henley 1991). On a periodic cell the
-strain of the cell breaks this, less and less as the cell grows.
+the unit matrix (five-fold rotation; Tang and Jaric Sec. II; Henley 1991, Sec. 6.3.1, Eq. 6.12,
+and Sec. 5.2.3). On a periodic cell the strain of the cell breaks this, less and less as the cell
+grows; the 1/N form of line B is this project's assumption.
 Cells 76, 199, 521, 1,364, 3,571; beta 1 and 2; 16 chains each of the M5 length. Axes: along and across
 the mirror line in perpendicular space.
 - A. The off-diagonal element of M in these axes is zero: z line per cell and beta (ten lines).
