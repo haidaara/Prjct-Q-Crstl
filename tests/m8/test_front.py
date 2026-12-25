@@ -316,3 +316,48 @@ def test_charges_count_every_mismatch_of_the_region_once():
     assert 0.5 < p["worst"] <= 1 + 1e-9
     assert p["n"] > 50 and p["net2"] > 0 and p["net_x"] < 0
     assert p["forced"] <= sum(got["unpaired"])
+
+
+@pytest.mark.parametrize("kind", ["front", "uniform", "quench"])
+def test_a_run_is_read_at_the_right_times(kind, monkeypatch):
+    """Runs with a clock but no moves. A front is read when its cold end stands at a whole distance from the
+    strip; a control at the time (k + 1/2) / v after the END of its cooling, which stands for the bin
+    k <= D < k + 1 of the front. All histories end at the same time, then hold, then settle."""
+    from scripts.m8 import common as C
+    v, w, cold = 0.5, 10.0, 6.0
+    theta = {"front": None, "uniform": w / v, "quench": 0.0}[kind]
+    readings, charges, legs = [], [], []
+
+    class Clock(FrontSampler):
+        def sweeps_now(self):
+            return (self.attempts - self._begin) / self.n
+
+        def run_profile(self, attempts, profile):
+            legs.append((attempts / self.n, profile))
+            self.attempts += attempts
+
+        def mismatches_across(self):
+            readings.append(self.sweeps_now())
+            return super().mismatches_across()
+
+    f = Clock(C.cell("w34").state, 0.0, seed="clock", seed_strip=C.STRIP)
+    monkeypatch.setattr(C, "load_hot", lambda *args: f)
+    monkeypatch.setattr(C, "charges", lambda g: charges.append(g.sweeps_now()) or {})
+    C.one_run({"cell": "w34", "hot": 0, "seed": "clock", "kind": kind, "v": v, "w": w, "cold": cold})
+    travel, half = C.cell("w34").travel, C.cell("w34").height / 2
+    history, times = legs[0][1], np.array(readings[:travel])
+    assert travel >= 60
+    if kind == "front":
+        assert history == moving_front(cold, v, w, start=C.STRIP - w)        # hot end at the strip at time 0
+        cold_end = history.start + history.speed * times
+        assert cold_end == pytest.approx(C.STRIP + np.arange(1, travel + 1), abs=1e-3)
+        assert charges == [pytest.approx((C.HALFWAY + w) / v, abs=1e-3)]
+    else:
+        assert history == uniform_ramp(cold, theta)
+        assert times == pytest.approx(theta + (np.arange(travel) + 0.5) / v, abs=1e-3)
+        assert charges == [pytest.approx(theta + (C.HALFWAY / 2 + 0.5) / v, abs=1e-3)]
+    end, held, settled = readings[travel:]
+    assert end == pytest.approx((theta if kind == "quench" else w / v) + (half - C.STRIP) / v, abs=1e-3)
+    assert held - end == pytest.approx(C.HOLD) and settled - held == pytest.approx(C.SETTLE)
+    assert [p for _, p in legs[-2:]] == [flat(cold), flat(math.inf)]
+    assert all(p == history for _, p in legs[:-2])

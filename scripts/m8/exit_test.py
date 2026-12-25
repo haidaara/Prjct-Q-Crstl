@@ -284,8 +284,10 @@ def part4(L):
                 a, b = ([1000 * r[when]["E"] / C.cell("w55").n for r in get(kind, v, cold=cold)] for kind in ("front", "uniform"))
                 z = z_paired(a, b)
                 lowest.append((z, cold, v, when))
-                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z}
-                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}")
+                r, e = ratio(a, b)
+                hidden = max(0.0, 1 - (r - stats.t.ppf(0.95, len(a) - 1) * e))      # one-sided 95%
+                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z, "ratio": [r, e], "not_excluded": hidden}
+                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}, a front better by more than {100 * hidden:.0f}% is excluded")
             L(f"    cold {cold:g} v {v:<6g} " + "; ".join(text))
     for i, cold in enumerate(P.COLD):
         z = z_free(out[f"{cold:g}/1/front"]["drift"], out[f"{cold:g}/0.003/front"]["drift"])
