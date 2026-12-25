@@ -1,0 +1,38 @@
+sha256 of the list 811da1eaa3ddb534ac78289394a235ada6475c80a83194698d6fe27e514a9d3f
+  files that import scripts/m9/common.py at 76d3c58: ['scripts/m9/exit_test.py', 'scripts/m9/production.py', 'tests/m9/test_by_hand.py', 'tests/m9/test_exit.py', 'tests/m9/test_runs.py']
+  clean: 61 passed, 4 warnings in 285.46s (0:04:45) (286 s)
+  y3: 1 failed, 5 passed in 27.97s (29 s)
+  y4: 1 failed, 45 passed, 4 warnings in 169.75s (0:02:49) (170 s)
+  y5: 1 failed, 44 passed, 4 warnings in 133.17s (0:02:13) (134 s)
+  y1: 122 passed, 4 warnings in 424.58s (0:07:04) (425 s)
+  y2: 122 passed, 4 warnings in 421.99s (0:07:01) (423 s)
+  y6: 1 failed, 51 passed, 4 warnings in 211.96s (0:03:31) (212 s)
+  y9: 1 failed, 1 passed in 10.43s (11 s)
+  y7: 1 failed, 49 passed, 4 warnings in 199.57s (0:03:19) (200 s)
+  y10: 1 failed, 42 passed, 4 warnings in 126.66s (0:02:06) (127 s)
+  y11: 1 failed, 52 passed, 4 warnings in 198.76s (0:03:18) (199 s)
+  y12: 1 failed, 56 passed, 4 warnings in 205.17s (0:03:25) (206 s)
+  y14: 1 failed, 8 passed in 24.46s (25 s)
+  y8: 122 passed, 4 warnings in 330.99s (0:05:30) (331 s)
+  y13: 1 failed, 54 passed, 4 warnings in 213.95s (0:03:33) (214 s)
+  y15: 1 failed, 54 passed, 4 warnings in 199.47s (0:03:19) (200 s)
+[pass] the copy without a fault passes tests/m9/test_runs.py, tests/m9/test_exit.py, tests/m9/test_by_hand.py: 61 passed, 4 warnings in 285.46s (0:04:45)
+[FAIL] y1 caught: strip: pinned over half its width only: 122 passed, 4 warnings in 424.58s (0:07:04); ; all of tests/m9 was run
+  finding S2: y1 (strip: pinned over half its width only) survives tests/m9 of 76d3c58
+[FAIL] y2 caught: ghost: its cell has no pinned strip: 122 passed, 4 warnings in 421.99s (0:07:01); ; all of tests/m9 was run
+  finding S2: y2 (ghost: its cell has no pinned strip) survives tests/m9 of 76d3c58
+[pass] y3 caught: pin: every piece is counted in the class of pieces with a door: 1 failed, 5 passed in 27.97s; test_runs.py::test_pore_pin_and_ghost_of_one_start_stand_at_one_place
+[pass] y4 caught: pin: the front is not bent round it: 1 failed, 45 passed, 4 warnings in 169.75s (0:02:49); test_by_hand.py::test_a_held_run[pin]
+[pass] y5 caught: a run behind a cut wall: the heat bath is asked for and Metropolis runs: 1 failed, 44 passed, 4 warnings in 133.17s (0:02:13); test_by_hand.py::test_a_held_run[heat
+[pass] y6 caught: walls alone: the ramp takes the whole time, nothing is left at the final temperature: 1 failed, 51 passed, 4 warnings in 211.96s (0:03:31); test_by_hand.py::test_a_wall_scan[2.0]
+[pass] y7 caught: cold: the losses through doors before zero temperature are counted too: 1 failed, 49 passed, 4 warnings in 199.57s (0:03:19); test_by_hand.py::test_a_run_at_zero_temperature
+[FAIL] y8 caught: cold: the walk model of a run holds only its last piece: 122 passed, 4 warnings in 330.99s (0:05:30); ; all of tests/m9 was run
+  finding S2: y8 (cold: the walk model of a run holds only its last piece) survives tests/m9 of 76d3c58
+[pass] y9 caught: hold: the run goes on from the settled copy: 1 failed, 1 passed in 10.43s; test_runs.py::test_a_reading_does_not_touch_the_run
+[pass] y10 caught: front: a run that should freeze behind the front does not: 1 failed, 42 passed, 4 warnings in 126.66s (0:02:06); test_by_hand.py::test_a_held_run[stopped]
+[pass] y11 caught: long anneal: it ends at beta 4 instead of 5: 1 failed, 52 passed, 4 warnings in 198.76s (0:03:18); test_by_hand.py::test_a_long_anneal
+[pass] y12 caught: results: runs that are missing in the store are left out without a word: 1 failed, 56 passed, 4 warnings in 205.17s (0:03:25); test_by_hand.py::test_the_store
+[pass] y13 caught: fitting wall: a run may ask for another place than the one its hot start had: 1 failed, 54 passed, 4 warnings in 213.95s (0:03:33); test_by_hand.py::test_a_wall_that_fits[pore]
+[pass] y14 caught: ellipse: its length is that of the circle with the mean radius: 1 failed, 8 passed in 24.46s; test_runs.py::test_perimeter
+[pass] y15 caught: hot starts: ten times too short: 1 failed, 54 passed, 4 warnings in 199.47s (0:03:19); test_by_hand.py::test_a_wall_that_fits[pore]
+G59y_76d3c58 FAILED: 13 of 16 lines, 3 findings, 1401.6 s
