@@ -38,7 +38,7 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 * `ArrivalSampler` reads the temperature of a flip from an arrival map of the front bent round the obstacle. Compared with exact probabilities on the 29-tile cell, and move for move with M7's and M8's samplers.
 * Ten checks with their numbers and two whole tilings are stored in every run; a second program (gate G64) counts them again.
 * Two machines: 120 of 120 hot starts byte for byte equal, 30 of 30 drawn runs equal in every field.
-* Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.06 edge lengths.
+* Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.12 edge lengths (0.06 where 6.2 reads it).
 
 ## 3. Conclusions drawn from theory
 
