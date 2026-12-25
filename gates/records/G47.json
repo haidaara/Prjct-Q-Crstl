@@ -1,11 +1,11 @@
 {
  "gate": "G47",
  "title": "The front sampler of M8",
- "commit": "0c303c37b02689572998829e51a6f15195f66460",
- "passed": false,
- "lines_passed": 7,
+ "commit": "3e19ad6dcd5fce84420fa53cec0b9153ac6f2365",
+ "passed": true,
+ "lines_passed": 8,
  "lines_unjudged": 0,
- "status": "FAILED",
+ "status": "PASSED",
  "lines": [
   {
    "name": "A core is the gated core",
@@ -14,8 +14,8 @@
   },
   {
    "name": "B doors",
-   "passed": false,
-   "detail": "35 bad arguments, accepted: ['strip text']"
+   "passed": true,
+   "detail": "38 bad arguments, accepted: none"
   },
   {
    "name": "C fuzz",
@@ -25,7 +25,7 @@
   {
    "name": "D warnings and sanitizers",
    "passed": true,
-   "detail": "0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['24 passed in 16.44s']"
+   "detail": "0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.53s']"
   },
   {
    "name": "E six builds",
@@ -40,14 +40,14 @@
   {
    "name": "G killed store",
    "passed": true,
-   "detail": "20 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True"
+   "detail": "40 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True"
   },
   {
    "name": "H no compiler",
    "passed": true,
-   "detail": "24 skipped in 0.14s"
+   "detail": "25 skipped in 0.13s"
   }
  ],
  "findings": [],
- "seconds": 258.1
+ "seconds": 268.1
 }
