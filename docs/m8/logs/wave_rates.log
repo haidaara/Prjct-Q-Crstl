@@ -1,0 +1,8 @@
+K and D of the long waves, 9,349 tiles, waves (0, 1) (0, 2) (1, 0) (1, -1) (1, 1)
+  beta 0    K    0.760(0.011)   D 0.153(0.005) edge^2 per sweep; D by wave 0.175 0.158 0.134 0.145 0.150
+  beta 0.5  K    1.338(0.021)   D 0.262(0.006) edge^2 per sweep; D by wave 0.254 0.260 0.256 0.259 0.279
+  beta 1    K    2.586(0.035)   D 0.362(0.007) edge^2 per sweep; D by wave 0.346 0.385 0.384 0.327 0.370
+  beta 1.5  K    5.219(0.061)   D 0.438(0.007) edge^2 per sweep; D by wave 0.411 0.448 0.443 0.432 0.458
+  beta 2    K   10.982(0.220)   D 0.496(0.024) edge^2 per sweep; D by wave 0.517 0.484 0.509 0.498 0.475
+  beta 2.5  K   25.070(0.341)   D 0.536(0.003) edge^2 per sweep; D by wave 0.562 0.571 0.505 0.539 0.501
+  beta 3    K   55.672(0.954)   D 0.489(0.011) edge^2 per sweep; D by wave 0.613 0.471 0.453 0.499 0.410
