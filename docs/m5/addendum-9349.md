@@ -145,7 +145,8 @@ brackets: in one run out of two). Script `scripts/visible_difference.py`, log `l
 | six-cell against five-cell slope | 5% (4%) | 5% (5%), failed | 8% (7%), failed |
 | local slope against Fig. 22 | 26% (18%) | **78% (55%)** | **104% (73%)** |
 
-The first two rows use errors that the log gives to one or two digits. **The comparison with Fig. 22 at beta 3 and 3.5 could hardly fail:** the
+The first two rows use errors that the log gives to one or two digits. **The numbers of the third row are lower bounds:** they use the formal errors of
+the slopes, and the five-cell fits behind them are rejected by chi-square (178, 119 and 17 on 3), so the true errors are larger. **The comparison with Fig. 22 at beta 3 and 3.5 could hardly fail:** the
 published error bars are 0.30 and 0.40 on 1.10. The sentence of Section 2 that the width grows "at a rate that agrees with Fig. 22 of
 Tang and Jarić" is to be read as consistent with their figure at these two temperatures, not as a confirmation of its values. Only beta 2.5
 is a real comparison, to about a quarter.

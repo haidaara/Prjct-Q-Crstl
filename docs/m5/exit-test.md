@@ -499,12 +499,18 @@ commit a2236e4, and the addendum with 49979ba. **Looser** means that a result co
 
 | Line | First form | Present form | Looser? | Why |
 |---|---|---|---|---|
-| All 40 lines of the exit test | as committed | the same limits, seeds and run lengths | no | 38 of 40; the two failed lines stay failed |
+| All 40 lines of the exit test | as committed | the same limits and seeds; the same run lengths except for the 29-tile cell, next row | no | 38 of 40; the two failed lines stay failed |
+| Part 3 (29-tile cell), length of the runs behind its lines | a reading every 2 exp(2(beta - 2)) sweeps above beta = 2 (109 at beta = 4); warm-up of 100 such spacings; 400,000 readings a chain | a reading every 2 sweeps; warm-up 2,000 sweeps; 400,000 readings, 2,000,000 at beta = 5 and 6 | **yes, slightly**, at beta 2.25 to 4: error bars up to about a quarter wider, so a small bias is harder to see. Sharper at 5 and 6 | Changed in 8c27a9e, after the protocol. A chain at beta = 4 fell from 43.6 to 0.8 million sweeps. The reason is in the script: the energy forgets its past in about 1.3 sweeps at every temperature (measured in M4), so rare readings waste sweeps |
 | All 16 lines of the addendum | as committed | the same | no | 12 of 16; the four failed lines stay failed |
 | Pilot of the scan (no line) | 4,000 readings | 8,000, read again more closely where the time is short | no | 8c27a9e, committed a minute after the scan was started (Section 4, item 3) |
 | Two points without a plateau | failed | failed, with a second outcome from chains four times longer beside it | no | Section 3.6 |
 | Fig. 22 with the right zero-temperature width | not there | 13 of 13, in `zero_temperature.py` | no, added; it does not replace the failed line | Section 3.8; made after the result, and says so |
 | Windowed time in the error tool | no guard for short runs | an extension of the window that lowers the sum is refused | no line changed | Section 4, item 1: made while the scan ran, before any scan point was analysed |
 | Error tool | version of 11 December | revised 22 and 23 December (E1 to E11) | no: stricter flags, no verdict changed | Section 4, item 8. With scaled errors two failed lines of the addendum would pass; they stay failed |
+
+**Correction to Section 4.** It opens with "no target, tolerance, seed or run length" was changed, and its item 3 calls the settings those of the commit
+8c27a9e. That commit did change the run lengths of the 29-tile cell, as in the second row above, and neither place says so. The limits of part 3 are
+in units of the error bar and did not move; all its lines pass (largest z 2.19 for the energy, 1.32 for the specific heat). The first form of this
+section, earlier the same day, missed the change too; the audit thread found it.
 
 How large a difference the "equal" lines of the addendum could have seen: `addendum-9349.md`, Section 3.

@@ -113,3 +113,18 @@ Arrows on the edges, index colours, perpendicular space, diffraction (L2); the v
 sampler, histograms against exact weights, movie mode measured on haidar's computer (L3).
 Hover, wheel, drag and touch were exercised only in headless Chromium, not in Edge on haidar's
 computer.
+
+## Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks. Found by comparing `check-lab.cjs`, the page's paint check and `tests/lab` with their first versions.
+**Looser** means that a page could pass now that would have failed before. This record had not named the first two changes; they were made for
+L3, a day after it was written.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| Painted tile centres | every centre judged, except under a red line (1f78744) | also not judged: centres within 3 px of the tile's own outline (d2ee399), since e1d9917 within 2.5 px | **yes** | A thin tile seen small: its own outline can reach its centre. On the 4,406-tile patch in full view the centres left out went from 426 to 1,688 (first and present `logs/check_lab.log`; the two runs are not the same moves). Zoomed in 2.7 times none is left out there, but only the 1,229 centres in view are judged. On 1,364 tiles 17 are left out, on 199 tiles none |
+| Painted dots of flippable vertices | every dot judged | dots within 3 px of the dashed outline of the periodic cell not judged; the marks of L2 and L3 (vertices outside the window, trails) hidden | **yes** | The dashed outline, new in L2, and these marks are drawn over the dots (d2ee399) |
+| Reason given for a pick without a hexagon (engine test) | the sentence says how many tiles meet | the event holds the number of tiles, not 3, and no sentence | **yes**, for the wording only | Since L3 the page writes the sentence from the numbers; no test reads it there |
+| Exact mean of the 11-tile cell in the engine test | 2.30387 | 2.30386, the same tolerance 0.04 | no | References cross-check (section 6) |
+| Undo and Redo, painted pixels, two laptop window sizes | not there | added | no, stricter | Sections 5 and 7 |
+| All other lines | as first committed | the same | no | Only the way the page is asked for its state changed |

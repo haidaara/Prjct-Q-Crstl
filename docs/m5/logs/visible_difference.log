@@ -10,6 +10,7 @@ difference of this size fails the line in one run out of two; "80%": in four run
   [PASS] beta 2.5: six-cell slope equals the five-cell slope
         measured: +0.010, limit 0.040
         smallest visible difference: 80%: 0.042 (5%); half: 0.040 (4%)
+        Lower bounds: the errors are the formal ones of the fits, and the five-cell fit has chi-square 178 on 3, so the true error is larger.
 
   [PASS] beta 2.5: local slope from 3,571 to 9,349 tiles equals Fig. 22
         measured: -0.036 of 0.185
@@ -24,6 +25,7 @@ difference of this size fails the line in one run out of two; "80%": in four run
   [FAIL] beta 3.0: six-cell slope equals the five-cell slope
         measured: +0.061, limit 0.047
         smallest visible difference: 80%: 0.051 (5%); half: 0.047 (5%)
+        Lower bounds: the errors are the formal ones of the fits, and the five-cell fit has chi-square 119 on 3, so the true error is larger.
 
   [PASS] beta 3.0: local slope from 3,571 to 9,349 tiles equals Fig. 22
         measured: +0.049 of 0.601
@@ -38,6 +40,7 @@ difference of this size fails the line in one run out of two; "80%": in four run
   [FAIL] beta 3.5: six-cell slope equals the five-cell slope
         measured: +0.092, limit 0.065
         smallest visible difference: 80%: 0.075 (8%); half: 0.065 (7%)
+        Lower bounds: the errors are the formal ones of the fits, and the five-cell fit has chi-square 17 on 3, so the true error is larger.
 
   [PASS] beta 3.5: local slope from 3,571 to 9,349 tiles equals Fig. 22
         measured: +0.106 of 0.803

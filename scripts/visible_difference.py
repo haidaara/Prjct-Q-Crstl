@@ -194,7 +194,9 @@ def m5():
         ok, detail = verdict_m5m6(log, f"beta {beta}: six-cell slope")
         R.row(f"beta {beta}: six-cell slope equals the five-cell slope", ok, f"{detail}, limit {limit:.3f}",
               f"{limit:.3f} ({100 * limit / five[0]:.0f}%)",
-              f"{seen_normal(limit, sigma):.3f} ({100 * seen_normal(limit, sigma) / five[0]:.0f}%)")
+              f"{seen_normal(limit, sigma):.3f} ({100 * seen_normal(limit, sigma) / five[0]:.0f}%)",
+              f"Lower bounds: the errors are the formal ones of the fits, and the five-cell fit has chi-square "
+              f"{re.search(r'five cells [^;]*chi2 ([0-9.]+ on [0-9]+)', block)[1]}, so the true error is larger.")
         ok, detail = verdict_m5m6(log, f"beta {beta}: local slope")
         limit = float(detail.split(" of ")[1])
         published = v["Fig. 22"][0]

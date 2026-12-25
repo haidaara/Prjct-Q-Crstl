@@ -238,17 +238,19 @@ that choice small they are taken from places that are older than the first run o
 | Lines | Limit | Source |
 | --- | --- | --- |
 | 1.1, 1.2, 1.7, 2.1, 2.2, 2.4, 2.5, 3.1h to 3.4h | exact: 0 violations, 4 values, 0 outside, 2 violations, ratio at most 1 | the plan's words |
-| 1.4 to 1.6, 1.9 to 1.12, 2.3 | the tolerances of the unit tests | `tests/m2/test_measures.py`, committed (40c9e38) before the first log (d843c68) |
+| 1.4 to 1.6, 1.9 to 1.12, 2.3 | the tolerances of the unit tests | `tests/m2/test_measures.py`, committed (40c9e38) before the first log (d843c68). That test covers 76 and 521 tiles; 2.3 judges 76 tiles and more |
 | 1.3 | 0.01, as for the star frequencies | **chosen now**, by analogy; largest difference 0.0044 |
 | 3.1a to 3.4f | the limits of `test_scrambled_cell_is_worse_on_every_measure` | same commit; written there for the 521-tile cell, used here for four states |
 | 3.1g to 3.4g | 0.32 +- 0.03 | Henley's value, quoted in Section 3 |
 | 4.1 | the ten counts of the pilot's own listing | `docs/model-choice/logs/small_cells.json` |
-| 4.2, 4.3 | 24 tilings; each level against the one below | the statements of Section 2 |
+| 4.2, 4.3 | 24 tilings; each level against the one below | **chosen now**: the statements of Section 2, which were themselves read off the first run. These two lines show that the result repeats, not that it was predicted |
 | 5.1, 5.2, 5.4 | 0.740 +- 0.032 | Tang and Jaric, Table I |
 | 5.3 | three errors | **chosen now**, the level used in M7 and M9 |
 
 **Not judged.** W2 of a generated cell against the value of its strained windows (table of Section 2): no limit was ever set and
 none is made up here. With 0.01, the limit of 1.6, the cells of 11, 29 and 76 tiles would miss (by 0.108, 0.020 and 0.013).
+The peak heights of the cells of 11 and 29 tiles against the window transform: line 2.3 leaves them out. With the limit of 76 tiles, 0.03, the
+11-tile cell would miss (0.627 against 0.574, by 0.053) and the 29-tile cell would pass (by 0.012).
 The hand example (Section 5) and the shift rule (Section 6) are unit tests.
 
 ### Every line that differs from its first form

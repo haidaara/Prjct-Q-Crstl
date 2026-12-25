@@ -144,4 +144,5 @@ the page, but `replay_run` refuses it for the same reason when it holds panel ke
 | Tile centres in their colour | centres within 3 px of the tile's own outline not judged | centres within 2.5 px not judged | no, stricter | More tiles are judged, at 1366x768 too |
 | Arrows | a point on the chevron's axis | a point on each chevron's arm | no | The axis of an open chevron is not painted |
 | Histogram | bars at their counts | bars at their counts, and every exact tick white at its height | no, stricter | |
+| Python replay of a saved run | every field equal digit by digit | whole numbers, tiles and text exact; other numbers within 1e-9 (8b69d21, 23 December) | **yes** | The last digit of the cosines differs between Linux and Windows |
 | Smoothness on haidar's computer | asked by the plan | open | not judged | see 2 |
