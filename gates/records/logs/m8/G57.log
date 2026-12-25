@@ -730,7 +730,8 @@ A. logs of docs/m8/logs: 145,195 characters, 49,899 numbers in JSON files
    M8-result-su         0.003  verbatim in a log
    M8-result-su           3.1  verbatim in a log
    M8-result-su           3.1  verbatim in a log
-[pass] A every number of the record in a log: 731 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 726, without thousands separators 731; found in no log: none; beside: only a part of a longer number none
+[FAIL] A as first written: every number of the record stands in a log, digit for digit: 726 of 731 numbers in exit-test.md, Section 3 on, M8-result-summary.md; not found: 3,320, 3,320, 3,320, 13,888, 3,320
+[pass] A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph: 731 of 731; found in no log: none; beside: only a part of a longer number none
 B. 'per 1,000 tiles': 7 times
      note: Densities are mismatches per 1,000 tiles, errors in brackets (the first version of this section counted by area; converted with 1.231 tiles per unit area).
      protocol: * Density: mismatches per 1,000 tiles.
@@ -759,4 +760,4 @@ C. rows of the note marked as read in part:
 [pass] D every file named by docs/m8 is in the tree: 39 names; missing: none
 [pass] E nothing was weakened: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC), baac84c (17:23) and fa0ac03 (17:29; docs and programs no gate runs); logs/m8/G57_changes.log read whole
 [UNJUDGED] F amendments of the protocol: read by the gates thread from G57_F.md; 
-G57 INCOMPLETE: 7 pass, 0 fail, 1 unjudged of 8 lines, 0 findings, 4.7 s
+G57 FAILED: 7 pass, 1 fail, 1 unjudged of 9 lines, 0 findings, 4.3 s

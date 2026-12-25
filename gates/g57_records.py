@@ -7,7 +7,8 @@ A  Every number of the record (rule of G40: a decimal, or three digits and more,
    A number found by neither is printed with its sentence and fails the line; there is no list of exceptions.
    Changed after a trial by the M8 thread on its draft (ba8f6cf), on the word of the gates thread, 25 December, 14:52 UTC: numbers are compared without
    thousands separators on both sides, as a general rule. With the first rule 372 of 377 numbers were found there ("3,320" four times against "3320" in
-   the logs, "13,888" once). The log prints both counts. A number of an earlier milestone may also stand in another committed log (.log, .json, .csv under a
+   the logs, "13,888" once). Since 17:52 UTC both forms are lines of the
+   record, the first as failed as first written (gates thread, 17:48). A number of an earlier milestone may also stand in another committed log (.log, .json, .csv under a
    folder logs) if the paragraph of the number names that file; the file is printed. Beside, not judged: numbers found only as a part of a longer number.
 B  (M8) / E (M9)  One unit of density through note, protocol and record: every "per 1,000 ..." is printed; one wording passes. For M9 also the words
    "unpaired" and "forced" with the sentence that defines them.
@@ -75,12 +76,12 @@ def numbers(g, m, parts):
     plain = SEPARATOR.sub("", logs)
     written = {float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", plain)}
     print(f"A. logs of docs/{m}/logs: {len(logs):,} characters, {len(values):,} numbers in JSON files")
-    count, first, missing, inside = 0, 0, [], []
+    count, first, missing, inside = 0, [], [], []                 # first: the numbers that the first rule does not find
     for name, text in parts:
         for tok, context in tokens(text):
             count += 1
             bare = SEPARATOR.sub("", tok)
-            first += bool(traced(tok, logs, values))
+            first += [] if traced(tok, logs, values) else [tok]
             how = traced(bare, plain, values) or elsewhere(bare, text, context)
             if how == "verbatim in a log" and not re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", plain):
                 decimals = len(bare.split(".")[1]) if "." in bare else 0
@@ -89,8 +90,10 @@ def numbers(g, m, parts):
                 inside += [tok] if how.startswith("ONLY") else []
             print(f"   {name[:12]}  {tok:>12s}  {how or 'NOT FOUND: ' + context}" + (f": {context}" if how and how.startswith("ONLY") else ""))
             missing += [] if how else [tok]
-    g.line("A every number of the record in a log", bool(parts) and not missing, f"{count} numbers in {', '.join(n for n, _ in parts)}; found by the first rule {first}, without thousands separators "
-           f"{count - len(missing)}; found in no log: {', '.join(missing) or 'none'}; beside: only a part of a longer number {', '.join(inside) or 'none'}")
+    g.line("A as first written: every number of the record stands in a log, digit for digit", bool(parts) and not first,
+           f"{count - len(first)} of {count} numbers in {', '.join(n for n, _ in parts)}; not found: {', '.join(first) or 'none'}")
+    g.line("A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph", bool(parts) and not missing,
+           f"{count - len(missing)} of {count}; found in no log: {', '.join(missing) or 'none'}; beside: only a part of a longer number {', '.join(inside) or 'none'}")
 
 
 def units(g, m, parts, name):
