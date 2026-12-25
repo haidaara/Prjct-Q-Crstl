@@ -1,11 +1,11 @@
 {
  "gate": "G52",
  "title": "The matched control: same history, same place",
- "commit": "7178f3d46e11cd67469f6b8c09e2c5d7a3ddcc88",
+ "commit": "26283562990f224270bc9e0df0b88e6ca5e49f12",
  "passed": false,
- "lines_passed": 1,
- "lines_unjudged": 1,
- "status": "INCOMPLETE",
+ "lines_passed": 24,
+ "lines_unjudged": 0,
+ "status": "FAILED",
  "lines": [
   {
    "name": "A the same history",
@@ -13,12 +13,171 @@
    "detail": "10,000 pairs, 5,777 of them inside the ramp; largest difference front - control 8.5e-14, from the formula 8.5e-14"
   },
   {
-   "name": "B the same place",
+   "name": "B the controls made again equal the store",
+   "passed": true,
+   "detail": "640 runs, 0 fields differ"
+  },
+  {
+   "name": "B v0.003_w10_c6 near",
    "passed": false,
-   "unjudged": "waits for the store of M8",
-   "detail": ""
+   "detail": "same place / whole 0.8466(0.0243); density 3.51 and 4.14 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.003_w10_c6 mid",
+   "passed": false,
+   "detail": "same place / whole 1.1708(0.0299); density 4.43 and 3.78 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.01_w10_c6 near",
+   "passed": false,
+   "detail": "same place / whole 0.8446(0.0225); density 6.63 and 7.85 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.01_w10_c6 mid",
+   "passed": false,
+   "detail": "same place / whole 1.1097(0.0265); density 7.74 and 6.97 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.03_w10_c6 near",
+   "passed": false,
+   "detail": "same place / whole 0.8844(0.0208); density 9.88 and 11.17 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.03_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0797(0.0240); density 9.90 and 9.17 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.1_w10_c6 near",
+   "passed": true,
+   "detail": "same place / whole 0.9839(0.0157); density 23.54 and 23.93 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.1_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0199(0.0161); density 15.30 and 15.00 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.3_w10_c6 near",
+   "passed": true,
+   "detail": "same place / whole 1.0051(0.0081); density 47.30 and 47.06 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.3_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0103(0.0090); density 29.97 and 29.66 per 1,000 tiles"
+  },
+  {
+   "name": "B v1_w10_c6 near",
+   "passed": true,
+   "detail": "same place / whole 1.0058(0.0044); density 96.97 and 96.41 per 1,000 tiles"
+  },
+  {
+   "name": "B v1_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 0.9989(0.0060); density 62.14 and 62.21 per 1,000 tiles"
+  },
+  {
+   "name": "B v3_w10_c6 near",
+   "passed": true,
+   "detail": "same place / whole 1.0031(0.0030); density 166.73 and 166.23 per 1,000 tiles"
+  },
+  {
+   "name": "B v3_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0030(0.0040); density 117.19 and 116.83 per 1,000 tiles"
+  },
+  {
+   "name": "B v10_w10_c6 near",
+   "passed": true,
+   "detail": "same place / whole 1.0027(0.0022); density 258.57 and 257.88 per 1,000 tiles"
+  },
+  {
+   "name": "B v10_w10_c6 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0012(0.0029); density 202.73 and 202.49 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.003_w10_c4 near",
+   "passed": false,
+   "detail": "same place / whole 0.8714(0.0156); density 4.24 and 4.87 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.003_w10_c4 mid",
+   "passed": false,
+   "detail": "same place / whole 1.0699(0.0109); density 3.69 and 3.45 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.01_w10_c4 near",
+   "passed": false,
+   "detail": "same place / whole 0.8988(0.0170); density 7.63 and 8.49 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.01_w10_c4 mid",
+   "passed": false,
+   "detail": "same place / whole 1.1405(0.0144); density 7.59 and 6.65 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.03_w10_c4 near",
+   "passed": false,
+   "detail": "same place / whole 0.9101(0.0154); density 11.63 and 12.78 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.03_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0663(0.0179); density 10.38 and 9.74 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.1_w10_c4 near",
+   "passed": true,
+   "detail": "same place / whole 0.9970(0.0115); density 25.60 and 25.67 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.1_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0332(0.0159); density 16.31 and 15.79 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.3_w10_c4 near",
+   "passed": true,
+   "detail": "same place / whole 1.0071(0.0086); density 50.59 and 50.23 per 1,000 tiles"
+  },
+  {
+   "name": "B v0.3_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0020(0.0079); density 31.21 and 31.15 per 1,000 tiles"
+  },
+  {
+   "name": "B v1_w10_c4 near",
+   "passed": true,
+   "detail": "same place / whole 1.0144(0.0052); density 100.48 and 99.05 per 1,000 tiles"
+  },
+  {
+   "name": "B v1_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 0.9929(0.0060); density 63.10 and 63.54 per 1,000 tiles"
+  },
+  {
+   "name": "B v3_w10_c4 near",
+   "passed": true,
+   "detail": "same place / whole 0.9988(0.0035); density 170.50 and 170.70 per 1,000 tiles"
+  },
+  {
+   "name": "B v3_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 1.0060(0.0041); density 119.52 and 118.81 per 1,000 tiles"
+  },
+  {
+   "name": "B v10_w10_c4 near",
+   "passed": true,
+   "detail": "same place / whole 1.0016(0.0021); density 261.40 and 260.98 per 1,000 tiles"
+  },
+  {
+   "name": "B v10_w10_c4 mid",
+   "passed": true,
+   "detail": "same place / whole 0.9958(0.0021); density 202.58 and 203.43 per 1,000 tiles"
   }
  ],
  "findings": [],
- "seconds": 0.0
+ "seconds": 0.4
 }
