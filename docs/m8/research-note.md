@@ -270,24 +270,26 @@ difference of the perpendicular-space height h of the tiling between them, taken
 ribbon's own direction, in units of sqrt 5 / 2 and up to 1. In words: a mismatch is one step of
 the phason field along its ribbon, up or down. An ideal stretch has steps that cancel to within 1.
 
-**What follows for a tiling in equilibrium.** If the long waves of h have the elastic free
-energy (K / 2) [(grad h_1)^2 + (grad h_2)^2] (Tang and Jaric Eq. 2.26), the mean square of the difference
-of one component over a distance r is (1 / K) (2 / A) times the sum over q of (1 - cos q.r) / q^2, about
-ln(r) / (pi K). Then
+**An expectation that did not hold on our cells.** If the long waves of h have the elastic free energy
+(K / 2) [(grad h_1)^2 + (grad h_2)^2] (Tang and Jaric Eq. 2.26), the mean square of the difference of one
+component over a distance r grows as ln(r) / (pi K). The end term m / (2 sqrt 5) + (s_in - s_out) / 2 stays
+bounded, so <net^2> should approach a slope of 4 / (5 pi K) against ln r for very long pieces. I first
+wrote that counting mismatches in this way measures K. It does not on these cells:
 
-    <net^2> = (4 / (5 pi K)) ln r + constant,
+* gate G54 C (another hand, own program): K = 0.675(4) and 0.686(6) at beta 0 on 3,571 and 9,349 tiles, against
+  0.766(8) from waves and width, 10 to 12% too low; <net^2> is not a straight line in ln r, with dips every four
+  to five edge lengths far outside the errors;
+* my own check (`scripts/m8/charge_stiffness.py`, log `docs/m8/logs/charge_stiffness.log`): 0.764(28) at beta 0,
+  which only looked right because its error is large, and 4.9(1) at beta 2, half of the known 10.4 to 11.3.
 
-with no other number. Counting mismatches with their sides along single ribbons measures the
-stiffness. Two more readings. The mismatches of a ribbon screen each other: their net
-side grows with the logarithm of the length, where independent signs would give the length itself.
-And pairs that lie a distance r apart occur with a density 2 / (5 pi K r^2) per unit of length along the
-ribbon (second derivative of the formula above, for pairs that do not overlap). The check is
-`scripts/m8/charge_stiffness.py`; numbers in the exit test, Section 3.
+The end term is not small beside a logarithm, and it is not independent of the height difference. What
+stands is the exact statement and its bound. What can be said of screening is only the bound itself: the net
+side of a piece follows the height difference of its ends within 1, however many mismatches it holds.
 
 The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of all ribbons of a
-199-tile cell at three temperatures. It is a corollary of the balance law, not a new law. What I did
-not find in the sources read is the use for pieces, the bound by the drift in the plane, and the link
-to the stiffness. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
+199-tile cell at three temperatures, and by gate G54 A on every piece in all 13,888 listed states of small
+cells (6,582,912 pieces; the bound 1 is reached). It is a corollary of the balance law, not a new law. What I did
+not find in the sources read is the use for pieces and the bound by the drift in the plane. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
 elasticity looked at through a reader) gave nothing on it either; that is no proof of absence, and the
 References thread is asked to check; the credit given in the M7 note and in pull request 21 (Tang and Jaric for the pairing of
 shapes along a row) holds here too.
