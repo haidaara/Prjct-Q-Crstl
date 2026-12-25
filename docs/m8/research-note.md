@@ -143,7 +143,8 @@ and the drift they hold are frozen in. The cold temperature then matters as much
 ## 5. What the pilot runs showed
 
 Pilot runs have seeds `m8/pilot/...`; they are not results. Cell of 9,349 tiles, H = 137.5,
-W = 55.2 edge lengths. Densities are mismatches per 1,000 square edge lengths, errors in
+W = 55.2 edge lengths. Densities in this section are mismatches per 1,000 square edge lengths (the exit test counts
+per 1,000 tiles: divide by 1.231, the number of tiles per unit area); errors in
 brackets.
 
 *Instant front (w = 0), no seed, 8 runs per speed.* At equal time since it passed, the density
@@ -205,8 +206,20 @@ traps hold. It narrows only for the slowest front with the warmer cold side (0.0
 ## 6. An exact statement: which mismatches a front has to leave
 
 A ribbon is a row of tiles that share edges of one direction e_a. M7 gives each mismatch on it a
-side, +1 or -1, and a balance law for the whole ribbon (`docs/m7`; `docs/theory/ribbon-charge.md`,
-Theorems 2 and 4). The proof adds up one tile at a time, so it also holds for any piece of a ribbon.
+side, +1 or -1, and a balance law for the whole ribbon (`docs/m7/research-note.md`, Section 3). The proof
+adds up one tile at a time, so it also holds for any piece of a ribbon. The two facts about single
+tiles that it uses:
+
+* *One single-arrow rung.* A tile (a, b) has two rungs of family a, one a step e_b above the other, so
+  their lower ends have indices i and i + 1. A tile of the four-level model has its lowest corner at
+  index 1 or 2, so i is 1 or 2. A rung carries the single arrow when its lower end has index 2. Exactly
+  one of the two does.
+* *The lean belongs to the shape.* Let q be the sign of that arrow if its rung is the front one for a walker
+  along the ribbon, and minus it if it is the back one. Raising the tile by one index changes which rung is
+  the single one, and with it the angle at the obtuse corner that the arrow points to: both signs turn over, and
+  q stays. So q depends only on the pair (a, b): with g = +1 if +e_b leads forwards and -1 if backwards,
+  and b - a = 1, 2, 3, 4 (mod 5), q = -g, +g, +g, -g (M7, Lemma; found again by `src/measures/ribbons.py` for
+  every tile it meets, which stops if it is ever wrong).
 
 **Statement.** Cut a ribbon of family a at two rungs. Let net be the sum of the sides of the
 mismatches strictly between them. Let s_in and s_out be the arrow signs that the first and the last
@@ -216,11 +229,10 @@ of the tiling and d_perp in the conjugate plane. Then, in every state,
 
     2 net + s_out - s_in = -(2 / sqrt 5) (d_par . e_a - d_perp . e_a^perp).
 
-*Proof.* Every tile (a, b) has exactly one single-arrow rung among its two rungs of family a (Lemma 1
-there). Its signed contribution q depends only on the shape and the handedness g of the tile
-(Lemma 2 there). Adding q along the piece counts every inner single-arrow rung twice when it is
-mismatched, with its side, and zero times when it is matched. Each cut rung is counted once. This is
-the left side. On the right, a tile moves the cut by g e_b. For b - a = 1, 2, 3, 4 the difference
+*Proof.* Every tile (a, b) has exactly one single-arrow rung among its two rungs of family a (first
+fact). Its signed contribution q depends only on the pair (a, b) and on g (second fact). Adding q
+along the piece counts every inner single-arrow rung twice when it is mismatched, with its side, and
+zero times when it is matched. Each cut rung is counted once. This is the left side. On the right, a tile moves the cut by g e_b. For b - a = 1, 2, 3, 4 the difference
 e_b . e_a - e_b^perp . e_a^perp is +, -, -, + (sqrt 5) / 2, and -(2 / sqrt 5) g times it is q. The sum
 over the tiles is the right side. QED.
 
@@ -277,7 +289,7 @@ The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of
 not find in the sources read is the use for pieces, the bound by the drift in the plane, and the link
 to the stiffness. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
 elasticity looked at through a reader) gave nothing on it either; that is no proof of absence, and the
-References thread is asked to check; the credit list in `docs/theory/ribbon-charge.md` (Tang and Jaric for the pairing of
+References thread is asked to check; the credit given in the M7 note and in pull request 21 (Tang and Jaric for the pairing of
 shapes along a row) holds here too.
 
 ## 7. What M8 measures because of this
