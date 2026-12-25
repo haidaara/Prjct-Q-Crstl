@@ -5,7 +5,7 @@ What a run stores: ``classes`` {M, Z, F: [pieces, mismatches a flip can change, 
 at zero temperature), ``points`` (mismatches near the obstacle, away from the seed line and along the front, from its centre), ``cold`` (classes and net number
 gone alone through doors at 0 .. 5,000 sweeps at zero temperature), ``walk`` (walk model: gone through doors, in pairs, at 0.3 .. 10,000).
 Every mean is over runs; every error a jackknife over hot starts (all runs of one hot start left out together, in all conditions that share it); conditions
-with hot starts of their own (fitting walls): errors added in squares. Two errors were traced on the dry store (25 December, 16:25 UTC): in 2.5 M9's program
+with hot starts of their own (fitting walls): errors added in squares. Two errors were traced on the dry store (25 December, 16:21 UTC): in 2.5 M9's program
 leaves out the k-th hot starts of both conditions together although they are different starts, and in 4.2 it adds squares although the speeds share their starts. With M9's
 two recipes this program gives its errors to all digits; both are printed, and the verdict of the line with both.
 
