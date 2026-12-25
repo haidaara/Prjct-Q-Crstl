@@ -245,7 +245,8 @@ sides and at 0.3 with cold side 6 (z +3.6; with cold side 4 z +2.2), and it is a
 
 The rank correlation of front / uniform (near) with Pe is -0.72 over the 12 conditions; the line asks for -0.8 or less. The two conditions with the wide
 ramp break the order: 0.83(0.09) at v = 0.01 and 0.97(0.04) at v = 0.1, while other widths at the same Pe give 1.37(0.06) and 1.34(0.02), and
-1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, and its test are in Section 5.
+1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, is that the cell is too short for the wide ramp. New runs with
+lines fixed beforehand agree with it (Section 5).
 
 Reported: at speeds up to 0.1 a third to a half of the mismatches behind the front have no partner on their piece of ribbon behind the line (0.50 at v = 0.003, 0.36 at
 0.1, cold side 6; after uniform cooling 0.27 and 0.32). Front and control are counted alike: the region from the strip to 36 edge lengths, every ribbon cut
@@ -300,7 +301,7 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 
 1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. The Independent review has measured what
    that does (Section 3.2): it hides a part of the excess. Gate G52 B measures the same by another hand.
-2. Criterion 3.1 (Section 5).
+2. Whether Pe alone fixes the size of the excess, and not only its order (Section 5).
 3. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
 4. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
    errors) and fails for v = 0.3 and slower, where the runs keep far more drift. Why is open (research note, Section 5).
@@ -372,3 +373,32 @@ in the head of the program:
 * **F2** conditions of equal Pe and different width agree within three standard errors (five comparisons).
 
 The program was checked before its runs: four production runs, begun again with it, give the same readings digit for digit.
+
+**Result** (25 December 2026, 15:29 UTC; 960 runs, energy recounted and strip in place in all; log `docs/m8/logs/followup_pe.log`, numbers
+`followup_pe.json`; program unchanged since its commit `0337fc1`). **Both lines pass. Criterion 3.1 stays failed.**
+
+| Pe | v | w | front / uniform | control at the same place |
+|---|---|---|---|---|
+| 0.0021 | 0.01 | 3 | 2.49(0.12) | 2.63(0.16) |
+| 0.0021 | 0.003 | 10 | 2.51(0.24) | 2.10(0.24) |
+| 0.0069 | 0.01 | 10 | 1.49(0.09) | 1.57(0.11) |
+| 0.0208 | 0.03 | 10 | 1.51(0.09) | 1.58(0.09) |
+| 0.0208 | 0.01 | 30 | 1.60(0.14) | 1.35(0.14) |
+| 0.0208 | 0.1 | 3 | 1.39(0.03) | 1.36(0.03) |
+| 0.0694 | 0.1 | 10 | 1.21(0.04) | 1.20(0.05) |
+| 0.2083 | 0.3 | 10 | 1.07(0.03) | 1.05(0.03) |
+| 0.2083 | 0.1 | 30 | 1.08(0.05) | 1.13(0.05) |
+| 0.6944 | 1 | 10 | 1.03(0.01) | 1.02(0.01) |
+| 2.0833 | 3 | 10 | 1.03(0.01) | 1.01(0.01) |
+| 6.9444 | 10 | 10 | 1.01(0.01) | 1.01(0.01) |
+
+* **F1 passes:** rank correlation -0.97 over the 12 conditions (limit -0.8); also -0.97 with the control at the same place.
+* **F2 passes:** the largest difference at equal Pe has z = 1.5. How strong that is: differences below 0.80, 0.50, 0.28, 0.42 and 0.17 (in the order of the log)
+  would not have been seen.
+* With the control at the same place (reported, no line) and errors paired over the hot starts, two of the five pairs differ by z = -2.6 and +2.3
+  (`after_the_fact.log`, part 4). So the runs show that Pe **orders** the excess as long as a hot part is left. That Pe alone fixes its size
+  is shown only within the limits above, and these two pairs leave a doubt.
+* The window is early: at v = 0.01 the front has not reached a steady state there (Section 3.6; remark of the References thread). The lines
+  speak about that part of the way.
+* The control at the same place does not always raise the ratio in this window (y from 20 to 38): at v = 0.003 it lowers it, 2.10(0.24) against 2.51(0.24).
+  The larger ratios of Section 3.2 are for y from 20 to 68.

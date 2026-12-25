@@ -42,7 +42,10 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
   the direct test of suppression is the excess above. With the cold side at beta 4 slow
   fronts end worse: 1.26(0.13) against 0.73(0.05) at v = 0.003.
 * **The coldest cold side is not the best.** At v = 0.01 the front leaves 27.4(1.7) mismatches in the cell at beta 3 and 59.9(4.1) at beta 6.
-* Not confirmed: that Pe = v w / (2 D beta_c) alone orders the excess (3.1), and the pilot's smoother waves along the front line.
+* **One number orders the excess**, Pe = v w / (2 D beta_c), as long as a hot part is left ahead of the front. The criterion for this, 3.1, failed: the cell was too
+  short for the widest ramp. A follow-up with new hot starts, read only while hot tiling is left and with lines fixed before its runs, passes: rank correlation -0.97 (limit
+  -0.8), equal Pe gives equal ratios within the errors (largest z 1.5 of five). That Pe alone fixes the size is not shown (record, Section 5).
+* Not confirmed: the pilot's smoother waves along the front line.
 
 ## 2. Computation
 
@@ -87,3 +90,5 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 2. Is the reading "the excess is fed from the hot side" supported by the count of single mismatches, or is there another cause?
 3. Section 6 of the note: is the statement new in this form? Please try to break the proof.
 4. Is the reason given for the failure of 3.1 sound, and is the follow-up a fair test of it?
+
+Both reviews answered questions 1 to 3 and the first half of 4 on 25 December (record, Section 4, items 6 and 7).

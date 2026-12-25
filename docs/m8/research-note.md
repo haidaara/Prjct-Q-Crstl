@@ -339,8 +339,9 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
   they walk in later or were left when the place cooled. Front and control are cut at the same line.
 * The best cold side for a front of v = 0.01 is at beta 3 to 3.5, not the coldest: there the traps open while the front passes.
 * The waves along the front line are not smoother than after uniform cooling.
-* That Pe alone orders the excess was **not** confirmed: the criterion failed (rank correlation -0.72, limit -0.8). The cell was too
-  short for the widest ramp. A follow-up with lines fixed before its runs is in Section 5 of the record.
+* That Pe orders the excess: the criterion for it failed (rank correlation -0.72, limit -0.8), because the cell was too short for the widest
+  ramp. New runs that are read only while a hot part is left, with lines fixed beforehand, confirm the order (-0.97); that Pe
+  alone fixes the size of the excess is not shown (Section 5 of the record).
 
 ## 8. Sources and how they were read
 

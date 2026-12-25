@@ -58,7 +58,8 @@ are the same thing, counted along a ribbon. The runs obey it in every piece of e
   but nobody would have known if it had not been. There is a test now.
 * **One of my own predictions failed its test.** A single number (how far mismatches walk while the band passes) was to order all
   conditions. It did not, for the widest band. The likely cause is that my cell was too short for that band. The failed line stays
-  in the record; new runs test the cause.
+  in the record. New runs, read only while there is still a hot part, did follow the order. A failed test that is taken seriously
+  can teach more than a passed one: here it showed where the cell ends.
 * **"Nothing was found" needs a number.** "The front is not better" is worth only as much as the smallest advantage the runs
   could have seen. That number stands beside the claim.
 

@@ -7,8 +7,10 @@ nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_th
 2. How much of the excess just behind the front is made of mismatches without a partner on their piece of ribbon.
 3. The finished cell, front against uniform cooling, at every cold side of part 5 (the exit test prints them without a
    comparison).
+4. Line F2 of the follow-up again with errors paired over the shared hot starts (F2 adds the two errors as if independent).
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -19,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.m8 import common as C  # noqa: E402
 from scripts.m8 import exit_test as X  # noqa: E402
+from scripts.m8 import followup_pe as PE  # noqa: E402
 from scripts.m8 import parts as P  # noqa: E402
 
 WINDOWS = {"as in the test, Y from 30": (30, 69), "hot part still there for every width, Y 30 to 38": (30, 38), "Y 38 to 53": (38, 53), "Y 53 to 68": (53, 69)}
@@ -67,6 +70,20 @@ def main():
             r, e = X.ratio(f, u)
             out[f"finished/{v:g}/{cold:g}"] = {"front": X.mean_err(f), "uniform": X.mean_err(u), "ratio": [r, e], "z": X.z_paired(f, u)}
             say(f"   v {v:<5g} cold {cold:<4g} front {X.pm(f, 1)}, uniform {X.pm(u, 1)}, ratio {r:.2f}({e:.2f}), z {X.z_paired(f, u):+.1f}")
+    if (C.LOGS / "followup_pe.json").exists():
+        run = json.loads((C.LOGS / "followup_pe.json").read_text())
+        say("\n4. follow-up runs (docs/m8/logs/followup_pe.log), conditions of equal Pe: difference of the ratios front / uniform, error")
+        say("   paired over the hot starts (jackknife); in brackets the one that line F2 used")
+        for control, word in (("uniform", "whole free part"), ("uniform_same_place", "control at the same place")):
+            for a, b in PE.EQUAL:
+                x, y = (run[f"{v:g}/{w:g}"] for v, w in (a, b))
+                f1, u1, f2, u2 = (np.array(q) for q in (x["front"], x[control], y["front"], y[control]))
+                n = len(f1)
+                left = (f1.sum() - f1) / (u1.sum() - u1) - (f2.sum() - f2) / (u2.sum() - u2)
+                d, e = f1.mean() / u1.mean() - f2.mean() / u2.mean(), math.sqrt((n - 1) / n * ((left - left.mean()) ** 2).sum())
+                old = math.hypot(X.ratio(f1, u1)[1], X.ratio(f2, u2)[1])
+                out[f"equal_pe/{control}/{a[0]:g}/{a[1]:g}/{b[0]:g}/{b[1]:g}"] = {"difference": [float(d), e], "error_F2": old}
+                say(f"   {word}: v {a[0]:g} w {a[1]:g} minus v {b[0]:g} w {b[1]:g}: {d:+.2f}({e:.2f}) [{old:.2f}], z {d / e:+.1f}")
     (C.LOGS / "after_the_fact.log").write_text("\n".join(lines) + "\n")
     (C.LOGS / "after_the_fact.json").write_text(json.dumps(out, indent=0))
 
