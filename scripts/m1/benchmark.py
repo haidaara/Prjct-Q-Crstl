@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """M1 exit test, item 5: time per real flip proposal in the new core.
 
-Headline: geometry against geometry, both measured here, in this script, on this machine.
+Headline: geometry against geometry.
 
-* Old side: ``FlipEngine.apply_flip`` on a cluster it offers, with a stub in place of the
-  energy model. It includes the lift bookkeeping and the global rebuild of the adjacency
-  graph that the old engine performs after every flip. No energy is computed.
+* Old side: 135.1 ms per ``FlipEngine.apply_flip`` with a stub in place of the energy model
+  (lift bookkeeping and the global rebuild of the adjacency graph, no energy). Measured by
+  this script on 10 December 2026 (docs/m1/logs/benchmark.log, where both sides ran on one
+  machine). The old engine was removed on 25 December 2026, so this is now a recorded number
+  and the ratio printed here compares two machines.
 * New side: ``TilingState.flip`` on a vertex that can flip: the decision (three-fold, closed,
   pins, index rule) and the local update of the face, vertex and edge tables.
 
@@ -25,35 +27,10 @@ sys.path.insert(0, str(ROOT))
 from src.lattice.approximant import make_approximant  # noqa: E402
 from src.lattice.json_io import from_legacy  # noqa: E402
 from src.lattice.state import FlipStatus  # noqa: E402
-from src.simulation.flip_engine import FlipEngine  # noqa: E402
 
 SOURCE = ROOT / "data/sample_example/processed/penrose_tiling_energy_initialized.json"
 OLD_SECONDS = (0.54, 0.64)
-
-
-class NoEnergy:
-    def compute_local_energy(self, tile_id, tiling_data):
-        return 0.0
-
-
-def bench_old(flips=60):
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    engine = FlipEngine(None, NoEnergy())
-    rng = random.Random(1)
-    clusters = engine.find_flippable_hexagons(data)
-    times = []
-    for _ in range(flips):
-        cluster = clusters[rng.randrange(len(clusters))]
-        start = time.perf_counter()
-        ok = engine.apply_flip(list(cluster), data)
-        times.append(time.perf_counter() - start)
-        assert ok
-        clusters = engine.find_flippable_hexagons(data)      # not timed
-    times.sort()
-    median = times[len(times) // 2]
-    print(f"old engine, geometry only (apply_flip, stub energy), {flips} flips: median {median * 1e3:.1f} ms, "
-          f"fastest {times[0] * 1e3:.1f} ms")
-    return median
+OLD_FLIP = 0.1351                # seconds, geometry only, docs/m1/logs/benchmark.log
 
 
 def bench(state, label, rounds=5, proposals=100000):
@@ -84,13 +61,12 @@ def bench(state, label, rounds=5, proposals=100000):
 
 
 def main():
-    old = bench_old()
     reference = bench(from_legacy(json.loads(SOURCE.read_text(encoding='utf-8'))), "new core, reference, 4,406 tiles")
     cells = [bench(make_approximant(3, 2), "new core, periodic cell, 76 tiles"),
              bench(make_approximant(21, 13), "new core, periodic cell, 3,571 tiles")]
-    ratio = old / reference
+    ratio = OLD_FLIP / reference
     print(f"HEADLINE, geometry against geometry on the same 4,406-tile tiling: {ratio:,.0f} times faster "
-          f"({old * 1e3:.1f} ms against {reference * 1e6:.1f} us)")
+          f"({OLD_FLIP * 1e3:.1f} ms recorded on 10 December 2026, against {reference * 1e6:.1f} us now)")
     slowest = max([reference] + cells)
     print(f"Second line, against the old run with its energy (0.54 to 0.64 s per proposal, 9 December): "
           f"{OLD_SECONDS[0] / slowest:,.0f} to {OLD_SECONDS[1] / min([reference] + cells):,.0f} times")

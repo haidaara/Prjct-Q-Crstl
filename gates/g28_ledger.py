@@ -15,6 +15,9 @@ and got 1 of 3): two rows had fallen behind the error tool revision of 22 Decemb
 of a mean" now quotes the line with the corrected variance, sqrt(2 tau (Gamma(0) + C/n) / n); the
 "plateau rule" row looks for the signature of mean_with_error up to its first default, since the
 function gained the argument slow_time. No value in the code is touched; the first G46 result is kept.
+
+Amendment, 25 December 2026: the February engine was removed from main. Two rows named its files: the
+tolerance of json_io now names its own reason, and the February energy is read from the M0 record.
 """
 import json
 import math
@@ -248,13 +251,13 @@ ROWS = [
         ("src/lattice/checks.py", "VERTEX_TYPES = {", "frequencies of the eight vertex stars", "tau^-2, tau^-3, tau^-4, tau^-5, tau^-5/sqrt 5, tau^-6, tau^-7, tau^-7/sqrt 5", f"Steurer and Deloudi Fig. 1.7; {DB} Fig. 7", star_table),
         ("src/measures/stars.py", "PENROSE_RINGS = {", "atlas of the eight stars as rings", "eight rings", f"{DB} Fig. 7; read off the reference tiling (scripts/m2/exit_test.py)", ring_angles),
         ("src/lattice/state.py", "self.index_range = (1, 4) if value", "four index levels", "1 <= index <= 4", f"{DB} Sec. 5; {TJ} Sec. III A", lambda: (all(any("target < 1 || target > 4" in l for l in text_of("src/sampler/fast/" + f)) for f in ("kernel.c", "kernel_open.c")), "both kernels refuse target < 1 or > 4")),
-        ("src/lattice/json_io.py", "LEGACY_TOLERANCE", "tolerance for the February files", "2e-6", "src/tilings/penrose_lift.py VERTEX_TOLERANCE", lambda: (any(l.startswith("VERTEX_TOLERANCE = 2e-6") for l in text_of("src/tilings/penrose_lift.py")), "equal there")),
+        ("src/lattice/json_io.py", "LEGACY_TOLERANCE", "tolerance for the February files", "2e-6", f"{OURS}: the files round corners to six decimals", lambda: (None, "worst corner of the 4,406-tile file is below it: tests/m1, test_legacy_round_trip")),
     ]),
     ("Energy", [
         ("src/energy/matching_rules.py", "KINDS = (", "kinds of bad edges and their weights", "E = e_s n_s + e_d n_d + e_m n_m", f"{TJ} Eqs. 2.1, 2.2", lambda: (None, "the four-level model has e_s = 1 only")),
         ("src/sampler/fast/kernel.c", "return (k1 >= 3) != (k2 >= 3);", "single-arrow edge is bad when the two tiles show an acute and an obtuse corner", "corner of 3 or 4 x 36 degrees = obtuse", f"{DB}, lemma before Theorem 5.1; {TJ} Sec. III A", lambda: (any("return (k1 >= 3) != (k2 >= 3);" in l for l in text_of("src/sampler/fast/kernel_open.c")) and any("acute.append(angle < 2.5)" in l for l in text_of("src/lattice/checks.py")), "same rule in kernel_open.c and in checks.single_arrow_violations (2.5 separates 2 from 3)")),
         ("src/sampler/fast/__init__.py", "MAX_DELTA = 12", "largest energy change of a flip in the tables", "12", "edges of a hexagon: 6 outline + 6 inner (3 before, 3 after)", dmax),
-        ("scripts/m3/exit_test.py", "705.18727857", "energy of the reference in the February engine", "705.18727857", "M0 baseline record (docs/m0)", lambda: (any("705.18727857" in p.read_text(errors="ignore") for p in (ROOT / "docs").rglob("*.md")), "found in docs/")),
+        ("baseline/m0/reference_energy.py", "REFERENCE = 705.187278569786", "energy of the reference in the February engine", "705.187278569786", "M0 baseline record (docs/m0)", lambda: (any("705.18727857" in p.read_text(errors="ignore") for p in (ROOT / "docs").rglob("*.md")), "found in docs/")),
     ]),
     ("Perpendicular space, spectrum, order", [
         ("src/measures/perp.py", "return sin(2 * pi / 5) if is_thick", "tile areas", "sin 72, sin 36", "geometry, edge length 1", lambda: (close(math.sin(2 * math.pi / 5) / math.sin(math.pi / 5), TAU), "ratio = tau")),
