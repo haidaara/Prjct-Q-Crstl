@@ -1,7 +1,7 @@
 {
  "gate": "G54",
  "title": "The ribbon statement of the research note, Section 6, and the stiffness from the charges",
- "commit": "6731a4906cd1f3a737398d74745b83c31a15c986",
+ "commit": "81ae570bc3f4f6cc80f40b0459b9aa6dca764780",
  "passed": false,
  "lines_passed": 6,
  "lines_unjudged": 0,
@@ -49,5 +49,71 @@
   }
  ],
  "findings": [],
- "seconds": 0.0
+ "seconds": 0.0,
+ "part D, reported": {
+  "3571/0": {
+   "M5's K": 0.766,
+   "from (4/5) <w^2>": [
+    0.9521686390232074,
+    0.009767138440104703
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    0.7218982526993237,
+    0.005709605437617306
+   ],
+   "from <net^2>, one constant": [
+    0.6850366899326062,
+    0.005109443018838673
+   ],
+   "largest |b|": 1.0000000000000036
+  },
+  "3571/1": {
+   "M5's K": 2.57,
+   "from (4/5) <w^2>": [
+    -187.64982146061988,
+    130.992274895064
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    3.2683572105628644,
+    0.031009156741295934
+   ],
+   "from <net^2>, one constant": [
+    2.7982204904487697,
+    0.02259266592403492
+   ],
+   "largest |b|": 1.0000000000000029
+  },
+  "9349/0": {
+   "M5's K": 0.766,
+   "from (4/5) <w^2>": [
+    0.813233791534938,
+    0.0032571660149928344
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    0.6943699300476635,
+    0.002382530949967411
+   ],
+   "from <net^2>, one constant": [
+    0.6836325647578362,
+    0.002315971093088168
+   ],
+   "largest |b|": 1.0000000000000053
+  },
+  "9349/1": {
+   "M5's K": 2.57,
+   "from (4/5) <w^2>": [
+    3.951481258066672,
+    0.052246140973315626
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    2.495109934945248,
+    0.01957877432391836
+   ],
+   "from <net^2>, one constant": [
+    2.4177954461455986,
+    0.01840689330836213
+   ],
+   "largest |b|": 1.0000000000000047
+  }
+ }
 }

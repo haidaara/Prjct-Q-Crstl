@@ -1,0 +1,19 @@
+{
+ "chains_by_kind.jsonl": {
+  "rows": 32,
+  "sha256": "d38328c9f5df6490feedcb3a164e9ef636520633dea80cc5128a53dcc9f2ad75",
+  "machine": "M8 thread's",
+  "drawn after arrival": [
+   "9349/0/3",
+   "3571/1/6"
+  ],
+  "made on both": [
+   "3571/1/6",
+   "9349/0/0",
+   "9349/0/1",
+   "9349/0/3"
+  ],
+  "fields compared": 6,
+  "faults": []
+ }
+}
