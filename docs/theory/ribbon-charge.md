@@ -182,6 +182,36 @@ that this drift, in units of sqrt 5 / 2 edge lengths, is exactly the number of m
 the ribbon can never lose. The forced mismatches of an approximant are the price of closing
 its ribbons.
 
+**Theorem 4' (any piece of a ribbon; found and proved in M8, `docs/m8/research-note.md`
+Sec. 6; proof checked here step by step, 25 December 2026).** Cut a ribbon of family a at two
+rungs. Let net be the sum of the sides of the mismatches strictly between the cuts, s_in and
+s_out the sigma that the first and the last tile of the piece put on the cut rungs (0 if that
+rung is not the tile's single-arrow rung), and d the displacement in Z^5 from the first cut
+rung to the second, with parts d_par in the plane and d_perp in the conjugate plane. Then in
+every state
+
+    2 net + s_out - s_in = -(2 / sqrt 5) (d_par . e_a - d_perp . e_a^perp),
+
+and, with x = d_par . e_a the drift of the piece along its own edge direction,
+
+    | net + (2 / sqrt 5) x | <= 1.
+
+*Proof.* The pairing of Theorem 2 holds tile by tile, so the left side is the sum of the leans
+of the piece. With S_1 = d_{a+1} + d_{a+4} and S_2 = d_{a+2} + d_{a+3} that sum is S_2 - S_1
+(Lemma 2), while d_par . e_a = c_1 S_1 + c_2 S_2 and d_perp . e_a^perp = c_2 S_1 + c_1 S_2, whose
+difference is (sqrt 5 / 2)(S_1 - S_2). For the bound, m = S_1 + S_2 is the difference of the
+indices of the two cut rungs, and d_par . e_a + d_perp . e_a^perp = -m / 2, so
+net = -(2 / sqrt 5) x - m / (2 sqrt 5) + (s_in - s_out) / 2. The lower index of a rung is 1, 2
+or 3, and s is nonzero only at 2: both cuts at 2 give m = 0 and a last term of at most 1; one
+at 2 gives |m| = 1 and at most 1 / (2 sqrt 5) + 1/2 = 0.72; neither gives |m| <= 2 and at most
+0.45. [] Theorem 4 is the case of a closed ribbon (m = 0, no cut). The sign of x follows the
+handedness of the axes, as everywhere in this note.
+
+Reading: a stretch of ribbon without mismatches never drifts more than sqrt 5 / 2 = 1.12 edge
+lengths along its own edges, however long it is, and a stretch that drifts by x holds at
+least (2 / sqrt 5) |x| - 1 mismatches of one side. This needs no periodic cell and no zero-sum
+periods. The credit for the use on pieces and the bound by the drift is M8's.
+
 **Corollary 4a (all closed ribbons of one family have the same charge; proved).** Closed
 ribbons of one family on a periodic cell do not cross each other, are walked in the same
 sense, and so have the same closing vector: the shortest vector t of L with t_a = 0 and
