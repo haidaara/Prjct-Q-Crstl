@@ -7,9 +7,13 @@ tests, so the count for baf1549 (the gate) takes only the failing tests that sta
 Second count (record G59b, "again"): on the head on which production runs, with e1 at its new place and one more fault, d5. M9 wrote
 tests of the walk model and the run script after it had seen the list, so this count is no blind test of w1 to w3 and e1 to e3.
 
-Run:  python gates/g59_planted_faults.py [WORKERS] [again]
+The run of the first count was made by the version of this program that counted every failing test (record logs/m9/G59_on_e3f3d49.json); ``recount``
+makes the record of the gate, G59.json, from it: a fault is caught if one of the failing tests it names stands word for word in baf1549.
+
+Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount
 """
 import ast
+import json
 import re
 import shutil
 import subprocess
@@ -137,5 +141,22 @@ def main(workers, again=False):
     g.close()
 
 
+def recount():
+    g, old, new = Gate("G59", f"Twenty-eight planted faults in M9's code, tests of the M9 head {FIRST}, run on {M9_HEAD}"), stood_at(FIRST), stood_at(M9_HEAD)
+    run = json.loads((ROOT / "gates/records/logs/m9/G59_on_e3f3d49.json").read_text())
+    later = sorted(k for k in new if old.get(k) != new[k])
+    print(f"tests of {M9_HEAD} that are new or different against {FIRST}: {', '.join(later)}")
+    for r in run["lines"]:
+        name, failing = r["name"].split()[0], re.findall(r"(\w+\.py::\w+)", r["detail"])
+        if name not in FAULTS:
+            g.line(r["name"], r["passed"], r["detail"])
+            continue
+        stood = sorted({x for x in failing if old.get(x, "") == new.get(x)})
+        g.line(r["name"], bool(stood), f"{r['detail'].split(';')[0]}; of these in {FIRST}: {', '.join(stood) or 'none'}" + (f"; written later: {', '.join(sorted(set(failing) - set(stood)))}" if failing and not stood else ""))
+        if not stood:
+            g.finding("S2", f"{name} ({FAULTS[name][3]}) survives tests/m9 of {FIRST}" + ("; caught by tests written after it" if failing else f" and of {M9_HEAD}"))
+    g.close()
+
+
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "again" in sys.argv)
+    recount() if "recount" in sys.argv else main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "again" in sys.argv)

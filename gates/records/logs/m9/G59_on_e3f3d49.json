@@ -1,0 +1,175 @@
+{
+ "gate": "G59",
+ "title": "Twenty-eight planted faults in M9's code, tests of the M9 head e3f3d49",
+ "commit": "50dface6bebfa4cbc7c7fe6e9aa973986057b519",
+ "passed": false,
+ "lines_passed": 25,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9",
+   "passed": true,
+   "detail": "34 passed in 252.05s (0:04:12)"
+  },
+  {
+   "name": "a1 caught: interpolation weights exchanged",
+   "passed": true,
+   "detail": "3 failed, 31 passed in 250.61s (0:04:10); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it"
+  },
+  {
+   "name": "a2 caught: place read at the vertex",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 273.50s (0:04:33); test_arrival.py::test_a_flip_and_its_reverse_read_the_same_place, test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "a3 caught: no stop behind the front",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 253.46s (0:04:13); test_arrival.py::test_flips_stop_behind_the_front_when_asked"
+  },
+  {
+   "name": "a4 caught: arrival length stays 0 without freeze",
+   "passed": true,
+   "detail": "4 failed, 30 passed in 307.77s (0:05:07); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "a5 caught: run_profile books no door",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 313.90s (0:05:13); test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a6 caught: in and out exchanged in the ledger",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 267.71s (0:04:27); test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a7 caught: edge named by its upper end",
+   "passed": true,
+   "detail": "10 failed, 24 passed in 259.98s (0:04:19); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] and 4 more"
+  },
+  {
+   "name": "a8 caught: advance books no door",
+   "passed": true,
+   "detail": "10 failed, 24 passed in 268.40s (0:04:28); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] and 4 more"
+  },
+  {
+   "name": "a9 caught: waiting time one attempt short",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 279.07s (0:04:39); test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin], test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore]"
+  },
+  {
+   "name": "a10 caught: three neighbours not refreshed",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 199.19s (0:03:19); test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin], test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore]"
+  },
+  {
+   "name": "a11 caught: heat bath always accepts at energy change 0",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 219.21s (0:03:39); test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath]"
+  },
+  {
+   "name": "b1 caught: class lists not built again after run_profile",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 220.24s (0:03:40); test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin], test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore], test_arrival.py::test_flips_stop_behind_the_front_when_asked, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "b2 caught: the two periods exchanged",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 230.16s (0:03:50); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_flips_stop_behind_the_front_when_asked, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "b3 caught: clock of the profile not set to zero",
+   "passed": true,
+   "detail": "4 failed, 30 passed in 260.94s (0:04:20); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "b4 caught: door ledger not restored",
+   "passed": false,
+   "detail": "34 passed in 283.74s (0:04:43); "
+  },
+  {
+   "name": "c1 caught: the other front is left out",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 416.63s (0:06:56); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way"
+  },
+  {
+   "name": "c2 caught: the way along the outline is left out",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 429.66s (0:07:09); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it"
+  },
+  {
+   "name": "c3 caught: one front in place of two",
+   "passed": true,
+   "detail": "3 failed, 31 passed in 439.57s (0:07:19); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]"
+  },
+  {
+   "name": "d1 caught: angles of the two tiles exchanged",
+   "passed": true,
+   "detail": "15 failed, 19 passed in 107.11s (0:01:47); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] and 9 more"
+  },
+  {
+   "name": "d2 caught: signs of entry and exit in the floor",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 410.71s (0:06:50); test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pin], test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pore], test_arrival.py::test_forced_mismatches_of_m7, test_arrival.py::test_pieces_keep_what_flips_cannot_change[pin], test_arrival.py::test_pieces_keep_what_flips_cannot_change[pore]"
+  },
+  {
+   "name": "d3 caught: every wall end is a door",
+   "passed": true,
+   "detail": "9 failed, 25 passed in 429.63s (0:07:09); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[4] and 3 more"
+  },
+  {
+   "name": "d4 caught: a mismatch at a pinned tile costs nothing",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 476.52s (0:07:56); test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pin], test_arrival.py::test_forced_mismatches_of_m7"
+  },
+  {
+   "name": "w1 caught: a door that does not turn",
+   "passed": true,
+   "detail": "3 failed, 31 passed in 507.97s (0:08:27); test_walk_model.py::test_what_leaves_and_how[sides4-free4-1-0], test_walk_model.py::test_what_leaves_and_how[sides5-free5-1-1], test_walk_model.py::test_what_leaves_and_how[sides6-free6-0-1]"
+  },
+  {
+   "name": "w2 caught: equal sides vanish too",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 519.07s (0:08:39); test_walk_model.py::test_what_leaves_and_how[sides6-free6-0-1]"
+  },
+  {
+   "name": "w3 caught: sign of the exit door",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 434.78s (0:07:14); test_walk_model.py::test_signs_of_the_doors_agree_with_the_balance_law"
+  },
+  {
+   "name": "e1 caught: those that came in not taken off",
+   "passed": false,
+   "detail": "34 passed in 438.83s (0:07:18); "
+  },
+  {
+   "name": "e2 caught: the run goes on from the settled copy",
+   "passed": false,
+   "detail": "34 passed in 492.11s (0:08:12); "
+  },
+  {
+   "name": "e3 caught: class F needs two doors",
+   "passed": false,
+   "detail": "34 passed in 370.92s (0:06:10); "
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "b4 (door ledger not restored) survives tests/m9"
+  },
+  {
+   "severity": "S2",
+   "text": "e1 (those that came in not taken off) survives tests/m9"
+  },
+  {
+   "severity": "S2",
+   "text": "e2 (the run goes on from the settled copy) survives tests/m9"
+  },
+  {
+   "severity": "S2",
+   "text": "e3 (class F needs two doors) survives tests/m9"
+  }
+ ],
+ "seconds": 4900.2
+}
