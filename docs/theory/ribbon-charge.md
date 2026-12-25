@@ -1,0 +1,297 @@
+# The ribbon charge: a conservation law for mismatches, and an energy bound with obstacles
+
+25 December 2026. This note collects, in one place and with every assumption written out,
+the statements about mismatches that were proved piece by piece in M3, M6 and M7
+(`docs/m3/research-note.md` Sec. 4, the master plan rev 273, `docs/m7/research-note.md`
+Secs. 2 to 4). Two things are new here: the closed formula for the charge of a ribbon on a
+periodic cell (Theorem 4 and its corollaries), and the check of every statement on every
+state of the small cells (`scripts/theory/ribbon_charge_check.py`, Section 6).
+
+In plain words. Every mismatch sits on one ribbon of tiles and has a side, plus or minus.
+On a ribbon that closes on itself, the number of plus mismatches minus the number of minus
+mismatches can never change, whatever flips are made, and it is fixed by the shape of the
+cell alone. Where a ribbon ends at an open edge (a pore wall or an outer rim), one mismatch
+can enter or leave there. So a pore can swallow mismatches; a pinned region cannot.
+
+Status words used below: **proved** (argument given here or in the note named, every step
+checked), **checked** (true in every case of the script, no proof), **open**.
+
+## 1. Setting and assumptions
+
+**A1 (tiles).** A tiling is a finite set of rhombi with unit edges along five directions
+e_0 .. e_4 at 72 degrees from each other, meeting edge to edge. A tile is named by its two
+edge *families* (a, b), a != b. Every vertex carries a label n in Z^5 with position
+sum of n_a e_a, and going along an edge of family a in the direction +e_a raises n_a by one.
+
+**A2 (region).** Either a *periodic cell* (labels are taken modulo a lattice L spanned by
+two vectors u, v of Z^5, each with components adding up to zero), or a finite patch with an
+open rim. Tiles may be missing (a *pore*). An edge with a tile on both sides is *shared*; an
+edge with a tile on one side only is *open*. No tile meets its own periodic image.
+
+**A3 (index, four levels).** The index of a vertex is the sum of its n_a plus a fixed
+offset. It is well defined on a periodic cell because the periods add up to zero. Every
+vertex has index 1, 2, 3 or 4.
+
+**A4 (decoration and energy).** (Tang and Jaric 1990, Sec. III A, Fig. 1a; de Bruijn 1981.)
+An edge whose ends have index 2 and 3 is a *single-arrow* edge. On such an edge each of the
+(one or two) tiles that own it draws an arrow pointing to the end where *that tile* has its
+obtuse angle. A shared single-arrow edge is a *mismatch* when its two tiles disagree. The
+energy E is the number of mismatches. Edges between index 1 and 2 or 3 and 4 never count,
+and open edges never count.
+
+**A5 (moves).** A *flip* turns the three tiles round a vertex where exactly three tiles meet
+by a half turn inside their hexagon. A flip is allowed only if no moving tile is pinned and
+every index stays within 1 to 4. Pinned tiles are tiles like the others in everything else.
+
+Nothing below needs the tiling to be a Penrose tiling, to be near one, or the cell to be one
+of the Fibonacci cells.
+
+## 2. Definitions
+
+**Ribbon, rung.** Fix a family a. Every tile with an edge of family a has exactly two such
+edges, opposite to each other. A *ribbon* of family a is a maximal chain of tiles in which
+neighbours share an edge of family a; these edges, and the open edges of family a at the two
+ends of an open ribbon, are its *rungs*. Each edge of family a is a rung of exactly one
+ribbon, and each tile (a, b) lies on exactly two ribbons, one of family a and one of family
+b. A ribbon is *closed* (possible only on a periodic cell) or *open* (it ends at two open
+edges). This is de Bruijn's row, Kenyon's chain, the trail of Jeong and Steinhardt.
+
+**Walking direction.** A ribbon of family a is walked in the direction w_a = e_a turned by a
+quarter turn (one fixed sense for all families). A tile (a, b) on it has a *back* rung and a
+*front* rung; the front rung is the back rung moved by f e_b, where f = f(a, b) = +1 if
+e_b . w_a > 0 and -1 otherwise.
+
+**Sign of an arrow.** For a tile and one of its single-arrow rungs, sigma = +1 if the tile's
+arrow points to the index-3 end, -1 if to the index-2 end. A shared single-arrow rung is a
+mismatch exactly when the sigma of the tile behind it differs from the sigma of the tile
+ahead of it. The *side* of a mismatch is the sigma of the tile behind it.
+
+**Charge of a ribbon.** net = (number of its mismatches of side +1) - (number of side -1).
+If the walking sense is reversed, every side and every net changes sign together; no
+statement below depends on the sense.
+
+**End arrows.** For an open ribbon, *entry* is the sigma of its first tile on its first
+(open) rung if that rung is a single-arrow rung, else 0; *exit* likewise for the last tile
+on the last rung. For a closed ribbon both are 0.
+
+## 3. The lean of a tile
+
+**Lemma 1 (one single-arrow rung per tile and family; proved).** A tile (a, b) has corners of
+index i, i+1, i+1, i+2 with i = 1 or 2. Exactly one of its two rungs of family a joins index
+2 to index 3: the rung at its lowest corner if i = 2, the opposite rung if i = 1.
+
+*Proof.* Its corners are n, n + e_a, n + e_b, n + e_a + e_b in labels, so the indices are i,
+i+1, i+1, i+2, and A3 leaves i = 1 or 2. The rung at the lowest corner joins i to i+1, the
+other joins i+1 to i+2. One of these pairs is (2, 3) and the other is not. []
+
+**Definition.** The *lean* of a tile on a ribbon of family a is q = +sigma if its
+single-arrow rung is its front rung, and q = -sigma if it is its back rung.
+
+**Lemma 2 (the lean is a property of the shape; proved).** q = f(a, b) g(a, b), where
+g = +1 if the angle between +e_a and +e_b is obtuse (b - a = 2 or 3 modulo 5) and -1 if it
+is acute (b - a = 1 or 4). With the walking sense of the code, q = +1, -1, +1, -1 for
+b - a = 1, 2, 3, 4 modulo 5.
+
+*Proof.* The tile is obtuse at its lowest corner and at the opposite corner when g = +1, and
+at the other two corners when g = -1. Case i = 2: the single-arrow rung is at the lowest
+corner, whose index is 2; the arrow points to the obtuse end, so sigma = -g; this rung is
+the back rung when f = +1; so q = -sigma f = f g. Case i = 1: the single-arrow rung is the
+opposite one, and its index-3 end is the corner opposite to the lowest; so sigma = +g; this
+rung is the front rung when f = +1; so q = sigma f = f g. []
+
+The lean does not depend on where the tile stands, on i, or on the state.
+
+## 4. The invariant D and the balance law
+
+**Definition.** D = the sum of the leans of the tiles of a ribbon.
+
+**Theorem 1 (D never changes; proved).** A flip changes neither the two end rungs of an open
+ribbon, nor whether a ribbon is closed, nor the number n_b of its tiles of each shape (a, b).
+Hence D = n_1 - n_2 + n_3 - n_4, with n_k the number of its tiles (a, a + k), is the same in
+every state that flips reach. This holds with pores, pins and open rims.
+
+*Proof.* A flip moves the three tiles (a, b), (a, m), (b, m) of a hexagon. The outline of
+the hexagon has two edges of each of the three families, on opposite sides, and it does not
+move. The ribbon of family a enters by one of the two a-edges of the outline, crosses the
+tiles (a, b) and (a, m), and leaves by the other; after the flip it crosses the same two
+shapes in the other order between the same two outline edges. The same holds for families b
+and m, and no other tile or rung changes. So each ribbon keeps its tiles outside the
+hexagon, its two shapes inside it, and its ends. (Kenyon 1993, Sec. 3, for regions without
+holes; the argument is local and needs no assumption on holes.) []
+
+**Theorem 2 (balance law; proved).** For every ribbon, in every state,
+
+    2 net + exit - entry = D.
+
+*Proof.* Go along the ribbon. By Lemma 1 every tile has exactly one single-arrow rung among
+its back and front rungs. A shared rung is single-arrow for both of its tiles or for
+neither, since that depends on the indices of its ends only. So the tiles are paired off
+through the shared single-arrow rungs: such a rung is the front rung of the tile behind it
+(lean +s_1) and the back rung of the tile ahead (lean -s_2), where s_1, s_2 are their
+sigmas. The two leans add up to s_1 - s_2, which is 0 if the rung is matched and 2 s_1 = 2 x
+(its side) if it is a mismatch. The tiles not paired in this way are exactly: a first tile
+whose single-arrow rung is the open first rung (lean -entry), and a last tile whose
+single-arrow rung is the open last rung (lean +exit). Adding all leans gives D = 2 net -
+entry + exit. []
+
+**Corollary 2a (conservation on a closed ribbon; proved).** On a closed ribbon net = D / 2 in
+every state. In particular D is even, and a closed ribbon with D != 0 carries at least
+|D| / 2 mismatches in every state. Mismatches on a closed ribbon are made and removed only
+in pairs of opposite side on that ribbon. Pinned tiles change nothing in this.
+
+**Corollary 2b (what an open end does; proved).** On an open ribbon, net changes by exactly
+one each time the arrow on one of its open single-arrow end rungs turns over, and not
+otherwise. That is one mismatch entering or leaving through the wall.
+
+**Theorem 3 (two-edge rule; proved in `docs/m3/research-note.md` Sec. 4).** An allowed flip
+changes the state (matched or mismatched) of the two outline edges where one ribbon, of the
+family m shared by the hexagon's two like tiles, enters and leaves the hexagon, and of no
+other edge. Each of the two, if shared, turns over; if open, it counts nothing. Published for
+worms of a perfect Penrose tiling (Tang and Jaric 1990, p. 4532; Ingersent 1991, pp.
+213-214; Entin-Wohlman, Kleman and Pavlovitch 1988); the proof in M3 covers every state.
+
+Theorems 2 and 3 together give the picture of a ribbon as a chain: a flip makes a pair of
+opposite sides (+2), moves one mismatch by one rung (0), removes a pair of opposite sides
+(-2), or, at an open rung, makes or removes a single mismatch (+1, -1).
+
+## 5. The charge of a closed ribbon from the shape of the cell
+
+**Definition.** The *closing vector* T of a closed ribbon is the sum of its steps f(a, b) e_b
+in Z^5 over its tiles: T_b = f(a, b) n_b, T_a = 0. Going once round the ribbon moves a rung
+by T, so T is a nonzero vector of the period lattice L, and its components add up to zero
+(A2).
+
+**Theorem 4 (charge = drift of the ribbon along its own edge direction; proved).** For a
+closed ribbon of family a with closing vector T,
+
+    net = D / 2 = T_{a+2} + T_{a+3} = -(2 / sqrt 5) (T_par . e_a),
+
+where T_par = sum of T_b e_b is the closing vector in the plane (edge length 1).
+
+*Proof.* By Lemma 2, D = sum over b of g(a, b) f(a, b) n_b = sum of g(a, b) T_b
+= -(T_{a+1} + T_{a+4}) + (T_{a+2} + T_{a+3}). Since T_a = 0 and the components of T add up to
+zero, T_{a+1} + T_{a+4} = -(T_{a+2} + T_{a+3}), so D = 2 (T_{a+2} + T_{a+3}). For the last
+form, e_{a+k} . e_a = cos(72 k degrees) = c_1 for k = 1, 4 and c_2 for k = 2, 3, with
+c_1 - c_2 = sqrt 5 / 2, so T_par . e_a = c_1 (T_{a+1} + T_{a+4}) + c_2 (T_{a+2} + T_{a+3})
+= (c_2 - c_1)(T_{a+2} + T_{a+3}). []
+
+Reading. In an infinite Penrose tiling a ribbon of family a runs, on average, at right
+angles to e_a: it has no drift along e_a. A periodic cell forces every ribbon to close on a
+period, and the period nearest to that direction may have a drift along e_a. Theorem 4 says
+that this drift, in units of sqrt 5 / 2 edge lengths, is exactly the number of mismatches
+the ribbon can never lose. The forced mismatches of an approximant are the price of closing
+its ribbons.
+
+**Corollary 4a (all closed ribbons of one family have the same charge; proved).** Closed
+ribbons of one family on a periodic cell do not cross each other, are walked in the same
+sense, and so have the same closing vector: the shortest vector t of L with t_a = 0 and
+t_par . w_a > 0. So D is the same for all of them.
+
+**Corollary 4b (the cells of Tang and Jaric; proved).** For u = (P, 0, -P, -Q, Q),
+v = (0, P, Q, -Q, -P) with P, Q coprime, the vectors of L with third component zero are the
+multiples of Q u + P v = (PQ, P^2, 0, -Q^2 - PQ, Q^2 - P^2), so every ribbon of family 2 has
+|D| = 2 |Q^2 + PQ - P^2|; the same value holds for family 4 (shortest vector P u + Q v);
+families 0, 1 and 3 have D = 0 (shortest vectors v, u and u - v). Therefore, with k_2 and k_4 the numbers of ribbons of families 2 and 4 (each at least 1),
+every state of the (P, Q) cell has
+
+    E >= (k_2 + k_4) |P^2 - PQ - Q^2| >= 2 |P^2 - PQ - Q^2|.
+
+For neighbouring Fibonacci numbers |P^2 - PQ - Q^2| = 1: the two
+forced mismatches of the cells of 11 to 3,571 tiles, on the ribbons of families 2 and 4, and
+there the energy is even (E has the parity of the sum of the charges). Tang and Jaric count them in the grid tiling (their Sec. III); here the
+count is a bound for every state reachable or not by flips, since only A1 to A4 were used.
+
+*Checked, not proved:* in all eight cells tried, (P, Q) = (3,2), (5,3), (8,5), (3,1),
+(4,1), (5,2), (4,3), (7,2), families 2 and 4 have one ribbon each and the grid tiling has
+exactly 2 |P^2 - PQ - Q^2| mismatches (2, 2, 2, 10, 22, 22, 10, 62): the bound is reached.
+
+## 6. The energy bound with pores, pins and rims
+
+**Theorem 5 (lower bound; proved).** In every state of a region,
+
+    E >= sum over ribbons of max(0, ceil((|D| - s) / 2)),
+
+s = the number (0, 1 or 2) of the ribbon's open end rungs that are single-arrow rungs. The
+right-hand side is the same for all states joined by flips, and is computed from one state.
+
+*Proof.* Each mismatch lies on exactly one ribbon, so E is the sum over ribbons of (plus +
+minus) >= sum of |net|. By Theorem 2, 2 |net| = |D + entry - exit| >= |D| - s, and D, s are
+invariant by Theorem 1 (the index of the ends of an open rung never changes: a flip moves
+only a vertex strictly inside a hexagon). []
+
+Consequences, all proved:
+
+* **Pinned region in a periodic cell.** All ribbons stay closed. The bound is that of the
+  clean cell: 2 on the Fibonacci cells. A pinned inclusion cannot lower the energy.
+* **Pore.** Every ribbon through the removed tiles is cut open. If a charged ribbon is cut
+  and its end rungs are single-arrow rungs, its forced mismatches can leave: the bound
+  drops, to 0 when both charged ribbons are cut in this way. Odd energies occur.
+* **A single mismatch costs 1 at a wall** (Corollary 2b), against 2 for a pair in the bulk.
+
+**Refinement (proved as a bound; sharpness checked only).** The arrow on an open end rung is
+drawn by the one tile standing on it, and its sigma is the lean of that tile up to the sign
+fixed by front or back. If the wall leaves room for one tile shape only at that rung, the end
+arrow is frozen, and the ribbon needs |D + entry - exit| / 2 mismatches with that frozen
+value. This is the reason the radius-6 pore of M7 has lowest energy 1 and not 0 (References
+note 21; Independent review of M7, `wall_angles.py`).
+
+**Theorem 6 (a pore has no height in the four-level model; proved in
+`docs/m7/research-note.md` Sec. 2).** Round a hole the labels are fixed by the positions
+only up to h (1, 1, 1, 1, 1), h a whole number (Kenyon's height of the hole). Flips never
+change h. A change of h by one changes the index by 5, so with the outer boundary or the
+periodic cell fixed, A3 allows one value of h only.
+
+## 7. What is not proved
+
+1. **Sharpness.** Whether the refined bound is always reached by some state. Checked on every
+   pore of one tile, one hexagon or one vertex star of the 29-tile cell (Section 8) and on
+   the ten layouts of M7.
+2. **Connectivity.** Whether flips join all four-level tilings of a region with a pore. True
+   in every listed case (M7).
+3. **Arrows carried by the tiles** (the model of Bodini, Fernique and Regnault). Lemma 1
+   fails there, and nothing here is claimed for it.
+4. **Number of ribbons of families 2 and 4** on a general (P, Q) cell: one each in the eight
+   cells tried.
+5. **Growth.** If a tiling grows round an obstacle and closes behind it, Theorem 6 does not
+   force h = 0 at the moment of closing. Whether growth can trap a hole of height h != 0, a
+   defect that no flip removes, is a question for M8b and M9.
+
+## 8. Checks
+
+`python scripts/theory/ribbon_charge_check.py` (log: `docs/theory/logs/ribbon_charge_check.log`).
+The ribbon module shares no code with the energy of M3, so their agreement is a test.
+
+Result of the run of 25 December 2026: no statement failed.
+
+| Part | What was listed | Count | Statements |
+|---|---|---|---|
+| A | every state and every allowed flip of the 11-tile cell | 20 states, 68 flips | 1 to 5 hold; every flip changes exactly 2 rungs |
+| A | the same for the 29-tile cell | 13,888 states, 97,216 ribbons, 116,656 flips | 1 to 5 hold; every flip changes exactly 2 rungs |
+| A | 29-tile cell with a pore of one hexagon | 6,624 states, 45,256 flips | 1 to 5 hold; 4,280 flips change 1 rung (at the wall), 40,976 change 2 |
+| A | 29-tile cell with the same three tiles pinned | 6,624 states, 45,256 flips | 1 to 5 hold; every flip changes 2 rungs; all ribbons closed |
+| B | random flips on eight cells of 55 to 521 tiles, three Fibonacci and five not | 6,850 states, up to energy 250 | 2, 4, 5 and Theorem 4 hold; D = +-2 (Q^2 + PQ - P^2) in all; the grid tiling reaches the bound in all |
+| C | every pore of one tile (29), one hexagon (14) or one vertex star (15) of the 29-tile cell, all states listed (202 to 27,776 each) | 58 pores | lowest energy = the bound of Theorem 5 in 58 of 58 (values 0, 1 and 2 all occur) |
+
+In Part A the lowest energy equals the bound in all four systems (2, 2, 2, 2). The pore of
+one hexagon keeps the bound 2 because the hexagon chosen is not on a charged ribbon; among
+the 58 pores of Part C those that cut one charged ribbon have lowest energy 1 and those that
+cut both have 0.
+
+Limits of these checks. The 29-tile cell is small: a pore there is at most seven tiles. On
+larger pores the simple bound is known not to be sharp (the radius-6 pore of M7, where a
+wall corner freezes an end arrow), so Part C supports the refined bound only for walls that
+leave every end arrow free. Part B samples states; it does not list them.
+
+## 9. Nearest published statements
+
+| Source | What it has | What it does not have |
+|---|---|---|
+| Tang and Jaric, Phys. Rev. B 41, 4524 (1990), Sec. III and p. 4532 [read on the page, M3 to M6] | the four-level model; the count of forced mismatches of the grid tiling of a cell; free motion of a mismatch along a perfect worm | a sign per mismatch; a conservation law for arbitrary states; pores or pins |
+| Entin-Wohlman, Kleman and Pavlovitch, J. Phys. France 49, 587 (1988) [partial copy only] | approximants need at least one shift, hence two mismatches, per cell; the two separate along a worm | signs; a law per ribbon; holes |
+| Kleman, arXiv 1303.5563 (2013) [web copy of part I; part II not read] | a mismatch as a topological defect; the two made by a flip have opposite signs | a conserved signed count along a line; a formula; holes |
+| Jeong and Steinhardt, Phys. Rev. B 48, 9394 (1993) [read] | a worm as a chain of spins | the charge and its value from the cell |
+| Kenyon, Algorithmica 9, 382 (1993) [read on the page] | ribbons, their invariance, the height of a hole, for unmarked tilings | matching rules |
+
+The first three must be read on the page, with Grunbaum and Shephard's section on holes in
+Penrose tilings, before any of this is called new in a paper. The References thread has been
+asked to do so (25 December 2026).
