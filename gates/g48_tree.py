@@ -7,7 +7,7 @@ The long parts run beforehand in fresh clones of the head (commands below) and l
 This script compares, builds the libraries of both trees (B), asks GitHub for the Windows runs of the head (D) and reads the
 tests of M8 for their skip marks (E).
 
-Run:  python gates/g48_tree.py FOLDER [HEAD]
+Run:  python gates/g48_tree.py FOLDER [HEAD]  |  FOLDER HEAD G48b SUITES WINDOWS   (again on the final head: record G48b.json)
 """
 import hashlib
 import json
@@ -38,8 +38,13 @@ def libraries(commit):
                 for p in Path(base).rglob("_build/*.so")}
 
 
-def main(folder, head):
-    g = Gate("G48", f"The tree of the M8 head {head}")
+def main(folder, head, gate_id="G48", suites=None):
+    """``suites``: the commit on which the unit tests and the Windows workflow ran, if not ``head``; its src and tests must be those of ``head``."""
+    g = Gate(gate_id, f"The tree of the M8 head {head}")
+    if suites:
+        trees = {d: [git("rev-parse", f"{c}:{d}").strip()[:10] for c in (head, *suites)] for d in ("src", "tests", "requirements.txt")}
+        g.line(f"the unit tests ran on {suites[0]} and the Windows workflow on {suites[1]}: the same src, tests and requirements as {head}",
+               all(len(set(v)) == 1 for v in trees.values()), f"git objects {trees}")
     mine = json.loads((folder / "A47/gates/records/G47.json").read_text())
     theirs = json.loads(git("show", f"{head}:gates/records/G47.json"))
     differ = [a["name"] + ": " + b["detail"] + " (record: " + a["detail"] + ")" for a, b in zip(theirs["lines"], mine["lines"]) if a != b]
@@ -58,7 +63,7 @@ def main(folder, head):
         reasons = sorted(set(re.findall(r"^SKIPPED \[\d+\] \S+: (.*)$", text, re.M)))
         g.line(f"C unit tests, {'no compiler' if name == 'Pnocc' else 'Python ' + name[1:]}", " passed" in last and "failed" not in last and "error" not in last,
                f"{last}; reasons of the skipped: {', '.join(reasons)[:300]}")
-    full = git("rev-parse", head).strip()
+    full = git("rev-parse", suites[1] if suites else head).strip()
     runs = json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs?head_sha={full}&per_page=50"], capture_output=True, text=True, check=True).stdout)
     found, good = [], False
     for r in runs["workflow_runs"]:
@@ -78,4 +83,4 @@ def main(folder, head):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "769cff5")
+    main(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "769cff5", *([sys.argv[3], sys.argv[4:6]] if len(sys.argv) > 5 else []))
