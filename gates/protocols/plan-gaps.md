@@ -83,3 +83,23 @@ The lab's engine against the Python core on 50,000 random events (the mix of G45
 compared after every event: energy, the set of mismatched edges, and the hash of the
 tiling. Pass: equal at all 50,000. If one comparison costs more than 0.1 s the runner
 compares the hash at every event and the full state at every 100th, and says so.
+
+## Amendments and outcomes
+
+### 25 December, 14:53 UTC: G37P, choices of the runner accepted before its run
+
+All 768 chains of M5 are still on the runner's machine, so G37P, G30P and part of G29P
+need no new chains. For G37P (`gates/g37p_halves.py`, committed before its run and tried
+on made-up series only):
+- One line per cell, quantity and split, each giving its smallest p; every single
+  difference goes to `gates/records/logs/plan/G37P.csv`. A single point below p 0.001
+  fails its line unless its repeat with 32 new chains gives p above 0.01.
+- Energy, specific heat, width at the 72 points of the scan (14 temperatures with beta 0).
+- Listed and not judged: the points flagged in `requote/m5.json` (76 tiles at beta 4 for
+  energy and specific heat; specific heat at beta 3.5 on 1,364 and 3,571 tiles), and the
+  specific heat at beta 0, which is 0 by its factor.
+- The sum per cell turns each Student p into a normal score and judges as written. Chains
+  of one seed number share their random numbers across temperatures (G37 E), so the points
+  of a cell are not independent; the p from flipping whole seeds is printed beside the sum
+  and does not judge. With eight seeds it cannot go below 1/128, so it could never fail
+  the line of 0.001; it is there to show whether the sum is misled by the shared numbers.
