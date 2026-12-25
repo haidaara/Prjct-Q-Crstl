@@ -352,3 +352,18 @@ Program `gates/g34p_infinite_temperature.py` committed before its run; it runs a
   for that stiffness.
 - G24P stopped once at its own check before any number (the runner's loop lost 1.6e-12 of
   the width in a long chain); the loop is corrected, the limit stays, all chains start again.
+
+### 25 December, 22:30 UTC: G24P passes, 18 of 18: the error bar of the width
+
+`gates/records/G24P.json` on befst5 d5abe9c, every line read. The width W2 on 29 tiles at beta 1,
+2, 3 against its exact mean, with the lines R, Z, K, S, U of G24b's certified part:
+- R: the six rows of the energy of G24b come back text for text, so the chains are the same.
+- K, certified groups at 4,000 energy times: 255, 255 and 256 of 256 groups certified; within one
+  error 0.757, 0.710, 0.699, within two 0.965, 0.969, 0.988.
+- S and U, single chains (2,048 at 4,000 and 1,000 at 16,000 energy times): within one error 0.672
+  to 0.696, within two 0.954 to 0.963; all chains against the exact value z from -1.23 to +1.94;
+  reported error over true scatter 0.995 to 1.040; trusted 96 to 99%.
+The bar of the width is right to a few percent and not too small, on 29 tiles. Limit: one cell,
+where the exact value exists; the width on the large cells, on which the stiffness rests, has
+no exact value to be tested against, and its error there rests on this and on the scatter of
+independent chains.
