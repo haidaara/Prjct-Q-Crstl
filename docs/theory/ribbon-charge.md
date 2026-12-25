@@ -201,9 +201,17 @@ forced mismatches of the cells of 11 to 3,571 tiles, on the ribbons of families 
 there the energy is even (E has the parity of the sum of the charges). Tang and Jaric count them in the grid tiling (their Sec. III); here the
 count is a bound for every state reachable or not by flips, since only A1 to A4 were used.
 
-*Checked, not proved:* in all eight cells tried, (P, Q) = (3,2), (5,3), (8,5), (3,1),
-(4,1), (5,2), (4,3), (7,2), families 2 and 4 have one ribbon each and the grid tiling has
-exactly 2 |P^2 - PQ - Q^2| mismatches (2, 2, 2, 10, 22, 22, 10, 62): the bound is reached.
+**Corollary 4c (one charged ribbon per family; proved).** A second, independent route to the
+same bound is in the thesis (Chapter 3, Corollary 3.7): add the balance law over all ribbons
+of one family, using only the number of tiles of each shape in the cell, |u_a v_b - u_b v_a|.
+The sum of the lean sums of family 2 is 2 (P^2 - PQ - Q^2), and minus that for family 4, for
+every P >= Q >= 0, coprime or not. Comparing with Corollary 4b, where each ribbon of family 2
+has |D| = 2 |P^2 - PQ - Q^2| and all have the same sign: for coprime P, Q there is exactly one
+ribbon of family 2 and one of family 4, k_2 = k_4 = 1.
+
+*Checked, not proved:* the grid tiling reaches the bound. True in the eight cells tried here,
+(P, Q) = (3,2), (5,3), (8,5), (3,1), (4,1), (5,2), (4,3), (7,2), with 2, 2, 2, 10, 22, 22,
+10, 62 mismatches, and in the 54 cells with P <= 9 of `thesis/check/check_model.py`.
 
 ## 6. The energy bound with pores, pins and rims
 
@@ -250,8 +258,8 @@ periodic cell fixed, A3 allows one value of h only.
    in every listed case (M7).
 3. **Arrows carried by the tiles** (the model of Bodini, Fernique and Regnault). Lemma 1
    fails there, and nothing here is claimed for it.
-4. **Number of ribbons of families 2 and 4** on a general (P, Q) cell: one each in the eight
-   cells tried.
+4. **The grid tiling reaches the bound of Corollary 4b** on every (P, Q) cell: checked on 54
+   cells, not proved.
 5. **Growth.** If a tiling grows round an obstacle and closes behind it, Theorem 6 does not
    force h = 0 at the moment of closing. Whether growth can trap a hole of height h != 0, a
    defect that no flip removes, is a question for M8b and M9.
@@ -282,7 +290,15 @@ larger pores the simple bound is known not to be sharp (the radius-6 pore of M7,
 wall corner freezes an end arrow), so Part C supports the refined bound only for walls that
 leave every end arrow free. Part B samples states; it does not list them.
 
-## 9. Nearest published statements
+## 9. Words used here and in the thesis
+
+Thesis Chapter 3 states the same results with other names: *direction* for family, n_+ - n_-
+for net, sigma_in and sigma_out for entry and exit. Its text takes the axes with the other
+handedness, so its leans are -1, +1, -1, +1 for b - a = 1, 2, 3, 4 where the code and this
+note have +1, -1, +1, -1; every side and every D changes sign together, and no statement
+changes.
+
+## 10. Nearest published statements
 
 | Source | What it has | What it does not have |
 |---|---|---|
