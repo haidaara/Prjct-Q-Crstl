@@ -491,7 +491,7 @@ window.L5 = (() => {
     drawMap(); drawCurve(); focusCard(); totalsCard(); ribbonTable(); statLine(); legend(); obstacleList(); shapeFields(); planText();
     const run = S.mode === "run", saved = S.mode === "saved";
     $("play").disabled = !(saved || (run && !S.status.finished)); $("step").disabled = $("to-end").disabled = $("play").disabled;
-    $("start-run").disabled = !S.live; $("start-run").textContent = run ? "Start again" : "Start run";
+    $("speed").disabled = saved; $("start-run").disabled = !S.live; $("start-run").textContent = run ? "Start again" : "Start run";
     $("plan-now").disabled = !run; $("damage").disabled = !run || !S.info.obstacles.length;
     $("save-run").disabled = !(run || saved); $("check-replay").disabled = !S.live || !(run || saved);
     $("mode-badge").textContent = !S.live ? "Saved runs only" : saved ? "Saved run" : run ? "Live run" : "Editor";
@@ -632,7 +632,7 @@ window.L5 = (() => {
     });
     const embedded = window.L5_EMBEDDED_RUNS;
     if (embedded) {
-      for (const el of document.querySelectorAll(".live-only")) el.hidden = true;
+      for (const el of document.querySelectorAll(".live-only, #editor .grid2, #editor .tools")) el.hidden = true;
       $("save-run").hidden = $("check-replay").hidden = $("runcard").hidden = $("damagecard").hidden = true;
       $("saved-pick").hidden = false; $("saved-pick").innerHTML = embedded.map((r, k) => `<option value="${k}">${r.title}</option>`).join("");
       $("saved-pick").addEventListener("change", () => showRecord(embedded[Number($("saved-pick").value)].record));

@@ -10,6 +10,10 @@ import sys
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[1]
+SEARCH_META = ('<meta name="claude:search" content="Obstacle and ribbon viewer of a Penrose-type rhombus tiling lab: saved '
+               'cooling runs round a pore and round a pinned region. Tap a tile to highlight its ribbon and see where it '
+               'ends, step through the pictures, read mismatch counts per ribbon. Dark teal tiling with gold ribbons and '
+               'red mismatch edges.">')
 
 
 def build(out_path, runs):
@@ -20,6 +24,7 @@ def build(out_path, runs):
         if rec.get("format") != "qlab-obstacles/1":
             raise SystemExit(f"{path} is not a run of the obstacle page.")
         recs.append({"title": title, "record": rec})
+    html = html.replace("</title>\n", "</title>\n" + SEARCH_META + "\n", 1)
     data = json.dumps(recs, separators=(",", ":")).replace("</", "<\\/")
     for name in ("lab.css", "l5.css"):
         tag = f'<link rel="stylesheet" href="app/{name}">'

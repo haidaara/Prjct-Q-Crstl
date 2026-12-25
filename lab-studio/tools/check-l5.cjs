@@ -17,7 +17,7 @@
 //   7. what is painted, at 1440x900 and 1366x768: mismatches red, pore dark, pins hatched,
 //      nothing cut off or overlapping.
 // Needs Node with Playwright and Python 3 with numpy and a C compiler. From the repository:
-//   node lab-studio/tools/check-l5.cjs [--port 8799] [--shots DIR] [--only 1234567]
+//   node lab-studio/tools/check-l5.cjs [--port 8796] [--shots DIR] [--only 1234567]
 const {chromium} = require("playwright");
 const {spawn, spawnSync} = require("child_process");
 const {postJSON} = require("./http-json.cjs");
@@ -28,7 +28,7 @@ const os = require("os");
 const LAB = path.resolve(__dirname, "..");
 const ROOT = path.resolve(LAB, "..");
 const arg = (name, dflt) => { const k = process.argv.indexOf(name); return k > 0 ? process.argv[k + 1] : dflt; };
-const port = Number(arg("--port", 8799));
+const port = Number(arg("--port", 8796));
 const shots = arg("--shots", null);
 const only = arg("--only", "1234567");
 const base = `http://127.0.0.1:${port}/`;
