@@ -1,5 +1,5 @@
 M8: looks taken AFTER the exit test was read, to understand criterion 3.1, which failed. They decide
-nothing and change no verdict (exit test, Section 3.9). Log: docs/m8/logs/after_the_fact.log
+nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_the_fact.log
 
 1. front / uniform just behind the front (0 to 10), cold side 6, by window of Y
    v       w    Pe      as in the test, Y from 30   hot part still there for every width, Y 30 to 38   Y 38 to 53   Y 53 to 68
@@ -30,3 +30,19 @@ nothing and change no verdict (exit test, Section 3.9). Log: docs/m8/logs/after_
    cold 4 v 0.01   excess 10.4(3.0), of it unpaired 11.5(1.5); unpaired share of all: front 0.39, uniform 0.21
    cold 4 v 0.03   excess 13.5(2.8), of it unpaired 12.5(2.0); unpaired share of all: front 0.43, uniform 0.31
    cold 4 v 0.1    excess 22.9(3.4), of it unpaired 10.9(1.9); unpaired share of all: front 0.34, uniform 0.31
+
+3. the finished cell after settling, mismatches, front against matched uniform cooling (paired over hot starts)
+   v 0.01  cold 2    front 44.8(2.2), uniform 34.4(1.7), ratio 1.30(0.10), z +3.4
+   v 0.01  cold 2.5  front 34.4(2.0), uniform 23.6(1.3), ratio 1.45(0.12), z +4.4
+   v 0.01  cold 3    front 27.4(1.7), uniform 16.1(0.9), ratio 1.70(0.10), z +7.6
+   v 0.01  cold 3.5  front 27.1(3.3), uniform 16.4(1.5), ratio 1.64(0.22), z +3.3
+   v 0.01  cold 4    front 30.8(3.4), uniform 21.1(2.6), ratio 1.46(0.16), z +3.3
+   v 0.01  cold 5    front 55.0(3.6), uniform 43.8(4.4), ratio 1.26(0.12), z +2.5
+   v 0.01  cold 6    front 59.9(4.1), uniform 56.5(4.4), ratio 1.06(0.10), z +0.6
+   v 0.1   cold 2    front 64.5(4.1), uniform 56.0(3.6), ratio 1.15(0.05), z +3.0
+   v 0.1   cold 2.5  front 49.4(3.9), uniform 50.3(3.9), ratio 0.98(0.04), z -0.5
+   v 0.1   cold 3    front 53.0(4.1), uniform 50.9(4.1), ratio 1.04(0.06), z +0.7
+   v 0.1   cold 3.5  front 62.5(5.2), uniform 51.4(4.4), ratio 1.22(0.06), z +3.6
+   v 0.1   cold 4    front 65.8(4.2), uniform 60.6(4.1), ratio 1.08(0.05), z +1.8
+   v 0.1   cold 5    front 74.5(5.3), uniform 74.5(5.7), ratio 1.00(0.06), z +0.0
+   v 0.1   cold 6    front 83.3(5.4), uniform 82.1(5.0), ratio 1.02(0.05), z +0.3

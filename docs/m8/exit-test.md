@@ -191,6 +191,137 @@ A failed criterion is reported as failed, with its explanation in Section 3.
 12:46 UTC): beside each of the 32 comparisons of 4.2 the log prints the largest advantage of the front that the data do
 not exclude (one-sided 95%). It is a reported number. No criterion changed.*
 
+## 3. Record (25 December 2026)
+
+Log `docs/m8/logs/exit_test.log`, numbers `results.json`, production `production.log`, checksums of all run files `store_sha256.txt`.
+3,320 production runs in 88 conditions. **27 of 28 criteria pass as committed. 3.1 fails.** Errors in brackets are one standard error over
+the hot starts; z is a difference over its error.
+
+### 3.1 Checks of the machine (part 1)
+
+Each of the seven checks held in 3320 of 3320 runs (1.1a to 1.1g). The rate scan of the References thread is repeated, largest |z| 1.5 over
+six rates (1.2).
+
+### 3.2 The plan's exit test (part 2)
+
+Mismatches per 1,000 tiles just behind the front (0 to 10 edge lengths), cold side 6; the controls at equal time since the cold arrived:
+
+| v | front | uniform cooling | quench | front / uniform | z |
+|---|---|---|---|---|---|
+| 0.003 | 8.93(0.20) | 4.14(0.42) | 10.46(0.48) | 2.15(0.24) | +9.6 |
+| 0.01 | 10.93(0.36) | 7.85(0.46) | 15.79(0.50) | 1.39(0.09) | +5.6 |
+| 0.03 | 15.34(0.57) | 11.17(0.45) | 28.93(0.50) | 1.37(0.06) | +7.2 |
+| 0.1 | 27.47(0.63) | 23.93(0.56) | 59.30(0.49) | 1.15(0.03) | +4.8 |
+| 0.3 | 50.00(0.84) | 47.06(0.67) | 105.63(0.62) | 1.06(0.02) | +3.6 |
+| 1 | 98.23(0.94) | 96.41(0.62) | 180.64(0.69) | 1.02(0.01) | +2.0 |
+| 3 | 167.25(1.02) | 166.23(0.76) | 256.03(0.77) | 1.01(0.01) | +1.0 |
+| 10 | 258.12(1.40) | 257.88(0.82) | 325.33(0.79) | 1.00(0.01) | +0.2 |
+
+All zones and the cold side 4 are in the log; figures `density_against_speed.png` and `front_over_uniform.png`.
+
+* **2.1, 2.2 pass.** At equal distance the density falls with the speed at every step (smallest z +10.5 and +11.2).
+* **2.3 passes.** Just behind the front there are more mismatches than after uniform cooling with the same local history at the three lowest
+  speeds (smallest z +5.6 at cold side 6, +8.4 at 4).
+* **2.4 passes.** The excess goes away with speed: 2.15(0.24) at v = 0.003 against 1.02(0.01) at v = 1; at v = 10 front and control are within
+  0.4%. For cold side 4: 2.22(0.12), 1.02(0.01), 0.1%.
+
+By the plan's own rule the front has an effect of its own only where it differs from the matched cooling. It has one for v up to 0.3, and
+it is an excess.
+
+### 3.3 What decides (part 3): 3.1 FAILS
+
+The rank correlation of front / uniform (near) with Pe is -0.72 over the 12 conditions; the line asks for -0.8 or less. The two conditions with the wide
+ramp break the order: 0.83(0.09) at v = 0.01 and 0.97(0.04) at v = 0.1, while other widths at the same Pe give 1.37(0.06) and 1.34(0.02), and
+1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, and its test are in Section 5.
+
+Reported: a third to a half of the mismatches behind the front have no partner on their piece of ribbon behind the line (0.50 at v = 0.003, 0.36 at
+0.1, cold side 6; after uniform cooling 0.27 and 0.32). At the three lowest speeds the excess over uniform cooling is about as large as the excess of
+such unpaired mismatches: 17.9(3.5) and 14.5(1.8), 5.1(3.3) and 8.0(2.4), 7.5(3.5) and 7.8(2.2) mismatches (`after_the_fact.log`). This is what one expects
+if the excess is fed through the front line from the hot side.
+
+### 3.4 The order that is left (part 4)
+
+* **4.1 passes** (z +7.0 and +8.3): behind the slowest front the rows 34 to 49 from the seed have drifted less, 0.191(0.026) against 0.999(0.113)
+  at v = 1 (cold side 6), and 0.036(0.006) against 0.978(0.114) (cold side 4). Figure `drift_from_the_seed.png`.
+* **4.2 passes:** in none of the 32 comparisons does the finished cell of the front hold fewer mismatches by three standard errors; the lowest z is
+  -0.9. **Strength of this:** at three standard errors the runs exclude an advantage of the front above 24% in all comparisons, and above 13% for v = 0.3
+  and faster. A smaller advantage would not have been seen. This is no statement that front and uniform cooling are equal: with cold side 4 the slow
+  fronts end worse (after settling 1.26(0.13) against 0.73(0.05) at v = 0.003, z +3.9; 3.29(0.36) against 2.26(0.28) at 0.01, z +3.3; 6.08(0.44) against
+  4.83(0.43) at 0.03, z +3.5). Figure `finished_cell.png`.
+* **4.3 passes** (z +10.0): at v = 0.003 the cold side 4 leaves 11.8(1.3) mismatches in the cell after settling, the cold side 6 leaves 42.6(2.8).
+* The long waves along the front line are not smoother behind the front than after uniform cooling. The first pilots had suggested it.
+
+### 3.5 The best cold temperature (part 5)
+
+**5.1 passes** (z +7.2 for mismatches, +4.1 for drift). At v = 0.01 the finished cell is best with a cold side at beta 3 to 3.5: 27.4(1.7) and 27.1(3.3)
+mismatches, against 59.9(4.1) at beta 6. Uniform cooling has its best place there too and does better: 16.1(0.9) at beta 3, where the
+front leaves 1.70(0.10) times as many (z +7.6; this comparison was made after the fact). At v = 0.1 the best is near beta 2.5 to 3, about 50 for both.
+Figure `cold_side_temperature.png`.
+
+### 3.6 Steady state and breadth (part 6)
+
+**6.1, 6.2, 6.3 pass** at v = 0.1: earlier and later part of the way agree within 15% beyond the errors (largest change beyond the errors 2%), breadths 34 to 145
+agree with 55 within 10% beyond the errors (3%), and the longest wave along the line stays below that of the hot tiling (largest 0.367(0.050) against 1.31).
+At v = 0.01 there is no steady state, as said in Section 1: the density still falls along the way (later over earlier part 0.76(0.04) near, at breadth 55), and
+the narrowest cell holds more (mid zone 13.15(0.75) at breadth 34 against 7.88(0.47) at 55 and 5.05(0.37) at 145). The numbers at v = 0.01
+therefore belong to this cell, not to an endless front.
+
+### 3.7 The other rule, and the slowest front (part 7)
+
+**7.1 passes** (z +4.7): with the heat-bath rule at v = 0.01, 11.77(0.36) just behind the front against 9.19(0.54). The dry run with four runs had not seen it. At v = 0.001 (20
+runs, no control): near 7.61(0.26) with cold side 6 and 10.12(0.18) with 4; after settling 25.3(3.2) and 6.4(0.4) mismatches in the cell.
+
+### 3.8 Drift and unavoidable mismatches (part 8)
+
+**8.1 passes:** the bound of the research note, Section 6, holds on every cut piece in all 3320 runs; the largest value is 1.000000, so it is reached. What the drift alone
+makes unavoidable is a small part: at v = 0.003, cold side 6, at least 4.3(0.8) of the 42.6(1.9) mismatches in the region behind the front.
+
+### 3.9 Open points
+
+1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the strip. Gate G52 B measures what that does.
+2. Criterion 3.1 (Section 5).
+3. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
+4. The linear wave theory (`wave_theory.py`) is compared with the drift in the research note.
+
+## 4. Amendments and changes since the protocol
+
+haidar's rules of 25 December (14:11 UTC): checks are not to be weakened, and a verdict comes with its evidence. This
+section lists every change, with its reason and where to see it.
+
+**After the protocol commit (`db804d6`, 25 December 2026, 12:06:04 UTC) and the start of production: no criterion, no limit, no
+zone, no number of runs changed.** To check: `git diff db804d6 -- scripts/m8/parts.py scripts/m8/common.py
+scripts/m8/production.py` is empty, and in `git diff db804d6 -- scripts/m8/exit_test.py` no line with a criterion is touched. What
+was changed:
+
+1. *Reported numbers added to the analysis* (before the analysis was run on production): beside each comparison of 4.2 the
+   largest advantage of the front that is not excluded (asked for by the gates thread, 12:46 UTC, and in three standard errors
+   after gate G55 C); the criteria in their first version (haidar's rule).
+2. *`front.py` refuses numbers given as text or bool* (found by gate G47 line B on its first run, 7 of 8). The production had
+   loaded the file before the change. A number gives the same run before and after: gate G52 B makes stored control runs again with
+   the new file and must return them digit for digit.
+3. *A test of the reading times* (`test_a_run_is_read_at_the_right_times`), because a fault planted by gate G49 (the control read one
+   cooling time too early) passed all tests: 15 of 16 faults caught at first, 16 of 16 with the new test.
+4. *Gate G47 line G* said "killed 40 times" while its code asked for one kill or more. The code now kills 40 times.
+5. *Research note, Section 6:* the sentence that mismatches on a ribbon measure the stiffness is withdrawn (gate G54 C). No criterion
+   rested on it.
+
+**Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
+easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are
+read on the production runs too (end of the log, "FIRST VERSION"; the first dry run is `docs/m8/logs/exit_test_dry1.log`):
+
+| First version | On production | What replaced it, and why |
+|---|---|---|
+| 2.3 excess at v = 0.03 and 0.01 near **and mid** | does not hold (mid z +1.6, +1.7 at cold side 6; +3.0, +3.5 at 4, the first just under 3) | near only, with v = 0.003 added: the dry run showed the excess clearly only in the first 10 edge lengths |
+| 2.4 at v = 1 front and control differ by at most 10% | holds (3.1%, 2.1%) | the ratio must fall from v = 0.003 to 1 by three errors, and be within 5% at v = 10. There is no limit at v = 1 any more |
+| 4.2 at v = 0.003 cold side 4 follows the seed better than 6 | holds (z +5.5) | the test of "no suppression" (new); mismatches in place of drift in 4.3 |
+| 4.3 cold side 6, v = 0.1: longest wave along the line smaller behind the front | does not hold (z -1.5) | dropped: the dry run did not show it. The claim is withdrawn, not only the line |
+| 6.1 same density in the later and the earlier part of the way, both speeds, within 3.5 errors | does not hold (11.9 errors at v = 0.01, near, breadth 145) | v = 0.1 only, within 15% beyond the errors: at v = 0.01 there is no steady state |
+| 6.2 breadths within 10% beyond the errors, both speeds | does not hold (v = 0.01, mid, breadth 34) | v = 0.1 only, same reason |
+| 7.1 heat bath: excess near **and mid** | does not hold (z +4.7 near, +1.6 mid) | near only, as 2.3 |
+
+Counting the two cold sides of 2.3 and 2.4 as lines, six of nine first versions do not hold and three do. They were expectations that the dry
+run had already put in doubt; the text of Sections 3.2 to 3.7 says the same in words.
+
 ## 5. Follow-up on criterion 3.1, fixed before its runs
 
 Written 25 December 2026, before the first run of `scripts/m8/followup_pe.py`. Criterion 3.1 failed, and it stays failed: the

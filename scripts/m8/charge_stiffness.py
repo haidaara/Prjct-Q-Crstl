@@ -6,7 +6,7 @@ height of its two ends along the ribbon's own direction, within 1. With the elas
 
     (1 / K) (2 / A) sum over q of (1 - cos q.r) / q^2     (one component, cell of area A),
 
-so <net^2> of long pieces should have the slope 4 / (5 K) against that sum. On cells of 3,571 to 24,476
+so <net^2> of long pieces should have the slope 4 / (5 K) against that sum. On cells of 3,571 and 9,349
 tiles it does not: the bounded end term is not small beside a logarithm (gate G54 C: 10 to 12% off
 at beta 0; here half the known K at beta 2). Kept as the evidence for that sentence. Known K from the
 waves and the width (M2, M5): 0.766(8) at beta 0, 2.54 to 2.60 at beta 1, 10.4 to 11.3 at beta 2.

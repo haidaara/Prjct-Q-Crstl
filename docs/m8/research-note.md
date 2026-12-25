@@ -128,8 +128,8 @@ distance. For v = 0.1 it is 12 edge lengths, for v = 0.01 it is 120, more than t
 on our cell (69). Behind a slow front there is therefore no place that is "far away" from the
 warm side. What a slow front leaves can only be judged on the finished cell.
 
-So the expected suppression by a slow front should be seen in the long waves along the front
-line, and **not** in the count of mismatches. This contradicts the usual reading of the
+So the expected suppression by a slow front should be seen, if anywhere, in the long waves along the front
+line, and **not** in the count of mismatches. (The runs of Section 7 did not find it in the waves either.) This contradicts the usual reading of the
 Kibble-Zurek picture for fronts. The reason is that there is no finite-temperature transition
 and no small set of choices to inherit: the order here is a continuous displacement, and the
 defects are not frozen boundaries between choices but thermal pairs that a warm region makes
@@ -175,7 +175,8 @@ sweeps (pilot, four chains of 160,000).
 *Long waves after the whole cell is cold (24 runs), theta = 120.* 1/K of the longest wave along
 the front line: 0.013(2), 0.024(4), 0.034(7) for w = 3, 10, 30 against 0.062(8) after uniform
 cooling. Across the front, third wave, theta = 480: 0.173(34), 0.142(40), 0.061(14) against
-0.040(9). Smoother along, rougher across.
+0.040(9). Smoother along, rougher across. **Not confirmed:** in the production runs, with a seed and hot starts of 72,000 sweeps, the wave
+along the front line is not smaller behind the front than after uniform cooling (Section 7).
 
 *With a pinned seed, w = 10 (8 runs per point).* Density 10 to 20 and 40 to 55 behind the cold
 end, and the mean square drift of a row 40 edge lengths from the seed:
@@ -278,8 +279,8 @@ wrote that counting mismatches in this way measures K. It does not on these cell
 * gate G54 C (another hand, own program): K = 0.675(4) and 0.686(6) at beta 0 on 3,571 and 9,349 tiles, against
   0.766(8) from waves and width, 10 to 12% too low; <net^2> is not a straight line in ln r, with dips every four
   to five edge lengths far outside the errors;
-* my own check (`scripts/m8/charge_stiffness.py`, log `docs/m8/logs/charge_stiffness.log`): 0.764(28) at beta 0,
-  which only looked right because its error is large, and 4.9(1) at beta 2, half of the known 10.4 to 11.3.
+* my own check (`scripts/m8/charge_stiffness.py`, log `docs/m8/logs/charge_stiffness.log`, 3,571 tiles): 0.762(22) at beta 0,
+  which only looked right because its error is large, and 4.88(8) at beta 2, half of the known 10.4 to 11.3.
 
 The end term is not small beside a logarithm, and it is not independent of the height difference. What
 stands is the exact statement and its bound. What can be said of screening is only the bound itself: the net
@@ -293,7 +294,7 @@ elasticity looked at through a reader) gave nothing on it either; that is no pro
 References thread is asked to check; the credit given in the M7 note and in pull request 21 (Tang and Jaric for the pairing of
 shapes along a row) holds here too.
 
-## 7. What M8 measures because of this
+## 7. What M8 measures because of this, and what came out
 
 1. Mismatch density behind the front at equal distance and at equal time since it passed, for
    speeds from 0.003 to 1, with the matched uniform cooling and the instant quench from the
@@ -305,6 +306,20 @@ shapes along a row) holds here too.
 5. Cells of different width W, for steady state and for the instability of Joseph and Elser.
 6. The heat-bath rule at one speed, to see that the sign of the effect is not a property of
    the Metropolis rule.
+
+**What came out** (3,320 runs; the record with every number is `docs/m8/exit-test.md`, Section 3):
+
+* The slower the front, the fewer mismatches at equal distance behind it. Compared with uniform cooling of the same local history
+  it leaves **more** just behind it, 2.15(0.24) times as many at v = 0.003 (cold side 6), 1.39(0.09) at 0.01, 1.15(0.03) at 0.1 and
+  1.02(0.01) at 1.
+* The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
+  above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. With the cold side at beta 4 slow fronts end worse.
+* At the slowest speeds the excess is about as large as the excess of mismatches without a partner on their piece of ribbon. These are
+  the ones that Section 6 ties to the drift of the ribbon where it crosses the line.
+* The best cold side for a front of v = 0.01 is at beta 3 to 3.5, not the coldest: there the traps open while the front passes.
+* The waves along the front line are not smoother than after uniform cooling.
+* That Pe alone orders the excess was **not** confirmed: the criterion failed (rank correlation -0.72, limit -0.8). The cell was too
+  short for the widest ramp. A follow-up with lines fixed before its runs is in Section 5 of the record.
 
 ## 8. Sources and how they were read
 

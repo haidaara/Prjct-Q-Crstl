@@ -1,10 +1,12 @@
 """M8: looks taken AFTER the exit test was read, to understand criterion 3.1, which failed. They decide
-nothing and change no verdict (exit test, Section 3.9). Log: docs/m8/logs/after_the_fact.log
+nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_the_fact.log
 
 1. The ramp of a front of width w reaches the ramp of its mirror image once Y + w > H / 2: from then on there is no
    fully hot tiling left. For w = 30 that is so from Y = 38.75 on, for w = 10 from 58.75, for w = 3 from 65.75,
    while all fronts are read from Y = 30 to 68. The ratio front / uniform is read again in windows of Y.
 2. How much of the excess just behind the front is made of mismatches without a partner on their piece of ribbon.
+3. The finished cell, front against uniform cooling, at every cold side of part 5 (the exit test prints them without a
+   comparison).
 """
 import json
 import sys
@@ -58,6 +60,13 @@ def main():
             share = [np.mean([sum(r["charges"]["unpaired"]) for r in runs]) / np.mean([sum(r["charges"]["count"]) for r in runs]) for runs in (f, u)]
             out[f"excess/{cold:g}/{v:g}"] = {"all": X.mean_err(all_), "unpaired": X.mean_err(single), "share": share}
             say(f"   cold {cold:g} v {v:<6g} excess {X.pm(all_, 1)}, of it unpaired {X.pm(single, 1)}; unpaired share of all: front {share[0]:.2f}, uniform {share[1]:.2f}")
+    say("\n3. the finished cell after settling, mismatches, front against matched uniform cooling (paired over hot starts)")
+    for v in P.COLD_SPEEDS:
+        for cold in sorted(set(P.COLD_SCAN) | set(P.COLD)):
+            f, u = ([r["settled"]["E"] for r in X.get(kind, v, cold=cold)] for kind in ("front", "uniform"))
+            r, e = X.ratio(f, u)
+            out[f"finished/{v:g}/{cold:g}"] = {"front": X.mean_err(f), "uniform": X.mean_err(u), "ratio": [r, e], "z": X.z_paired(f, u)}
+            say(f"   v {v:<5g} cold {cold:<4g} front {X.pm(f, 1)}, uniform {X.pm(u, 1)}, ratio {r:.2f}({e:.2f}), z {X.z_paired(f, u):+.1f}")
     (C.LOGS / "after_the_fact.log").write_text("\n".join(lines) + "\n")
     (C.LOGS / "after_the_fact.json").write_text(json.dumps(out, indent=0))
 

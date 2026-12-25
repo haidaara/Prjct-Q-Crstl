@@ -69,8 +69,7 @@ def fig_speed(r):
             if cold == P.COLD[0]:
                 ax.set_title(ZONE_WORD[z])
         row[0].set_ylabel(f"mismatches per 1,000 tiles\ncold side at beta {cold:g}")
-    for ax in axes[1]:
-        ax.set_xlabel("speed of the front (edge lengths per sweep)")
+    axes[1, 1].set_xlabel("speed of the front (edge lengths per sweep)")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.04))
     fig.suptitle("Mismatches behind the front, compared at equal time since the cold arrived", x=0.07, ha="left", color=INK, fontsize=11)
@@ -100,11 +99,11 @@ def fig_finished(r):
         for kind in ("front", "uniform"):
             line(ax, P.SPEEDS, [r["order"][f"{cold:g}/{v:g}/settled"][kind] for v in P.SPEEDS], kind)
         ax.set_xscale("log")
-        ax.set_ylim(bottom=0)
         ax.set_title(f"cold side at beta {cold:g}")
         ax.set_xlabel("speed of the front (edge lengths per sweep)")
     axes[0].set_ylabel("mismatches per 1,000 tiles\nleft in the finished cell")
     axes[0].legend(frameon=False, fontsize=8)
+    axes[0].set_ylim(bottom=0)
     save(fig, "finished_cell")
 
 
@@ -133,11 +132,11 @@ def fig_cold(r):
     for ax, v in zip(axes, P.COLD_SPEEDS):
         for kind in ("front", "uniform"):
             line(ax, colds, [1000 * np.array(r["cold"][f"{v:g}/{kind}/{c:g}"]["settled"]) / C.cell("w55").n for c in colds], kind)
-        ax.set_ylim(bottom=0)
         ax.set_title(f"speed {v:g} edge lengths per sweep")
         ax.set_xlabel("inverse temperature of the cold side")
     axes[0].set_ylabel("mismatches per 1,000 tiles\nleft in the finished cell")
     axes[1].legend(frameon=False, fontsize=8)
+    axes[0].set_ylim(bottom=0)
     save(fig, "cold_side_temperature")
 
 

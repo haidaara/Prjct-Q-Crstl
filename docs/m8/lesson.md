@@ -34,7 +34,7 @@ when it grows from a seed. For defects that form at a phase transition this is k
    runs could have missed an advantage of up to 24% in the worst case, and of up to 13% at high speed. With the milder cold side,
    slow fronts end clearly worse.
 5. **Very cold is not best.** A cold side that is a little warmer (beta 4 instead of 6) leaves about a quarter of the
-   mismatches at the slowest speed. A bit of heat opens the traps in which pairs get stuck (M6).
+   mismatches at the slowest speed. The best of the values tried lies between beta 3 and 3.5. A bit of heat opens the traps in which pairs get stuck (M6).
 
 ## The one line that can be proved
 
@@ -56,6 +56,9 @@ are the same thing, counted along a ribbon. The runs obey it in every piece of e
   1,500 sweeps). Comparing runs in detail found it within an hour; averaging the two answers would have hidden it.
 * **A test was missing.** A gate planted a mistake in the reading time of the control, and no test noticed. The code was right,
   but nobody would have known if it had not been. There is a test now.
+* **One of my own predictions failed its test.** A single number (how far mismatches walk while the band passes) was to order all
+  conditions. It did not, for the widest band. The likely cause is that my cell was too short for that band. The failed line stays
+  in the record; new runs test the cause.
 * **"Nothing was found" needs a number.** "The front is not better" is worth only as much as the smallest advantage the runs
   could have seen. That number stands beside the claim.
 
