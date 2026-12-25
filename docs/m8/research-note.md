@@ -1,0 +1,206 @@
+# M8 research note: a cold front that moves through a disordered tiling
+
+Milestone M8 of the master plan (rev 288), route 8a. The question in one sentence: when order
+spreads because a cold zone moves over a hot, disordered tiling, how good is the order it
+leaves behind, how does that depend on the speed of the front, and does the front do anything
+that cooling the whole sample at once would not do?
+
+This is an **ordering front**, not growth by attachment. The number of tiles is fixed, there
+is no surface at which tiles arrive, and the hot tiling stands in for the liquid. Route 8b
+(attachment) is decided after this milestone.
+
+How each source was read is stated in Section 7. "Extract" means a machine summary of the
+page or its abstract, not my own reading of it.
+
+## 1. What is known about moving cold fronts
+
+**Cooling everywhere at once (Kibble and Zurek).** A system cooled through a transition at a
+finite rate cannot follow equilibrium once its relaxation time is longer than the time left.
+It freezes in patches of the size the correlation length had at that moment. Slower cooling
+gives larger patches and fewer defects (del Campo and Zurek 2014, extract).
+
+**A front that moves.** When the temperature is not uniform, the part that is already ordered
+can hand its choice of order to its neighbour. Whether it does depends on two speeds: the
+speed v of the front, and the speed s at which a choice of order can spread, s = (correlation
+length) / (relaxation time) at the moment of freezing. For v above s every place chooses for
+itself and the result is that of uniform cooling. For v below s the choice is inherited and
+defects are strongly suppressed (del Campo and Zurek 2014, Eq. 37; Dziarmaga, Laguna and Zurek
+1999; extracts). So the common expectation is: **a slow front leaves fewer defects than
+uniform cooling at the same local rate.**
+
+**When the transition is at zero temperature.** Krapivsky (2010, extract) cools the
+one-dimensional Ising chain, which orders only at T = 0. The domain walls that remain follow a
+power of the cooling rate, with a logarithm for schedules in which the wall density falls
+exponentially. The four-level Penrose model is of this kind: Tang and Jarić (1990) find
+long-range order only at T = 0, so there is no temperature at which an ordered side and a
+disordered side meet at a sharp transition. The first part of the expectation above can
+therefore fail here, and Section 4 says how.
+
+**Growth of random tilings.** Joseph and Elser (1997, 2000; read) let a square-triangle tiling
+grow at a fluctuating surface. Slower growth gives a stiffer tiling, up to the equilibrium
+value; the strain left by growth vanishes with the speed; the distance between tears in the
+grown tiling follows 1/distance ~ D (mu - mu_max), that is speed over diffusion constant.
+They measure stiffness only from waves along the front, because along the growth direction the
+sample records "the statistics of a one-dimensional random walk". When the number of allowed
+levels is restricted they meet a growth instability. Our model has four levels, so the plan
+asks for a check of it.
+
+**Phason waves relax slowly.** A phason wave of wave number p relaxes at the rate D p^2
+(Henley 1991, Sec. 6.5, read by the References thread). A front of speed v that meets a wave
+of length L along its line has the time L / v to smooth it, against a relaxation time
+L^2 / (4 pi^2 D).
+
+## 2. What M5 to M7 already fix
+
+* Equilibrium mismatches per tile: e(beta) = (2 beta - 1.3838) exp(-2 beta) + (2 beta +
+  2.1820) exp(-4 beta) (Tang and Jarić Eq. 6.11, met by M5). At beta 4 this is 0.0022, so 21
+  mismatches on 9,349 tiles; at beta 6 it is 0.00007, less than one.
+* Stiffness K: 0.76 to 0.77 at beta 0, 2.54 to 2.60 at beta 1, 10.4 to 11.3 at beta 2 (gates).
+* A quench to zero temperature ends in traps: a pair of opposite mismatches on one ribbon that
+  sits in two worms that do not join (M6 and its cross-check). At inverse temperature beta a
+  trap lasts about 0.23 exp(2 beta) sweeps: 690 sweeps at beta 4 and 37,000 at beta 6.
+* On a periodic cell every ribbon is closed and its net side never changes (M7). Mismatches
+  come and go only in opposite pairs. The mismatches the cell cannot lose ("singles") are
+  counted by the ribbon bound: 4 on the cell used here.
+* Next to a pinned region the position of the tiling relative to it is the slowest coordinate
+  (gates). A front that starts at a pinned seed must record it.
+
+## 3. The set-up
+
+Take a long periodic cell with height H across the front and width W along it. A strip of
+ideal tiling at height 0 is pinned: the seed. The rest is brought to infinite temperature with
+the seed in place. Then two mirror fronts run outward from the seed, up and down, and meet at
+height H/2. The inverse temperature at distance y from the seed line is
+
+    beta(y, t) = beta_c * clip((Y(t) + w - y) / w, 0, 1),        Y(t) = Y(0) + v t,
+
+cold (beta_c) up to Y, hot (beta = 0) beyond Y + w, linear between. Three numbers describe a
+front: its speed v, the width w of its temperature ramp, and the cold temperature beta_c.
+
+**Local history.** A place that the ramp passes is cooled linearly in beta during
+theta = w / v sweeps. The **matched control** is the whole cell cooled with the same history:
+beta = beta_c * min(1, t / theta) everywhere. Whatever differs between front and control at
+equal time since the cold end passed is the front's own doing. This is the comparison the plan
+asks for. The second control is the instant quench, theta = 0.
+
+**Temperature of a flip.** With a temperature that varies in space, the forward and the
+reverse move must read the same temperature. The kernel reads it at the centre of the hexagon,
+which is the same before and after the flip.
+
+## 4. What to expect here
+
+**Uniform cooling.** Mismatches of free pairs diffuse and annihilate. The distance between
+them grows as exp(beta) and the time to cross it as exp(2 beta), so cooling at the rate
+R = beta_c / theta falls out of equilibrium when exp(-2 beta) is about R / D, and leaves a
+density of the order (R / D) times a logarithm. This is an estimate, not a result.
+
+**The front.** Two effects compete, and they act on different things.
+
+1. *Mismatches cross the front.* In the time it takes the front to pass, mismatches diffuse
+   sideways. The number that decides is Pe = v w / (2 D beta_c): the time to diffuse over the
+   distance on which the density changes by a factor e, divided by the time in which the
+   ramp cools a place by that factor. For Pe well above 1 the front is uniform cooling with a
+   delay. For Pe below 1 the warm side keeps feeding mismatches into the cold side, which then
+   holds **more** of them than the matched control. There is nothing that would make the
+   feeding work the other way round, because the warm side is always the richer one.
+2. *The cold side is a stiff wall.* Long waves in the warm side are pinned where they touch
+   it. For a slow front the waves **along** the front line are smoothed before they freeze.
+   **Across** it, each new row takes over the position of the row before plus a small random
+   step, so the tiling drifts away from the seed like a random walk (Joseph and Elser).
+
+With D = 0.5 and beta_c = 6, Pe = 1 at v = 0.6 for w = 10.
+
+So the expected suppression by a slow front should be seen in the long waves along the front
+line, and **not** in the count of mismatches. This contradicts the usual reading of the
+Kibble-Zurek picture for fronts. The reason is that there is no finite-temperature transition
+and no small set of choices to inherit: the order here is a continuous displacement, and the
+defects are not frozen boundaries between choices but thermal pairs that a warm region makes
+all the time.
+
+**What stays behind.** Far behind the front the free pairs are gone and the trapped ones
+remain. They live 0.23 exp(2 beta_c) sweeps. If the cold side is warm enough to open traps
+within the time the front takes to pass, the front also repairs; if it is colder, the traps
+and the drift they hold are frozen in. The cold temperature then matters as much as the speed.
+
+## 5. What the pilot runs showed
+
+Pilot runs have seeds `m8/pilot/...`; they are not results. Cell of 9,349 tiles, H = 137.5,
+W = 55.2 edge lengths. Densities are mismatches per 1,000 square edge lengths, errors in
+brackets.
+
+*Instant front (w = 0), no seed, 8 runs per speed.* At equal time since it passed, the density
+is that of the uniform quench at every speed tried (0.003 to 0.1). No suppression.
+
+*Ramped fronts against the matched control, no seed, beta_c = 6, 12 runs each.* First column:
+within a quarter of theta behind the cold end.
+
+| theta | front w = 3 | front w = 10 | front w = 30 | uniform |
+|---|---|---|---|---|
+| 30 | 106 | 77 | 74 | 74 |
+| 120 | 74 | 37 | 32 | 30 |
+| 480 | 64 | 22 | 11.5 | 10 |
+
+The narrow front leaves more, and the front approaches the control as it widens. The values of
+Pe are, from the top, 0.05, 0.6, 5; 0.01, 0.14, 1.3; 0.003, 0.03, 0.3. The order of the excess
+follows Pe.
+
+*Long waves after the whole cell is cold (24 runs), theta = 120.* 1/K of the longest wave along
+the front line: 0.013(2), 0.024(4), 0.034(7) for w = 3, 10, 30 against 0.062(8) after uniform
+cooling. Across the front, third wave, theta = 480: 0.173(34), 0.142(40), 0.061(14) against
+0.040(9). Smoother along, rougher across.
+
+*With a pinned seed, w = 10 (8 runs per point).* Density 10 to 20 and 40 to 55 behind the cold
+end, and the mean square drift of a row 40 edge lengths from the seed:
+
+| v | density at 10-20 | at 40-55 | drift, beta_c = 6 | density at 10-20 | at 40-55 | drift, beta_c = 4 |
+|---|---|---|---|---|---|---|
+| 1 | 87 | 52 | 0.83 | 90 | 51 | 0.78 |
+| 0.3 | 42 | 25 | 0.73 | 46 | 26 | 0.72 |
+| 0.1 | 22 | 16 | 0.57 | 22 | 17 | 0.60 |
+| 0.03 | 13.5(1.6) | 13(2) | 0.39 | 12.3(1.0) | 11(1) | 0.21 |
+| 0.01 | 12.1(2.2) | 10.5(1.5) | 0.39 | 10.3(0.5) | 10.5(1.2) | 0.21 |
+| 0.003 | 6.1(0.7) | 9.2(1.7) | 0.16 | 7.7(0.5) | 5.0(0.5) | 0.02 |
+
+(The left three columns are for beta_c = 6.) The density falls as the front slows. Far behind a slow and very cold front it stops falling:
+what is left does not heal. With the warmer cold side the slowest front follows the seed.
+
+*Relaxation of the longest waves in equilibrium.* D = 0.22, 0.41, 0.57, 0.58 square edge
+lengths per sweep at beta 0, 1, 2, 3 (errors about a tenth).
+
+*A linear wave theory with these K and D and no fitted number* gives a drift at 40 of 0.91 at
+v = 1, beta_c = 4 (pilot 0.78), but 0.16 at v = 0.3 (0.72) and 0.003 at v = 0.01 (0.21). It
+assumes that the cold tiling still flows as in equilibrium. The gap is the memory that the
+traps hold. It narrows only for the slowest front with the warmer cold side (0.002 against
+0.02).
+
+## 6. What M8 measures because of this
+
+1. Mismatch density behind the front at equal distance and at equal time since it passed, for
+   speeds from 0.003 to 1, with the matched uniform cooling and the instant quench from the
+   **same** hot starts.
+2. The same at other widths of the ramp, to test that Pe decides.
+3. The drift from the seed row by row, and the waves along and across the front.
+4. Cold temperatures from 2 to 6, each followed by the same short quench, to separate frozen
+   from thermal mismatches: which cold side leaves the best tiling at a given speed?
+5. Cells of different width W, for steady state and for the instability of Joseph and Elser.
+6. The heat-bath rule at one speed, to see that the sign of the effect is not a property of
+   the Metropolis rule.
+
+## 7. Sources and how they were read
+
+| Source | Read |
+|---|---|
+| Tang and Jarić, Phys. Rev. B 41, 4524 (1990) | on the page, earlier milestones |
+| Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer |
+| Joseph and Elser, Mater. Sci. Eng. A 294-296, 254 (2000) | whole paper, text layer |
+| Henley, in *Quasicrystals: The State of the Art* (1991), Secs. 6.5, 6.6, 11.8 | by the References thread (brain map 13, 20, 23) |
+| del Campo and Zurek, arXiv:1310.1600 | extract; Eq. 37 as quoted there |
+| Dziarmaga, Laguna and Zurek, cond-mat/9810396 | extract |
+| Volovik, cond-mat/9905320 | extract |
+| Krapivsky, arXiv:1001.0741 | extract |
+| arXiv:2401.04342 (slowly quenched Ising chains) | extract |
+| arXiv:1906.07045 (phasonic diffusion in a colloidal quasicrystal model) | extract |
+| Han et al., Nature Communications 12, 5790 (2021) | extract |
+| Zurek and Dorner 2008 | **not read** (page could not be opened) |
+
+Before the paper, the extracts in this table must be read on the page.
