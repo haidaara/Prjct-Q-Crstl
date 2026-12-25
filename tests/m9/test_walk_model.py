@@ -5,6 +5,9 @@ import numpy as np
 import pytest
 
 from scripts.m9 import walk_model as W
+from src.sampler import fast
+
+needs_compiler = pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
 
 Piece = namedtuple("Piece", "sides free entry exit")
 LATE = 1e6
@@ -58,6 +61,7 @@ def exact(m, sides, door):
     return np.linalg.solve(a, b)[0]
 
 
+@needs_compiler
 @pytest.mark.parametrize("sides, free, entry, exit_", [
     ((0, 1, 0, 0), (True, False), 1, 0),               # a door that takes it
     ((0, 1, 0, 0), (True, False), -1, 0),              # a door that refuses it
@@ -75,6 +79,7 @@ def test_what_leaves_and_how(sides, free, entry, exit_):
     assert W.walk(piece, [LATE], "test", copies=5).sum() <= sum(map(abs, sides))
 
 
+@needs_compiler
 def test_clock():
     """One walker on one site beside its door leaves at rate 1; refused steps cost time only."""
     piece = Piece((1,), (True, False), 1, 0)

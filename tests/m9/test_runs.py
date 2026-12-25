@@ -8,6 +8,9 @@ import pytest
 
 from scripts.m9 import common as C
 from scripts.m9 import parts as P
+from src.sampler import fast
+
+needs_compiler = pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
 
 Ends = namedtuple("Ends", "free start end")
 
@@ -33,6 +36,7 @@ def test_classes():
     assert {k: C.class_of(Ends(*k)) for k in want} == want
 
 
+@needs_compiler
 def test_a_reading_does_not_touch_the_run():
     """The energies at the cold side are those of a run that is never settled in between."""
     got = C.one_run(spec())
@@ -49,6 +53,7 @@ def test_a_reading_does_not_touch_the_run():
     assert all(h["settled"] == sum(c[1] for c in h["classes"].values()) for h in got["hold"])
 
 
+@needs_compiler
 def test_losses_are_booked_with_what_came_in_taken_off():
     """Zero temperature after a quench. Only class F loses through doors, so its losses minus those through
     doors come in pairs; the door count is the net one of the run."""
@@ -70,6 +75,7 @@ def test_what_came_in_is_taken_off():
     assert C.out_through_doors({1: 2}) == -2 and C.out_through_doors({}) == 0
 
 
+@needs_compiler
 def test_door_count_after_a_hot_history_starts_at_zero():
     """Before the reading begins doors have let thousands in and out: none of that may enter."""
     got = C.one_run(spec(seed="m9/test/run/2", then="cold"))
@@ -77,6 +83,7 @@ def test_door_count_after_a_hot_history_starts_at_zero():
     assert 0 <= got["cold"][-1]["door"] <= lost
 
 
+@needs_compiler
 def test_pore_pin_and_ghost_of_one_start_stand_at_one_place():
     made = {}
     for kind in ("pore", "pin", "ghost"):
@@ -91,6 +98,7 @@ def test_pore_pin_and_ghost_of_one_start_stand_at_one_place():
     assert made["pore"] == made["pin"] == made["ghost"]
 
 
+@needs_compiler
 def test_a_front_goes_on_until_it_has_passed_every_place():
     s, _, _ = C.layout(spec())
     C.cool(s, spec())
@@ -120,6 +128,7 @@ def test_perimeter():
     assert C.perimeter(("disc", 3.0)) == pytest.approx(6 * math.pi)
 
 
+@needs_compiler
 def test_every_check_can_fail():
     """The checks are judged from stored numbers. Each number that must agree or vanish is spoilt in turn, and
     exactly the check it belongs to fails."""
