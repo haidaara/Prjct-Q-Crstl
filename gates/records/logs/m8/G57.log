@@ -759,5 +759,5 @@ C. rows of the note marked as read in part:
 [pass] C the formula of del Campo and Zurek, the relation of Joseph and Elser: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1
 [pass] D every file named by docs/m8 is in the tree: 39 names; missing: none
 [pass] E nothing was weakened: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC), baac84c (17:23) and fa0ac03 (17:29; docs and programs no gate runs); logs/m8/G57_changes.log read whole
-[UNJUDGED] F amendments of the protocol: read by the gates thread from G57_F.md; 
-G57 FAILED: 7 pass, 1 fail, 1 unjudged of 9 lines, 0 findings, 0.6 s
+[pass] F amendments of the protocol: judged by the gates thread, m8.md, 18:20 UTC: holds; G57_F.md, 31 rows, read row by row
+G57 FAILED: 8 of 9 lines, 0 findings, 1.0 s
