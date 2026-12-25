@@ -1,7 +1,7 @@
 {
  "gate": "G56",
  "title": "The geometry does not decide",
- "commit": "5f60ad974b698b71eaf09db25401b219010e0481",
+ "commit": "f479d65bf11dc6dd2b403768b3dfd6c2cd084508",
  "passed": true,
  "lines_passed": 6,
  "lines_unjudged": 0,
@@ -10,34 +10,34 @@
   {
    "name": "strip8: density near",
    "passed": true,
-   "detail": "28.36(0.73) against 27.47(0.63): ratio 1.033(0.035)"
+   "detail": "28.36(0.73) against 27.47(0.63): ratio 1.033(0.035); three errors 11%, not excluded by them: a difference of 14%"
   },
   {
    "name": "strip8: density mid",
    "passed": true,
-   "detail": "16.92(0.75) against 16.09(0.65): ratio 1.052(0.063)"
+   "detail": "16.92(0.75) against 16.09(0.65): ratio 1.052(0.063); three errors 19%, not excluded by them: a difference of 24%"
   },
   {
    "name": "strip8: front / uniform near",
    "passed": true,
-   "detail": "1.169(0.036) against 1.148(0.032): ratio 1.018(0.042)"
+   "detail": "1.169(0.036) against 1.148(0.032): ratio 1.018(0.042); three errors 13%, not excluded by them: a difference of 15%"
   },
   {
    "name": "tall: density near",
    "passed": true,
-   "detail": "29.21(0.5) against 27.47(0.63): ratio 1.063(0.030)"
+   "detail": "29.21(0.5) against 27.47(0.63): ratio 1.063(0.030); three errors 9%, not excluded by them: a difference of 15%"
   },
   {
    "name": "tall: density mid",
    "passed": true,
-   "detail": "18.69(0.63) against 16.09(0.65): ratio 1.162(0.061)"
+   "detail": "18.69(0.63) against 16.09(0.65): ratio 1.162(0.061); three errors 18%, not excluded by them: a difference of 34%"
   },
   {
    "name": "tall: front / uniform near",
    "passed": true,
-   "detail": "1.145(0.026) against 1.148(0.032): ratio 0.998(0.036)"
+   "detail": "1.145(0.026) against 1.148(0.032): ratio 0.998(0.036); three errors 11%, not excluded by them: a difference of 11%"
   }
  ],
  "findings": [],
- "seconds": 5.6
+ "seconds": 42.9
 }

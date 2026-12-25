@@ -6,6 +6,7 @@ Hot starts: gates/m8_hot_starts.py, sets strip and tall. Seeds of the runs: gate
 Lines: density near and mid for Y from 38 to 68, and the ratio front / uniform (near, front at the same Y, uniform at
 readings 0 to 9), each over the production value of w55 "within 10% beyond three standard errors". Set and production are
 independent samples; each ratio front / uniform has its jackknife error over its own pairs.
+Beside each line (gates thread, 17:27 UTC, 25 December 2026, after the lines had passed; no line changes): three errors, and the difference they do not exclude.
 
 Run:  python gates/g56_geometry.py run [WORKERS [SETS]] | close          (SETS: strip8,tall; one of them alone for another machine)
 """
@@ -62,7 +63,8 @@ def close():
         for what, (x, dx) in mine.items():
             y, dy = base[what]
             ratio, error = x / y, x / y * math.hypot(dx / x, dy / y)
-            gate.line(f"{which}: {what}", T.within(ratio, error, 0.10), f"{x:.4g}({dx:.2g}) against {y:.4g}({dy:.2g}): ratio {ratio:.3f}({error:.3f})")
+            gate.line(f"{which}: {what}", T.within(ratio, error, 0.10), f"{x:.4g}({dx:.2g}) against {y:.4g}({dy:.2g}): ratio {ratio:.3f}({error:.3f}); three errors {3 * error:.0%}, "
+                      f"not excluded by them: a difference of {abs(ratio - 1) + 3 * error:.0%}")
     gate.close()
 
 
