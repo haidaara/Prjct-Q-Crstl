@@ -1,4 +1,4 @@
-A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
+A. logs of docs/m8/logs: 145,195 characters, 49,899 numbers in JSON files
    exit-test.md         3,320  verbatim in a log
    exit-test.md           3.1  verbatim in a log
    exit-test.md           3.1  verbatim in a log
@@ -379,6 +379,44 @@ A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
    exit-test.md          0.37  verbatim in a log
    exit-test.md           145  verbatim in a log
    exit-test.md          0.01  verbatim in a log
+   exit-test.md           0.1  verbatim in a log
+   exit-test.md         1.033  JSON number 1.0333333333333334
+   exit-test.md         0.035  verbatim in a log
+   exit-test.md         1.052  JSON number 1.0517579353500002
+   exit-test.md         0.063  verbatim in a log
+   exit-test.md         1.018  JSON number 1.0177121007124543
+   exit-test.md         0.042  verbatim in a log
+   exit-test.md        15,127  verbatim in a log
+   exit-test.md         222.5  verbatim in a log
+   exit-test.md         137.5  verbatim in a log
+   exit-test.md         1.063  JSON number 1.0626243125
+   exit-test.md         0.030  verbatim in a log
+   exit-test.md         1.162  JSON number 1.1623028229949635
+   exit-test.md         0.061  verbatim in a log
+   exit-test.md         0.998  JSON number 0.9979129911876113
+   exit-test.md         0.036  verbatim in a log
+   exit-test.md         18.69  verbatim in a log
+   exit-test.md          0.63  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md         16.09  verbatim in a log
+   exit-test.md          0.65  verbatim in a log
+   exit-test.md           2.9  verbatim in a log
+   exit-test.md           1.9  verbatim in a log
+   exit-test.md           2.6  verbatim in a log
+   exit-test.md         16.79  verbatim in a log
+   exit-test.md          0.62  verbatim in a log
+   exit-test.md         15.00  verbatim in a log
+   exit-test.md          0.50  verbatim in a log
+   exit-test.md           2.2  verbatim in a log
+   exit-test.md         1.145  verbatim in a log
+   exit-test.md         0.026  verbatim in a log
+   exit-test.md         1.148  verbatim in a log
+   exit-test.md         0.032  verbatim in a log
+   exit-test.md         1.114  verbatim in a log
+   exit-test.md         0.031  verbatim in a log
+   exit-test.md         1.073  verbatim in a log
+   exit-test.md         0.037  verbatim in a log
+   exit-test.md           0.1  verbatim in a log
    exit-test.md           3.7  verbatim in a log
    exit-test.md           7.1  verbatim in a log
    exit-test.md           4.7  verbatim in a log
@@ -409,6 +447,7 @@ A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
    exit-test.md           1.5  verbatim in a log
    exit-test.md           3.9  verbatim in a log
    exit-test.md          0.01  verbatim in a log
+   exit-test.md           0.1  verbatim in a log
    exit-test.md           2.0  verbatim in a log
    exit-test.md           0.3  verbatim in a log
    exit-test.md           4.2  verbatim in a log
@@ -419,6 +458,8 @@ A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
    exit-test.md           3.1  verbatim in a log
    exit-test.md          0.01  verbatim in a log
    exit-test.md         0.003  verbatim in a log
+   exit-test.md           0.1  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
    exit-test.md           2.3  verbatim in a log
    exit-test.md          0.03  verbatim in a log
    exit-test.md          0.01  verbatim in a log
@@ -643,6 +684,12 @@ A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
    M8-result-su          1.23  verbatim in a log
    M8-result-su          0.19  verbatim in a log
    M8-result-su          0.01  verbatim in a log
+   M8-result-su           0.1  verbatim in a log
+   M8-result-su        15,127  verbatim in a log
+   M8-result-su         1.145  verbatim in a log
+   M8-result-su         0.026  verbatim in a log
+   M8-result-su         1.148  verbatim in a log
+   M8-result-su         0.032  verbatim in a log
    M8-result-su         0.003  verbatim in a log
    M8-result-su           2.1  verbatim in a log
    M8-result-su           2.7  verbatim in a log
@@ -683,13 +730,14 @@ A. logs of docs/m8/logs: 143,740 characters, 49,896 numbers in JSON files
    M8-result-su         0.003  verbatim in a log
    M8-result-su           3.1  verbatim in a log
    M8-result-su           3.1  verbatim in a log
-[pass] A every number of the record in a log: 684 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 679, without thousands separators 684; found in no log: none; beside: only a part of a longer number none
-B. 'per 1,000 tiles': 6 times
+[pass] A every number of the record in a log: 731 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 726, without thousands separators 731; found in no log: none; beside: only a part of a longer number none
+B. 'per 1,000 tiles': 7 times
      note: Densities are mismatches per 1,000 tiles, errors in brackets (the first version of this section counted by area; converted with 1.231 tiles per unit area).
      protocol: * Density: mismatches per 1,000 tiles.
      protocol: * Equilibrium at the cold side is not zero mismatches: 0.065 per 1,000 tiles at beta 6 and 2.2 at beta 4 (Tang and Jarić Eq.
      exit-test.md, Section 3 on: Mismatches per 1,000 tiles just behind the front (0 to 10 edge lengths), cold side 6; the controls at equal time since the cold arrived:
      exit-test.md, Section 3 on: With cold side 4 the excess is there at the same place too: 4.61(0.25) against 2.80(0.10) mismatches per 1,000 tiles, 1.65(0.11) (z +6.7; as committed 1.77(0.10)).
+     exit-test.md, Section 3 on: I read the same runs with my own functions (`taller_cell.py`, log `taller_cell.log`): behind the front 18.69(0.63) mismatches per 1,000 tiles in the mid zone against 16.09(0.65) (z +2.9), and more at 
      M8-result-summary.md: Mismatches per 1,000 tiles just behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 [pass] B one unit for the density: 'per 1,000 tiles' in M8-result-summary.md, exit-test.md, Section 3 on, note, protocol
 C. rows of the note marked as read in part:
@@ -708,7 +756,7 @@ C. rows of the note marked as read in part:
 [pass] C no source read in part carries a statement of the record: 12 rows, names looked for: Achim, Dziarmaga, Han, Hielscher, Kapfer, Krapivsky, Laguna, Löwen, Martinsons, Ruiz, Schmiedeberg, Their, Volovik, Zurek, del Campo; in the record: none
 [pass] C Zurek and Dorner 2008 is not cited: named in: no file of docs/m8
 [pass] C the formula of del Campo and Zurek, the relation of Joseph and Elser: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1
-[pass] D every file named by docs/m8 is in the tree: 38 names; missing: none
-[pass] E nothing was weakened: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC) and baac84c (17:23 UTC, docs and two programs only); logs/m8/G57_changes.log read whole
+[pass] D every file named by docs/m8 is in the tree: 39 names; missing: none
+[pass] E nothing was weakened: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC), baac84c (17:23) and fa0ac03 (17:29; docs and programs no gate runs); logs/m8/G57_changes.log read whole
 [UNJUDGED] F amendments of the protocol: read by the gates thread from G57_F.md; 
-G57 INCOMPLETE: 7 pass, 0 fail, 1 unjudged of 8 lines, 0 findings, 3.2 s
+G57 INCOMPLETE: 7 pass, 0 fail, 1 unjudged of 8 lines, 0 findings, 4.7 s

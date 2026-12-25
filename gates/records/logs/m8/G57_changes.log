@@ -1,4 +1,4 @@
-Changes of M8 from the protocol commit db804d6 (pass lines) and from bf44bc8 (tests) to 97526c8
+Changes of M8 from the protocol commit db804d6 (pass lines) and from bf44bc8 (tests) to fa0ac03
 
 1. PASS LINES
 
@@ -464,35 +464,147 @@ index 636ec31..2a3f611 100644
 +   that does (Section 3.2): it changes the size of the excess, not its sign. Gate G52 B measures the same by another hand.
  2. Whether Pe alone fixes the size of the excess, and not only its order (Section 5).
 
-12 commits. Lines changed in all: 2 files changed, 272 insertions(+), 3 deletions(-)
+== 7f887d7 2026-12-25T16:02:42+00:00 M8: affected criteria with the control at the same place (both forms; 3.1 stays failed as committed); the excess sits close behind the front, the far-zone one came from the control's place
+diff --git a/docs/m8/exit-test.md b/docs/m8/exit-test.md
+index 2a3f611..c24ed23 100644
+--- a/docs/m8/exit-test.md
++++ b/docs/m8/exit-test.md
+@@ -227,4 +227,4 @@ All zones and the cold side 4 are in the log; figures `density_against_speed.png
+ 
+-**The control at the same place** (Independent review, 480 controls made again digit for digit, log `independent-review/place_compare.log`; no
+-criterion rests on it). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
++**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 560 of them for the far zone, all with the stored counts digit for
++digit; the Independent review had found the same numbers for 480 of them with a program of its own, `independent-review/place_compare.log`). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
+ the pinned strip a slowly cooled cell holds up to twice as many mismatches as further out, which raises the control. At the same time and the same place the
+@@ -238,4 +238,24 @@ excess is larger:
+ | 0.1 | 1.15(0.03) | 1.17(0.04) | 1.15(0.03) | 1.16(0.03) |
++| 0.3 | 1.06(0.02) | 1.06(0.02) | 1.04(0.02) | 1.03(0.02) |
+ | 1 | 1.02(0.01) | 1.01(0.01) | 1.02(0.01) | 1.01(0.01) |
+ 
++The affected criteria in both forms (asked for by gate G52 B; the first form is the committed one and decides):
++
++| | control over the whole free part (committed) | control at the same place |
++|---|---|---|
++| 2.3, cold side 6 and 4: smallest z of the excess (at least 3) | +5.62, +8.39: pass | +8.26, +12.34: pass |
++| 2.4, cold side 6 and 4: z of its fall with speed (at least 3) | +4.79, +10.23: pass | +5.44, +12.72: pass |
++| 3.1: rank correlation with Pe (at most -0.8) | **-0.72: fail** | -0.91: pass |
++| 7.1: heat bath, z of the excess (at least 3) | +4.71: pass | +7.42: pass |
++| 4.2: whole finished cells | pass | the same numbers: place is the same already |
++
++**The excess sits close behind the front.** Further back the same reading takes the apparent excess away:
++
++* *10 to 30 behind:* it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
++  (1.08(0.03) with both, z +2.7 and +3.1).
++* *30 to 55 behind:* the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
++  with cold side 6 (z +4.4) and 1.35(0.06) with 4 (z +6.3). At the same place it is 0.98(0.04) and 1.07(0.05); for v from 0.01 to 10 none of the 14 comparisons
++  differs from 1 by three errors. The ratios of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
++  control's place, not of the front. No criterion used them. At v = 0.003 the far zone was not read again.
++
+ So the size of the excess at the slowest speed depends on where and when it is read. With the front read from Y = 30 to 68 it is 2.15 against the whole free part and 2.55
+@@ -252,3 +272,4 @@ The rank correlation of front / uniform (near) with Pe is -0.72 over the 12 cond
+ ramp break the order: 0.83(0.09) at v = 0.01 and 0.97(0.04) at v = 0.1, while other widths at the same Pe give 1.37(0.06) and 1.34(0.02), and
+-1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, is that the cell is too short for the wide ramp. New runs with
++1.06(0.02). So Pe alone does not order these runs. (The program computed Pe with rounding errors, which put conditions of equal Pe in an
++accidental order; taken as equal they give -0.75, `same_place.log`. The line fails either way.) A likely reason, seen only afterwards, is that the cell is too short for the wide ramp. New runs with
+ lines fixed beforehand agree with it (Section 5).
+@@ -346,2 +367,5 @@ was changed:
+    cells after equal total time; the direct test is 2.3 (Section 3.4). "Fed from the hot side" is now "consistent with".
++8. *The affected criteria with the control at the same place* (asked for by the gates thread for G52 B): both forms stand in Section 3.2. One verdict differs between them:
++   3.1 fails as committed and would pass at the same place. The committed form decides: 3.1 stays failed. The same reading showed that the excess in the far zone,
++   which the log prints and no criterion uses, comes from the control's place.
+
+== baac84c 2026-12-25T17:22:27+00:00 M8: far zone read at the same place for v = 0.003 too; the excess reaches further there with cold side 4, sentences limited to the speeds they hold for
+diff --git a/docs/m8/exit-test.md b/docs/m8/exit-test.md
+index c24ed23..c7f9d4c 100644
+--- a/docs/m8/exit-test.md
++++ b/docs/m8/exit-test.md
+@@ -227,3 +227,3 @@ All zones and the cold side 4 are in the log; figures `density_against_speed.png
+ 
+-**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 560 of them for the far zone, all with the stored counts digit for
++**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 640 of them once more for the far zone, all with the stored counts digit for
+ digit; the Independent review had found the same numbers for 480 of them with a program of its own, `independent-review/place_compare.log`). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
+@@ -251,10 +251,14 @@ The affected criteria in both forms (asked for by gate G52 B; the first form is
+ 
+-**The excess sits close behind the front.** Further back the same reading takes the apparent excess away:
++**How far back the excess reaches.** From v = 0.01 on it sits close behind the front. The slowest front is different.
+ 
+-* *10 to 30 behind:* it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
+-  (1.08(0.03) with both, z +2.7 and +3.1).
+-* *30 to 55 behind:* the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
++* *10 to 30 behind,* ramp 10: it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
++  (1.08(0.03) with both, z +2.7 and +3.1). Behind the sharper ramp of 3 it is larger: 1.31(0.10) at 0.01 and 1.16(0.04) at 0.1 (z +3.5 and +5.0).
++* *30 to 55 behind,* ramp 10 only: the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
+   with cold side 6 (z +4.4) and 1.35(0.06) with 4 (z +6.3). At the same place it is 0.98(0.04) and 1.07(0.05); for v from 0.01 to 10 none of the 14 comparisons
+-  differs from 1 by three errors. The ratios of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
+-  control's place, not of the front. No criterion used them. At v = 0.003 the far zone was not read again.
++  differs from 1 by three errors. These runs exclude an excess above 35% at v = 0.01 and above 21% for v = 0.03 and faster (three standard errors), not a smaller one. At
++  these speeds the ratios above 1 of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
++  control's place, not of the front. No criterion used them.
++* *30 to 55 behind at v = 0.003:* here the place is not the reason. With cold side 4 the excess is there at the same place too: 4.61(0.25) against 2.80(0.10) mismatches per
++  1,000 tiles, 1.65(0.11) (z +6.7; as committed 1.77(0.10)). With cold side 6 it is 1.23(0.19) (z +1.4; as committed 1.85(0.26)), too uncertain to tell. The gate runner found
++  the same numbers with its own program. An earlier version of this record (7f887d7) named no speed when it called the far-zone ratios an effect of the place; that was wrong here.
+ 
+@@ -369,3 +373,3 @@ was changed:
+    3.1 fails as committed and would pass at the same place. The committed form decides: 3.1 stays failed. The same reading showed that the excess in the far zone,
+-   which the log prints and no criterion uses, comes from the control's place.
++   which the log prints and no criterion uses, comes from the control's place for v = 0.01 and faster. At v = 0.003 with cold side 4 it is real.
+
+== fa0ac03 2026-12-25T17:28:38+00:00 M8: taller cell and wider strip of gate G56 in the record; at v = 0.1 only ratios carry over from cell to cell
+diff --git a/docs/m8/exit-test.md b/docs/m8/exit-test.md
+index c7f9d4c..823ae8a 100644
+--- a/docs/m8/exit-test.md
++++ b/docs/m8/exit-test.md
+@@ -318,2 +318,10 @@ therefore belong to this cell, not to an endless front.
+ 
++*The two lengths that part 6 leaves alone* were changed by gate G56 (another hand; six lines, all pass within 10% beyond three errors; its record is copied to
++`docs/m8/logs/gates/G56.json`), v = 0.1, ramp 10, cold side 6, 40 runs of each kind. Given is the value there over the one of our cell. Pinned strip twice as wide: near
++1.033(0.035), mid 1.052(0.063), front / uniform near 1.018(0.042). Taller cell, 15,127 tiles, height 222.5 in place of 137.5: near 1.063(0.030), mid **1.162(0.061)**, front /
++uniform near 0.998(0.036). The mid line passes only through its three errors. I read the same runs with my own functions (`taller_cell.py`, log `taller_cell.log`): behind the
++front 18.69(0.63) mismatches per 1,000 tiles in the mid zone against 16.09(0.65) (z +2.9), and more at each of four parts of the way (z +1.9 to +2.6); after uniform cooling
++16.79(0.62) against 15.00(0.50) (z +2.2). Front / uniform is the same in both cells, near 1.145(0.026) against 1.148(0.032), mid 1.114(0.031) against 1.073(0.037).
++So at v = 0.1 the densities themselves may depend on the height, by 6 to 16% at about two to three errors. From cell to cell only the ratios carry over, within 11%.
++
+ ### 3.7 The other rule, and the slowest front (part 7)
+@@ -336,3 +344,4 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
+    version: `tests_final.log` and `g47.log` in `docs/m8/logs`.
+-4. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
++4. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state. At v = 0.1 the densities may depend
++   on the height too, by 6 to 16% (Section 3.6); the ratios front / uniform do not, within 11%.
+ 5. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
+@@ -374,2 +383,4 @@ was changed:
+    which the log prints and no criterion uses, comes from the control's place for v = 0.01 and faster. At v = 0.003 with cold side 4 it is real.
++9. *After gate G56* (passes, 6 of 6): the numbers of the taller cell and the wider strip in Section 3.6, and the limit in Section 3.9, item 4, that at v = 0.1 only ratios
++   carry over from cell to cell. The record had named a dependence on the height for v = 0.01 and below only. No criterion, no verdict.
+
+15 commits. Lines changed in all: 2 files changed, 311 insertions(+), 3 deletions(-)
 
 2. TESTS
 
 == 4bca8c0 2026-12-25T10:51:17+00:00 M8: research note on moving cold fronts; sampler with a temperature that depends on place and time, checked against an exact small-cell calculation
  A tests/m8/exact_profile.py
-  new Listing
   new beta_formula
-  new hexagon_centre
   new (rest of the file)
+  new hexagon_centre
+  new Listing
 
  A tests/m8/test_front.py
-  new test_mismatch_places_agree_with_the_energy_of_m3
-  new small
-  new same_state
+  new listing
+  new (rest of the file)   (holds: skip)
   new test_runs_have_the_exact_distribution_of_a_small_cell
-  new test_long_cells_are_tilings_at_their_ribbon_bound
-  new test_wrong_calls_are_refused
+  new same_state
+  new test_flip_temperature_is_the_formula_at_the_hexagon_centre
+  new test_a_run_cut_in_pieces_is_the_same_run
+  new small
+  new test_front_far_away_or_long_past_is_a_flat_temperature
+  new test_pinned_strip_stays_and_ribbons_keep_their_net_side
   new test_snapshot_and_restore_go_on_in_the_same_way
   new test_a_flip_and_its_reverse_read_the_same_temperature
+  new test_long_cells_are_tilings_at_their_ribbon_bound
   new cell199
-  new test_front_far_away_or_long_past_is_a_flat_temperature
-  new test_a_run_cut_in_pieces_is_the_same_run
-  new test_flat_profile_repeats_run_general_move_for_move
-  new test_pinned_strip_stays_and_ribbons_keep_their_net_side
-  new listing
+  new test_wrong_calls_are_refused
   new test_equal_pairs_give_the_cell_of_m1
-  new (rest of the file)   (holds: skip)
-  new test_flip_temperature_is_the_formula_at_the_hexagon_centre
+  new test_mismatch_places_agree_with_the_energy_of_m3
+  new test_flat_profile_repeats_run_general_move_for_move
 
 == 16e3e22 2026-12-25T11:42:02+00:00 M8: runs, analysis, figures and exit-test protocol (draft before the second dry run is read)
  M tests/m8/test_front.py
@@ -536,8 +648,8 @@ index 636ec31..2a3f611 100644
     +    assert p["forced"] <= sum(got["unpaired"])
 
  A tests/m8/test_ribbon_pieces.py
-  new (rest of the file)   (holds: skip)
   new steps_of
+  new (rest of the file)   (holds: skip)
   new test_net_side_of_every_piece_follows_from_its_ends
 
 == 3e19ad6 2026-12-25T12:13:34+00:00 M8: the front sampler refuses text and booleans given as numbers (found by G47 line B)

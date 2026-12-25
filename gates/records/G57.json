@@ -1,7 +1,7 @@
 {
  "gate": "G57",
- "title": "Records and sources of M8, last commit of docs/m8: baac84c",
- "commit": "6d7905672f012ac83d6d0caef17d73e660904b45",
+ "title": "Records and sources of M8, last commit of docs/m8: fa0ac03",
+ "commit": "6a5800fea1a1b6e1fbd8fb36508ab0340eeb4dcc",
  "passed": false,
  "lines_passed": 7,
  "lines_unjudged": 1,
@@ -10,7 +10,7 @@
   {
    "name": "A every number of the record in a log",
    "passed": true,
-   "detail": "684 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 679, without thousands separators 684; found in no log: none; beside: only a part of a longer number none"
+   "detail": "731 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 726, without thousands separators 731; found in no log: none; beside: only a part of a longer number none"
   },
   {
    "name": "B one unit for the density",
@@ -35,12 +35,12 @@
   {
    "name": "D every file named by docs/m8 is in the tree",
    "passed": true,
-   "detail": "38 names; missing: none"
+   "detail": "39 names; missing: none"
   },
   {
    "name": "E nothing was weakened",
    "passed": true,
-   "detail": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC) and baac84c (17:23 UTC, docs and two programs only); logs/m8/G57_changes.log read whole"
+   "detail": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC), baac84c (17:23) and fa0ac03 (17:29; docs and programs no gate runs); logs/m8/G57_changes.log read whole"
   },
   {
    "name": "F amendments of the protocol",
@@ -50,5 +50,5 @@
   }
  ],
  "findings": [],
- "seconds": 3.2
+ "seconds": 4.7
 }
