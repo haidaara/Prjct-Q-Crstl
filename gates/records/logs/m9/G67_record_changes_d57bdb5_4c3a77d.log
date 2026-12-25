@@ -1,0 +1,124 @@
+Sections 3 to 3.10 of docs/m9/exit-test.md, d57bdb5 against 4c3a77d
+
+Files that differ:
+ docs/m9/M9-result-summary.md | 2 +-
+ docs/m9/exit-test.md         | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+Sections 1 and 2 of the exit test equal: True 
+
+==================== 3: 8 units before, 8 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.1: 38 units before, 38 now; 1 went, 1 came
+numbers fewer: none
+numbers more:  0.12, 2.1, 6.2
+
+- * The arrival table rounds the kink on the meeting line by up to 0.06 edge lengths (gate G62, failed as first written in three lines, class S3).
++ * The arrival table rounds the kink on the meeting line by up to 0.12 edge lengths, and by up to 0.06 on the strip that 6.2 reads (Section 2.1; gate G62, failed as first written in three lines, class S3).
+
+==================== 3.2: 15 units before, 15 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.3: 25 units before, 25 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.4: 20 units before, 20 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.5: 28 units before, 28 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.6: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.7: 54 units before, 54 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.8: 5 units before, 5 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.9: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.10: 15 units before, 18 now; 1 went, 4 came
+numbers fewer: none
+numbers more:  0.05, 2, 2.3, 24, 3.11, 6.1
+
+- Gates G64 to G67 on this record.
+  (no successor in this section)
+
++ The gates cleared M9 on commit d57bdb5 (`gates/protocols/m9.md`, "Verdict of the gates on M9").
+
++ Lines that failed as first written, all closed:
+
++ G59, planted faults that passed the first tests (class S2); G62 A to C, the arrival table (S3); G64, 2 of 24, line 6.1 (hence "more than half") and line 2.3 in its first form (S3); G67 A, G, H, the records (S3).
+
++ Not secured by the gates: readings of fitting obstacles before the end of the hold (a second part of G65 still runs), a fault of the walk model of about 0.05 mismatches per run, and the numbers of Section 3.11, which are in a log and were not made again by another hand.
+
+==================== 3.11: 39 units before, 39 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 4: 8 units before, 8 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== M9-result-summary.md: 70 units before, 70 now; 1 went, 1 came
+numbers fewer: none
+numbers more:  0.12, 6.2
+
+- * Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.06 edge lengths.
++ * Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.12 edge lengths (0.06 where 6.2 reads it).
+
+==================== lesson.md: 64 units before, 64 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== research-note.md: 207 units before, 207 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== VERDICTS
+  3  = **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.**
+  3.1  = 34 of 34 lines
+  3.1  = **Limits that hold for every number below.**
+  3.3  = **2.1, 2.2 pass.**
+  3.3  = **2.3 passes, narrowly.**
+  3.3  = **It holds only in the form set after the pilot:**
+  3.3  = by the present rule, the one of the committed text, it fails
+  3.3  = **2.4 passes.**
+  3.3  = **2.5 passes.**
+  3.3  = **2.6 passes.**
+  3.4  = **3.1 passes.**
+  3.4  = **3.2 passes.**
+  3.4  = **3.3 passes.**
+  3.5  = **4.1, 4.2 pass.**
+  3.5  = **4.3 passes in all nine lines.**
+  3.6  = **5.1 and 5.3 pass.**
+  3.6  = **5.3 at 3,000 sweeps was announced as an expected failure and passes.**
+  3.6  = **5.2 passes.**
+  3.7  = **6.1 passes.**
+  3.7  = **6.2 passes.**
+  3.8  = **7.1 passes.**
+  3.8  = **Heat bath was announced as an expected failure and passes.**
+  3.8  = **7.2 passes.**
+  3.9  = | P1, the scar follows the wall | holds; the number per edge length was predicted 20% too low, from trial numbers |
+  3.9  = | P2, the front has no part in it | holds within 1.5% |
+  3.9  = | P3, doors serve a minority | holds, with a model that has no fitted number |
+  3.9  = | P4, doors neither speed up nor slow down | holds within the limits of Section 3.6 |
+  3.9  = | P5, at the wall and not on the seam | holds; no wake found, limit about a third |
+
+COUNT, Sections 3 to 3.10, units: 226 the same, 2 went, 5 came
+Numbers that went:
+  none
+Verdicts word for word the same: True
