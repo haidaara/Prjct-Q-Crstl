@@ -1,0 +1,19 @@
+{
+ "written": "2026-12-25T19:55:58+00:00",
+ "commit": "54c29709aaf8d721094233855fa2e01c5ed592cf",
+ "tree_clean": true,
+ "git_status": [],
+ "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cores": 4,
+ "system": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+ "files": {
+  "src/sampler/fast/_build/kernel-a4c4d1c850e6dc49.so": "5a5cc38a81c6149336757f54f426f8ac05875a9dc7fd7d9c1930387963fa36b3",
+  "src/sampler/fast/_build/kernel_arrival-277febdc-633b8255d0068629.so": "de6445ec70a6b5286c4f688db4ec663f27cf5f6f5757222af53876cb306c21cd",
+  "src/sampler/fast/_build/kernel_arrival-277febdc-e502fe66acfd7855.so": "5dc5216470840f3447e9fef279fe6c9786328419fb858985092fd6da5dfdae4a",
+  "src/sampler/fast/_build/kernel_front-a4c4d1c8-23e14904925acf25.so": "bc79d77f2bce436df29a954c668d22a9fbe8f843de33974c59ce2b18c1f81020",
+  "src/sampler/fast/_build/kernel_open-277febdc45e81a1b.so": "85ac0b2d6d8e6bdec247257b467d35baf80aadc89e7fc0a3555b9e24fc26056b",
+  "scripts/m9/_build/walk_model-39bffe9a74e4b3fa.so": "b72790d68a608d70cd658c6e3609b21671c66edb82996898f9cc522f6d81bc3f"
+ }
+}
