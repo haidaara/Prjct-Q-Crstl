@@ -4,7 +4,11 @@
 Record: Section 3 and later of docs/<m>/exit-test.md, and docs/<m>/M<k>-result-summary.md if it exists.
 A  Every number of the record (rule of G40: a decimal, or three digits and more, no year, date, hash, section, figure or equation number) is looked for in
    the logs of docs/<m>/logs: as it stands, or as a number of a JSON log that rounds to it (also as a percentage). The record is not a log of itself.
-   A number found by neither is printed with its sentence, and has to stand in BY_HAND with its log line or its computation, else the line fails.
+   A number found by neither is printed with its sentence and fails the line; there is no list of exceptions.
+   Changed after a trial by the M8 thread on its draft (ba8f6cf), on the word of the gates thread, 25 December, 14:52 UTC: numbers are compared without
+   thousands separators on both sides, as a general rule. With the first rule 372 of 377 numbers were found there ("3,320" four times against "3320" in
+   the logs, "13,888" once). The log prints both counts. A number of an earlier milestone may also stand in another committed log (.log, .json, .csv under a
+   folder logs) if the paragraph of the number names that file; the file is printed. Beside, not judged: numbers found only as a part of a longer number.
 B  (M8) / E (M9)  One unit of density through note, protocol and record: every "per 1,000 ..." is printed; one wording passes. For M9 also the words
    "unpaired" and "forced" with the sentence that defines them.
 B  (M9)  No compiled file in git, and git ignores scripts/m9/_build.
@@ -27,7 +31,7 @@ from g40_trace_numbers import tokens, traced
 
 NOTE = {"m8": "docs/m8/research-note.md", "m9": "docs/m9/research-note.md"}
 PARTLY = re.compile(r"\b(extracts?|abstract|in part|first part)\b")
-BY_HAND = {"m8": {}, "m9": {}}                                             # (token, words of its sentence): log line or computation
+SEPARATOR = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 
 
 def read(path):
@@ -47,17 +51,37 @@ def sentence(text, at):
     return " ".join(text[a + 1:at + b.start() + 1 if b else len(text)].split())
 
 
+def elsewhere(bare, text, context):
+    """The number as a whole number in a committed log that its paragraph names."""
+    at = text.replace("\n", " ").index(context)
+    a, b = max(text.rfind("\n\n", 0, at), text.rfind("\n* ", 0, at + 60)), re.compile(r"\n\n|\n\* ").search(text, at + 60)
+    for path in re.findall(r"`([\w./-]+/logs/[\w./-]+\.(?:log|json|csv))`", text[max(a, 0):b.start() if b else len(text)]):
+        if (ROOT / path).exists() and re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", SEPARATOR.sub("", read(path))):
+            return f"in {path}, named there"
+    return None
+
+
 def numbers(g, m, parts):
     logs, values = milestone_logs(m, include_record=False)
+    plain = SEPARATOR.sub("", logs)
+    written = {float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", plain)}
     print(f"A. logs of docs/{m}/logs: {len(logs):,} characters, {len(values):,} numbers in JSON files")
-    count, missing = 0, []
+    count, first, missing, inside = 0, 0, [], []
     for name, text in parts:
         for tok, context in tokens(text):
             count += 1
-            how = traced(tok, logs, values) or next((v for (t, words), v in BY_HAND[m].items() if t == tok and words in context), None)
-            print(f"   {name[:12]}  {tok:>12s}  {how or 'NOT FOUND: ' + context}")
+            bare = SEPARATOR.sub("", tok)
+            first += bool(traced(tok, logs, values))
+            how = traced(bare, plain, values) or elsewhere(bare, text, context)
+            if how == "verbatim in a log" and not re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", plain):
+                decimals = len(bare.split(".")[1]) if "." in bare else 0
+                longer = next((x for x in sorted(written) if round(x, decimals) == float(bare)), None)
+                how = f"rounds from {longer!r} in a log" if longer is not None else traced(bare, "", values) or "ONLY A PART OF A LONGER NUMBER"
+                inside += [tok] if how.startswith("ONLY") else []
+            print(f"   {name[:12]}  {tok:>12s}  {how or 'NOT FOUND: ' + context}" + (f": {context}" if how and how.startswith("ONLY") else ""))
             missing += [] if how else [tok]
-    g.line("A every number of the record in a log", bool(parts) and not missing, f"{count} numbers in {', '.join(n for n, _ in parts)}; found in no log: {', '.join(missing) or 'none'}")
+    g.line("A every number of the record in a log", bool(parts) and not missing, f"{count} numbers in {', '.join(n for n, _ in parts)}; found by the first rule {first}, without thousands separators "
+           f"{count - len(missing)}; found in no log: {', '.join(missing) or 'none'}; beside: only a part of a longer number {', '.join(inside) or 'none'}")
 
 
 def units(g, m, parts, name):
