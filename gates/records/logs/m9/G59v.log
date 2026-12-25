@@ -1,0 +1,25 @@
+Group v on 804c395. The progress lines that stood here were partly overwritten by a second copy of the same count, started by mistake at 16:53 UTC and stopped at 17:09; the lines below are those of the count that ended.
+[pass] the copy without a fault passes tests/m9/test_runs.py: 11 passed in 90.07s (0:01:30)
+[pass] v1 caught: pieces: a piece whose shape has changed is compared with itself: 1 failed, 10 passed in 105.30s (0:01:45); test_runs.py::test_every_violation_is_counted
+[pass] v2 caught: pieces: a piece that was not there at first is not counted: 1 failed, 10 passed in 92.70s (0:01:32); test_runs.py::test_every_violation_is_counted
+[pass] v3 caught: turnstile: a net number that has moved is not counted: 1 failed, 10 passed in 90.77s (0:01:30); test_runs.py::test_every_violation_is_counted
+[pass] v4 caught: turnstile: every piece is given two doors: 1 failed, 10 passed in 108.36s (0:01:48); test_runs.py::test_every_violation_is_counted
+[pass] v5 caught: floor: no net number lies below the floor: 1 failed, 10 passed in 119.61s (0:01:59); test_runs.py::test_every_violation_is_counted
+[pass] v6 caught: still: the vertices of the wall are compared with themselves: 1 failed, 10 passed in 118.77s (0:01:58); test_runs.py::test_every_violation_is_counted
+[FAIL] v7 caught: still: another number of wall vertices passes: 72 passed in 498.75s (0:08:18); ; all of tests/m9 was run
+  finding S2: v7 (still: another number of wall vertices passes) survives tests/m9 of 804c395
+[pass] v8 caught: still: a vertex must be both on the rim and pinned to be watched: 2 failed, 9 passed in 144.55s (0:02:24); test_runs.py::test_every_check_can_fail, test_runs.py::test_every_violation_is_counted
+[pass] v9 caught: doors_free: a passage at an end that is no door is not counted: 1 failed, 10 passed in 102.12s (0:01:42); test_runs.py::test_every_violation_is_counted
+[FAIL] v10 caught: doors_free: every end of a piece counts as a door: 72 passed in 497.96s (0:08:17); ; all of tests/m9 was run
+  finding S2: v10 (doors_free: every end of a piece counts as a door) survives tests/m9 of 804c395
+[FAIL] v11 caught: judge: a negative count passes: 72 passed in 471.96s (0:07:51); ; all of tests/m9 was run
+  finding S2: v11 (judge: a negative count passes) survives tests/m9 of 804c395
+[FAIL] v12 caught: recount: the energy is compared with itself: 72 passed in 500.35s (0:08:20); ; all of tests/m9 was run
+  finding S2: v12 (recount: the energy is compared with itself) survives tests/m9 of 804c395
+[FAIL] v13 caught: tiles: the number is compared with itself: 72 passed in 432.66s (0:07:12); ; all of tests/m9 was run
+  finding S2: v13 (tiles: the number is compared with itself) survives tests/m9 of 804c395
+[FAIL] v14 caught: doors_sum: what came in is not compared with the doors: 72 passed in 465.75s (0:07:45); ; all of tests/m9 was run
+  finding S2: v14 (doors_sum: what came in is not compared with the doors) survives tests/m9 of 804c395
+[FAIL] v15 caught: count: the pieces are not counted: 72 passed in 330.15s (0:05:30); ; all of tests/m9 was run
+  finding S2: v15 (count: the pieces are not counted) survives tests/m9 of 804c395
+G59v FAILED: 9 of 16 lines, 7 findings, 2602.1 s
