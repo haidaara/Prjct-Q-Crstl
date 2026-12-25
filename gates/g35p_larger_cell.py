@@ -11,6 +11,8 @@ with 16 chains each, by the rules of G35 (its ``chain``: M5's reading interval, 
   temperature with new seeds and four times the chains, p > 0.01.
 - A pair whose difference has three errors above 2% of the value is marked weak and counted; a weak line can fail but its pass says little.
 - A quantity whose chains are too short by G35's rules of use (800 slow times, 4,000 energy times for the specific heat) is unjudged, Python's too.
+- Added at 20:42 UTC on 25 December, before the run, after the audit of G35 (gates/protocols/plan-gaps.md, G35y): a line is unjudged also where fewer than three in four
+  chains of one of its two samplers are trusted by the tool. G35 had printed that and judged the line all the same.
 
 Run:  python gates/g35p_larger_cell.py [WORKERS]
 """
@@ -87,8 +89,9 @@ def lines(b, table):
             for c in kinds[i + 1:]:
                 d, value = Sum([(1, table[a][q]), (-1, table[c][q])]), abs(table[a][q].value)
                 weak = 3 * d.error > 0.02 * value
+                few = ", ".join(f"few trusted chains: {k} {table[k][q].trusted}/{table[k][q].chains}" for k in (a, c) if table[k][q].trusted < 0.75 * table[k][q].chains)
                 out[f"beta {b}, {q}: {a} against {c}"] = (d.p, f"{table[a][q].value:.6f} and {table[c][q].value:.6f}, {d}; three errors are {300 * d.error / value:.2f}% of the value"
-                                                          + (" (weak)" if weak else ""), d.why, weak)
+                                                          + (" (weak)" if weak else ""), ", ".join(x for x in (d.why, few) if x), weak)
     return out
 
 

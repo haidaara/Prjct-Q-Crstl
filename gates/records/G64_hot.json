@@ -1,0 +1,18 @@
+{
+ "gate": "G64_hot",
+ "title": "M9's clean hot starts made on a third machine",
+ "commit": "763b4cf484da1a5b7ed138c365f7bfc04e8db781",
+ "passed": true,
+ "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "machine-2: 40 clean hot starts equal the runner's, array by array",
+   "passed": true,
+   "detail": "40 files there, 40 here; different or missing: none"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.8
+}
