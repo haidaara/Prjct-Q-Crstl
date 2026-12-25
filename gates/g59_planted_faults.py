@@ -20,7 +20,7 @@ A copy is taken from the commit of the count, not from the HEAD of this tree. Up
 count ran: from fault a5 or a6 on its copies hold the skip marks and one more test, test_every_violation_is_counted; src, scripts and all other tests are
 those of a033aec. ``again-close`` therefore takes a fault as caught only if another test than that one fails, and says so in the record.
 
-Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last|HEAD [WORKERS]  |  x HEAD LIST.json [WORKERS]  |  one FAULT COMMIT
+Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last|HEAD [WORKERS]  |  x|y HEAD LIST.json [WORKERS]  |  one FAULT COMMIT
 """
 import ast
 import hashlib
@@ -256,6 +256,13 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["v"]:
         head = sys.argv[2]
         group_v(*{"first": (PRODUCTION, "G59v_first"), "last": (LATEST, "G59v")}.get(head, (head, f"G59v_{head}")), int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+        sys.exit()
+    if sys.argv[1:2] == ["y"]:
+        # group y: 15 faults in the parts of common.py that v and x do not touch (layouts, histories, readings, store), written at 18:02 UTC on 25 December from
+        # common.py of 20214ce, before the tests of the next head existed; sealed as group x (gates/records/logs/m9/G59y_list.sha256)
+        head, listed = sys.argv[2], Path(sys.argv[3]).read_text()
+        print("sha256 of the list", hashlib.sha256(listed.encode()).hexdigest(), flush=True)
+        group_v(head, f"G59y_{head}", int(sys.argv[4]) if len(sys.argv) > 4 else 2, {k: tuple(v) for k, v in json.loads(listed).items()}, "y")
         sys.exit()
     if sys.argv[1:2] == ["x"]:
         # group x: written on 25 December, 17:24 UTC, after the evidence and the judge of e333931 had been read and before its tests were; the checksum of the list was
