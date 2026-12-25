@@ -14,14 +14,15 @@ import math
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
-from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 
 from common import ROOT
 from g36p_stuck_states import CAP, LOWEST, TABLE
+from m8_tools import run_all
 from scripts.m5.common import start_state
 from scripts.m6.common import hot_sweeps
 from src.energy.matching_rules import MatchingRuleEnergy
@@ -74,18 +75,21 @@ def trap(job):
     return tiles, k, energy, size, rise if heights else None, length.value, tale, heights
 
 
+def one(job):
+    """``trap`` with its answer kept in data/gates/g36p_depth.jsonl, so that a run that is cut goes on where it stopped."""
+    t0 = time.time()
+    return {"seed": job["seed"], "found": trap(tuple(job["trap"])), "seconds": round(time.time() - t0, 1)}
+
+
 def main(workers):
     rows = list(csv.DictReader(TABLE.open()))
     jobs = sorted(((int(r["tiles"]), int(r["run"]), int(r["energy"]), int(r["states of the plateau"])) for r in rows), key=lambda j: -j[3])
     library()
-    done = []
-    with Pool(workers) as pool:
-        for r in pool.imap_unordered(trap, jobs, chunksize=1):
-            done.append(r)
-            if r[2] > 6:
-                print(f"  {r[0]} tiles, run {r[1]}, energy {r[2]}, plateau {r[3]}: tilings listed within a rise of " + ", ".join(f"{a}: {b}{'' if c else ' (stopped)'}" for a, b, c in r[6])
-                      + f"; the way has {r[5]} flips, heights by the core's energy {r[7]}", flush=True)
-    done.sort(key=lambda r: r[:2])
+    done = sorted((tuple(x["found"]) for x in run_all(one, [{"seed": f"{j[0]}/{j[1]}", "trap": list(j)} for j in jobs], ROOT / "data" / "gates" / "g36p_depth.jsonl", workers)), key=lambda r: r[:2])
+    for r in done:
+        if r[2] > 6:
+            print(f"  {r[0]} tiles, run {r[1]}, energy {r[2]}, plateau {r[3]}: tilings listed within a rise of " + ", ".join(f"{a}: {b}{'' if c else ' (stopped)'}" for a, b, c in r[6])
+                  + f"; the way has {r[5]} flips, heights by the core's energy {r[7]}", flush=True)
     wrong = [r[:2] for r in done if r[7] and (max(r[7]) != r[4] or min(r[7][:-1], default=0) < 0 or r[7][-1] >= 0)]
     TABLE.with_name("G36P_depth.csv").write_text("tiles,run,energy,states of the plateau,depth,flips of the way,tilings seen within the rise,heights along the way\n" + "\n".join(
         f"{n},{k},{e},{size},{depth},{m},{tale[-1][1]},{' '.join(map(str, heights))}" for n, k, e, size, depth, m, tale, heights in done) + "\n")
