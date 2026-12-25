@@ -52,14 +52,23 @@ a fit for 1 < beta < 4, error of their data 0.0005): the worm sum is 0.90, 0.92,
 | 3,571 tiles | 80.1 / 85.7 | 37.8 / 38.5 | 16.9 / 15.9 |
 | 1,364 tiles | 30.4 / 30.6 | 14.1 / 13.0 | 6.0 / 5.2 |
 
-On the largest cell the worms give 91, 93 and 97 per cent of the measured value: the error
-of the approximation falls as the temperature falls. On the smaller cells at the lowest
-temperatures they give up to 20 per cent too much; there the two forced mismatches, which
-this count leaves out, sit in the longest worms.
+On the largest cell the worms give 91, 93 and 97 per cent of the measured value. This does
+not show that the error falls with the temperature: the ratio rises with beta on every cell
+and passes through 1 (0.93, 0.98, 1.06 on 3,571 tiles; 0.99, 1.08, 1.16 on 1,364), so the
+rise on 9,349 tiles can be the same drift. On a finite cell at low temperature the count is
+too high, because the two forced mismatches, which it leaves out, sit in the longest worms.
+The exact limit is known on 199 tiles: the worms give sum of h (h + 1) = 748 where the
+counted states give 2 Omega_1 / Omega_0 = 484.8 (gate G32), a factor 1.54 (found by the
+thesis thread, which counted the worms with separate code and got the same lengths, slope
+and constant). The error of the worm sum in the infinite tiling at low temperature is not
+known from these data.
 
 **What this is.** A derivation of the form of the low-temperature energy with no fitted
-number, right to within 3 to 9 per cent on the largest cell. Tang and Jaric took the form
-from their renormalisation argument (derivative of their Eq. 5.17) and fitted the numbers.
+number, 3 to 9 per cent below the runs on the largest cell, with an error in the infinite tiling
+that is not known. The mechanism is in Tang and Jaric: their inflation argument (Eqs. 5.13 to 5.17) gives the
+factor beta as the number beta / ln tau of inflation steps and leaves a constant open, and they
+fitted the numbers. What is added here is the number without a fit (in the thesis thread's
+reading of their equations, their constant is tau^4 / 5 = 1.37; I have not checked that).
 The slope 2.176 here against their fitted 2 is inside what a fit over 1 < beta < 4 can tell
 apart. It is not a theorem: the worm lengths are counted, and the crossing of worms is
 neglected.
