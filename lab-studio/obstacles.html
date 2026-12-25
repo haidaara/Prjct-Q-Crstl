@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qcrystal Lab · L5 Obstacles and ribbons</title>
+<link rel="stylesheet" href="app/lab.css">
+<link rel="stylesheet" href="app/l5.css">
+</head>
+<body class="obstacles">
+<header class="top">
+  <div class="brand"><h1>Qcrystal Lab</h1><span class="stage-tag">L5 · Obstacles and ribbons (M7)</span></div>
+  <div class="source">
+    <span id="mode-badge" class="badge">Starting…</span>
+    <a class="nav live-only" href="index.html">Microscope (L3)</a>
+    <a class="nav live-only" href="anneal.html">Annealing console (L4)</a>
+    <select id="saved-pick" aria-label="Saved run" hidden></select>
+    <label class="file-button">Load run <input id="load-run" type="file" accept=".json,application/json"></label>
+    <button id="save-run" disabled title="Save this run as a file">Save run</button>
+    <button id="check-replay" disabled title="Ask the engine to make this run again from its record and compare everything">Check replay</button>
+  </div>
+</header>
+
+<main class="ob">
+  <aside class="setup">
+    <section class="card" id="editor">
+      <h2>1 · Tiling and obstacles</h2>
+      <div class="grid2">
+        <label>Tiling <select id="base">
+          <option value="cell-76">cell, 76 tiles</option><option value="cell-199">cell, 199 tiles</option>
+          <option value="cell-521" selected>cell, 521 tiles</option><option value="cell-1364">cell, 1,364 tiles</option>
+          <option value="patch-1364-12">round patch, radius 12</option><option value="patch-3571-20">round patch, radius 20</option></select></label>
+        <label>M7's layouts <select id="m7"><option value="">load one…</option></select></label>
+      </div>
+      <div class="tools" role="group" aria-label="What a tap on the tiling does">
+        <button data-tool="look" class="on" aria-pressed="true">Look</button><button data-tool="pore" aria-pressed="false">+ Pore</button><button data-tool="pin" aria-pressed="false">+ Pin</button><button data-tool="erase" aria-pressed="false">Remove</button>
+      </div>
+      <div id="shape-row" hidden>
+        <label>Shape <select id="shape"><option value="disc">disc</option><option value="ellipse">ellipse</option><option value="tiles">tile by tile</option></select></label>
+        <label id="radius-wrap" class="slide">Radius <input id="radius" type="range" min="1" max="10" step="0.1" value="3.7"><output id="radius-out">3.7</output></label>
+        <span id="ellipse-wrap" hidden>
+          <label class="slide">Long half axis <input id="ell-a" type="range" min="1" max="12" step="0.1" value="6"><output id="ell-a-out">6</output></label>
+          <label class="slide">Short half axis <input id="ell-b" type="range" min="1" max="10" step="0.1" value="2"><output id="ell-b-out">2</output></label>
+          <label class="slide">Angle <input id="ell-angle" type="range" min="0" max="180" step="6" value="30"><output id="ell-angle-out">30</output></label>
+        </span>
+      </div>
+      <p class="small" id="tool-note"></p>
+      <ul id="obstacle-list"></ul>
+      <div class="buttons"><button id="clear">Remove all</button><button id="edit-again" class="primary" hidden>Back to the editor (ends this run)</button></div>
+    </section>
+
+    <section class="card" id="runcard">
+      <h2>2 · Run</h2>
+      <div class="grid2">
+        <label>Seed (text) <input id="seed" type="text" maxlength="80" value="lab-1"></label>
+        <label>Start <select id="start"><option value="hot">hot (random)</option><option value="ideal">ideal tiling</option></select></label>
+        <label>Hot sweeps <input id="hot-sweeps" type="number" min="0" step="1" placeholder="M7's"></label>
+        <label>Read every <input id="read-every" type="number" min="0" step="1" value="10" title="Sweeps between two readings; 0 reads at the end of every stage only, as M7's production runs did"></label>
+      </div>
+      <div class="preset">
+        <select id="preset" aria-label="Plan"><option value="fast">M7's fast cooling</option><option value="slow">M7's slow cooling</option><option value="hold">hold one temperature</option><option value="quench">quench (T = 0)</option></select>
+        <label id="hold-T-wrap" hidden>T <input id="hold-T" type="number" min="0" step="0.05" value="0.3"></label>
+        <label id="hold-sweeps-wrap" hidden>sweeps <input id="hold-sweeps" type="number" min="1" step="1" value="500"></label>
+        <button id="preset-add">Add</button><button id="plan-clear">Clear</button>
+      </div>
+      <div id="plan-text" class="small"></div>
+      <div class="buttons"><button id="start-run" class="primary">Start run</button><button id="plan-now" disabled title="Replace what is left of the running plan by this plan">Use plan now</button></div>
+      <p class="small" id="run-note"></p>
+    </section>
+
+    <section class="card" id="damagecard">
+      <h2>3 · Damage next to the walls</h2>
+      <div class="grid3">
+        <label>Reach <input id="dmg-reach" type="number" min="0.5" max="20" step="0.5" value="4"></label>
+        <label>Sweeps <input id="dmg-sweeps" type="number" min="1" step="1" value="20"></label>
+        <label>Rest at T <input id="dmg-rest" type="number" min="0" step="0.05" value="0.25"></label>
+      </div>
+      <div class="buttons"><button id="damage" disabled>Heat the walls</button></div>
+      <p class="small">Every vertex within the reach of a wall is held at infinite temperature, the rest stays cold (M7's damage). Then the plan goes on.</p>
+    </section>
+  </aside>
+
+  <section class="views">
+    <div class="run-controls card">
+      <button id="play" class="primary" disabled>Play</button>
+      <button id="step" disabled>+1 reading</button>
+      <button id="to-end" disabled>Run to the end</button>
+      <label><select id="speed" aria-label="Speed"><option value="2">2 readings/s</option><option value="10" selected>10 readings/s</option><option value="max">as fast as the engine</option></select></label>
+      <label class="check"><input id="show-start" type="checkbox"> start route</label>
+      <label class="check"><input id="show-copies" type="checkbox" checked> copies</label>
+      <span id="frame-time" class="small"></span>
+    </div>
+    <div class="stat" id="stat" aria-live="off"></div>
+    <div class="map-wrap"><canvas id="map" aria-label="The tiling with its obstacles; tap a tile to highlight its ribbon"></canvas>
+      <div class="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit</button></div></div>
+    <label class="kf small" id="kf-wrap" hidden>Saved run: picture <input type="range" id="kf" min="0" max="0" value="0"> <span id="kf-label"></span></label>
+    <div class="legend5" id="legend"></div>
+    <div class="card curve5"><div class="curve-head"><span><i class="sw" style="background:#e76624"></i> mismatches in pairs <i class="sw" style="background:#338ced"></i> unpaired mismatches · together the energy E, against sweeps</span><span id="curve-tip"></span></div><canvas id="curve" aria-label="Paired and unpaired mismatches against sweeps, stacked; temperature below"></canvas></div>
+  </section>
+
+  <aside class="reading">
+    <section class="card">
+      <h2>Highlighted <button id="unfocus" hidden>Clear</button></h2>
+      <div id="focus"></div>
+    </section>
+    <section class="card">
+      <h2>Ribbon counts <small>(M7's measure, engine)</small></h2>
+      <table id="totals"><tbody></tbody></table>
+    </section>
+    <section class="card listcard">
+      <h2>All ribbons <select id="family" aria-label="Family of ribbons"><option value="">every family</option><option value="0">family 0</option><option value="1">family 1</option><option value="2">family 2</option><option value="3">family 3</option><option value="4">family 4</option></select></h2>
+      <div class="scroll"><table id="ribbons"><thead><tr><th>ribbon</th><th>tiles</th><th>from → to</th><th title="mismatches of side +">+</th><th title="mismatches of side −">−</th><th title="net side now (at the start)">net</th><th title="fixed by the crossings">D</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </aside>
+</main>
+<script src="app/geometry.js"></script>
+<script src="app/l5.js"></script>
+</body>
+</html>
