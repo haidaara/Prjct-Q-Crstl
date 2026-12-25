@@ -1,0 +1,58 @@
+{
+ "gate": "G48b",
+ "title": "The tree of the M8 head fa0ac03",
+ "commit": "6c06cb37794406f96001a4fa46840005b8b007e4",
+ "passed": false,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the unit tests ran on 97526c8 and the Windows workflow on 9df7ac1: the same src, tests and requirements as fa0ac03",
+   "passed": true,
+   "detail": "git objects {'src': ['897389ccbf', '897389ccbf', '897389ccbf'], 'tests': ['fb67df2b07', 'fb67df2b07', 'fb67df2b07'], 'requirements.txt': ['88b3e061d9', '88b3e061d9', '88b3e061d9']}"
+  },
+  {
+   "name": "A the builder's gate in a fresh clone",
+   "passed": false,
+   "detail": "8 of 8; lines that differ only in times and in the count of kills: D warnings and sanitizers: 0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['28 passed in 20.66s'] (record: 0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['28 passed in 20.69s']); G killed store: 40 kills over 1 stores, 0 torn lines skipped; stores that differ from the uninterrupted run or hold a seed twice: none (record: 40 kills over 11 stores, 0 torn lines skipped; stores that differ from the uninterrupted run or hold a seed twice: none); H no compiler: 28 skipped in 0.19s (record: 28 skipped in 0.16s)"
+  },
+  {
+   "name": "B kernels of M5 to M7 unchanged",
+   "passed": true,
+   "detail": "kernel.c and kernel_open.c equal those of main bf44bc8: True; libraries built from fa0ac03 and c8e80ec byte for byte equal: True (kernel 5a5cc38a, kernel_open 85ac0b2d)"
+  },
+  {
+   "name": "C unit tests, Python 3.11",
+   "passed": true,
+   "detail": "542 passed, 2 skipped in 2555.56s (0:42:35); reasons of the skipped: "
+  },
+  {
+   "name": "C unit tests, Python 3.12",
+   "passed": true,
+   "detail": "542 passed, 2 skipped in 3316.08s (0:55:16); reasons of the skipped: "
+  },
+  {
+   "name": "C unit tests, Python 3.13",
+   "passed": true,
+   "detail": "542 passed, 2 skipped in 1152.55s (0:19:12); reasons of the skipped: "
+  },
+  {
+   "name": "C unit tests, no compiler",
+   "passed": true,
+   "detail": "413 passed, 131 skipped in 355.89s (0:05:55); reasons of the skipped: compiled samplers only, needs a C compiler, no C compiler, uses the Linux cc"
+  },
+  {
+   "name": "D the Windows workflow on the head",
+   "passed": true,
+   "detail": "run 51788786169: windows (gcc) success, windows (ziglang) success"
+  },
+  {
+   "name": "E a skip mark on every test of M8 that builds a sampler",
+   "passed": true,
+   "detail": "tests/m8/test_front.py: mark on the whole file True; tests/m8/test_ribbon_pieces.py: mark on the whole file True. Tests of these files that need no compiler are skipped with them"
+  }
+ ],
+ "findings": [],
+ "seconds": 5.1
+}
