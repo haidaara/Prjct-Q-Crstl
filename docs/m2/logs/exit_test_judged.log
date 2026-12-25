@@ -1,0 +1,197 @@
+==============================================================================
+PART 1. Reference tiling, fixed outline (4,406 tiles)
+==============================================================================
+
+All measures
+    n_tiles                          4406
+    n_vertices                       4582
+    violations_single                0
+    violations_double                0
+    violations_mixed                 0
+    violations_undecorated_edges     0
+    undecorated_tiles                0
+    index_values                     4
+    index_outside_1_4                0
+    index_share_1                    0.141641
+    index_share_2                    0.362069
+    index_share_3                    0.362505
+    index_share_4                    0.133784
+    W2                               0.832203
+    perp_mean_x                      0.140041
+    perp_mean_y                      -0.210699
+    strain_norm                      0
+    strain_fit_norm                  0.00012859
+    strain_tiles_norm                0.0100988
+    window_outside_minimax           0
+    window_excess                    -0.00909031
+    window_outside_mean              0
+    window_outside_stored            0
+    foreign_star_fraction            0
+    hexagons                         2258
+    flippable_fraction               0.492798
+    peak_1_1_0_-1_0                  0.148037
+    peak_1_1_-1_-1_0                 0.216332
+    peak_2_1_-1_-2_0                 0.578357
+    peak_3_2_-2_-3_0                 0.814928
+    c_cluster_ratio                  0.902286
+
+    ideal W2 (uniformly filled windows, zero strain)  0.835410
+    fitted strain (plane fit, Tang-Jaric Eq. 2.11): [[8e-06, -1.8e-05], [-2.3e-05, -0.000125]]
+    window, no grid shifts used: outside = 629
+
+Rings found (closed vertices: 4232, open: 350):
+    D    1634  0.3861  ((3, 'S'), (3, 'S'), (4, 'O'))
+    J     995  0.2351  ((1, 'S'), (2, 'O'), (1, 'S'), (3, 'S'), (3, 'S'))
+    Q     624  0.1474  ((2, 'A'), (4, 'A'), (4, 'A'))
+    K     374  0.0884  ((2, 'A'), (2, 'A'), (2, 'A'), (4, 'A'))
+    S3    236  0.0558  ((1, 'S'), (1, 'S'), (2, 'O'), (1, 'S'), (1, 'S'), (2, 'O'), (2, 'O'))
+    S     164  0.0388  ((2, 'A'), (2, 'A'), (2, 'A'), (2, 'A'), (2, 'A'))
+    S4    141  0.0333  ((1, 'S'), (1, 'S'), (2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'))
+    S5     64  0.0151  ((2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'), (2, 'O'))
+
+Peaks: indices m, |Q|, measured I/N, window transform
+    (1, 1, 0, -1, 0)  |Q| =  6.5798  0.1480  0.1458
+    (1, 1, -1, -1, 0)  |Q| =  7.7351  0.2163  0.2143
+    (2, 1, -1, -2, 0)  |Q| = 12.5156  0.5784  0.5766
+    (3, 2, -2, -3, 0)  |Q| = 20.2507  0.8149  0.8140
+    profile of (2,1,-1,-2,0): {'Q': (11.903037092012168, -3.867531196185609), 'height': 0.5784, 'max_height': 0.5784, 'max_offset': (0.0, 0.0), 'fwhm_x': 0.0911, 'fwhm_y': 0.0914}
+
+C clusters: {'count': 938, 'density': 0.15412886968844033, 'ratio': 0.9022861190989401} | J vertices: 995
+
+Local strain, discs of radius 8: 64 discs, largest norm 0.0897
+
+  [PASS] 1.1 no violation of any kind :: single, double, mixed, undecorated [0, 0, 0, 0], limit 0
+  [PASS] 1.2 four index values, none outside 1 to 4 :: 4 values, 0 vertices outside
+  [PASS] 1.3 shares of the index values are the window areas :: largest difference 0.0044, limit 0.01
+  [PASS] 1.4 zero strain, plane fit :: 1.29e-04, limit 1e-3
+  [PASS] 1.5 zero strain, average over the tiles :: 0.0101, limit 0.02
+  [PASS] 1.6 width W2 is that of uniformly filled windows :: 0.8322 against 0.8354, limit 0.01
+  [PASS] 1.7 every vertex inside its window, for all three window positions :: outside (stored, mean, minimax) [0.0, 0.0, 0.0], limit 0; excess -0.0091, limit below 0
+  [PASS] 1.8 control: without the grid shifts the window test finds vertices outside :: 629 vertices
+  [PASS] 1.9 no foreign star, eight rings with their known frequencies :: 8 rings, largest difference in frequency 0.0041, limit 0.01
+  [PASS] 1.10 peak heights are those of the window transform :: largest difference 0.0022, limit 0.01
+  [PASS] 1.11 the peak stands at its place, as wide as the patch allows :: offset (0.0, 0.0), limit 0.0125; width 0.09113134300830525 by 0.09135269157055707, limits 0.05 to 0.15
+  [PASS] 1.12 C clusters: no more than J vertices :: 938 for 995 J vertices; ratio 0.9023, limits 0.85 to 1
+
+==============================================================================
+PART 2. Periodic cells as generated (lowest states)
+==============================================================================
+    N viol      W2   ideal      |E| out_st out_mm   excess out_mean foreign   hex C ratio  peaks (measured/window)
+   11    2  0.7422  0.8499  0.39246      0      0  -0.2206        0       3     6  0.0000  0.627/0.574 0.840/0.813
+   29    2  0.8179  0.8376  0.14991      0      0  -0.0376        1       4    14  0.5836  0.564/0.576 0.807/0.813
+   76    2  0.8226  0.8357  0.05726      0      0  -0.0182        1       4    39  0.7802  0.588/0.577 0.820/0.814
+  199    2  0.8334  0.8355  0.02187      0      0  -0.0108        4       4   104  0.9153  0.576/0.577 0.813/0.814
+  521    2  0.8333  0.8354  0.00835      0      0  -0.0015        1       4   274  0.9675  0.579/0.577 0.815/0.814
+ 1364    2  0.8348  0.8354  0.00319      0      0  -0.0033        5       4   720  0.9938  0.576/0.577 0.814/0.814
+ 3571    2  0.8354  0.8354  0.00122      0      0  -0.0011       14       4  1884  0.9964  0.577/0.577 0.814/0.814
+
+76-tile cell, 200 random shift sets: range of each measure over the lowest states
+    violations_single            2.0000 .. 2.0000
+    W2                           0.8204 .. 0.8366
+    window_excess                -0.0585 .. -0.0061
+    window_outside_minimax       0.0000 .. 0.0000
+    window_outside_mean          0.0000 .. 0.0395
+    foreign_star_fraction        0.0395 .. 0.0526
+    hexagons                     38.0000 .. 41.0000
+    c_cluster_ratio              0.6687 .. 0.8916
+    peak_2_1_-1_-2_0             0.5687 .. 0.5885
+
+  [PASS] 2.1 two violations on every cell :: [2, 2, 2, 2, 2, 2, 2] on [11, 29, 76, 199, 521, 1364, 3571] tiles, limit exactly 2
+  [PASS] 2.2 every generated cell lies in its window :: outside (stored, minimax) [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)], limit 0; largest excess -0.0011, limit below 0
+  [PASS] 2.3 peak heights of the cells of 76 tiles and more are those of the window transform :: 76: 0.0118 (limit 0.03), 199: 0.0020 (limit 0.01), 521: 0.0021 (limit 0.01), 1364: 0.0003 (limit 0.01), 3571: 0.0002 (limit 0.01)
+  [PASS] 2.4 C clusters: ratio at most 1, none on 11 tiles :: largest 0.9964, on 11 tiles 0.0
+  [PASS] 2.5 76 tiles, 200 shift sets: always two violations, always inside the window :: violations [2]; largest excess -0.0061, limit below 0
+
+==============================================================================
+PART 3. Scrambled states (every allowed flip accepted)
+==============================================================================
+reference, four-level rule on, 100 sweeps: {'NOT_THREEFOLD': 311883, 'DONE': 115735, 'PINNED': 7569, 'OPEN': 8087, 'FORBIDDEN': 14926}
+reference, rule off (control), 100 sweeps: {'NOT_THREEFOLD': 312826, 'DONE': 129481, 'PINNED': 7881, 'OPEN': 8012}
+
+                                        reference, perfect  reference, four-level, hot    reference, rule off, hot            521 cell, lowest               521 cell, hot           1364 cell, lowest              1364 cell, hot
+violations_single                                   0.0000                   1564.0000                   1136.0000                      2.0000                    180.0000                      2.0000                    534.0000
+violations_undecorated_edges                        0.0000                      0.0000                   3476.0000                      0.0000                      0.0000                      0.0000                      0.0000
+index_values                                        4.0000                      4.0000                     10.0000                      4.0000                      4.0000                      4.0000                      4.0000
+index_outside_1_4                                   0.0000                      0.0000                    462.0000                      0.0000                      0.0000                      0.0000                      0.0000
+W2                                                  0.8322                      1.5574                      1.6052                      0.8333                      1.6586                      0.8348                      1.9004
+window_outside_mean                                 0.0000                      0.3608                      0.4725                      0.0019                      0.3973                      0.0037                      0.4531
+window_excess                                      -0.0091                      1.8906                      2.0451                     -0.0015                      1.2295                     -0.0033                      1.8089
+foreign_star_fraction                               0.0000                      0.5125                      0.7812                      0.0077                      0.4894                      0.0029                      0.5396
+flippable_fraction                                  0.4928                      0.3082                      0.3023                      0.5259                      0.3301                      0.5279                      0.3079
+peak_2_1_-1_-2_0                                    0.5784                      0.3743                      0.3631                      0.5787                      0.3573                      0.5764                      0.2887
+peak_3_2_-2_-3_0                                    0.8149                      0.6903                      0.6816                      0.8152                      0.6801                      0.8139                      0.6241
+c_cluster_ratio                                     0.9023                      0.0173                      0.0058                      0.9675                      0.0244                      0.9938                      0.0093
+
+  [PASS] 3.1a reference, rule on: many more violations :: 1564 against 0, limit 50 times (at least 50)
+  [PASS] 3.1b reference, rule on: larger width W2 :: 1.5574 against 0.8322, limit +0.4
+  [PASS] 3.1c reference, rule on: vertices leave the window :: excess -0.0091 to 1.8906, limit 0 between them; share outside 0.3608, limit 0.2
+  [PASS] 3.1d reference, rule on: foreign stars appear :: 0.0000 (limit 0.02) to 0.5125 (limit 0.3)
+  [PASS] 3.1e reference, rule on: C clusters vanish :: 0.9023 (limit 0.9) to 0.0173 (limit 0.2)
+  [PASS] 3.1f reference, rule on: both peaks fall :: by 0.2040, 0.1247, limit 0.1
+  [PASS] 3.1g reference, rule on: share of flippable places is that of the random tiling :: 0.3082, Henley 0.32 +- 0.03
+  [PASS] 3.1h reference, rule on: the four-level rule keeps four index values :: 4 values, 0 vertices outside
+  [PASS] 3.2a reference, rule off: many more violations :: 1136 against 0, limit 50 times (at least 50)
+  [PASS] 3.2b reference, rule off: larger width W2 :: 1.6052 against 0.8322, limit +0.4
+  [PASS] 3.2c reference, rule off: vertices leave the window :: excess -0.0091 to 2.0451, limit 0 between them; share outside 0.4725, limit 0.2
+  [PASS] 3.2d reference, rule off: foreign stars appear :: 0.0000 (limit 0.02) to 0.7812 (limit 0.3)
+  [PASS] 3.2e reference, rule off: C clusters vanish :: 0.9023 (limit 0.9) to 0.0058 (limit 0.2)
+  [PASS] 3.2f reference, rule off: both peaks fall :: by 0.2153, 0.1334, limit 0.1
+  [PASS] 3.2g reference, rule off: share of flippable places is that of the random tiling :: 0.3023, Henley 0.32 +- 0.03
+  [PASS] 3.2h reference, rule off: the index spreads :: 10 values, 462 vertices outside, limits 4 and 0
+  [PASS] 3.3a 521 tiles: many more violations :: 180 against 2, limit 50 times (at least 50)
+  [PASS] 3.3b 521 tiles: larger width W2 :: 1.6586 against 0.8333, limit +0.4
+  [PASS] 3.3c 521 tiles: vertices leave the window :: excess -0.0015 to 1.2295, limit 0 between them; share outside 0.3973, limit 0.2
+  [PASS] 3.3d 521 tiles: foreign stars appear :: 0.0077 (limit 0.02) to 0.4894 (limit 0.3)
+  [PASS] 3.3e 521 tiles: C clusters vanish :: 0.9675 (limit 0.9) to 0.0244 (limit 0.2)
+  [PASS] 3.3f 521 tiles: both peaks fall :: by 0.2214, 0.1351, limit 0.1
+  [PASS] 3.3g 521 tiles: share of flippable places is that of the random tiling :: 0.3301, Henley 0.32 +- 0.03
+  [PASS] 3.3h 521 tiles: the four-level rule keeps four index values :: 4 values, 0 vertices outside
+  [PASS] 3.4a 1,364 tiles: many more violations :: 534 against 2, limit 50 times (at least 50)
+  [PASS] 3.4b 1,364 tiles: larger width W2 :: 1.9004 against 0.8348, limit +0.4
+  [PASS] 3.4c 1,364 tiles: vertices leave the window :: excess -0.0033 to 1.8089, limit 0 between them; share outside 0.4531, limit 0.2
+  [PASS] 3.4d 1,364 tiles: foreign stars appear :: 0.0029 (limit 0.02) to 0.5396 (limit 0.3)
+  [PASS] 3.4e 1,364 tiles: C clusters vanish :: 0.9938 (limit 0.9) to 0.0093 (limit 0.2)
+  [PASS] 3.4f 1,364 tiles: both peaks fall :: by 0.2877, 0.1898, limit 0.1
+  [PASS] 3.4g 1,364 tiles: share of flippable places is that of the random tiling :: 0.3079, Henley 0.32 +- 0.03
+  [PASS] 3.4h 1,364 tiles: the four-level rule keeps four index values :: 4 values, 0 vertices outside
+
+==============================================================================
+PART 4. All tilings of the 29-tile cell, up to a shift
+==============================================================================
+tilings: 13888  (71 s)
+energy  tilings  inside on edge  mean W2  min W2  max W2 mean excess  foreign C clusters    peak
+     2       32      24       4   0.8162  0.7944  0.8448     -0.0408   0.1315      3.625  0.5856
+     4      356       0     184   0.8527  0.8097  0.9459      0.0492   0.2588      1.663  0.5705
+     6     1478       0     458   0.8972  0.8300  1.0113      0.1116   0.3659      0.671  0.5534
+     8     3038       0     480   0.9509  0.8559  1.0739      0.1930   0.4536      0.283  0.5344
+    10     3706       0     142   1.0159  0.8814  1.1763      0.2722   0.5212      0.131  0.5134
+    12     2916       0      20   1.0935  0.9244  1.2726      0.3334   0.5737      0.021  0.4890
+    14     1626       0       0   1.1865  0.9894  1.3920      0.3760   0.6134      0.000  0.4582
+    16      618       0       0   1.3015  1.1095  1.4284      0.3920   0.6380      0.000  0.4101
+    18      110       0       0   1.3842  1.2516  1.4478      0.3986   0.6602      0.000  0.3726
+    20        8       0       0   1.4583  1.4148  1.5019      0.4712   0.7069      0.000  0.3552
+mean W2 over all tilings with equal weight (infinite temperature, exact): 1.036562
+
+  [PASS] 4.1 same number of tilings on each energy level as the pilot's listing :: 13888 tilings on 10 levels, pilot 13888 on 10
+  [PASS] 4.2 only lowest states lie strictly inside a window, 24 of them :: [24, 0, 0, 0, 0, 0, 0, 0, 0, 0], limit 24 and then 0
+  [PASS] 4.3 on average every measure gets worse with the energy: W2, excess, foreign stars rise, the peak falls, C clusters do not rise :: ten levels, each compared with the one below it
+
+==============================================================================
+PART 5. Stored runs at infinite temperature (Section 4 of the record)
+==============================================================================
+
+  [PASS] 5.1 K from the slope of W2 against ln N is inside the published error bar :: 0.766, limits 0.708 to 0.772
+  [FAIL] 5.2 76 tiles: K from the two longest waves (vertex sum) is inside the published error bar :: 0.695, limits 0.708 to 0.772
+  [PASS] 5.2 199 tiles: K from the two longest waves (vertex sum) is inside the published error bar :: 0.730, limits 0.708 to 0.772
+  [PASS] 5.2 521 tiles: K from the two longest waves (vertex sum) is inside the published error bar :: 0.751, limits 0.708 to 0.772
+  [PASS] 5.2 1364 tiles: K from the two longest waves (vertex sum) is inside the published error bar :: 0.757, limits 0.708 to 0.772
+  [PASS] 5.2 3571 tiles: K from the two longest waves (vertex sum) is inside the published error bar :: 0.745, limits 0.708 to 0.772
+  [PASS] 5.3 76 tiles: the two halves of the runs give the same W2 :: second minus first -0.0000(0.0035) from 4 chains, limit three errors
+  [PASS] 5.3 199 tiles: the two halves of the runs give the same W2 :: second minus first +0.0006(0.0074) from 4 chains, limit three errors
+  [PASS] 5.3 521 tiles: the two halves of the runs give the same W2 :: second minus first -0.0049(0.0046) from 4 chains, limit three errors
+  [PASS] 5.3 1364 tiles: the two halves of the runs give the same W2 :: second minus first +0.0065(0.0066) from 4 chains, limit three errors
+  [PASS] 5.3 3571 tiles: the two halves of the runs give the same W2 :: second minus first +0.0213(0.0159) from 4 chains, limit three errors
+  [PASS] 5.4 1,364 tiles: K from the interpolated surface is inside the published error bar at every wave vector up to 1.5 :: 0.731, 0.734, 0.741, 0.746, 0.744, 0.744, limits 0.708 to 0.772
+
+63 of 64 lines pass.
+  failed: 5.2 76 tiles: K from the two longest waves (vertex sum) is inside the published error bar
