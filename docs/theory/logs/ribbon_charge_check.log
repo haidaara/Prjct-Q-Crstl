@@ -1,0 +1,26 @@
+Ribbon charge: checks of docs/theory/ribbon-charge.md (scripts/theory/ribbon_charge_check.py)
+
+Part A. Every state, every allowed flip
+  11-tile cell: 11 tiles, 20 states, 100 ribbons (100 closed) checked; lowest energy 2, bound 2, bound with the end arrows seen 2; 68 flips: 0 change 0, 0 change 1, 68 change 2 rung(s)  [0 s]
+  29-tile cell: 29 tiles, 13888 states, 97216 ribbons (97216 closed) checked; lowest energy 2, bound 2, bound with the end arrows seen 2; 116656 flips: 0 change 0, 0 change 1, 116656 change 2 rung(s)  [115 s]
+  29-tile cell, pore of one hexagon: 26 tiles, 6624 states, 46368 ribbons (26496 closed) checked; lowest energy 2, bound 2, bound with the end arrows seen 2; 45256 flips: 0 change 0, 4280 change 1, 40976 change 2 rung(s)  [36 s]
+  29-tile cell, the same three tiles pinned: 29 tiles, 6624 states, 46368 ribbons (46368 closed) checked; lowest energy 2, bound 2, bound with the end arrows seen 2; 45256 flips: 0 change 0, 0 change 1, 45256 change 2 rung(s)  [34 s]
+
+Part B. Random flips on larger cells
+  (3, 2) cell: 76 tiles, D of the charged ribbons [-2, 2] (formula +-2), start energy 2, bound 2; 20000 random flips, 1000 states checked up to energy 46  [5 s]
+  (5, 3) cell: 199 tiles, D of the charged ribbons [-2, 2] (formula +-2), start energy 2, bound 2; 40000 random flips, 1000 states checked up to energy 106  [9 s]
+  (8, 5) cell: 521 tiles, D of the charged ribbons [-2, 2] (formula +-2), start energy 2, bound 2; 60000 random flips, 600 states checked up to energy 250  [12 s]
+  (3, 1) cell: 55 tiles, D of the charged ribbons [-10, 10] (formula +-10), start energy 10, bound 10; 20000 random flips, 1000 states checked up to energy 36  [4 s]
+  (4, 1) cell: 89 tiles, D of the charged ribbons [-22, 22] (formula +-22), start energy 22, bound 22; 20000 random flips, 1000 states checked up to energy 58  [4 s]
+  (5, 2) cell: 164 tiles, D of the charged ribbons [-22, 22] (formula +-22), start energy 22, bound 22; 30000 random flips, 750 states checked up to energy 86  [6 s]
+  (4, 3) cell: 145 tiles, D of the charged ribbons [-10, 10] (formula +-10), start energy 10, bound 10; 30000 random flips, 750 states checked up to energy 82  [5 s]
+  (7, 2) cell: 284 tiles, D of the charged ribbons [-62, 62] (formula +-62), start energy 62, bound 62; 30000 random flips, 750 states checked up to energy 150  [6 s]
+
+Part C. Every pore of one tile, one hexagon or one vertex star in the 29-tile cell
+  58 pores; 58 listed in full, 0 too large (over 150,000 states)
+  lowest energy equals the simple bound in 58 of 58; equals the bound with the end arrows seen in 58 of 58
+  tile: 29 pores, lowest energies [0, 1, 2], states 13888 to 27776
+  hexagon: 14 pores, lowest energies [0, 1, 2], states 4128 to 7104
+  star: 15 pores, lowest energies [0, 1, 2], states 202 to 7984
+
+No statement failed.
