@@ -297,3 +297,18 @@ substitute with the same purpose; the plan's control itself was not run.
 at least 800 of the quantity's own times long (heat bath 77.5 sweeps, Hastings 78.0), 16 chains
 each (Python samplers 8), fresh seeds: the line as written in G35 A, p > 0.001. Until its
 record is in, G35 stands as 53 passed and 1 unjudged.
+
+### 25 December, 20:39 UTC: G35y, the unjudged rule fixed before its run
+
+Asked by the audit thread after reading 3a06abf, and right: the pass line of G35y named
+the length of the chains and not what happens when the chains are still not trusted,
+which is the condition the first text of G35 named and the one that was let through
+(heat bath 0 of 16). Fixed here, before the runner has started it:
+- a sampler enters the line only if at least three in four of its chains are trusted by
+  the tool (12 of 16; 6 of 8 for the Python samplers) and every chain holds at least 800
+  of the quantity's own times, measured on the new chains themselves;
+- if a sampler does not meet this, its chains are lengthened once, by a factor of four,
+  with the same seeds continued; if it still does not, **the line is unjudged and
+  counted**, and G35 stays incomplete. No reason written after the record lets it pass;
+- the record prints, per sampler, the trusted count and the length in the quantity's own
+  times, before and after a lengthening.
