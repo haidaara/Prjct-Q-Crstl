@@ -1,0 +1,45 @@
+M5 addendum (9,349 tiles). Log read: docs/m5/logs/addendum_9349.log
+Beside each "equal" line of the first run: the smallest visible difference. "half": a true
+difference of this size fails the line in one run out of two; "80%": in four runs out of five.
+
+  [PASS] beta 2.5: chains from the lowest energy and from a random tiling agree
+        measured: z = energy -0.31, width -2.12
+        smallest visible difference: 80%: energy 0.0001 (0.4%), width 0.001 (2.7%); half: energy 9e-05 (0.4%), width 0.0008 (2.2%)
+        share of the energy, and of the width above its zero-temperature value. The error of a group is taken as sqrt(2) times the error of all eight chains, which the log gives to one or two digits.
+
+  [PASS] beta 2.5: six-cell slope equals the five-cell slope
+        measured: +0.010, limit 0.040
+        smallest visible difference: 80%: 0.042 (5%); half: 0.040 (4%)
+
+  [PASS] beta 2.5: local slope from 3,571 to 9,349 tiles equals Fig. 22
+        measured: -0.036 of 0.185
+        smallest visible difference: 80%: 0.26 (26%); half: 0.18 (18%)
+        Shares of the published 1.00. Nearly all of the limit is the error bar of the published figure, not ours.
+
+  [PASS] beta 3.0: chains from the lowest energy and from a random tiling agree
+        measured: z = energy -0.33, width -0.92
+        smallest visible difference: 80%: energy 9e-05 (0.8%), width 0.0003 (2.1%); half: energy 7e-05 (0.6%), width 0.0002 (1.7%)
+        share of the energy, and of the width above its zero-temperature value. The error of a group is taken as sqrt(2) times the error of all eight chains, which the log gives to one or two digits.
+
+  [FAIL] beta 3.0: six-cell slope equals the five-cell slope
+        measured: +0.061, limit 0.047
+        smallest visible difference: 80%: 0.051 (5%); half: 0.047 (5%)
+
+  [PASS] beta 3.0: local slope from 3,571 to 9,349 tiles equals Fig. 22
+        measured: +0.049 of 0.601
+        smallest visible difference: 80%: 0.85 (78%); half: 0.60 (55%)
+        Shares of the published 1.10. Nearly all of the limit is the error bar of the published figure, not ours.
+
+  [PASS] beta 3.5: chains from the lowest energy and from a random tiling agree
+        measured: z = energy +1.14, width +0.02
+        smallest visible difference: 80%: energy 6e-05 (1.1%), width 0.0001 (1.9%); half: energy 5e-05 (0.9%), width 8e-05 (1.6%)
+        share of the energy, and of the width above its zero-temperature value. The error of a group is taken as sqrt(2) times the error of all eight chains, which the log gives to one or two digits.
+
+  [FAIL] beta 3.5: six-cell slope equals the five-cell slope
+        measured: +0.092, limit 0.065
+        smallest visible difference: 80%: 0.075 (8%); half: 0.065 (7%)
+
+  [PASS] beta 3.5: local slope from 3,571 to 9,349 tiles equals Fig. 22
+        measured: +0.106 of 0.803
+        smallest visible difference: 80%: 1.14 (104%); half: 0.80 (73%)
+        Shares of the published 1.10. Nearly all of the limit is the error bar of the published figure, not ours.
