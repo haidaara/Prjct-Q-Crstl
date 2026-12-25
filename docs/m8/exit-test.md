@@ -186,3 +186,7 @@ so these are rough. The criteria most at risk are:
 
 Among the 32 comparisons of 4.2 one would fall below -3 by chance in about 7% of all repetitions if front and control were equal.
 A failed criterion is reported as failed, with its explanation in Section 3.
+
+*Added while production ran, before any of it was analysed (asked for by the gates thread, 25 December,
+12:46 UTC): beside each of the 32 comparisons of 4.2 the log prints the largest advantage of the front that the data do
+not exclude (one-sided 95%). It is a reported number. No criterion changed.*
