@@ -32,7 +32,8 @@ F. The ten checks (nine up to M9's head e333931) judged again from the stored nu
 G. The lines as they first stood (baf1549): 2.3 at 0.55 +- 0.11, 3.1 at 15%, 6.1 at 60%, 5.1 between 1 / 1.5 and 1.5 at 1,000 and 10,000 sweeps, 7.1 with heat bath;
    three errors within the band for equalities, three errors taken off for the others.
 H. The ten checks of every run made again in D, by gates/g64_checks.py from the bare state of the runner's sampler at the start and at the end: all hold, and every number equals the
-   one that M9's reader stored (line fixed by the gates thread on 25 December, 18:02 UTC, before production).
+   one that M9's reader stored (line fixed by the gates thread on 25 December, 18:02 UTC, before production). Also (18:18 UTC) of two runs on walls alone and two long anneals, drawn when
+   the store is there. A run on walls alone stores one check, the energy; beside it the least numbers and the wall ends of every wall are counted here again.
 
 Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every number of lines 2.x to 7.x with its error (PREFIX "dry_" for a trial)
       python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS] [PREFIX]      (with a prefix, for a trial, missing hot starts are made)
@@ -40,6 +41,7 @@ Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every numbe
 """
 import json
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -270,25 +272,54 @@ def checks(store):
 
 # ---- made again
 def _again(job):
-    """One run of M9's program on this machine; its sampler is looked at from outside when the layout has been made and when the run has ended."""
+    """One run of M9's program on this machine; its sampler is looked at from outside when the layout has been made and when the run has ended. A run on walls alone has
+    no layout of its own: there the sampler is met when its hot start is read, and every state with a wall when the wall has been cut."""
     import g64_checks as H
     from scripts.m9 import common as C
+    from src.sampler.fast.arrival import ArrivalSampler
     C.STARTS = Path(job["hot folder"])
-    spec, make, seen = job["spec"], C.layout, []
+    spec, layout, load, place = job["spec"], C.layout, C._load, C.place_obstacle
+    seen, walls = [], []
     if not C.hot_path(spec["hot"]).exists() and not job["make hot"]:
         raise FileNotFoundError(C.hot_path(spec["hot"]))
 
     def looked_at(spec):
-        got = make(spec)
+        got = layout(spec)
         seen[:] = [got[0], H.capture(got[0])]
         return got
-    C.layout = looked_at
+
+    def met(path, s):
+        seen[:] = [load(path, s), None]
+        return seen[0]
+
+    def cut(*args, **more):
+        walls.append(place(*args, **more))
+        return walls[-1]
+    if spec["what"] == "walls":
+        C._load, C.place_obstacle = met, cut
+    else:
+        C.layout = looked_at
     try:
         run = json.loads(json.dumps(C.carry_out(spec)))
     finally:
-        C.layout = make
+        C.layout, C._load, C.place_obstacle = layout, load, place
     sampler, start = seen
-    return run | {"by another hand": H.evidence(start, H.capture(sampler))}
+    end = H.capture(sampler)
+    if start is not None:
+        return run | {"by another hand": H.evidence(start, end)}
+    return run | {"by another hand": {"recount": H.evidence(end, end)["recount"]}, "walls by another hand": [H.classes(H.capture(ArrivalSampler(state, 0.0, seed="H"))) for state, _ in walls]}
+
+
+def drawn(folder, hot, prefix, P):
+    """Two runs on walls alone and two long anneals, of different conditions, drawn by the system's random numbers when M9's store is there, and kept."""
+    path = OUT / f"{prefix}drawn.json"
+    if not path.exists():
+        pick, out = random.SystemRandom(), []
+        for part, kind in (("a", "walls"), ("d", "anneal")):
+            of = P.conditions(part)
+            out += [(part, name, pick.choice(of[name])["seed"]) for name in sorted(pick.sample(sorted(of), 2))]
+        path.write_text(json.dumps(out))
+    return json.loads(path.read_text())
 
 
 def remake(folder, hot, workers, prefix=""):
@@ -297,18 +328,23 @@ def remake(folder, hot, workers, prefix=""):
     from scripts.m9 import parts as P
     P.DRY = bool(prefix)
     store, out = Store(folder, prefix), {}
-    for part, name in (("c", "pore"), ("c", "pin"), ("b", "doors_r6_v0.3")):
+    jobs = {name: P.conditions(part)[name] for part, name in (("c", "pore"), ("c", "pin"), ("b", "doors_r6_v0.3"))}
+    jobs |= {name: [s for s in P.conditions(part)[name] if s["seed"] == seed] for part, name, seed in drawn(folder, hot, prefix, P)}
+    for name, specs in jobs.items():
         theirs = {r["seed"]: r for rows in store.runs[name].values() for r in rows}
-        rows = T.run_all(_again, [{"seed": s["seed"], "spec": s, "hot folder": str(hot), "make hot": bool(prefix)} for s in P.conditions(part)[name]], OUT / f"{prefix}{name}.jsonl", workers)
-        own = {r["seed"]: r.pop("by another hand") for r in rows}
-        differ = [f"{r['seed']} {k}" for r in rows for k in set(r) | set(theirs[r["seed"]]) if k != "seconds" and r.get(k) != theirs[r["seed"]].get(k)]
+        rows = T.run_all(_again, [{"seed": s["seed"], "spec": s, "hot folder": str(hot), "make hot": bool(prefix)} for s in specs], OUT / f"{prefix}{name}.jsonl", workers)
+        own, walls = {r["seed"]: r.pop("by another hand") for r in rows}, {r["seed"]: r.pop("walls by another hand", None) for r in rows}
+        differ = [f"{r['seed']} {k}" for r in rows for k in set(r) | set(theirs[r["seed"]]) if k != "seconds" and (k in r or k != "place") and r.get(k) != theirs[r["seed"]].get(k)]
         broken = [f"{seed} {k} {e[k]}" for seed, e in own.items() for k, good in H.hold(e).items() if not good]
         others = [f"{seed} {k}: {e.get(k)} here, {theirs[seed]['evidence'].get(k)} stored" for seed, e in own.items() for k in sorted(set(e) | set(theirs[seed]["evidence"]))
                   if e.get(k) != theirs[seed]["evidence"].get(k)]
-        largest = {k: max(e[k][0] if k in ("still", "doors_free", "pieces", "closed", "floor") else e[k][-1] for e in own.values()) for k in H.CHECKS}
-        out[name] = {"runs": len(rows), "count": len(differ), "differences": differ[:20], "checks": sum(map(len, own.values())), "numbers": sum(len(v) for e in own.values() for v in e.values()),
-                     "checks that fail": broken[:20], "failing": len(broken), "numbers that differ from M9's": others[:20], "differing": len(others), "largest": largest,
-                     "passages at doors": sum(e["doors_sum"][0] + e["doors_sum"][2] for e in own.values()), "pieces": sum(e["pieces"][2] for e in own.values())}
+        others += [f"{seed} wall {k}: {w} here, {t['classes']} stored" for seed, ws in walls.items() if ws is not None
+                   for k, (w, t) in enumerate(zip(ws, theirs[seed]["walls"], strict=True)) if w != t["classes"]]
+        largest = {k: max(e[k][0] if k in ("still", "doors_free", "pieces", "closed", "floor") else e[k][-1] for e in own.values() if k in e) for k in next(iter(own.values()))}
+        out[name] = {"runs": len(rows), "of": sum(len(x) for x in store.runs[name].values()), "count": len(differ), "differences": differ[:20], "checks": sum(map(len, own.values())),
+                     "numbers": sum(len(v) for e in own.values() for v in e.values()), "checks that fail": broken[:20], "failing": len(broken),
+                     "numbers that differ from M9's": others[:20], "differing": len(others), "largest": largest, "walls": sum(len(w or ()) for w in walls.values()),
+                     "passages at doors": sum(e["doors_sum"][0] + e["doors_sum"][2] for e in own.values() if "doors_sum" in e), "pieces": sum(e["pieces"][2] for e in own.values() if "pieces" in e)}
         print(name, out[name], flush=True)
     return out
 
@@ -339,7 +375,7 @@ def table(n):
 
 
 def close(folder, prefix=""):
-    g, store = Gate("G64", "M9's record counted again: strength, another program, another machine, seeds, checks, first forms"), Store(folder, prefix)
+    g, store = Gate("G64" + ("_dry" if prefix else ""), "M9's record counted again: strength, another program, another machine, seeds, checks, first forms"), Store(folder, prefix)
     n, theirs = own(store), T.ROOT / "docs" / "m9" / "logs" / f"results{'_dry' if prefix else ''}.json"
     v = verdicts(n)
     table(n)
@@ -364,14 +400,19 @@ def close(folder, prefix=""):
     made = OUT / f"{prefix}remake.json"
     if made.exists():
         d = json.loads(made.read_text())
-        g.line("D three conditions made again", all(x["count"] == 0 for x in d.values()) and len(d) == 3, f"{sum(x['runs'] for x in d.values())} runs, {sum(x['count'] for x in d.values())} fields differ")
-        fine = all(x["failing"] == x["differing"] == 0 and x["checks"] == 10 * x["runs"] for x in d.values()) and len(d) == 3
-        g.line("H the ten checks of these runs by another hand", fine, "; ".join(
-            f"{k}: {x['checks']} checks, {x['failing']} fail, {x['numbers']} numbers, {x['differing']} differ from M9's; {x['pieces']} pieces, {x['passages at doors']} passages at doors, "
-            f"largest move of net {x['largest']['turnstile']}" for k, x in d.items()) + "".join(f"; {x[w][:3]}" for x in d.values() for w in ("checks that fail", "numbers that differ from M9's") if x[w]))
+        kinds = {k: ("walls" if k.startswith("walls") else "anneal" if k.startswith("anneal") else "whole") for k in d}
+        whole = [k for k in d if kinds[k] == "whole"]
+        g.line("D three conditions made again", len(whole) == 3 and all(d[k]["count"] == 0 and d[k]["runs"] == d[k]["of"] for k in whole),
+               f"{sum(d[k]['runs'] for k in whole)} runs, {sum(d[k]['count'] for k in whole)} fields differ")
+        fine = all(x["failing"] == x["differing"] == x["count"] == 0 and x["checks"] == (1 if kinds[k] == "walls" else 10) * x["runs"] for k, x in d.items())
+        g.line("H the checks of these runs, of two runs on walls alone and of two long anneals by another hand", fine and sorted(kinds.values()) == ["anneal"] * 2 + ["walls"] * 2 + ["whole"] * 3,
+               "; ".join(f"{k}: {x['runs']} runs, {x['checks']} checks, {x['failing']} fail, {x['numbers']} numbers, {x['differing']} differ from M9's"
+                         + (f", {x['walls']} walls with their least numbers and ends" if x["walls"] else f", {x['pieces']} pieces, {x['passages at doors']} passages at doors, largest move of net "
+                            f"{x['largest']['turnstile']}") for k, x in d.items())
+               + "".join(f"; {x[w][:3]}" for x in d.values() for w in ("checks that fail", "numbers that differ from M9's") if x[w]))
     else:
         g.unjudged("D three conditions made again", "not run yet")
-        g.unjudged("H the ten checks of these runs by another hand", "not run yet")
+        g.unjudged("H the checks of these runs, of two runs on walls alone and of two long anneals by another hand", "not run yet")
     total, wrong = seeds(store, not prefix)
     g.line("E seeds, hot starts, places", not wrong, f"{total} run seeds, all different; wrong: {wrong[:5] or 'none'}")
     runs, count, bad = checks(store)

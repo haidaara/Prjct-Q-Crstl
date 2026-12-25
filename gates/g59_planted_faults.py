@@ -120,7 +120,7 @@ def copy(base, name, commit):
         path = tree / file
         text = path.read_text()
         if text.count(old) != 1:
-            raise SystemExit(f"{name}: the place of the fault is found {text.count(old)} times in {file}.")
+            raise ValueError(f"{name}: the place of the fault is found {text.count(old)} times in {file}.")      # a SystemExit here would end a thread of the pool without a word
         path.write_text(text.replace(old, new))
     return tree
 
@@ -216,6 +216,12 @@ def group_v(head, gate_id, workers, group=GROUP_V, letter="v"):
                                                subprocess.run(["git", "show", f"{head}:{f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)]
     first = [f for f in users if f.startswith("tests/m9")]
     print(f"  files that import {C} at {head}: {users}", flush=True)
+    judged = subprocess.run(["git", "show", f"{head}:{C}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    if letter == "v" and group["v11"][1] not in judged:                      # since 20214ce the judge goes on with "and" where it ended: the same fault in the new line
+        group = group | {"v11": (C, "else v[0] == 0 and (k", "else v[0] < 1 and (k", group["v11"][3])}
+    missing = [k for k, (file, old, *_) in group.items() if file == C and judged.count(old) != 1]
+    if missing:
+        raise SystemExit(f"These faults have no place, or more than one, in {C} of {head}: {missing}")
     FAULTS.update(group)
     g = Gate(gate_id, f"Planted faults, group {letter}: violations that are no longer counted, tests of the M9 head {head}")
     base = Path(tempfile.mkdtemp(prefix=f"g59{letter}_"))

@@ -192,6 +192,18 @@ def doors_of(named):
     return {edge for ends, p in named.items() for edge, door in zip(ends, p[2]) if door}
 
 
+def classes(state):
+    """{class: [sum of the least numbers, wall ends]} of a layout; F: a piece with a door, Z: with a wall end but no door, M: no wall end."""
+    out = {c: [0, 0] for c in "MZF"}
+    named, closed = Tiling(state).pieces()
+    for _, least, doors, *_, pins in named.values():
+        c = out["F" if any(doors) else "Z" if pins < 2 else "M"]
+        c[0] += least
+        c[1] += 2 - pins
+    out["M"][0] += sum(abs(c[1]) // 2 for c in closed)
+    return out
+
+
 def evidence(start, end):
     a, b = Tiling(start), Tiling(end)
     (first, closed_a), (now, closed_b) = a.pieces(), b.pieces()

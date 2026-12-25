@@ -1,7 +1,7 @@
 {
  "gate": "G64H_test",
  "title": "The ten checks of M9's runs by another hand: the program tried",
- "commit": "0551ed7b7a3739e257ef5b5428071e62e9e472a0",
+ "commit": "10870984be1f575ecfa14b2fb1b7ea37556080de",
  "passed": true,
  "lines_passed": 2,
  "lines_unjudged": 0,
@@ -19,5 +19,5 @@
   }
  ],
  "findings": [],
- "seconds": 61.9
+ "seconds": 45.2
 }
