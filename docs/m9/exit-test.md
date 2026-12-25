@@ -41,7 +41,7 @@ failed before. The script prints the first form of each of these lines beside th
 | 3.1 | at most 15%, a miss of three errors allowed | below 20% with three errors added | band yes, rule no | Dry run 9(2) to 13(4)%. Set with these numbers in view. |
 | 4.3 | six lines, one for each radius and speed | the six, and three with both radii together | no | For a while only the three pooled lines were left. That hid radius 6 at v = 0.03, +0.19(0.07) in the dry run, outside the band. The six decide again. |
 | 5.1, 5.3 | equal within a factor of 1.5 at 1,000 and 10,000 sweeps | two lines, no faster (5.1) and no slower (5.3), at 1,000, 3,000 and 10,000 | no | Dry runs: 1.18(0.22) and 0.95(0.38), then 1.06(0.10), 2.20(0.20), 1.57(0.90). For a while the upper side and 10,000 sweeps were dropped; both are back. **5.3 is expected to fail at 3,000 sweeps**, and at 10,000 little is left to compare. |
-| 6.1 | 60% or more | above 50% with three errors taken off | limit yes, rule no | Dry run 69(7), 69(7), 75(2)%. |
+| 6.1 | 60% or more, of the excess within 45 edge lengths of the centre | above 50% with three errors taken off, of the excess in the whole cell | limit yes, rule and base no | Dry run 69(7), 69(7), 75(2)% within 45; 61(10), 61(3), 68(2)% in the whole cell. The text said "the excess" while the script took only what lies within 45; found by the gate runner. |
 | 6.2 | when the arms have just met | then, and 1,000 sweeps later | no | Dry runs 1.56(0.81) and 1.24(0.35) at first, 1.38(0.31) later. |
 | 7.1 | straight front, uniform cooling, heat bath | the same | no | **Heat bath is expected to fail**: 1.26(0.06). It accepts moves without cost half the time, so its clock is slower and totals at equal time need not agree. The unpaired number is compared in 7.2. |
 | 2.6, 3.3 | not there | added | no | 3.3 asked for by the Independent review, because the floor is not always reached. |
@@ -56,6 +56,7 @@ sufficient". The arrival map round an ellipse first had H/2 as its longest value
 
 **Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
+All values and errors with all digits, the verdicts and the first forms are in `logs/results.json` (`results_dry.json`).
 
 ## 2. Protocol
 
@@ -120,7 +121,8 @@ Class F at zero temperature behind the front. Share = lost alone through a door 
 
 ### 2.7 Part 6: where (P5)
 
-* **6.1** At the end more than half of the excess over the ghost lies within 8 edge lengths of the wall, beyond the error, for radius 3, 6 and 10.
+* **6.1** At the end more than half of the excess over the ghost at the same places, all settled mismatches of the whole cell counted, lies within 8 edge lengths of the wall, beyond the
+  error, for radius 3, 6 and 10. The share of the excess within 45 edge lengths of the centre is printed beside it and decides nothing.
 * **6.2** When the arms of the ghost have just met, and 1,000 sweeps later, there are fewer than twice as many mismatches on the meeting line (10 wide, from 5 to 30 behind the
   obstacle) as on the two strips beside it, beyond the error. Reported at 30,000 sweeps, and for the pores.
 
@@ -139,12 +141,13 @@ Lines whose first form was different are printed in both forms. The present form
 From the scatter of the dry run, scaled to the number of runs (the scatter of four runs is itself uncertain by 40%). Equality lines, three expected standard errors against the
 band: 2.1 and 2.2 0.09 to 0.19 against 0.25; 2.3 0.04 against 0.12; 2.5 1.8 against 3; 3.2 0.02 against 0.10; 3.3 0.01 against 0.10; 4.3 0.06 against 0.10, for one radius at v = 0.03 about 0.08; 7.1 0.12
 against 0.20; 7.2 not known before, about 0.03 against 0.10. Other lines, expected distance from the limit in standard errors: 2.4 about 6; 2.6 about 7; 3.1 5 or more; 4.1 above 10; 4.2 at least 5; 5.1 about 10
-at 1,000 and at least 5 at 3,000; 5.2 4 to 6; 6.1 at least 7; 6.2 about 5.
+at 1,000 and at least 5 at 3,000; 5.2 4 to 6; 6.1 about 3 for radius 3, 10 or more for the others; 6.2 about 5.
 
 Most at risk:
 
 * **Expected to fail**: 5.3 at 3,000 sweeps and 7.1 for heat bath (Section 1.1). 5.1 and 5.3 at 10,000 sweeps may be too weak.
 * **2.2** for the ellipse across the front: the dry run has it at 0.72 of the mean, outside the band by less than its error.
 * **4.3** for radius 6 at v = 0.03: +0.19(0.07) in the dry run, above the band by less than its error.
+* **6.1** for radius 3: 61% against a limit of 50%, with an expected error of 3%, just enough for three errors.
 * **5.2**: the two steps in cold temperature are factors of 2 to 3 in time.
 * **1.1** has no tolerance: one failure in 1,440 runs fails it.

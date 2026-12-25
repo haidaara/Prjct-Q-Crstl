@@ -186,9 +186,9 @@ M9 exit test (dry run, pilot seeds): 152 runs
   FAIL  5.2   pore_c5 heals later than pore: by 10^0.53(0.20)
 
 6. Where
-  FAIL  6.1   pore_r3: 69(11)% of the excess over the ghost lies within 8 of the wall, predicted above 50%
-  PASS  6.1   pore: 70(5)% of the excess over the ghost lies within 8 of the wall, predicted above 50%
-  PASS  6.1   pore_r10: 75(3)% of the excess over the ghost lies within 8 of the wall, predicted above 50%
+  FAIL  6.1   pore_r3: 61(10)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 69(7)%)
+  PASS  6.1   pore: 61(3)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 70(5)%)
+  PASS  6.1   pore_r10: 68(2)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 75(2)%)
    ghost          0 sweeps: on the meeting line 3.88, beside it 3.12 per run
    ghost       1000 sweeps: on the meeting line 2.75, beside it 2.00 per run
    ghost      30000 sweeps: on the meeting line 0.38, beside it 0.00 per run
