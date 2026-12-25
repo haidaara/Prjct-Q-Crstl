@@ -13,7 +13,7 @@ A. Every start of 1 to 5 sites with 1 to 4 walkers, every setting of the two doo
    infinity. walk_model.walk, 100,000 copies, seed gates/m9/G63/a/<case>. One chi-square over all cases from the exact covariance;
    directions without scatter must agree to 1e-9 beyond the 1e-5; those with less than 5 expected events stand outside the chi-square
    and must agree within 30 events (FEW; added 25 December after the first run of the line, which only counted them; the first
-   record is kept as logs/m9/G63_first.log). Every case with its exact and its measured numbers: logs/m9/G63_a.csv.
+   record is kept as logs/m9/G63_first.log). Every case with its exact and its measured numbers: logs/m9/G63_a_second.csv.
 B. 20 starts drawn at random (8 to 12 sites, each site empty with probability 1/2, sides and doors at random), times 1, 10, 100, against
    the runner's own simulation in numpy (uniformised: site and direction tried at rate 2 m), 100,000 copies each; chi-square with the
    covariance of the runner's copies.
@@ -22,7 +22,10 @@ C. door_signs against listings of G61: 50 states (5 of each of 10 layouts of G61
    left, net before minus net after, is the side that door_signs named in the state we started from.
 Lines A and B: p > 0.001, else once again with fresh seeds and four times the copies at p > 0.01.
 
-Run:  python gates/g63_walk_model.py [WORKERS]
+The first record, G63.json, was made with the rare directions only counted. ``second`` judges them too, with fresh seeds everywhere in A and B, and
+writes G63b.json; the first stays (gates thread, 25 December, 14:32 UTC).
+
+Run:  python gates/g63_walk_model.py [WORKERS] [second]
 """
 import itertools
 import sys
@@ -145,7 +148,7 @@ def against(mean, expected, cov, copies):
     return chi, dof, out, broken
 
 
-def line_a(g, workers):
+def line_a(g, workers, turn=""):
     cases, gap = cases_a()
 
     def test(tag, copies):
@@ -155,16 +158,16 @@ def line_a(g, workers):
                 x, y, xx, xy, yy = cases[k][3]
                 table[k] = f"{k},{' '.join(map(str, cases[k][0]))},{cases[k][1][0]} {cases[k][1][1]},{cases[k][2]:g},{x:.7f},{mean[0]:.5f},{y:.7f},{mean[1]:.5f},{xx - x * x:.6g},{yy - y * y:.6g}"
                 total += against(mean, np.array([x, y]), np.array([[xx - x * x, xy - x * y], [xy - x * y, yy - y * y]]), copies)
-        TABLE.with_stem("G63_a" + tag.replace("/", "")).write_text(f"case,sides,doors,T,exact gone,measured gone,exact paired,measured paired,variance gone,variance paired ({copies} copies)\n"
+        TABLE.with_stem("G63_a" + "".join("_" + x for x in tag.split("/") if x)).write_text(f"case,sides,doors,T,exact gone,measured gone,exact paired,measured paired,variance gone,variance paired ({copies} copies)\n"
                                                                   + "\n".join(table[k] for k in sorted(table)) + "\n")
         return stats.chi2.sf(total[0], total[1]), total
 
-    p, total = test("", COPIES)
+    p, total = test(turn, COPIES)
     text = f"{len(cases)} cases (exact numbers at T within {gap:.1g} of infinity), chi-square {total[0]:.0f} on {total[1]:.0f}, p = {p:.3g}; " \
            f"fewer than 5 events expected in {total[2]:.0f} directions; wrong in those or without scatter {total[3]:.0f}"
     good = p > P_LINE and total[3] == 0
     if not good and total[3] == 0:
-        p, total = test("again/", 4 * COPIES)
+        p, total = test(turn + "again/", 4 * COPIES)
         good, text = p > P_REPEAT and total[3] == 0, text + f"; repeated with 4 times the copies p = {p:.3g}"
     g.line("A exact, every small start", good, text)
 
@@ -208,12 +211,12 @@ def one_b(job):
     while not any(sides):
         sides = [int(x) for x in rng.choice([-1, 0, 0, 1], int(rng.integers(8, 13)))]
     doors = tuple(int(x) for x in rng.integers(-1, 2, 2))
-    own = simulate(sides, doors, TIMES, (3, number, int(bool(tag))), copies).reshape(copies, -1).astype(float)
+    own = simulate(sides, doors, TIMES, (3, number, ["", "again/", "second/", "second/again/"].index(tag)), copies).reshape(copies, -1).astype(float)
     mean = model(sides, doors, TIMES, f"gates/m9/G63/b/{tag}{number}", copies).reshape(-1)
     return number, sides, doors, own.mean(0), mean, against(mean, own.mean(0), 2 * np.cov(own.T), copies)
 
 
-def line_b(g, workers):
+def line_b(g, workers, turn=""):
     def test(tag, copies):
         with Pool(workers) as pool:
             rows = pool.map(one_b, [(k, tag, copies) for k in range(20)], chunksize=1)
@@ -222,11 +225,11 @@ def line_b(g, workers):
         total = np.sum([r[5] for r in rows], axis=0)
         return stats.chi2.sf(total[0], total[1]), total
 
-    p, total = test("", COPIES)
+    p, total = test(turn, COPIES)
     text = f"20 starts, chi-square {total[0]:.1f} on {total[1]:.0f}, p = {p:.3g}; fewer than 5 events expected in {total[2]:.0f} directions; wrong in those or without scatter {total[3]:.0f}"
     good = p > P_LINE and total[3] == 0
     if not good and total[3] == 0:
-        p, total = test("again/", 4 * COPIES)
+        p, total = test(turn + "again/", 4 * COPIES)
         good, text = p > P_REPEAT and total[3] == 0, text + f"; repeated with 4 times the copies p = {p:.3g}"
     g.line("B in time, longer rows", good, text)
 
@@ -296,13 +299,13 @@ def line_c(g, workers):
            f"{sum(len(x) for _, x in ends)} leaving flips read, wrong {wrong}; ends through which nothing ever leaves {never}")
 
 
-def main(workers):
-    g = Gate("G63", "The walk model against exact chains and another simulation")
-    line_a(g, workers)
-    line_b(g, workers)
+def main(workers, turn=""):
+    g = Gate("G63b" if turn else "G63", "The walk model against exact chains and another simulation" + (", rare directions judged, fresh seeds" if turn else ""))
+    line_a(g, workers, turn)
+    line_b(g, workers, turn)
     line_c(g, workers)
     g.close()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "second/" if "second" in sys.argv[2:] else "")

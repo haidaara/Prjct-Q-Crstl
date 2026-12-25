@@ -1,0 +1,123 @@
+{
+ "gate": "G60",
+ "title": "The law of the moves and the door ledger against an exact chain (29 tiles, pore and pin)",
+ "commit": "582d807330dcc75394e15de63e86c626d44b9886",
+ "passed": true,
+ "lines_passed": 22,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A pin, heat_bath, t = 15",
+   "passed": true,
+   "detail": "chi2 1.4, dof 5, p 0.921; mean energy 3.4745, exact 3.4801"
+  },
+  {
+   "name": "A pin, heat_bath, t = 30",
+   "passed": true,
+   "detail": "chi2 3.6, dof 3, p 0.307; mean energy 2.2347, exact 2.2279"
+  },
+  {
+   "name": "A pin, heat_bath, t = 60",
+   "passed": true,
+   "detail": "chi2 0.9, dof 2, p 0.639; mean energy 2.1593, exact 2.1570"
+  },
+  {
+   "name": "A pin, metropolis, t = 15",
+   "passed": true,
+   "detail": "chi2 5.3, dof 6, p 0.509; mean energy 3.4177, exact 3.4165"
+  },
+  {
+   "name": "A pin, metropolis, t = 30",
+   "passed": true,
+   "detail": "chi2 3.6, dof 2, p 0.165; mean energy 2.2118, exact 2.2134"
+  },
+  {
+   "name": "A pin, metropolis, t = 60",
+   "passed": true,
+   "detail": "chi2 1.8, dof 2, p 0.403; mean energy 2.1684, exact 2.1654"
+  },
+  {
+   "name": "A pore, heat_bath, t = 15",
+   "passed": true,
+   "detail": "chi2 5.4, dof 10, p 0.862; mean energy 3.1346, exact 3.1442"
+  },
+  {
+   "name": "A pore, heat_bath, t = 30",
+   "passed": true,
+   "detail": "chi2 5.7, dof 5, p 0.335; mean energy 2.0947, exact 2.0961"
+  },
+  {
+   "name": "A pore, heat_bath, t = 60",
+   "passed": true,
+   "detail": "chi2 0.1, dof 3, p 0.995; mean energy 2.0638, exact 2.0642"
+  },
+  {
+   "name": "A pore, metropolis, t = 15",
+   "passed": true,
+   "detail": "chi2 16.6, dof 10, p 0.0836; mean energy 3.0661, exact 3.0488"
+  },
+  {
+   "name": "A pore, metropolis, t = 30",
+   "passed": true,
+   "detail": "chi2 1.7, dof 4, p 0.791; mean energy 2.0844, exact 2.0844"
+  },
+  {
+   "name": "A pore, metropolis, t = 60",
+   "passed": true,
+   "detail": "chi2 4.8, dof 3, p 0.19; mean energy 2.0667, exact 2.0646"
+  },
+  {
+   "name": "B pin, t = 20",
+   "passed": true,
+   "detail": "chi2 0.2, dof 2, p 0.893; mean energy 2.3342, exact 2.3327"
+  },
+  {
+   "name": "B pin, t = 5",
+   "passed": true,
+   "detail": "chi2 1.7, dof 2, p 0.427; mean energy 2.3256, exact 2.3192"
+  },
+  {
+   "name": "B pin, t = 80",
+   "passed": true,
+   "detail": "chi2 3.2, dof 3, p 0.367; mean energy 2.3384, exact 2.3395"
+  },
+  {
+   "name": "B pore, t = 20",
+   "passed": true,
+   "detail": "chi2 4.8, dof 5, p 0.444; mean energy 2.3289, exact 2.3320"
+  },
+  {
+   "name": "B pore, t = 5",
+   "passed": true,
+   "detail": "chi2 10.8, dof 5, p 0.0553; mean energy 2.3228, exact 2.3221"
+  },
+  {
+   "name": "B pore, t = 80",
+   "passed": true,
+   "detail": "chi2 4.7, dof 5, p 0.453; mean energy 2.3241, exact 2.3276"
+  },
+  {
+   "name": "C pore, came in by 20 sweeps",
+   "passed": true,
+   "detail": "0.5231(0.0084), exact 0.5193, z +0.45, p 0.655"
+  },
+  {
+   "name": "C pore, came in by 80 sweeps",
+   "passed": true,
+   "detail": "5.9371(0.0375), exact 5.9491, z -0.32, p 0.749"
+  },
+  {
+   "name": "C pore, left by 20 sweeps",
+   "passed": true,
+   "detail": "0.4946(0.0081), exact 0.4916, z +0.37, p 0.711"
+  },
+  {
+   "name": "C pore, left by 80 sweeps",
+   "passed": true,
+   "detail": "5.8713(0.0373), exact 5.8848, z -0.36, p 0.718"
+  }
+ ],
+ "findings": [],
+ "seconds": 522.8
+}

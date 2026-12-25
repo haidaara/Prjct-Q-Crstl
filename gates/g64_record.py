@@ -21,7 +21,8 @@ Readings of the text where it leaves a choice:
 
 A. For every equality of the text (2.1, 2.2, 2.3, 2.5, 3.2, 3.3, 4.3, 7.1, 7.2): three errors within the band. A line that fails here is "passed without strength".
 B. 6.1 as v - 3 errors >= 0.6; both forms printed.
-C. 3.2, 4.1, 5.1 against M9's results: means within 1e-9 relative, errors within 1%, same verdicts (``close``, after M9's results file is there).
+C. 3.2, 4.1, 5.1 against M9's results (docs/m9/logs/results.json, full digits): means within 1e-9 relative, errors within 1%, same verdicts. The other lines are
+   compared in the same way and printed beside. (The comparison was written after the first commit of this program, when the form of M9's file was known.)
 D. pore, pin, doors_r6_v0.3 made again from their seeds and hot starts on this machine; every stored field but ``seconds`` equal.
 E. Seeds: all different; run k starts from hot start k mod 40 and stands at place k; pore, pin and ghost of one k stand at one place.
 F. The nine checks judged again from the stored numbers in every run.
@@ -30,7 +31,7 @@ G. The lines as they first stood (baf1549): 2.3 at 0.55 +- 0.11, 3.1 at 15%, 6.1
 
 Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every number of lines 2.x to 7.x with its error (PREFIX "dry_" for a trial)
       python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS]
-      python gates/g64_record.py close FOLDER
+      python gates/g64_record.py close FOLDER [PREFIX]
 """
 import json
 import math
@@ -277,15 +278,34 @@ def remake(folder, hot, workers):
     return out
 
 
+def compare(n, theirs, v):
+    """{line: (largest relative difference of the values, of the errors, both verdicts)} against M9's file."""
+    same_name = lambda k: k.replace(" - ", " minus ").replace("(\'", "('")                       # noqa: E731
+    out = {}
+    for line, parts in n.items():
+        if line not in theirs or line == "forms":
+            continue
+        other, rel = theirs[line], (lambda a, b: 0.0 if a == b else abs(a - b) / max(abs(a), abs(b)))
+        names = {"2.4": {"beta 0 / beta 2": "beta 0 over beta 2"}, "2.5": {"pore": "pore_fit", "pin": "pin_fit"}, "2.6": {"class M, pore - ghost": "pore minus ghost"},
+                 "3.3": {"pore / long anneal": "pore over anneal_30000"}, "6.1": {"3": "pore_r3", "6": "pore", "10": "pore_r10"}, "7.2": {"heat bath": "pore_heatbath"},
+                 "4.3": {f"{s}, {r}": (s if r == "both" else f"doors_r{r}_{s}") for s in SPEEDS for r in ("6", "10", "both")}}.get(line, {})
+        mine = {names.get(k, same_name(k)): x for k, x in parts.items()}
+        shared = [k for k in other if k in mine]
+        if len(shared) != len(other):
+            raise SystemExit(f"{line}: M9's file has {list(other)}, the runner's {list(mine)}")
+        out[line] = (max(rel(mine[k][0], other[k][0]) for k in shared), max(rel(mine[k][1], other[k][1]) for k in shared), v[line], all(theirs["verdicts"][line].values()))
+    return out
+
+
 def table(n):
     for line, parts in n.items():
         for k, (v, e) in parts.items():
             print(f"  {line:10s} {k:28s} {v:9.4f} ({e:.4f})")
 
 
-def close(folder):
-    g, store = Gate("G64", "M9's record counted again: strength, another program, another machine, seeds, checks, first forms"), Store(folder)
-    n, theirs = own(store), T.ROOT / "docs" / "m9" / "logs" / "results.json"
+def close(folder, prefix=""):
+    g, store = Gate("G64", "M9's record counted again: strength, another program, another machine, seeds, checks, first forms"), Store(folder, prefix)
+    n, theirs = own(store), T.ROOT / "docs" / "m9" / "logs" / f"results{'_dry' if prefix else ''}.json"
     v = verdicts(n)
     table(n)
     for line, (target, band) in BANDS.items():
@@ -297,14 +317,19 @@ def close(folder):
     if not theirs.exists():
         g.unjudged("C 3.2, 4.1, 5.1 against M9's numbers", f"no {theirs.name}; the runner's verdicts: " + ", ".join(f"{k} {'pass' if v[k] else 'fail'}" for k in ("3.2", "4.1", "5.1")))
     else:
-        g.unjudged("C 3.2, 4.1, 5.1 against M9's numbers", "the comparison is written when the form of M9's results file is known")
+        c = compare(n, json.loads(theirs.read_text()), v)
+        say = lambda k: f"{k}: values {c[k][0]:.1e}, errors {c[k][1]:.1e}, verdicts {'pass' if c[k][2] else 'fail'} and {'pass' if c[k][3] else 'fail'}"   # noqa: E731
+        good = lambda k: c[k][0] <= 1e-9 and c[k][1] <= 0.01 and c[k][2] == c[k][3]                                                                      # noqa: E731
+        g.line("C 3.2, 4.1, 5.1 against M9's numbers", all(good(k) for k in ("3.2", "4.1", "5.1")), "largest relative differences; " + "; ".join(say(k) for k in ("3.2", "4.1", "5.1")))
+        for k in c:
+            print("  beside", say(k), "" if good(k) else "   DIFFERENT")
     made = OUT / "remake.json"
     if made.exists():
         d = json.loads(made.read_text())
         g.line("D three conditions made again", all(x["count"] == 0 for x in d.values()) and len(d) == 3, f"{sum(x['runs'] for x in d.values())} runs, {sum(x['count'] for x in d.values())} fields differ")
     else:
         g.unjudged("D three conditions made again", "not run yet")
-    total, wrong = seeds(store)
+    total, wrong = seeds(store, not prefix)
     g.line("E seeds, hot starts, places", not wrong, f"{total} run seeds, all different; wrong: {wrong[:5] or 'none'}")
     runs, count, bad = checks(store)
     g.line("F the nine checks", not bad, f"{runs} runs, {count} checks judged from their numbers, failures: {bad[:5] or 'none'}")
@@ -328,4 +353,4 @@ if __name__ == "__main__":
     elif what == "remake":
         (OUT / "remake.json").write_text(json.dumps(remake(place, Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4), indent=1))
     else:
-        close(place)
+        close(place, *sys.argv[3:4])
