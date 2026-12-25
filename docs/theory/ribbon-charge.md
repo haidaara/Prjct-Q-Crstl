@@ -289,20 +289,36 @@ only up to h (1, 1, 1, 1, 1), h a whole number (Kenyon's height of the hole). Fl
 change h. A change of h by one changes the index by 5, so with the outer boundary or the
 periodic cell fixed, A3 allows one value of h only.
 
+**Corollary 6a (growth cannot give a hole a height; proved by the thread "Test the
+groundbreaking idea", 25 December 2026; checked here).** In a connected four-level tiling the
+label of a vertex is fixed by its position and the label of any one vertex. *Proof.* Two
+paths of tile edges from the base vertex to the same point give labels that differ by
+k (1, 1, 1, 1, 1), so indices that differ by 5 k; both lie between 1 and 4 (A3); so k = 0. []
+Hence the labels are single-valued round any obstacle, whatever the history of the tiling
+(grown from a seed, two arms meeting behind the obstacle, with or without flips), and its
+hole has the same height as a pore cut from a finished tiling. The seed plays the part of
+the fixed outline in Theorem 6. The argument holds for any index range of at most five
+values in a row and fails from six on; a growth pilot with independent code found height 0
+in 207 of 207 closings with four levels and 108 of 170 nonzero with no index rule
+(`/mnt/project-files/idea-review/`).
+
 ## 7. What is not proved
 
-1. **Sharpness.** Whether the refined bound is always reached by some state. Checked on every
-   pore of one tile, one hexagon or one vertex star of the 29-tile cell (Section 8) and on
-   the ten layouts of M7.
+1. **Sharpness.** The bound of Theorem 5 is not always reached. It is reached on every pore of
+   one tile, one hexagon or one vertex star of the 29-tile cell (Section 8); it is not on the
+   radius-6 pore of M7 (frozen end arrow), and the Independent review reports a pore on the
+   76-tile cell with lowest energy 2 against a bound of 1 (its findings are still to come).
+   Whether the refined bound is always reached is open.
 2. **Connectivity.** Whether flips join all four-level tilings of a region with a pore. True
    in every listed case (M7).
 3. **Arrows carried by the tiles** (the model of Bodini, Fernique and Regnault). Lemma 1
    fails there, and nothing here is claimed for it.
 4. **The grid tiling reaches the bound of Corollary 4b** on every (P, Q) cell: checked on 54
    cells, not proved.
-5. **Growth.** If a tiling grows round an obstacle and closes behind it, Theorem 6 does not
-   force h = 0 at the moment of closing. Whether growth can trap a hole of height h != 0, a
-   defect that no flip removes, is a question for M8b and M9.
+5. **Growth: closed, not open (corrected 25 December 2026).** An earlier version of this
+   item said that Theorem 6 does not force h = 0 when a tiling grows round an obstacle and
+   closes behind it. That was wrong. Corollary 6a below shows that no four-level tiling,
+   however made, can surround an obstacle with h != 0.
 
 ## 8. Checks
 
