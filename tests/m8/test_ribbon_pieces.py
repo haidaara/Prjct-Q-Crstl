@@ -59,6 +59,7 @@ def test_net_side_of_every_piece_follows_from_its_ends(beta):
             bend = (d @ STAR) @ STAR[a] - (d @ CONJUGATE) @ CONJUGATE[a]
             assert 2 * net + exit_ - entry == pytest.approx(-2 / math.sqrt(5) * bend, abs=1e-9)
             assert abs(net + 2 / math.sqrt(5) * (d @ STAR) @ STAR[a]) <= 1 + 1e-9
+            assert abs(net - 2 / math.sqrt(5) * (d @ CONJUGATE) @ CONJUGATE[a]) <= 1 + 1e-9
             checked += 1
             nonzero += net != 0
     assert checked > 1000 and (nonzero > 50 or beta == 6.0)

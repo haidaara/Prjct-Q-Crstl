@@ -249,10 +249,35 @@ What it says for a front:
 * In the finished periodic cell the ribbons close, so the charge of each is fixed by the cell, and
   the sections cut by the two meeting fronts exchange the rest where they meet.
 
+**The same in the phason field.** Put x = -m / 2 - d_perp . e_a^perp into the last formula:
+
+    net = (2 / sqrt 5) d_perp . e_a^perp + m / (2 sqrt 5) + (s_in - s_out) / 2,
+
+so also | net - (2 / sqrt 5) d_perp . e_a^perp | <= 1. The net side between two edges of a ribbon is the
+difference of the perpendicular-space height h of the tiling between them, taken along the
+ribbon's own direction, in units of sqrt 5 / 2 and up to 1. In words: a mismatch is one step of
+the phason field along its ribbon, up or down. An ideal stretch has steps that cancel to within 1.
+
+**What follows for a tiling in equilibrium.** If the long waves of h have the elastic free
+energy (K / 2) [(grad h_1)^2 + (grad h_2)^2] (Tang and Jaric Eq. 2.26), the mean square of the difference
+of one component over a distance r is (1 / K) (2 / A) times the sum over q of (1 - cos q.r) / q^2, about
+ln(r) / (pi K). Then
+
+    <net^2> = (4 / (5 pi K)) ln r + constant,
+
+with no other number. Counting mismatches with their sides along single ribbons measures the
+stiffness. Two more readings. The mismatches of a ribbon screen each other: their net
+side grows with the logarithm of the length, where independent signs would give the length itself.
+And pairs that lie a distance r apart occur with a density 2 / (5 pi K r^2) per unit of length along the
+ribbon (second derivative of the formula above, for pairs that do not overlap). The check is
+`scripts/m8/charge_stiffness.py`; numbers in the exit test, Section 3.
+
 The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of all ribbons of a
-199-tile cell at three temperatures. It is a corollary of the balance law, not a new law. The step
-that I did not find written in the sources read is the use for pieces and the bound by the drift
-in the plane; the credit list in `docs/theory/ribbon-charge.md` (Tang and Jaric for the pairing of
+199-tile cell at three temperatures. It is a corollary of the balance law, not a new law. What I did
+not find in the sources read is the use for pieces, the bound by the drift in the plane, and the link
+to the stiffness. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
+elasticity looked at through a reader) gave nothing on it either; that is no proof of absence, and the
+References thread is asked to check; the credit list in `docs/theory/ribbon-charge.md` (Tang and Jaric for the pairing of
 shapes along a row) holds here too.
 
 ## 7. What M8 measures because of this
