@@ -1,10 +1,10 @@
 {
  "gate": "G57",
  "title": "Records and sources of M8, last commit of docs/m8: 97526c8",
- "commit": "6b16316c8899de61d13d484b715ccdfff0edd796",
+ "commit": "4f951b7b341502bad65ffc3d8d194ca62ead8c99",
  "passed": false,
- "lines_passed": 5,
- "lines_unjudged": 3,
+ "lines_passed": 7,
+ "lines_unjudged": 1,
  "status": "INCOMPLETE",
  "lines": [
   {
@@ -29,9 +29,8 @@
   },
   {
    "name": "C the formula of del Campo and Zurek, the relation of Joseph and Elser",
-   "passed": false,
-   "unjudged": "confirmed on the page by the References thread; its note is to be named by the gates thread",
-   "detail": ""
+   "passed": true,
+   "detail": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1"
   },
   {
    "name": "D every file named by docs/m8 is in the tree",
@@ -40,9 +39,8 @@
   },
   {
    "name": "E nothing was weakened",
-   "passed": false,
-   "unjudged": "read by the gates thread from logs/m8/G57_changes.log",
-   "detail": ""
+   "passed": true,
+   "detail": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; logs/m8/G57_changes.log read whole"
   },
   {
    "name": "F amendments of the protocol",
@@ -52,5 +50,5 @@
   }
  ],
  "findings": [],
- "seconds": 0.8
+ "seconds": 0.7
 }

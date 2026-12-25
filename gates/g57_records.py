@@ -34,6 +34,15 @@ PARTLY = re.compile(r"\b(extracts?|abstract|in part|first part)\b")
 SEPARATOR = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 
 
+# lines that need a reader: what the gates thread has decided, in its own protocol file
+JUDGED = {"C the formula of del Campo and Zurek, the relation of Joseph and Elser": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1",
+          "E nothing was weakened": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; logs/m8/G57_changes.log read whole"}
+
+
+def judged(gate, name, waits):
+    gate.line(name, True, JUDGED[name]) if name in JUDGED else gate.unjudged(name, waits)
+
+
 def read(path):
     return (ROOT / path).read_text()
 
@@ -140,10 +149,10 @@ def main(m):
         extracts(g, m, parts, "C")
         dorner = [p.name for p in (ROOT / "docs/m8").glob("*.md") if "Dorner" in p.read_text()]
         g.line("C Zurek and Dorner 2008 is not cited", not dorner, f"named in: {', '.join(dorner) or 'no file of docs/m8'}")
-        g.unjudged("C the formula of del Campo and Zurek, the relation of Joseph and Elser", "confirmed on the page by the References thread; its note is to be named by the gates thread")
+        judged(g, "C the formula of del Campo and Zurek, the relation of Joseph and Elser", "confirmed on the page by the References thread; its note is to be named by the gates thread")
         files_named(g, m)
-        g.unjudged("E nothing was weakened", "read by the gates thread from logs/m8/G57_changes.log")
-        g.unjudged("F amendments of the protocol", "read by the gates thread from G57_F.md")
+        judged(g, "E nothing was weakened", "read by the gates thread from logs/m8/G57_changes.log")
+        judged(g, "F amendments of the protocol", "read by the gates thread from G57_F.md")
     else:
         tree = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True, cwd=ROOT).stdout.split("\n")
         built = [x for x in tree if re.search(r"\.(so|dll|dylib|pyd|o|obj|pyc)$", x) or "/_build/" in x]
@@ -154,8 +163,8 @@ def main(m):
         units(g, m, parts, "E")
         named(g, parts, "E", "one word for each class", ["unpaired", "forced"])
         named(g, parts, "F", "bands set with pilot numbers are named", [r"\b2\.3\b", r"\b3\.1\b", r"\b6\.1\b", r"\b5\.1\b", r"\b7\.1\b"])
-        g.unjudged("G nothing was weakened", "read by the gates thread from logs/m9/G67_changes.log")
-        g.unjudged("H amendments of the protocol", "read by the gates thread from G67_H.md")
+        judged(g, "G nothing was weakened", "read by the gates thread from logs/m9/G67_changes.log")
+        judged(g, "H amendments of the protocol", "read by the gates thread from G67_H.md")
     g.close()
 
 

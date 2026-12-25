@@ -583,8 +583,8 @@ C. rows of the note marked as read in part:
      | Han et al., Nature Communications 12, 5790 (2021) | extract |
 [pass] C no source read in part carries a statement of the record: 12 rows, names looked for: Achim, Dziarmaga, Han, Hielscher, Kapfer, Krapivsky, Laguna, Löwen, Martinsons, Ruiz, Schmiedeberg, Their, Volovik, Zurek, del Campo; in the record: none
 [pass] C Zurek and Dorner 2008 is not cited: named in: no file of docs/m8
-[UNJUDGED] C the formula of del Campo and Zurek, the relation of Joseph and Elser: confirmed on the page by the References thread; its note is to be named by the gates thread; 
+[pass] C the formula of del Campo and Zurek, the relation of Joseph and Elser: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1
 [pass] D every file named by docs/m8 is in the tree: 37 names; missing: none
-[UNJUDGED] E nothing was weakened: read by the gates thread from logs/m8/G57_changes.log; 
+[pass] E nothing was weakened: judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; logs/m8/G57_changes.log read whole
 [UNJUDGED] F amendments of the protocol: read by the gates thread from G57_F.md; 
-G57 INCOMPLETE: 5 pass, 0 fail, 3 unjudged of 8 lines, 0 findings, 0.8 s
+G57 INCOMPLETE: 7 pass, 0 fail, 1 unjudged of 8 lines, 0 findings, 0.7 s
