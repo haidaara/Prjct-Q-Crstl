@@ -85,7 +85,7 @@ stretch of 12,000 attempts.
 - Acceptance checks: `node lab-studio/tools/check-lab.cjs` (L1), `check-l2.cjs` (L2) and
   `check-l3.cjs` (L3; `--only 3` runs one part, `--shots DIR` saves screenshots) and `check-l4.cjs`
   (L4, the acceptance test against `tools/l4_scripted.py`, an M6-only script) and `check-l5.cjs` (L5,
-  against `tools/l5_scripted.py`, M7's scripts only), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`. `tools/planted_l5.py` plants 19 errors one at a time and shows that `check-l5.cjs` notices each.
+  against `tools/l5_scripted.py`, M7's scripts only), all need Playwright; stop any running `serve_lab.py` first. Engine tests: `python -m pytest tests/lab -q`. `tools/planted_l5.py` plants 37 errors one at a time and shows that `check-l5.cjs` notices each.
 - `tools/record_demo.py` records the demonstration run; `tools/build_preview.py RUN OUT.html`
   makes a one-file page that replays a run anywhere. For L4: `tools/record_anneal_demo.py DIR`
   and `tools/build_preview_l4.py A.json [B.json] OUT.html`. For L5: `tools/record_obstacle_demo.py DIR`

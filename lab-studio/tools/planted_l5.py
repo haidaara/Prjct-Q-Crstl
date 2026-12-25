@@ -1,6 +1,7 @@
 """Does each line of check-l5.cjs catch the error it is there for?
 
-One error at a time is planted in a copy of the lab (page, engine or server), the part of
+First the parts are run on an unchanged copy, where every line must pass: a line that fails
+anyway catches nothing. Then one error at a time is planted in a copy of the lab (page, engine or server), the part of
 ``check-l5.cjs`` that should notice is run on the copy, and the line named here must FAIL. The
 project itself is not touched. Exit 0 when every planted error is caught by its line.
 
@@ -61,7 +62,50 @@ PLANTED = {
         "{ const one = new Path2D(); poly(one, S.info.ideal.find((q) => q[4] === 0), sx, sy); ctx.fillStyle = \"#20303a\"; ctx.fill(one); }", "the pore is dark"),
     "one free tile is hatched": (
         7, PAGE, "if (t[6] >= 0) {", "if (t[6] >= 0 || k === S.frame.tiles.findIndex((q) => q[6] < 0)) {", "show their hatching"),
+    # found missing by the audit of 25 December 2026, added the same day
+    "temperature on the screen is beta": (
+        1, PAGE, "`T = ${tText(cur.beta)}", "`T = ${cur.beta}", "two pores, 521 tiles"),
+    "sweep count one too high": (
+        1, PAGE, "int(Math.round(st.sweeps))", "int(Math.round(st.sweeps) + 1)", "two pores, 521 tiles"),
+    "lowest E one too high": (
+        1, PAGE, 'v("lowest", low.energy)', 'v("lowest", low.energy + 1)', "two pores, 521 tiles"),
+    "the list names the walls in the wrong order": (
+        1, PAGE, "${place(r.start)} → ${place(r.end)}", "${place(r.end)} → ${place(r.start)}", "two pores, 521 tiles"),
+    "net side on the card one too high": (
+        1, PAGE, '<dd id="focus-net">${signed(net)}', '<dd id="focus-net">${signed(net + 1)}', "the cards of all"),
+    "end arrows on the card swapped": (
+        1, PAGE, "start ${arrow(entry)}", "start ${arrow(exit)}", "the cards of all"),
+    "curve drawn at half height": (
+        1, PAGE, "Math.min(1, v / emax)}", "Math.min(1, v / emax / 2)}", "the painted curve"),
+    "curve drawn at half height, its axis not": (
+        1, PAGE, "ctx.lineTo(q.X(r), q.Y(hi(r)))", "ctx.lineTo(q.X(r), q.Y(hi(r) / 2))", "the painted curve"),
+    "paired and unpaired swapped in the curve": (
+        1, PAGE, "area(() => 0, (r) => r[4], C.single); area((r) => r[4], (r) => r[2], C.pair);",
+        "area(() => 0, (r) => 2 * r[3], C.single); area((r) => 2 * r[3], (r) => r[2], C.pair);", "the painted curve"),
+    "bound line on the curve one too high": (
+        1, PAGE, "yb = q.Y(S.info.bound)", "yb = q.Y(S.info.bound + 1)", "the dashed line"),
+    "the sentence under the pointer is one reading late": (
+        1, PAGE, "const r = rows[S.hover], x", "const r = rows[Math.max(0, S.hover - 1)], x", "the sentence under the pointer"),
+    "side marks + and - swapped on the map": (
+        3, PAGE, "if (side > 0) {", "if (side < 0) {", "show their side"),
+    "arrows on open ends drawn backwards": (
+        3, PAGE, "y + sy + e[f][1]), arrow, arrow !==", "y + sy + e[f][1]), -arrow, arrow !==", "point the right way"),
+    "labels start and end swapped": (
+        3, PAGE, 'which ? "end" : "start", C.hiThin', 'which ? "start" : "end", C.hiThin', "point the right way"),
+    "an arrow turned over is not orange": (
+        3, PAGE, "turned ? C.turned : ", "turned ? \"#ffffff\" : ", "point the right way"),
+    "thick and thin tiles swap their colours": (
+        7, PAGE, "const thick = isThick(t[2], t[3]);", "const thick = !isThick(t[2], t[3]);", "have their own colour"),
+    "mismatches painted over a third of their edge only": (
+        7, PAGE, RED, "if (seen(x + sx, y + sy)) { const a = P(x + sx, y + sy), b = P(x + sx + e[f][0] / 3, y + sy + e[f][1] / 3); "
+        "red.moveTo(...a); red.lineTo(...b); }", "mismatches are red"),
+    "a third of one ordinary edge is red": (
+        7, PAGE, RED, RED + " { const q = S.frame.tiles[150], a = P(q[0] + sx, q[1] + sy), b = P(q[0] + sx + e[q[2]][0] / 3, "
+        "q[1] + sy + e[q[2]][1] / 3); red.moveTo(...a); red.lineTo(...b); }", "mismatches are red"),
 }
+
+
+CONTROL = (PAGE, '"use strict";', '"use strict"; ', "")      # one more space: nothing changes
 
 
 def try_one(job):
@@ -78,6 +122,8 @@ def try_one(job):
         out = subprocess.run(["node", str(copy / "lab-studio/tools/check-l5.cjs"), "--port", str(port), "--only", str(part)],
                              capture_output=True, text=True, encoding="utf-8")
     failed = [line for line in out.stdout.splitlines() if line.startswith("FAIL")]
+    if out.returncode and not failed:
+        failed = ["the script did not finish: " + (out.stdout + out.stderr)[-200:]]
     return name, words, any(words in line for line in failed) and out.returncode == 1, failed
 
 
@@ -87,7 +133,14 @@ def main():
     ap.add_argument("--only")
     a = ap.parse_args()
     chosen = [(k, v) for k, v in PLANTED.items() if a.only in (None, k)]
-    missed = 0
+    missed, parts = 0, sorted({v[0] for _, v in chosen})
+    with ThreadPoolExecutor(3) as pool:
+        for part, (_, _, caught, failed) in zip(parts, pool.map(try_one, [
+                ((f"part {k}", (k, *CONTROL)), a.port + 500 + 10 * k) for k in parts])):
+            print(f"{'FAILS ' if caught is not False or failed else 'PASSES'} part {part} with nothing planted"
+                  + "".join("\n       " + line[:230] for line in failed), flush=True)
+            if caught is not False or failed:
+                sys.exit(1)
     with ThreadPoolExecutor(3) as pool:
         for name, words, caught, failed in pool.map(try_one, [(item, a.port + 10 * k) for k, item in enumerate(chosen)]):
             missed += not caught

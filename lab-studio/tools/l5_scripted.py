@@ -68,10 +68,42 @@ def measure(lay, sampler, what=()):
     if "ribbons" in what:
         CAUGHT["table"] = M7.R.ribbons(sampler.faces(), lay.periods, lay.state.index_offset)
         CAUGHT["moves"] = int(sampler.moves)
+        CAUGHT["sweeps"] = sampler.time / sampler.n
     return out
 
 
 M7_MEASURE, M7.measure = M7.measure, measure
+
+
+def walls(state, tile_sets):
+    """M7's walls; the edges of every obstacle are kept, to say on which one a ribbon ends."""
+    out = M7_WALLS(state, tile_sets)
+    CAUGHT["on_wall"] = {edge: k for k, w in enumerate(out) for edge in w["edges"]}
+    return out
+
+
+M7_WALLS, M7.O.walls = M7.O.walls, walls
+
+
+def where(r):
+    """Where a ribbon starts and ends, in the words of the page's list."""
+    if r.closed:
+        return "closed"
+    return " → ".join("rim" if edge not in CAUGHT["on_wall"] else f"pore {CAUGHT['on_wall'][edge] + 1}"
+                      for edge in (r.rungs[0], r.rungs[-1]))
+
+
+def cards(lay, table):
+    """What the page's card says of every ribbon: also the arrows on its ends, what they were on
+    the ideal tiling, and the net side there."""
+    ideal = M7.R.ribbons(M7.OpenSampler(lay.state, 0.0, seed="probe").faces(), lay.periods, lay.state.index_offset)
+    first = {(r.family, r.rungs[0], r.rungs[-1]): r for r in ideal if not r.closed}
+    out = []
+    for r in table:
+        was = r if r.closed else first[r.family, r.rungs[0], r.rungs[-1]]
+        out.append([r.family, len(r.tiles), where(r), r.plus, r.minus, r.net, r.lean_sum, r.entry, r.exit, was.net,
+                    int(was.entry != r.entry), int(was.exit != r.exit)])
+    return sorted(out)
 
 
 def main():
@@ -93,13 +125,19 @@ def main():
             run["damage"] = spec["damage"]
         got = M7.one_run(run)
         table = CAUGHT["table"]
+        before = M7.hot_sweeps(lay) if spec["start"] == "hot" else 0
+        read = got["stage_energy"] + ([got["damage_energy"]] if spec.get("damage") else [])
         out["stops"].append({
             "reading": stop, "energy": got["final_energy"], "energies": got["stage_energy"], "moves": CAUGHT["moves"],
+            "sweeps": CAUGHT["sweeps"] - before, "lowest": min(read, default=None),
+            "next": pieces[stop][0] if stop < len(pieces) else None, "left": sum(q[1] for q in pieces[stop:]),
             "hot_energy": got["hot_energy"], "damage_vertices": got.get("damage_vertices"),
             "ribbons": got["final"]["ribbons"], "checks": got["checks"],
             "open": sum(1 for r in table if not r.closed), "closed": sum(1 for r in table if r.closed),
             "by_family": list(M7.R.summary(table)["by_family"]),
-            "list": sorted([r.family, len(r.tiles), int(r.closed), r.plus, r.minus, r.net, r.lean_sum] for r in table)})
+            "list": sorted([r.family, len(r.tiles), int(r.closed), r.plus, r.minus, r.net, r.lean_sum, where(r)]
+                           for r in table),
+            "cards": cards(lay, table)})
     json.dump(out, sys.stdout)
 
 
