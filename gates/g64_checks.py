@@ -301,6 +301,28 @@ def from_file(path, run):
     return out[0], out[1], tuple(sums)
 
 
+def strip(start, periods, half=4.0):
+    """(names of the tiles whose centre lies within ``half`` of the seed line, names of the pinned tiles, places of the pinned tiles outside the strip). The seed line goes through
+    the origin along the shorter period; a name is (place of the lower corner, i, j)."""
+    e = np.stack([np.cos(2 * np.pi * np.arange(5) / 5), np.sin(2 * np.pi * np.arange(5) / 5)], axis=1)
+    p = np.array(periods, dtype=float) @ e
+    along = p[np.argmin(np.hypot(*p.T))] / np.hypot(*p.T).min()
+    across = np.array([-along[1], along[0]])
+    height, reduce = np.abs(p @ across).max(), start["reduce"]
+    near, outside = set(), []
+    for v, a, top, b, d, f in Tiling(start).tiles:
+        i, j = d // 2, f // 2
+        centre = start["coord"][v] @ e + (e[i] + e[j]) / 2
+        s = centre @ across
+        name = (*reduce(tuple(int(c) for c in start["coord"][v])), i, j)
+        if abs(s - height * np.round(s / height)) <= half:
+            near.add(name)
+        elif name in start["pinned"] or (*name[:-2], j, i) in start["pinned"]:
+            outside.append(centre)
+    pinned = {(*n[:-2], *((n[-2], n[-1]) if (n[-1] - n[-2]) % 5 in (1, 2) else (n[-1], n[-2]))) for n in start["pinned"]}
+    return near, pinned, np.array(outside).reshape(-1, 2), p
+
+
 def hold(e):
     """{check: does it hold}: two counts of one thing agree; no violation; pieces and closed ribbons are as many as at the start."""
     pairs = {"recount", "tiles", "doors_sum", "count"}

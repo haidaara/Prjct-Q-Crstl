@@ -1,0 +1,23 @@
+{
+ "gate": "G64J_test",
+ "title": "The walk model of a run by another hand: the program tried",
+ "commit": "d029a37fb61ef6f8696f4eacc0623bc317e59a0f",
+ "passed": true,
+ "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "the exact chain of G63, every start of 4 sites and every door",
+   "passed": true,
+   "detail": "720 cases at T = 100, 20,000 copies: chi-square 448 on 416, p = 0.136; 96 numbers with fewer than 10 events; wrong 0"
+  },
+  {
+   "name": "G63's own simulation, 6 longer starts, times 1, 10, 100",
+   "passed": true,
+   "detail": "chi-square 43.3 on at most 22, limit 48.3; 14 sites [1.625, 2.283]; 27 sites [0.0, 5.997]; 10 sites [0.0, 0.0]; 23 sites [0.825, 8.436]; 25 sites [0.0, 2.0]; 18 sites [1.206, 4.29]"
+  }
+ ],
+ "findings": [],
+ "seconds": 188.3
+}

@@ -276,7 +276,9 @@ def states(folder, prefix="", before=None, workers=4):
     """M9 keeps from 76d3c58 on, for every run, the tiling at the start and at the end, its doors and the ledger. Three comparisons:
     1. (trial only) the runs of ``before``, made by the head before that, equal these in every field but ``states`` and ``seconds``;
     2. the state files of the runs made again in D and H against the states of the runner's own sampler, array by array, and the checksums that stand in the runs;
-    3. beside line H, for every run of the store: the checks counted by g64_checks.py from the file alone, against the numbers that M9's reader stored."""
+    3. beside line H, for every run of the store: the checks counted by g64_checks.py from the file alone, against the numbers that M9's reader stored;
+    4. the layout of every run from its file: every tile with its centre within 4 of the seed line is pinned at the start; pinned tiles outside it only in a run with a pin, all of
+       them at the obstacle; tiles are missing only in a run with a pore. (Written after two faults of group y, a strip of half the width and a ghost without strip, had passed M9's tests.)"""
     from multiprocessing import Pool
     store, out = Store(folder, prefix), {}
     runs = {r["seed"]: (name, r) for name, by in store.runs.items() for rows in by.values() for r in rows}
@@ -295,9 +297,24 @@ def states(folder, prefix="", before=None, workers=4):
     fail = [f"{r['seed']} {x}" for r in rows for x in r["fail"]]
     out["every run from its file"] = {"runs": len(rows), "checks": sum(r["checks"] for r in rows), "numbers": sum(r["numbers"] for r in rows), "that differ from M9's": len(bad), "checks that fail": len(fail),
                                       "first": (bad + fail)[:10], "pieces": sum(r["pieces"] for r in rows), "largest move of net": max(r["move"] for r in rows)}
-    for k in ("files", "own states", "every run from its file"):
+    kinds = {}
+    for r, (name, _) in ((r, runs[r["seed"]]) for r in rows):
+        k = kinds.setdefault("pin" if name.startswith("pin") else "ghost" if name == "ghost" else "walls" if name.startswith("walls") else "pore", {"runs": 0, "strip": [], "outside": [], "missing": []})
+        k["runs"] += 1
+        for x, y in (("strip", "pinned in the strip"), ("outside", "pinned outside"), ("missing", "missing tiles")):
+            k[x] = [min([*k[x], r[y]]), max([*k[x], r[y]])]
+    out["strip and obstacle"] = {"runs": len(rows), "wrong": [f"{r['seed']} {x}" for r in rows for x in r["strip"]][:10], "tiles, least and most": kinds}
+    for k in ("files", "own states", "every run from its file", "strip and obstacle"):
         print(k, out[k], flush=True)
     return out
+
+
+def _periods():
+    from scripts.m8.common import CELLS
+    from src.lattice.long_cells import long_cell
+    if not hasattr(_periods, "of"):
+        _periods.of = long_cell(*CELLS["w55"]).periods
+    return _periods.of
 
 
 def _one_file(job):
@@ -307,6 +324,18 @@ def _one_file(job):
     out = {"seed": run["seed"], "checksum": sums != (run["states"]["start"], run["states"]["end"]), "own": None, "arrays": 0}
     if Path(mine).exists():
         out["own"], out["arrays"] = H.same_states(mine, path)
+    near, pinned, outside, plane = H.strip(start, _periods())
+    out["strip"], pin = [], name.startswith("pin")
+    if near - pinned or (len(near) == 0) or bool(len(outside)) != pin:
+        out["strip"].append(f"{len(near)} tiles in the strip, {len(near - pinned)} of them not pinned, {len(outside)} pinned outside")
+    if pin:                                                        # the obstacle: radius 6, a tile reaches at most one edge length from its centre
+        x = outside - np.array(run["centre"]) @ plane
+        far = float(np.hypot(*(x - np.round(x @ np.linalg.inv(plane)) @ plane).T).max())
+        out["strip"] += [f"pinned tiles {far:.2f} from the centre of the obstacle"] if far > 7 else []
+    whole = 9349 - start["n_tiles"]
+    if (whole > 0) != (name.startswith(("pore", "doors", "anneal"))):
+        out["strip"].append(f"{whole} tiles are missing")
+    out |= {"pinned in the strip": len(near), "pinned outside": len(outside), "missing tiles": whole}
     e = H.evidence(start, end)
     if name.startswith("walls"):
         e = {"recount": e["recount"]}
