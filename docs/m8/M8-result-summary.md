@@ -58,7 +58,7 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 
 * **Exact statement** (note, Section 6, with proof): on any piece of a ribbon the signed count of mismatches equals the drift of the
   ribbon along its own edges times -2 / sqrt 5, up to 1. A piece without mismatches drifts at most 1.12 edge lengths. It
-  is a corollary of M7's balance law. Checked by a gate on every piece of all 13,888 listed tilings of small cells and on every cut piece
+  is a corollary of M7's balance law. Checked by a gate on every piece of all 13,888 tilings of the 29-tile cell (listing: `docs/m4/logs/exit_test.log`) and on every cut piece
   of the 3,320 runs (largest value 1.000000, limit 1).
 * What it says for a front: the single mismatches in the cold are the frozen drift of the ribbons that cross into the hot part. No flip
   behind the line removes them.

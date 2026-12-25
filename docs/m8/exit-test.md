@@ -301,7 +301,10 @@ was changed:
    the new file and must return them digit for digit.
 3. *A test of the reading times* (`test_a_run_is_read_at_the_right_times`), because a fault planted by gate G49 (the control read one
    cooling time too early) passed all tests: 15 of 16 faults caught at first, 16 of 16 with the new test.
-4. *Gate G47 line G* said "killed 40 times" while its code asked for one kill or more. The code now kills 40 times.
+4. *Gate G47 line G* (a killed and resumed store equals an uninterrupted one) was rewritten after a remark of the gates thread. First form:
+   the text said "killed 40 times", the code asked for more than 0 kills; three runs of it had 20, 40 and 19 kills and passed. New form: the
+   code goes on, with a fresh store where needed, until it has killed 40 times, and compares every finished store. The new form asks for
+   more. Record: `gates/records/G47.json`.
 5. *Research note, Section 6:* the sentence that mismatches on a ribbon measure the stiffness is withdrawn (gate G54 C). No criterion
    rested on it.
 

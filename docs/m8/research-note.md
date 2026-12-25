@@ -287,12 +287,19 @@ stands is the exact statement and its bound. What can be said of screening is on
 side of a piece follows the height difference of its ends within 1, however many mismatches it holds.
 
 The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of all ribbons of a
-199-tile cell at three temperatures, and by gate G54 A on every piece in all 13,888 listed states of small
-cells (6,582,912 pieces; the bound 1 is reached). It is a corollary of the balance law, not a new law. What I did
-not find in the sources read is the use for pieces and the bound by the drift in the plane. A short search on 25 December (two queries; Kleman 2013 I and two papers on phason
-elasticity looked at through a reader) gave nothing on it either; that is no proof of absence, and the
-References thread is asked to check; the credit given in the M7 note and in pull request 21 (Tang and Jaric for the pairing of
-shapes along a row) holds here too.
+199-tile cell at three temperatures, and by gate G54 A on every piece in all 13,888 states of the 29-tile
+cell (6,582,912 pieces; the bound 1 is reached).
+
+**What is new here and what is not.** It is a corollary of the balance law, not a new law. The References thread (note 25 and its
+addendum) names two older results that hold the same content in part, and they are to be cited wherever the statement is used:
+
+* Socolar, Lubensky and Steinhardt (1986, Sec. IV, Eq. 18, Fig. 9) count jags in the rows of a tiling, one jag for each unit by which
+  the phason coordinate changes along the row, for ideal grids and without signs.
+* Tang and Jaric (1990, Fig. 3b, Eqs. 3.1 to 3.3) pair the shapes along a row and bound the mismatches of a whole set of rows from
+  the tile counts.
+
+What was not found in the sources read is the exact form with a sign, for any piece of a ribbon in any state, and the bound by the drift in the
+plane. It is Theorem 4' in the note of pull request 21, with its proof checked there by another hand.
 
 ## 7. What M8 measures because of this, and what came out
 
@@ -328,6 +335,7 @@ shapes along a row) holds here too.
 | Tang and Jarić, Phys. Rev. B 41, 4524 (1990) | on the page, earlier milestones |
 | Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer |
 | Joseph and Elser, Mater. Sci. Eng. A 294-296, 254 (2000) | whole paper, text layer |
+| Socolar, Lubensky and Steinhardt, Phys. Rev. B 34, 3345 (1986) | by the References thread (note 25) |
 | References thread, note 24 (`brain-map/24-m8-research-crosscheck.md`), check of the first version of this note | whole |
 | Henley, in *Quasicrystals: The State of the Art* (1991), Secs. 6.5, 6.6, 11.8 | by the References thread (brain map 13, 20, 23) |
 | del Campo and Zurek, arXiv:1310.1600 | extract; Eq. 37 as quoted there |
