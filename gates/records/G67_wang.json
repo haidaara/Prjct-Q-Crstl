@@ -1,0 +1,29 @@
+{
+ "gate": "G67_wang",
+ "title": "G67 D: the statements of M9's Section 3.11 about Wang et al., beside the paper and the References thread's notes",
+ "commit": "884acc9a5dcb4e68faa5cc3ed13c1e296e2dd59e",
+ "passed": false,
+ "lines_passed": 2,
+ "lines_unjudged": 1,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "D every passage stands on the page or in the note named",
+   "passed": true,
+   "detail": "11 statements; missing: none"
+  },
+  {
+   "name": "D the four values the record gives as read off agree with a second reading to 0.002",
+   "passed": true,
+   "detail": "dip at 7.6 million steps: record 0.088, here 0.0880; beside it: record 0.12, here 0.1189; end of Fig. 4(a): record 0.11, here 0.1100; without a pore: record 0.125, here 0.1255"
+  },
+  {
+   "name": "D the record's words say what the passages say",
+   "passed": false,
+   "unjudged": "read by the gates thread from this log; remarks in rows 2, 4 and 5",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 6.4
+}

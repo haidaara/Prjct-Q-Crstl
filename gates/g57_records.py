@@ -13,6 +13,10 @@ A  Every number of the record (rule of G40: a decimal, or three digits and more,
    M9 (gates thread, 25 December, 22:04 UTC): also docs/m9/lesson.md and Section 9 on of the note. A number that stands only in the logs of scripts/m9/after_the_fact.py (looked at after the exit test
    had been read) must stand under the word "afterwards" of its paragraph, or it fails a line of its own. After the first count on 901c626 (22:07) the second form leaves out the number that opens a
    heading ("### 3.10"), which is a section number; the first form still counts it.
+   Second count, on 7d7a73e (gates thread, 23:24 and 23:26 UTC): the logs of beside_wang.py and dead_doors.py, written after the exit test too, are treated as those of
+   after_the_fact.py, which is stricter; a section whose first sentence says "Everything in this section was looked at afterwards" (3.11) carries the word for all its paragraphs.
+   After the first run of this count (23:31 UTC) an amended form of the "afterwards" line was added beside the first, and the amended form of the trace leaves out volume and page of a
+   journal citation and reads 83.40 in a named log as 83.4. The first forms stay lines of the record.
 B  (M8) / E (M9)  One unit of density through note, protocol and record: every "per 1,000 ..." is printed; one wording passes. For M9 also the words
    "unpaired" and "forced" with the sentence that defines them.
 B  (M9)  No compiled file in git, and git ignores scripts/m9/_build.
@@ -35,6 +39,8 @@ from g40_trace_numbers import tokens, traced
 
 NOTE = {"m8": "docs/m8/research-note.md", "m9": "docs/m9/research-note.md"}
 PARTLY = re.compile(r"\b(extracts?|abstract|in part|first part)\b")
+LATE = ("after_the_fact", "beside_wang", "dead_doors")           # logs of what was looked at after the exit test of M9 had been read
+CITED = re.compile(r"Phys\. Rev\. (?:Lett|[A-E])\. \d+, \d+ \(\d{4}\)")
 SEPARATOR = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 
 
@@ -66,11 +72,11 @@ def record(m):
 
 
 def afterwards(g, parts):
-    """The numbers that only the logs of after_the_fact.py carry, and whether their paragraph says so."""
+    """The numbers that only the logs of what was looked at after the exit test carry, and whether their paragraph (or the first sentence of their section) says so."""
     from pathlib import Path
 
     def late(p):
-        return p.name.startswith("after_the_fact")
+        return p.name.startswith(LATE)
     keep, kept = Path.rglob, {}
     for part in ("with", "without"):
         Path.rglob = (lambda self, pattern: [p for p in keep(self, pattern) if not late(p)]) if part == "without" else keep
@@ -79,19 +85,27 @@ def afterwards(g, parts):
             kept[part] = logs, [abs(v) for v in values]                                      # the record's numbers come without their sign
         finally:
             Path.rglob = keep
-    bad, count = [], 0
+    bad, first, count = [], [], 0
     for name, text in parts:
         flat = text.replace("\n", " ")
+        heads = {f"{x.group(1)} {x.group(2)}" for x in re.finditer(r"^#+ (\d+\.\d+) (\S+)", text, re.M)}
         for tok, context in tokens(text):
             bare = SEPARATOR.sub("", tok)
             if traced(bare, SEPARATOR.sub("", kept["without"][0]), kept["without"][1]) or not traced(bare, SEPARATOR.sub("", kept["with"][0]), kept["with"][1]):
                 continue
             at = flat.index(context) + context.index(tok)
             start = max(text.rfind(x, 0, at) for x in ("\n* ", "\n#", "\n1. ", "\n2. ", "\n3. "))
-            marked, count = "afterwards" in text[max(start, 0):at].lower(), count + 1
-            print(f"A. only in after_the_fact: {tok} in {name}, {'marked' if marked else 'NOT MARKED'}: {context}")
-            bad += [] if marked else [f"{tok} ({name})"]
-    g.line("A numbers looked at after the exit test had been read are marked so", not bad, f"{count} numbers stand only in the logs of after_the_fact.py; without the word: {', '.join(bad) or 'none'}")
+            head = text[max(text.rfind("\n## ", 0, at), text.rfind("\n### ", 0, at), 0):at]
+            whole = re.match(r"\s*#+ [^\n]*\n+\*?Everything in this section was looked at afterwards", head)
+            marked, count = bool(whole) or "afterwards" in text[max(start, 0):at].lower(), count + 1
+            other = next((x for x in (("number of a heading" if any(f"# {h}" in context for h in heads if h.startswith(tok + " ")) else None), elsewhere(bare, text, context),
+                                      "the word stands later in the sentence" if "afterwards" in sentence(text, at).lower() else None) if x), None)
+            print(f"A. only in {', '.join(LATE)}: {tok} in {name}, {'marked' if marked else other or 'NOT MARKED'}: {context}")
+            first += [] if marked else [f"{tok} ({name})"]
+            bad += [] if marked or other else [f"{tok} ({name})"]
+    what = f"{count} numbers stand only in the logs {', '.join(LATE)}; without the word: "
+    g.line("A as first coded: numbers looked at after the exit test had been read stand under the word afterwards", not first, what + (", ".join(first) or "none"))
+    g.line("A as amended: the word before the number or later in its sentence; no heading numbers, none that a log named there carries", not bad, what + (", ".join(bad) or "none"))
 
 
 def sentence(text, at):
@@ -100,12 +114,15 @@ def sentence(text, at):
 
 
 def elsewhere(bare, text, context):
-    """The number as a whole number in a committed log that its paragraph names."""
+    """The number as a whole number in a committed log that its paragraph names; 83.40 in the log is 83.4."""
     at = text.replace("\n", " ").index(context)
     a, b = max(text.rfind("\n\n", 0, at), text.rfind("\n* ", 0, at + 60)), re.compile(r"\n\n|\n\* ").search(text, at + 60)
     for path in re.findall(r"`([\w./-]+/logs/[\w./-]+\.(?:log|json|csv))`", text[max(a, 0):b.start() if b else len(text)]):
-        if (ROOT / path).exists() and re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", SEPARATOR.sub("", read(path))):
+        plain = SEPARATOR.sub("", read(path)) if (ROOT / path).exists() else ""
+        if re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", plain):
             return f"in {path}, named there"
+        for x in re.findall(rf"(?<![\d.]){re.escape(bare)}0+(?!\d|\.\d)", plain) if "." in bare else []:
+            return f"as {x} in {path}, named there"
     return None
 
 
@@ -123,6 +140,9 @@ def numbers(g, m, parts):
             first += [] if traced(tok, logs, values) else [tok]
             if any(f"# {h}" in context for h in heads if h.startswith(tok + " ")):
                 print(f"   {name[:12]}  {tok:>12s}  number of a heading")
+                continue
+            if any(tok in x.group(0) and x.group(0) in context for x in CITED.finditer(context)):
+                print(f"   {name[:12]}  {tok:>12s}  volume or page of a citation: {CITED.search(context).group(0)}")
                 continue
             how = traced(bare, plain, values) or elsewhere(bare, text, context)
             if how == "verbatim in a log" and not re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", plain):
