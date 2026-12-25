@@ -1,0 +1,238 @@
+M9 exit test: 1440 runs
+   file of the store                 runs  sha256
+   walls_b0.jsonl                      40  3d348accb7bac7a3d0a302fcacfef3762d5bf5c79312bed51edcd6388cfb4301
+   walls_b1.jsonl                      40  879e34daf154766d18e186d7a94d82d83978a7f1d7d685e430d29c1af45c626c
+   walls_b2.jsonl                      40  2029b5d703f51af1287213a7e9347ab32c3d4d59a9141b02077095fb066da528
+   walls_b3.jsonl                      40  0c5f3cc7aab0a880357b3a492c280074d69065986d53baa5dfce4efba41cbd9c
+   doors_r6_v0.03.jsonl               160  36ba2da49f9262d1779f4a559eef119b1e0ce513db633b3e65ac7b8e4739f732
+   doors_r6_v0.3.jsonl                 40  f200328eff7489fee4001880e0cd05a9b8c672869dbb463eb3bb07da30f8d6e1
+   doors_r10_v0.03.jsonl              160  f48710c00300104584348ea0a748b5ac1fcc134c28da5dfcb6c492589ac2bff8
+   doors_r10_v0.3.jsonl                40  d46561e718a60ac1e8abaea6c42633959fe69f9c2a286b40edc99bbdf2d2295f
+   doors_r6_quench.jsonl               40  85dc5d57126958c77bbf7d9dd6ec5ee2c7972bd6da6b1854ecf49a5abe3c09e2
+   doors_r10_quench.jsonl              40  13fa51f18167dc5c533f6a437803704b9a5463de26f1988e5945893337b682f8
+   pore.jsonl                          80  1383cd34e45ddb5b920fe4144e3190d0563f4b1c737f0e45ac4212642d87c30b
+   pin.jsonl                           80  10dbaf286e4fa7544fb6643411638c1a5c725fb7943148222dd6fa92fab8eb99
+   ghost.jsonl                         80  8ee76fc0bbee9199a404afa45026b1014787eaac5fbd85ed51031f4cadb3d615
+   pore_fit.jsonl                      40  55da31457b2bcfc3296762588c824c610f80fbda0069581f3568d57ef5641853
+   pin_fit.jsonl                       40  43f1c034ef43aa388da989c4343826fc6276daf3aa9eef052842b2b9075aa3c6
+   pore_v0.03.jsonl                    40  f7c53666651105e314c2d25f01f59de0bbd1272087d15ab63062201223e46556
+   pore_v1.jsonl                       40  b499458f6164af553a6cbcc83141b82f5b4b745db24e2ecbda5b71b2c72597c9
+   pore_straight.jsonl                 40  540363a922ed6f8157ad4f9d8e35748965ae92eadb76811daf9d371bb7d345d1
+   pore_uniform.jsonl                  40  0df440d43d2c530faa1d9456b1666624b815d71e07c37c39f219f4c5ad02cec0
+   pore_freeze.jsonl                   40  50db08b6b9754faaaccd6f0aa032448d293ad1119dd1c9fcf86e48aceff1e7da
+   pore_r3.jsonl                       40  44c2cfda1f55825ebdfcf15e8d61df9fc5bdcc55d3319fd79a94927779da8b1e
+   pore_r10.jsonl                      40  3a68a46df14454922d792c951157c01b58b635f5fe98787a8293aeb006ea3ef3
+   pore_c3.jsonl                       40  306fe584e5caa4495dd62598336213d50360a59cde300ef33a5e3754dd25e9d4
+   pore_c5.jsonl                       40  d6f0e55cf63a762bd4821185074500be3d45477cdd11e7c4e54664d957696d68
+   pore_heatbath.jsonl                 40  6a4b1ad8684550f8c60456150ad470270404775e38c405f8efecf7ab1c8b33c9
+   anneal_3000.jsonl                   20  1ef70cac986738a2383f7e103523a826df3a3d97f51f41f0011f0ae7036a3430
+   anneal_30000.jsonl                  60  4480fc32f584e8301852255defb4975e9740c062a22513ecb661d1b34543f321
+
+1. The machine
+  PASS  1.1   recount: 1440 of 1440 runs; mismatches counted afresh 318627, kept by the sampler 318627
+  PASS  1.1   tiles: 1280 of 1280 runs; tiles counted 11750866, expected 11750866
+  PASS  1.1   still: 1280 of 1280 runs; 0 of 888340 vertices at walls, pins and strip have moved
+  PASS  1.1   doors_free: 1280 of 1280 runs; 0 doors used that are none by the wall angles, 21890 used, 24597 doors in all
+  PASS  1.1   doors_sum: 1280 of 1280 runs; in 4963177 by door and 4963177 by energy, out 4972986 and 4972986
+  PASS  1.1   count: 1280 of 1280 runs; ribbon by ribbon 106011, by the sampler 106011
+  PASS  1.1   pieces: 1280 of 1280 runs; 0 pieces changed or gone, 123668 at the end, 123668 at the start
+  PASS  1.1   closed: 1280 of 1280 runs; 0 closed ribbons changed or gone, 58370 at the end, 58370 at the start
+  PASS  1.1   turnstile: 1280 of 1280 runs; 0 of 123668 pieces moved beyond their doors, largest move of a net side 2
+  PASS  1.1   floor: 1280 of 1280 runs; 0 of 123668 pieces are shut and below their floor
+  PASS  1.2   all ten tile orientations present in 1200 of 1200 layouts
+
+2. The scar: forced mismatches per edge length of wall, (floor - 4) / perimeter
+   wall made at beta                0               1               2               3
+   ('disc', 2.0)                   0.633(0.055)    0.302(0.033)    0.072(0.017)    0.050(0.018)
+   ('disc', 3.0)                   0.725(0.060)    0.333(0.038)    0.139(0.018)    0.073(0.017)
+   ('disc', 6.0)                   0.737(0.053)    0.312(0.023)    0.133(0.020)    0.084(0.016)
+   ('disc', 10.0)                  0.693(0.040)    0.300(0.021)    0.116(0.013)    0.070(0.012)
+   ('disc', 14.0)                  0.706(0.032)    0.309(0.022)    0.113(0.012)    0.083(0.014)
+   ('ellipse', 12.0, 4.0, 0.0)     0.761(0.041)    0.319(0.023)    0.147(0.014)    0.092(0.014)
+   ('ellipse', 12.0, 4.0, 90.0)    0.667(0.043)    0.290(0.021)    0.108(0.013)    0.067(0.012)
+  PASS  2.1   ('disc', 3.0) over the mean of all: 1.01(0.05), allowed 1 +- 0.25
+  PASS  2.1   ('disc', 6.0) over the mean of all: 1.03(0.04), allowed 1 +- 0.25
+  PASS  2.1   ('disc', 10.0) over the mean of all: 0.97(0.03), allowed 1 +- 0.25
+  PASS  2.1   ('disc', 14.0) over the mean of all: 0.99(0.03), allowed 1 +- 0.25
+  PASS  2.2   ('ellipse', 12.0, 4.0, 0.0) over the mean of all: 1.06(0.03), allowed 1 +- 0.25
+  PASS  2.2   ('ellipse', 12.0, 4.0, 90.0) over the mean of all: 0.93(0.03), allowed 1 +- 0.25
+  PASS  2.3   mean 0.715(0.038), predicted 0.60 +- 0.12
+  PASS  2.4   wall of a hot tiling over wall made at beta 2: 5.67(0.49), predicted above 1.5
+  PASS  2.5   pore_fit minus ghost at the end: -1.5(0.9), allowed +- 3
+  PASS  2.5   pin_fit minus ghost at the end: -1.8(0.9), allowed +- 3
+  PASS  2.6   excess at the end on ribbons that miss the pore, cut wall minus ghost: 16.5(1.9), predicted above 0
+
+3. The front has no part in the scar (end of the hold, settled)
+   condition          mismatches     unpaired        floor
+   pore                55.0(3.0)    31.5(1.3)    29.8(1.2)
+   pin                 67.5(3.3)    36.8(1.3)    40.8(1.3)
+   ghost                7.3(0.6)     4.0(0.0)     4.0(0.0)
+   pore_fit             5.8(0.4)     3.8(0.1)     3.3(0.1)
+   pin_fit              5.5(0.3)     4.0(0.0)     4.0(0.0)
+   pore_v0.03          57.9(4.5)    32.5(1.9)    30.8(1.8)
+   pore_v1             58.4(4.6)    32.5(1.8)    30.8(1.8)
+   pore_straight       58.1(4.3)    32.6(1.9)    30.8(1.8)
+   pore_uniform        57.7(4.5)    32.4(1.8)    30.8(1.8)
+   pore_freeze         57.5(4.5)    32.5(1.9)    30.8(1.8)
+   pore_r3             34.5(3.9)    16.9(1.2)    16.0(1.2)
+   pore_r10            72.8(4.2)    48.0(2.3)    44.8(2.1)
+   pore_c3             67.8(4.4)    32.8(1.9)    30.8(1.8)
+   pore_c5             73.0(4.8)    32.5(1.8)    30.8(1.8)
+   pore_heatbath       62.3(4.8)    32.7(1.9)    30.8(1.8)
+  PASS  3.1   pore: unpaired above the floor by 6(0)%, predicted below 20%
+  PASS  3.1   pore_v0.03: unpaired above the floor by 6(1)%, predicted below 20%
+  PASS  3.1   pore_v1: unpaired above the floor by 6(1)%, predicted below 20%
+  PASS  3.1   pore_straight: unpaired above the floor by 6(1)%, predicted below 20%
+  PASS  3.1   pore_uniform: unpaired above the floor by 5(1)%, predicted below 20%
+  PASS  3.2   pore_v0.03 over pore, unpaired: 1.00(0.00), allowed 1 +- 0.10
+  PASS  3.2   pore_v1 over pore, unpaired: 1.00(0.00), allowed 1 +- 0.10
+  PASS  3.2   pore_straight over pore, unpaired: 1.00(0.00), allowed 1 +- 0.10
+  PASS  3.2   pore_uniform over pore, unpaired: 1.00(0.00), allowed 1 +- 0.10
+  PASS  3.3   behind the front over long anneals of the same layouts without one, unpaired: 1.01(0.01), allowed 1 +- 0.10
+
+4. By which door (zero temperature behind the front, class F)
+   condition            lost  through doors   share        model at equal loss
+   doors_r6_v0.03        557       197       0.354           0.394
+   doors_r6_v0.3         629       103       0.164           0.206
+   doors_r10_v0.03       871       285       0.327           0.381
+   doors_r10_v0.3        956       170       0.178           0.227
+   doors_r6_quench     12805       407       0.032           0.043
+   doors_r10_quench    20584       806       0.039           0.047
+  PASS  4.1   quench: share alone through a door 0.036(0.001), predicted below 0.1
+  PASS  4.1   v0.3: share alone through a door 0.172(0.012), predicted below 0.25
+  PASS  4.1   v0.03: share alone through a door 0.338(0.016), predicted below 0.5
+  PASS  4.2   share larger for v0.3 than for quench: by 0.136(0.012)
+  PASS  4.2   share larger for v0.03 than for v0.3: by 0.165(0.020)
+  PASS  4.3   quench, both radii: model minus tiling +0.009(0.001), allowed -0.05 to +0.15
+  PASS  4.3   v0.3, both radii: model minus tiling +0.047(0.008), allowed -0.05 to +0.15
+  PASS  4.3   v0.03, both radii: model minus tiling +0.048(0.014), allowed -0.05 to +0.15
+  PASS  4.3   doors_r6_v0.03: model minus tiling +0.040(0.022), allowed -0.05 to +0.15
+  PASS  4.3   doors_r6_v0.3: model minus tiling +0.042(0.013), allowed -0.05 to +0.15
+  PASS  4.3   doors_r10_v0.03: model minus tiling +0.054(0.019), allowed -0.05 to +0.15
+  PASS  4.3   doors_r10_v0.3: model minus tiling +0.049(0.011), allowed -0.05 to +0.15
+  PASS  4.3   doors_r6_quench: model minus tiling +0.011(0.001), allowed -0.05 to +0.15
+  PASS  4.3   doors_r10_quench: model minus tiling +0.008(0.001), allowed -0.05 to +0.15
+   mismatches left, class by class, at 0, 1, 10, 100, 1000, 5000 sweeps (floor)
+   doors_r6_v0.03     M    76.1    74.6    71.0    66.1    59.2    55.8   (2.6)
+   doors_r6_v0.03     Z    30.6    30.2    29.7    28.9    27.7    27.0   (20.6)
+   doors_r6_v0.03     F    15.2    15.0    14.3    13.6    12.3    11.8   (7.0)
+   doors_r6_v0.3      M   190.6   187.7   173.1   121.2    77.2    71.2   (2.5)
+   doors_r6_v0.3      Z    52.8    52.2    49.8    40.2    31.3    30.2   (21.1)
+   doors_r6_v0.3      F    28.4    28.0    26.1    19.1    13.9    12.7   (7.1)
+   doors_r10_v0.03    M    59.1    58.0    55.5    51.5    46.6    44.1   (1.6)
+   doors_r10_v0.03    Z    50.3    49.7    48.6    47.6    45.5    44.6   (33.1)
+   doors_r10_v0.03    F    24.2    23.8    22.7    21.4    19.7    18.8   (10.8)
+   doors_r10_v0.3     M   143.8   141.8   131.4    91.8    53.8    48.7   (1.7)
+   doors_r10_v0.3     Z    79.3    78.8    74.7    59.2    46.3    43.9   (32.1)
+   doors_r10_v0.3     F    44.5    43.9    40.8    31.7    21.8    20.6   (11.0)
+   doors_r6_quench    M  2432.8  1781.5   724.0   188.2    77.0    70.5   (2.5)
+   doors_r6_quench    Z   531.2   390.2   162.6    50.2    31.6    30.4   (21.1)
+   doors_r6_quench    F   333.2   242.5    98.1    27.6    13.9    13.1   (7.1)
+   doors_r10_quench   M  1846.1  1362.0   546.5   143.8    58.1    52.5   (1.7)
+   doors_r10_quench   Z   816.8   598.8   246.9    78.0    49.1    47.1   (32.1)
+   doors_r10_quench   F   536.3   393.8   156.5    44.6    23.4    21.7   (11.0)
+
+5. How fast: excess over the floor, settled copies, at 0, 100, 300, 1000, 3000, 10000, 30000 sweeps
+   pore             M   87.7(2.7)   80.8(2.7)   74.1(2.7)   60.7(2.5)   46.8(2.4)   29.5(2.1)   19.8(1.8)
+   pore             Z   13.6(0.8)   12.2(0.7)   10.8(0.7)    8.3(0.5)    5.5(0.4)    3.2(0.3)    2.8(0.3)
+   pore             F    9.1(0.5)    8.4(0.5)    7.5(0.4)    5.8(0.4)    4.3(0.3)    2.9(0.2)    2.5(0.2)
+   pin              M   86.0(2.7)   80.3(2.6)   72.7(2.7)   61.8(2.7)   48.0(2.5)   30.4(2.4)   21.7(2.0)
+   pin              Z   13.3(0.8)   12.4(0.7)   10.6(0.7)    8.1(0.6)    5.6(0.5)    3.1(0.3)    2.6(0.3)
+   pin              F    8.0(0.5)    7.5(0.5)    6.7(0.5)    5.5(0.4)    3.9(0.3)    2.7(0.3)    2.4(0.2)
+   ghost            M  112.2(3.7)  102.9(3.6)   93.5(3.7)   74.8(3.4)   50.0(3.1)   18.9(2.3)    3.3(0.6)
+   pore_fit         M   72.3(3.4)   65.8(3.3)   57.6(3.4)   45.7(3.1)   29.2(3.1)   11.3(2.0)    1.9(0.4)
+   pore_fit         Z   16.1(1.1)   14.8(1.1)   13.2(1.1)   10.2(0.9)    6.2(0.8)    2.5(0.4)    0.2(0.1)
+   pore_fit         F   11.2(0.8)   10.1(0.8)    9.1(0.8)    7.0(0.6)    4.5(0.5)    1.9(0.3)    0.5(0.1)
+   pin_fit          M   79.4(4.5)   71.0(4.6)   60.6(4.2)   45.2(4.1)   29.6(3.4)    7.5(1.7)    1.5(0.3)
+   pore_v0.03       M   61.2(3.5)   60.1(3.6)   57.9(3.6)   50.8(3.3)   41.5(3.4)   29.1(3.2)   21.8(2.8)
+   pore_v0.03       Z    8.3(0.7)    8.2(0.7)    7.7(0.7)    6.1(0.6)    4.7(0.6)    3.0(0.4)    2.5(0.4)
+   pore_v0.03       F    5.9(0.6)    5.4(0.5)    5.1(0.5)    4.6(0.5)    3.9(0.4)    2.7(0.3)    2.9(0.3)
+   pore_v1          M   96.2(4.2)   84.8(4.4)   76.0(4.0)   62.0(3.8)   48.1(3.5)   31.1(3.3)   22.6(2.9)
+   pore_v1          Z   13.8(1.3)   12.2(1.1)   10.1(1.0)    7.4(0.8)    5.0(0.6)    2.9(0.4)    2.4(0.4)
+   pore_v1          F    9.7(0.6)    8.2(0.6)    7.2(0.6)    6.3(0.6)    4.9(0.4)    3.1(0.4)    2.6(0.3)
+   pore_straight    M   87.5(3.7)   80.6(3.7)   71.8(3.4)   59.9(3.7)   46.9(3.5)   31.9(3.3)   22.1(2.5)
+   pore_straight    Z   12.8(1.0)   11.9(0.9)    9.7(0.7)    7.8(0.7)    5.2(0.5)    2.8(0.4)    2.5(0.4)
+   pore_straight    F    8.5(0.6)    7.8(0.7)    7.0(0.5)    5.6(0.4)    4.0(0.4)    3.2(0.4)    2.8(0.3)
+   pore_uniform     M   78.9(3.6)   75.4(3.7)   69.1(3.8)   59.0(3.6)   46.5(3.5)   30.9(3.3)   22.1(2.7)
+   pore_uniform     Z   11.2(0.9)   10.5(0.9)    9.6(0.8)    7.3(0.7)    4.8(0.6)    2.6(0.4)    2.4(0.4)
+   pore_uniform     F    7.3(0.5)    6.9(0.5)    6.4(0.5)    5.5(0.5)    4.3(0.4)    3.0(0.4)    2.5(0.3)
+   pore_freeze      M   94.5(3.8)   86.3(4.2)   75.0(3.9)   62.5(3.6)   48.2(3.5)   31.9(3.2)   21.4(2.8)
+   pore_freeze      Z   15.2(1.3)   13.3(1.2)   10.9(1.1)    8.3(0.8)    5.3(0.6)    3.0(0.5)    2.6(0.4)
+   pore_freeze      F    9.7(0.7)    8.7(0.7)    7.7(0.6)    6.2(0.4)    4.6(0.4)    3.0(0.4)    2.7(0.3)
+   pore_r3          M   98.5(5.0)   92.8(5.0)   84.1(5.0)   71.7(4.9)   53.4(4.5)   30.8(3.8)   15.9(2.9)
+   pore_r3          Z    5.5(0.6)    5.2(0.6)    4.2(0.5)    3.1(0.5)    2.5(0.4)    1.1(0.2)    1.1(0.2)
+   pore_r3          F    4.5(0.4)    4.3(0.4)    4.0(0.4)    3.2(0.4)    2.2(0.3)    1.3(0.2)    1.4(0.2)
+   pore_r10         M   63.5(2.8)   58.3(2.6)   54.5(2.9)   46.7(3.1)   37.2(2.7)   24.2(2.3)   19.4(2.1)
+   pore_r10         Z   18.9(1.4)   16.9(1.4)   15.8(1.4)   12.2(1.2)    9.2(1.0)    5.3(0.5)    4.2(0.4)
+   pore_r10         F   14.2(0.8)   13.6(0.8)   12.5(0.7)   10.4(0.6)    7.4(0.5)    5.2(0.4)    4.5(0.4)
+   pore_c3          M   85.8(4.0)   77.6(3.8)   69.0(3.5)   55.2(3.3)   41.6(3.3)   30.4(2.7)   31.3(2.7)
+   pore_c3          Z   12.8(1.0)   11.7(1.1)    9.8(0.9)    6.7(0.6)    4.0(0.5)    2.7(0.4)    2.9(0.5)
+   pore_c3          F    7.9(0.6)    7.1(0.5)    6.4(0.5)    5.2(0.4)    4.0(0.5)    3.1(0.3)    2.9(0.3)
+   pore_c5          M   89.7(3.7)   83.8(3.5)   78.3(3.6)   70.8(3.6)   62.0(3.7)   49.1(3.9)   35.2(3.4)
+   pore_c5          Z   13.2(1.2)   12.2(1.2)   11.3(1.1)    9.8(1.0)    7.7(0.9)    5.7(0.7)    3.7(0.6)
+   pore_c5          F    9.1(0.7)    7.9(0.6)    7.4(0.6)    6.5(0.5)    5.6(0.5)    4.6(0.5)    3.4(0.4)
+   pore_heatbath    M  113.7(4.4)  102.4(4.1)   88.3(4.2)   71.7(3.7)   58.4(3.6)   38.9(3.4)   26.4(3.2)
+   pore_heatbath    Z   17.3(1.2)   15.2(1.1)   13.2(1.1)    9.6(0.9)    7.0(0.7)    3.6(0.4)    2.4(0.4)
+   pore_heatbath    F   11.1(0.8)   10.5(0.7)    8.8(0.6)    7.4(0.4)    5.8(0.5)    3.6(0.3)    2.8(0.3)
+  PASS  5.1   fraction left at 1000 sweeps, door open over shut: 0.91(0.04), predicted above 0.67
+  PASS  5.3   the same, other side: 0.91(0.04), first predicted below 1.5
+  PASS  5.1   fraction left at 3000 sweeps, door open over shut: 0.97(0.06), predicted above 0.67
+  PASS  5.3   the same, other side: 0.97(0.06), first predicted below 1.5
+  PASS  5.1   fraction left at 10000 sweeps, door open over shut: 0.94(0.08), predicted above 0.67
+  PASS  5.3   the same, other side: 0.94(0.08), first predicted below 1.5
+   pore_c3  half of the excess has gone after 10^3.38(0.07) sweeps
+   pore     half of the excess has gone after 10^3.51(0.06) sweeps
+   pore_c5  half of the excess has gone after 10^4.10(0.08) sweeps
+  PASS  5.2   pore heals later than pore_c3: by 10^0.13(0.04)
+  PASS  5.2   pore_c5 heals later than pore: by 10^0.59(0.06)
+
+6. Where
+  PASS  6.1   pore_r3: 64(4)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 72(3)%)
+  PASS  6.1   pore: 64(2)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 71(2)%)
+  PASS  6.1   pore_r10: 64(2)% of the excess over the ghost in the whole cell lies within 8 of the wall, predicted above 50% (of that within 45 of the centre 72(2)%)
+   ghost          0 sweeps: on the meeting line 3.55, beside it 3.84 per run
+   ghost       1000 sweeps: on the meeting line 2.26, beside it 2.26 per run
+   ghost      30000 sweeps: on the meeting line 0.25, beside it 0.14 per run
+   pore_fit       0 sweeps: on the meeting line 3.85, beside it 4.38 per run
+   pore_fit    1000 sweeps: on the meeting line 2.00, beside it 2.58 per run
+   pore_fit   30000 sweeps: on the meeting line 0.25, beside it 0.10 per run
+   pore           0 sweeps: on the meeting line 4.39, beside it 4.15 per run
+   pore        1000 sweeps: on the meeting line 2.46, beside it 2.08 per run
+   pore       30000 sweeps: on the meeting line 1.23, beside it 0.75 per run
+  PASS  6.2   ghost, 0 sweeps after the arms met: meeting line over the strips beside it 0.93(0.06), predicted below 2
+  PASS  6.2   ghost, 1,000 sweeps after the arms met: meeting line over the strips beside it 1.00(0.06), predicted below 2
+
+7. Controls
+  PASS  7.1   pore_straight over pore, mismatches at the end: 1.02(0.01), allowed 1 +- 0.20
+  PASS  7.1   pore_uniform over pore, mismatches at the end: 1.01(0.02), allowed 1 +- 0.20
+  PASS  7.1   pore_heatbath over pore, mismatches at the end: 1.09(0.02), allowed 1 +- 0.20
+  PASS  7.2   heat bath over Metropolis, unpaired at the end: 1.00(0.00), allowed 1 +- 0.10
+   just after the front: pore 140.2(3.8), pore_freeze 150.2(5.3), pore_uniform 128.2(4.9)
+   the pore tilings that a front left (end of the hold) against long anneals of the same layout:
+   anneal_3000    lowest found 71.8, floor 28.6, reached in 0 of 20, unpaired 31.1; behind the front 50.9
+   anneal_30000   lowest found 48.0, floor 28.6, reached in 0 of 20, unpaired 29.9; behind the front 50.9
+
+8. Lines as first written (commit baf1549), before the dry runs were seen
+  holds  2.3   mean 0.715(0.038), predicted 0.55 +- 0.11
+  holds  3.1   pore: unpaired above the floor by 6(0)%, allowed 15%
+  holds  3.1   pore_v0.03: unpaired above the floor by 6(1)%, allowed 15%
+  holds  3.1   pore_v1: unpaired above the floor by 6(1)%, allowed 15%
+  holds  3.1   pore_straight: unpaired above the floor by 6(1)%, allowed 15%
+  holds  3.1   pore_uniform: unpaired above the floor by 5(1)%, allowed 15%
+  holds  4.3   doors_r6_v0.03: model minus tiling +0.040(0.022), allowed -0.05 to +0.15
+  holds  4.3   doors_r6_v0.3: model minus tiling +0.042(0.013), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_v0.03: model minus tiling +0.054(0.019), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_v0.3: model minus tiling +0.049(0.011), allowed -0.05 to +0.15
+  holds  4.3   doors_r6_quench: model minus tiling +0.011(0.001), allowed -0.05 to +0.15
+  holds  4.3   doors_r10_quench: model minus tiling +0.008(0.001), allowed -0.05 to +0.15
+  holds  5.1   fraction left at 1000 sweeps, door open over shut: 0.91(0.04), allowed 0.67 to 1.5
+  holds  5.1   fraction left at 3000 sweeps, door open over shut: 0.97(0.06), allowed 0.67 to 1.5 (this time was not in the first form)
+  holds  5.1   fraction left at 10000 sweeps, door open over shut: 0.94(0.08), allowed 0.67 to 1.5
+  holds  6.1   pore_r3: 72(4)% of the excess within 8 of the wall, predicted 60% or more
+  holds  6.1   pore: 71(2)% of the excess within 8 of the wall, predicted 60% or more
+  holds  6.1   pore_r10: 72(2)% of the excess within 8 of the wall, predicted 60% or more
+  holds  6.2   ghost, fronts just met: meeting line over the strips beside it 0.93(0.06), predicted below 2
+  holds  7.1   pore_heatbath over pore, mismatches at the end: 1.09(0.02), allowed 1 +- 0.20
+
+63 of 63 lines pass
+of the 20 lines in their first form 20 hold

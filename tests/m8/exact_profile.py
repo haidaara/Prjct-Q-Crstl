@@ -41,7 +41,7 @@ class Listing:
         start = state.copy()
         names = {frozenset(start.face_set()): 0}
         states, self.energies = [start], [energy.total(start)]
-        moves = []
+        moves, places = [], []
         k = 0
         while k < len(states):
             here = states[k]
@@ -60,11 +60,13 @@ class Listing:
                 s = float(centre @ normal)
                 y = abs(s - height * math.floor(s / height + 0.5))
                 moves.append((k, names[name], self.energies[names[name]] - self.energies[k], y))
+                places.append(centre)
             states[k] = None                     # free the memory, the name is enough
             k += 1
         self.n_states = len(states)
         self.energies = np.array(self.energies, dtype=float)
         a = np.array(moves)
+        self.centres = np.array(places)
         self.src, self.dst = a[:, 0].astype(int), a[:, 1].astype(int)
         self.cost, self.y = a[:, 2], a[:, 3]
         self.height = height

@@ -1,0 +1,236 @@
+Unit: mismatches per cell of 9,349 tiles, 55.2 by 137.5 edge lengths; one per cell is 0.132 per 1,000 square edge lengths
+A. Mismatches per run in a box as wide as the obstacle, settled; obstacle minus ghost at the same places (three errors)
+   pore, next to the wall, 0 to 8 behind
+           0 sweeps:   4.83 against   1.38, difference  +3.45(0.36), three errors 1.08
+         100 sweeps:   4.80 against   1.05, difference  +3.75(0.40), three errors 1.19
+         300 sweeps:   4.66 against   1.12, difference  +3.54(0.35), three errors 1.04
+        1000 sweeps:   4.67 against   0.80, difference  +3.88(0.40), three errors 1.19
+        3000 sweeps:   4.54 against   0.47, difference  +4.06(0.37), three errors 1.12
+       10000 sweeps:   5.21 against   0.19, difference  +5.03(0.45), three errors 1.35
+       30000 sweeps:   5.92 against   0.14, difference  +5.79(0.48), three errors 1.44
+   pore, wake, 8 to 24 behind
+           0 sweeps:   3.17 against   2.71, difference  +0.46(0.28), three errors 0.84
+         100 sweeps:   2.71 against   2.52, difference  +0.19(0.30), three errors 0.89
+         300 sweeps:   2.25 against   2.49, difference  -0.24(0.30), three errors 0.89
+        1000 sweeps:   1.65 against   1.71, difference  -0.06(0.22), three errors 0.67
+        3000 sweeps:   1.18 against   0.94, difference  +0.24(0.16), three errors 0.48
+       10000 sweeps:   0.84 against   0.40, difference  +0.44(0.14), three errors 0.41
+       30000 sweeps:   0.71 against   0.14, difference  +0.57(0.10), three errors 0.29
+   pore, before it, 8 to 16 ahead
+           0 sweeps:   1.74 against   2.02, difference  -0.29(0.19), three errors 0.58
+         100 sweeps:   1.81 against   1.76, difference  +0.05(0.20), three errors 0.59
+         300 sweeps:   1.76 against   1.80, difference  -0.04(0.21), three errors 0.62
+        1000 sweeps:   1.91 against   1.66, difference  +0.25(0.18), three errors 0.55
+        3000 sweeps:   1.65 against   1.20, difference  +0.45(0.18), three errors 0.54
+       10000 sweeps:   1.20 against   0.53, difference  +0.67(0.13), three errors 0.39
+       30000 sweeps:   1.18 against   0.31, difference  +0.86(0.19), three errors 0.56
+   pin, next to the wall, 0 to 8 behind
+           0 sweeps:   5.70 against   1.38, difference  +4.33(0.41), three errors 1.22
+         100 sweeps:   5.51 against   1.05, difference  +4.46(0.36), three errors 1.07
+         300 sweeps:   5.47 against   1.12, difference  +4.35(0.38), three errors 1.13
+        1000 sweeps:   5.66 against   0.80, difference  +4.86(0.35), three errors 1.06
+        3000 sweeps:   5.62 against   0.47, difference  +5.15(0.38), three errors 1.14
+       10000 sweeps:   5.94 against   0.19, difference  +5.75(0.44), three errors 1.32
+       30000 sweeps:   6.61 against   0.14, difference  +6.47(0.52), three errors 1.57
+   pin, wake, 8 to 24 behind
+           0 sweeps:   3.26 against   2.71, difference  +0.55(0.31), three errors 0.94
+         100 sweeps:   2.98 against   2.52, difference  +0.45(0.29), three errors 0.86
+         300 sweeps:   2.58 against   2.49, difference  +0.09(0.27), three errors 0.81
+        1000 sweeps:   2.06 against   1.71, difference  +0.35(0.27), three errors 0.80
+        3000 sweeps:   1.57 against   0.94, difference  +0.64(0.20), three errors 0.61
+       10000 sweeps:   0.76 against   0.40, difference  +0.36(0.14), three errors 0.43
+       30000 sweeps:   0.76 against   0.14, difference  +0.62(0.13), three errors 0.40
+   pin, before it, 8 to 16 ahead
+           0 sweeps:   2.01 against   2.02, difference  -0.01(0.23), three errors 0.68
+         100 sweeps:   1.89 against   1.76, difference  +0.12(0.20), three errors 0.60
+         300 sweeps:   2.11 against   1.80, difference  +0.31(0.20), three errors 0.61
+        1000 sweeps:   1.57 against   1.66, difference  -0.09(0.21), three errors 0.63
+        3000 sweeps:   1.69 against   1.20, difference  +0.49(0.15), three errors 0.46
+       10000 sweeps:   1.48 against   0.53, difference  +0.95(0.17), three errors 0.51
+       30000 sweeps:   1.38 against   0.31, difference  +1.06(0.19), three errors 0.56
+   pore_fit, next to the wall, 0 to 8 behind
+           0 sweeps:   2.35 against   1.27, difference  +1.08(0.39), three errors 1.16
+         100 sweeps:   2.33 against   1.15, difference  +1.18(0.40), three errors 1.20
+         300 sweeps:   2.30 against   1.23, difference  +1.07(0.38), three errors 1.15
+        1000 sweeps:   2.02 against   0.72, difference  +1.30(0.32), three errors 0.96
+        3000 sweeps:   1.32 against   0.40, difference  +0.92(0.24), three errors 0.73
+       10000 sweeps:   0.35 against   0.25, difference  +0.10(0.16), three errors 0.47
+       30000 sweeps:   0.07 against   0.17, difference  -0.10(0.08), three errors 0.24
+   pore_fit, wake, 8 to 24 behind
+           0 sweeps:   3.02 against   2.90, difference  +0.12(0.47), three errors 1.41
+         100 sweeps:   3.08 against   2.52, difference  +0.55(0.51), three errors 1.54
+         300 sweeps:   2.27 against   2.42, difference  -0.15(0.37), three errors 1.12
+        1000 sweeps:   1.43 against   1.85, difference  -0.43(0.31), three errors 0.94
+        3000 sweeps:   1.12 against   0.88, difference  +0.25(0.28), three errors 0.84
+       10000 sweeps:   0.47 against   0.35, difference  +0.12(0.12), three errors 0.37
+       30000 sweeps:   0.15 against   0.12, difference  +0.02(0.10), three errors 0.29
+   pore_fit, before it, 8 to 16 ahead
+           0 sweeps:   0.68 against   2.08, difference  -1.40(0.32), three errors 0.95
+         100 sweeps:   0.55 against   1.68, difference  -1.12(0.29), three errors 0.88
+         300 sweeps:   0.45 against   1.73, difference  -1.28(0.26), three errors 0.77
+        1000 sweeps:   0.28 against   1.80, difference  -1.52(0.29), three errors 0.88
+        3000 sweeps:   0.30 against   1.18, difference  -0.88(0.24), three errors 0.73
+       10000 sweeps:   0.20 against   0.55, difference  -0.35(0.14), three errors 0.42
+       30000 sweeps:   0.20 against   0.25, difference  -0.05(0.08), three errors 0.24
+   pore_r3, next to the wall, 0 to 8 behind
+           0 sweeps:   2.40 against   0.68, difference  +1.72(0.29), three errors 0.86
+         100 sweeps:   2.40 against   0.47, difference  +1.92(0.36), three errors 1.07
+         300 sweeps:   2.38 against   0.72, difference  +1.65(0.32), three errors 0.96
+        1000 sweeps:   2.48 against   0.47, difference  +2.00(0.33), three errors 0.99
+        3000 sweeps:   2.38 against   0.23, difference  +2.15(0.31), three errors 0.93
+       10000 sweeps:   2.65 against   0.12, difference  +2.52(0.35), three errors 1.06
+       30000 sweeps:   3.45 against   0.07, difference  +3.38(0.42), three errors 1.25
+   pore_r3, wake, 8 to 24 behind
+           0 sweeps:   1.60 against   1.38, difference  +0.23(0.25), three errors 0.76
+         100 sweeps:   1.38 against   1.23, difference  +0.15(0.30), three errors 0.89
+         300 sweeps:   1.38 against   1.20, difference  +0.18(0.24), three errors 0.71
+        1000 sweeps:   0.82 against   0.88, difference  -0.05(0.21), three errors 0.64
+        3000 sweeps:   0.53 against   0.35, difference  +0.18(0.15), three errors 0.44
+       10000 sweeps:   0.35 against   0.25, difference  +0.10(0.12), three errors 0.35
+       30000 sweeps:   0.07 against   0.10, difference  -0.03(0.08), three errors 0.25
+   pore_r3, before it, 8 to 16 ahead
+           0 sweeps:   1.05 against   1.12, difference  -0.07(0.15), three errors 0.45
+         100 sweeps:   1.12 against   0.88, difference  +0.25(0.19), three errors 0.58
+         300 sweeps:   0.90 against   0.82, difference  +0.08(0.15), three errors 0.45
+        1000 sweeps:   0.72 against   0.80, difference  -0.08(0.13), three errors 0.39
+        3000 sweeps:   0.50 against   0.55, difference  -0.05(0.14), three errors 0.42
+       10000 sweeps:   0.70 against   0.30, difference  +0.40(0.15), three errors 0.45
+       30000 sweeps:   0.30 against   0.03, difference  +0.27(0.07), three errors 0.21
+   pore_r10, next to the wall, 0 to 8 behind
+           0 sweeps:   7.88 against   2.17, difference  +5.70(0.73), three errors 2.19
+         100 sweeps:   7.45 against   1.68, difference  +5.78(0.64), three errors 1.92
+         300 sweeps:   6.75 against   1.60, difference  +5.15(0.59), three errors 1.78
+        1000 sweeps:   6.75 against   1.38, difference  +5.38(0.66), three errors 1.99
+        3000 sweeps:   7.03 against   0.88, difference  +6.15(0.57), three errors 1.70
+       10000 sweeps:   7.10 against   0.25, difference  +6.85(0.60), three errors 1.79
+       30000 sweeps:   7.88 against   0.28, difference  +7.60(0.75), three errors 2.24
+   pore_r10, wake, 8 to 24 behind
+           0 sweeps:   4.60 against   5.10, difference  -0.50(0.60), three errors 1.80
+         100 sweeps:   4.12 against   4.60, difference  -0.47(0.52), three errors 1.55
+         300 sweeps:   4.17 against   4.20, difference  -0.03(0.49), three errors 1.48
+        1000 sweeps:   3.50 against   2.85, difference  +0.65(0.59), three errors 1.77
+        3000 sweeps:   2.45 against   1.60, difference  +0.85(0.44), three errors 1.31
+       10000 sweeps:   1.85 against   0.68, difference  +1.18(0.34), three errors 1.01
+       30000 sweeps:   1.45 against   0.15, difference  +1.30(0.21), three errors 0.62
+   pore_r10, before it, 8 to 16 ahead
+           0 sweeps:   3.40 against   3.27, difference  +0.12(0.42), three errors 1.26
+         100 sweeps:   3.23 against   2.92, difference  +0.30(0.47), three errors 1.42
+         300 sweeps:   2.65 against   2.88, difference  -0.23(0.43), three errors 1.29
+        1000 sweeps:   2.60 against   2.73, difference  -0.12(0.33), three errors 1.00
+        3000 sweeps:   2.15 against   1.95, difference  +0.20(0.34), three errors 1.01
+       10000 sweeps:   2.20 against   0.93, difference  +1.28(0.41), three errors 1.24
+       30000 sweeps:   2.05 against   0.38, difference  +1.67(0.37), three errors 1.12
+B. The 20 layouts of part d (pore, radius 6, cut wall): fewest mismatches found in any settled reading of any run
+   20 layouts with anneals: floor 28.6, fewest found 46.3, that is 17.6(2.9) above the floor, on the floor in 0 of 20; the normal run ends 4.6(1.5) above the fewest found
+   all 40 places: floor 30.8, fewest found 52.5, that is 21.8(2.8) above the floor, on the floor in 0 of 40; the normal run ends 4.5(0.9) above the fewest found
+C. Zero temperature behind the front: all losses of the cell, and those that went alone through a door
+   doors_r6_v0.03     lost    27.44 per run, through doors   1.23, share 0.0449(0.0029)
+   doors_r6_v0.3      lost   157.68 per run, through doors   2.58, share 0.0163(0.0018)
+   doors_r10_v0.03    lost    26.21 per run, through doors   1.78, share 0.0680(0.0044)
+   doors_r10_v0.3     lost   154.45 per run, through doors   4.25, share 0.0275(0.0021)
+   doors_r6_quench    lost  3183.18 per run, through doors  10.18, share 0.0032(0.0002)
+   doors_r10_quench   lost  3077.75 per run, through doors  20.15, share 0.0065(0.0003)
+D. Forced per edge length 0.7150(0.0379)
+   0.60 +- 0.12: off by 0.1150, 3.0 errors; first rule (off <= band + 3 errors): True; present rule (off <= band and 3 errors <= band): True
+   0.55 +- 0.11: off by 0.1650, 4.4 errors; first rule (off <= band + 3 errors): True; present rule (off <= band and 3 errors <= band): False
+E. Unpaired mismatches at the end, variant over normal case at the same 40 places
+   pore_v0.03     0.9977(0.0037); the same number in 28 of 40 layouts, largest difference 3
+   pore_v1        1.0000(0.0035); the same number in 26 of 40 layouts, largest difference 2
+   pore_straight  1.0015(0.0038); the same number in 27 of 40 layouts, largest difference 3
+   pore_uniform   0.9962(0.0033); the same number in 27 of 40 layouts, largest difference 2
+   pore_freeze    0.9977(0.0036); the same number in 25 of 40 layouts, largest difference 2
+   pore_c3        1.0069(0.0039); the same number in 19 of 40 layouts, largest difference 2
+   pore_c5        1.0008(0.0043); the same number in 23 of 40 layouts, largest difference 3
+   pore_heatbath  1.0046(0.0034); the same number in 23 of 40 layouts, largest difference 2
+   normal case, 80 runs: 32.83 just after the front, 31.52 at the end
+F. Half of the excess has gone after (sweeps); share alone through a door, both radii together: walk model, tilings
+   pore_c3  2,395, rounded 2,400
+   pore     3,245, rounded 3,200
+   pore_c5  12,481, rounded 12,500
+   quench   model 4.5(0.1)%, tilings 3.6(0.1)%
+   v0.3     model 21.9(1.1)%, tilings 17.2(1.2)%
+   v0.03    model 38.6(1.5)%, tilings 33.8(1.6)%
+G. Errors taken the other way (the value is the same)
+   2.5 pore_fit  -1.4500, error 0.9197 in squares, 0.9191 in the exit test
+   2.5 pin_fit   -1.8000, error 0.8557 in squares, 0.9053 in the exit test
+   4.2 v0.3 minus quench: 0.1359, error 0.0118 left out together, 0.0118 in the exit test
+   4.2 v0.03 minus v0.3: 0.1653, error 0.0188 left out together, 0.0195 in the exit test
+H. Obstacle minus ghost, 0 to 8 edge lengths from the wall, box as wide as the obstacle: behind, ahead, behind minus ahead
+   pore: this box ahead is 12 to 20 from the edge of the strip, the box 8 to 16 ahead 4 to 12
+           0 sweeps: +3.45(0.36)  +3.44(0.29)  +0.01(0.44)   three errors 1.31
+         100 sweeps: +3.75(0.40)  +3.09(0.30)  +0.66(0.47)   three errors 1.42
+         300 sweeps: +3.54(0.35)  +3.26(0.38)  +0.27(0.47)   three errors 1.41
+        1000 sweeps: +3.88(0.40)  +3.49(0.33)  +0.39(0.47)   three errors 1.42
+        3000 sweeps: +4.06(0.37)  +3.80(0.39)  +0.26(0.51)   three errors 1.54
+       10000 sweeps: +5.03(0.45)  +4.94(0.41)  +0.09(0.53)   three errors 1.59
+       30000 sweeps: +5.79(0.48)  +4.97(0.43)  +0.81(0.54)   three errors 1.63
+   pin: this box ahead is 12 to 20 from the edge of the strip, the box 8 to 16 ahead 4 to 12
+           0 sweeps: +4.33(0.41)  +4.53(0.27)  -0.20(0.43)   three errors 1.30
+         100 sweeps: +4.46(0.36)  +4.45(0.31)  +0.01(0.42)   three errors 1.25
+         300 sweeps: +4.35(0.38)  +4.51(0.32)  -0.16(0.48)   three errors 1.43
+        1000 sweeps: +4.86(0.35)  +4.88(0.36)  -0.01(0.48)   three errors 1.44
+        3000 sweeps: +5.15(0.38)  +5.15(0.36)  +0.00(0.52)   three errors 1.57
+       10000 sweeps: +5.75(0.44)  +5.55(0.37)  +0.20(0.53)   three errors 1.58
+       30000 sweeps: +6.47(0.52)  +6.05(0.40)  +0.42(0.51)   three errors 1.54
+   pore_r3: this box ahead is 15 to 23 from the edge of the strip, the box 8 to 16 ahead 7 to 15
+           0 sweeps: +1.72(0.29)  +1.78(0.30)  -0.05(0.37)   three errors 1.11
+         100 sweeps: +1.92(0.36)  +1.57(0.32)  +0.35(0.45)   three errors 1.34
+         300 sweeps: +1.65(0.32)  +1.88(0.31)  -0.23(0.43)   three errors 1.29
+        1000 sweeps: +2.00(0.33)  +1.90(0.31)  +0.10(0.44)   three errors 1.31
+        3000 sweeps: +2.15(0.31)  +2.15(0.30)  +0.00(0.44)   three errors 1.32
+       10000 sweeps: +2.52(0.35)  +2.52(0.38)  +0.00(0.46)   three errors 1.37
+       30000 sweeps: +3.38(0.42)  +2.73(0.37)  +0.65(0.44)   three errors 1.32
+   pore_r10: this box ahead is 8 to 16 from the edge of the strip, the box 8 to 16 ahead 0 to 8
+           0 sweeps: +5.70(0.73)  +3.73(0.62)  +1.97(1.02)   three errors 3.07
+         100 sweeps: +5.78(0.64)  +3.93(0.59)  +1.85(0.78)   three errors 2.34
+         300 sweeps: +5.15(0.59)  +4.50(0.68)  +0.65(0.84)   three errors 2.52
+        1000 sweeps: +5.38(0.66)  +4.58(0.67)  +0.80(1.06)   three errors 3.17
+        3000 sweeps: +6.15(0.57)  +5.82(0.71)  +0.33(0.96)   three errors 2.89
+       10000 sweeps: +6.85(0.60)  +6.08(0.68)  +0.77(0.93)   three errors 2.80
+       30000 sweeps: +7.60(0.75)  +6.93(0.67)  +0.67(0.96)   three errors 2.87
+   pore_fit: this box ahead is 12 to 20 from the edge of the strip, the box 8 to 16 ahead 4 to 12
+           0 sweeps: +1.08(0.39)  -1.38(0.25)  +2.45(0.43)   three errors 1.29
+         100 sweeps: +1.18(0.40)  -1.67(0.25)  +2.85(0.39)   three errors 1.18
+         300 sweeps: +1.07(0.38)  -1.50(0.26)  +2.57(0.41)   three errors 1.24
+        1000 sweeps: +1.30(0.32)  -0.88(0.23)  +2.17(0.42)   three errors 1.25
+        3000 sweeps: +0.92(0.24)  -1.05(0.29)  +1.98(0.35)   three errors 1.05
+       10000 sweeps: +0.10(0.16)  -0.25(0.16)  +0.35(0.20)   three errors 0.61
+       30000 sweeps: -0.10(0.08)  +0.02(0.06)  -0.12(0.09)   three errors 0.27
+   pin_fit: this box ahead is 12 to 20 from the edge of the strip, the box 8 to 16 ahead 4 to 12
+           0 sweeps: +1.18(0.34)  -1.42(0.27)  +2.60(0.41)   three errors 1.24
+         100 sweeps: +1.00(0.37)  -1.62(0.28)  +2.62(0.41)   three errors 1.24
+         300 sweeps: +0.95(0.41)  -1.55(0.30)  +2.50(0.43)   three errors 1.30
+        1000 sweeps: +1.02(0.34)  -1.20(0.22)  +2.23(0.41)   three errors 1.22
+        3000 sweeps: +0.65(0.30)  -1.18(0.27)  +1.83(0.37)   three errors 1.11
+       10000 sweeps: -0.05(0.13)  -0.25(0.14)  +0.20(0.16)   three errors 0.49
+       30000 sweeps: -0.10(0.07)  +0.00(0.05)  -0.10(0.08)   three errors 0.24
+I. Pairs in the best anneal of each of the 20 layouts, by class of ribbon (M misses the pore, Z ends at it without a door, F has a door)
+   M 142, Z 28, F 10; on ribbons that miss the pore 79%
+   walk model, share through doors: at the loss of the tilings, at its own last time; loss of the tilings, of the model at its last time
+   doors_r6_v0.03     0.394 0.461   557 1316
+   doors_r6_v0.3      0.206 0.273   629 847
+   doors_r10_v0.03    0.381 0.472   871 2127
+   doors_r10_v0.3     0.227 0.300   956 1329
+   doors_r6_quench    0.043 0.050   12805 13041
+   doors_r10_quench   0.047 0.055   20584 21002
+J. 1440 pairs of runs compared by number: the same place and the same number of the hot start in each; the walk model reached the loss of the tilings in every condition
+K. Order 8 to 20 from the wall, meeting line minus sides: pore, ghost, pore minus ghost, three errors, and the last two in percent of the order of the ghost
+        0 sweeps: -0.0058 -0.0045 -0.0012(0.0016) 0.0048   -0.2% 0.8%
+      100 sweeps: -0.0004 -0.0013 +0.0009(0.0011) 0.0032   +0.2% 0.5%
+      300 sweeps: +0.0018 +0.0008 +0.0010(0.0008) 0.0025   +0.2% 0.4%
+     1000 sweeps: +0.0023 +0.0009 +0.0014(0.0006) 0.0018   +0.2% 0.3%
+     3000 sweeps: +0.0025 +0.0004 +0.0021(0.0005) 0.0016   +0.3% 0.3%
+    10000 sweeps: +0.0014 +0.0004 +0.0010(0.0004) 0.0013   +0.2% 0.2%
+    30000 sweeps: +0.0009 +0.0001 +0.0008(0.0003) 0.0010   +0.1% 0.2%
+   Wang et al., Fig. 2(e), as the References thread read it off (note 13): 0.088 in the dip against 0.12 beside it, -27%; at the end of their Fig. 4(a) 0.110 against 0.125, -12%
+   gain of order between readings 100, 300, 1,000, 3,000, 10,000, 30,000 sweeps
+   4 from the wall        meeting line, within 14 degrees  pore  +0.0025(0.0010) +0.0002(0.0010) +0.0000(0.0012) -0.0046(0.0016) -0.0028(0.0015)
+   4 from the wall        meeting line, within 14 degrees  ghost +0.0010(0.0005) +0.0015(0.0005) +0.0013(0.0006) +0.0004(0.0003) +0.0003(0.0002)
+   4 from the wall        all round                        pore  +0.0014(0.0006) -0.0002(0.0005) +0.0001(0.0006) -0.0027(0.0008) -0.0029(0.0008)
+   4 from the wall        all round                        ghost +0.0017(0.0003) +0.0008(0.0003) +0.0016(0.0003) +0.0009(0.0002) +0.0004(0.0002)
+   8 to 20 from the wall  meeting line, within 14 degrees  pore  +0.0035(0.0005) +0.0022(0.0005) +0.0010(0.0003) +0.0001(0.0003) -0.0001(0.0002)
+   8 to 20 from the wall  meeting line, within 14 degrees  ghost +0.0039(0.0006) +0.0011(0.0003) +0.0011(0.0003) +0.0007(0.0002) +0.0002(0.0001)
+   8 to 20 from the wall  all round                        pore  +0.0019(0.0002) +0.0014(0.0002) +0.0008(0.0002) +0.0010(0.0002) +0.0004(0.0001)
+   8 to 20 from the wall  all round                        ghost +0.0020(0.0002) +0.0013(0.0002) +0.0012(0.0002) +0.0012(0.0002) +0.0006(0.0002)
+   at the end, all round, 4 from the wall: order -5.4(0.4)% against the ghost
+   at the end, all round, 8 to 20 from the wall: order -0.5(0.1)% against the ghost
