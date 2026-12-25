@@ -65,7 +65,9 @@ the sign at an end turns over, and then by exactly one. A sign that has turned f
 back, which changes net the other way. QED.
 
 If the angle that the wall leaves at the rung admits tiles of one sign only, the sign never turns and that end is shut
-as well. An end that can turn is called a **door**. So the pieces fall into three classes, fixed by the wall before
+as well. An end where both signs fit is called a **door**. This is a statement about the angle only: a door may
+still never turn because the rest of the tiling does not allow it (seen in 2 of 8 ragged random holes in a 199-tile cell; never
+a passage at an end that is not a door). The Lemma is an upper limit and does not need the converse. So the pieces fall into three classes, fixed by the wall before
 the front arrives:
 
 | class | ends | its mismatches can leave | net side |

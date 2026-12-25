@@ -371,3 +371,35 @@ def test_a_door_is_a_turnstile():
     walls = [r for _, p in nets.values() if p.ends for r, kind in zip(p.ends, (p.start, p.end)) if kind == "wall"]
     assert len(free) < len(walls)                                   # some ends are frozen
     assert all(signs[r] == {-1, 1} if r in free else len(signs[r]) == 1 for r in walls)
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_doors_on_walls_cut_from_a_hot_tiling(seed):
+    """Random connected holes of 3 to 40 tiles in a hot tiling, walls as ragged as they come: the ends that
+    let mismatches through are all among those called free, and no net side moves by more than its doors.
+    The converse is not a law: the wall angle can allow both signs where the rest of the tiling never does."""
+    rng = np.random.default_rng(500 + seed)
+    hot = OpenSampler(make_approximant(5, 3), 0.0, seed=f"ragged/{seed}")
+    hot.run(300)
+    while True:
+        state = hot.to_state()
+        chosen, size = {int(rng.integers(state.n_tiles))}, int(rng.integers(3, 41))
+        while len(chosen) < size:
+            chosen.add(int(rng.choice(state.neighbours(int(rng.choice(sorted(chosen)))))))
+        for t in O.tidy_tiles(state, chosen):
+            state.remove_tile(t)
+        try:
+            O.check_layout(state)
+            break
+        except ValueError:
+            continue
+    s = ArrivalSampler(state, 0.0, seed=f"ragged/{seed}")
+    free = {r for p in s.pieces() if p.ends for r, f in zip(p.ends, p.free) if f}
+    nets = {}
+    for _ in range(60):
+        s.run(100)
+        for p in s.pieces():
+            nets.setdefault((p.family, p.ends), (set(), sum(p.free)))[0].add(p.net)
+    assert set(s.doors()) <= free
+    assert len(set(s.doors())) >= 0.7 * len(free)
+    assert all(max(v) - min(v) <= doors for v, doors in nets.values())

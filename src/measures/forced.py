@@ -45,7 +45,9 @@ entry, exit  present arrow signs of its first and last tile on the end rungs
 net          present sum of the sides of its mismatches, end rungs shared with pinned tiles included
 least        the least number of mismatches it can ever have
 ends         its two end rungs (None for a closed ribbon): with ``family`` its name for ever
-free         for each end, True if it is a wall rung on which tiles of both signs fit: a *door*
+free         for each end, True if it is a wall rung on which tiles of both signs fit: a *door*. The
+             angle of the wall decides it, so no other end can turn; an end that fits both may still
+             never turn, when the rest of the tiling does not allow it
 sides        the side (+1, -1, 0 for matched) of every single-arrow rung in walking order that lies
              between two tiles. Rungs with and without a single arrow alternate along a ribbon, so
              neighbours in this row are two tiles apart. Its sum is ``net``.
