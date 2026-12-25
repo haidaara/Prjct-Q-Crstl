@@ -1,0 +1,146 @@
+Sections 3 to 3.10 of docs/m9/exit-test.md, 7d7a73e against d57bdb5
+
+Files that differ:
+ docs/m9/M9-result-summary.md |  4 ++--
+ docs/m9/exit-test.md         | 10 +++++-----
+ docs/m9/research-note.md     |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+Sections 1 and 2 of the exit test equal: True 
+
+==================== 3: 8 units before, 8 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.1: 38 units before, 38 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.2: 14 units before, 15 now; 3 went, 4 came
+numbers fewer: none
+numbers more:  113, 40,000
+
+- * *Is it true?* The Independent review listed every tiling round walls of 3 to 55 tiles in cells of 29 and 76 tiles, with a program of its own, and found nothing against it (`independent-review/m9-lemma/review.md` in the project folder).
++ It found nothing against the lemma (`independent-review/m9-lemma/review.md` in the project folder).
+    3: still in the section
+    55: still in the section
+    29: still in the section
+    76: still in the section
+
+- That rules out an exception on such walls.
++ That rules out an exception in what was checked.
+
+- It cannot rule one out for larger walls; there stand the proof, which the References thread checked step by step (its note 28), and the counts above.
++ It cannot rule one out for walls of that size that were not drawn, nor for larger ones; there stand the proof, which the References thread checked step by step (its note 28), and the counts above.
+
++ * *Is it true?* The Independent review took 113 walls round 3 to 55 tiles in cells of 29 and 76 tiles, all but one drawn at random, and listed the tilings round each with a program of its own; for two of the walls it checked 40,000 of the listed tilings, for the others all.
+
+==================== 3.3: 25 units before, 25 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.4: 20 units before, 20 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.5: 28 units before, 28 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.6: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.7: 54 units before, 54 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.8: 5 units before, 5 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.9: 10 units before, 10 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.10: 15 units before, 15 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== 3.11: 39 units before, 39 now; 3 went, 3 came
+numbers fewer: 4, 5
+numbers more:  none
+
+- | **The positional order drops on the meeting line and recovers**, in the end to "negligible levels" of disorder. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 3, Fig. 2(e) | **Not seen.** Right after the front the order on the meeting line is 0.0058 lower than at the sides, but without a pore it is 0.0045 lower as well: the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would have been seen (K). Later the pore's part has the other sign, +0.0021(0.0005) after 3,000 sweeps: the sides stay lower than the meeting line |
++ | **The positional order drops on the meeting line and recovers**, in the end to "negligible levels" of disorder, though their last curve still lies a little lower on the meeting line. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 3, Fig. 2(e) | **Not seen.** Right after the front the order on the meeting line is 0.0058 lower than at the sides, but without a pore it is 0.0045 lower as well: the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would have been seen (K). Later the pore's part has the other sign, +0.0021(0.0005) after 3,000 sweeps: the sides stay lower than the meeting line |
+
+- | **Orientational disorder lasts longer than positional disorder** | p. 3, Fig. 2(f); p. 5, Fig. 4(b) | **A tile model cannot say.** Every edge lies in one of ten fixed directions, before and after |
++ | **Orientational disorder lasts longer than positional disorder** | p. 3, Fig. 2(f) | **A tile model cannot say.** Every edge lies in one of ten fixed directions, before and after |
+    5: CHANGED, see the line above
+    4: CHANGED, see the line above
+
+- | **Little dependence on size, shape and distance of the pore**: correlations below 0.4 | p. 5; S, Figs. S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of each other for six forms (2.2). Loss of order near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a larger pore does leave more, since its wall is longer. The distance from the seed was not varied |
++ | **Little dependence on size, shape and distance of the pore**: correlations below 0.4 | p. 5; S, Figs. S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of their mean for six forms (2.2). Loss of order near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a larger pore does leave more, since its wall is longer. The distance from the seed was not varied |
+
+==================== 4: 8 units before, 8 now; 1 went, 1 came
+numbers fewer: none
+numbers more:  3.1, 4.2
+
+- Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given with the length of its box and its distance from the strip (3.7); added were the equal-distance table, the fitting obstacles, the dead doors, what the pairs that stay may be, the unit, and the limits of the two checks of the lemma.
++ Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); nine numbers of 3.1, the seven errors taken both ways and the two steps of 4.2, now have one more digit; the late surplus ahead is now given with the length of its box and its distance from the strip (3.7); added were the equal-distance table, the fitting obstacles, the dead doors, what the pairs that stay may be, the unit, and the limits of the two checks of the lemma.
+
+==================== M9-result-summary.md: 70 units before, 70 now; 2 went, 2 came
+numbers fewer: none
+numbers more:  113, 40,000
+
+- | Mismatches a pore forces, per edge length of a wall cut from a hot tiling | 0.715(0.038), the same for six sizes and shapes within 7% |
++ | Mismatches a pore forces, per edge length of a wall cut from a hot tiling | 0.715(0.038), six sizes and shapes lie within 7% of their mean |
+
+- The Independent review listed every tiling round walls of 3 to 55 tiles with its own program and found no exception; larger walls rest on the proof and the counts of the runs.
++ The Independent review listed the tilings round 113 walls of 3 to 55 tiles, nearly all drawn at random, with its own program and found no exception (for two walls it checked 40,000 of the tilings); other and larger walls rest on the proof and the counts of the runs.
+
+==================== lesson.md: 64 units before, 64 now; 0 went, 0 came
+numbers fewer: none
+numbers more:  none
+
+==================== research-note.md: 207 units before, 207 now; 1 went, 1 came
+numbers fewer: none
+numbers more:  none
+
+- The walk model, which has no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6%.
++ The walk model, which has no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6% (*afterwards*, `logs/after_the_fact.log`, F).
+
+==================== VERDICTS
+  3  = **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.**
+  3.1  = 34 of 34 lines
+  3.1  = **Limits that hold for every number below.**
+  3.3  = **2.1, 2.2 pass.**
+  3.3  = **2.3 passes, narrowly.**
+  3.3  = **It holds only in the form set after the pilot:**
+  3.3  = by the present rule, the one of the committed text, it fails
+  3.3  = **2.4 passes.**
+  3.3  = **2.5 passes.**
+  3.3  = **2.6 passes.**
+  3.4  = **3.1 passes.**
+  3.4  = **3.2 passes.**
+  3.4  = **3.3 passes.**
+  3.5  = **4.1, 4.2 pass.**
+  3.5  = **4.3 passes in all nine lines.**
+  3.6  = **5.1 and 5.3 pass.**
+  3.6  = **5.3 at 3,000 sweeps was announced as an expected failure and passes.**
+  3.6  = **5.2 passes.**
+  3.7  = **6.1 passes.**
+  3.7  = **6.2 passes.**
+  3.8  = **7.1 passes.**
+  3.8  = **Heat bath was announced as an expected failure and passes.**
+  3.8  = **7.2 passes.**
+  3.9  = | P1, the scar follows the wall | holds; the number per edge length was predicted 20% too low, from trial numbers |
+  3.9  = | P2, the front has no part in it | holds within 1.5% |
+  3.9  = | P3, doors serve a minority | holds, with a model that has no fitted number |
+  3.9  = | P4, doors neither speed up nor slow down | holds within the limits of Section 3.6 |
+  3.9  = | P5, at the wall and not on the seam | holds; no wake found, limit about a third |
+
+COUNT, Sections 3 to 3.10, units: 224 the same, 3 went, 4 came
+Numbers that went:
+  none
+Verdicts word for word the same: True

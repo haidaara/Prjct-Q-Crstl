@@ -7,7 +7,10 @@ file), and where the record gives a number read off a figure, the number read he
 The program judges two things: whether the passages stand where the record says, and whether a value read off here agrees with the record's to 0.002.
 What the passages say, and whether the record's words say the same, is read by the gates thread. "REMARK" is the runner's reading.
 
-Run:  python gates/g67_wang.py /mnt/project-files/papers /mnt/project-files/brain-map > gates/records/logs/m9/G67_wang.log
+Added for the count on d57bdb5 (gates thread, 23:40 UTC): the sentences of rows 4 and 5 and those of 3.2 on the Independent review are printed whole, and what 3.2 says of
+the review is counted from the table of its report: how many walls, how many of them drawn, for how many not every listed tiling was checked.
+
+Run:  python gates/g67_wang.py /mnt/project-files/papers /mnt/project-files/brain-map /mnt/project-files/independent-review > gates/records/logs/m9/G67_wang.log
 """
 import hashlib
 import re
@@ -29,22 +32,22 @@ ROWS = [
       ("L", 3, "noting the formation of a deep, V-shaped groove along the coalescence axis and its gradual disappearance over time (Fig. S6"),
       ("S", 8, "Fig. S6 shows the evolution of the solid-liquid interface")],
      [("13", "\"without any long-lasting grooves\""), ("13", "(about 7.5 million steps) and disappears over the next 5 million steps (Fig. S6)")], ""),
-    ("The positional order drops on the meeting line and recovers**, in the end to \"negligible levels\" of disorder",
+    ("The positional order drops on the meeting line and recovers**, in the end to \"negligible levels\" of disorder, though their last curve still lies a little lower on the meeting line",
      [("L", 3, "subsequently relaxing to negligible levels during solidification"), ("L", 3, "the positional disorder relaxes to negligible levels [Figs. 2(d) and 2(e), black line]")],
      [("13", "about 0.088 in the dip against 0.12 away from it at 7.6 million steps"), ("13", "no dip left at 20 million steps (about 0.125 to 0.13 everywhere)")],
-     "the words are theirs, but their own last curve in Fig. 2(e) still dips at the axis (values below): note 13 misreads the figure, and the record quotes the words without the dip"),
+     "the words are theirs; their own last curve in Fig. 2(e) still dips at the axis, 7% (values below), which note 13 misreads. On 7d7a73e the record gave the words without the dip; since d57bdb5 it names it"),
     ("\"Logarithmiclike\" is their word; that it is incomplete is read off their figure: 0.110 at the end against 0.125 without a pore, 12% lower",
      [("L", 5, "exhibit a logarithmiclike recovery along the coalescence axis"), ("L", 5, "baselines from a pore-free simulation")],
      [("13", "goes from 0.087 to 0.110 while the pore-free baseline is 0.125"), ("13", "the collision site has not yet reached the baseline in positional order"), ("28", "recovery 0.087 to 0.110 against 0.125, \"logarithmiclike\"")], ""),
     ("Orientational disorder lasts longer than positional disorder",
      [("L", 3, "despite the presence of residual orientational disorder [Fig. 2(f), dark blue and black lines]. Meanwhile, the positional disorder relaxes to negligible levels")],
      [("13", "while some orientational disorder remains")],
-     "p. 3 with Fig. 2(f) carries it; Fig. 4(b), p. 5, which the record names too, does not: there the orientational order ends nearer to its line without a pore than the positional order of Fig. 4(a) does (values below)"),
+     "p. 3 with Fig. 2(f) carries it. On 7d7a73e the record named Fig. 4(b), p. 5, too, which shows the reverse: there the orientational order ends 2% below its line without a pore, the positional order of Fig. 4(a) 12% (values below). Taken out in d57bdb5"),
     ("Little dependence on size, shape and distance of the pore**: correlations below 0.4",
      [("L", 5, "reveal weak correlation coefficients (|r| < 0.4; see Table S1"), ("L", 4, "the minor axis of the pore, its axis ratio Raxis , and the pore-seed distance"),
       ("S", 9, "Figure S7: Correlations of pore parameters with"), ("S", 10, "Figure S8: Pearson"), ("S", 10, "Table S1: Correlation level")],
      [("13", "Pore geometry hardly matters: correlation coefficients between the order measures and the pore or growth parameters are below 0.4 in magnitude (Figs. S7, S8)")],
-     "M9's side of the row: \"within 7% of each other for six forms (2.2)\"; the log has each form within 7% of their mean, from 0.93 to 1.06, so up to 14% from each other (exit_test.log, lines 2.1 and 2.2)"),
+     "M9's side of the row: the log has each form within 7% of their mean, from 0.93 to 1.06 (exit_test.log, lines 2.1 and 2.2). On 7d7a73e the record said \"of each other\", which would be up to 14%; since d57bdb5 \"of their mean\""),
     ("The order rises slowly in the whole sample**, not only at the pore",
      [("S", 11, "the global increase in"), ("S", 11, "This gradual, global shift in positional order is likely attributed to the error-and-repair growth mechanism")],
      [("13", "No global rise of ||xi||")], "note 13 gives it from the other side: absent in their periodic crystal"),
@@ -124,7 +127,25 @@ def figures(paper):
     return out
 
 
-def main(papers, notes):
+def lemma(g, record, path):
+    """Section 3.2 on what the Independent review checked, beside the table of its report."""
+    text = path.read_text()
+    print(f"\nC. {path.name} of the Independent review (lemma), SHA-256 {hashlib.sha256(path.read_bytes()).hexdigest()}")
+    walls = drawn = partly = 0
+    for row in re.findall(r"^\| \d+ tiles, .*", text, re.M):
+        cells = [c.strip() for c in row.strip("|").split("|")]
+        print(f"   REVIEW {row[:230]}")
+        walls += int(cells[1])
+        drawn += int(cells[1]) * ("disc pore" not in cells[0])
+        partly += "40,000 checked" in row
+    at = record.index("* *Is it true?*")
+    said = " ".join(record[at:record.index("* *Is it new?*")].split())
+    print(f"   RECORD {said}")
+    good = all(x in said for x in (f"took {walls} walls", "for two of the walls it checked 40,000", "all but one drawn at random")) and walls - drawn == 1 and partly == 2
+    g.line("C what 3.2 says of the Independent review stands in its report", good, f"{walls} walls, {drawn} drawn at random, {partly} with 40,000 of the listed tilings checked")
+
+
+def main(papers, notes, review):
     g = Gate("G67_wang", "G67 D: the statements of M9's Section 3.11 about Wang et al., beside the paper and the References thread's notes")
     pages = {}
     for key, name in (("L", LETTER), ("S", SUPPLEMENT)):
@@ -150,6 +171,9 @@ def main(papers, notes):
             lost += [] if there else [f"{k} note {name}"]
         if remark:
             print(f"   REMARK {remark}")
+    for words in ("Orientational disorder lasts longer", "Little dependence on size, shape"):
+        print("\nWHOLE ROW " + next(x for x in record[record.index("### 3.11"):].splitlines() if words in x))
+    lemma(g, record, Path(review) / "m9-lemma" / "review.md")
     print("\nValues read off the figures here, from the pictures in the file:")
     out = figures(Path(papers) / LETTER)
     quoted = {"dip at 7.6 million steps": (0.088, out["7.6 million steps"][0]), "beside it": (0.12, out["7.6 million steps"][1]),
@@ -157,9 +181,9 @@ def main(papers, notes):
     g.line("D every passage stands on the page or in the note named", not lost, f"{len(ROWS)} statements; missing: {', '.join(lost) or 'none'}")
     g.line("D the four values the record gives as read off agree with a second reading to 0.002", all(abs(a - b) <= 0.002 for a, b in quoted.values()),
            "; ".join(f"{k}: record {a}, here {b:.4f}" for k, (a, b) in quoted.items()))
-    g.unjudged("D the record's words say what the passages say", "read by the gates thread from this log; remarks in rows 2, 4 and 5")
+    g.unjudged("D the record's words say what the passages say", "read by the gates thread from this log; rows 2, 4 and 5 have a remark")
     g.close()
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

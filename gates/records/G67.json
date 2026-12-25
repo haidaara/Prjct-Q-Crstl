@@ -1,21 +1,21 @@
 {
  "gate": "G67",
- "title": "Records and sources of M9, last commit of docs/m9: 7d7a73e",
- "commit": "884acc9a5dcb4e68faa5cc3ed13c1e296e2dd59e",
+ "title": "Records and sources of M9, last commit of docs/m9: d57bdb5",
+ "commit": "f2e569a4c23bcf47ec4a9b0375f8728bea4d18e4",
  "passed": false,
- "lines_passed": 6,
+ "lines_passed": 7,
  "lines_unjudged": 2,
  "status": "FAILED",
  "lines": [
   {
    "name": "A as first written: every number of the record stands in a log, digit for digit",
    "passed": false,
-   "detail": "695 of 702 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 288,000, 109.5, 83.4, 5.40, 3.11, 166203, 12,600"
+   "detail": "699 of 708 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 288,000, 109.5, 83.4, 5.40, 40,000, 3.11, 166203, 12,600, 40,000"
   },
   {
    "name": "A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph",
    "passed": false,
-   "detail": "701 of 702; found in no log: 12,600; beside: only a part of a longer number none"
+   "detail": "705 of 708; found in no log: 40,000, 12,600, 40,000; beside: only a part of a longer number none"
   },
   {
    "name": "A as first coded: numbers looked at after the exit test had been read stand under the word afterwards",
@@ -24,8 +24,8 @@
   },
   {
    "name": "A as amended: the word before the number or later in its sentence; no heading numbers, none that a log named there carries",
-   "passed": false,
-   "detail": "76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: 21.9 (research-note.md, Section 9 on), 38.6 (research-note.md, Section 9 on)"
+   "passed": true,
+   "detail": "76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: none"
   },
   {
    "name": "B no compiled file in git",
@@ -55,7 +55,7 @@
   {
    "name": "F bands set with pilot numbers are named",
    "passed": true,
-   "detail": "'\\b2\\.3\\b' 9 times; '\\b3\\.1\\b' 7 times; '\\b6\\.1\\b' 4 times; '\\b5\\.1\\b' 1 times; '\\b7\\.1\\b' 2 times; what the sentences say is read by the gates thread"
+   "detail": "'\\b2\\.3\\b' 9 times; '\\b3\\.1\\b' 8 times; '\\b6\\.1\\b' 4 times; '\\b5\\.1\\b' 1 times; '\\b7\\.1\\b' 2 times; what the sentences say is read by the gates thread"
   },
   {
    "name": "G nothing was weakened",
@@ -71,5 +71,5 @@
   }
  ],
  "findings": [],
- "seconds": 1.7
+ "seconds": 1.2
 }
