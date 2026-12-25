@@ -21,6 +21,7 @@ import math
 import os
 import sys
 import time
+from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -167,9 +168,15 @@ class Reader:
         self.wall = {}
         first = s.pieces()
         self.first = {(p.family, p.ends): p for p in first if p.ends is not None}
+        self.closed = self._closed(first)
         self.doors = {r for p in first if p.ends for r, f in zip(p.ends, p.free) if f}
         self.frozen_edges = s.energy - sum(sum(map(abs, p.sides)) for p in first)
         self.still = s.coord[self._still(s)].copy()
+
+    @staticmethod
+    def _closed(pieces):
+        """The ribbons without an end: what no flip can change of them, and how many are alike."""
+        return Counter((p.family, p.lean_sum, p.net, len(p.tiles)) for p in pieces if p.ends is None)
 
     @staticmethod
     def _still(s):
@@ -218,6 +225,8 @@ class Reader:
             beyond += q is None or abs(p.net - q.net) > sum(p.free)
             largest = max(largest, 0 if q is None else abs(p.net - q.net))
             below += abs(p.net) < p.least and sum(p.free) == 0 and "pin" not in (p.start, p.end)
+        changed += len(set(self.first) - {(p.family, p.ends) for p in tested})          # pieces that are gone
+        closed = self._closed(pieces)
         return {"recount": [int(s.verify()), int(s.energy)],
                 "tiles": [len(s.tiles()), int(s.n_tiles)],
                 "still": [moved, len(self.still)],
@@ -226,6 +235,7 @@ class Reader:
                               int(sum(b for _, b in used.values())), int(table.get(-1, 0))],
                 "count": [int(sum(sum(map(abs, p.sides)) for p in pieces) + self.frozen_edges), int(s.energy)],
                 "pieces": [int(changed), len(tested), len(self.first)],
+                "closed": [sum((self.closed - closed).values()), sum(closed.values()), sum(self.closed.values())],
                 "turnstile": [int(beyond), len(tested), int(largest)],
                 "floor": [int(below), len(tested)]}
 
@@ -235,9 +245,10 @@ class Reader:
 
 def judge(evidence):
     """{check: passed}. Two counts of one thing must agree (recount, tiles, doors_sum, count); of violations
-    (first number of the others) there must be none."""
-    pairs = ("recount", "tiles", "doors_sum", "count")
-    return {k: v[::2] == v[1::2] if k in pairs else v[0] == 0 for k, v in evidence.items()}
+    (first number of the others) there must be none, and pieces and closed ribbons must be as many as at the start."""
+    pairs, lasting = ("recount", "tiles", "doors_sum", "count"), ("pieces", "closed")
+    return {k: v[::2] == v[1::2] if k in pairs else v[0] == 0 and (k not in lasting or v[1] == v[2])
+            for k, v in evidence.items()}
 
 
 _K = 4 * math.pi / 5 * np.arange(5)

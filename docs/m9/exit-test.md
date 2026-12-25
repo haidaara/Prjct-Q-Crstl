@@ -24,7 +24,7 @@ Pilot runs have seeds that begin with `m9/pilot/`. What they showed is in the re
 4. **A first plan that failed.** Doors were to be read at the cold side. At beta 4 the net count through them wandered between -18 and
    +55 while the pieces lost at most 9 mismatches. They are now read at zero temperature.
 5. **Dry run** (`production.py --dry`, `exit_test.py --dry`): the whole chain on four hot starts, 152 runs. Log: `logs/exit_test_dry.log`. All
-   nine checks held in every run. It changed the lines of the analysis, before any production run: Section 1.1.
+   ten checks held in every run (the tenth, closed ribbons, was added on 25 December after a remark of the gate runner; the runs were repeated). It changed the lines of the analysis, before any production run: Section 1.1.
 6. **Run scripts**: `tests/m9/test_runs.py` (a reading leaves the run untouched; losses and doors add up; pore, pin and ghost of one start stand at one
    place; seeds). **Walk model**: `tests/m9/test_walk_model.py` against the exact solution of small cases.
 
@@ -44,6 +44,7 @@ failed before. The script prints the first form of each of these lines beside th
 | 6.1 | 60% or more, of the excess within 45 edge lengths of the centre | above 50% with three errors taken off, of the excess in the whole cell | limit yes, rule and base no | Dry run 69(7), 69(7), 75(2)% within 45; 61(10), 61(3), 68(2)% in the whole cell. The text said "the excess" while the script took only what lies within 45; found by the gate runner. |
 | 6.2 | when the arms have just met | then, and 1,000 sweeps later | no | Dry runs 1.56(0.81) and 1.24(0.35) at first, 1.38(0.31) later. |
 | 7.1 | straight front, uniform cooling, heat bath | the same | no | **Heat bath is expected to fail**: 1.26(0.06). It accepts moves without cost half the time, so its clock is slower and totals at equal time need not agree. The unpaired number is compared in 7.2. |
+| 1.1 | nine checks | ten: closed ribbons are followed one by one too, and a piece that is gone counts as changed | no, stricter | The gate runner saw by reading that a missing piece was never counted. In all 136 dry runs with pieces their number is that of the start. |
 | 2.6, 3.3 | not there | added | no | 3.3 asked for by the Independent review, because the floor is not always reached. |
 | 3.2, 7.1, 7.2 | against the normal case | against the normal case at the same places | no | The normal case has 80 runs now, the others 40; without this the pairing was lost. |
 
@@ -53,10 +54,10 @@ v = 0.03 in part b, 80 for pore, pin and ghost in part c.
 **Tests.** No committed test of M9 was removed, skipped or given a wider tolerance later (`git log -p -- tests/m9`). Two were made weaker *before* their first commit, because what they asserted is false. The random ragged
 holes first asked that every door is used; in 2 of 8 holes some never are, so the test asks that every used end is a door and that at least 70% of the doors are used, and the note says "necessary, not
 sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
-Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
-planted in their counting had passed all tests before the second was written), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the checks; five of six faults
+planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), `test_a_piece_that_is_gone_is_missed`, and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
 
-**Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
+**Evidence.** Each run stores the numbers behind its ten checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
 All values and errors with all digits, the verdicts and the first forms are in `logs/results.json` (`results_dry.json`).
 
@@ -88,7 +89,7 @@ All values and errors with all digits, the verdicts and the first forms are in `
 
 ### 2.2 Part 1: the machine
 
-* **1.1** Each of the nine checks holds in every run (nine lines, no tolerance). They contain the exact half of the door prediction: a mismatch
+* **1.1** Each of the ten checks holds in every run (ten lines, no tolerance). They contain the exact half of the door prediction: a mismatch
   of class M or Z never leaves alone.
 * **1.2** Every layout has all ten tile orientations.
 

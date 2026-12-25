@@ -79,7 +79,8 @@ MEANING = {                                  # sums over all runs of the numbers
     "doors_free": "{0} doors used that are none by the wall angles, {1} used, {2} doors in all",
     "doors_sum": "in {0} by door and {1} by energy, out {2} and {3}",
     "count": "ribbon by ribbon {0}, by the sampler {1}",
-    "pieces": "{0} of {1} pieces changed",
+    "pieces": "{0} pieces changed or gone, {1} at the end, {2} at the start",
+    "closed": "{0} closed ribbons changed or gone, {1} at the end, {2} at the start",
     "turnstile": "{0} of {1} pieces moved beyond their doors, largest move of a net side {top}",
     "floor": "{0} of {1} pieces are shut and below their floor"}
 
