@@ -1,0 +1,20 @@
+1. Doors that turned in no run from the same tiling (layouts, doors, never turned, runs looked at)
+   doors_r10_quench   40   1332    33   160   share 0.0248
+   doors_r10_v0.03  160   5195   110   280   share 0.0212
+   doors_r10_v0.3   40   1332    33   160   share 0.0248
+   doors_r6_quench   40    787    18   560   share 0.0229
+   doors_r6_v0.03  160   3161    71   720   share 0.0225
+   doors_r6_v0.3    40    787    18   560   share 0.0229
+   pore_fit         40    884    19    40   share 0.0215
+   pore_r3          40    407    23    40   share 0.0565
+2. Share alone through a door at the loss of the tilings: tilings; walk model with all doors, with the doors of 1 shut, with every door shut that did not turn in the run itself; the same minus tilings
+   r6, quench   0.032(0.002);  0.043, +0.011(0.001);  0.042, +0.010(0.001);  0.028, -0.004(0.001);  dead doors change it by -0.0006(0.0002)
+   r10, quench  0.039(0.002);  0.047, +0.008(0.001);  0.046, +0.007(0.001);  0.034, -0.005(0.001);  dead doors change it by -0.0007(0.0002)
+   both, quench 0.036(0.001);  0.045, +0.009(0.001);  0.045, +0.008(0.001);  0.032, -0.005(0.000);  dead doors change it by -0.0007(0.0001)
+   r6, v0.3     0.164(0.017);  0.206, +0.042(0.013);  0.201, +0.038(0.013);  0.197, +0.033(0.012);  dead doors change it by -0.0045(0.0019)
+   r10, v0.3    0.178(0.014);  0.227, +0.049(0.011);  0.221, +0.043(0.011);  0.217, +0.039(0.011);  dead doors change it by -0.0061(0.0021)
+   both, v0.3   0.172(0.012);  0.219, +0.047(0.008);  0.213, +0.041(0.008);  0.209, +0.037(0.007);  dead doors change it by -0.0055(0.0016)
+   r6, v0.03    0.354(0.021);  0.394, +0.040(0.022);  0.385, +0.031(0.022);  0.385, +0.031(0.022);  dead doors change it by -0.0093(0.0029)
+   r10, v0.03   0.327(0.020);  0.381, +0.054(0.019);  0.370, +0.043(0.020);  0.370, +0.043(0.020);  dead doors change it by -0.0113(0.0024)
+   both, v0.03  0.338(0.016);  0.386, +0.048(0.014);  0.376, +0.038(0.015);  0.376, +0.038(0.015);  dead doors change it by -0.0100(0.0020)
+   Every run had the stored class table at the end of its front and the stored walk model with all doors.

@@ -85,7 +85,7 @@ For a pore of radius 6 cut from a hot tiling about 35% of the ends at the wall a
 1. A pore with a rigid wall is not a sink. It can take away one net mismatch per door, and no more. The textbook picture is
    the sink: each mismatch walks at random along its grid line until it walks off the sample or meets another of the same
    family (Janot, *Quasicrystals: A Primer*, pp. 312-313; Socolar, Lubensky and Steinhardt 1986, Sec. II B). That holds for a
-   surface at which tiles come and go (Henley 1991, Sec. 8.3.4), not for a wall that cannot move.
+   surface at which tiles can appear and vanish (free boundaries; Henley 1991, Sec. 8.3.4, on Monte Carlo boundary conditions), not for a wall that cannot move.
 2. **What an obstacle forces is fixed when its wall is made.** The floor of a piece depends on D and on the wall, and the
    front changes neither. No speed, temperature or shape of the front can lower it.
 3. The front can only decide about the rest, the excess over the floor.
@@ -222,9 +222,9 @@ References thread for the question of Section 3.
 * **The scar.** A pore cut from a hot tiling forces 0.715(0.038) mismatches per edge length of its wall, whatever its size and shape; at beta 1, 2, 3 it is 0.30 to 0.33, 0.11 to 0.15 and 0.07 to 0.09 (perimeter above 18). The number predicted in Section 5 was about 20% too low.
   A wall that fits leaves nothing: at most 1.3 mismatches more than no pore, with three errors.
 * **The front has no part in it.** The unpaired mismatches that stay are the same for speeds of 0.03, 0.3 and 1, a bent and a straight front, and uniform cooling, within 1.5%, and the same as after long anneals without a front, 1.01(0.01).
-* **By which door.** On the ribbons that end at the pore 3.6(0.1)% of the losses go alone through a door after a quench, 17(1)% behind a front of speed 0.3 and 34(2)% at 0.03. The walk model, which has no fitted number, gives 4.5, 21.9 and 38.6%.
+* **By which door.** On the ribbons that end at the pore 3.6(0.1)% of the losses go alone through a door after a quench, 17(1)% behind a front of speed 0.3 and 34(2)% at 0.03. The walk model, which has no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6%. Why it lies above is open: the traps of Section 5 (P3), doors that are slower than other steps, and, for a small part, doors that never turn (record, Section 3.5).
 * **How fast.** Behind an open door the excess goes as fast as behind a shut one: 0.91(0.04), 0.97(0.06) and 0.94(0.08) of what is left there after 1,000, 3,000 and 10,000 sweeps. The trial runs' factor of 2.2 (Section 4) was chance.
 * **No wake.** Behind the pore, from 8 edge lengths on, there are as many mismatches as behind the same front without a pore; an addition of a third would have been seen, and more than half at first, a third after 1,000 sweeps, is excluded with three errors. What stays sits at the wall.
-* **Not explained:** the pairs. The cell keeps 25 mismatches above the floor after 30,000 sweeps, 16.5(1.9) of them more than without a pore on ribbons that do not touch it, and the best state found by any run is still 17.6(2.9) above the floor.
+* **Not explained:** the pairs. The cell keeps 25 mismatches above the floor after 30,000 sweeps, 16.5(1.9) of them more than without a pore on ribbons that do not touch it, and the best state found by any run is still 17.6(2.9) above the floor. That mixes pairs that the layout forces with pairs that no run removed (record, Section 3.10).
 
 Seen against the picture of a pore as a sink: in this model a pore neither draws mismatches out nor leaves a trail. It keeps what its wall had when it was made.

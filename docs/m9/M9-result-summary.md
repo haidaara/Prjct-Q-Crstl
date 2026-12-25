@@ -6,7 +6,7 @@ Written for the reviews (References, Independent review) in the four parts asked
 **Exit test: 63 of 63 lines pass on 1,440 production runs. One, 2.3, passes narrowly and holds only in the form set after the pilot** (0.715(0.038) against 0.60 +- 0.12; the first form, 0.55 +- 0.11, fails by the present rule). Log `docs/m9/logs/exit_test.log`.
 
 Where things are: protocol and record `docs/m9/exit-test.md`; note with the lemma `docs/m9/research-note.md`; design `design.md`; plain lesson `lesson.md`; logs `logs/`; figures `figures/`. All runs, their first and last tilings and their checksums: project
-folder `m9/store`. To rerun: `python scripts/m9/production.py` (about three hours on four cores, resumable), `exit_test.py`, `figures.py`, `after_the_fact.py`.
+folder `m9/store`. To rerun: `python scripts/m9/production.py` (about three hours on four cores, resumable), `exit_test.py`, `figures.py`, `dead_doors.py`, `beside_wang.py`, `after_the_fact.py`.
 
 ## Main numbers
 
@@ -28,8 +28,10 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 
 * A pore is not a sink. What an obstacle forces is fixed when its wall is made; neither the speed nor the shape of the front changes it.
 * Mismatches near a pore leave mostly in pairs, also where a door is open. An open door makes the repair neither faster nor slower within the limits (0.78 to 1.05 at 1,000 sweeps, with three errors).
-* No wake is found behind the pore, compared with the same front without a pore at the same place and time. The smallest that would have been seen is about a third of what is there anyway; with three errors an addition above a half at first, and above a third after 1,000 sweeps, is excluded.
-* Not explained: pairs that stay. The best state found for a layout is on average 17.6(2.9) above the floor; the floor is a lower bound, not the lowest energy.
+* No wake is found behind the pore, compared with the same front without a pore at the same place and time. The smallest that would have been seen is about a third of what is there anyway; with three errors an addition above a half at first, and above a third after 1,000 sweeps, is excluded. Looked at afterwards: at the same distance from the wall, 0 to 8, the scar is as strong ahead of the obstacle as behind it (record, Section 3.7).
+* Obstacles that fit have fewer mismatches ahead and more right behind for the first 3,000 sweeps, none after 10,000; looked at afterwards, a lead, since their early readings are not secured.
+* Beside Wang et al. (record, Section 3.11; looked at afterwards, decides nothing): the slow rise of order in the whole sample and the raised phason strain at the wall are found here too, the line of lower order where the arms meet is not: a drop of more than 0.8% would have been seen, theirs is about 27%. Grooves, orientational order and bond lengths a tile model cannot say.
+* Not explained: pairs that stay. The best state found for a layout is on average 17.6(2.9) above the floor. That mixes pairs that the layout forces, which the floor cannot see, with pairs that no run removed; how much is which is not known. 79% of these pairs are on ribbons that miss the pore (looked at afterwards).
 
 ## 2. Computation
 
@@ -41,7 +43,8 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 ## 3. Conclusions drawn from theory
 
 * **Lemma (note, Section 3, with proof):** a ribbon end at a rigid wall has a fixed kind of arrow. At a double arrow nothing ever passes; at a single one mismatches pass one at a time with alternating sides. So the net side of a piece moves by at most the number of its free ends. It held on all 123,668 pieces.
-* The walk model has no fitted number and gives the shares to within 0.05, always a little above, as predicted.
+  The Independent review listed every tiling round walls of 3 to 55 tiles with its own program and found no exception; larger walls rest on the proof and the counts of the runs. The References thread checked the proof (its note 28) and knows no earlier statement (its note 25); that covers its own reading notes only, and three likely sources are unread.
+* The walk model has no fitted number and gives the shares to within 0.05, always a little above, as predicted. It is read at the loss of the tilings, which is taken from them; it says by which door, not how many. Why it lies above is open: traps, or a door step slower than others, would both do it.
 
 ## 4. Method
 
@@ -53,4 +56,4 @@ One standard error over 40 hot starts in brackets. Cell of 9,349 tiles; densitie
 
 1. Is there a sharper lower bound that counts the pairs that stay (record, Section 3.10)?
 2. Is "no wake" fair with the box used (as wide as the pore, 8 to 24 behind its wall)?
-3. Is the walk model really free of a fitted number, and does its small, steady surplus mean what the note says (traps hinder long walks more)?
+3. Is the walk model really free of a fitted number, and where does its small, steady surplus come from? Doors that never turn explain a tenth to a fifth of it (looked at afterwards, record, Section 3.5).
