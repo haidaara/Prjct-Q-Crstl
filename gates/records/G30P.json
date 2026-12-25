@@ -1,0 +1,883 @@
+{
+ "gate": "G30P",
+ "title": "Two temperatures, one density of states: every neighbouring pair of M5's scan on 76 and 199 tiles",
+ "commit": "b53b6397356204e95db9d42e18a0024114b1025e",
+ "passed": false,
+ "lines_passed": 75,
+ "lines_unjudged": 4,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "A slope, 76 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "slope -0.25406 +- 0.00210, z -1.94, p 0.053; 11 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "chi2 5.5 on 9, p 0.79; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "chi2 14.5 on 14, p 0.412; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "slope -0.24914 +- 0.00218, z +0.40, p 0.692; 10 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "chi2 9.5 on 8, p 0.303; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "chi2 15.7 on 13, p 0.264; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "slope -0.25064 +- 0.00224, z -0.29, p 0.775; 10 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "chi2 7.0 on 8, p 0.541; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "chi2 10.5 on 12, p 0.569; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "slope -0.24859 +- 0.00236, z +0.60, p 0.549; 10 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "chi2 8.9 on 8, p 0.355; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "chi2 10.6 on 12, p 0.566; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "slope -0.25358 +- 0.00257, z -1.39, p 0.164; 9 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "chi2 16.4 on 7, p 0.0215; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "chi2 19.2 on 10, p 0.0381; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "slope -0.24971 +- 0.00286, z +0.10, p 0.919; 7 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "chi2 5.1 on 5, p 0.401; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "chi2 5.2 on 8, p 0.74; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "slope -0.25018 +- 0.00323, z -0.06, p 0.955; 6 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "chi2 1.3 on 4, p 0.865; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "chi2 3.6 on 7, p 0.821; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "slope -0.25525 +- 0.00378, z -1.39, p 0.165; 5 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "chi2 4.0 on 3, p 0.266; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "chi2 6.7 on 6, p 0.353; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "slope -0.24767 +- 0.00458, z +0.51, p 0.61; 4 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "chi2 3.6 on 2, p 0.162; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "chi2 5.7 on 5, p 0.334; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "slope -0.24947 +- 0.00550, z +0.10, p 0.924; 4 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "chi2 1.7 on 2, p 0.418; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "chi2 3.4 on 4, p 0.489; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "slope -0.49580 +- 0.00823, z +0.51, p 0.61; 3 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "chi2 0.0 on 1, p 0.879; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "chi2 0.3 on 3, p 0.959; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 3.0 and 3.5",
+   "passed": false,
+   "unjudged": "fewer than three levels above 100 counts",
+   "detail": "slope -0.49955 +- 0.01361, z +0.03, p 0.974; 2 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 3.0 and 3.5",
+   "passed": false,
+   "unjudged": "fewer than three levels above 100 counts",
+   "detail": "chi2 0.0 on 0, p nan; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 3.0 and 3.5",
+   "passed": true,
+   "detail": "chi2 0.1 on 2, p 0.97; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 76 tiles, beta 3.5 and 4.0",
+   "passed": false,
+   "unjudged": "fewer than three levels above 100 counts",
+   "detail": "slope -0.51132 +- 0.02154, z -0.53, p 0.599; 2 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 76 tiles, beta 3.5 and 4.0",
+   "passed": false,
+   "unjudged": "fewer than three levels above 100 counts",
+   "detail": "chi2 0.0 on 0, p nan; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 76 tiles, beta 3.5 and 4.0",
+   "passed": true,
+   "detail": "chi2 1.3 on 2, p 0.522; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "slope -0.25458 +- 0.00188, z -2.44, p 0.0149; 14 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "chi2 4.1 on 12, p 0.982; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 0.0 and 0.25",
+   "passed": true,
+   "detail": "chi2 16.9 on 20, p 0.662; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "slope -0.25052 +- 0.00189, z -0.27, p 0.785; 13 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "chi2 6.2 on 11, p 0.863; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 0.25 and 0.5",
+   "passed": true,
+   "detail": "chi2 10.0 on 20, p 0.969; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "slope -0.24937 +- 0.00188, z +0.33, p 0.738; 13 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "chi2 15.3 on 11, p 0.168; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 0.5 and 0.75",
+   "passed": true,
+   "detail": "chi2 20.5 on 19, p 0.363; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "slope -0.24994 +- 0.00193, z +0.03, p 0.973; 12 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "chi2 3.7 on 10, p 0.961; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 0.75 and 1.0",
+   "passed": true,
+   "detail": "chi2 17.2 on 17, p 0.439; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "slope -0.25174 +- 0.00196, z -0.89, p 0.374; 12 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "chi2 4.6 on 10, p 0.918; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 1.0 and 1.25",
+   "passed": true,
+   "detail": "chi2 16.1 on 16, p 0.444; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "slope -0.25062 +- 0.00205, z -0.31, p 0.76; 11 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "chi2 9.4 on 9, p 0.397; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 1.25 and 1.5",
+   "passed": true,
+   "detail": "chi2 14.4 on 15, p 0.499; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "slope -0.24968 +- 0.00218, z +0.15, p 0.884; 10 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "chi2 15.8 on 8, p 0.0454; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 1.5 and 1.75",
+   "passed": true,
+   "detail": "chi2 20.2 on 13, p 0.0901; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "slope -0.24880 +- 0.00236, z +0.51, p 0.61; 9 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "chi2 14.2 on 7, p 0.0479; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 1.75 and 2.0",
+   "passed": true,
+   "detail": "chi2 16.1 on 11, p 0.137; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "slope -0.24922 +- 0.00264, z +0.29, p 0.769; 8 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "chi2 2.4 on 6, p 0.884; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 2.0 and 2.25",
+   "passed": true,
+   "detail": "chi2 5.0 on 9, p 0.83; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "slope -0.24548 +- 0.00304, z +1.49, p 0.137; 7 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "chi2 5.9 on 5, p 0.316; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 2.25 and 2.5",
+   "passed": true,
+   "detail": "chi2 8.9 on 7, p 0.26; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "slope -0.50227 +- 0.00479, z -0.47, p 0.636; 4 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "chi2 0.2 on 2, p 0.907; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 2.5 and 3.0",
+   "passed": true,
+   "detail": "chi2 1.5 on 5, p 0.914; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 3.0 and 3.5",
+   "passed": true,
+   "detail": "slope -0.49659 +- 0.00688, z +0.50, p 0.62; 3 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 3.0 and 3.5",
+   "passed": true,
+   "detail": "chi2 0.0 on 1, p 0.897; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 3.0 and 3.5",
+   "passed": true,
+   "detail": "chi2 2.7 on 3, p 0.442; pilot windows 16 of 16"
+  },
+  {
+   "name": "A slope, 199 tiles, beta 3.5 and 4.0",
+   "passed": true,
+   "detail": "slope -0.51723 +- 0.01066, z -1.62, p 0.106; 3 levels; pilot windows 16 of 16"
+  },
+  {
+   "name": "A fit, 199 tiles, beta 3.5 and 4.0",
+   "passed": true,
+   "detail": "chi2 0.7 on 1, p 0.39; pilot windows 16 of 16"
+  },
+  {
+   "name": "B, 199 tiles, beta 3.5 and 4.0",
+   "passed": true,
+   "detail": "chi2 3.4 on 2, p 0.187; pilot windows 16 of 16"
+  },
+  {
+   "name": "not more than a fifth of the pairs unjudged",
+   "passed": true,
+   "detail": "0 of 26"
+  }
+ ],
+ "findings": [],
+ "seconds": 1104.2,
+ "rows": [
+  {
+   "tiles": 76,
+   "spacing": 17,
+   "b0": 0.0,
+   "b1": 0.25,
+   "slope": -0.2540643285770322,
+   "slope_error": 0.0021001190446858047,
+   "z": -1.9352848531690083,
+   "p_slope": 0.052955350018783764,
+   "levels": 11,
+   "chi2": 5.489303247817098,
+   "dof": 9,
+   "p_fit": 0.7897410176086339,
+   "chi2_B": 14.512957026876508,
+   "dof_B": 14,
+   "p_B": 0.41223564851766625,
+   "sees": 0.006909391657016297
+  },
+  {
+   "tiles": 76,
+   "spacing": 17,
+   "b0": 0.25,
+   "b1": 0.5,
+   "slope": -0.24913746801891973,
+   "slope_error": 0.0021777038987487655,
+   "z": 0.3960740399904017,
+   "p_slope": 0.6920504087014561,
+   "levels": 10,
+   "chi2": 9.486740673741885,
+   "dof": 8,
+   "p_fit": 0.30291135889530774,
+   "chi2_B": 15.729292983974702,
+   "dof_B": 13,
+   "p_B": 0.2640574602761419,
+   "sees": 0.007164645826883438
+  },
+  {
+   "tiles": 76,
+   "spacing": 16,
+   "b0": 0.5,
+   "b1": 0.75,
+   "slope": -0.2506406692024746,
+   "slope_error": 0.002242655638567199,
+   "z": -0.2856743547501968,
+   "p_slope": 0.7751275484315688,
+   "levels": 10,
+   "chi2": 6.961543867426801,
+   "dof": 8,
+   "p_fit": 0.5407874460738371,
+   "chi2_B": 10.538740512136073,
+   "dof_B": 12,
+   "p_B": 0.5688060673521694,
+   "sees": 0.007378337050886086
+  },
+  {
+   "tiles": 76,
+   "spacing": 15,
+   "b0": 0.75,
+   "b1": 1.0,
+   "slope": -0.24858987664079196,
+   "slope_error": 0.00235528299058365,
+   "z": 0.5987065523954734,
+   "p_slope": 0.5493685869671502,
+   "levels": 10,
+   "chi2": 8.854619798089338,
+   "dof": 8,
+   "p_fit": 0.3547082207668787,
+   "chi2_B": 10.568184686031175,
+   "dof_B": 12,
+   "p_B": 0.5662418369122293,
+   "sees": 0.007748881039020209
+  },
+  {
+   "tiles": 76,
+   "spacing": 14,
+   "b0": 1.0,
+   "b1": 1.25,
+   "slope": -0.25358351120097905,
+   "slope_error": 0.002572509374430892,
+   "z": -1.39300219334354,
+   "p_slope": 0.16361912742221388,
+   "levels": 9,
+   "chi2": 16.42023253596403,
+   "dof": 7,
+   "p_fit": 0.02154245293182437,
+   "chi2_B": 19.171829963621708,
+   "dof_B": 10,
+   "p_B": 0.03813368541749039,
+   "sees": 0.008463555841877635
+  },
+  {
+   "tiles": 76,
+   "spacing": 14,
+   "b0": 1.25,
+   "b1": 1.5,
+   "slope": -0.24971016377937458,
+   "slope_error": 0.0028574874423790016,
+   "z": 0.10143044421714735,
+   "p_slope": 0.9192087701005369,
+   "levels": 7,
+   "chi2": 5.1223168957525385,
+   "dof": 5,
+   "p_fit": 0.4011357246941526,
+   "chi2_B": 5.165652382293458,
+   "dof_B": 8,
+   "p_B": 0.7397331720221394,
+   "sees": 0.009401133685426916
+  },
+  {
+   "tiles": 76,
+   "spacing": 14,
+   "b0": 1.5,
+   "b1": 1.75,
+   "slope": -0.25018059014652877,
+   "slope_error": 0.0032314523812711497,
+   "z": -0.05588513312943551,
+   "p_slope": 0.9554333143641035,
+   "levels": 6,
+   "chi2": 1.2784018755671656,
+   "dof": 4,
+   "p_fit": 0.8650291720177965,
+   "chi2_B": 3.63443889994444,
+   "dof_B": 7,
+   "p_B": 0.8207875369914859,
+   "sees": 0.010631478334382083
+  },
+  {
+   "tiles": 76,
+   "spacing": 13,
+   "b0": 1.75,
+   "b1": 2.0,
+   "slope": -0.2552534653009823,
+   "slope_error": 0.0037794128413583964,
+   "z": -1.390021551361959,
+   "p_slope": 0.1645223331322863,
+   "levels": 5,
+   "chi2": 3.954147752074748,
+   "dof": 3,
+   "p_fit": 0.26645810116110413,
+   "chi2_B": 6.663727085914087,
+   "dof_B": 6,
+   "p_B": 0.35306753812791714,
+   "sees": 0.012434268248069124
+  },
+  {
+   "tiles": 76,
+   "spacing": 18,
+   "b0": 2.0,
+   "b1": 2.25,
+   "slope": -0.24766805616012882,
+   "slope_error": 0.004576546589269266,
+   "z": 0.5095422485895671,
+   "p_slope": 0.6103721924231562,
+   "levels": 4,
+   "chi2": 3.6415460072487527,
+   "dof": 2,
+   "p_fit": 0.16190055283669214,
+   "chi2_B": 5.727862213563701,
+   "dof_B": 5,
+   "p_B": 0.3336060095618846,
+   "sees": 0.015056838278695885
+  },
+  {
+   "tiles": 76,
+   "spacing": 18,
+   "b0": 2.25,
+   "b1": 2.5,
+   "slope": -0.24947412973672783,
+   "slope_error": 0.005500027146239612,
+   "z": 0.0956123032286677,
+   "p_slope": 0.9238284934073017,
+   "levels": 4,
+   "chi2": 1.7451141102768644,
+   "dof": 2,
+   "p_fit": 0.41788163553303403,
+   "chi2_B": 3.427347310690248,
+   "dof_B": 4,
+   "p_B": 0.4890109749683462,
+   "sees": 0.018095089311128323
+  },
+  {
+   "tiles": 76,
+   "spacing": 15,
+   "b0": 2.5,
+   "b1": 3.0,
+   "slope": -0.4958036143490055,
+   "slope_error": 0.008226910172311612,
+   "z": 0.5100804023748563,
+   "p_slope": 0.6099951343521037,
+   "levels": 3,
+   "chi2": 0.02309096063824601,
+   "dof": 1,
+   "p_fit": 0.8792207708359026,
+   "chi2_B": 0.3044468021206425,
+   "dof_B": 3,
+   "p_B": 0.9591899988653979,
+   "sees": 0.0270665344669052
+  },
+  {
+   "tiles": 76,
+   "spacing": 17,
+   "b0": 3.0,
+   "b1": 3.5,
+   "slope": -0.4995505310077844,
+   "slope_error": 0.013614178888230615,
+   "z": 0.033014770549559876,
+   "p_slope": 0.9736628088672592,
+   "levels": 2,
+   "chi2": 3.1339477862305354e-29,
+   "dof": 0,
+   "p_fit": NaN,
+   "chi2_B": 0.06045026299494118,
+   "dof_B": 2,
+   "p_B": 0.9702270802836047,
+   "sees": 0.044790648542278724
+  },
+  {
+   "tiles": 76,
+   "spacing": 17,
+   "b0": 3.5,
+   "b1": 4.0,
+   "slope": -0.5113247923765465,
+   "slope_error": 0.021535849500998995,
+   "z": -0.5258577041978846,
+   "p_slope": 0.5989870779840186,
+   "levels": 2,
+   "chi2": 7.550313657596327e-28,
+   "dof": 0,
+   "p_fit": NaN,
+   "chi2_B": 1.2998232335403233,
+   "dof_B": 2,
+   "p_B": 0.522091918891955,
+   "sees": 0.07085294485828669
+  },
+  {
+   "tiles": 199,
+   "spacing": 29,
+   "b0": 0.0,
+   "b1": 0.25,
+   "slope": -0.25457652397522995,
+   "slope_error": 0.0018787045246159873,
+   "z": -2.4359998686676962,
+   "p_slope": 0.01485068991883879,
+   "levels": 14,
+   "chi2": 4.0768091468684915,
+   "dof": 12,
+   "p_fit": 0.9820101342641596,
+   "chi2_B": 16.85770613745691,
+   "dof_B": 20,
+   "p_B": 0.6621931316308284,
+   "sees": 0.006180937885986598
+  },
+  {
+   "tiles": 199,
+   "spacing": 29,
+   "b0": 0.25,
+   "b1": 0.5,
+   "slope": -0.25051542852048314,
+   "slope_error": 0.0018886414997555938,
+   "z": -0.2729096657834967,
+   "p_slope": 0.784922656248556,
+   "levels": 13,
+   "chi2": 6.150703649637477,
+   "dof": 11,
+   "p_fit": 0.8631218635266875,
+   "chi2_B": 9.980775099311138,
+   "dof_B": 20,
+   "p_B": 0.9685192048975881,
+   "sees": 0.006213630534195904
+  },
+  {
+   "tiles": 199,
+   "spacing": 21,
+   "b0": 0.5,
+   "b1": 0.75,
+   "slope": -0.2493716313220034,
+   "slope_error": 0.0018774940162814113,
+   "z": 0.33468478330554075,
+   "p_slope": 0.7378628812873225,
+   "levels": 13,
+   "chi2": 15.337937700334528,
+   "dof": 11,
+   "p_fit": 0.16754275484390108,
+   "chi2_B": 20.536934222212302,
+   "dof_B": 19,
+   "p_B": 0.36294192758224986,
+   "sees": 0.006176955313565843
+  },
+  {
+   "tiles": 199,
+   "spacing": 25,
+   "b0": 0.75,
+   "b1": 1.0,
+   "slope": -0.2499357786243685,
+   "slope_error": 0.0019290367605695185,
+   "z": 0.033291939761967496,
+   "p_slope": 0.9734417813366889,
+   "levels": 12,
+   "chi2": 3.6697985654053853,
+   "dof": 10,
+   "p_fit": 0.9610161186740918,
+   "chi2_B": 17.222324202439474,
+   "dof_B": 17,
+   "p_B": 0.4394046926424676,
+   "sees": 0.006346530942273716
+  },
+  {
+   "tiles": 199,
+   "spacing": 25,
+   "b0": 1.0,
+   "b1": 1.25,
+   "slope": -0.2517395536181594,
+   "slope_error": 0.0019577311200500375,
+   "z": -0.888555941285214,
+   "p_slope": 0.3742417785548089,
+   "levels": 12,
+   "chi2": 4.573526914410039,
+   "dof": 10,
+   "p_fit": 0.9177890832683595,
+   "chi2_B": 16.132695895623648,
+   "dof_B": 16,
+   "p_B": 0.4437385632552895,
+   "sees": 0.006440935384964624
+  },
+  {
+   "tiles": 199,
+   "spacing": 23,
+   "b0": 1.25,
+   "b1": 1.5,
+   "slope": -0.25062407995045405,
+   "slope_error": 0.002045924593383697,
+   "z": -0.3050356559925311,
+   "p_slope": 0.760338996050299,
+   "levels": 11,
+   "chi2": 9.448428501898286,
+   "dof": 9,
+   "p_fit": 0.3969507756860101,
+   "chi2_B": 14.356720499522007,
+   "dof_B": 15,
+   "p_B": 0.49866473610685735,
+   "sees": 0.006731091912232363
+  },
+  {
+   "tiles": 199,
+   "spacing": 24,
+   "b0": 1.5,
+   "b1": 1.75,
+   "slope": -0.24968401661842637,
+   "slope_error": 0.002175151943030492,
+   "z": 0.14526956729900323,
+   "p_slope": 0.8844980415892654,
+   "levels": 10,
+   "chi2": 15.794315643125525,
+   "dof": 8,
+   "p_fit": 0.04542050424268591,
+   "chi2_B": 20.208182395121128,
+   "dof_B": 13,
+   "p_B": 0.09013946611819552,
+   "sees": 0.007156249892570319
+  },
+  {
+   "tiles": 199,
+   "spacing": 27,
+   "b0": 1.75,
+   "b1": 2.0,
+   "slope": -0.24879795924154907,
+   "slope_error": 0.002356798396257745,
+   "z": 0.5100312187752654,
+   "p_slope": 0.6100295906022848,
+   "levels": 9,
+   "chi2": 14.190837639164531,
+   "dof": 7,
+   "p_fit": 0.047889376342586575,
+   "chi2_B": 16.100403809140545,
+   "dof_B": 11,
+   "p_B": 0.13744416795520384,
+   "sees": 0.007753866723687982
+  },
+  {
+   "tiles": 199,
+   "spacing": 30,
+   "b0": 2.0,
+   "b1": 2.25,
+   "slope": -0.24922456684516203,
+   "slope_error": 0.0026385152253986842,
+   "z": 0.2938899678779752,
+   "p_slope": 0.7688419842490499,
+   "levels": 8,
+   "chi2": 2.3592623176464107,
+   "dof": 6,
+   "p_fit": 0.8838740031059211,
+   "chi2_B": 5.044463049873823,
+   "dof_B": 9,
+   "p_B": 0.8304151986077013,
+   "sees": 0.008680715091561672
+  },
+  {
+   "tiles": 199,
+   "spacing": 30,
+   "b0": 2.25,
+   "b1": 2.5,
+   "slope": -0.24548228285001383,
+   "slope_error": 0.003036225687796194,
+   "z": 1.487938517925291,
+   "p_slope": 0.13676710849148319,
+   "levels": 7,
+   "chi2": 5.8990495631878455,
+   "dof": 5,
+   "p_fit": 0.3161661230992686,
+   "chi2_B": 8.895278628786516,
+   "dof_B": 7,
+   "p_B": 0.26026234857901875,
+   "sees": 0.009989182512849479
+  },
+  {
+   "tiles": 199,
+   "spacing": 53,
+   "b0": 2.5,
+   "b1": 3.0,
+   "slope": -0.5022669766883733,
+   "slope_error": 0.004785897082554652,
+   "z": -0.4736785286580369,
+   "p_slope": 0.6357291668790425,
+   "levels": 4,
+   "chi2": 0.19553147280872954,
+   "dof": 2,
+   "p_fit": 0.9068613234662244,
+   "chi2_B": 1.495708307377355,
+   "dof_B": 5,
+   "p_B": 0.9135645427565835,
+   "sees": 0.015745601401604806
+  },
+  {
+   "tiles": 199,
+   "spacing": 53,
+   "b0": 3.0,
+   "b1": 3.5,
+   "slope": -0.49659116863166153,
+   "slope_error": 0.006877164653232226,
+   "z": 0.4956739499811658,
+   "p_slope": 0.6201244691389767,
+   "levels": 3,
+   "chi2": 0.016660542886880614,
+   "dof": 1,
+   "p_fit": 0.8972977296362161,
+   "chi2_B": 2.68983962147648,
+   "dof_B": 3,
+   "p_B": 0.44195670661369624,
+   "sees": 0.022625871709134025
+  },
+  {
+   "tiles": 199,
+   "spacing": 47,
+   "b0": 3.5,
+   "b1": 4.0,
+   "slope": -0.5172302384613136,
+   "slope_error": 0.010662668647115348,
+   "z": -1.6159405334212442,
+   "p_slope": 0.10610717089931093,
+   "levels": 3,
+   "chi2": 0.7380064483886841,
+   "dof": 1,
+   "p_fit": 0.3903002330722436,
+   "chi2_B": 3.3578823262486925,
+   "dof_B": 2,
+   "p_B": 0.18657142019003004,
+   "sees": 0.03508017984900949
+  }
+ ],
+ "repeats": []
+}

@@ -1,0 +1,110 @@
+{
+ "x1": [
+  "scripts/m9/common.py",
+  "int(sum(b for _, b in used.values())), int(table.get(-1, 0))]",
+  "int(table.get(-1, 0)), int(table.get(-1, 0))]",
+  "doors_sum: what went out alone is not compared with the doors"
+ ],
+ "x2": [
+  "scripts/m9/common.py",
+  "return {k: v[::2] == v[1::2] if k in pairs",
+  "return {k: v[0] == v[1] if k in pairs",
+  "judge: of two pairs of counts only the first is compared"
+ ],
+ "x3": [
+  "scripts/m9/common.py",
+  "\"pin\" not in (p.start, p.end)",
+  "not {\"pin\", \"wall\"} & {p.start, p.end}",
+  "floor: pieces between two walls of a pore are left out"
+ ],
+ "x4": [
+  "scripts/m9/common.py",
+  "q = self.first.get((p.family, p.ends))",
+  "q = self.first.get((p.family, p.ends), p)",
+  "pieces, turnstile: a piece that was not there at first is compared with itself"
+ ],
+ "x5": [
+  "scripts/m9/common.py",
+  "tested = [p for p in pieces if p.ends is not None]",
+  "tested = [p for p in pieces if p.ends is not None and sum(p.free)]",
+  "pieces, turnstile, floor: only pieces with a door are tested"
+ ],
+ "x6": [
+  "scripts/m9/common.py",
+  "!= (s.nb >= 0).sum(axis=1)",
+  "> (s.nb >= 0).sum(axis=1)",
+  "still: no vertex counts as lying on the rim of a pore"
+ ],
+ "x7": [
+  "scripts/m9/common.py",
+  "evidence = {\"recount\": [int(s.verify()), int(s.energy)]}",
+  "evidence = {\"recount\": [int(s.energy), int(s.energy)]}",
+  "walls alone: the energy is compared with itself"
+ ],
+ "x8": [
+  "scripts/m9/common.py",
+  "    out[\"evidence\"] = reader.evidence(s)\n",
+  "    out[\"evidence\"] = Reader(s, shape, names).evidence(s)\n",
+  "a run: the end is compared with a layout read at the end"
+ ],
+ "x9": [
+  "scripts/m9/common.py",
+  "    evidence = reader.evidence(s)\n",
+  "    evidence = Reader(s, shape, names).evidence(s)\n",
+  "a long anneal: the end is compared with a layout read at the end"
+ ],
+ "x10": [
+  "scripts/m9/common.py",
+  "    out[\"checks\"] = judge(out[\"evidence\"])\n",
+  "    out[\"checks\"] = {k: True for k in judge(out[\"evidence\"])}\n",
+  "a run: the checks are written as passed whatever the numbers say"
+ ],
+ "x11": [
+  "scripts/m9/common.py",
+  "\"evidence\": evidence, \"checks\": judge(evidence), \"seconds\": round(time.time() - t0, 2)}\n\n\n# ---- part d",
+  "\"evidence\": evidence, \"checks\": {k: True for k in judge(evidence)}, \"seconds\": round(time.time() - t0, 2)}\n\n\n# ---- part d",
+  "walls alone: the check is written as passed whatever the numbers say"
+ ],
+ "x12": [
+  "scripts/m9/common.py",
+  "used, here = s.doors(), s.coord",
+  "used, here = {e: x for e, x in s.doors().items() if e in self.doors}, s.coord",
+  "doors_free: a passage at an end that is no door is dropped before it is counted"
+ ],
+ "x13": [
+  "scripts/m9/common.py",
+  "(q.lean_sum, q.least, q.free, len(q.tiles)) != (p.lean_sum, p.least, p.free, len(p.tiles))",
+  "(q.lean_sum, q.least, len(q.tiles)) != (p.lean_sum, p.least, len(p.tiles))",
+  "pieces, at the place of v1: a piece whose doors have changed is not counted"
+ ],
+ "x14": [
+  "scripts/m9/common.py",
+  "(q.lean_sum, q.least, q.free, len(q.tiles)) != (p.lean_sum, p.least, p.free, len(p.tiles))",
+  "(q.lean_sum, q.least, q.free) != (p.lean_sum, p.least, p.free)",
+  "pieces, at the place of v1: a piece with another number of tiles is not counted"
+ ],
+ "x15": [
+  "scripts/m9/common.py",
+  "        changed += len(set(self.first) - {(p.family, p.ends) for p in tested})          # pieces that are gone\n",
+  "",
+  "pieces: a piece that is gone is not counted"
+ ],
+ "x16": [
+  "scripts/m9/common.py",
+  "\"closed\": [sum((self.closed - closed).values()),",
+  "\"closed\": [0,",
+  "closed: how many changed or went is always written as none"
+ ],
+ "x17": [
+  "scripts/m9/common.py",
+  "lasting = (\"recount\", \"tiles\", \"doors_sum\", \"count\"), (\"pieces\", \"closed\")",
+  "lasting = (\"recount\", \"tiles\", \"doors_sum\", \"count\"), (\"pieces\",)",
+  "judge: the number of closed ribbons at the end is not compared with that at the start"
+ ],
+ "x18": [
+  "scripts/m9/common.py",
+  "Counter((p.family, p.lean_sum, p.net, len(p.tiles)) for p in pieces if p.ends is None)",
+  "Counter((p.family, p.lean_sum, len(p.tiles)) for p in pieces if p.ends is None)",
+  "closed: a closed ribbon whose net side has changed counts as the same"
+ ]
+}

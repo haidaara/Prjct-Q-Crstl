@@ -1,0 +1,92 @@
+{
+ "y1": [
+  "scripts/m9/common.py",
+  "np.flatnonzero(np.abs(s) <= STRIP)",
+  "np.flatnonzero(np.abs(s) <= STRIP / 2)",
+  "strip: pinned over half its width only"
+ ],
+ "y2": [
+  "scripts/m9/common.py",
+  "                state = pin_strip(base.copy())\n            return state, shape",
+  "                state = base.copy()\n            return state, shape",
+  "ghost: its cell has no pinned strip"
+ ],
+ "y3": [
+  "scripts/m9/common.py",
+  "names = {(p.family, p.ends): class_of(p) for p in",
+  "names = {(p.family, p.ends): \"F\" for p in",
+  "pin: every piece is counted in the class of pieces with a door"
+ ],
+ "y4": [
+  "scripts/m9/common.py",
+  "if spec[\"path\"] == \"bent\" else",
+  "if spec[\"path\"] == \"bent\" and kind != \"pin\" else",
+  "pin: the front is not bent round it"
+ ],
+ "y5": [
+  "scripts/m9/common.py",
+  "        s = ArrivalSampler(state, 0.0, seed=seed, rule=rule)\n        if kind == \"pin\":",
+  "        s = ArrivalSampler(state, 0.0, seed=seed)\n        if kind == \"pin\":",
+  "a run behind a cut wall: the heat bath is asked for and Metropolis runs"
+ ],
+ "y6": [
+  "scripts/m9/common.py",
+  "uniform_ramp(spec[\"wall_beta\"], WALL_TIME / 2)",
+  "uniform_ramp(spec[\"wall_beta\"], WALL_TIME)",
+  "walls alone: the ramp takes the whole time, nothing is left at the final temperature"
+ ],
+ "y7": [
+  "scripts/m9/common.py",
+  "\"door\": out_through_doors(s.moves_by_delta) - start}",
+  "\"door\": out_through_doors(s.moves_by_delta)}",
+  "cold: the losses through doors before zero temperature are counted too"
+ ],
+ "y8": [
+  "scripts/m9/common.py",
+  "            model += walk_model.walk(",
+  "            model = walk_model.walk(",
+  "cold: the walk model of a run holds only its last piece"
+ ],
+ "y9": [
+  "scripts/m9/common.py",
+  "        out[\"hold\"].append(now)\n        s.restore(snap)\n",
+  "        out[\"hold\"].append(now)\n",
+  "hold: the run goes on from the settled copy"
+ ],
+ "y10": [
+  "scripts/m9/common.py",
+  "freeze=0.0 if spec.get(\"freeze\") else None",
+  "freeze=None",
+  "front: a run that should freeze behind the front does not"
+ ],
+ "y11": [
+  "scripts/m9/common.py",
+  "steps = np.linspace(1.0, 5.0, 81)",
+  "steps = np.linspace(1.0, 4.0, 81)",
+  "long anneal: it ends at beta 4 instead of 5"
+ ],
+ "y12": [
+  "scripts/m9/common.py",
+  "return [done[s[\"seed\"]] for s in specs]",
+  "return [done[s[\"seed\"]] for s in specs if s[\"seed\"] in done]",
+  "results: runs that are missing in the store are left out without a word"
+ ],
+ "y13": [
+  "scripts/m9/common.py",
+  "if spec[\"wall\"] == \"fit\" and place != k:",
+  "if spec[\"wall\"] == \"fit\" and place < 0:",
+  "fitting wall: a run may ask for another place than the one its hot start had"
+ ],
+ "y14": [
+  "scripts/m9/common.py",
+  "return math.pi * (a + b) * (1 + 3 * h / (10 + math.sqrt(4 - 3 * h)))",
+  "return math.pi * (a + b)",
+  "ellipse: its length is that of the circle with the mean radius"
+ ],
+ "y15": [
+  "scripts/m9/common.py",
+  "s.run_plain(HOT * s.n)",
+  "s.run_plain(HOT // 10 * s.n)",
+  "hot starts: ten times too short"
+ ]
+}
