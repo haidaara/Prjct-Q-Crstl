@@ -20,10 +20,11 @@ A copy is taken from the commit of the count, not from the HEAD of this tree. Up
 count ran: from fault a5 or a6 on its copies hold the skip marks and one more test, test_every_violation_is_counted; src, scripts and all other tests are
 those of a033aec. ``again-close`` therefore takes a fault as caught only if another test than that one fails, and says so in the record.
 
-Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last [WORKERS]
+Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last [WORKERS]  |  one FAULT COMMIT
 """
 import ast
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -235,7 +236,19 @@ def group_v(head, gate_id, workers):
     g.close()
 
 
+def one_by_name(name, commit):
+    """One copy with every test named as it runs, for a fault whose run ends in a crash and prints no summary (b1)."""
+    tree = copy(Path(tempfile.mkdtemp(prefix="g59one_")), name, commit)
+    r = subprocess.run([sys.executable, "-m", "pytest", "tests/m9", "-v", "-p", "no:cacheprovider", "--tb=line"], cwd=tree, capture_output=True, text=True,
+                       env=os.environ | {"OMP_NUM_THREADS": "1"})
+    print(f"fault {name} ({(FAULTS | AGAIN)[name][3]}) in a copy of {commit}, tests/m9, exit code {r.returncode}")
+    print((r.stdout + r.stderr[:1500]).replace(str(tree), "TREE"))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["one"]:
+        one_by_name(*sys.argv[2:4])
+        sys.exit()
     if "again-close" in sys.argv:
         again_close()
         sys.exit()
