@@ -9,7 +9,7 @@ Lines (Welch, p > 0.001, against M8's store): 3 for the hot starts, 4 for each f
 quench: 21. Drift: M8's own rows (5 edge lengths, relative to the strip, the ideal tiling's taken out), mean square over
 both sides; rows 6 to 8 are 34 to 49 from the seed line, 9 to 11 the outermost three. For the front it is read when the fronts
 meet, for the uniform cooling after settling.
-Beside each line (gates thread, 16:33 UTC, 25 December 2026, after the 21 lines had passed; no line changes): the relative difference that three errors do not exclude.
+Beside each line (gates thread, 16:33 UTC, 25 December 2026, after the 21 lines had passed; no line changes): three errors, and the size of the difference plus three errors (what they do not exclude), over production.
 And one reported number J, because 18 of the 21 differences are positive: the mean over the 21 lines of (long - production) / error of the difference. The lines share their
 hot starts, so its error comes from leaving out start k in every line at once, once for the long set and once for the production set, the two variances
 added; the errors of the lines are taken anew each time, so J is always the whole number of a set of runs. p from Student's t with 78 degrees of freedom, two-sided. Written
@@ -95,7 +95,7 @@ def close():
         p = T.welch(mine, theirs)
         (a, da), (b, db) = T.mean_error(mine), T.mean_error(theirs)
         gate.line(name, p > P_LINE, f"p {p:.4f}; long starts {a:.4g}({da:.2g}), production {b:.4g}({db:.2g}), difference {(a - b) / np.hypot(da, db):+.2f} errors; "
-                                        f"three errors are {3 * np.hypot(da, db) / b:.0%} of production")
+                                        f"three errors are {3 * np.hypot(da, db) / b:.0%} of production, not excluded by them: {(abs(a - b) + 3 * np.hypot(da, db)) / b:.0%}")
 
     mine = np.array([hot_quantities(C, H.path("g53", k)) for k in range(T.RUNS)])
     theirs = np.array([hot_quantities(C, hot_file("w55", k)) for k in range(T.RUNS)])
