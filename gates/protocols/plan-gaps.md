@@ -83,3 +83,96 @@ The lab's engine against the Python core on 50,000 random events (the mix of G45
 compared after every event: energy, the set of mismatched edges, and the hash of the
 tiling. Pass: equal at all 50,000. If one comparison costs more than 0.1 s the runner
 compares the hash at every event and the full state at every 100th, and says so.
+
+## Amendments and outcomes
+
+### 25 December, 14:53 UTC: G37P, choices of the runner accepted before its run
+
+All 768 chains of M5 are still on the runner's machine, so G37P, G30P and part of G29P
+need no new chains. For G37P (`gates/g37p_halves.py`, committed before its run and tried
+on made-up series only):
+- One line per cell, quantity and split, each giving its smallest p; every single
+  difference goes to `gates/records/logs/plan/G37P.csv`. A single point below p 0.001
+  fails its line unless its repeat with 32 new chains gives p above 0.01.
+- Energy, specific heat, width at the 72 points of the scan (14 temperatures with beta 0).
+- Listed and not judged: the points flagged in `requote/m5.json` (76 tiles at beta 4 for
+  energy and specific heat; specific heat at beta 3.5 on 1,364 and 3,571 tiles), and the
+  specific heat at beta 0, which is 0 by its factor.
+- The sum per cell turns each Student p into a normal score and judges as written. Chains
+  of one seed number share their random numbers across temperatures (G37 E), so the points
+  of a cell are not independent; the p from flipping whole seeds is printed beside the sum
+  and does not judge. With eight seeds it cannot go below 1/128, so it could never fail
+  the line of 0.001; it is there to show whether the sum is misled by the shared numbers.
+
+### 25 December, 15:05 UTC: G37P passes, 40 of 40; six lines to add
+
+Opened on befst5 a6c048d: `gates/records/G37P.json`, `logs/plan/G37P.log`,
+`logs/plan/G37P.csv`, and the program `gates/g37p_halves.py` read whole (committed
+14:52:51 UTC, my acceptance 14:53:12, the record 14:53:59; the run takes 25 seconds on the
+stored chains).
+
+- **G37P PASSES 40 of 40**: 30 lines of single differences (five cells, three quantities,
+  halves and quarters) and 10 sums. Smallest single p 0.0041 (1,364 tiles, width at
+  beta 1, quarters: 0.00301(0.00072)); with 414 judged differences one expects the
+  smallest near 0.002. Lowest sum: 76 tiles, halves, 61.9 on 39, p 0.011 (0.06 by flipping
+  whole seeds); the three quantities of one piece of chain are correlated, which the sum
+  ignores. No repeat was needed.
+- Recounted by me from the table: all 422 rows give the same p from their t with 7 degrees
+  of freedom, and difference over error gives t; the ten sums come out the same (61.9,
+  52.7, 37.1, 32.5, 32.4, 26.3, 39.6, 35.8, 28.9, 38.3). 8 rows are listed and not judged
+  (76 tiles at beta 4, specific heat at 3.5 on 1,364 and 3,571 tiles), as fixed.
+- Found in the table and in no line of the record: 18 judged rows for the three cells of
+  Tang and Jaric's Fig. 17 (304, 684, 796 tiles at beta 1). They are headline numbers of
+  M5 too. All 18 have p above 0.11 (sums 0.7, 1.5, 0.9, 2.1, 4.5, 1.4 on 3). The runner
+  adds a line per cell and split (six lines) so that the record judges what its table
+  holds. These lines are added with their values in view; they can only add a failure,
+  not remove one.
+
+### 25 December, 15:05 UTC: choices for G29P, G30P, G36P, G45P, before their runs
+
+Programs on befst5 a6c048d, none has run on its own seeds. Accepted, with three conditions:
+- G29P: the twelve inner temperatures 0.25 to 3.5 on 76, 199, 521 tiles, five
+  temperatures 0.05 apart at each, 16 new chains each; G29's own stored chains for 521
+  tiles at beta 1, 1.5, 2, 2.5, 3. Flagged points unjudged and counted. Accepted.
+- G30P: 13 pairs on two cells, G30's three lines per pair. New chains with own seeds in
+  place of M5's stored ones, because chains of one seed number share their random numbers
+  at neighbouring temperatures and the test needs independent histograms: accepted, this
+  is the stricter reading of "where a stored chain holds the data". Condition: a slope or
+  fit line without three levels at 100 counts is recorded as unjudged and counted, never
+  as passed; the reweighting line judges the pair.
+- G36P: M6's quench of 8 N sweeps, the whole plateau or 2,000,000 states, each plateau
+  listed again from three other states of it with the same size. Accepted. Condition: the
+  energy at which a quench counts as finished is taken per cell from the exact lowest
+  energy of M5's or M6's record, and the record names the source.
+- G45P: an event is one Monte Carlo trial, kept or refused; 50,000 on the 199-tile cell
+  and 50,000 on the patch of 4,406 tiles, the engine against a copy that only the core
+  flips, energy and mismatched edges counted anew; second part, the page's own model
+  against the engine at every event. Accepted. Condition: at G45's temperature, the number
+  of kept flips is printed and is at least 10,000 on each layout, else the run goes on
+  until it is.
+
+### 25 December, 15:28 UTC: G37P with the six lines; choices for G26P, G35P, G32P
+
+- G37P: record of 46 lines on befst5 b0f27b6, passes 46 of 46; the six new lines hold
+  the 18 rows I had found (smallest p 0.119). First record kept:
+  `logs/plan/G37P_first.json`, `.log` (40 of 40).
+- G26P, accepted before its run. A: 76 vertices, each lag pooled over the 20 seeds, the
+  table from disjoint pairs of attempts with 7 degrees of freedom; two planted faults of
+  the streams must be refused (a line of power, added by the runner). B: every run from
+  the scripts' own job lists, checked against the stores that still exist (M4 and M5
+  whole; M6 and M7 dry runs only), every place that makes a sampler accounted for; two
+  lines, no seed twice inside a condition, and none across conditions except M5's plain
+  numbers. The runner expects the second to fail (M4's plateau calibration uses seeds 0
+  to 199 for each of 15 series, its timing runs seed 1, M5's error tools the same numbers
+  for both patch fixtures). It runs as written. For each shared seed the record says
+  whether any number of a record combines the two runs as if independent: that decides
+  the class (S1 if an error or a test assumes it, S3 if not).
+- G35P, accepted: G35's rules, 16 chains; the Python sampler two hours a temperature as
+  four chains (the error tool refuses one chain), Metropolis at beta 1 and rejection-free
+  at beta 3, started from equilibrium; 36 pair lines.
+- G32P: the exact number of tilings one level up needs the listing up to energy 6, by
+  the runner's estimate 4e8 states on 521 tiles. Recorded as "not run: the count is out
+  of reach", with the size where the listing stops; the plan's range of cells is not
+  met, and the final report says so. Reported only, not a line: a sample on 521 tiles
+  against the count taken up to energy 4, with the known shortfall of that count on 76
+  and 199 tiles (0.3%) beside it.
