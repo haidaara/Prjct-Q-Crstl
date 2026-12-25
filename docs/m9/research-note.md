@@ -6,7 +6,7 @@ behind a pore leave, by which door, and what stays for ever?**
 
 As in M8 this is an ordering front with a fixed number of tiles (route 8a), not growth by
 attachment. Section 7 says why that is enough here and what it leaves out. Section 8 says how each
-source was read. Numbers called *pilot* come from seeds `m9/pilot/...` and are not results.
+source was read, Section 9 what the production runs showed. Numbers called *pilot* come from seeds `m9/pilot/...` and are not results.
 
 ## 1. What is known
 
@@ -213,3 +213,18 @@ said. Schmiedeberg et al. 2017 and *Physics* 18, 171: extracts by a reader. Frac
 M5 to M8, the notes 13, 21, 23 and 24 of the References thread, the referee report on the ribbon law and the review of the hole
 charge: read. Janot, Socolar et al. 1986, Socolar ch. 8, Henley ch. 15, Jeong and Steinhardt 1993 and Kleman 2013: read by the
 References thread for the question of Section 3.
+
+## 9. What the production runs showed
+
+1,440 runs, 40 hot starts, one standard error in brackets; the record with every limit is Section 3 of `exit-test.md`. Numbers hold for this cell only; ratios may be carried further.
+
+* **The turnstile.** In 1,280 runs none of 123,668 pieces moved its net side beyond the number of its doors, and no mismatch left alone from a ribbon that misses the pore or ends at a shut wall. This is the Lemma, checked and not measured.
+* **The scar.** A pore cut from a hot tiling forces 0.715(0.038) mismatches per edge length of its wall, whatever its size and shape; at beta 1, 2, 3 it is 0.30 to 0.33, 0.11 to 0.15 and 0.07 to 0.09 (perimeter above 18). The number predicted in Section 5 was about 20% too low.
+  A wall that fits leaves nothing: at most 1.3 mismatches more than no pore, with three errors.
+* **The front has no part in it.** The unpaired mismatches that stay are the same for speeds of 0.03, 0.3 and 1, a bent and a straight front, and uniform cooling, within 1.5%, and the same as after long anneals without a front, 1.01(0.01).
+* **By which door.** On the ribbons that end at the pore 3.6(0.1)% of the losses go alone through a door after a quench, 17(1)% behind a front of speed 0.3 and 34(2)% at 0.03. The walk model, which has no fitted number, gives 4.5, 21.9 and 38.6%.
+* **How fast.** Behind an open door the excess goes as fast as behind a shut one: 0.91(0.04), 0.97(0.06) and 0.94(0.08) of what is left there after 1,000, 3,000 and 10,000 sweeps. The trial runs' factor of 2.2 (Section 4) was chance.
+* **No wake.** Behind the pore, from 8 edge lengths on, there are as many mismatches as behind the same front without a pore; an addition of a third would have been seen, and more than half at first, a third after 1,000 sweeps, is excluded with three errors. What stays sits at the wall.
+* **Not explained:** the pairs. The cell keeps 25 mismatches above the floor after 30,000 sweeps, 16.5(1.9) of them more than without a pore on ribbons that do not touch it, and the best state found by any run is still 17.6(2.9) above the floor.
+
+Seen against the picture of a pore as a sink: in this model a pore neither draws mismatches out nor leaves a trail. It keeps what its wall had when it was made.
