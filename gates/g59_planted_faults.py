@@ -198,7 +198,9 @@ def again_close():
         names = re.findall(r"test_\w+\.py::\w+", r["detail"])
         name = r["name"].split()[0]
         alone = r["passed"] and name in FAULTS | AGAIN and set(names) == {ADDED}
-        g.line(r["name"], r["passed"] and not alone, r["detail"] + ("; caught only by the test added after a033aec" if alone else ""))
+        total = sum(int(n) for n, _ in re.findall(r"(\d+) (passed|failed|error)", r["detail"].split(" in ")[0]))
+        held = {71: f"{PRODUCTION}, or the same with the skip marks of 29fd8c4", 72: f"{LATEST} (marks and one test more)"}.get(total, f"? ({total} tests)")
+        g.line(r["name"], r["passed"] and not alone, r["detail"] + f"; the copy held the tests of {held}" + ("; caught only by the test added after a033aec" if alone else ""))
         if name in FAULTS | AGAIN and (alone or not r["passed"]):
             g.finding("S2", f"{r['name']}: survives tests/m9 of {PRODUCTION}" + (f"; caught by {ADDED} of {LATEST}" if alone else ""))
     g.close()
