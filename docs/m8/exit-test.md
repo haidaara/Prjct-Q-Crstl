@@ -284,7 +284,8 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the strip. Gate G52 B measures what that does.
 2. Criterion 3.1 (Section 5).
 3. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
-4. The linear wave theory (`wave_theory.py`) is compared with the drift in the research note.
+4. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
+   errors) and fails for v = 0.3 and slower, where the runs keep far more drift. Why is open (research note, Section 5).
 
 ## 4. Amendments and changes since the protocol
 

@@ -196,15 +196,23 @@ end, and the mean square drift of a row 40 edge lengths from the seed:
 (The left three columns are for beta_c = 6.) The density falls as the front slows. Far behind a slow and very cold front it stops falling:
 what is left does not heal. With the warmer cold side the slowest front follows the seed.
 
-*Relaxation of the longest waves in equilibrium.* D = 0.22, 0.41, 0.57, 0.58 square edge
-lengths per sweep at beta 0, 1, 2, 3 (errors about a tenth; to be measured again with
-`scripts/m8/wave_rates.py`).
+*Relaxation of the longest waves in equilibrium* (measured again after the pilot, `scripts/m8/wave_rates.py`, log `wave_rates.log`; the pilot's
+first values were up to a third too high):
 
-*A linear wave theory with these K and D and no fitted number* gives a drift at 40 of 0.91 at
-v = 1, beta_c = 4 (pilot 0.78), but 0.16 at v = 0.3 (0.72) and 0.003 at v = 0.01 (0.21). It
-assumes that the cold tiling still flows as in equilibrium. The gap is the memory that the
-traps hold. It narrows only for the slowest front with the warmer cold side (0.002 against
-0.02).
+| beta | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 |
+|---|---|---|---|---|---|---|---|
+| K | 0.760(0.011) | 1.338(0.021) | 2.586(0.035) | 5.219(0.061) | 10.982(0.220) | 25.070(0.341) | 55.672(0.954) |
+| D, square edge lengths per sweep | 0.153(0.005) | 0.262(0.006) | 0.362(0.007) | 0.438(0.007) | 0.496(0.024) | 0.536(0.003) | 0.489(0.011) |
+
+K agrees with the gates' values at beta 0, 1 and 2 (Section 2). D rises by a factor of three and then stays near 0.5. The errors of D are
+from four groups of chains; the single waves scatter more than that, by up to a quarter at beta 3.
+
+*A linear wave theory with these K and D and no fitted number* (`scripts/m8/wave_theory.py`, log `wave_theory.log`) gives the drift of the rows 34 to 49.
+For fast fronts it agrees with the production runs: at v = 1, 3 and 10 the six differences are within 2.0 standard errors (cold side 4, v = 1: runs
+0.978(0.114), theory 0.9959). Close to the seed it is too low also at v = 1 (figure `drift_from_the_seed.png`). For v = 0.3 and slower it fails
+completely: with cold side 4 at v = 0.01 it gives 0.0028 where the runs have 0.188(0.035), with cold side 6 almost nothing. It
+assumes that the cold tiling still flows as in equilibrium. The runs say that it does not: what drift is there when the cold arrives, mostly
+stays. I read this as the memory held by single mismatches and traps, but have not tested it.
 
 ## 6. An exact statement: which mismatches a front has to leave
 
