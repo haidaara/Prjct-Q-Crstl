@@ -72,10 +72,12 @@ async function startRun(page, {seed, start = "hot", hot = "", read = 10}) {
 async function playFor(page, speed, ms) {
   await page.selectOption("#speed", speed);
   await page.click("#play"); await page.waitForTimeout(ms);
-  if ((await page.textContent("#play")) === "Pause") await page.click("#play");
+  // A fast machine may reach the end of the plan first: Play is then off already, and disabled.
+  await page.evaluate(() => { if (window.L5.S.playing) document.getElementById("play").click(); });
   await page.evaluate(() => window.L5.queued(() => window.L5.render()));
 }
 async function toEnd(page) {
+  if (await page.evaluate(() => window.L5.S.status.finished)) return;
   await page.click("#to-end");
   await page.waitForFunction(() => window.L5.S.status.finished && !window.L5.S.playing, null, {timeout: 120000});
 }

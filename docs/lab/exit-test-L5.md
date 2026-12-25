@@ -75,3 +75,7 @@ state functions and measures with M7's `measure`.
 
 Edge and the touch screen on haidar's computer. The same check runs on GitHub's Windows machines with
 both compilers (`.github/workflows/windows.yml`).
+
+First Windows run (d68f0ef): 528 unit tests passed on both machines, `check-l5` passed with gcc and
+stopped with ziglang. The page was right: that machine finished a plan while the check still meant to
+press "Run to the end", a button that is off by then. The check now allows for it.
