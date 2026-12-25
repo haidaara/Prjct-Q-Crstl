@@ -31,7 +31,15 @@ Every ordered pair of different rungs of a closed ribbon is a piece (both ways r
       is taken out (mean of net at r = (2 / sqrt 5) (S r) . e_a^perp, S r = perpendicular part of a period for r = its
       parallel part), and the integrated time of the energy between readings.
 
-Run:  python gates/g54_ribbon_pieces.py a | b | c | close [WORKERS]       (parts kept in data/gates/m8/G54/<part>.json)
+  D   added after C had failed, reported and not judged (protocol, "Amendments and outcomes"): the chains of C with fresh seeds
+      (gates/m8/G54/again/...). w = d_perp . e_a^perp. Along the ribbon every step +-e_b has b other than a, so
+      d_par . e_a + d_perp . e_a^perp = -(1/2) (sum of the steps' signs), which the four levels bound, and with the statement
+      net = +(2 / sqrt 5) w + b, b bounded. (The gates thread wrote -(2 / sqrt 5) w; the sign is + in the convention of the statement.)
+      Per bin of |r| and per kind of the cut rungs (lower index 2 at both, at one, at none): number of pieces, sums of net^2,
+      (4/5) w^2, the cross term (4 / sqrt 5) w b, b^2 and G. Fits on the range of C: K from (4/5) <w^2> alone (one constant), and K
+      from <net^2> with one constant for each kind and a common slope. Beside: <net^2> with one constant, as in C.
+
+Run:  python gates/g54_ribbon_pieces.py a | b | c | d | close [WORKERS]       (parts kept in data/gates/m8/G54/<part>.json)
 """
 import json
 import math
@@ -202,11 +210,16 @@ def green(points, periods_plane):
     return -(long + short)
 
 
-def chain(job):
+def chain_by_kind(job):
+    """Part D of one chain: (kind, bin, [pieces, net^2, (4/5) w^2, cross, b^2, G]) summed over 200 states, and the largest |b|."""
+    return chain(job, by_kind=True)
+
+
+def chain(job, by_kind=False):
     """Per bin of |r|: number of pieces, sums of net^2, squared mean strain part, G over 200 states of one chain; and the energies."""
     tiles, beta, k = job
     t0 = time.time()
-    s = FastSampler(make_approximant(*CELLS[tiles]), beta, seed=f"gates/m8/G54/{tiles}/{beta:g}/{k}")
+    s = FastSampler(make_approximant(*CELLS[tiles]), beta, seed=f"gates/m8/G54/{'again/' if by_kind else ''}{tiles}/{beta:g}/{k}")
     plane = [np.array(p, float) @ E for p in s.periods]
     limit = min(np.hypot(*p) for p in plane) / 4
     strain = np.linalg.solve(np.array(plane), np.array(s.periods, float) @ E_PERP)          # r @ strain = S r
@@ -217,21 +230,32 @@ def chain(job):
     apart = SLOWEST[(tiles, beta)]
     s.run(math.ceil(5 * apart))
     bins = int(limit) - 5 + 1                           # bins 5 <= |r| < 6, ...; the last one is cut at the limit
-    total, energy = np.zeros((bins, 4)), []
+    total, energy, most = np.zeros((bins, 4)), [], 0.0
+    kinds = np.zeros((3 * bins, 6))
     for _ in range(STATES):
         s.run(math.ceil(apart))
         energy.append(s.energy)
         ws = walks(s.faces(), s.periods, s.index_offset)
         for w in ws:
-            net, _, _, _, _, r, _, _ = w.pieces(longest)
+            net, _, _, _, wp, r, low0, low1 = w.pieces(longest)
             size = np.hypot(r[:, 0], r[:, 1])
             use = (size >= 5) & (size <= limit)
             net, r, size = net[use], r[use], size[use]
             place = np.minimum(np.floor(size).astype(int) - 5, bins - 1)
+            if by_kind:
+                wp, twos = 2 / ROOT5 * wp[use], (low0[use] == 2).astype(int) + (low1[use] == 2)
+                b = net - wp
+                most = max(most, float(np.abs(b).max(initial=0.0)))
+                for column, x in enumerate((np.ones(len(net)), net ** 2, wp ** 2, 2 * wp * b, b ** 2, wave(r[:, 0], r[:, 1], grid=False))):
+                    kinds[:, column] += np.bincount((2 - twos) * bins + place, weights=x, minlength=3 * bins)
+                continue
             tilt = 2 / ROOT5 * (r @ strain @ E_PERP[w.family])
             for column, x in enumerate((np.ones(len(net)), net ** 2, tilt ** 2, wave(r[:, 0], r[:, 1], grid=False))):
                 total[:, column] += np.bincount(place, weights=x, minlength=bins)
     s.verify()
+    if by_kind:
+        return {"job": [tiles, beta, k], "kinds": kinds.reshape(3, bins, 6).tolist(), "largest b": most, "energy": energy, "limit": limit,
+                "seconds": round(time.time() - t0)}
     return {"job": [tiles, beta, k], "bins": total.tolist(), "energy": energy, "limit": limit, "seconds": round(time.time() - t0)}
 
 
@@ -253,19 +277,67 @@ def jackknife(tables, **how):
     return whole, math.sqrt((m - 1) / m * np.sum((parts - parts.mean()) ** 2))
 
 
-def part_c(workers):
+def slopes(tables):
+    """K from (4/5) <w^2>, from <net^2> with a constant for each kind, from <net^2> with one constant. tables: chains x kinds x bins x 6."""
+    t = tables.sum(axis=0)
+    n = t[..., 0]
+    out = []
+    for column, joined in ((2, True), (1, False), (1, True)):
+        if joined:
+            m, y, g = n.sum(axis=0), t[..., column].sum(axis=0), t[..., 5].sum(axis=0)
+            y, g = y / m, g / m
+            gm, ym = np.average(g, weights=m), np.average(y, weights=m)
+            top, low = np.sum(m * (g - gm) * (y - ym)), np.sum(m * (g - gm) ** 2)
+        else:
+            top = low = 0.0
+            for m, row in zip(n, t):
+                has = m > 0
+                m, y, g = m[has], row[has, column] / m[has], row[has, 5] / m[has]
+                gm, ym = np.average(g, weights=m), np.average(y, weights=m)
+                top, low = top + np.sum(m * (g - gm) * (y - ym)), low + np.sum(m * (g - gm) ** 2)
+        out.append(8 / (5 * top / low))
+    return np.array(out)
+
+
+def part_d(workers):
+    done = chains(workers, chain_by_kind, "chains_by_kind.jsonl")
+    result = {}
+    for tiles in CELLS:
+        for beta in (0.0, 1.0):
+            rows = [done[(tiles, beta, k)] for k in range(CHAINS)]
+            tables = np.array([r["kinds"] for r in rows])
+            parts = np.array([slopes(np.delete(tables, k, axis=0)) for k in range(CHAINS)])
+            t = tables.sum(axis=0)
+            whole = t.sum(axis=0)
+            with np.errstate(invalid="ignore"):
+                by_kind = np.nan_to_num(t[..., 1:] / t[..., :1])
+            result[f"{tiles}/{beta:g}"] = {
+                "K": slopes(tables).tolist(), "errors": np.sqrt((CHAINS - 1) / CHAINS * ((parts - parts.mean(axis=0)) ** 2).sum(axis=0)).tolist(),
+                "largest b": max(r["largest b"] for r in rows), "share of kinds by bin": (t[..., 0] / whole[:, 0]).tolist(),
+                "columns": ["net^2", "(4/5) w^2", "cross", "b^2", "G"], "all kinds": (whole[:, 1:] / whole[:, :1]).tolist(), "by kind": by_kind.tolist()}
+            k, e = result[f"{tiles}/{beta:g}"]["K"], result[f"{tiles}/{beta:g}"]["errors"]
+            print(f"{tiles:,} tiles, beta {beta:g}, M5's K {K_M5[beta]}: from (4/5) <w^2> {k[0]:.4f}({e[0]:.4f}); from <net^2>, a constant per kind "
+                  f"{k[1]:.4f}({e[1]:.4f}); one constant {k[2]:.4f}({e[2]:.4f}); largest |b| {result[f'{tiles}/{beta:g}']['largest b']:.4f}")
+    return result
+
+
+def chains(workers, work, name):
     STORE.mkdir(parents=True, exist_ok=True)
     jobs = [(t, b, k) for t in (9349, 3571) for b in (0.0, 1.0) for k in range(CHAINS)]
-    path, done = STORE / "chains.jsonl", {}
+    path, done = STORE / name, {}
     if path.exists():
         done = {tuple(r["job"]): r for r in map(json.loads, path.read_text().splitlines())}
     with Pool(workers) as pool, open(path, "a") as out:
-        for r in pool.imap_unordered(chain, [j for j in jobs if j not in done], chunksize=1):
+        for r in pool.imap_unordered(work, [j for j in jobs if j not in done], chunksize=1):
             done[tuple(r["job"])] = r
             out.write(json.dumps(r) + "\n")
             out.flush()
             print(r["job"], r["seconds"], "s", flush=True)
-    result = {}
+    return done
+
+
+def part_c(workers):
+    done, result = chains(workers, chain, "chains.jsonl"), {}
     for tiles in CELLS:
         for beta in (0.0, 1.0):
             rows = [done[(tiles, beta, k)] for k in range(CHAINS)]
@@ -320,7 +392,7 @@ if __name__ == "__main__":
     if part == "close":
         close()
     else:
-        out = {"a": part_a, "b": part_b, "c": part_c}[part](workers)
+        out = {"a": part_a, "b": part_b, "c": part_c, "d": part_d}[part](workers)
         STORE.mkdir(parents=True, exist_ok=True)
         (STORE / f"{part}.json").write_text(json.dumps(out, indent=1))
         print(json.dumps(out)[:3000])

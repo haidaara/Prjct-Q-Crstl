@@ -1,0 +1,42 @@
+{
+ "gate": "G55",
+ "title": "The record counted again, the strength of the negative claim, seeds",
+ "commit": "7178f3d46e11cd67469f6b8c09e2c5d7a3ddcc88",
+ "passed": false,
+ "lines_passed": 0,
+ "lines_unjudged": 4,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A four conditions made again from their seeds",
+   "passed": false,
+   "unjudged": "not run yet",
+   "detail": ""
+  },
+  {
+   "name": "B 2.3, 2.4 and 4.2 recounted",
+   "passed": false,
+   "unjudged": "waits for M8's log and results.json; the runner's verdicts: 2.3a pass, 2.3b pass, 2.4a pass, 2.4b pass, 4.2 pass",
+   "detail": ""
+  },
+  {
+   "name": "C strength of the negative claim",
+   "passed": false,
+   "detail": "three errors of front / uniform at most 0.617; largest suppression not excluded 0.243; 22 of 32 above 0.10"
+  },
+  {
+   "name": "D seeds",
+   "passed": false,
+   "unjudged": "waits for the full store",
+   "detail": ""
+  },
+  {
+   "name": "E the exit test run again",
+   "passed": false,
+   "unjudged": "waits for the full store and the final head",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}
