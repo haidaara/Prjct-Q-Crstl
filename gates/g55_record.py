@@ -11,6 +11,9 @@
                  all its tiles; this matters for mid only (bins near the strip are left out while Y is small), both kept.
             4.2  energy of the finished cell, held and settled: front minus uniform not below minus three standard errors,
                  in none of 32 comparisons.
+            3.1  added 25 Dec 16:05 UTC on the gates thread's word, after M8's same_place.log had been named to me: rank
+                 correlation of the near ratio with Pe over the 12 ramp conditions at cold side 6, with Pe as M8's program
+                 computes it and with equal Pe as ties.
   strength  line C: three standard errors of the paired ratio of these energies at most 0.10, and the largest suppression
             not excluded, 1 - ratio + 3 errors, for each of the 32.
   seeds     line D.
@@ -23,8 +26,10 @@ import json
 import math
 import re
 import sys
+from fractions import Fraction
 
 import numpy as np
+from scipy import stats
 
 import m8_tools as T
 
@@ -83,6 +88,12 @@ def own():
                 out["4.2"][f"c{cold:g} v{v:g} {when}"] = {
                     "front": T.mean_error(a), "uniform": T.mean_error(b), "difference": [mean, error],
                     "ratio": T.paired_ratio(a, b), "suppressed": bool(mean < 0 and -mean >= 3 * error)}
+    near = {(v, w): T.paired_ratio(*zip(*((T.front_zone(f, g, T.NEAR), T.control_zone(u, g, T.NEAR)) for f, u in
+                                          zip(T.stored(f"front_w55_v{v:g}_w{w:g}_c6"), T.stored(f"uniform_w55_v{v:g}_w{w:g}_c6")))))
+            for v, w in [(v, 10.0) for v in SPEEDS] + [(v, w) for w in (3.0, 30.0) for v in (0.01, 0.1)]}
+    rank = lambda pe: float(stats.spearmanr([pe(v, w) for v, w in near], [r for r, _ in near.values()]).statistic)         # noqa: E731
+    out["3.1"] = {"ratio near": {f"v{v:g} w{w:g}": r for (v, w), r in near.items()}, "Pe in floating numbers": rank(lambda v, w: v * w / (2 * 1.2 * 6.0)),
+                  "equal Pe as ties": rank(lambda v, w: float(Fraction(str(v)) * Fraction(str(w))))}
     out["4.2"]["verdict"] = not any(r["suppressed"] for r in out["4.2"].values())
     return out
 

@@ -51,7 +51,8 @@ if __name__ == "__main__":
     wrong = [k for k, d in theirs.items() if d not in listed.values()]
     inside = {k: content(folder / sub / f"{k}.npz") for k in theirs}
     mine = {k: content(H.path(name, k)) for k in range(H.STARTS) if H.path(name, k).exists()}
-    chosen = sorted(random.SystemRandom().sample(sorted(set(theirs) - set(mine)) or sorted(theirs), 2))
+    draw, new = random.SystemRandom(), sorted(set(theirs) - set(mine))           # first those not made here yet
+    chosen = sorted(draw.sample(new, min(2, len(new))) + draw.sample(sorted(set(theirs) & set(mine)), max(0, 2 - len(new))))
     print(f"{name}: {len(theirs)} files from the other machine, {len(wrong)} not in its list; {len(mine)} made here; chosen now: {chosen}", flush=True)
     with tempfile.TemporaryDirectory(prefix="hot_") as temp, Pool(workers) as pool:
         made = dict(pool.map(again, [(name, k, temp) for k in chosen], chunksize=1))

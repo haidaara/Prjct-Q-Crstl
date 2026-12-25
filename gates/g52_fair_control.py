@@ -18,13 +18,16 @@
   c       (if a line of b fails; m8.md) the controls of p3 (ramps 3 and 30), p4 (other cold sides) and p6 (heat bath) made again in the same way, 16 conditions.
   again   criteria 2.3, 2.4, 3.1 and 7.1 with the control read at the place of the front, beside the committed form; both from the store. In 4.2 the finished
           cells are compared whole, front and control over the same vertices, so there is no other place to read: it is unchanged, and said so. A
-          criterion whose verdict changes makes the class S1. Record G52.json, key "criteria with the control at the same place".
+          criterion whose verdict changes makes the class S1. 3.1 is given with Pe computed as M8's program does (v w / 14.4 in floating numbers, where 0.1 x 3
+          and 0.03 x 10 differ in the last digit and are ranked) and with equal Pe as ties. Reported beside (gates thread, 16:03 UTC, before this step ran): the
+          far zone, 30 to 55 edge lengths behind the front, every speed, both cold sides, in both forms. Record G52.json, key "criteria with the control at the same place".
 
 Run:  python gates/g52_fair_control.py a | b [WORKERS] | c [WORKERS] | close | again
 """
 import json
 import math
 import sys
+from fractions import Fraction
 
 import numpy as np
 from scipy import stats
@@ -176,6 +179,9 @@ def close():
     gate.close()
 
 
+PE = {"Pe in floating numbers": lambda v, w: v * w / (2 * 1.2 * 6.0), "equal Pe as ties": lambda v, w: float(Fraction(str(v)) * Fraction(str(w)))}
+
+
 def again():
     """The criteria that divide by the control, in both forms."""
     g = T.geometry(T.production())
@@ -188,7 +194,7 @@ def again():
         if not [r["hot"] for r in front] == [r["hot"] for r in whole] == [r["hot"] for r in mine] == list(range(T.RUNS)):
             raise AssertionError(f"{name}: the runs do not match")
         out = {}
-        for zone, z in (("near", T.NEAR), ("mid", T.MID)):
+        for zone, z in (("near", T.NEAR), ("mid", T.MID), ("far", T.FAR)):
             pairs = np.array([same_and_whole(r, g, z) for r in mine])
             old = np.array([T.control_zone(r, g, z) for r in whole])
             if np.abs(old - pairs[:, 1]).max() > 1e-9:
@@ -217,10 +223,12 @@ def again():
             near, mid = ratio(speed[(c, 10.0)]), ratio(speed[(c, 10.0)], "mid")
             rows[f"2.4{'ab'[i]}"] = {"gap 1 - 0.003": (gap, error), "v 10 near": near, "v 10 mid": mid}
             verdict[f"2.4{'ab'[i]}"] = bool(gap <= -3 * error and abs(near[0] - 1) <= 0.05 and abs(mid[0] - 1) <= 0.05)
-        order = sorted(ramp, key=lambda k: k[0] * k[1])
-        rows["3.1"] = {f"v {v:g} w {w:g}": ratio(ramp[(v, w)]) for v, w in order}
-        rho = float(stats.spearmanr([v * w for v, w in order], [r for r, _ in rows["3.1"].values()]).statistic)
-        rows["3.1"]["rank correlation"], verdict["3.1"] = rho, rho <= -0.8
+        rows["3.1"] = {f"v {v:g} w {w:g}": ratio(ramp[(v, w)]) for v, w in ramp}
+        values = [r for r, _ in rows["3.1"].values()]
+        for text, pe in PE.items():
+            rho = float(stats.spearmanr([pe(v, w) for v, w in ramp], values).statistic)
+            rows["3.1"][f"rank correlation, {text}"], verdict[f"3.1, {text}"] = rho, rho <= -0.8
+        rows["far zone, reported"] = {f"c{c:g} v{v:g}": ratio(speed[(c, v)], "far") for c, v in speed}
         mean, error = T.mean_error(bath["near"]["front"] - bath["near"][how])
         rows["7.1"], verdict["7.1"] = {"z": mean / error, "ratio": ratio(bath)}, mean >= 3 * error
         result[how] = {"numbers": rows, "ratios near": {f"c{c:g} v{v:g}": ratio(speed[(c, v)]) for c, v in speed}, "verdicts": {k: bool(x) for k, x in verdict.items()}}
