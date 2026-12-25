@@ -13,6 +13,8 @@ A failed K, S or U is repeated once with fresh seeds and four times the chains a
 Choices of the runner before the run: the lengths of G24b, 4,000 and 16,000 tau_E (2,000 to 9,400 of the slowest even time; W2 does not change under the half turn, so the even time is its
 slowest), 256 and 125 groups of 8 chains (2,048 and 1,000 chains, as in the certified part). Exact W2: the Boltzmann mean over the listing, the width of every state by the sampler's own
 `width` and by `measures.perp.perp_width`, equal to 1e-12. The loop in C (gates/g24p_width.c) must give the energies of the old loop number for number and the sampler's `width` to 1e-12.
+The first run stopped at that check (21:01 UTC, before any number was judged): in a long chain the coordinates of all vertices walk away together, and the loop took the square of their mean from
+the mean square (1.6e-12 lost). The loop now counts from vertex 0 in whole numbers; the limit stays, and all chains are made from the start.
 
 Run:  python gates/g24p_width.py [WORKERS]
 """
