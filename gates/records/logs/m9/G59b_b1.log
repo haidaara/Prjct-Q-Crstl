@@ -1,0 +1,52 @@
+fault b1 (class lists not built again after run_profile) in a copy of a033aec, tests/m9, exit code -6
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: TREE
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 71 items
+
+tests/m9/test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it PASSED [  1%]
+tests/m9/test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way PASSED [  2%]
+tests/m9/test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis] FAILED [  4%]
+tests/m9/test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath] FAILED [  5%]
+tests/m9/test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore] FAILED [  7%]
+tests/m9/test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin] FAILED [  8%]
+tests/m9/test_arrival.py::test_a_flip_and_its_reverse_read_the_same_place PASSED [  9%]
+tests/m9/test_arrival.py::test_flips_stop_behind_the_front_when_asked FAILED [ 11%]
+tests/m9/test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore] PASSED [ 12%]
+tests/m9/test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin] PASSED [ 14%]
+tests/m9/test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pore] PASSED [ 15%]
+tests/m9/test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pin] PASSED [ 16%]
+tests/m9/test_arrival.py::test_forced_mismatches_of_m7 PASSED            [ 18%]
+tests/m9/test_arrival.py::test_pieces_keep_what_flips_cannot_change[pore] PASSED [ 19%]
+tests/m9/test_arrival.py::test_pieces_keep_what_flips_cannot_change[pin] PASSED [ 21%]
+tests/m9/test_arrival.py::test_doors_book_every_single_passage_and_no_other PASSED [ 22%]
+tests/m9/test_arrival.py::test_a_door_is_a_turnstile PASSED              [ 23%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0] PASSED [ 25%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1] PASSED [ 26%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2] PASSED [ 28%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] PASSED [ 29%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[4] PASSED [ 30%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[5] PASSED [ 32%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[6] PASSED [ 33%]
+tests/m9/test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[7] PASSED [ 35%]
+tests/m9/test_arrival.py::test_a_snapshot_brings_back_the_whole_run Fatal Python error: Aborted
+
+Current thread 0x00007f80a26dd740 (most recent call first):
+  File "TREE/src/sampler/fast/open.py", line 302 in snapshot
+  File "TREE/src/sampler/fast/arrival.py", line 185 in snapshot
+  File "TREE/tests/m9/test_arrival.py", line 423 in second_half
+  File "TREE/tests/m9/test_arrival.py", line 436 in test_a_snapshot_brings_back_the_whole_run
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 167 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 1707 in runtest
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/usr/local/lib/python3.13/site-pack

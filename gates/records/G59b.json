@@ -323,5 +323,20 @@
   ],
   "findings": [],
   "seconds": 6753.8
+ },
+ "b1 run again with every test named": {
+  "copy": "a033aec",
+  "exit code": -6,
+  "failed": [
+   "test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]",
+   "test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath]",
+   "test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore]",
+   "test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin]",
+   "test_arrival.py::test_flips_stop_behind_the_front_when_asked"
+  ],
+  "aborted in": [
+   "test_arrival.py::test_a_snapshot_brings_back_the_whole_run"
+  ],
+  "log": "gates/records/logs/m9/G59b_b1.log"
  }
 }
