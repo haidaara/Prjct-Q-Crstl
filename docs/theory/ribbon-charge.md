@@ -3,8 +3,8 @@
 25 December 2026. This note collects, in one place and with every assumption written out,
 the statements about mismatches that were proved piece by piece in M3, M6 and M7
 (`docs/m3/research-note.md` Sec. 4, the master plan rev 273, `docs/m7/research-note.md`
-Secs. 2 to 4). Two things are new here: the closed formula for the charge of a ribbon on a
-periodic cell (Theorem 4 and its corollaries), and the check of every statement on every
+Secs. 2 to 4). Two things are added here: the charge of a ribbon as the drift of its closing vector
+(Theorem 4), and the check of every statement on every
 state of the small cells (`scripts/theory/ribbon_charge_check.py`, Section 6).
 
 In plain words. Every mismatch sits on one ribbon of tiles and has a side, plus or minus.
@@ -87,7 +87,7 @@ other joins i+1 to i+2. One of these pairs is (2, 3) and the other is not. []
 **Definition.** The *lean* of a tile on a ribbon of family a is q = +sigma if its
 single-arrow rung is its front rung, and q = -sigma if it is its back rung.
 
-**Lemma 2 (the lean is a property of the shape; proved).** q = f(a, b) g(a, b), where
+**Lemma 2 (the lean is a property of the shape; proved; in substance Fig. 3(b) of Tang and Jaric).** q = f(a, b) g(a, b), where
 g = +1 if the angle between +e_a and +e_b is obtuse (b - a = 2 or 3 modulo 5) and -1 if it
 is acute (b - a = 1 or 4). With the walking sense of the code, q = +1, -1, +1, -1 for
 b - a = 1, 2, 3, 4 modulo 5.
@@ -198,8 +198,9 @@ every state of the (P, Q) cell has
 
 For neighbouring Fibonacci numbers |P^2 - PQ - Q^2| = 1: the two
 forced mismatches of the cells of 11 to 3,571 tiles, on the ribbons of families 2 and 4, and
-there the energy is even (E has the parity of the sum of the charges). Tang and Jaric count them in the grid tiling (their Sec. III); here the
-count is a bound for every state reachable or not by flips, since only A1 to A4 were used.
+there the energy is even (E has the parity of the sum of the charges). This bound is that of Tang and Jaric (their Eqs. 3.1 to 3.3, which hold for every four-vertex
+tiling), evaluated for a cell; it is not new. What is added is that it holds ribbon by ribbon
+as an equality, net = D / 2, with a sign.
 
 **Corollary 4c (one charged ribbon per family; proved).** A second, independent route to the
 same bound is in the thesis (Chapter 3, Corollary 3.7): add the balance law over all ribbons
@@ -209,7 +210,8 @@ every P >= Q >= 0, coprime or not. Comparing with Corollary 4b, where each ribbo
 has |D| = 2 |P^2 - PQ - Q^2| and all have the same sign: for coprime P, Q there is exactly one
 ribbon of family 2 and one of family 4, k_2 = k_4 = 1.
 
-*Checked, not proved:* the grid tiling reaches the bound. True in the eight cells tried here,
+*Checked here; argued by Tang and Jaric in their Appendix for tilings made by projection:*
+the grid tiling reaches the bound. True in the eight cells tried here,
 (P, Q) = (3,2), (5,3), (8,5), (3,1), (4,1), (5,2), (4,3), (7,2), with 2, 2, 2, 10, 22, 22,
 10, 62 mismatches, and in the 54 cells with P <= 9 of `thesis/check/check_model.py`.
 
@@ -302,7 +304,7 @@ changes.
 
 | Source | What it has | What it does not have |
 |---|---|---|
-| Tang and Jaric, Phys. Rev. B 41, 4524 (1990), Sec. III and p. 4532 [read on the page, M3 to M6] | the four-level model; the count of forced mismatches of the grid tiling of a cell; free motion of a mismatch along a perfect worm | a sign per mismatch; a conservation law for arbitrary states; pores or pins |
+| Tang and Jaric, Phys. Rev. B 41, 4524 (1990), Sec. III A, Fig. 3(b), Eqs. 3.1 to 3.3, Appendix, and p. 4532 [read on the page, again on 25 December] | the four-level model; the pairing of tiles along a row that is Lemma 2 here (which two shapes make a matched or a mismatched bond); from it a lower bound on the mismatches of each set of rows from the excess of tile shapes, for every four-vertex tiling; the statement that tilings made by projection reach it; free motion of a mismatch along a perfect worm | a sign per mismatch; the equality net = D / 2 for each ribbon and its conservation under flips; open ends, pores and pins; the drift form of Theorem 4 |
 | Entin-Wohlman, Kleman and Pavlovitch, J. Phys. France 49, 587 (1988) [partial copy only] | approximants need at least one shift, hence two mismatches, per cell; the two separate along a worm | signs; a law per ribbon; holes |
 | Kleman, arXiv 1303.5563 (2013) [web copy of part I; part II not read] | a mismatch as a topological defect; the two made by a flip have opposite signs | a conserved signed count along a line; a formula; holes |
 | Jeong and Steinhardt, Phys. Rev. B 48, 9394 (1993) [read] | a worm as a chain of spins | the charge and its value from the cell |

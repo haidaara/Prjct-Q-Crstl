@@ -1,0 +1,40 @@
+Energy from independent worms (scripts/theory/worm_energy.py)
+
+521 tiles: worms (hexagons: number) {1: 58, 3: 23, 6: 9, 7: 1, 11: 2, 13: 2, 19: 2}
+   beta 2.0: worms give    23.17 thermal mismatches, Monte Carlo    22.6, ratio 1.025
+   beta 2.5: worms give    11.01 thermal mismatches, Monte Carlo    10.1, ratio 1.090
+   beta 3.0: worms give     4.76 thermal mismatches, Monte Carlo     4.1, ratio 1.162
+   beta 3.5: worms give     1.90 thermal mismatches, Monte Carlo     1.6, ratio 1.190
+   beta 4.0: worms give     0.73 thermal mismatches, Monte Carlo     0.6, ratio 1.210
+
+1364 tiles: worms (hexagons: number) {1: 152, 3: 58, 6: 23, 11: 9, 19: 1, 21: 2, 32: 3}
+   beta 2.0: worms give    61.62 thermal mismatches, Monte Carlo    64.6, ratio 0.954
+   beta 2.5: worms give    30.38 thermal mismatches, Monte Carlo    30.6, ratio 0.993
+   beta 3.0: worms give    14.06 thermal mismatches, Monte Carlo    13.0, ratio 1.082
+   beta 3.5: worms give     6.04 thermal mismatches, Monte Carlo     5.2, ratio 1.161
+   beta 4.0: worms give     2.41 thermal mismatches, Monte Carlo     2.0, ratio 1.206
+
+3571 tiles: worms (hexagons: number) {1: 397, 3: 152, 6: 58, 11: 22, 19: 8, 32: 3, 34: 1, 53: 3}
+   beta 1.0: worms give   536.86 thermal mismatches, Monte Carlo   568.4, ratio 0.945
+   beta 1.5: worms give   305.84 thermal mismatches, Monte Carlo   328.4, ratio 0.931
+   beta 2.0: worms give   161.43 thermal mismatches, Monte Carlo   174.9, ratio 0.923
+   beta 2.5: worms give    80.09 thermal mismatches, Monte Carlo    85.7, ratio 0.935
+   beta 3.0: worms give    37.79 thermal mismatches, Monte Carlo    38.5, ratio 0.981
+   beta 3.5: worms give    16.93 thermal mismatches, Monte Carlo    15.9, ratio 1.065
+
+9349 tiles: worms (hexagons: number) {1: 1042, 2: 1, 3: 397, 6: 152, 11: 58, 19: 22, 32: 8, 53: 3, 55: 1, 87: 3}
+   beta 2.5: worms give   209.32 thermal mismatches, Monte Carlo   230.2, ratio 0.909
+   beta 3.0: worms give    98.78 thermal mismatches, Monte Carlo   106.6, ratio 0.927
+   beta 3.5: worms give    44.81 thermal mismatches, Monte Carlo    46.2, ratio 0.970
+
+Infinite Penrose tiling: sum over worm levels, per tile
+   leading term: 2.1762 beta exp(-2 beta)   [2 tau^2 / (5 ln tau)]
+   beta  2.0: e = 4.517e-02; e exp(2 beta) =   2.466 = 2.176 beta -1.886; fit of Tang and Jaric 4.999e-02, ratio 0.903
+   beta  2.5: e = 2.238e-02; e exp(2 beta) =   3.321 = 2.176 beta -2.119; fit of Tang and Jaric 2.469e-02, ratio 0.906
+   beta  3.0: e = 1.055e-02; e exp(2 beta) =   4.257 = 2.176 beta -2.272; fit of Tang and Jaric 1.149e-02, ratio 0.918
+   beta  3.5: e = 4.784e-03; e exp(2 beta) =   5.247 = 2.176 beta -2.370; fit of Tang and Jaric 5.129e-03, ratio 0.933
+   beta  4.0: e = 2.104e-03; e exp(2 beta) =   6.273 = 2.176 beta -2.431; fit of Tang and Jaric 2.221e-03, ratio 0.948
+   beta  5.0: e = 3.808e-04; e exp(2 beta) =   8.388 = 2.176 beta -2.493; fit of Tang and Jaric 3.912e-04, ratio 0.973
+   beta  6.0: e = 6.476e-05; e exp(2 beta) =  10.541 = 2.176 beta -2.517; fit of Tang and Jaric 6.523e-05, ratio 0.993
+   beta  8.0: e = 1.675e-06; e exp(2 beta) =  14.881 = 2.176 beta -2.529; fit of Tang and Jaric 1.645e-06, ratio 1.018
+   beta 10.0: e = 3.964e-08; e exp(2 beta) =  19.232 = 2.176 beta -2.530; fit of Tang and Jaric 3.837e-08, ratio 1.033
