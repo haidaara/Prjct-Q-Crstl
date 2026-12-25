@@ -1,10 +1,10 @@
 {
  "gate": "G57",
  "title": "Records and sources of M8, last commit of docs/m8: fa0ac03",
- "commit": "aaa8fd0dccd157944809b7f9b16d095cb9371b2e",
+ "commit": "81d52b22f62718e7c6b0b68e97b0f1d71ae35f32",
  "passed": false,
- "lines_passed": 7,
- "lines_unjudged": 1,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
  "status": "FAILED",
  "lines": [
   {
@@ -49,11 +49,10 @@
   },
   {
    "name": "F amendments of the protocol",
-   "passed": false,
-   "unjudged": "read by the gates thread from G57_F.md",
-   "detail": ""
+   "passed": true,
+   "detail": "judged by the gates thread, m8.md, 18:20 UTC: holds; G57_F.md, 31 rows, read row by row"
   }
  ],
  "findings": [],
- "seconds": 0.6
+ "seconds": 1.0
 }

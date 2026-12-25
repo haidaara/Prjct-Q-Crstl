@@ -27,13 +27,15 @@ C. 3.2, 4.1, 5.1 against M9's results (docs/m9/logs/results.json, full digits): 
    compared in the same way and printed beside. (The comparison was written after the first commit of this program, when the form of M9's file was known.)
 D. pore, pin, doors_r6_v0.3 made again from their seeds and hot starts on this machine; every stored field but ``seconds`` equal.
 E. Seeds: all different; run k starts from hot start k mod 40 and stands at place k; pore, pin and ghost of one k stand at one place.
-F. The nine checks judged again from the stored numbers in every run. Harder than M9's own judge in one point (25 December, 17:27 UTC, before production): its check of the
-   pieces goes through the pieces found at the end, so one that is gone is not counted; the numbers of pieces at the start and at the end are stored, and here they must be equal.
+F. The ten checks (nine up to M9's head e333931) judged again from the stored numbers in every run. The numbers of pieces and of closed ribbons at the start and at the end are
+   stored, and must be equal; written on 25 December, 17:27 UTC, when M9's own judge did not yet ask for it (it does since 20214ce).
 G. The lines as they first stood (baf1549): 2.3 at 0.55 +- 0.11, 3.1 at 15%, 6.1 at 60%, 5.1 between 1 / 1.5 and 1.5 at 1,000 and 10,000 sweeps, 7.1 with heat bath;
    three errors within the band for equalities, three errors taken off for the others.
+H. The ten checks of every run made again in D, by gates/g64_checks.py from the bare state of the runner's sampler at the start and at the end: all hold, and every number equals the
+   one that M9's reader stored (line fixed by the gates thread on 25 December, 18:02 UTC, before production).
 
 Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every number of lines 2.x to 7.x with its error (PREFIX "dry_" for a trial)
-      python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS]
+      python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS] [PREFIX]      (with a prefix, for a trial, missing hot starts are made)
       python gates/g64_record.py close FOLDER [PREFIX]
 """
 import json
@@ -256,11 +258,11 @@ def checks(store):
             for check, v in r["evidence"].items():
                 good = all(a == b for a, b in zip(v[::2], v[1::2])) and len(v) % 2 == 0 if check in PAIRS else v[0] == 0
                 count += 1
-                if check == "pieces" and v[1] != v[2] or check == "doors_free" and "doors" in r and v[2] != r["doors"]:
+                if check in ("pieces", "closed") and v[1] != v[2] or check == "doors_free" and "doors" in r and v[2] != r["doors"]:
                     good = False                                                     # a piece of the first layout is gone; other doors than at the start
                 if not good or r["checks"].get(check) is not True:
                     bad.append(f"{r['seed']} {check} {v}")
-            wanted = 1 if name.startswith("walls") else 9
+            wanted = 1 if name.startswith("walls") else 10                      # nine up to e333931; "closed" came with 20214ce
             if len(r["evidence"]) != wanted or set(r["evidence"]) != set(r["checks"]):
                 bad.append(f"{r['seed']} has {len(r['evidence'])} checks")
     return runs, count, bad
@@ -268,22 +270,45 @@ def checks(store):
 
 # ---- made again
 def _again(job):
+    """One run of M9's program on this machine; its sampler is looked at from outside when the layout has been made and when the run has ended."""
+    import g64_checks as H
     from scripts.m9 import common as C
     C.STARTS = Path(job["hot folder"])
-    spec = job["spec"]
-    if not C.hot_path(spec["hot"]).exists():
+    spec, make, seen = job["spec"], C.layout, []
+    if not C.hot_path(spec["hot"]).exists() and not job["make hot"]:
         raise FileNotFoundError(C.hot_path(spec["hot"]))
-    return json.loads(json.dumps(C.carry_out(spec)))
+
+    def looked_at(spec):
+        got = make(spec)
+        seen[:] = [got[0], H.capture(got[0])]
+        return got
+    C.layout = looked_at
+    try:
+        run = json.loads(json.dumps(C.carry_out(spec)))
+    finally:
+        C.layout = make
+    sampler, start = seen
+    return run | {"by another hand": H.evidence(start, H.capture(sampler))}
 
 
-def remake(folder, hot, workers):
+def remake(folder, hot, workers, prefix=""):
+    """Line D: every stored field equal. Line H: the ten checks counted by g64_checks.py from the states of these runs hold, and their numbers are those that M9 stored."""
+    import g64_checks as H
     from scripts.m9 import parts as P
-    store, out = Store(folder), {}
+    P.DRY = bool(prefix)
+    store, out = Store(folder, prefix), {}
     for part, name in (("c", "pore"), ("c", "pin"), ("b", "doors_r6_v0.3")):
         theirs = {r["seed"]: r for rows in store.runs[name].values() for r in rows}
-        rows = T.run_all(_again, [{"seed": s["seed"], "spec": s, "hot folder": str(hot)} for s in P.conditions(part)[name]], OUT / f"{name}.jsonl", workers)
+        rows = T.run_all(_again, [{"seed": s["seed"], "spec": s, "hot folder": str(hot), "make hot": bool(prefix)} for s in P.conditions(part)[name]], OUT / f"{prefix}{name}.jsonl", workers)
+        own = {r["seed"]: r.pop("by another hand") for r in rows}
         differ = [f"{r['seed']} {k}" for r in rows for k in set(r) | set(theirs[r["seed"]]) if k != "seconds" and r.get(k) != theirs[r["seed"]].get(k)]
-        out[name] = {"runs": len(rows), "count": len(differ), "differences": differ[:20]}
+        broken = [f"{seed} {k} {e[k]}" for seed, e in own.items() for k, good in H.hold(e).items() if not good]
+        others = [f"{seed} {k}: {e.get(k)} here, {theirs[seed]['evidence'].get(k)} stored" for seed, e in own.items() for k in sorted(set(e) | set(theirs[seed]["evidence"]))
+                  if e.get(k) != theirs[seed]["evidence"].get(k)]
+        largest = {k: max(e[k][0] if k in ("still", "doors_free", "pieces", "closed", "floor") else e[k][-1] for e in own.values()) for k in H.CHECKS}
+        out[name] = {"runs": len(rows), "count": len(differ), "differences": differ[:20], "checks": sum(map(len, own.values())), "numbers": sum(len(v) for e in own.values() for v in e.values()),
+                     "checks that fail": broken[:20], "failing": len(broken), "numbers that differ from M9's": others[:20], "differing": len(others), "largest": largest,
+                     "passages at doors": sum(e["doors_sum"][0] + e["doors_sum"][2] for e in own.values()), "pieces": sum(e["pieces"][2] for e in own.values())}
         print(name, out[name], flush=True)
     return out
 
@@ -336,16 +361,21 @@ def close(folder, prefix=""):
         for k in ("2.5", "4.2"):
             again = compare({k: n[f"{k} M9's recipe"]}, json.loads(theirs.read_text()), verdicts(n | {k: n[f"{k} M9's recipe"]}))[k]
             print(f"  beside {k} with M9's recipe for the error: values {again[0]:.1e}, errors {again[1]:.1e}, verdicts {'pass' if again[2] else 'fail'} and {'pass' if again[3] else 'fail'}")
-    made = OUT / "remake.json"
+    made = OUT / f"{prefix}remake.json"
     if made.exists():
         d = json.loads(made.read_text())
         g.line("D three conditions made again", all(x["count"] == 0 for x in d.values()) and len(d) == 3, f"{sum(x['runs'] for x in d.values())} runs, {sum(x['count'] for x in d.values())} fields differ")
+        fine = all(x["failing"] == x["differing"] == 0 and x["checks"] == 10 * x["runs"] for x in d.values()) and len(d) == 3
+        g.line("H the ten checks of these runs by another hand", fine, "; ".join(
+            f"{k}: {x['checks']} checks, {x['failing']} fail, {x['numbers']} numbers, {x['differing']} differ from M9's; {x['pieces']} pieces, {x['passages at doors']} passages at doors, "
+            f"largest move of net {x['largest']['turnstile']}" for k, x in d.items()) + "".join(f"; {x[w][:3]}" for x in d.values() for w in ("checks that fail", "numbers that differ from M9's") if x[w]))
     else:
         g.unjudged("D three conditions made again", "not run yet")
+        g.unjudged("H the ten checks of these runs by another hand", "not run yet")
     total, wrong = seeds(store, not prefix)
     g.line("E seeds, hot starts, places", not wrong, f"{total} run seeds, all different; wrong: {wrong[:5] or 'none'}")
     runs, count, bad = checks(store)
-    g.line("F the nine checks", not bad, f"{runs} runs, {count} checks judged from their numbers, failures: {bad[:5] or 'none'}")
+    g.line("F the ten checks", not bad, f"{runs} runs, {count} checks judged from their numbers, failures: {bad[:5] or 'none'}")
     for name, (good, text) in first_forms(n).items():
         g.line(f"G {name}", good, text)
     g.close()
@@ -364,6 +394,7 @@ if __name__ == "__main__":
         print("seeds", seeds(s, not prefix), "checks", checks(s))
         (OUT / f"{prefix}own.json").write_text(json.dumps(numbers, indent=1))
     elif what == "remake":
-        (OUT / "remake.json").write_text(json.dumps(remake(place, Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4), indent=1))
+        prefix = sys.argv[5] if len(sys.argv) > 5 else ""
+        (OUT / f"{prefix}remake.json").write_text(json.dumps(remake(place, Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4, prefix), indent=1))
     else:
         close(place, *sys.argv[3:4])
