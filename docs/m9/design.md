@@ -40,9 +40,9 @@ the runs and pass lines in `exit-test.md`.
 
 Place of the obstacle, number of doors, number of tile orientations present (must be 10), the position of the tiling relative to the wall
 before and after, per class (M, Z, F) the number of pieces, mismatches, floor and sum of |net|, all mismatches within 45 edge lengths of the obstacle,
-the losses through doors, and nine checks: energy recounted; tiles; walls, pins and strip where they were; every door used is a
+the losses through doors, and ten checks: energy recounted; tiles; walls, pins and strip where they were; every door used is a
 door by the wall angles; door count equals the count of odd flips; mismatches counted ribbon by ribbon; floor, lean and length of every piece as
-at the start; net side of every piece within its number of doors; shut pieces not below their floor.
+at the start, none gone, closed ribbons too; net side of every piece within its number of doors; shut pieces not below their floor.
 
 ## Limits
 

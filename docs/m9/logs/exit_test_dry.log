@@ -1,32 +1,32 @@
 M9 exit test (dry run, pilot seeds): 152 runs
    file of the store                 runs  sha256
-   dry_walls_b0.jsonl                   4  f3b32aa31719b9d2e9c48d559959bcb14a7b97099af9813bdf59fbf86031ec72
-   dry_walls_b1.jsonl                   4  09e6656451cb2f48b7053f7aac41eeac81568f9ab7d93076d7feebd992168829
-   dry_walls_b2.jsonl                   4  3d7698387bf471d20226b58ff8782feac657ac4f101f808243f05b4667935730
-   dry_walls_b3.jsonl                   4  41feb0b72d3d72da0c779caa5b86feb1f10244e327cbbda4eb403191c03ff9cd
-   dry_doors_r6_v0.03.jsonl            16  4b01332aaf41582eefb0bcb341ac7e075b0be4a1cc9825ae9984db96e928ebec
-   dry_doors_r6_v0.3.jsonl              4  3c7c25323203434f7408da29d237f9d576937c716258dcd907878d0dfd5c600b
-   dry_doors_r10_v0.03.jsonl           16  c8e93c32d1ce708741574fb59723782e594a96e6e9c6851466eb8caad4f529c6
-   dry_doors_r10_v0.3.jsonl             4  e49e6feb0e70ba601e07c6461a9fcbbd2f9d7e0fd2f7dc37071ea688e64f0b6b
-   dry_doors_r6_quench.jsonl            4  a5027c15d7400674ce6ef01fb13b227c313d42bbf426888966e3e615418539c7
-   dry_doors_r10_quench.jsonl           4  4343adb32b6865f78b3eb4d9d567b40a04a945892f9f459aa558a4f82a5809a5
-   dry_pore.jsonl                       8  8b55d97d56ed8a3d056c33ccc67b5f06c076eb5ef5a497e439f32a5702a652e6
-   dry_pin.jsonl                        8  34ed08c9ec4de30bdb4e35d7f0f497982be4b21d5f8804f6b410011862725215
-   dry_ghost.jsonl                      8  f025938300a5cbadac6f97115764a1105e7b20a935477fec09c9151ed4776e45
-   dry_pore_fit.jsonl                   4  31f6ca630d4c967325cff31888601de3ca5623b3058d04eb3686fc5df90c48b5
-   dry_pin_fit.jsonl                    4  6ae638a4beaa9e39e8c9c234df0e03801f530cc4e8e942acdf8d6fbcdd0def30
-   dry_pore_v0.03.jsonl                 4  208220bda90e22c2fa2d059f8aad8273cabb225a09b23d1a9b1fa8ab9e9142f1
-   dry_pore_v1.jsonl                    4  fb23654dd924b3e2dfc1690909dcde91c57fdd5bc7891d90e2b2653987d82102
-   dry_pore_straight.jsonl              4  16c641c84910b664c9eed792327b7c2fd1eff4dc269bac5936e090c8074558ce
-   dry_pore_uniform.jsonl               4  326eb22d929230ab95f04f080af33fd3f8579a74fc43d79dd0772f8c5362808c
-   dry_pore_freeze.jsonl                4  8867dea92842adf6d6b5b60e446e8bec873e7cfb6072ca375d9516ce2f0ff7fa
-   dry_pore_r3.jsonl                    4  3a965a3db11f5c5786426d31df8335d91270f406d5d63f73cc899eac5a4f85e5
-   dry_pore_r10.jsonl                   4  e9ffcad9b21318cbeb77d85ad239a321edde0e74b7484466490e7bf5497a1371
-   dry_pore_c3.jsonl                    4  bfe0d3ed7bec869cf5ab64245fce93165dd20219ee85b5a6f7465bdd188d2083
-   dry_pore_c5.jsonl                    4  fca918b8af09b31fa5527a70b748118b7212d133eb01d77e096b2cce943d7c6d
-   dry_pore_heatbath.jsonl              4  ce4fed6848221bb37bedbf41cfc52bcf3020cc0d50cb338e9114a5c1300cd1b8
-   dry_anneal_3000.jsonl                4  00e86bd6b1c28c90be51cb10340a86f88e08e195d15e21845d197721570c9579
-   dry_anneal_30000.jsonl              12  3ce89b73559cc868d4df81face7cb9b3407ab18a897f045d23796e4459f88dd1
+   dry_walls_b0.jsonl                   4  6fe524e63643cf92b5f468a9f7ab3a0f7fa728da1ac87b857689196403575c59
+   dry_walls_b1.jsonl                   4  82a6bcd657f3d6708f69d88e3c6e1bf9ec3694ae72d695beb71c5a030f38027f
+   dry_walls_b2.jsonl                   4  7e8e313a73ee8434bcb2d3c8d058382556543e51284b233a96d000e0cc423a65
+   dry_walls_b3.jsonl                   4  b3a0c7d2868a48286e8c6fc6491000dbedda57a145d99e7156e296035bb2de8c
+   dry_doors_r6_v0.03.jsonl            16  331971fbdff7441c8b81445277670f2d4cd02bc80d688efc0201909b0478e514
+   dry_doors_r6_v0.3.jsonl              4  afac8aa6bc2c7f8e0c37047e8bc3982e931be057018ea4bc9d213663c31ad995
+   dry_doors_r10_v0.03.jsonl           16  54842182b26b972b82cd22949a175600b4986825f5f7494c61586103ba04dad3
+   dry_doors_r10_v0.3.jsonl             4  3798643f683246f51ae1dfc4239d78007e25781a1b1a5e4dff990c4d85c2f036
+   dry_doors_r6_quench.jsonl            4  e7d6fa6c9ae3cdf2194e849ca86dc3e06c23cf66f72a9a9271fc62e14b7180a1
+   dry_doors_r10_quench.jsonl           4  cd79fd552a88bcfbc5ca90857a94646fba8bdd1bb24020b1ac7d3f10895d6ede
+   dry_pore.jsonl                       8  0db5b9fb37035ddfcb1b7ac9eb8c7e0e9745f4039f110abdc81186856bc3673c
+   dry_pin.jsonl                        8  c6bd270ff48a3371b9abdfce5939252cecb181ee5d652bf8d0df90ad919d312a
+   dry_ghost.jsonl                      8  bbefc1d4e1187f34aeb116c3e53286a55cc07d74fb0ea16fcd5b9f81b6f9367e
+   dry_pore_fit.jsonl                   4  be6909202c779eebee80c94206f0a4c3fa2d9689d363dbb9c019201f0c8f0b42
+   dry_pin_fit.jsonl                    4  190f858c12f5d3a30e76350f7df333d04119ec377872abb74107ef6c6c2b5f89
+   dry_pore_v0.03.jsonl                 4  5352b4559212bb29da6f17a52f68f68852c05455fd9edff7a760811d3b7ed845
+   dry_pore_v1.jsonl                    4  da31a3a7ef9cd51f438f4dc151fd67197304ec84c445df18f72edcc56973770e
+   dry_pore_straight.jsonl              4  1f54eaa59af90ed37e97af0349340b571f754d37c821b76d7251950ee2d467f2
+   dry_pore_uniform.jsonl               4  f6fdaefca4a3ef19240f461b99717c1817c86dca3d5de0f3986633bb4ef1f994
+   dry_pore_freeze.jsonl                4  603867692b6f6f664734581b1181f48ca68e0d2f6e79cd1d9b73ebdf842e2cc2
+   dry_pore_r3.jsonl                    4  3a9e5406413824a3b6d09112787fa52fccc2f88bc8899cb86a390b643d8b610e
+   dry_pore_r10.jsonl                   4  9dd772044d32b314bca2e19132fd5fcb91f841739b707bb8c0065087b5d99553
+   dry_pore_c3.jsonl                    4  17834e8908004a0a78ae8b0d7615ee0a6a81a837385c3410e73954cf23b6b3c8
+   dry_pore_c5.jsonl                    4  0ba0c2190525aa09ab470d2f840af036e4a8bfcd289cf3701b50dd2ab34d625b
+   dry_pore_heatbath.jsonl              4  49f8ab34797c764b5fe32ef38dc87a6704024121da58203ded14b0e57e6b5335
+   dry_anneal_3000.jsonl                4  a7240f0b86f97c51b9a487749769c2c3df50521fb8ae8598be0e1610ea651ed6
+   dry_anneal_30000.jsonl              12  5ca7a51465aa956244dc484df25554b18ee63ff4a31e4d2859178ffbd7b42b6d
 
 1. The machine
   PASS  1.1   recount: 152 of 152 runs; mismatches counted afresh 31259, kept by the sampler 31259
@@ -35,7 +35,8 @@ M9 exit test (dry run, pilot seeds): 152 runs
   PASS  1.1   doors_free: 136 of 136 runs; 0 doors used that are none by the wall angles, 2557 used, 2825 doors in all
   PASS  1.1   doors_sum: 136 of 136 runs; in 731575 by door and 731575 by energy, out 732232 and 732232
   PASS  1.1   count: 136 of 136 runs; ribbon by ribbon 9957, by the sampler 9957
-  PASS  1.1   pieces: 136 of 136 runs; 0 of 13116 pieces changed
+  PASS  1.1   pieces: 136 of 136 runs; 0 pieces changed or gone, 13116 at the end, 13116 at the start
+  PASS  1.1   closed: 136 of 136 runs; 0 closed ribbons changed or gone, 6174 at the end, 6174 at the start
   PASS  1.1   turnstile: 136 of 136 runs; 0 of 13116 pieces moved beyond their doors, largest move of a net side 2
   PASS  1.1   floor: 136 of 136 runs; 0 of 13116 pieces are shut and below their floor
   PASS  1.2   all ten tile orientations present in 120 of 120 layouts
@@ -233,5 +234,5 @@ M9 exit test (dry run, pilot seeds): 152 runs
   FAILS  6.2   ghost, fronts just met: meeting line over the strips beside it 1.24(0.35), predicted below 2
   holds  7.1   pore_heatbath over pore, mismatches at the end: 1.26(0.06), allowed 1 +- 0.20
 
-34 of 62 lines pass; failed: 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.4, 2.5, 2.5, 2.6, 3.1, 3.1, 4.3, 4.3, 4.3, 4.3, 4.3, 5.3, 5.1, 5.3, 5.2, 5.2, 6.1, 6.2, 6.2, 7.1, 7.1
+35 of 63 lines pass; failed: 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.4, 2.5, 2.5, 2.6, 3.1, 3.1, 4.3, 4.3, 4.3, 4.3, 4.3, 5.3, 5.1, 5.3, 5.2, 5.2, 6.1, 6.2, 6.2, 7.1, 7.1
 of the 20 lines in their first form 18 hold; not: 5.1, 6.2
