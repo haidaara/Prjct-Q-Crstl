@@ -1,0 +1,23 @@
+{
+ "gate": "G64H_test",
+ "title": "The ten checks of M9's runs by another hand: the program tried",
+ "commit": "0551ed7b7a3739e257ef5b5428071e62e9e472a0",
+ "passed": true,
+ "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "pieces, D, net, least, doors against src/measures/forced.py",
+   "passed": true,
+   "detail": "160 states, 4680 pieces, 1440 with ends, 540 doors; states that differ: none"
+  },
+  {
+   "name": "a fault in the state or in one number fails its check and no other",
+   "passed": true,
+   "detail": "30 faults: pore recount count, pore tiles, pore still, pore doors_free doors_sum, pore doors_sum, pore doors_sum, pore doors_sum, pore doors_sum, pore pieces[0], pore pieces[1], pore closed[0], pore closed[1], pore turnstile[0], pore floor[0], pore still[0], pore another layout, pin recount count, pin tiles, pin still, pin doors_free doors_sum, pin doors_sum, pin doors_sum, pin pieces[0], pin pieces[1], pin closed[0], pin closed[1], pin turnstile[0], pin floor[0], pin still[0], pin another layout; missed: none"
+  }
+ ],
+ "findings": [],
+ "seconds": 61.9
+}
