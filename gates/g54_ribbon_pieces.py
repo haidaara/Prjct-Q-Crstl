@@ -277,7 +277,7 @@ def part_c(workers):
                 "K": k, "error": err, "limit": rows[0]["limit"], "pieces": float(tables[:, :, 0].sum()),
                 "K_half": jackknife(tables, upto=half), "K_strain_out": jackknife(tables, strain=True),
                 "residuals": stiffness(tables)[1].tolist(), "residual_scatter": (own.std(axis=0, ddof=1) / math.sqrt(CHAINS)).tolist(),
-                "tau_int_energy_in_readings": float(np.mean([errors.tau_int(r["energy"]).tau for r in rows])),
+                "tau_int_energy_in_readings": float(np.mean([errors.tau_int(r["energy"])["tau_int"] for r in rows])),
                 "net2": (tables[:, :, 1].sum(axis=0) / tables[:, :, 0].sum(axis=0)).tolist(),
                 "G": (tables[:, :, 3].sum(axis=0) / tables[:, :, 0].sum(axis=0)).tolist()}
     return result
