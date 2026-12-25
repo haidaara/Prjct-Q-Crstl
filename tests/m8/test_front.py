@@ -64,6 +64,20 @@ def test_front_far_away_or_long_past_is_a_flat_temperature():
     assert same_state(a, b)
 
 
+def test_an_endlessly_wide_front_is_its_matched_uniform_cooling():
+    # ramp w and speed w / theta: every place is cooled over theta sweeps; for huge w at once
+    theta, w = 40.0, 1e12
+    a, b = (FrontSampler(cell199(), 0.0, seed="wide") for _ in range(2))
+    for f in (a, b):
+        f.run_attempts(199 * 20)
+        f.begin()
+    front, control = moving_front(4.0, w / theta, w, start=-w), uniform_ramp(4.0, theta)
+    for t in (10.0, 30.0, 39.0, 60.0):
+        a.run_to(t, front)
+        b.run_to(t, control)
+        assert same_state(a, b)
+
+
 # ---------------------------------------------------------------- temperature of a flip
 def test_a_flip_and_its_reverse_read_the_same_temperature():
     f = FrontSampler(cell199(), 0.0, seed="reverse")
@@ -260,3 +274,33 @@ def test_wrong_calls_are_refused():
     f.run_to(3.0, flat(1.0))
     with pytest.raises(ValueError):
         f.run_to(2.0, flat(1.0))               # the clock does not run backwards
+
+
+# ---------------------------------------------------------------- the reading of a run
+def test_density_of_the_exit_test_on_made_up_runs():
+    """A run with a known density in every bin must give that density back, for a front (also
+    in a window of its way) and for a control."""
+    from scripts.m8 import common as C
+    from scripts.m8 import exit_test as X
+    c = C.cell("w34")
+    per_bin = 2 * c.breadth * c.density / 1000.0
+    want = {k: 5.0 + k for k in range(64)}            # mismatches per 1,000 tiles at distance k + 1/2
+    behind = [[want[k] * per_bin for k in range(j - 3)] + [1e9] * 3 for j in range(1, c.travel + 1)]
+    free = c.height / 2 - C.STRIP - C.MARGIN
+    inside = [want[k] * per_bin * free for k in range(c.travel)]
+    for a, b in ((0, 10), (10, 30), (30, 55)):
+        mean = np.mean([want[k] for k in range(a, b)])
+        assert X.density({"behind": behind}, "w34", (a, b)) == pytest.approx(mean)
+        assert X.density({"inside": inside}, "w34", (a, b)) == pytest.approx(mean)
+    assert X.density({"behind": behind}, "w34", (0, 10), (38, 53)) == pytest.approx(9.5)
+
+
+def test_charges_count_every_mismatch_of_the_region_once():
+    from scripts.m8 import common as C
+    f = FrontSampler(C.cell("w34").state, 0.0, seed="charges", seed_strip=C.STRIP)
+    f.run(30)
+    got = C.charges(f)
+    y, families = f.mismatches_across(), f.bad_edges()[:, 1]
+    region = y <= C.STRIP + C.HALFWAY
+    assert got["count"] == np.bincount(families[region], minlength=5).tolist()
+    assert all(0 <= u <= n and (n - u) % 2 == 0 for u, n in zip(got["unpaired"], got["count"]))

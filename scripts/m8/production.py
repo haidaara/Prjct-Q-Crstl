@@ -21,9 +21,10 @@ def main(argv):
         for name, specs in P.conditions(part).items():
             t0 = time.time()
             results = C.run_condition(name, specs)
+            held = sum(r["held"]["E"] for r in results) / len(results)
             settled = sum(r["settled"]["E"] for r in results) / len(results)
             print(f"{part} {name}: {len(results)} runs, mean energy {sum(r['end']['E'] for r in results) / len(results):.1f}, "
-                  f"after settling {settled:.1f}, all checks {all(all(r['checks'].values()) for r in results)} "
+                  f"held {held:.1f}, settled {settled:.1f}, all checks {all(all(r['checks'].values()) for r in results)} "
                   f"({time.time() - t0:.0f} s)", flush=True)
 
 

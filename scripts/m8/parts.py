@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 PARTS = ("p1", "p2", "p3", "p4", "p5", "p6", "p7")
 DRY = False        # True: a tenth of the runs on pilot seeds and pilot hot starts
 
-SPEEDS = (0.003, 0.01, 0.03, 0.1, 0.3, 1.0)
+SPEEDS = (0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
 RAMP = 10.0                       # width of the ramp in the speed scan
 COLD = (6.0, 4.0)                 # freezing and repairing cold side
 OTHER_RAMPS = (3.0, 30.0)

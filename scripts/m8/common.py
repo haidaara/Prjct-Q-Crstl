@@ -10,6 +10,9 @@ same starts. Then one of three histories follows:
   uniform   the matched control: the whole cell cooled over theta = w / v sweeps;
   quench    the whole cell cold at once (theta = 0).
 
+Fronts and controls end at the same total time, are held for ``HOLD`` sweeps at the cold
+temperature and then settle for ``SETTLE`` sweeps at zero temperature.
+
 *Distance behind the front* is D = Y - y with Y the cold end of the ramp and y the distance
 from the seed line; *time since the front passed* is D / v. For the two controls the time is
 counted from the end of the cooling. Mismatches are read in bins of D one edge length wide,
@@ -52,8 +55,10 @@ CELLS = {"w34": ((13, 8), (55, 34)), "w55": ((21, 13), (55, 34)),
 STRIP = 4.0               # half width of the pinned strip
 MARGIN = 3.0              # mismatches closer than this to the strip are left out
 HOT = 72000               # sweeps at infinite temperature: five times the slowest time (exit test, Sec. 1)
-SETTLE = 300              # sweeps at zero temperature after a run
+HOLD = 1000               # sweeps at the cold temperature after the fronts have met
+SETTLE = 300              # sweeps at zero temperature after that
 ROW = 5.0                 # width of the rows of the drift profile
+HALFWAY = 36              # edge lengths from the strip at which the charges are read
 WAVES = ((1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (0, 4))
 
 _BUILT = {}
@@ -159,6 +164,8 @@ def one_run(spec):
             y = f.mismatches_across()
             d = y_front - y[y > edge]
             behind.append(np.bincount(np.floor(d[d >= 0]).astype(int), minlength=1).tolist())
+            if j == HALFWAY:
+                out["charges"] = charges(f)
         out["behind"] = behind          # behind[j-1][k]: mismatches with k <= D < k+1 at Y = STRIP + j
         end = at(c.height / 2)
     else:
@@ -169,10 +176,14 @@ def one_run(spec):
             f.run_to(theta + (j + 0.5) / v, profile)
             y = f.mismatches_across()
             inside.append(int((y > edge).sum()))
+            if j == HALFWAY // 2:
+                out["charges"] = charges(f)
         out["inside"] = inside          # inside[k]: mismatches in the whole free part at time (k + 1/2) / v
         end = theta + (c.height / 2 - STRIP) / v
     f.run_to(end, profile)
     out["end"] = reading(c, f)
+    f.run_profile(HOLD * f.n, flat(cold))
+    out["held"] = reading(c, f)
     f.run_profile(SETTLE * f.n, flat(math.inf))
     out["settled"] = reading(c, f)
     table = R.ribbons(f.faces(), f.periods, f.index_offset)
@@ -188,6 +199,30 @@ def one_run(spec):
     out["sweeps"] = f.sweeps
     out["seconds"] = round(time.time() - t0, 2)
     return out
+
+
+def charges(f):
+    """Mismatches as charges of their ribbons (M7: side +1 or -1, conserved per ribbon), in the
+    region between the strip and HALFWAY edge lengths from it. Every ribbon is cut where it
+    leaves the region; a piece with sides that do not cancel has its partners outside. Per
+    family: mismatches in the region, and the sum over pieces of |sum of sides| (unpaired)."""
+    count, unpaired = [0] * 5, [0] * 5
+    for r in R.ribbons(f.faces(), f.periods, f.index_offset):
+        if not r.mismatches:
+            continue
+        a = r.family
+        y = f.across(np.array([low for low, _ in r.rungs], dtype=float) + 0.5 * np.eye(5)[a])
+        side = np.zeros(len(y), dtype=int)
+        for k, q in r.mismatches:
+            side[k] = q
+        inside = y <= STRIP + HALFWAY
+        if not inside.all():                      # start the walk where the ribbon is outside
+            turn = -int(np.argmin(inside))
+            inside, side = np.roll(inside, turn), np.roll(side, turn)
+        piece = np.cumsum(~inside)[inside]
+        count[a] += int(np.abs(side[inside]).sum())
+        unpaired[a] += int(np.abs(np.bincount(piece, weights=side[inside])).sum()) if len(piece) else 0
+    return {"count": count, "unpaired": unpaired}
 
 
 def reading(c, f):

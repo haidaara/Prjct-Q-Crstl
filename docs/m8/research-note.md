@@ -50,6 +50,15 @@ asks for a check of it.
 of length L along its line has the time L / v to smooth it, against a relaxation time
 L^2 / (4 pi^2 D).
 
+**Growth in other models of quasicrystals.** Achim, Schmiedeberg and Löwen (arXiv:1405.5434, extract)
+grow 10- and 12-fold quasicrystals from a seed in a phase-field-crystal model. Near the triple
+point (weak driving force) growth is free of defects and the seed is continued exactly; far from it, local
+defects, phason flips in groups, appear in numbers that rise steeply with the driving force. So also there
+slow growth is good growth, for growth by attachment at a broad front. Hielscher, Martinsons,
+Schmiedeberg and Kapfer (arXiv:1906.07045, extract) find in a particle model that the perfect
+tiling is far from equilibrium at every temperature they study, and that single particles move by flips whose rate
+follows an activation law.
+
 ## 2. What M5 to M7 already fix
 
 * Equilibrium mismatches per tile: e(beta) = (2 beta - 1.3838) exp(-2 beta) + (2 beta +
@@ -108,7 +117,16 @@ density of the order (R / D) times a logarithm. This is an estimate, not a resul
    **Across** it, each new row takes over the position of the row before plus a small random
    step, so the tiling drifts away from the seed like a random walk (Joseph and Elser).
 
-With D = 0.5 and beta_c = 6, Pe = 1 at v = 0.6 for w = 10.
+D here is the diffusion constant of a mismatch, not the relaxation constant of phason waves.
+Measured on this cell at zero temperature (`scripts/m8/mismatch_walk.py`): 1.2 to 1.3 square
+edge lengths per sweep over distances of 2 to 6, falling to about 0.6 over 40. A mismatch
+moves by flips that cost nothing, which are accepted at every temperature, so the cold side does
+not slow it down. With D = 1.2 and beta_c = 6, Pe = 1 at v = 1.4 for w = 10.
+
+A second length is D / v, how far mismatches spread while the front advances by the same
+distance. For v = 0.1 it is 12 edge lengths, for v = 0.01 it is 120, more than the front travels
+on our cell (69). Behind a slow front there is therefore no place that is "far away" from the
+warm side. What a slow front leaves can only be judged on the finished cell.
 
 So the expected suppression by a slow front should be seen in the long waves along the front
 line, and **not** in the count of mismatches. This contradicts the usual reading of the
@@ -141,8 +159,18 @@ within a quarter of theta behind the cold end.
 | 480 | 64 | 22 | 11.5 | 10 |
 
 The narrow front leaves more, and the front approaches the control as it widens. The values of
-Pe are, from the top, 0.05, 0.6, 5; 0.01, 0.14, 1.3; 0.003, 0.03, 0.3. The order of the excess
+Pe are, from the top, 0.02, 0.23, 2.1; 0.005, 0.06, 0.5; 0.001, 0.014, 0.13. The order of the excess
 follows Pe.
+
+*The hot start matters for the control.* These runs began after 1,500 hot sweeps. The References
+thread repeated the table with 20 hot sweeps: the same fronts, but only half the mismatches in
+the uniform control (note 24). The reason is the memory of the ideal tiling. At theta = 120 the control gives
+14.2(0.8), 23.7(1.0), 33.9(0.9), 33.5(1.4) after 20, 200, 2,000 and 20,000 hot sweeps, while the
+fronts of w = 3 and 10 stay where they are. After 20 sweeps the long waves of the hot tiling have
+not grown yet, so uniform cooling only has to repair short distances; a front that takes 13,000 sweeps to
+cross the cell gives them the time. For the production runs the hot start is five times the
+slowest time of the hot tiling, which is its sliding away from the pinned strip: 14,400
+sweeps (pilot, four chains of 160,000).
 
 *Long waves after the whole cell is cold (24 runs), theta = 120.* 1/K of the longest wave along
 the front line: 0.013(2), 0.024(4), 0.034(7) for w = 3, 10, 30 against 0.062(8) after uniform
@@ -165,7 +193,8 @@ end, and the mean square drift of a row 40 edge lengths from the seed:
 what is left does not heal. With the warmer cold side the slowest front follows the seed.
 
 *Relaxation of the longest waves in equilibrium.* D = 0.22, 0.41, 0.57, 0.58 square edge
-lengths per sweep at beta 0, 1, 2, 3 (errors about a tenth).
+lengths per sweep at beta 0, 1, 2, 3 (errors about a tenth; to be measured again with
+`scripts/m8/wave_rates.py`).
 
 *A linear wave theory with these K and D and no fitted number* gives a drift at 40 of 0.91 at
 v = 1, beta_c = 4 (pilot 0.78), but 0.16 at v = 0.3 (0.72) and 0.003 at v = 0.01 (0.21). It
@@ -193,13 +222,16 @@ traps hold. It narrows only for the slowest front with the warmer cold side (0.0
 | Tang and Jarić, Phys. Rev. B 41, 4524 (1990) | on the page, earlier milestones |
 | Joseph and Elser, Phys. Rev. Lett. 79, 1066 (1997) | whole paper, text layer |
 | Joseph and Elser, Mater. Sci. Eng. A 294-296, 254 (2000) | whole paper, text layer |
+| References thread, note 24 (`brain-map/24-m8-research-crosscheck.md`), check of the first version of this note | whole |
 | Henley, in *Quasicrystals: The State of the Art* (1991), Secs. 6.5, 6.6, 11.8 | by the References thread (brain map 13, 20, 23) |
 | del Campo and Zurek, arXiv:1310.1600 | extract; Eq. 37 as quoted there |
 | Dziarmaga, Laguna and Zurek, cond-mat/9810396 | extract |
 | Volovik, cond-mat/9905320 | extract |
 | Krapivsky, arXiv:1001.0741 | extract |
 | arXiv:2401.04342 (slowly quenched Ising chains) | extract |
-| arXiv:1906.07045 (phasonic diffusion in a colloidal quasicrystal model) | extract |
+| Hielscher, Martinsons, Schmiedeberg and Kapfer, arXiv:1906.07045 | extract |
+| Achim, Schmiedeberg and Löwen, arXiv:1405.5434 | extract |
+| Gómez-Ruiz and del Campo, arXiv:1805.00525 (quantum chain, front against speed of sound) | extract |
 | Han et al., Nature Communications 12, 5790 (2021) | extract |
 | Zurek and Dorner 2008 | **not read** (page could not be opened) |
 
