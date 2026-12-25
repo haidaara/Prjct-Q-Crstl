@@ -374,6 +374,8 @@ def close():
         two("B w55", {"defect": max(m["defect"] for m in lines), "bound": [max(m["bound"][k] for m in lines) for k in range(3)],
                       **{key: sum(m[key] for m in lines) for key in ("states", "ribbons", "pieces")}})
         print("beside, settled:", {n: (m["defect"], max(m["bound"])) for n, m in b.items() if "settled" in n})
+    else:
+        g.unjudged("B w55: the statement and its bound", "waits for the hot starts and runs of G53")
     if c:
         for name, m in c.items():
             beta = float(name.split("/")[1])

@@ -1,10 +1,10 @@
 {
  "gate": "G54",
  "title": "The ribbon statement of the research note, Section 6, and the stiffness from the charges",
- "commit": "273f273b58b6bc9eb169d36b3e3683a0bb25c34a",
+ "commit": "0d4d0f5a983aa0014dd44d375219a2a1272b029a",
  "passed": false,
  "lines_passed": 4,
- "lines_unjudged": 0,
+ "lines_unjudged": 1,
  "status": "FAILED",
  "lines": [
   {
@@ -16,6 +16,12 @@
    "name": "A 29 tiles: the bound holds",
    "passed": true,
    "detail": "largest |net + (2 / sqrt 5) x| 1.000000000; lower index 2 at both cut rungs: 1.000000, at one: 0.723607, at none: 0.447214"
+  },
+  {
+   "name": "B w55: the statement and its bound",
+   "passed": false,
+   "unjudged": "waits for the hot starts and runs of G53",
+   "detail": ""
   },
   {
    "name": "C 3,571 tiles, beta 0: K within 5% of 0.766",
