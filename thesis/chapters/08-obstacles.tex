@@ -1,0 +1,80 @@
+\chapter{Pores and pinned regions}
+\label{ch:obstacles}
+
+\draftnote{Extended outline. The runs are finished and checked (9,072 runs, 42 of 42 criteria met; \texttt{docs/m7/}). The numbers are those after the acceptance tests, which replaced the first values at $\beta=4$ and corrected one exact
+table. The physical argument of \cref{sec:sinks} is marked for a deeper theoretical pass.}
+
+\section{Two kinds of obstacle}
+
+A \emph{pore} is a hole. The edges of its wall belong to one tile only and cost nothing. A \emph{pinned region} is a set of tiles that are present and never move. Both remove places where flips can happen. They differ in what they do to ribbons: a pore cuts them open and a pinned region leaves them closed (\cref{sec:obstaclebound}). Layouts: discs of radius 3, 6 and 10 (35, 142 and 389 tiles) in the cell
+of 1,364 tiles, four small discs, an ellipse, a smaller cell, and an open patch.
+
+\section{The lowest energy with an obstacle}
+
+\Cref{eq:bound} gives 2 for every layout with pinned regions on a cell and 0 for every layout with pores. All runs respected it. For the pore of radius 6 no run went below energy 1. A sharper form of the bound explains this. One ribbon with $D=-2$ ends on the wall where only a corner of $36^\circ$ fits; this fixes the last tile and with it the arrow on
+the open edge, and one mismatch must remain. The lowest energy depends on the exact shape of the wall and not only on the size of the hole.
+
+\section{Cooling with an obstacle}
+
+\Cref{tab:obstacles} is the central table of the chapter.
+
+\begin{table}[t]
+\centering
+\caption[Cooling with obstacles]{Cooling from a random tiling on 1,364 tiles, 100 runs per entry. $E_{\min}$ is the lowest energy seen. Fast: $\beta$ from 0 to 4 in $N$ sweeps. Slow: 0 to 8 in $4N$ sweeps.}
+\label{tab:obstacles}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{fast} & \multicolumn{2}{c}{slow}\\
+layout & $E_{\min}$ & energy & at $E_{\min}$ & energy & at $E_{\min}$\\
+\midrule
+no obstacle & 2 & 2.04(3) & 98 & 2.06(4) & 98\\
+pore, radius 3 & 0 & 2.99(21) & 5 & 1.60(14) & 23\\
+pore, radius 6 & 1 & 2.21(16) & 40 & 1.72(10) & 52\\
+pore, radius 10 & 0 & 0.63(11) & 64 & 0.21(6) & 88\\
+four pores, radius 3 & 0 & 0.46(11) & 73 & 0.15(4) & 86\\
+pinned, radius 3 & 2 & 3.48(25) & 58 & 2.38(8) & 82\\
+pinned, radius 6 & 2 & 2.64(18) & 85 & 2.06(3) & 97\\
+pinned, radius 10 & 2 & 2.24(8) & 91 & 2.02(2) & 99\\
+four pinned, radius 3 & 2 & 2.16(5) & 92 & 2.22(6) & 89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item A pore lowers the lowest energy, because the forced mismatches of the cell can leave through its wall. It does not make that energy easy to reach: with the small pore only 5 of 100 fast runs arrive.
+\item A pinned region never lowers the energy and slows healing. The smaller it is, the stronger the effect.
+\item More wall helps. One large pore or four small ones cut more ribbons than one small pore.
+\end{itemize}
+
+\section{A pore as a source and a sink}
+\label{sec:sinks}
+
+In every run that ended below its starting energy an open ribbon had changed its net side, as \cref{eq:open} requires. A mismatch made or removed at a wall costs 1 and not 2, so single mismatches at a wall become rare as $e^{-\beta}$, while pairs in the bulk become rare as $e^{-2\beta}$. On the pore of radius 10 the mean number of single mismatches is 3.35, 1.49 and 0.72 at $\beta=3$, 4 and 5, against 7.86, 1.12 and 0.18 in pairs. Below some temperature the singles that belong to the wall are therefore the majority, and a run that stops a little above the lowest energy need not be
+in a trap. After
+damage next to a pore 48, 52 and 79 of 100 runs (radius 3, 6 and 10) end below the energy they started from.
+
+\section{Mismatches near a wall in equilibrium}
+\label{sec:walls}
+
+\begin{itemize}
+\item Next to a pinned region (radius 6) the edges that can change hold fewer mismatches than the same edges without it: the ratio is 0.772(2), 0.704(6) and 0.673(9) at $\beta=2$, 3 and 4.
+\item At the wall of the pore of radius 6 the ratio is 0.895(2), 1.000(4) and 1.179(12): slightly fewer at high temperature, more at low temperature.
+\item At the outer rim of an open patch the density relative to the bulk is 0.922(1), 1.084(2) and 1.310(5). The ratio rises on cooling as at the pore.
+\item The effect of the pinned region fades over about five edge lengths. It has no theory yet.
+\end{itemize}
+
+\section{Holding at one temperature}
+
+At $\beta=3.5$ the median time to reach energy 2 is 393 sweeps without obstacle. With pinned discs of radius 3, 6 and 10 it is 3,383, 1,163 and 350 sweeps. Small pinned regions slow healing by almost a factor of ten, and large ones do not. The order stays the same when time is counted per vertex that can move. This is unexplained.
+
+\section{A new slow coordinate}
+
+An obstacle breaks the symmetry of a uniform shift, and the position of the tiling in perpendicular space relative to the obstacle becomes a slow variable: up to several thousand sweeps at $\beta=4$. This was found after the first runs, whose start had been discarded over too short a time at $\beta=4$. The densities in \cref{sec:walls} are from later runs of 96,000 sweeps with hot and ideal starts.
+
+\section{Discussion (to be written)}
+
+\begin{itemize}
+\item One picture: mismatches carry a conserved charge on each ribbon. A pinned inclusion conserves it, a pore wall is a source and a sink.
+\item What can be compared with the experiment on growth round pores~\cite{Wang2025} and what cannot: nothing here grows, and no hidden shift $h$ can arise (\cref{cor:height}).
+\item Limits: one shape family, one energy, two dimensions; which end tiles fit decides the lowest energy, so averages over random pore shapes would be needed for a general statement.
+\end{itemize}

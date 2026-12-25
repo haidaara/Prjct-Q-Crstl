@@ -1,0 +1,28 @@
+\chapter{Code, data and how to repeat the results}
+\label{app:repro}
+
+The code, the protocols and the records are in the repository \fillin{address and archived version}. The parts used in each chapter are:
+
+\begin{table}[h]
+\centering
+\caption{Where to find what}
+\label{tab:repo}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+chapter & folders\\
+\midrule
+\ref{ch:model} & \texttt{src/lattice}, \texttt{src/energy}, \texttt{docs/m1}, \texttt{docs/m3}\\
+\ref{ch:measures} & \texttt{src/measures}, \texttt{docs/m2}\\
+\ref{ch:method} & \texttt{src/sampler}, \texttt{docs/m4}, \texttt{gates}\\
+\ref{ch:equilibrium} & \texttt{scripts/m5}, \texttt{docs/m5}\\
+\ref{ch:annealing} & \texttt{src/annealing}, \texttt{scripts/m6}, \texttt{docs/m6}\\
+\ref{ch:obstacles} & \texttt{scripts/m7}, \texttt{docs/m7}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The figures of \cref{ch:background,ch:model,ch:method,ch:equilibrium} are drawn from the project's code and stored results by the script \path{thesis/figures/make_figures.py}. The closed formulas of \cref{ch:model} are checked by \path{thesis/check/check_model.py}, and the numbers in the text against the records by
+\path{thesis/check/check_thesis.py}.
+
+\draftnote{To add at the end: software versions, seeds, run times, and the permanent archive of the raw chains, which are too large for the repository.}

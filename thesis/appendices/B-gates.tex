@@ -1,0 +1,29 @@
+\chapter{Acceptance tests}
+\label{app:gates}
+
+The 46 tests of \cref{sec:gates} fall into the groups of \cref{tab:gates}. Protocols, pass criteria, amendments and logs are in the folder \texttt{gates/} of the repository, one record for each test.
+
+\begin{table}[h]
+\centering
+\caption[Groups of acceptance tests]{Groups of acceptance tests and their outcome. ``Failed as written'' means that at least one criterion fixed beforehand was not met. No conclusion of the thesis rests on a criterion that failed.}
+\label{tab:gates}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+subject & outcome\\
+\midrule
+wrong input, invalid cells and files & passed after repairs to the code that checks its input\\
+interrupted and restored runs & passed after one repair\\
+error bars & failed as written; the tool was revised and then passed 214 of 214 checks\\
+published numbers and their errors & failed as written; one error bar was two times too small, the rest concerned small biases of estimators\\
+random number generators & 21 of 22; a generator broken on purpose was seen by one test only\\
+low-temperature law with counted coefficients & passed 25 of 25\\
+time reversal in equilibrium & passed 16 of 16\\
+isotropy and stiffness by two routes & 12 of 14; the size law predicted beforehand was wrong at $\beta=2$\\
+damaged copies of the program & 33 of 38 noticed; five new tests close the gaps\\
+rebuild from an empty directory & results equal digit for digit; three tests failed as written, none in the core\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\draftnote{To be expanded to one line per test from \texttt{gates/records/STATUS.md} when the last open test (the full run on the author's own Windows computer) is done.}

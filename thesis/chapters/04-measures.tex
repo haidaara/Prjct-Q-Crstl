@@ -1,0 +1,117 @@
+\chapter{Measures of order}
+\label{ch:measures}
+
+A tiling can be ordered or disordered in several senses. This chapter defines the quantities measured later, gives the value each one has in an ideal tiling, and says
+what each can and cannot show. The energy of \cref{ch:model} counts local errors. The width in perpendicular space and the stiffness describe slow undulations that no
+local count sees. Diffraction connects both to experiment.
+
+\section{Strain and fluctuating coordinate}
+
+On a periodic cell the strain does not have to be fitted. The two period vectors have known images in the plane and in perpendicular space, $\mathsf{R}$ and $\mathsf{H}$ (as $2\times2$ matrices with the images of $u$ and $v$ as columns), and
+\begin{equation}
+  \mathsf{E}=\mathsf{H}\,\mathsf{R}^{-1}
+  \label{eq:strain}
+\end{equation}
+exactly. The fluctuating coordinate $\tilde{\bfh}$ of \cref{eq:htilde} is then periodic, and a vertex and all its periodic images have the same value. (The formula printed as
+Eq.~(6.6) in ref.~\cite{TangJaric1990} has the opposite sign; the later paper of Jeong and Steinhardt has the sign used here~\cite[Eq.~(6)]{JeongSteinhardt1993}.) On an open patch the strain is found by a least-squares plane, as in ref.~\cite[Eq.~(2.11)]{TangJaric1990}.
+
+\section{Width in perpendicular space}
+\label{sec:width}
+
+The basic measure of phason disorder is the mean square width
+\begin{equation}
+  W^2=\frac1N\sum_{\text{vertices}}\left|\tilde{\bfh}-\overline{\tilde{\bfh}}\right|^2 ,
+  \label{eq:width}
+\end{equation}
+where the bar is the mean over the tiling. It does not change when the tiling as a whole is shifted. In an ideal Penrose tiling the vertices fill the four windows evenly. A pentagon of circumradius $R$ has mean square radius
+$R^2(2+\cos72^\circ)/6$. The windows have $R=1$ and $\tauG$ and areas in the ratio $1:\tauG^2$, so
+\begin{equation}
+  W^2_{\text{ideal}}=\frac{2+\cos72^\circ}{6}\;\frac{1+\tauG^4}{1+\tauG^2}=0.8354 .
+  \label{eq:idealwidth}
+\end{equation}
+A finite piece samples the windows at a finite number of points and deviates a little. A patch of 4,406 tiles gives 0.8322.
+
+By \cref{eq:loglaw} the width of a disordered tiling grows with its size. Widths may therefore be compared only at equal size, and the useful quantity is the slope of $W^2$ against $\ln N$, which gives
+$K$. To see the thermal part at low temperature the value at $T=0$ must be subtracted. On a periodic cell that value is \emph{not} \cref{eq:idealwidth}, and not the width of the cell one started from. The lowest level contains many tilings, and the limit of
+the equilibrium mean is the average over all of them. \Cref{sec:stiffness} shows how much depends on this.
+
+\section{Is it a Penrose tiling? The window test}
+\label{sec:window}
+
+A tiling is a cut through the five-dimensional lattice, and so a piece of a Penrose tiling, if one common position of the four windows holds every vertex (\cref{sec:lift}). The position is unknown. It is chosen here so that the vertex that sticks out most sticks out as little as
+possible. This is a small linear programme with an exact solution. Its value, the \emph{window excess}, is negative exactly when all vertices fit strictly inside.
+
+The test is strict in one direction only. On the 29-tile cell 24 of the 32 tilings of lowest energy have a negative excess and no other tiling has one; the other eight lowest tilings belong to singular grids or fit no window. So ``lowest energy'' and ``cut of the lattice'' are different statements, and both are reported where it matters. Near a pore they come apart completely. All shared edges can match while no window fits,
+because the error has been pushed into the hole.
+
+\section{Fluctuation spectrum and stiffness}
+\label{sec:spectrum}
+
+The stiffness can be read from single waves as well as from the width. With the area $A$ of the cell and $\tilde{\bfh}(\bfr)$ interpolated linearly over each tile, let
+\begin{equation}
+  \tilde h_j(\bfq)=\int_A \dd^2r\;\tilde h_j(\bfr)\,e^{-i\bfq\cdot\bfr},\qquad
+  \mean{|\tilde h_j(\bfq)|^2}=\frac{A}{K q^2}\quad(q\to0),
+  \label{eq:spectrum}
+\end{equation}
+for the wave vectors $\bfq\neq0$ allowed by the periods. The second relation follows from \cref{eq:elastic} by equipartition. It gives a value of $K$ for every wave, and a flat set of values
+shows that the elastic theory applies. Henley recommends this route over the fit of the width, because the width mixes in short waves for which the theory is not meant~\cite[Sec.~8.4.2]{Henley1999}.
+
+How the surface is sampled matters. If the integral is replaced by a sum over vertices, the short waves come out wrong: in random tilings the value of $K$ drifts upward beyond $q\approx0.5$ (edge length 1). With the interpolated surface, which has a closed form for every rhombus, it stays
+between 0.73 and 0.75 up to $q\approx1.5$. The interpolation follows an idea of Jeong and Steinhardt~\cite{JeongSteinhardt1993}, who in addition smooth the surface; that step is left out here.
+
+\section{Diffraction}
+
+The structure factor $|\sum e^{i\mathbf Q\cdot\bfr}|^2/N$ of the vertices has its peaks at
+$\mathbf{Q}=\frac{4\pi}{5}\sum_a m_a\epar{a}$ for integers $m_a$~\cite[Eqs.~(2.16)--(2.24)]{TangJaric1990}. On a periodic cell each peak sits exactly on a reciprocal lattice vector. For an ideal tiling the height of a peak per vertex is the Fourier transform of the
+four windows, so theory and measurement can be compared without a free parameter. On the 4,406-tile patch four peaks have measured heights 0.148, 0.216, 0.578 and 0.815, where the windows give 0.146, 0.214, 0.577 and 0.814. In a random tiling the heights fall with size
+(\cref{sec:random}), so they too are compared only between tilings of one size.
+
+\section{Local patterns}
+
+\subsection{Vertex types}
+
+A Penrose tiling has eight types of vertex when the arrows are taken into account~\cite{deBruijn1981b,SteurerDeloudi2009}. A vertex whose ring of tiles and arrows is none of the eight is called foreign. In a lowest-energy cell only 3 or 4 vertices are foreign, all close to the two mismatches. At infinite
+temperature about half are.
+
+\subsection{C clusters}
+
+The number of C clusters per area, divided by the ideal value $1/(3\tauG+1)$, is a measure of order that knows nothing about arrows~\cite{JeongSteinhardt1997}. It is 0.996 for the lowest-energy cell of 3,571 tiles and below 0.03 at infinite temperature. The Penrose value is the maximum over all rhombus
+tilings, so the ratio can never exceed 1 in a large tiling.
+
+\subsection{Flippable vertices}
+
+The share of vertices at which a flip is possible is 0.31 at infinite temperature. It enters the dynamics directly, since a move can only happen there.
+
+\section{Which measure for which question}
+
+\begin{table}[t]
+\centering
+\caption[Measures of order]{The measures and what each can show. ``Hot'' is the four-level model at infinite temperature.}
+\label{tab:measures}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+measure & ideal & hot & does not show\\
+\midrule
+energy per tile & $2/N$ on a cell & 0.384 & long waves; whether the state is a Penrose tiling\\
+width $W^2$ & 0.8354 & grows as $\ln N/(2\pi K)$ & where the disorder sits\\
+window excess & negative & positive & how much is wrong: one bad vertex is enough\\
+stiffness $K$ & infinite & 0.76 to 0.77 & defined for an ensemble, not for one state\\
+peak heights & transform of windows & fall with size & local errors at low density\\
+C clusters & 1 & below 0.03 & long waves with few local errors\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:measures} sums up. In the following chapters the energy counts mismatches, the width and the stiffness describe long-wave order, and the window test decides whether a state that looks healed is a Penrose tiling. No single one of them is ``the'' order parameter. In particular the
+overlap with a reference tiling is not used as a measure, because on a periodic cell every shifted Penrose tiling is as good as the reference.
+
+\section{Infinite temperature as a test}
+\label{sec:infinite}
+
+All measures were tested where the answer is known. On the 29-tile cell the exact mean width at infinite temperature, over all 13,888 states, is 1.036562. On larger cells random tilings have $W^2=1.2407$, $1.4397$, $1.6377$, $1.8419$ and $2.0428$ on 76 to 3,571
+tiles. A straight line in $\ln N$ has the slope $0.2079\pm0.0020$, hence
+\begin{equation}
+  K_\infty=0.766\pm0.008 ,
+\end{equation}
+to be compared with $0.740\pm0.032$ from Tang and Jari\'c~\cite[Table~I]{TangJaric1990}. The error first given for this fit was half as large. A later test showed that it was too small, and the value above is the corrected one (\cref{app:amendments}). Random tilings without the restriction to four levels are softer: Strandburg, Tang and Jari\'c found $K=0.60\pm0.02$ on the same five cells~\cite{StrandburgTangJaric1989}.

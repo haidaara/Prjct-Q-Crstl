@@ -1,0 +1,80 @@
+% Page layout of the thesis. Everything that a university may want changed is in this one file.
+% Values follow one university library's public thesis guidelines (read 25 December 2026): margins 3.5 cm left,
+% 2.5 cm right, 3 cm top and bottom; 12 pt Times; double spacing; first-line indent 1.5 cm; chapter
+% titles 16 pt, capitals, centred, not bold; page numbers bottom centre. Another university: edit here.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qthesis}[2026/12/25 thesis layout]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{mathptmx}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[a4paper,left=3.5cm,right=2.5cm,top=3cm,bottom=3cm]{geometry}
+\RequirePackage{setspace}
+\RequirePackage{indentfirst}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,multirow}
+\RequirePackage{caption}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{csquotes}
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none,giveninits=true,maxbibnames=8,
+  url=false,isbn=false,doi=true]{biblatex}
+\setcounter{biburlnumpenalty}{100}\setcounter{biburllcpenalty}{100}\setcounter{biburlucpenalty}{100}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage[nameinlink]{cleveref}
+
+\doublespacing
+\setlength{\parindent}{1.5cm}
+\captionsetup{font={stretch=1.1,small},labelfont=bf,margin=0.5cm}
+\setlist{nosep}
+
+% ---- headings
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{16}{20}\selectfont\centering}{\MakeUppercase{\chaptertitlename}\ \thechapter}{0.6em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.3em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% ---- statements
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\crefname{proposition}{proposition}{propositions}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{corollary}{corollary}{corollaries}
+
+% ---- notes that must disappear before submission: \draftnotesfalse in main.tex
+\newif\ifdraftnotes
+\draftnotestrue
+\newcommand{\draftnote}[1]{\ifdraftnotes
+  \par\smallskip\noindent\fcolorbox{gray!60}{gray!10}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \setstretch{1.05}\footnotesize\textbf{Draft note.} #1}}\par\smallskip\fi}
+\DeclareRobustCommand{\fillincolor}{\color{BrickRed}}
+\newcommand{\fillin}[1]{{\fillincolor[#1]}}
+
+% ---- symbols
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfr}{\mathbf{r}}
+\newcommand{\bfh}{\mathbf{h}}
+\newcommand{\bfq}{\mathbf{q}}
+\newcommand{\bfn}{\mathbf{n}}
+\newcommand{\epar}[1]{\mathbf{e}^{\parallel}_{#1}}
+\newcommand{\eperp}[1]{\mathbf{e}^{\perp}_{#1}}
+\newcommand{\Zfive}{\mathbb{Z}^5}
+\newcommand{\mean}[1]{\left\langle #1 \right\rangle}
+\newcommand{\tauG}{\tau}
+\newcommand{\tint}{\tau_{\mathrm{int}}}
+\newcommand{\dd}{\mathrm{d}}
+\endinput

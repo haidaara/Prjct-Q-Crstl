@@ -1,0 +1,29 @@
+\chapter{Exact results on small cells}
+\label{app:exact}
+
+Two cells are small enough to list every state. States that differ by a translation which keeps the index are counted once.
+
+\begin{table}[h]
+\centering
+\caption[Exact fixtures]{Number of tilings at each energy, found by a search that does not use flips and again by following flips.}
+\label{tab:fixtures}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+energy & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 & all\\
+\midrule
+11 tiles & 8 & 10 & 2 & & & & & & & & 20\\
+29 tiles & 32 & 356 & 1,478 & 3,038 & 3,706 & 2,916 & 1,626 & 618 & 110 & 8 & 13,888\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From the table every equilibrium average of the energy follows by summation, with $g(E)$ the entries of a row:
+\begin{equation}
+  \mean{E}=\frac{\sum_E g(E)\,E\,e^{-\beta E}}{\sum_E g(E)\,e^{-\beta E}} .
+\end{equation}
+On 29 tiles this gives 6.561196, 4.248673 and 2.387839 at $\beta=0.5$, 1 and 2. The slowest relaxation times of the sampler on this cell are 17, 125 and 917 sweeps at $\beta=2$, 3 and 4.
+
+With tiles pinned, shifted copies of a tiling are different states. The 29-tile cell with its pinned region has 6,624 states, 32 of them at the lowest energy, and its slowest times are 196, 1,363 and 9,987 sweeps at $\beta=2$, 3 and 4. An earlier table that merged shifted copies was wrong and has been replaced.
+
+\draftnote{To add: the 29-tile cell with a pore, the six rings of \texttt{scripts/m7/rings.py}, and the transition table as a data file.}

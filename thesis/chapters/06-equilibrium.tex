@@ -1,0 +1,136 @@
+\chapter{Equilibrium}
+\label{ch:equilibrium}
+
+\section{Purpose and protocol}
+
+This chapter repeats the equilibrium study of Tang and Jari\'c with independent programs, exact tests, more tiles and longer runs. It has two purposes. The later chapters need a sampler and an energy that are known to be right, and the
+comparison with 1990 provides this. The chapter also fixes the equilibrium density of mismatches and the stiffness, which are the reference for everything that happens out of equilibrium.
+
+The runs covered fourteen inverse temperatures from $\beta=0$ to 4, the grid of ref.~\cite{TangJaric1990}, on cells of 76, 199, 521, 1,364 and 3,571 tiles, with eight chains at every point. Two chains started from the lowest-energy cell, two from its half turn and
+four from random tilings. The largest of these cells was left out at $\beta=4$, and three supercells were added at $\beta=1$. This scan has 72 points and 576 chains. At $\beta=2.5$, 3 and 3.5 a cell of 9,349 tiles was added later with 28 more chains. Before the production runs 40 pass criteria were fixed in writing. 38 were met. The two that were not are reported in \cref{sec:stiffness,sec:chains}.
+
+Published values that exist only in figures were read from the page images. The reading error is stated with them.
+
+\section{Energy}
+
+\subsection{One temperature, eight cells}
+
+\Cref{tab:beta1,fig:size} compare the energy per tile at $\beta=1$. All eight values agree with Fig.~17 of ref.~\cite{TangJaric1990} within the published error of about 0.001. At fixed size the energy depends on the strain. Cells of 76, 304 and 684 tiles have the same strain and approach a limit about 0.005 above that of the unstrained tiling. Extrapolation to
+infinite size and zero strain gives
+\begin{equation}
+  e(\beta=1)=0.1601(1),
+\end{equation}
+where the error is the spread between three ways to extrapolate. The published fit gives 0.1600. The data also decide the form of the strain dependence. A term quadratic in the strain fits (chi-square 5.7 with 3 degrees of freedom), and a linear one does not (25 with 3). This is what an unlocked phase requires (\cref{sec:locking}).
+
+\begin{table}[t]
+\centering
+\caption[Energy at $\beta=1$]{Energy per tile at $\beta=1$. Digits in brackets are the standard error of the last digits. The published values are read from Fig.~17 of ref.~\cite{TangJaric1990}; their error is about 0.001.}
+\label{tab:beta1}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+tiles & this work & Fig.~17 & cell\\
+\midrule
+76 & 0.14642(26) & 0.1462 & $(3,2)$\\
+199 & 0.15374(19) & 0.1542 & $(5,3)$\\
+304 & 0.16039(15) & 0.1600 & $2\times2$ of 76\\
+521 & 0.15760(11) & 0.1574 & $(8,5)$\\
+684 & 0.16279(9) & 0.1630 & $3\times3$ of 76\\
+796 & 0.15905(9) & 0.1596 & $2\times2$ of 199\\
+1,364 & 0.15925(5) & 0.1590 & $(13,8)$\\
+3,571 & 0.15974(3) & 0.1597 & $(21,13)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{size}
+\caption[Energy at $\beta=1$ for eight cells]{Energy per tile at $\beta=1$. The open symbols are the published values, drawn slightly to the right. The dashed line is the published value for infinite size.}
+\label{fig:size}
+\end{figure}
+
+\subsection{All temperatures}
+
+Tang and Jari\'c summarise their energies at infinite size by two fits~\cite[Eqs.~(6.11), (6.12)]{TangJaric1990},
+\begin{align}
+  e&=(2\beta-1.3838)\,e^{-2\beta}+(2\beta+2.1820)\,e^{-4\beta} & (1<\beta<4),\label{eq:tjlow}\\
+  e&=0.3841-0.279\,\beta+0.0436\,\beta^2+0.0164\,\beta^3-0.0051\,\beta^4 & (\beta<1),\label{eq:tjhigh}
+\end{align}
+with an error of about 0.0005. \Cref{fig:energy}(a) shows the difference between the energies found here and these fits. It never exceeds the published error.
+
+The extrapolation to infinite size needs care at low temperature. Up to $\beta=1.25$ a straight line in $1/N$ describes the cells. From $\beta=1.5$ on it does not. The reason is simple: every cell has the two forced mismatches, which contribute $2/N$ whatever the temperature, and at low temperature the small cells hold
+nothing else. The extrapolated energy then depends on the form of the fit, and the difference between two forms is quoted as its error, for example $e(\beta=2)=0.0499(2)$. From $\beta=2.5$ on the extrapolation was shown to be wrong by a direct test. The line through the smaller cells predicted 0.02433, 0.01096 and 0.00454 for the cell of 9,349
+tiles at $\beta=2.5$, 3 and 3.5. The measured energies are 0.024842(11), 0.011618(9) and 0.005159(6). They lie 0.00015, 0.00012 and 0.00003 above \cref{eq:tjlow}, well inside its error. An earlier version of this work had reported energies 5\% and 15\% below the published fit at $\beta=3$ and 3.5. That was an artefact of the extrapolation and is withdrawn.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{energy}
+\caption[Energy and specific heat against temperature]{(a) Energy per tile minus the published fits, \cref{eq:tjlow,eq:tjhigh}, times 1,000. Circles: extrapolated to infinite size; the error from $\beta=1.5$ on is the difference between two forms of the fit. Diamonds: the cell of 9,349 tiles, not extrapolated. The grey band
+is the published error. (b) Specific heat per tile. Circles: the largest cell of the scan (3,571 tiles, and 1,364 at $\beta=4$). Squares and line: published points, read from the figure, and the derivative of the published fits.}
+\label{fig:energy}
+\end{figure}
+
+\subsection{The density of thermal mismatches}
+
+\Cref{eq:tjlow} shows what controls the energy at low temperature. By \cref{prop:balance} mismatches are created in pairs, a pair costs 2, and the leading factor is $e^{-2\beta}$. On a small cell this can be made exact. If $\Omega_0$ and $\Omega_1$ are the numbers of tilings with the lowest and the next energy,
+then for $\beta\to\infty$
+\begin{equation}
+  \mean{E}-2\;\simeq\;\frac{2\,\Omega_1}{\Omega_0}\,e^{-2\beta}.
+  \label{eq:lowT}
+\end{equation}
+On the 29-tile cell $\Omega_0=32$ and $\Omega_1=356$ (\cref{tab:levels}). The law was confirmed with counted coefficients on 29, 76 and 199 tiles.
+
+\draftnote{The factor $2\beta-1.3838$ in \cref{eq:tjlow} is an empirical fit. Tang and Jari\'c motivate its form by the worms. An argument for the term $2\beta e^{-2\beta}$ from the length of the worms belongs here, together with the stiffness law of \cref{sec:stiffness}. It is on the list for a deeper theoretical pass.}
+
+\section{Specific heat and entropy}
+
+The specific heat, \cref{fig:energy}(b), has a broad maximum near $\beta=2$. The highest value on the temperature grid is 0.2649(13) at $\beta=2$; the published fit has its maximum, 0.268, at $\beta=1.91$. All thirteen points that could be read from Fig.~19 of ref.~\cite{TangJaric1990} agree within two combined errors. The maximum does not grow with the
+size of the cell. The slope of the measured energies between $\beta=1.75$ and 2.25 gives $c=0.184$, 0.242, 0.264, 0.266 and 0.266 at $\beta=2$ on 76, 199, 521, 1,364 and 3,571 tiles. A phase transition would show as a peak that sharpens with size, and there is none. Strandburg and Dressel had read the first maximum of the specific heat of their model as a sign of a
+transition~\cite{StrandburgDressel1990}.
+
+The entropy difference between two temperatures is an integral over the measured energy. On the 29-tile cell it gives 0.20946(4) per tile between infinite and zero temperature, where counting gives $\ln(13{,}888/32)/29=0.20942$. For the infinite tiling the integral gives an entropy at infinite temperature of 0.3914, against 0.393(2) in ref.~\cite[Eq.~(6.14)]{TangJaric1990}. The error of the value
+found here is dominated by the integration and by the extrapolation at low temperature and was not estimated. The two numbers are consistent, and this is not an independent confirmation.
+
+\section{Phason stiffness}
+\label{sec:stiffness}
+
+\subsection{Infinite temperature}
+
+Three fits of the width against $\ln N$ and the direct measurement of the longest waves give $K=0.76$ to 0.77 at $\beta=0$, with 0.739(5) for the single longest wave of the largest cell. The published value is 0.740(32).
+
+\subsection{The slope of the width and a failed criterion}
+
+Tang and Jari\'c plot the slope of $W^2$ against $\ln N$, multiplied by $e^{2\beta}$, after subtracting ``the corresponding zero-temperature value'' of the width~\cite[p.~4541, Fig.~22]{TangJaric1990}. By \cref{eq:loglaw,eq:kbeta} the product should tend to a constant at low temperature. The criterion fixed here before the
+runs subtracted the width of the ideal tiling of each cell. With this choice the comparison agrees up to $\beta=1.5$ and fails from 1.75 on (triangles in \cref{fig:stiffness}). At $\beta=3.5$ the slope is even negative.
+
+The cause was found afterwards. The lowest level of a cell is a set of many tilings that are connected by free flips. In equilibrium at low temperature the cell visits all of them, so the zero-temperature value of the width is the average over the whole level and not the width of one member. On 76 tiles the ideal tiling has 0.82259 and the average is 0.83088(2). On 3,571 tiles they are nearly equal, 0.83537 and 0.83538.
+The wrong choice therefore adds a spurious slope, and the factor $e^{2\beta}$ magnifies it. With the average $W_0^2$ subtracted, the same chains under the same criterion agree with the published figure at all 13 temperatures (circles). The first outcome of the test remains a failure. The second was obtained after the cause was known, and it is reported as
+such.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{stiffness}
+\caption[Phason stiffness against temperature]{(a) Slope of the width against $\ln N$, times $e^{2\beta}$. Squares: published. Triangles: this work with the width of the ideal tiling subtracted, the criterion that failed; the point at $\beta=3.5$, $-0.245$, lies below the frame. Circles: the same data with the average width of the lowest level subtracted, five cells.
+Diamonds: the same from the three largest cells, 1,364 to 9,349 tiles. (b) Stiffness from the two longest waves of the 3,571-tile cell.}
+\label{fig:stiffness}
+\end{figure}
+
+\subsection{Is there an ordered phase?}
+
+With five cells the product appeared to level off near 0.95 from $\beta=2.5$ to 3.5, below the published points. A single further cell showed that this was an effect of the small cells. The three largest cells, up to 9,349 tiles, give 0.994(11), 1.130(9) and 1.150(17) at $\beta=2.5$, 3 and 3.5. The published values are 1.00(9), 1.10(30) and 1.10(40).
+So the width still grows with the size at $\beta=3.5$, at the rate expected of an unlocked phase whose stiffness grows as $e^{2\beta}$. There is no sign of a locked phase down to this temperature. This agrees with the theory of \cref{sec:locking} and with Tang and Jari\'c. It does not test the model of Strandburg and Dressel, in which double arrows may be violated too.
+
+At moderate temperatures the stiffness is $K=2.54$ to 2.60 at $\beta=1$ and 10.4 to 11.3 at $\beta=2$ (\cref{fig:stiffness}(b)). The ranges are the difference between the two routes of \cref{sec:spectrum} and have to be read as a systematic error. At $\beta=2$ the values still rise with the wavelength, so the long-wave limit is not reached on these cells.
+
+\section{Were the chains in equilibrium?}
+\label{sec:chains}
+
+At all 72 points of the scan the chains started from the lowest energy and those started from random tilings gave the same energy and width within errors. The root mean square of the differences is 0.99 and 1.06 combined standard errors. For energy and width at least six of the eight chains reached a plateau in the blocking analysis at every point. The second failed criterion concerns the longest wave. At $\beta=3.5$ its correlation time on the two largest cells of the scan was too long
+for the planned chains, and its error bar could not be certified at 2 of 72 points. Chains four times longer gave the same values within 1.2 combined errors.
+
+The hidden motion of \cref{sec:oddmode} is present as well. On 76 tiles the passage between the two sets of lowest states takes about a hundred sweeps at $\beta=3$ and several hundred at $\beta=4$. It does not affect any number in this chapter, because all of them are even under the half turn.
+
+\section{Summary}
+
+Energies, specific heat and stiffness of the four-level model agree with the values of 1990 at every temperature where both exist, with smaller statistical errors. Two criteria out of 40 failed. One was a wrong definition of the reference width and is understood; the other was a question of run length. The tiling has no ordered phase down to $\beta=3.5$. At low temperature the equilibrium state is a
+dilute gas of pairs of mismatches, with a density proportional to $e^{-2\beta}$ up to a factor that varies slowly.

@@ -1,0 +1,54 @@
+% Master's thesis, working draft. Build: latexmk -pdf main.tex (see README.md).
+\documentclass[12pt,oneside]{report}
+\usepackage{qthesis}
+\addbibresource{references.bib}
+\graphicspath{{figures/}{../docs/}}
+
+% ---- to fill in (the repository is public: leave these until the thesis is submitted)
+\newcommand{\thesistitle}{Matching-rule defects in Penrose tilings: equilibrium, healing, and the effect of pores and pinned regions}
+\newcommand{\thesisauthor}{\fillin{author}}
+\newcommand{\thesisuniversity}{\fillin{university}}
+\newcommand{\thesisdepartment}{\fillin{department}}
+\newcommand{\thesisfaculty}{\fillin{faculty}}
+\newcommand{\thesisdegree}{\fillin{degree, e.g.\ Master of Science}}
+\newcommand{\thesisplacedate}{\fillin{place}, \fillin{month and year}}
+
+\draftnotestrue      % \draftnotesfalse removes every draft note
+
+\hypersetup{pdftitle={\thesistitle},pdfauthor={}}
+
+\begin{document}
+\pagenumbering{gobble}
+\include{front/title}
+\include{front/approval}
+\pagenumbering{arabic}
+\include{front/acknowledgments}
+\include{front/ai-use}
+\include{front/abstract}
+{\singlespacing
+\tableofcontents
+\listoffigures
+\listoftables}
+\include{front/abbreviations}
+
+\include{chapters/01-introduction}
+\include{chapters/02-background}
+\include{chapters/03-model}
+\include{chapters/04-measures}
+\include{chapters/05-method}
+\include{chapters/06-equilibrium}
+\include{chapters/07-annealing}
+\include{chapters/08-obstacles}
+\include{chapters/09-front}
+\include{chapters/10-growth}
+\include{chapters/11-conclusion}
+
+\appendix
+\include{appendices/A-exact-cells}
+\include{appendices/B-gates}
+\include{appendices/C-reproducibility}
+\include{appendices/D-amendments}
+
+{\singlespacing
+\printbibliography[heading=bibintoc,title={References}]}
+\end{document}
