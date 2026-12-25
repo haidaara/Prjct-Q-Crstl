@@ -1,0 +1,120 @@
+"""The run script of M9 on short histories: what is read, what a reading leaves untouched, how losses are
+booked, and that pore, pin and ghost of one start stand at one place."""
+import math
+from collections import namedtuple
+
+import numpy as np
+import pytest
+
+from scripts.m9 import common as C
+from scripts.m9 import parts as P
+
+Ends = namedtuple("Ends", "free start end")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def short(tmp_path_factory):
+    """Hot starts of 60 sweeps in a folder of their own, short holds."""
+    old = C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES
+    C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = 60, tmp_path_factory.mktemp("hot"), (0, 20, 60), (0, 1, 10, 100)
+    yield
+    C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = old
+
+
+def spec(**change):
+    return {"what": "run", "seed": "m9/test/run/0", "hot": "test", "place": "test", "kind": "pore", "wall": "cut",
+            "form": ("disc", 6.0), "v": 1.0, "cold": 4.0, "path": "bent", "history": "front", "then": "hold", **change}
+
+
+def test_classes():
+    want = {((False, False), "pin", "pin"): "M", ((False, False), "closed", "closed"): "M",
+            ((False, False), "wall", "pin"): "Z", ((True, False), "wall", "pin"): "F",
+            ((False, True), "wall", "wall"): "F", ((True, True), "wall", "wall"): "F"}
+    assert {k: C.class_of(Ends(*k)) for k in want} == want
+
+
+def test_a_reading_does_not_touch_the_run():
+    """The energies at the cold side are those of a run that is never settled in between."""
+    got = C.one_run(spec())
+    assert all(got["checks"].values()), got["checks"]
+    s, shape, names = C.layout(spec())
+    C.cool(s, spec())
+    s.set_beta(4.0)
+    plain = []
+    for a, b in zip((0, *C.HOLD), C.HOLD):
+        s.advance((b - a) * s.n)
+        plain.append(s.energy)
+    assert [h["E"] for h in got["hold"]] == plain
+    assert all(h["settled"] <= h["E"] for h in got["hold"])
+    assert all(h["settled"] == sum(c[1] for c in h["classes"].values()) for h in got["hold"])
+
+
+def test_losses_are_booked_with_what_came_in_taken_off():
+    """Zero temperature after a quench. Only class F loses through doors, so its losses minus those through
+    doors come in pairs; the door count is the net one of the run."""
+    got = C.one_run(spec(seed="m9/test/run/1", history="none", then="cold"))
+    assert all(got["checks"].values())
+    first = got["cold"][0]["classes"]
+    assert got["cold"][0]["door"] == 0
+    for h in got["cold"][1:]:
+        lost = {c: first[c][1] - h["classes"][c][1] for c in C.CLASSES}
+        assert lost["M"] % 2 == 0 and lost["Z"] % 2 == 0 and (lost["F"] - h["door"]) % 2 == 0
+        assert 0 <= h["door"] <= lost["F"]
+    assert got["cold"][-1]["door"] > 0
+    walk = np.array(got["walk"])
+    assert (np.diff(walk, axis=0) >= 0).all() and walk[-1].sum() <= first["F"][1]
+
+
+def test_what_came_in_is_taken_off():
+    assert C.out_through_doors({-2: 9, -1: 7, 0: 100, 1: 3, 2: 4}) == 4
+    assert C.out_through_doors({1: 2}) == -2 and C.out_through_doors({}) == 0
+
+
+def test_door_count_after_a_hot_history_starts_at_zero():
+    """Before the reading begins doors have let thousands in and out: none of that may enter."""
+    got = C.one_run(spec(seed="m9/test/run/2", then="cold"))
+    lost = got["cold"][0]["classes"]["F"][1] - got["cold"][-1]["classes"]["F"][1]
+    assert 0 <= got["cold"][-1]["door"] <= lost
+
+
+def test_pore_pin_and_ghost_of_one_start_stand_at_one_place():
+    made = {}
+    for kind in ("pore", "pin", "ghost"):
+        s, shape, names = C.layout(spec(kind=kind))
+        made[kind] = shape
+        if kind == "pore":
+            classes = {(p.family, p.ends): C.class_of(p) for p in s.pieces()}
+        if kind == "pin":
+            assert names == classes
+            assert {names.get((p.family, p.ends), "M") for p in s.pieces()} == set("MZF")
+            assert not any(any(p.free) for p in s.pieces())
+    assert made["pore"] == made["pin"] == made["ghost"]
+
+
+def test_a_front_goes_on_until_it_has_passed_every_place():
+    s, _, _ = C.layout(spec())
+    C.cool(s, spec())
+    late = s.flip_reads
+    profile = C.moving_front(4.0, 1.0, C.RAMP, start=C.STRIP - C.RAMP)
+    time = (s.time - s._begin) / s.n
+    betas = [r[1] for r in (late(k, profile, time) for k in range(s.n)) if r is not None]
+    assert min(betas) == pytest.approx(4.0, abs=1e-3)
+
+
+def test_conditions():
+    """Seeds are all different; run k starts from hot start k mod 40 and has place k; a fitting obstacle has the
+    place of its hot start."""
+    runs = [s for part in P.PARTS for specs in P.conditions(part).values() for s in specs]
+    assert len({s["seed"] for s in runs}) == len(runs)
+    for s in runs:
+        k = int(s["seed"].split("/")[3])
+        assert s["hot"] == k % P.HOT_STARTS and s["place"] == k
+        assert s.get("wall") != "fit" or s["place"] == s["hot"]
+
+
+def test_perimeter():
+    a, b = 12.0, 4.0
+    t = np.linspace(0, 2 * math.pi, 200001)
+    x, y = a * np.cos(t), b * np.sin(t)
+    assert C.perimeter(("ellipse", a, b, 0.0)) == pytest.approx(np.hypot(np.diff(x), np.diff(y)).sum(), rel=1e-3)
+    assert C.perimeter(("disc", 3.0)) == pytest.approx(6 * math.pi)

@@ -67,7 +67,9 @@ back, which changes net the other way. QED.
 If the angle that the wall leaves at the rung admits tiles of one sign only, the sign never turns and that end is shut
 as well. An end where both signs fit is called a **door**. This is a statement about the angle only: a door may
 still never turn because the rest of the tiling does not allow it (seen in 2 of 8 ragged random holes in a 199-tile cell; never
-a passage at an end that is not a door). The Lemma is an upper limit and does not need the converse. So the pieces fall into three classes, fixed by the wall before
+a passage at an end that is not a door). The Lemma is an upper limit and does not need the converse. Nor is an end of a *neck* a door, a piece of two
+tiles between two walls with single arrows on both end rungs: it has no single-arrow rung inside and so never holds a mismatch. One flip turns both of its
+ends at once, at no cost, and nothing passes. So the pieces fall into three classes, fixed by the wall before
 the front arrives:
 
 | class | ends | its mismatches can leave | net side |
@@ -88,10 +90,16 @@ For a pore of radius 6 cut from a hot tiling about 40% of the ends at the wall a
    front changes neither. No speed, temperature or shape of the front can lower it.
 3. The front can only decide about the rest, the excess over the floor.
 
-A flip that uses a door changes the energy by exactly +1 or -1, all others by -2, 0 or +2. So each
+A flip that turns exactly one door changes the energy by +1 or -1, all others by -2, 0 or +2. So each
 mismatch that is lost can be booked to its door by counting flips. At a temperature above zero doors swing all the
 time (cost 1, against 2 for a pair), and the net count through them wanders by tens within 30,000 sweeps while the
 pieces lose a few mismatches (pilot). A share can only be read at zero temperature, where every loss is final.
+
+**Checked by another hand.** The Independent review thread tried to break the Lemma with its own code (25 December): 107 random holes, 28 with pinch
+points, on cells of 29 and 76 tiles, each as pore, as pinned region and half of each; every tiling listed without flips, 1.15 million flips between
+them. No shut end ever turned, no net side took more values than allowed, no floor lay above the energy. It found the neck described above, which an earlier
+version of this section and of the code had counted as two doors. In its small cells 80 of 526 doors never turned in any tiling. Numbers of doors are
+therefore upper limits.
 
 **What is close to it in the literature** (search by the References thread, its note 25, addendum 2; the statement itself
 was not found). Socolar (in DiVincenzo and Steinhardt, ch. 8, pp. 238-241): a dead surface in growth carries a charge of only 0 or
@@ -128,14 +136,25 @@ Most mismatches leave in pairs even on the ribbons that end at the pore.
 open) and when they end at the same region pinned (door shut), at 0, 100, 1,000, 10,000, 30,000 sweeps: 10.2, 8.0, 5.5, 2.2, 2.5
 and 6.5, 7.0, 4.5, 2.5, 2.0. No difference is visible.
 
+*The dry run* (4 hot starts of full length, 140 runs; `logs/exit_test_dry.log`) repeats these numbers and adds four things.
+
+* The scar of a hot wall comes out at 0.65(0.04) per edge length; the two pilots together give about 0.6. Walls made at beta 1, 2 and 3
+  give 0.28, 0.17 and 0.08.
+* The floor is not what the tiling reaches. Pores of radius 6 have a floor of 21.2; long anneals without a front end at 36.8, the front
+  with its hold at 42.2. The unpaired mismatches are 12% above the floor. The rest are pairs.
+* A cut wall also keeps pairs on ribbons that miss the pore: 15 at the end, against 3.5 without an obstacle and 1 for a pore that fits. The floor knows
+  nothing of these.
+* When the two arms have just met there may be somewhat more mismatches on the meeting line than beside it (3.5 against 2.3 per run), also without an obstacle. After
+  1,000 sweeps there is no difference.
+
 ## 5. The predictions, written before any production run
 
 The numbers of the pass lines are in `exit-test.md`.
 
-**P1. The scar.** The forced number grows with the length of the wall, 0.55 per edge length for a wall as
+**P1. The scar.** The forced number grows with the length of the wall, 0.6 per edge length for a wall as
 disordered as a hot tiling, equally for discs and ellipses. *Why:* the number of ribbons that a convex obstacle cuts grows with its
 perimeter, and each cut piece keeps the lean it had when the wall was made. A better ordered wall forces less, a wall that fits
-the ideal tiling next to nothing.
+the ideal tiling next to nothing. Beside the forced ones a cut wall keeps pairs on ribbons that miss the pore.
 
 **P2. The front has no part in it.** The unpaired mismatches that remain are the same for every speed, for a bent or a
 straight front and for uniform cooling. The forced part is the same by the Lemma. The prediction is that relaxation
@@ -153,19 +172,21 @@ opposite ones annihilate, equal ones block each other, a door lets out the side 
 speed of the walkers. The model leaves out the traps, which in the tiling stop long walks. They hinder walks to a door
 more than walks to a near neighbour, so the model should lie at or above the tiling.
 
-**P4. How fast.** An open door does not make the excess leave noticeably faster than a shut one: on the same pieces the fraction left
-at 1,000 and 10,000 sweeps is equal within a factor of about 1.5. *Why:* by P3 doors serve a minority. The time scale is that of the traps
-and grows with beta.
+**P4. How fast.** An open door does not make the excess leave noticeably faster than a shut one: on the same pieces, the fraction left behind
+a pore after 1,000 and after 10,000 sweeps is more than two thirds of the fraction left when the same region is pinned. *Why:* by P3 doors serve a minority. The time
+scale is that of the traps and grows with beta. Nothing is claimed about the other side: some doors never turn (Section 3), so behind a pore a
+remainder of the excess may stay longer.
 
-**P5. Where.** The excess over the cell without an obstacle sits at the wall and not along the line where the arms
-meet. Without an obstacle a front bent in the same way (the *ghost*) leaves no seam.
+**P5. Where.** Most of the excess over the cell without an obstacle sits at the wall and not along the line where the arms meet. Without an
+obstacle a front bent in the same way (the *ghost*) leaves no seam that lasts 1,000 sweeps.
 
 If P1 to P5 hold, the answer to the picture of Wang et al. in this model is: the incomplete repair is not a memory of
 how the arms met. It is written into the wall, can be counted from the wall alone, and a wall that fits leaves none.
 
 ## 6. What would refute this
 
-* A share through doors above one half, or above the model by more than its error: pores then work as sinks after all.
+* A share through doors above one half, or above the model by more than its error, or an excess that goes clearly faster behind a pore than behind a pin:
+  pores then work as sinks after all.
 * Unpaired mismatches that differ between front speeds after the long hold: the front then leaves something that the
   floor does not count.
 * A forced number that does not follow the perimeter: the ribbons cut by the wall are then not independent.

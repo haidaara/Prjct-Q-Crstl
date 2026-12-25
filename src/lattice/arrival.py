@@ -20,6 +20,7 @@ kernel interpolates linearly.
 from __future__ import annotations
 
 import math
+import numbers
 from collections import namedtuple
 
 import numpy as np
@@ -44,6 +45,11 @@ def shape_outline(shape, periods, corners=720):
     centre: (centre across, centre along, corners relative to the centre)."""
     along, normal, _, height = frame(periods)
     a = cell_vectors(periods)
+    sizes = {"disc": shape[3:4], "ellipse": shape[3:5]}.get(shape[0], ())
+    if not all(isinstance(x, numbers.Real) and not isinstance(x, (bool, np.bool_)) and math.isfinite(x) for x in shape[1:]):
+        raise ValueError(f"A shape is a name and finite numbers, not {shape!r}.")
+    if not all(x > 0 for x in sizes):
+        raise ValueError(f"The size of an obstacle must be positive: {shape!r}.")
     centre = shape[1] * a[0] + shape[2] * a[1]
     angle = np.arange(corners) * 2 * math.pi / corners
     if shape[0] == "disc":

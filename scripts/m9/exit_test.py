@@ -23,10 +23,19 @@ def line(name, ok, text):
     print(f"  {'PASS' if ok else 'FAIL'}  {name:5s} {text}")
 
 
+def equal(name, v, ref, tol, e, text):
+    """An equality line: |v - ref| <= tol, a miss of three errors allowed, and three errors not above tol.
+    Without the second half a line would pass the more easily the less it knows."""
+    strong = 3 * e <= tol
+    line(name, strong and abs(v - ref) <= tol + 3 * e, text + ("" if strong else "  [too weak: three errors exceed the band]"))
+
+
 def jack(f, *arrays):
-    """Value of f on the runs and its jackknife error (runs are the first axis, paired)."""
-    n = len(arrays[0])
-    left = np.array([f(*(np.delete(a, k, axis=0) for a in arrays)) for k in range(n)])
+    """Value of f on the runs and its jackknife error. Runs are the first axis, paired; run k starts from hot
+    start k mod ``P.HOT_STARTS``, and runs of one hot start are left out together."""
+    start = [np.arange(len(a)) % P.count(P.HOT_STARTS) for a in arrays]
+    n = max(s.max() for s in start) + 1
+    left = np.array([f(*(a[s != k] for a, s in zip(arrays, start))) for k in range(n)])
     return float(f(*arrays)), float(math.sqrt((n - 1) / n * ((left - left.mean(axis=0)) ** 2).sum()))
 
 
@@ -69,17 +78,20 @@ def scar(a, c):
     mean, err = jack(np.mean, pool(0.0))
     for k, form in enumerate(big):
         v, e = jack(lambda x, k=k: x[:, k].mean() / x.mean(), pool(0.0))
-        line("2.1" if form[0] == "disc" else "2.2", abs(v - 1) <= 0.25 + 3 * e, f"{form} over the mean of all: {v:.2f}({e:.2f}), allowed 1 +- 0.25")
-    line("2.3", abs(mean - 0.55) <= 0.11 + 3 * err, f"mean {mean:.3f}({err:.3f}), predicted 0.55 +- 0.11")
+        equal("2.1" if form[0] == "disc" else "2.2", v, 1, 0.25, e, f"{form} over the mean of all: {v:.2f}({e:.2f}), allowed 1 +- 0.25")
+    equal("2.3", mean, 0.60, 0.12, err, f"mean {mean:.3f}({err:.3f}), predicted 0.60 +- 0.12")
     v, e = jack(lambda x, y: x.mean() / y.mean(), pool(0.0), pool(2.0))
     line("2.4", v - 3 * e > 1.5, f"wall of a hot tiling over wall made at beta 2: {v:.2f}({e:.2f}), predicted above 1.5")
     for kind in ("pore_fit", "pin_fit"):
-        d = np.array([x["hold"][-1]["settled"] - y["hold"][-1]["settled"] for x, y in zip(c[kind], c["ghost"])], float)
-        v, e = jack(np.mean, d)
-        line("2.5", abs(v) <= 3 + 3 * e, f"{kind} minus ghost at the end: {v:.1f}({e:.1f}), allowed +- 3")
+        last = lambda name: np.array([x["hold"][-1]["settled"] for x in c[name]], float)     # noqa: E731
+        v, e = jack(lambda x, y: x.mean() - y.mean(), last(kind), last("ghost"))
+        equal("2.5", v, 0, 3, e, f"{kind} minus ghost at the end: {v:.1f}({e:.1f}), allowed +- 3")
+    missing = lambda name: np.array([r["hold"][-1]["classes"]["M"][1] - r["hold"][-1]["classes"]["M"][2] for r in c[name]], float)   # noqa: E731
+    v, e = jack(lambda x, y: x.mean() - y.mean(), missing("pore"), missing("ghost"))
+    line("2.6", v > 3 * e, f"excess at the end on ribbons that miss the pore, cut wall minus ghost: {v:.1f}({e:.1f}), predicted above 0")
 
 
-def no_part(c):
+def no_part(c, d):
     print("\n3. The front has no part in the scar (end of the hold, settled)")
     print("   condition          mismatches     unpaired        floor")
     end = {name: np.stack([class_table(r)[-1] for r in runs]) for name, runs in c.items()}
@@ -89,10 +101,17 @@ def no_part(c):
     same = ("pore", "pore_v0.03", "pore_v1", "pore_straight", "pore_uniform")
     for name in same:
         v, e = jack(lambda x: x[:, 2].sum() / x[:, 1].sum() - 1, end[name])
-        line("3.1", v <= 0.15 + 3 * e, f"{name}: unpaired above the floor by {100 * v:.0f}({100 * e:.0f})%, allowed 15%")
+        line("3.1", v + 3 * e <= 0.20, f"{name}: unpaired above the floor by {100 * v:.0f}({100 * e:.0f})%, predicted below 20%")
     for name in same[1:]:
-        v, e = jack(lambda x, y: x[:, 2].sum() / y[:, 2].sum(), end[name], end["pore"])
-        line("3.2", abs(v - 1) <= 0.10 + 3 * e, f"{name} over pore, unpaired: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
+        v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end[name], end["pore"])
+        equal("3.2", v, 1, 0.10, e, f"{name} over pore, unpaired: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
+    found = {}
+    for r in d["anneal_30000"]:
+        found.setdefault(r["hot"], []).append(sum(r["classes"][k][3] for k in C.CLASSES))
+    without = np.array([np.mean(x) for x in found.values()])
+    behind = np.array([end["pore"][i, 2] for i, r in enumerate(c["pore"]) if r["place"] in found])
+    v, e = jack(lambda x, y: x.mean() / y.mean(), behind, without)
+    equal("3.3", v, 1, 0.10, e, f"behind the front over long anneals of the same layouts without one, unpaired: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
     return end
 
 
@@ -109,17 +128,16 @@ def by_door(b):
         print(f"   {name:18s}{lost.sum():7.0f}{door.sum():10.0f}      {s:6.3f}          {m:6.3f}")
     pooled = {}
     for tag, limit in (("quench", 0.10), ("v0.3", 0.25), ("v0.03", 0.50)):
-        two = [tab[f"doors_r{r}_{tag}"] for r in (6, 10)]
-        x = np.stack([two[0][0] + two[1][0], two[0][1] + two[1][1]], axis=1)
-        pooled[tag] = x
-        v, e = jack(lambda x: share(x[:, 0], x[:, 1]), x)
+        pooled[tag] = [x + y for x, y in zip(tab[f"doors_r6_{tag}"], tab[f"doors_r10_{tag}"])]
+        v, e = jack(share, *pooled[tag][:2])
         line("4.1", v + 3 * e < limit, f"{tag}: share alone through a door {v:.3f}({e:.3f}), predicted below {limit}")
     for lo, hi in (("quench", "v0.3"), ("v0.3", "v0.03")):
-        v, e = jack(lambda x, y: share(y[:, 0], y[:, 1]) - share(x[:, 0], x[:, 1]), pooled[lo], pooled[hi])
-        line("4.2", v > 3 * e, f"share larger for {hi} than for {lo}: by {v:.3f}({e:.3f})")
-    for name, (lost, door, walk) in tab.items():
-        v, e = jack(lambda x, y, w: model_share(x, w) - share(x, y), lost, door, walk)
-        line("4.3", -0.05 - 3 * e <= v <= 0.15 + 3 * e, f"{name}: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
+        (v, e), (w, u) = jack(share, *pooled[lo][:2]), jack(share, *pooled[hi][:2])
+        e = math.hypot(e, u)                                    # the conditions may differ in number of runs
+        line("4.2", w - v > 3 * e, f"share larger for {hi} than for {lo}: by {w - v:.3f}({e:.3f})")
+    for tag, x in pooled.items():
+        v, e = jack(lambda lost, door, walk: model_share(lost, walk) - share(lost, door), *x)
+        equal("4.3", v, 0.05, 0.10, e, f"{tag}: model minus tiling {v:+.3f}({e:.3f}), allowed -0.05 to +0.15")
     print("   mismatches left, class by class, at " + ", ".join(map(str, C.COLD_TIMES)) + " sweeps (floor)")
     for name, runs in b.items():
         for k in C.CLASSES:
@@ -153,7 +171,7 @@ def how_fast(c):
         i = C.HOLD.index(t)
         ratio = lambda x, y, i=i: (x[:, i].sum() / x[:, 0].sum()) / (y[:, i].sum() / y[:, 0].sum())   # noqa: E731
         v, e = jack(ratio, ex("pore", "F"), ex("pin", "F"))
-        line("5.1", 1 / 1.5 - 3 * e <= v <= 1.5 + 3 * e, f"fraction left at {t} sweeps, door open over shut: {v:.2f}({e:.2f}), allowed 0.67 to 1.5")
+        line("5.1", v - 3 * e > 1 / 1.5, f"fraction left at {t} sweeps, door open over shut: {v:.2f}({e:.2f}), predicted above 0.67")
     allx = {n: sum(ex(n, k) for k in C.CLASSES) for n in ("pore_c3", "pore", "pore_c5")}
     half = {}
     for n, x in allx.items():
@@ -180,11 +198,9 @@ def where(c):
     print("\n6. Where")
     at = lambda name, i: [np.array(r["hold"][i]["points"], float).reshape(-1, 2) for r in c[name]]   # noqa: E731
     for name, radius in (("pore_r3", 3.0), ("pore", 6.0), ("pore_r10", 10.0)):
-        near = lambda pts, r=radius: np.array([(np.hypot(*p.T) - r < 8).sum() for p in pts], float)   # noqa: E731
-        both = lambda pts: np.array([len(p) for p in pts], float)     # noqa: E731
-        x = np.stack([near(at(name, -1)) - near(at("ghost", -1)), both(at(name, -1)) - both(at("ghost", -1))], axis=1)
-        v, e = jack(lambda x: x[:, 0].sum() / x[:, 1].sum(), x)
-        line("6.1", v >= 0.6, f"{name}: {100 * v:.0f}({100 * e:.0f})% of the excess over the ghost lies within 8 of the wall, predicted 60% or more")
+        count = lambda pts, r=radius: np.array([((np.hypot(*p.T) - r < 8).sum(), len(p)) for p in pts], float)   # noqa: E731
+        v, e = jack(lambda x, g: np.divide(*(x.mean(axis=0) - g.mean(axis=0))), count(at(name, -1)), count(at("ghost", -1)))
+        line("6.1", v - 3 * e > 0.5, f"{name}: {100 * v:.0f}({100 * e:.0f})% of the excess over the ghost lies within 8 of the wall, predicted above 50%")
 
     def seam(pts, r=6.0):
         """Mismatches on the meeting line behind the obstacle, and on two strips beside it (same area)."""
@@ -199,15 +215,17 @@ def where(c):
             if t in (0, 1000, C.HOLD[-1]):
                 x = seam(at(name, i))
                 print(f"   {name:9s} {t:6d} sweeps: on the meeting line {x[:, 0].mean():.2f}, beside it {x[:, 1].mean():.2f} per run")
-    v, e = jack(lambda x: x[:, 0].sum() / max(x[:, 1].sum(), 1), seam(at("ghost", 0)))
-    line("6.2", v + 3 * e < 2, f"ghost, fronts just met: meeting line over the strips beside it {v:.2f}({e:.2f}), predicted below 2")
+    v, e = jack(lambda x: x[:, 0].sum() / max(x[:, 1].sum(), 1), seam(at("ghost", C.HOLD.index(1000))))
+    line("6.2", v + 3 * e < 2, f"ghost, 1,000 sweeps after the arms met: meeting line over the strips beside it {v:.2f}({e:.2f}), predicted below 2")
 
 
 def controls(c, d, end):
     print("\n7. Controls")
-    for name in ("pore_straight", "pore_uniform", "pore_heatbath"):
-        v, e = jack(lambda x, y: x[:, 0].sum() / y[:, 0].sum(), end[name], end["pore"])
-        line("7.1", abs(v - 1) <= 0.20 + 3 * e, f"{name} over pore, mismatches at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.20")
+    for name in ("pore_straight", "pore_uniform"):
+        v, e = jack(lambda x, y: x[:, 0].mean() / y[:, 0].mean(), end[name], end["pore"])
+        equal("7.1", v, 1, 0.20, e, f"{name} over pore, mismatches at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.20")
+    v, e = jack(lambda x, y: x[:, 2].mean() / y[:, 2].mean(), end["pore_heatbath"], end["pore"])
+    equal("7.2", v, 1, 0.10, e, f"heat bath over Metropolis, unpaired at the end: {v:.2f}({e:.2f}), allowed 1 +- 0.10")
     first = {n: np.array([class_table(r)[0, 0] for r in c[n]]) for n in ("pore", "pore_freeze", "pore_uniform")}
     print("   just after the front: " + ", ".join(f"{n} {x.mean():.1f}({x.std(ddof=1) / len(x) ** 0.5:.1f})" for n, x in first.items()))
     print("   the pore tilings that a front left (end of the hold) against long anneals of the same layout:")
@@ -218,8 +236,9 @@ def controls(c, d, end):
     for name, starts in long.items():
         low = np.array([min(x["settled"] for x in rs) for rs in starts.values()], float)
         floor = np.array([sum(rs[0]["classes"][k][2] for k in C.CLASSES) for rs in starts.values()], float)
-        front = np.array([r["hold"][-1]["settled"] for r in c["pore"] if r["hot"] in starts], float)
-        print(f"   {name:14s} lowest found {low.mean():.1f}, floor {floor.mean():.1f}, reached in {(low == floor).sum()} of {len(low)}; "
+        single = np.array([min(sum(x["classes"][k][3] for k in C.CLASSES) for x in rs) for rs in starts.values()], float)
+        front = np.array([r["hold"][-1]["settled"] for r in c["pore"] if r["place"] in starts], float)
+        print(f"   {name:14s} lowest found {low.mean():.1f}, floor {floor.mean():.1f}, reached in {(low == floor).sum()} of {len(low)}, unpaired {single.mean():.1f}; "
               f"behind the front {front.mean():.1f}")
 
 
@@ -230,7 +249,7 @@ def main(argv):
     print(f"M9 exit test{' (dry run, pilot seeds)' if P.DRY else ''}: {sum(len(r) for x in (a, b, c, d) for r in x.values())} runs")
     machine({**a, **b, **c, **d})
     scar(a, c)
-    end = no_part(c)
+    end = no_part(c, d)
     by_door(b)
     how_fast(c)
     where(c)

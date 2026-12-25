@@ -373,26 +373,31 @@ def test_a_door_is_a_turnstile():
     assert all(signs[r] == {-1, 1} if r in free else len(signs[r]) == 1 for r in walls)
 
 
-@pytest.mark.parametrize("seed", range(8))
-def test_doors_on_walls_cut_from_a_hot_tiling(seed):
-    """Random connected holes of 3 to 40 tiles in a hot tiling, walls as ragged as they come: the ends that
-    let mismatches through are all among those called free, and no net side moves by more than its doors.
-    The converse is not a law: the wall angle can allow both signs where the rest of the tiling never does."""
-    rng = np.random.default_rng(500 + seed)
-    hot = OpenSampler(make_approximant(5, 3), 0.0, seed=f"ragged/{seed}")
+def ragged_hole(cell, seed, least, most):
+    """The cell shaken at infinite temperature, a random connected hole of ``least`` to ``most`` tiles cut out."""
+    rng = np.random.default_rng(seed)
+    hot = OpenSampler(cell, 0.0, seed=f"ragged/{seed}")
     hot.run(300)
     while True:
         state = hot.to_state()
-        chosen, size = {int(rng.integers(state.n_tiles))}, int(rng.integers(3, 41))
+        chosen, size = {int(rng.integers(state.n_tiles))}, int(rng.integers(least, most + 1))
         while len(chosen) < size:
             chosen.add(int(rng.choice(state.neighbours(int(rng.choice(sorted(chosen)))))))
         for t in O.tidy_tiles(state, chosen):
             state.remove_tile(t)
         try:
             O.check_layout(state)
-            break
+            return state
         except ValueError:
             continue
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_doors_on_walls_cut_from_a_hot_tiling(seed):
+    """Random connected holes of 3 to 40 tiles in a hot tiling, walls as ragged as they come: the ends that
+    let mismatches through are all among those called free, and no net side moves by more than its doors.
+    The converse is not a law: the wall angle can allow both signs where the rest of the tiling never does."""
+    state = ragged_hole(make_approximant(5, 3), 500 + seed, 3, 40)
     s = ArrivalSampler(state, 0.0, seed=f"ragged/{seed}")
     free = {r for p in s.pieces() if p.ends for r, f in zip(p.ends, p.free) if f}
     nets = {}
@@ -403,3 +408,90 @@ def test_doors_on_walls_cut_from_a_hot_tiling(seed):
     assert set(s.doors()) <= free
     assert len(set(s.doors())) >= 0.7 * len(free)
     assert all(max(v) - min(v) <= doors for v, doors in nets.values())
+
+
+def test_a_snapshot_brings_back_the_whole_run():
+    """Moving front, then rejection-free: a run restored in either part ends where the uncut run ends, with
+    the same streams, counters and doors."""
+    profile = moving_front(3.0, 0.5, 5.0, start=-3.5)
+    m = A.arrival_map(long_periods((8, 5), (21, 13)), "bent", SHAPE)
+
+    def second_half(s):
+        s.run_to(50.0, profile)
+        s.set_beta(2.0)
+        s.advance(20 * s.n)
+        middle = s.snapshot()
+        s.advance(20 * s.n)
+        return middle
+
+    def everything(s):
+        return (s.coord.tolist(), s.energy, s.time, s.counts, s.moves_by_delta, s.doors(),
+                {k: v.tolist() for k, v in s.streams.items()})
+
+    s = ArrivalSampler(long_layout(SHAPE), 0.0, seed="snapshot", arrival=m)
+    s.run(20)
+    s.begin()
+    s.run_to(20.0, profile)
+    first = s.snapshot()
+    second = second_half(s)
+    end = everything(s)
+    s.restore(first)
+    assert everything(s) != end
+    second_half(s)
+    assert everything(s) == end
+    s.restore(second)
+    s.advance(20 * s.n)
+    assert everything(s) == end
+
+
+def test_a_neck_of_two_tiles_has_no_doors():
+    """Two tiles between two walls, single arrows on both end rungs: one flip turns both ends, the energy stays,
+    nothing passes (found by the Independent review)."""
+    turned = 0
+    for seed in range(12):
+        state = ragged_hole(make_approximant(3, 2), 900 + seed, 40, 55)
+        s = ArrivalSampler(state, 0.0, seed=f"neck/{seed}")
+        necks = {p.ends: set() for p in s.pieces() if p.ends and not p.sides and p.start == p.end == "wall"}
+        for _ in range(20 if necks else 0):
+            s.run(20)
+            for p in s.pieces():
+                if p.ends in necks:
+                    assert p.free == (False, False) and p.net == 0
+                    necks[p.ends].add((p.entry, p.exit))
+        assert not set(s.doors()) & {r for ends in necks for r in ends}
+        turned += sum(len(v) == 2 for v in necks.values())
+    assert turned > 0
+
+
+# ---------------------------------------------------------------- bad arguments
+NAN = float("nan")
+
+
+@pytest.mark.parametrize("slot, time", [(10 ** 6, 0.0), (-1, 0.0), ("3", 0.0), (2.7, 0.0), (True, 0.0), (0, NAN), (0, "1"),
+                                        (0, math.inf)])
+def test_flip_reads_refuses(slot, time):
+    s = ArrivalSampler(long_layout(SHAPE), 0.0, seed=0, arrival=A.arrival_map(long_periods((8, 5), (21, 13))))
+    with pytest.raises((ValueError, TypeError)):
+        s.flip_reads(slot, moving_front(3.0, 0.5, 5.0), time)
+
+
+@pytest.mark.parametrize("labels", [[NAN, 0, 0, 0, 0], [math.inf, 0, 0, 0, 0], [0, 0, 0, 0], ["0", "0", "0", "0", "0"], [True] * 5,
+                                    [[[0, 0, 0, 0, 0]]]])
+def test_arrival_of_refuses(labels):
+    s = ArrivalSampler(long_layout(SHAPE), 0.0, seed=0, arrival=A.arrival_map(long_periods((8, 5), (21, 13))))
+    with pytest.raises((ValueError, TypeError)):
+        s.arrival_of(labels)
+
+
+@pytest.mark.parametrize("table", [np.zeros((1, 1)), np.zeros((0, 0)), np.zeros((1, 5)), np.zeros(4), np.full((3, 3), NAN)])
+def test_a_bad_table_is_refused(table):
+    with pytest.raises(ValueError):
+        ArrivalSampler(long_layout(SHAPE), 0.0, seed=0, arrival=A.ArrivalMap(long_periods((8, 5), (21, 13)), table))
+
+
+@pytest.mark.parametrize("change", [(3, -4.0), (3, 0.0), (3, NAN), (3, "4"), (1, math.inf), (3, True)])
+def test_a_bad_obstacle_is_refused(change):
+    shape = list(SHAPE)
+    shape[change[0]] = change[1]
+    with pytest.raises((ValueError, TypeError)):
+        A.arrival_map(long_periods((8, 5), (21, 13)), "bent", tuple(shape))

@@ -81,3 +81,4 @@ for-chatgpt/
 
 # Compiled sampler library (built on first use)
 src/sampler/fast/_build/
+scripts/m9/_build/
