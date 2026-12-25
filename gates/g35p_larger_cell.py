@@ -53,7 +53,7 @@ def python_chain(beta, seed, hours):
     return {"x": np.array(out), "every": every}
 
 
-def work(job):
+def work(**job):
     return python_chain(job["beta"], job["seed"], job["hours"]) if job["kind"] == "python" else g.chain(**{k: v for k, v in job.items() if k != "hours"})
 
 

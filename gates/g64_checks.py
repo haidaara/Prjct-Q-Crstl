@@ -227,6 +227,80 @@ def evidence(start, end):
             "floor": [sum(abs(p[4]) < p[1] and not any(p[2]) and not p[6] for p in now.values()), len(now)]}
 
 
+def keep(path, start, end):
+    """The bare states of a run, for the comparison with M9's file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    arrays = {}
+    for name, x in (("start", start), ("end", end)):
+        arrays |= {f"{name}_{k}": x[k] for k in ("coord", "nb", "sect", "idx", "frozen")}
+    names = lambda edges: np.array([(*start["reduce"](tuple(int(c) for c in start["coord"][v])), a) for v, a in edges], dtype=np.int64).reshape(-1, 6)      # noqa: E731
+    ledger = end["ledger"][:-1].reshape(len(end["nb"]), 5, 2)
+    used = [(int(v), int(a)) for v, a in np.argwhere(ledger.any(axis=2))]
+    np.savez_compressed(path, doors=names(sorted(doors_of(Tiling(start).pieces()[0]))), used=np.hstack([names(used), np.array([ledger[v, a] for v, a in used], dtype=np.int64).reshape(-1, 2)]),
+                        pinned=np.array(sorted(start["pinned"]), dtype=np.int64).reshape(-1, 7), **arrays)
+
+
+def same_states(mine, theirs):
+    """(names of the arrays that differ, number compared) between the runner's own states of a run and M9's file."""
+    rows = lambda x: sorted(map(tuple, x.tolist()))                                          # noqa: E731
+    with np.load(mine) as a, np.load(theirs) as b:
+        wrong, count = [k for k in ("doors", "used") if k in b.files and rows(a[k]) != rows(b[k])], 2
+        for when in ("start", "end"):
+            edges = ((a[f"{when}_nb"] >= 0) << np.arange(10)).sum(axis=1)
+            for k, x in (("coord", a[f"{when}_coord"]), ("edges", edges), ("sect", a[f"{when}_sect"]), ("idx", a[f"{when}_idx"]), ("frozen", a[f"{when}_frozen"])):
+                count += 1
+                if x.shape != b[f"{when}_{k}"].shape or (x != b[f"{when}_{k}"]).any():
+                    wrong.append(f"{when} {k}")
+    return wrong, count
+
+
+def from_file(path, run):
+    """(start, end, checksums) from M9's file alone. The neighbours are found again from the coordinates and the edges, each edge from both of its ends. The file does not
+    name the pinned tiles: they are the tiles of which every corner is marked, at the start. Energy, number of tiles and flips by energy change are in no file; the first two
+    are counted here from the state, so that they are compared with the numbers that the run stored, the flips are taken from the run."""
+    import hashlib
+    from src.lattice.long_cells import long_cell
+    from src.lattice.state import PeriodReducer
+    if not hasattr(from_file, "reduce"):
+        from scripts.m8.common import CELLS
+        from_file.reduce = PeriodReducer(*long_cell(*CELLS["w55"]).periods)
+    reduce, out, sums = from_file.reduce, [], []
+    with np.load(path) as z:
+        for when in ("start", "end"):
+            x = {k: z[f"{when}_{k}"] for k in ("coord", "sect", "idx", "frozen", "edges")}
+            sums.append(hashlib.sha256(b"".join(v.tobytes() for v in x.values())).hexdigest())
+            places = [reduce(tuple(c)) for c in x["coord"].tolist()]
+            slot = {p: v for v, p in enumerate(places)}
+            if len(slot) != len(places) or (x["idx"] != x["coord"].sum(axis=1) + (x["idx"][0] - x["coord"][0].sum())).any():
+                raise AssertionError(f"{path}: two vertices at one place, or an index that is not the sum of the coordinates.")
+            nb = np.full((len(places), 10), -1, dtype=np.int64)
+            for v, (c, bits) in enumerate(zip(x["coord"].tolist(), x["edges"].tolist())):
+                for d in range(10):
+                    if bits >> d & 1:
+                        far = list(c)
+                        far[d // 2 if d % 2 == 0 else (d + 5) % 10 // 2] += 1 if d % 2 == 0 else -1
+                        nb[v, d] = slot[reduce(tuple(far))]
+            for d in range(10):
+                here = np.flatnonzero(nb[:, d] >= 0)
+                if (nb[nb[here, d], (d + 5) % 10] != here).any():
+                    raise AssertionError(f"{path}: an edge is known at one end only.")
+            out.append({"nb": nb, "sect": x["sect"].astype(int), "idx": x["idx"].astype(int), "coord": x["coord"], "frozen": x["frozen"], "reduce": reduce})
+        ledger = np.zeros((len(places), 5, 2), dtype=np.int64)
+        for *place, a, came, left in z["used"].tolist():
+            ledger[slot[tuple(place)], a] = came, left
+    pinned = None
+    for x in out:
+        x["pinned"] = set()
+        if pinned is None:
+            bare = Tiling(x)
+            pinned = {(*reduce(tuple(int(c) for c in x["coord"][v])), d // 2, e // 2) for v, a, top, b, d, e in bare.tiles if all(x["frozen"][w] for w in (v, a, top, b))}
+        x["pinned"] = pinned
+        whole = Tiling(x)
+        x["energy"], x["n_tiles"], x["ledger"] = whole.mismatches()[0], len(whole.tiles), np.append(ledger.ravel(), 0)
+        x["moves"] = {1: run["evidence"]["doors_sum"][1], -1: run["evidence"]["doors_sum"][3]} if "doors_sum" in run["evidence"] else {}
+    return out[0], out[1], tuple(sums)
+
+
 def hold(e):
     """{check: does it hold}: two counts of one thing agree; no violation; pieces and closed ribbons are as many as at the start."""
     pairs = {"recount", "tiles", "doors_sum", "count"}

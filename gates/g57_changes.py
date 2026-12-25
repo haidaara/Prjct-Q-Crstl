@@ -1,7 +1,8 @@
 """G57 E and G67 G: every change of a milestone's pass lines and tests since they were fixed, each with its diff (protocols m8.md and m9.md).
 haidar's rule of 25 December: checks and tests must not be weakened. This program judges nothing; it lists, so that nothing is left out.
 
-1. Pass lines: every commit after the protocol commit that touches the exit-test document or the exit test, with the diff; then the diff from
+1. Pass lines: every commit after the protocol commit that touches the exit-test document or the exit test (for M9 also common.py, which holds the ten checks of a run and
+   their judge, and the walk model that 4.3 compares with; gates thread, 25 December, 17:41 UTC), with the diff; then the diff from
    the protocol commit to the head.
 2. Tests: every commit between the base and the head that touches tests/, against its parent (merges against their first parent). For each test function and
    each helper, constant or fixture of a test file: new, removed, renamed (same body under another name) or changed. Changed and removed ones are
@@ -18,7 +19,7 @@ import sys
 from common import ROOT
 
 CASES = {"m8": {"protocol": "db804d6", "base": "bf44bc8", "lines": ["docs/m8/exit-test.md", "scripts/m8/exit_test.py"]},
-         "m9": {"protocol": "a033aec", "base": "bf44bc8", "lines": ["docs/m9/exit-test.md", "scripts/m9/exit_test.py"]}}
+         "m9": {"protocol": "a033aec", "base": "bf44bc8", "lines": ["docs/m9/exit-test.md", "scripts/m9/exit_test.py", "scripts/m9/common.py", "scripts/m9/walk_model.py"]}}
 MARKS = re.compile(r"skip|xfail|importorskip", re.I)
 VALUE = re.compile(r"\d+(?:\.\d+)?(?:e-?\d+)?|[<>=!]=|[<>]|\"[^\"]*\"|'[^']*'")
 

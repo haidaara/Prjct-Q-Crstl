@@ -8,6 +8,12 @@ A. Seeds "G26P/A/0" to "G26P/A/19", 76 vertices (even, so the halves are equal),
    (2j + 1, 2j + 2). In the Metropolis kernel an acceptance number is drawn only for an uphill move, so in a run the lag between the streams grows without
    end; the lines read the streams number by number as the protocol says.
    Planted: the acceptance stream made with the seed text of the pick stream (lag 0) and the same one place on (lag 1); both must be refused.
+   Added on 25 December, 18:37 UTC, after the first run, in which this planted line FAILED (z 1 and 1; it stays in the record as failed): the vertex is the remainder of a
+   64-bit number by 76 and the acceptance number its upper 53 bits, so even one and the same number gives a vertex and an acceptance number without correlation. The lines
+   per lag have no power against a shared stream. Two lines answer for it: (a) power against a fault they can see: in one attempt of a hundred the vertex is the upper part of
+   the acceptance number itself (floor of 76 u), in place and one place on; (b) shared numbers are looked for directly: the acceptance numbers read from the accept stream and
+   those read from the pick stream, 1e7 each, have no more values in common than chance gives (1e14 / 2^53 = 0.011 per seed); the pick stream moved by 1 or by 5,000,000 places
+   is planted and must be found.
 B. The list gates/records/G26P_seeds.txt: every run of scripts/m4 to scripts/m7, from the job lists and settings functions of the scripts themselves (M4's by
    putting a recorder in place of its ``run_jobs``), and compared with the stores that still exist: M5's 768 chains and M4's 117 stored jobs of the full
    exit test one to one, the stored dry runs of M6 and M7 against the dry lists. M6's and M7's stores of December are gone with their machines.
@@ -75,6 +81,13 @@ def measure(p, a):
     return z, tables(p, a, 0), tables(p, a, 1)
 
 
+def shared(k, moved=None):
+    """Values that occur among the first 1e7 acceptance numbers of the accept stream and of the pick stream (or, planted, of the pick stream moved on)."""
+    ours = draw(f"G26P/A/{k}", other="pick")[1]
+    theirs = draw(f"G26P/A/{k}")[1] if moved is None else draw(f"G26P/A/{k}", other="pick", skip=moved)[1]
+    return int(len(np.intersect1d(ours, theirs)))
+
+
 def one(k):
     return measure(*draw(f"G26P/A/{k}")[:2])
 
@@ -104,7 +117,22 @@ def part_a(gate, workers):
     planted = [measure(*draw("G26P/A/0", other="pick", skip=k)[:2])[0] for k in (0, 1)]
     seen = [abs(planted[0][2]) > 10, abs(planted[1][1]) > 10]
     gate.line("A planted: one stream used for both jobs, and the same one place on", all(seen), f"z at the lag where it sits: {planted[0][2]:.0f}, {planted[1][1]:.0f}")
-    return {"z": z.tolist(), "lags": LAGS, "tables": [g[1].tolist() for g in got]}
+    picks, numbers, _ = draw("G26P/A/0")
+    visible = []
+    for k in (0, 1):
+        mixed, at = picks.copy(), np.arange(0, NUMBERS - 1, 100)
+        mixed[at] = (numbers[at + k] * N).astype(np.int32)
+        visible.append(measure(mixed, numbers)[0][2 + k])
+    gate.line("A planted, a fault that the lags can see: one vertex in a hundred made of the acceptance number, in place and one place on", min(map(abs, visible)) > 10,
+              f"z at the lag where it sits: {visible[0]:.1f}, {visible[1]:.1f}")
+    with Pool(workers) as pool:
+        common = pool.map(shared, range(SEEDS))
+    found = [shared(0, moved) for moved in (1, 5_000_000)]
+    p = float(stats.poisson.sf(sum(common) - 1, SEEDS * NUMBERS ** 2 / 2 ** 53))
+    gate.line("A no stretch of numbers shared by the two streams", p > P_LINE, f"{SEEDS} seeds, {NUMBERS:,} numbers of each stream: {sum(common)} equal values, chance gives "
+              f"{SEEDS * NUMBERS ** 2 / 2 ** 53:.2f}, p {p:.3g}")
+    gate.line("A planted: the pick stream itself, moved by 1 and by 5,000,000 places", found[0] >= NUMBERS - 1 and found[1] >= NUMBERS - 5_000_000, f"equal values found: {found[0]:,}, {found[1]:,}")
+    return {"z": z.tolist(), "lags": LAGS, "tables": [g[1].tolist() for g in got], "shared values": common}
 
 
 # ---------------------------------------------------------------------------- B. the seeds

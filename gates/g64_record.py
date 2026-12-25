@@ -37,6 +37,7 @@ H. The ten checks of every run made again in D, by gates/g64_checks.py from the 
 
 Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every number of lines 2.x to 7.x with its error (PREFIX "dry_" for a trial)
       python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS] [PREFIX]      (with a prefix, for a trial, missing hot starts are made)
+      python gates/g64_record.py states FOLDER [PREFIX] [FOLDER_BEFORE]        after remake: M9's state files
       python gates/g64_record.py close FOLDER [PREFIX]
 """
 import json
@@ -270,6 +271,50 @@ def checks(store):
     return runs, count, bad
 
 
+# ---- M9's state files
+def states(folder, prefix="", before=None, workers=4):
+    """M9 keeps from 76d3c58 on, for every run, the tiling at the start and at the end, its doors and the ledger. Three comparisons:
+    1. (trial only) the runs of ``before``, made by the head before that, equal these in every field but ``states`` and ``seconds``;
+    2. the state files of the runs made again in D and H against the states of the runner's own sampler, array by array, and the checksums that stand in the runs;
+    3. beside line H, for every run of the store: the checks counted by g64_checks.py from the file alone, against the numbers that M9's reader stored."""
+    from multiprocessing import Pool
+    store, out = Store(folder, prefix), {}
+    runs = {r["seed"]: (name, r) for name, by in store.runs.items() for rows in by.values() for r in rows}
+    if before:
+        old = {r["seed"]: r for by in Store(before, prefix).runs.values() for rows in by.values() for r in rows}
+        differ = [f"{seed} {k}" for seed, (_, r) in runs.items() for k in set(r) | set(old.get(seed, {})) if k not in ("seconds", "states") and r.get(k) != old.get(seed, {}).get(k)]
+        out["against the head before"] = {"runs": len(runs), "runs there": len(old), "same seeds": runs.keys() == old.keys(), "fields that differ": len(differ), "first": differ[:10]}
+        print(out["against the head before"], flush=True)
+    folder = Path(folder) / "states"
+    with Pool(workers) as pool:
+        rows = pool.map(_one_file, [(str(folder / r["states"]["file"]), str(OUT / "states" / f"{seed.replace('/', '_')}.npz"), name, r) for seed, (name, r) in sorted(runs.items())], chunksize=4)
+    files, own = {p.name for p in folder.glob("*.npz")}, [r for r in rows if r["own"] is not None]
+    out["files"] = {"runs": len(runs), "files": len(files), "without a run": len(files - {r["states"]["file"] for _, r in runs.values()}), "checksum wrong": [r["seed"] for r in rows if r["checksum"]][:10]}
+    out["own states"] = {"runs": len(own), "arrays compared": sum(r["arrays"] for r in own), "that differ": sum(len(r["own"]) for r in own), "first": [r["own"] for r in own if r["own"]][:5]}
+    bad = [f"{r['seed']} {x}" for r in rows for x in r["numbers that differ"]]
+    fail = [f"{r['seed']} {x}" for r in rows for x in r["fail"]]
+    out["every run from its file"] = {"runs": len(rows), "checks": sum(r["checks"] for r in rows), "numbers": sum(r["numbers"] for r in rows), "that differ from M9's": len(bad), "checks that fail": len(fail),
+                                      "first": (bad + fail)[:10], "pieces": sum(r["pieces"] for r in rows), "largest move of net": max(r["move"] for r in rows)}
+    for k in ("files", "own states", "every run from its file"):
+        print(k, out[k], flush=True)
+    return out
+
+
+def _one_file(job):
+    import g64_checks as H
+    path, mine, name, run = job
+    start, end, sums = H.from_file(path, run)
+    out = {"seed": run["seed"], "checksum": sums != (run["states"]["start"], run["states"]["end"]), "own": None, "arrays": 0}
+    if Path(mine).exists():
+        out["own"], out["arrays"] = H.same_states(mine, path)
+    e = H.evidence(start, end)
+    if name.startswith("walls"):
+        e = {"recount": e["recount"]}
+    out["numbers that differ"] = [f"{k}: {e.get(k)} here, {run['evidence'].get(k)} stored" for k in sorted(set(e) | set(run["evidence"])) if e.get(k) != run["evidence"].get(k)]
+    out["fail"] = [k for k, good in H.hold(e).items() if not good]
+    return out | {"checks": len(e), "numbers": sum(map(len, e.values())), "pieces": e["pieces"][2] if "pieces" in e else 0, "move": e["turnstile"][2] if "turnstile" in e else 0}
+
+
 # ---- made again
 def _again(job):
     """One run of M9's program on this machine; its sampler is looked at from outside when the layout has been made and when the run has ended. A run on walls alone has
@@ -278,6 +323,8 @@ def _again(job):
     from scripts.m9 import common as C
     from src.sampler.fast.arrival import ArrivalSampler
     C.STARTS = Path(job["hot folder"])
+    if hasattr(C, "STATES"):
+        C.STATES = OUT / "written_by_m9_here"                         # its own state files of these runs: not used
     spec, layout, load, place = job["spec"], C.layout, C._load, C.place_obstacle
     seen, walls = [], []
     if not C.hot_path(spec["hot"]).exists() and not job["make hot"]:
@@ -289,8 +336,9 @@ def _again(job):
         return got
 
     def met(path, s):
-        seen[:] = [load(path, s), None]
-        return seen[0]
+        load(path, s)
+        seen[:] = [s, H.capture(s)]
+        return s
 
     def cut(*args, **more):
         walls.append(place(*args, **more))
@@ -305,7 +353,8 @@ def _again(job):
         C.layout, C._load, C.place_obstacle = layout, load, place
     sampler, start = seen
     end = H.capture(sampler)
-    if start is not None:
+    H.keep(OUT / "states" / f"{spec['seed'].replace('/', '_')}.npz", start, end)
+    if spec["what"] != "walls":
         return run | {"by another hand": H.evidence(start, end)}
     return run | {"by another hand": {"recount": H.evidence(end, end)["recount"]}, "walls by another hand": [H.classes(H.capture(ArrivalSampler(state, 0.0, seed="H"))) for state, _ in walls]}
 
@@ -437,5 +486,8 @@ if __name__ == "__main__":
     elif what == "remake":
         prefix = sys.argv[5] if len(sys.argv) > 5 else ""
         (OUT / f"{prefix}remake.json").write_text(json.dumps(remake(place, Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4, prefix), indent=1))
+    elif what == "states":
+        prefix = sys.argv[3] if len(sys.argv) > 3 else ""
+        (OUT / f"{prefix}states.json").write_text(json.dumps(states(place, prefix, *sys.argv[4:5]), indent=1))
     else:
         close(place, *sys.argv[3:4])

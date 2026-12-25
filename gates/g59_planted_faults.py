@@ -214,7 +214,10 @@ def group_v(head, gate_id, workers, group=GROUP_V, letter="v"):
     users = [f for f in subprocess.run(["git", "ls-tree", "-r", "--name-only", head, "tests", "scripts/m9", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
              if f.endswith(".py") and re.search(r"scripts\.m9\.common|scripts\.m9 import .*\bcommon\b|scripts/m9/common",
                                                subprocess.run(["git", "show", f"{head}:{f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)]
-    first = [f for f in users if f.startswith("tests/m9")]
+    # from 76d3c58 on the files that import common.py take five minutes: each copy stops at the first test that fails, the shortest file first. A fault is caught or not all the same;
+    # the record then names one test and not all of them (18:42 UTC, 25 December, before the first result on that head)
+    stop = [] if head in ("e333931", "20214ce", PRODUCTION, LATEST) else ["-x"]
+    first = sorted((f for f in users if f.startswith("tests/m9")), key=lambda f: ("test_runs" not in f, "test_exit" not in f, f)) + stop
     print(f"  files that import {C} at {head}: {users}", flush=True)
     judged = subprocess.run(["git", "show", f"{head}:{C}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     if letter == "v" and group["v11"][1] not in judged:                      # since 20214ce the judge goes on with "and" where it ended: the same fault in the new line
@@ -229,12 +232,12 @@ def group_v(head, gate_id, workers, group=GROUP_V, letter="v"):
     def one(name):
         r = with_tests((base, name, head, first))[1]
         if name != "clean" and r["exit"] == 0:                       # not seen by the files that import it: all of tests/m9
-            r = with_tests((base, name, head, ["tests/m9"]))[1] | {"all": True}
+            r = with_tests((base, name, head, ["tests/m9", *stop]))[1] | {"all": True}
         print(f"  {name}: {r['last']} ({r['seconds']} s)", flush=True)
         return name, r
     with ThreadPool(workers) as pool:
         results = dict(pool.imap_unordered(one, ("clean", *group)))
-    g.line(f"the copy without a fault passes {', '.join(first)}", results["clean"]["exit"] == 0, results["clean"]["last"])
+    g.line(f"the copy without a fault passes {', '.join(f for f in first if f != '-x')}", results["clean"]["exit"] == 0, results["clean"]["last"])
     for name, (*_, text) in group.items():
         r = results[name]
         g.line(f"{name} caught: {text}", r["exit"] not in (0, 5), f"{r['last']}; {', '.join(r['failed'])}" + ("; all of tests/m9 was run" if r.get("all") else ""))
