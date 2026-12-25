@@ -1,0 +1,7 @@
+[pass] I tests/m9 without a compiler: 5 passed, 66 skipped in 2.39s
+[pass] I whole suite, Python 3.11: 613 passed, 2 skipped in 1375.90s (0:22:55)
+[pass] I whole suite, Python 3.12: 613 passed, 2 skipped in 1310.19s (0:21:50)
+[pass] I whole suite, Python 3.13: 613 passed, 2 skipped in 1310.52s (0:21:50)
+[pass] I Windows workflow on 29fd8c4: run 51807093940: windows (ziglang) success, windows (gcc) success
+  finding S3: without a compiler tests/m9 did not skip (first count: 14 failed, 5 passed, 52 skipped in 13.52s): scripts/m9/walk_model.py calls cc itself and the 14 tests that use it had no skip mark, on fb09a80 as on a033aec; names in logs/m9/G58_without_compiler_a033aec.log. M9 added the marks in 29fd8c4 (14 lines in two test files, nothing taken out)
+G58 PASSED: 13 of 13 lines, 1 findings, 4.9 s

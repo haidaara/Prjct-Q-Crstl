@@ -276,6 +276,12 @@ if __name__ == "__main__":
         g.lines = [x for x in old["lines"] if not x["name"].startswith("I ")]
         first = old.get("first count of line I", []) + [x | {"commit": old["commit"]} for x in old["lines"] if x["name"].startswith("I ")]
         line_i(g, Path(sys.argv[2]), sys.argv[3])
+        g.findings = old["findings"]
+        lost = [x for x in first if "without a compiler" in x["name"] and not x["passed"]]
+        if lost and not g.findings:
+            g.finding("S3", f"without a compiler tests/m9 did not skip (first count: {lost[0]['detail']}): scripts/m9/walk_model.py calls cc itself and the 14 tests that "
+                            "use it had no skip mark, on fb09a80 as on a033aec; names in logs/m9/G58_without_compiler_a033aec.log. M9 added the marks in 29fd8c4 "
+                            "(14 lines in two test files, nothing taken out)")
         ok = g.close()
         path.write_text(json.dumps(json.loads(path.read_text()) | {"commit of the other lines": old.get("commit of the other lines", old["commit"]),
                                                                    "first count of line I": first}, indent=1))

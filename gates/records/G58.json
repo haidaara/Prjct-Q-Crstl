@@ -1,11 +1,11 @@
 {
  "gate": "G58",
- "title": "M9's sampler by another hand, M9 head fb09a80",
- "commit": "f7efd0b70594def0d558ce69175d5978975e69cf",
- "passed": false,
- "lines_passed": 11,
+ "title": "M9's sampler by another hand, M9 head fb09a80; line I on 29fd8c4",
+ "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46",
+ "passed": true,
+ "lines_passed": 13,
  "lines_unjudged": 0,
- "status": "FAILED",
+ "status": "PASSED",
  "lines": [
   {
    "name": "A nothing older has changed",
@@ -49,8 +49,8 @@
   },
   {
    "name": "I tests/m9 without a compiler",
-   "passed": false,
-   "detail": "14 failed, 5 passed, 52 skipped in 13.52s"
+   "passed": true,
+   "detail": "5 passed, 66 skipped in 2.39s"
   },
   {
    "name": "I whole suite, Python 3.11",
@@ -64,15 +64,53 @@
   },
   {
    "name": "I whole suite, Python 3.13",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1310.52s (0:21:50)"
+  },
+  {
+   "name": "I Windows workflow on 29fd8c4",
+   "passed": true,
+   "detail": "run 51807093940: windows (ziglang) success, windows (gcc) success"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "without a compiler tests/m9 did not skip (first count: 14 failed, 5 passed, 52 skipped in 13.52s): scripts/m9/walk_model.py calls cc itself and the 14 tests that use it had no skip mark, on fb09a80 as on a033aec; names in logs/m9/G58_without_compiler_a033aec.log. M9 added the marks in 29fd8c4 (14 lines in two test files, nothing taken out)"
+  }
+ ],
+ "seconds": 4.9,
+ "commit of the other lines": "f7efd0b70594def0d558ce69175d5978975e69cf",
+ "first count of line I": [
+  {
+   "name": "I tests/m9 without a compiler",
    "passed": false,
-   "detail": "..........................................................."
+   "detail": "14 failed, 5 passed, 52 skipped in 13.52s",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.11",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1375.90s (0:22:55)",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.12",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1310.19s (0:21:50)",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.13",
+   "passed": false,
+   "detail": "...........................................................",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
   },
   {
    "name": "I Windows workflow on fb09a80",
    "passed": true,
-   "detail": "run 51795403103: windows (gcc) success, windows (ziglang) success"
+   "detail": "run 51795403103: windows (gcc) success, windows (ziglang) success",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
   }
- ],
- "findings": [],
- "seconds": 4544.4
+ ]
 }
