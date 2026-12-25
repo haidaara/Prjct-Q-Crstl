@@ -36,7 +36,7 @@ SEPARATOR = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 
 # lines that need a reader: what the gates thread has decided, in its own protocol file
 JUDGED = {"C the formula of del Campo and Zurek, the relation of Joseph and Elser": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds; brain-map/27, Section 1",
-          "E nothing was weakened": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC); logs/m8/G57_changes.log read whole"}
+          "E nothing was weakened": "judged by the gates thread, m8.md (15:47 UTC, head 97526c8): holds, and stands on 7f887d7 (16:03 UTC) and baac84c (17:23 UTC, docs and two programs only); logs/m8/G57_changes.log read whole"}
 
 
 def judged(gate, name, waits):
