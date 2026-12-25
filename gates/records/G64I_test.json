@@ -1,0 +1,18 @@
+{
+ "gate": "G64I_test",
+ "title": "Strip and obstacle by geometry: the program tried",
+ "commit": "112680e77939e331e0bfe060549f8639867cbc3e",
+ "passed": true,
+ "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "every fault is seen, and nothing in the starts as they are",
+   "passed": true,
+   "detail": "22 cases. pore, as it is: nothing | pore, half the width pinned: 247 corners not marked, 0 marked that are none | pore, one side of the strip only: 305 corners not marked, 0 marked that are none | pore, no strip: 628 corners not marked, 0 marked that are none | pore, one tile at the rim of the strip not pinned: 1 corners not marked, 0 marked that are none | pore, one tile missing in the sampler's list: the sampler's list of pinned tiles differs in 1 | pore, the obstacle one edge length further along: 28 tiles differ from the hot start less its obstacle | pin, as it is: nothing | pin, half the width pinned: 247 corners not marked, 0 marked that are none | pin, one side of the strip only: 305 corners not marked, 0 marked that are none | pin, no strip: 628 corners not marked, 0 marked that are none | pin, one tile at the rim of the strip not pinned: 1 corners not marked, 0 marked that are none | pin, one tile missing in the sampler's list: the sampler's list of pinned tiles differs in 1 | pin, the obstacle one edge length further along: 14 corners not marked, 15 marked that are none | pin, the obstacle not pinned: 168 corners not marked, 0 marked that are none | ghost, as it is: nothing | ghost, half the width pinned: 247 corners not marked, 0 marked that are none | ghost, one side of the strip only: 305 corners not marked, 0 marked that are none | ghost, no strip: 628 corners not marked, 0 marked that are none | ghost, one tile at the rim of the strip not pinned: 1 corners not marked, 0 marked that are none | ghost, one tile missing in the sampler's list: the sampler's list of pinned tiles differs in 1 | ghost, the obstacle one edge length further along: nothing. Missed: none"
+  }
+ ],
+ "findings": [],
+ "seconds": 10.7
+}

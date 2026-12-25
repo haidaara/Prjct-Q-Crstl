@@ -35,9 +35,13 @@ H. The ten checks of every run made again in D, by gates/g64_checks.py from the 
    one that M9's reader stored (line fixed by the gates thread on 25 December, 18:02 UTC, before production). Also (18:18 UTC) of two runs on walls alone and two long anneals, drawn when
    the store is there. A run on walls alone stores one check, the energy; beside it the least numbers and the wall ends of every wall are counted here again.
 
+I. (gates thread, 19:08 UTC, made exact at 19:18, before production) For every run of the store, from its state file: strip and obstacle by geometry, see ``states``.
+J. (gates thread, 19:10 UTC, before production) The walk model of every run of doors_r6_v0.3 made again in D, from the runner's own pieces at the moment the front has ended: gates/g64_walk.py.
+
 Run:  python gates/g64_record.py own FOLDER [PREFIX]                 every number of lines 2.x to 7.x with its error (PREFIX "dry_" for a trial)
       python gates/g64_record.py remake FOLDER HOT_FOLDER [WORKERS] [PREFIX]      (with a prefix, for a trial, missing hot starts are made)
-      python gates/g64_record.py states FOLDER [PREFIX] [FOLDER_BEFORE]        after remake: M9's state files
+      python gates/g64_record.py states FOLDER HOT_FOLDER [PREFIX] [FOLDER_BEFORE]        after remake: M9's state files
+      python gates/g64_record.py faults FOLDER HOT_FOLDER [PREFIX]              line I tried on planted faults
       python gates/g64_record.py close FOLDER [PREFIX]
 """
 import json
@@ -252,8 +256,12 @@ def seeds(store, production=True):
 PAIRS = ("recount", "tiles", "doors_sum", "count")                 # two countings of one thing, side by side; of the others the first number counts violations
 
 
-def checks(store):
-    """Line F: (runs, checks judged, failures)."""
+TEN = {"recount", "tiles", "still", "doors_free", "doors_sum", "count", "pieces", "closed", "turnstile", "floor"}
+
+
+def checks(store, record=None):
+    """Line F: (runs, checks judged, failures). Exactly the ten checks in every run and every long anneal, exactly the energy in a run on walls alone, and as many runs under each check in
+    M9's record as there are runs of these kinds in the store (made explicit by the gates thread, 19:10 UTC: a check that is missing fails nothing in M9's own programs)."""
     runs, count, bad = 0, 0, []
     for name, by in store.runs.items():
         for r in (x for rows in by.values() for x in rows):
@@ -265,20 +273,29 @@ def checks(store):
                     good = False                                                     # a piece of the first layout is gone; other doors than at the start
                 if not good or r["checks"].get(check) is not True:
                     bad.append(f"{r['seed']} {check} {v}")
-            wanted = 1 if name.startswith("walls") else 10                      # nine up to e333931; "closed" came with 20214ce
-            if len(r["evidence"]) != wanted or set(r["evidence"]) != set(r["checks"]):
-                bad.append(f"{r['seed']} has {len(r['evidence'])} checks")
+            wanted = {"recount"} if name.startswith("walls") else TEN           # nine up to e333931; "closed" came with 20214ce
+            if set(r["evidence"]) != wanted or set(r["checks"]) != wanted:
+                bad.append(f"{r['seed']} has the checks {sorted(r['evidence'])}")
+    if record is not None:
+        whole = sum(len(rows) for name, by in store.runs.items() if not name.startswith("walls") for rows in by.values())
+        for k in TEN | set(record):
+            wanted, there = (runs if k == "recount" else whole) if k in TEN else 0, record.get(k, {"runs": 0, "passed": 0})
+            if (there["runs"], there["passed"]) != (wanted, wanted):
+                bad.append(f"{k}: {there['passed']} of {there['runs']} runs in M9's record, {wanted} in the store")
     return runs, count, bad
 
 
 # ---- M9's state files
-def states(folder, prefix="", before=None, workers=4):
+def states(folder, hot, prefix="", before=None, workers=4):
     """M9 keeps from 76d3c58 on, for every run, the tiling at the start and at the end, its doors and the ledger. Three comparisons:
     1. (trial only) the runs of ``before``, made by the head before that, equal these in every field but ``states`` and ``seconds``;
     2. the state files of the runs made again in D and H against the states of the runner's own sampler, array by array, and the checksums that stand in the runs;
     3. beside line H, for every run of the store: the checks counted by g64_checks.py from the file alone, against the numbers that M9's reader stored;
-    4. the layout of every run from its file: every tile with its centre within 4 of the seed line is pinned at the start; pinned tiles outside it only in a run with a pin, all of
-       them at the obstacle; tiles are missing only in a run with a pore. (Written after two faults of group y, a strip of half the width and a ghost without strip, had passed M9's tests.)"""
+    4. line I, for every run of the store: strip and obstacle by geometry (``g64_checks.Geometry``) in the whole tiling before the obstacle was made, which is the hot start of the run
+       read from its file, or for a fitting wall the ideal tiling. The tiles at the start are those of the whole tiling, less the obstacle for a pore; the vertices marked in the state file are
+       exactly the corners of the strip, and of the obstacle for a pin; the obstacle stands 30 from the seed line (25 to 45 for the walls of part a). In the runs made again the sampler's own list of
+       pinned tiles is compared tile by tile. (First writing, 19:08 UTC: marked tiles only, no tile of the strip unmarked; it could not see a tile missing from the obstacle.)
+    5. beside it, for every wall of part a: the obstacle taken out of the stored tiling here, the least numbers and the wall ends of its pieces against the stored ones."""
     from multiprocessing import Pool
     store, out = Store(folder, prefix), {}
     runs = {r["seed"]: (name, r) for name, by in store.runs.items() for rows in by.values() for r in rows}
@@ -288,8 +305,10 @@ def states(folder, prefix="", before=None, workers=4):
         out["against the head before"] = {"runs": len(runs), "runs there": len(old), "same seeds": runs.keys() == old.keys(), "fields that differ": len(differ), "first": differ[:10]}
         print(out["against the head before"], flush=True)
     folder = Path(folder) / "states"
+    centres = {r["place"]: r["centre"] for name, r in runs.values() if name == "pore"}                  # a long anneal stores no place: it is that of the pore of its number
     with Pool(workers) as pool:
-        rows = pool.map(_one_file, [(str(folder / r["states"]["file"]), str(OUT / "states" / f"{seed.replace('/', '_')}.npz"), name, r) for seed, (name, r) in sorted(runs.items())], chunksize=4)
+        rows = pool.map(_one_file, [(str(folder / r["states"]["file"]), str(OUT / "states" / f"{seed.replace('/', '_')}.npz"), name, r, r.get("centre", centres.get(r["place"])), str(hot))
+                                    for seed, (name, r) in sorted(runs.items())], chunksize=4)
     files, own = {p.name for p in folder.glob("*.npz")}, [r for r in rows if r["own"] is not None]
     out["files"] = {"runs": len(runs), "files": len(files), "without a run": len(files - {r["states"]["file"] for _, r in runs.values()}), "checksum wrong": [r["seed"] for r in rows if r["checksum"]][:10]}
     out["own states"] = {"runs": len(own), "arrays compared": sum(r["arrays"] for r in own), "that differ": sum(len(r["own"]) for r in own), "first": [r["own"] for r in own if r["own"]][:5]}
@@ -298,44 +317,140 @@ def states(folder, prefix="", before=None, workers=4):
     out["every run from its file"] = {"runs": len(rows), "checks": sum(r["checks"] for r in rows), "numbers": sum(r["numbers"] for r in rows), "that differ from M9's": len(bad), "checks that fail": len(fail),
                                       "first": (bad + fail)[:10], "pieces": sum(r["pieces"] for r in rows), "largest move of net": max(r["move"] for r in rows)}
     kinds = {}
-    for r, (name, _) in ((r, runs[r["seed"]]) for r in rows):
-        k = kinds.setdefault("pin" if name.startswith("pin") else "ghost" if name == "ghost" else "walls" if name.startswith("walls") else "pore", {"runs": 0, "strip": [], "outside": [], "missing": []})
+    for r in rows:
+        k = kinds.setdefault(runs[r["seed"]][0], {"runs": 0, "strip": [], "obstacle": [], "marked": []})
         k["runs"] += 1
-        for x, y in (("strip", "pinned in the strip"), ("outside", "pinned outside"), ("missing", "missing tiles")):
-            k[x] = [min([*k[x], r[y]]), max([*k[x], r[y]])]
-    out["strip and obstacle"] = {"runs": len(rows), "wrong": [f"{r['seed']} {x}" for r in rows for x in r["strip"]][:10], "tiles, least and most": kinds}
-    for k in ("files", "own states", "every run from its file", "strip and obstacle"):
+        for x in ("strip", "obstacle", "marked"):
+            k[x] = [min([*k[x], r[x]]), max([*k[x], r[x]])]
+    out["strip and obstacle"] = {"runs": len(rows), "tiles set right by geometry": sum(r["strip"] + r["obstacle"] for r in rows), "own lists of pinned tiles": sum(r["pinned list"] for r in rows),
+                                 "wrong": sum(len(r["layout"]) for r in rows), "first": [f"{r['seed']}: {x}" for r in rows for x in r["layout"]][:10], "least and most": kinds}
+    out["walls of part a"] = {"walls": sum(r["walls"] for r in rows), "numbers": sum(r["walls"] * 6 for r in rows), "that differ": sum(len(r["walls wrong"]) for r in rows), "first": [x for r in rows for x in r["walls wrong"]][:5]}
+    for k in ("files", "own states", "every run from its file", "strip and obstacle", "walls of part a"):
         print(k, out[k], flush=True)
     return out
 
 
-def _periods():
+def _geometry():
+    import g64_checks as H
     from scripts.m8.common import CELLS
     from src.lattice.long_cells import long_cell
-    if not hasattr(_periods, "of"):
-        _periods.of = long_cell(*CELLS["w55"]).periods
-    return _periods.of
+    from src.lattice.state import PeriodReducer
+    if not hasattr(_geometry, "of"):
+        ideal = long_cell(*CELLS["w55"])
+        _geometry.of = H.Geometry(ideal.periods, PeriodReducer(*ideal.periods)), ideal
+    return _geometry.of
+
+
+def _whole(hot, k, fit):
+    """The bare state of the whole tiling before an obstacle was made: hot start k from its file, or the ideal tiling."""
+    import g64_checks as H
+    from src.sampler.fast.arrival import ArrivalSampler
+    if fit:
+        return H.capture(ArrivalSampler(_geometry()[1].copy(), 0.0, seed="H"))
+    with np.load(Path(hot) / f"clean-{str(k).replace('/', '_')}.npz") as z:
+        return {x: z[x].astype(int) for x in ("nb", "sect", "idx", "coord")} | {"pinned": set(), "reduce": _geometry()[0].reduce}
+
+
+def form_of(name):
+    """The obstacle of a condition by the protocol: a disc of radius 6 where the name says no other."""
+    return ("disc", next((float(x[1:]) for x in name.split("_") if x[0] == "r" and x[1:].isdigit()), 6.0))
+
+
+def _layout(name, run, start, centre, hot, own):
+    """Line I for one run."""
+    import g64_checks as H
+    geo, wrong = _geometry()[0], []
+    fit, kind = name.endswith("_fit"), next(k for k in ("pin", "ghost", "walls", "pore") if name.startswith(k) or k == "pore")
+    tiling, names, middle = geo.read(_whole(hot, run["hot"], fit))
+    strip = {names[t] for t in geo.strip(middle)}
+    gone = {names[t] for t in geo.obstacle(tiling, middle, centre, form_of(name))} if kind in ("pin", "pore") else set()
+    now, there, _ = geo.read(start)
+    there = dict(zip(there, now.tiles))
+    fixed = strip | gone if kind == "pin" else strip
+    if gone & strip:
+        wrong.append("strip and obstacle overlap")
+    if fit:                                                             # the free tiles come from a hot start of the layout itself
+        if len(there) != len(names) - (len(gone) if kind == "pore" else 0) or not fixed <= there.keys():
+            wrong.append(f"{len(there)} tiles, {len(fixed - there.keys())} of the fixed ones missing")
+    elif there.keys() != set(names) - (gone if kind == "pore" else set()):
+        wrong.append(f"{len(there.keys() ^ (set(names) - (gone if kind == 'pore' else set())))} tiles differ from the hot start less its obstacle")
+    corners = {v for n in fixed & there.keys() for v in there[n][:4]}
+    marked = set(np.flatnonzero(start["frozen"]).tolist())
+    if corners != marked:
+        wrong.append(f"{len(corners - marked)} corners not marked, {len(marked - corners)} marked that are none")
+    if kind != "walls":
+        far = np.array(centre) @ geo.p @ geo.across
+        far = abs(far - geo.height * round(far / geo.height))
+        if abs(far - 30) > 1e-6:
+            wrong.append(f"the obstacle stands {far:.3f} from the seed line")
+    listed = 0
+    if own is not None:
+        same = lambda n: (*n[:-2], *sorted(n[-2:]))                                               # noqa: E731
+        listed = len(own)
+        if {same(n) for n in own} != {same(n) for n in fixed}:
+            wrong.append(f"the sampler's list of pinned tiles differs in {len({same(n) for n in own} ^ {same(n) for n in fixed})}")
+    return {"layout": wrong, "strip": len(strip), "obstacle": len(gone), "marked": len(marked), "pinned list": listed}
+
+
+def layout_faults(folder, hot, prefix):
+    """Line I tried: faults put into the stored start of a pore, a pin and a ghost, each must be seen; the three starts as they are must pass."""
+    import g64_checks as H
+    from common import Gate
+    g, geo, store, seen, missed = Gate("G64I_test", "Strip and obstacle by geometry: the program tried"), _geometry()[0], Store(folder, prefix), [], []
+    for kind in ("pore", "pin", "ghost"):
+        run = next(r for rows in store.runs[kind].values() for r in rows)
+        start, _, _ = H.from_file(str(Path(folder) / "states" / run["states"]["file"]), run)
+        tiling, names, middle = geo.read(start)
+        tiles, here = dict(zip(names, tiling.tiles)), np.array(run["centre"])
+        strip, narrow = ({names[t] for t in geo.strip(middle, half)} for half in (4.0, 2.0))
+        block = {names[t] for t in geo.obstacle(tiling, middle, here, ("disc", 6.0))} if kind == "pin" else set()
+        away = middle @ geo.across
+        side = {n for n, y in zip(names, away - geo.height * np.round(away / geo.height)) if n in strip and y > 0}
+
+        def marks(of):
+            out = np.zeros_like(start["frozen"])
+            out[[v for n in of for v in tiles[n][:4]]] = 1
+            return start | {"frozen": out}
+        rim = next(n for n in sorted(strip) if marks(strip - {n})["frozen"].sum() < marks(strip)["frozen"].sum())
+        step = np.linalg.solve(geo.p.T, [geo.across[1], -geo.across[0]])                        # one edge length along the seed line
+        own = sorted(strip | block)
+        cases = [("as it is", start, here, own, False), ("half the width pinned", marks(narrow | block), here, None, True), ("one side of the strip only", marks(side | block), here, None, True),
+                 ("no strip", marks(block), here, None, True), ("one tile at the rim of the strip not pinned", marks((strip - {rim}) | block), here, None, True),
+                 ("one tile missing in the sampler's list", start, here, own[1:], True), ("the obstacle one edge length further along", start, here + step, None, kind != "ghost")]
+        cases += [("the obstacle not pinned", marks(strip), here, None, True)] if kind == "pin" else []
+        for text, state, centre, listed, wanted in cases:
+            wrong = _layout(kind, run, state, centre, hot, listed)["layout"]
+            seen.append(f"{kind}, {text}: {'; '.join(wrong) or 'nothing'}")
+            if bool(wrong) != wanted:
+                missed.append(f"{kind} {text}")
+    g.line("every fault is seen, and nothing in the starts as they are", not missed, f"{len(seen)} cases. {' | '.join(seen)}. Missed: {missed or 'none'}")
+    g.close()
+
+
+def _walls(run, end):
+    """Every wall of a run of part a cut out of its last tiling here: [least, ends] of the classes that differ from the stored ones, or a wall at another distance than 25 to 45."""
+    import g64_checks as H
+    geo = _geometry()[0]
+    tiling, names, middle = geo.read(end)
+    pinned, wrong = {names[t] for t in geo.strip(middle)}, []
+    for w in run["walls"]:
+        gone = geo.obstacle(tiling, middle, w["centre"], w["form"])
+        mine = H.classes(geo.without(end, tiling, gone) | {"pinned": pinned})
+        far = np.array(w["centre"]) @ geo.p @ geo.across
+        if mine != w["classes"] or not 25 <= abs(far - geo.height * round(far / geo.height)) <= 45:
+            wrong.append(f"{run['seed']} {w['form']}: {mine} here, {w['classes']} stored, {far:.2f} from the seed line")
+    return wrong
 
 
 def _one_file(job):
     import g64_checks as H
-    path, mine, name, run = job
+    path, mine, name, run, centre, hot = job
     start, end, sums = H.from_file(path, run)
     out = {"seed": run["seed"], "checksum": sums != (run["states"]["start"], run["states"]["end"]), "own": None, "arrays": 0}
     if Path(mine).exists():
         out["own"], out["arrays"] = H.same_states(mine, path)
-    near, pinned, outside, plane = H.strip(start, _periods())
-    out["strip"], pin = [], name.startswith("pin")
-    if near - pinned or (len(near) == 0) or bool(len(outside)) != pin:
-        out["strip"].append(f"{len(near)} tiles in the strip, {len(near - pinned)} of them not pinned, {len(outside)} pinned outside")
-    if pin:                                                        # the obstacle: radius 6, a tile reaches at most one edge length from its centre
-        x = outside - np.array(run["centre"]) @ plane
-        far = float(np.hypot(*(x - np.round(x @ np.linalg.inv(plane)) @ plane).T).max())
-        out["strip"] += [f"pinned tiles {far:.2f} from the centre of the obstacle"] if far > 7 else []
-    whole = 9349 - start["n_tiles"]
-    if (whole > 0) != (name.startswith(("pore", "doors", "anneal"))):
-        out["strip"].append(f"{whole} tiles are missing")
-    out |= {"pinned in the strip": len(near), "pinned outside": len(outside), "missing tiles": whole}
+    out |= _layout(name, run, start, centre, hot, np.load(mine)["pinned"].tolist() if out["own"] is not None else None)
+    out["walls wrong"], out["walls"] = (_walls(run, end), len(run["walls"])) if name.startswith("walls") else ([], 0)
     e = H.evidence(start, end)
     if name.startswith("walls"):
         e = {"recount": e["recount"]}
@@ -349,13 +464,14 @@ def _again(job):
     """One run of M9's program on this machine; its sampler is looked at from outside when the layout has been made and when the run has ended. A run on walls alone has
     no layout of its own: there the sampler is met when its hot start is read, and every state with a wall when the wall has been cut."""
     import g64_checks as H
+    import g64_walk as J
     from scripts.m9 import common as C
     from src.sampler.fast.arrival import ArrivalSampler
     C.STARTS = Path(job["hot folder"])
     if hasattr(C, "STATES"):
         C.STATES = OUT / "written_by_m9_here"                         # its own state files of these runs: not used
-    spec, layout, load, place = job["spec"], C.layout, C._load, C.place_obstacle
-    seen, walls = [], []
+    spec, layout, load, place, relax = job["spec"], C.layout, C._load, C.place_obstacle, C.relax_cold
+    seen, walls, fronts = [], [], []
     if not C.hot_path(spec["hot"]).exists() and not job["make hot"]:
         raise FileNotFoundError(C.hot_path(spec["hot"]))
 
@@ -372,17 +488,23 @@ def _again(job):
     def cut(*args, **more):
         walls.append(place(*args, **more))
         return walls[-1]
+    def front_over(s, *more):
+        fronts.append(H.capture(s))                                    # line J: the moment from which M9 lets the walk model run
+        return relax(s, *more)
     if spec["what"] == "walls":
         C._load, C.place_obstacle = met, cut
     else:
-        C.layout = looked_at
+        C.layout, C.relax_cold = looked_at, front_over
     try:
         run = json.loads(json.dumps(C.carry_out(spec)))
     finally:
-        C.layout, C._load, C.place_obstacle = layout, load, place
+        C.layout, C._load, C.place_obstacle, C.relax_cold = layout, load, place, relax
     sampler, start = seen
     end = H.capture(sampler)
     H.keep(OUT / "states" / f"{spec['seed'].replace('/', '_')}.npz", start, end)
+    if fronts:
+        turn = [ord(c) for c in spec["seed"]]
+        run["walk by another hand"] = [J.run_numbers(fronts[0], (again, *turn), J.COPIES * 4 ** again) for again in (0, 1)]
     if spec["what"] != "walls":
         return run | {"by another hand": H.evidence(start, end)}
     return run | {"by another hand": {"recount": H.evidence(end, end)["recount"]}, "walls by another hand": [H.classes(H.capture(ArrivalSampler(state, 0.0, seed="H"))) for state, _ in walls]}
@@ -412,6 +534,7 @@ def remake(folder, hot, workers, prefix=""):
         theirs = {r["seed"]: r for rows in store.runs[name].values() for r in rows}
         rows = T.run_all(_again, [{"seed": s["seed"], "spec": s, "hot folder": str(hot), "make hot": bool(prefix)} for s in specs], OUT / f"{prefix}{name}.jsonl", workers)
         own, walls = {r["seed"]: r.pop("by another hand") for r in rows}, {r["seed"]: r.pop("walls by another hand", None) for r in rows}
+        walk = [(r.pop("walk by another hand"), theirs[r["seed"]]) for r in rows if "walk by another hand" in r]
         differ = [f"{r['seed']} {k}" for r in rows for k in set(r) | set(theirs[r["seed"]]) if k != "seconds" and (k in r or k != "place") and r.get(k) != theirs[r["seed"]].get(k)]
         broken = [f"{seed} {k} {e[k]}" for seed, e in own.items() for k, good in H.hold(e).items() if not good]
         others = [f"{seed} {k}: {e.get(k)} here, {theirs[seed]['evidence'].get(k)} stored" for seed, e in own.items() for k in sorted(set(e) | set(theirs[seed]["evidence"]))
@@ -423,7 +546,29 @@ def remake(folder, hot, workers, prefix=""):
                      "numbers": sum(len(v) for e in own.values() for v in e.values()), "checks that fail": broken[:20], "failing": len(broken),
                      "numbers that differ from M9's": others[:20], "differing": len(others), "largest": largest, "walls": sum(len(w or ()) for w in walls.values()),
                      "passages at doors": sum(e["doors_sum"][0] + e["doors_sum"][2] for e in own.values() if "doors_sum" in e), "pieces": sum(e["pieces"][2] for e in own.values() if "pieces" in e)}
+        if walk:
+            out[name]["walk"] = walked(walk)
         print(name, out[name], flush=True)
+    return out
+
+
+def walked(rows):
+    """Line J from [((own numbers, those with four times the copies), the run as M9 stored it)]. Beside it, exact: the pieces of class F, their mismatches and the sum of |net| as M9's
+    reader stored them for that moment (columns 0, 1, 3 of its table), and per run what the two programs give."""
+    from scipy import stats
+
+    import g64_walk as J
+    at = [WALK_TIMES.index(t) for t in J.TIMES]
+    out = {"runs": len(rows), "tables that differ": [f"{r['seed']}: {[o['pieces F'], o['mismatches'], o['net']]} here, {r['cold'][0]['classes']['F']} stored" for (o, _), r in rows
+                                                     if [o["pieces F"], o["mismatches"], o["net"]] != [r["cold"][0]["classes"]["F"][k] for k in (0, 1, 3)]]}
+    for turn, which, limit in (("first", 0, 0.001), ("repeat", 1, 0.01)):
+        judged = J.judge([(o[which], [r["walk"][k] for k in at]) for o, r in rows])
+        out[turn] = {k: {"chi-square": round(chi, 3), "degrees": dof, "p": float(stats.chi2.sf(chi, dof)) if dof else float(chi == 0), "runs added up": few, "events expected there": round(a, 2),
+                         "events there": b, "limit": limit} for k, (chi, dof, few, a, b) in judged.items()}
+    out["mean over the runs, M9's minus own"] = J.pulls([(o[1], [r["walk"][k] for k in at]) for o, r in rows])
+    out["holds"] = {k: out["first"][k]["p"] > 0.001 or out["repeat"][k]["p"] > 0.01 for k in out["first"]}
+    out["per run"] = [{"seed": r["seed"], "pieces F": o["pieces F"], "with a mismatch": o["with a mismatch"], "mismatches": o["mismatches"], "own": np.round(o["mean"], 3).tolist(),
+                       "own, scatter of one copy": np.round(np.sqrt(o["variance"]), 3).tolist(), "M9's": [r["walk"][k] for k in at]} for (o, _), r in rows]
     return out
 
 
@@ -488,13 +633,39 @@ def close(folder, prefix=""):
                          + (f", {x['walls']} walls with their least numbers and ends" if x["walls"] else f", {x['pieces']} pieces, {x['passages at doors']} passages at doors, largest move of net "
                             f"{x['largest']['turnstile']}") for k, x in d.items())
                + "".join(f"; {x[w][:3]}" for x in d.values() for w in ("checks that fail", "numbers that differ from M9's") if x[w]))
+        w = d["doors_r6_v0.3"].get("walk")
+        if w:
+            rows, turn = w["per run"], lambda k: ("first",) if w["first"][k]["p"] > 0.001 else ("first", "repeat")
+            say = lambda k: f"{k}: " + ", then ".join(f"{x['chi-square']:.1f} on {x['degrees']}, p = {x['p']:.3g}" for x in (w[t][k] for t in turn(k)))                                    # noqa: E731
+            g.line("J the walk model of the runs made again, the runner's own walk from the runner's own pieces", all(w["holds"].values()) and not w["tables that differ"],
+                   f"{w['runs']} runs; {sum(x['with a mismatch'] for x in rows)} of {sum(x['pieces F'] for x in rows)} pieces with a door carry {sum(x['mismatches'] for x in rows)} mismatches, "
+                   f"{min(x['with a mismatch'] for x in rows)} to {max(x['with a mismatch'] for x in rows)} such pieces in a run; " + "; ".join(say(k) for k in w["first"])
+                   + "; mean over the runs of M9's number minus own: " + ", ".join(f"{k} {a:+.3f}({b:.3f})" for k, (a, b) in w["mean over the runs, M9's minus own"].items())
+                   + f"; tables of the pieces that differ from M9's: {w['tables that differ'][:3] or 'none'}")
+        else:
+            g.unjudged("J the walk model of the runs made again", "not run yet")
     else:
         g.unjudged("D three conditions made again", "not run yet")
         g.unjudged("H the checks of these runs, of two runs on walls alone and of two long anneals by another hand", "not run yet")
+    kept = OUT / f"{prefix}states.json"
+    if kept.exists():
+        x = json.loads(kept.read_text())
+        a, b, c, e, mine = x["strip and obstacle"], x["walls of part a"], x["files"], x["every run from its file"], x["own states"]
+        differ = e["that differ from M9's"]
+        g.line("I strip and obstacle of every run from its state file, by geometry", a["runs"] == c["runs"] == c["files"] and a["wrong"] == 0,
+               f"{a['runs']} runs, {a['tiles set right by geometry']} tiles of strips and obstacles, {a['own lists of pinned tiles']} tiles of the sampler's own lists in the runs made again; wrong: {a['wrong']} {a['first'][:3] or ''}")
+        g.line("beside I: the walls of part a cut again out of the stored tilings, their least numbers and wall ends", b["that differ"] == 0, f"{b['walls']} walls, {b['numbers']} numbers, {b['that differ']} differ")
+        g.line("beside H: the ten checks of every run from its state file", not c["checksum wrong"] and not differ and not e["checks that fail"] and not mine["that differ"],
+               f"{e['runs']} runs, {e['checks']} checks, {e['checks that fail']} fail; {e['numbers']} numbers, {differ} differ from M9's; {c['files']} files, {len(c['checksum wrong'])} checksums wrong; "
+               f"{mine['runs']} runs made again, {mine['arrays compared']} arrays, {mine['that differ']} differ")
+    else:
+        g.unjudged("I strip and obstacle of every run from its state file, by geometry", "not run yet")
     total, wrong = seeds(store, not prefix)
     g.line("E seeds, hot starts, places", not wrong, f"{total} run seeds, all different; wrong: {wrong[:5] or 'none'}")
-    runs, count, bad = checks(store)
-    g.line("F the ten checks", not bad, f"{runs} runs, {count} checks judged from their numbers, failures: {bad[:5] or 'none'}")
+    record = json.loads(theirs.read_text())["machine"] if theirs.exists() else None
+    runs, count, bad = checks(store, record)
+    g.line("F the ten checks", not bad, f"{runs} runs, {count} checks judged from their numbers, every run with exactly the checks of its kind; "
+           + (f"runs in M9's record: {', '.join(k + ' ' + str(v['runs']) for k, v in record.items())}" if record else "M9's record is not there yet") + f"; failures: {bad[:5] or 'none'}")
     for name, (good, text) in first_forms(n).items():
         g.line(f"G {name}", good, text)
     g.close()
@@ -515,8 +686,10 @@ if __name__ == "__main__":
     elif what == "remake":
         prefix = sys.argv[5] if len(sys.argv) > 5 else ""
         (OUT / f"{prefix}remake.json").write_text(json.dumps(remake(place, Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4, prefix), indent=1))
+    elif what == "faults":
+        layout_faults(place, sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "")
     elif what == "states":
-        prefix = sys.argv[3] if len(sys.argv) > 3 else ""
-        (OUT / f"{prefix}states.json").write_text(json.dumps(states(place, prefix, *sys.argv[4:5]), indent=1))
+        prefix = sys.argv[4] if len(sys.argv) > 4 else ""
+        (OUT / f"{prefix}states.json").write_text(json.dumps(states(place, sys.argv[3], prefix, *sys.argv[5:6]), indent=1))
     else:
         close(place, *sys.argv[3:4])

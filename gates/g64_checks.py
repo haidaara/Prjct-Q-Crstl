@@ -301,26 +301,79 @@ def from_file(path, run):
     return out[0], out[1], tuple(sums)
 
 
-def strip(start, periods, half=4.0):
-    """(names of the tiles whose centre lies within ``half`` of the seed line, names of the pinned tiles, places of the pinned tiles outside the strip). The seed line goes through
-    the origin along the shorter period; a name is (place of the lower corner, i, j)."""
-    e = np.stack([np.cos(2 * np.pi * np.arange(5) / 5), np.sin(2 * np.pi * np.arange(5) / 5)], axis=1)
-    p = np.array(periods, dtype=float) @ e
-    along = p[np.argmin(np.hypot(*p.T))] / np.hypot(*p.T).min()
-    across = np.array([-along[1], along[0]])
-    height, reduce = np.abs(p @ across).max(), start["reduce"]
-    near, outside = set(), []
-    for v, a, top, b, d, f in Tiling(start).tiles:
-        i, j = d // 2, f // 2
-        centre = start["coord"][v] @ e + (e[i] + e[j]) / 2
-        s = centre @ across
-        name = (*reduce(tuple(int(c) for c in start["coord"][v])), i, j)
-        if abs(s - height * np.round(s / height)) <= half:
-            near.add(name)
-        elif name in start["pinned"] or (*name[:-2], j, i) in start["pinned"]:
-            outside.append(centre)
-    pinned = {(*n[:-2], *((n[-2], n[-1]) if (n[-1] - n[-2]) % 5 in (1, 2) else (n[-1], n[-2]))) for n in start["pinned"]}
-    return near, pinned, np.array(outside).reshape(-1, 2), p
+class Geometry:
+    """Line I. Which tiles of a tiling belong to the seed strip and which to an obstacle, from their centres (own plane, own neighbours).
+
+    strip      tiles whose centre lies within 4 edge lengths of the seed line, the line through the origin along the shorter period.
+    obstacle   tiles whose centre lies within the disc or the ellipse; then, again and again, every tile left that shares fewer than two edges with tiles left, and every tile cut off
+               from the largest connected part (docs/m7: no loose tiles at a wall).
+    The plane is the mirror image of the one of src/lattice; the ellipses of the protocol lie at 0 and 90 degrees, which the mirror leaves as they are."""
+
+    def __init__(self, periods, reduce):
+        self.e = np.stack([np.cos(2 * np.pi * np.arange(5) / 5), np.sin(2 * np.pi * np.arange(5) / 5)], axis=1)
+        self.p = np.array(periods, dtype=float) @ self.e
+        length = np.hypot(*self.p.T)
+        along = self.p[np.argmin(length)] / length.min()
+        self.across, self.reduce = np.array([-along[1], along[0]]), reduce
+        self.height = np.abs(self.p @ self.across).max()
+
+    def wrap(self, x):
+        """Shortest image of each difference."""
+        x = x - np.round(x @ np.linalg.inv(self.p)) @ self.p
+        near = np.array([[i, j] for i in (-1, 0, 1) for j in (-1, 0, 1)]) @ self.p
+        images = x[:, None] + near[None]
+        return images[np.arange(len(x)), np.hypot(images[..., 0], images[..., 1]).argmin(axis=1)]
+
+    def read(self, state):
+        """(tiling, names of its tiles, their centres)."""
+        tiling, coord = Tiling(state), state["coord"]
+        d = np.array([[v, d // 2, e // 2] for v, _, _, _, d, e in tiling.tiles])
+        names = [(*self.reduce(tuple(int(c) for c in coord[v])), int(i), int(j)) for v, i, j in d]
+        return tiling, names, coord[d[:, 0]] @ self.e + (self.e[d[:, 1]] + self.e[d[:, 2]]) / 2
+
+    def strip(self, centres, half=4.0):
+        s = centres @ self.across
+        return set(np.flatnonzero(np.abs(s - self.height * np.round(s / self.height)) <= half).tolist())
+
+    def obstacle(self, tiling, centres, centre, form):
+        x = self.wrap(centres - np.array(centre) @ self.p)
+        if form[0] == "disc":
+            inside = np.hypot(*x.T) < form[1]
+        else:
+            t = np.radians(form[3])
+            inside = ((x @ [np.cos(t), np.sin(t)]) / form[1]) ** 2 + ((x @ [-np.sin(t), np.cos(t)]) / form[2]) ** 2 < 1
+        out = set(np.flatnonzero(inside).tolist())
+        beside = [[] for _ in tiling.tiles]
+        for (t, _), (back, front, *_) in tiling.cross.items():
+            beside[t] += [u for u in (tiling.behind.get(back), tiling.ahead.get(front)) if u is not None]
+        while True:
+            loose = {t for t in range(len(beside)) if t not in out and sum(u not in out for u in beside[t]) < 2}
+            if not loose:
+                left, parts = set(range(len(beside))) - out, []
+                while left:
+                    part = stack = [left.pop()]
+                    for t in stack:                                                  # grows while it is read
+                        new = [u for u in beside[t] if u in left]
+                        left.difference_update(new)
+                        stack += new
+                    parts.append(part)
+                loose = {t for part in sorted(parts, key=len)[:-1] for t in part}
+            if not loose:
+                return out
+            out |= loose
+
+    def without(self, state, tiling, gone):
+        """The state with these tiles taken away, as bare arrays: corners emptied, edges without a tile dropped."""
+        sect, nb = state["sect"].copy(), state["nb"].copy()
+        for (v, d), t in tiling.at.items():
+            if t in gone:
+                sect[v] &= ~(1 << d)
+        for edge in tiling.edges():
+            if all(t is None or t in gone for t in (tiling.ahead.get(edge), tiling.behind.get(edge))):
+                v, d = edge[0], 2 * edge[1]
+                nb[nb[v, d], (d + 5) % 10] = -1
+                nb[v, d] = -1
+        return state | {"sect": sect, "nb": nb}
 
 
 def hold(e):

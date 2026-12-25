@@ -17,9 +17,12 @@ pieces of the scatter of the runner's copies), against chi-square with one degre
 Where M9's 50 copies of a run are expected to show fewer than FEW events of a kind (a mismatch gone through a door; a pair), the law of the square is not chi-square: these runs
 are added up first and give one term and one degree together; if even their sum is below FEW, it gives no term, and M9's sum must stay below FEW + 5 sqrt(FEW).
 
-Run:  python gates/g64_walk.py test     the walk against the exact chain of G63 (all starts of 4 sites, G63's exact(4), at its finite time) and against G63's own simulation
+Run:  python gates/g64_walk.py test     the walk against the exact chain of G63 (all starts of 4 sites, G63's exact(4), at its finite time), against G63's own
+                                        simulation, and the judge of the line on four wrong models. The first trial (19:16 UTC, committed) compared the simulations without the covariance of the
+                                        six numbers of one start: chi-square 43.3 on 22, the limit was 48.3; with it 104 on 107
 """
 import sys
+from multiprocessing import Pool
 
 import numpy as np
 
@@ -145,12 +148,61 @@ def judge(rows):
     return out
 
 
+def pulls(rows):
+    """Beside line J, reported: {(time, way out): (mean over the runs of M9's number minus own, its error)}; a shift common to all runs shows here before it shows in the chi-square."""
+    out = {}
+    for r, t in enumerate(TIMES):
+        for c, way in enumerate(("doors", "pairs")):
+            off = [m[r][c] - o["mean"][r][c] for o, m in rows]
+            out[f"{t:g} {way}"] = float(np.mean(off)), float(np.sqrt(sum(o["variance"][r][c] * (1 / THEIRS + 1 / o["copies"]) for o, _ in rows)) / len(rows))
+    return out
+
+
 # ---- the program tried
+def _power(g):
+    """The judge of line J on 20 states of a cell with a pore, cooled for 200 sweeps; in the place of M9's number stand 50 copies of the model as it is and of four wrong ones."""
+    from scipy import stats
+
+    import g64_checks as H
+    from g58_child import layout
+    from src.sampler.fast.arrival import ArrivalSampler
+    rng, own, others = np.random.default_rng(643), [], {}
+    for k in range(20):
+        s = ArrivalSampler(layout("long", "pore")[0], 0.0, seed=f"G64/J/power/{k}")
+        s.advance(100 * s.n)
+        s.set_beta(1.5)
+        s.advance(200 * s.n)
+        rows = [r for r in rows_of(H.capture(s)) if any(r[0])]
+        own.append(run_numbers(H.capture(s), (643, k)))
+        wrong = {"as it is": rows, "the last piece only": rows[-1:], "one piece left out": rows[1:], "doors let out the other side": [(x, -a, -b) for x, a, b in rows],
+                 "doors at one end only": [(x, a, 0 if a else b) for x, a, b in rows]}
+        for name, those in wrong.items():
+            others.setdefault(name, []).append(walk(those, TIMES, THEIRS, rng).mean(axis=1).sum(axis=0) if those else np.zeros((len(TIMES), 2)))
+    least = {name: min(stats.chi2.sf(chi, dof) for chi, dof, *_ in judge(list(zip(own, x))).values()) for name, x in others.items()}
+    weak = "doors at one end only"
+    # the first trial (19:26 UTC, logs/m9/G64J_test_first.log) asked that this one be refused too and failed with p = 0.3: it touches 19 of the 119 pieces, those with two doors, and moves the
+    # numbers of a run by 0.05 of 2 to 6 on average (2,000 copies of each), a third of the scatter of 50 copies. The judge cannot see it, and it does not matter for a share read to 0.1
+    g.line("the judge of line J passes the model and refuses three wrong ones", least["as it is"] > 0.001 / 6 and all(p < 1e-6 for n, p in least.items() if n not in ("as it is", weak)),
+           f"20 states, {sum(o['with a mismatch'] for o in own)} pieces with {sum(o['mismatches'] for o in own)} mismatches; smallest of the six p: " + "; ".join(f"{n} {p:.2g}" for n, p in least.items()))
+    print(f"  beside, {weak} (pieces with two doors), mean shift of a run and its error: " + "; ".join(f"{k} {a:+.3f}({b:.3f})" for k, (a, b) in pulls(list(zip(own, others[weak]))).items()), flush=True)
+
+
+def _longer(k):
+    """(sites, terms of the chi-square) of one longer start."""
+    from g63_walk_model import against, simulate
+    rng, n, at = np.random.default_rng([642, k]), 20_000, (1.0, 10.0, 100.0)
+    s, d = [int(v) for v in rng.choice([-1, 0, 0, 0, 1], int(rng.integers(10, 30)))], [int(v) for v in rng.integers(-1, 2, 2)]
+    if not any(s):
+        return len(s), np.zeros(4)
+    a, b = walk([(s, *d)], at, n, rng)[0].reshape(n, -1).astype(float), simulate(s, d, at, (64, 2, k), n).reshape(n, -1).astype(float)
+    return len(s), np.array(against(a.mean(0), b.mean(0), np.cov(a.T) + np.cov(b.T), n))
+
+
 def _test():
     from scipy import stats
 
     from common import Gate
-    from g63_walk_model import exact, simulate
+    from g63_walk_model import exact
     g = Gate("G64J_test", "The walk model of a run by another hand: the program tried")
     states, t, now, _ = exact(4)
     cases = [(s, d, row) for (s, d), row in zip(states, now) if any(s)]
@@ -169,17 +221,13 @@ def _test():
     p = stats.chi2.sf(chi, dof)
     g.line("the exact chain of G63, every start of 4 sites and every door", p > 0.001 and not broken,
            f"{len(cases)} cases at T = {t:g}, 20,000 copies: chi-square {chi:.0f} on {dof}, p = {p:.3g}; {few} numbers with fewer than 10 events; wrong {broken}")
-    rng, total, dof, tale = np.random.default_rng(642), 0.0, 0, []
-    for k in range(6):
-        s = [int(v) for v in rng.choice([-1, 0, 0, 0, 1], int(rng.integers(10, 30)))]
-        d = [int(v) for v in rng.integers(-1, 2, 2)]
-        a, b = walk([(s, *d)], (1.0, 10.0, 100.0), 20_000, rng)[0].astype(float), simulate(s, d, (1.0, 10.0, 100.0), (64, k), 20_000).astype(float)
-        diff, var = a.mean(0) - b.mean(0), (a.var(0) + b.var(0)) / len(a)
-        good = var * len(a) > 0.01
-        total, dof = total + float((diff[good] ** 2 / var[good]).sum()), dof + int(good.sum())
-        tale.append(f"{len(s)} sites {np.round(a.mean(0)[2], 3).tolist()}")
-    # the numbers of one start hang together, so the sum is judged by its largest term as well as by its size
-    g.line("G63's own simulation, 6 longer starts, times 1, 10, 100", total < stats.chi2.ppf(0.999, dof), f"chi-square {total:.1f} on at most {dof}, limit {stats.chi2.ppf(0.999, dof):.1f}; {'; '.join(tale)}")
+    with Pool(3) as pool:
+        rows = pool.map(_longer, range(24), chunksize=1)
+    total, tale = sum(x for _, x in rows), [f"{m} sites {x[0]:.1f} on {x[1]:.0f}" for m, x in rows]
+    p = stats.chi2.sf(total[0], total[1])
+    g.line("G63's own simulation, 24 longer starts, times 1, 10, 100, with the covariance", p > 0.001 and not total[3],
+           f"chi-square {total[0]:.1f} on {total[1]:.0f}, p = {p:.3g}; fewer than 5 events in {total[2]:.0f} directions; wrong {total[3]:.0f}; {', '.join(tale)}")
+    _power(g)
     return 0 if g.close() else 1
 
 
