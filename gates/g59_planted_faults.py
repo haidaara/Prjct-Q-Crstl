@@ -208,7 +208,7 @@ def again_close():
 def group_v(head, gate_id, workers):
     """Every fault of group v against the tests of one head."""
     users = [f for f in subprocess.run(["git", "ls-tree", "-r", "--name-only", head, "tests", "scripts/m9", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-             if f.endswith(".py") and re.search(r"m9\.common|m9 import .*common|from common import|import common",
+             if f.endswith(".py") and re.search(r"scripts\.m9\.common|scripts\.m9 import .*\bcommon\b|scripts/m9/common",
                                                subprocess.run(["git", "show", f"{head}:{f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)]
     first = [f for f in users if f.startswith("tests/m9")]
     print(f"  files that import {C} at {head}: {users}", flush=True)
