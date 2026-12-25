@@ -305,7 +305,7 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 ### 3.9 Open points
 
 1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. The Independent review has measured what
-   that does (Section 3.2): it hides a part of the excess. Gate G52 B measures the same by another hand.
+   that does (Section 3.2): it changes the size of the excess, not its sign. Gate G52 B measures the same by another hand.
 2. Whether Pe alone fixes the size of the excess, and not only its order (Section 5).
 3. The gates by another hand (G48 to G57) have their pass lines and verdicts in `gates/protocols/m8.md`, not here. Test suite and G47 on the final
    version: `tests_final.log` and `g47.log` in `docs/m8/logs`.
