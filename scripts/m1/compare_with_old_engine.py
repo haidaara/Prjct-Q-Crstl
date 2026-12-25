@@ -7,6 +7,10 @@ three-tile clusters the old engine offers is chosen at random and flipped in bot
 The two tilings are compared as sets of integer faces (lowest corner, two families).
 
 Usage: python scripts/m1/compare_with_old_engine.py [--flips 3000] [--seed 20261210]
+
+The old engine was removed from main on 25 December 2026. The script is kept as the record of
+the comparison (docs/m1/logs/compare_with_old_engine*.log). It runs on commit 181eaa0, the last
+one that holds both engines:  git worktree add ../qcrstl-181eaa0 181eaa0
 """
 import argparse
 import json
@@ -21,7 +25,10 @@ sys.path.insert(0, str(ROOT))
 from src.lattice import checks  # noqa: E402
 from src.lattice.json_io import from_legacy, legacy_face  # noqa: E402
 from src.lattice.state import FlipStatus  # noqa: E402
-from src.simulation.flip_engine import FlipEngine  # noqa: E402
+try:
+    from src.simulation.flip_engine import FlipEngine  # noqa: E402
+except ModuleNotFoundError:
+    sys.exit("The old engine is not in this tree. Run this script on commit 181eaa0 (see its docstring).")
 
 SOURCE = ROOT / "data/sample_example/processed/penrose_tiling_energy_initialized.json"
 

@@ -1,8 +1,8 @@
 """Converters: the project's existing tiling JSON <-> TilingState, and the core's own save format.
 
-Existing ("legacy") format, as written by the generator and read by the old engines:
-each tile has ``lattice_coords`` = the HIGHEST corner of its lattice face and ``strips`` naming
-its two edge families (src/tilings/penrose_lift.py, ``lattice_corners``). The corner positions
+Existing ("legacy") format, as written by the project's first generator and read by its first
+engine (both removed from main; kept under the tag m0-december-baseline): each tile has ``lattice_coords`` = the HIGHEST corner of its lattice face and ``strips`` naming
+its two edge families. The corner positions
 in those files are decimals rounded to six places; the integers are exact.
 """
 
@@ -16,7 +16,7 @@ from .arguments import need
 from .checks import validate_import
 from .state import TilingState, is_thick, project, step
 
-LEGACY_TOLERANCE = 2e-6          # same value as penrose_lift.VERTEX_TOLERANCE
+LEGACY_TOLERANCE = 2e-6          # the stored corners are rounded to six decimals
 NATIVE_FORMAT = "qcrstl-lattice-state"
 NATIVE_VERSION = 1
 

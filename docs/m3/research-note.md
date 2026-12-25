@@ -78,6 +78,7 @@ four-vertex model is that picture with eps_1 = 1 (single pairs) and eps_2 = infi
    (`flip_cost`). In the four-level model it reduces to two edges (Section 4, `four_level_delta`), which M4 can use.
 6. **The old energy** is retired. `LegacyEnergy` (src/energy/legacy_adapter.py) calls it through the same two
    methods, only to reproduce the Zenodo v1 numbers: 705.187278569 on the reference (M0 record 705.18727857).
+   Both were removed from `main` on 25 December 2026; commit 181eaa0 is the last one that has them.
 
 ## 4. The two-edge rule: why a flip changes the energy by -2, 0 or +2 [C]
 

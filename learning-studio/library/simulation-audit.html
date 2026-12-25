@@ -134,7 +134,7 @@
 <h2>Evidence and scope</h2>
 <p>The audit targets the Desktop tree as found, including local changes. The runner hashed the Python source, configs and input archives before and after each probe. Fresh Monte Carlo runs were short and the growth and healing checks exercised a single layer or iteration. The checks establish specific invariants and reproduce specific failures. Long-run sampling, experimental calibration, and material kinetics require separate evidence.</p>
 <p><a href="evidence/reports/desktop-simulation-audit.json">Raw measurements, validator logs and input hashes</a> · <a href="../tools/audit_simulation.py">Reproducible audit runner</a> · <a href="evidence/reports/Qcrystal%20Scientific%20Audit%20and%20Completion%20Plan.md.html">Earlier audit of the verified code lineage</a></p>
-<p>From the project root, run each probe by replacing <code>mc</code> with <code>inputs</code>, <code>growth</code>, or <code>validators</code> and changing the output filename.</p>
+<p>The audited engine was removed from the main branch on 25 December 2026. The runner works on a checkout of the tag <code>m0-december-baseline</code>. From the root of that checkout, run each probe by replacing <code>mc</code> with <code>inputs</code>, <code>growth</code>, or <code>validators</code> and changing the output filename.</p>
 <pre>python -B -X utf8 learning-studio/tools/audit_simulation.py --project . --output audit-mc.json mc</pre>
 </section>
 <footer><a href="../index.html">Studio home</a> · <a href="field-guide.html">Field guide</a> · <a href="lesson-audit.html">Lesson audit</a></footer>

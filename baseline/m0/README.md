@@ -3,6 +3,9 @@
 Milestone M0 of the master plan: "Secure and baseline". Nothing is fixed here. This folder records the starting
 point so that every later number can be compared with it.
 
+Note of 25 December 2026: the engine described here was removed from `main`. The commands below, `reference_energy.py`
+included, run on the tag `m0-december-baseline`, as section 5 says.
+
 ## 1. What the baseline is
 
 | Item | Value |

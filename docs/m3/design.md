@@ -1,6 +1,6 @@
 # M3 design: the energy interface (10 December 2026)
 
-Code: `src/energy/matching_rules.py` (new), `src/energy/legacy_adapter.py` (new, thin). Nothing in `src/lattice`
+Code: `src/energy/matching_rules.py` (new), `src/energy/legacy_adapter.py` (new, thin; removed on 25 December 2026 with the old energy). Nothing in `src/lattice`
 or `src/measures` was changed. Reasons and sources: `research-note.md`.
 
 ## What an energy is, for the rest of the project
@@ -11,7 +11,7 @@ Any object with
   (`None` if there is no hexagon at c, `+inf` if the move would leave the model);
 - `name` and `convention`: two sentences that go into every log.
 
-`MatchingRuleEnergy` and `LegacyEnergy` both have these. M4's sampler needs nothing else.
+`MatchingRuleEnergy` has these (until 25 December 2026 `LegacyEnergy` too). M4's sampler needs nothing else.
 
 ## MatchingRuleEnergy
 

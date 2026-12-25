@@ -82,8 +82,8 @@ def test_projection_conventions():
     par, perp = np.array(E_PAR), np.array(E_PERP)
     assert np.allclose(par.T @ perp, 0)                           # the two planes are orthogonal
     assert np.allclose(par.T @ par, 2.5 * np.eye(2)) and np.allclose(perp.T @ perp, 2.5 * np.eye(2))
-    from src.tilings.penrose_lift import PENROSE_PROJECTION
-    assert np.allclose(PENROSE_PROJECTION.T, par)
+    angles = 2 * np.pi * np.arange(5) / 5                        # the convention of the stored tilings
+    assert np.allclose(par, np.column_stack([np.cos(angles), -np.sin(angles)]))
 
 
 # ------------------------------------------------------------------ reference tiling
