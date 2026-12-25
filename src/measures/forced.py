@@ -45,7 +45,8 @@ entry, exit  present arrow signs of its first and last tile on the end rungs
 net          present sum of the sides of its mismatches, end rungs shared with pinned tiles included
 least        the least number of mismatches it can ever have
 ends         its two end rungs (None for a closed ribbon): with ``family`` its name for ever
-free         for each end, True if it is a wall rung on which tiles of both signs fit: a *door*. The
+free         for each end, True if it is a wall rung on which tiles of both signs fit: a *door*. (Not on
+             a neck of two tiles between two walls: its two ends can turn together, and nothing passes.) The
              angle of the wall decides it, so no other end can turn; an end that fits both may still
              never turn, when the rest of the tiling does not allow it
 sides        the side (+1, -1, 0 for matched) of every single-arrow rung in walking order that lies
@@ -189,7 +190,8 @@ def pieces(faces, pinned=None, periods=None, index_offset=0):
                 sides = ((s_in - entry) // 2, *sides)
             if s_out:
                 sides = (*sides, (exit_ - s_out) // 2)
-            free = tuple(sign is None and len({x for _, x, _ in options}) == 2
+            # without a single-arrow rung between its tiles a piece never holds a mismatch: nothing can pass
+            free = tuple(bool(sides) and sign is None and len({x for _, x, _ in options}) == 2
                          for sign, options in ((s_in, starts), (s_out, stops)))
             out.append(Piece(a, "wall" if before is None else "pin", "wall" if after is None else "pin",
                              tuple(part), d, entry, exit_, sum(sides), best, (back[first], ahead[k - 1]), free, sides))

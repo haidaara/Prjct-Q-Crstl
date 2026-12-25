@@ -86,13 +86,13 @@ def place_obstacle(base, form, kind, rng, across=DISTANCE):
     for _ in range(50):
         shape = shape_at(form, rng.uniform(0, BREADTH), across)
         state = pin_strip(base.copy())
-        if kind == "ghost":
-            return state, shape
         tiles = O.tidy_tiles(state, O.obstacle_tiles(state, [shape])[0])
         for t in tiles:
-            state.remove_tile(t) if kind == "pore" else state.pin(t)
+            state.pin(t) if kind == "pin" else state.remove_tile(t)
         try:
-            O.check_layout(state)
+            O.check_layout(state)                  # the ghost stands where the pore would
+            if kind == "ghost":
+                state = pin_strip(base.copy())
             return state, shape
         except ValueError:
             continue
@@ -243,7 +243,9 @@ def perp_seen_from(s, centre):
 # ---- one run
 def layout(spec):
     """(sampler at the hot start with its obstacle, shape, class names from the pore layout or None)."""
-    form, kind, k = tuple(spec["form"]), spec["kind"], spec["hot"]
+    form, kind, k, place = tuple(spec["form"]), spec["kind"], spec["hot"], spec["place"]
+    if spec["wall"] == "fit" and place != k:
+        raise ValueError("A fitting obstacle stands where its hot start had it.")
     rule, seed = spec.get("rule", "metropolis"), spec["seed"]
     names = None
     if spec["wall"] == "fit":
@@ -251,10 +253,10 @@ def layout(spec):
         s = _load(make_hot((k, (kind, *form))), ArrivalSampler(state, 0.0, seed=seed, rule=rule))
     else:
         base = hot_clean(k)
-        state, shape = place_obstacle(base, form, kind, number(f"m9/place/{k}"))
+        state, shape = place_obstacle(base, form, kind, number(f"m9/place/{place}"))
         s = ArrivalSampler(state, 0.0, seed=seed, rule=rule)
         if kind == "pin":
-            pore, same = place_obstacle(base, form, "pore", number(f"m9/place/{k}"))
+            pore, same = place_obstacle(base, form, "pore", number(f"m9/place/{place}"))
             if same != shape:
                 raise AssertionError("Pore and pin of one start stand at different places.")
             names = {(p.family, p.ends): class_of(p) for p in ArrivalSampler(pore, 0.0, seed="names").pieces()}
@@ -282,7 +284,7 @@ def one_run(spec):
     t0 = time.time()
     s, shape, names = layout(spec)
     reader = Reader(s, shape, names)
-    out = {"seed": spec["seed"], "hot": spec["hot"], "place": list(shape[1:3]), "hot_energy": s.energy,
+    out = {"seed": spec["seed"], "hot": spec["hot"], "place": spec["place"], "centre": list(shape[1:3]), "hot_energy": s.energy,
            "tiles": s.n_tiles, "doors": len(reader.doors), "position_hot": reader.position(s),
            "orientations": len({(i, j) for _, i, j in s.faces()})}
     cool(s, spec)
@@ -295,14 +297,16 @@ def one_run(spec):
     return out
 
 
+def out_through_doors(moves):
+    """Mismatches that left alone minus those that came in alone, from the flips counted by energy change."""
+    return moves.get(-1, 0) - moves.get(1, 0)
+
+
 def relax_cold(s, spec, reader, out):
     """Zero temperature after the front: every loss is final, so every loss has its door. Beside it the
     walk model from the same mismatches (F pieces: gone through doors and in pairs)."""
-    def net():
-        table = s.moves_by_delta
-        return table.get(-1, 0) - table.get(1, 0)
     table, pieces = reader.classes(s)
-    start = net()
+    start = out_through_doors(s.moves_by_delta)
     out["cold"] = [{"t": 0, "classes": table, "door": 0}]
     times = (0.3, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000)
     model = np.zeros((len(times), 2))
@@ -313,7 +317,7 @@ def relax_cold(s, spec, reader, out):
     s.set_beta(math.inf)
     for a, b in zip(COLD_TIMES, COLD_TIMES[1:]):
         s.advance((b - a) * s.n)
-        out["cold"].append({"t": b, "classes": reader.classes(s)[0], "door": net() - start})
+        out["cold"].append({"t": b, "classes": reader.classes(s)[0], "door": out_through_doors(s.moves_by_delta) - start})
     out["points"] = reader.points(s)
 
 
@@ -348,7 +352,7 @@ def wall_scan(spec):
         for p in ArrivalSampler(state, 0.0, seed="wall").pieces():
             got[class_of(p)][0] += p.least
             got[class_of(p)][1] += (p.start == "wall") + (p.end == "wall")
-        out.append({"form": form, "place": list(shape[1:3]), "classes": got})
+        out.append({"form": form, "centre": list(shape[1:3]), "classes": got})
     return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out,
             "checks": {"recount": s.verify() == s.energy}, "seconds": round(time.time() - t0, 2)}
 

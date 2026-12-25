@@ -78,8 +78,8 @@ class ArrivalSampler(OpenSampler):
         self._frac = (self._epar @ np.linalg.inv(cell)).T.copy()          # 2 x 5
         self.arrival = arrival
         table = np.zeros((1, 1)) if arrival is None else np.asarray(arrival.table, dtype=np.float64)
-        if table.ndim != 2 or not np.isfinite(table).all():
-            raise ValueError("The arrival table must be a plane array of finite numbers.")
+        if table.ndim != 2 or (arrival is not None and min(table.shape) < 2) or not np.isfinite(table).all():
+            raise ValueError("The arrival table must be a plane array of finite numbers, two or more each way.")
         if arrival is not None and tuple(map(tuple, arrival.periods)) != tuple(map(tuple, self.periods)):
             raise ValueError("The arrival map belongs to another cell.")
         self._table_shape = table.shape
@@ -164,17 +164,21 @@ class ArrivalSampler(OpenSampler):
     def flip_reads(self, slot, profile, time=0.0, freeze=None):
         """(arrival length, inverse temperature) that a flip at ``slot`` would read, or None if no
         flip is allowed there. The inverse temperature is -1 where the front has stopped the flips."""
+        slot, time = whole(slot, "slot", high=self.n), _number(time, "time")
         out = np.zeros(2)
-        status = self._moving.qc9_beta(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, int(slot),
+        status = self._moving.qc9_beta(self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, slot,
                                        profile.kind, self._vector(profile, freeze), self._arrival,
-                                       *self._table_shape, float(time), out)
+                                       *self._table_shape, time, out)
         return None if status else (float(out[0]), float(out[1]))
 
     def arrival_of(self, labels):
         """Arrival length of points given by five-number labels (half numbers for midpoints)."""
         if self.arrival is None:
             raise ValueError("This sampler has no arrival map.")
-        f = np.ascontiguousarray(np.atleast_2d(np.asarray(labels, dtype=float)) @ self._frac.T)
+        labels = np.atleast_2d(np.asarray(labels))
+        if labels.dtype.kind not in "iuf" or labels.ndim != 2 or labels.shape[1] != 5 or not np.isfinite(labels).all():
+            raise ValueError("Labels are rows of five finite numbers.")
+        f = np.ascontiguousarray(labels.astype(float) @ self._frac.T)
         out = np.zeros(len(f))
         self._moving.qc9_arrival(len(f), f.ravel(), self._arrival, *self._table_shape, out)
         return out
