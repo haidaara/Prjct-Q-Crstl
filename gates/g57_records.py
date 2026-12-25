@@ -10,6 +10,9 @@ A  Every number of the record (rule of G40: a decimal, or three digits and more,
    the logs, "13,888" once). Since 17:52 UTC both forms are lines of the
    record, the first as failed as first written (gates thread, 17:48). A number of an earlier milestone may also stand in another committed log (.log, .json, .csv under a
    folder logs) if the paragraph of the number names that file; the file is printed. Beside, not judged: numbers found only as a part of a longer number.
+   M9 (gates thread, 25 December, 22:04 UTC): also docs/m9/lesson.md and Section 9 on of the note. A number that stands only in the logs of scripts/m9/after_the_fact.py (looked at after the exit test
+   had been read) must stand under the word "afterwards" of its paragraph, or it fails a line of its own. After the first count on 901c626 (22:07) the second form leaves out the number that opens a
+   heading ("### 3.10"), which is a section number; the first form still counts it.
 B  (M8) / E (M9)  One unit of density through note, protocol and record: every "per 1,000 ..." is printed; one wording passes. For M9 also the words
    "unpaired" and "forced" with the sentence that defines them.
 B  (M9)  No compiled file in git, and git ignores scripts/m9/_build.
@@ -54,7 +57,41 @@ def record(m):
     text, summary = read(f"docs/{m}/exit-test.md"), ROOT / "docs" / m / f"M{m[1:]}-result-summary.md"
     start = re.search(r"^## 3\b", text, re.M)
     parts = [("exit-test.md, Section 3 on", text[start.start():])] if start else []
-    return parts + ([(summary.name, summary.read_text())] if summary.exists() else [])
+    parts += [(summary.name, summary.read_text())] if summary.exists() else []
+    if m == "m9":
+        note = read(NOTE[m])
+        late = re.search(r"^## 9\b", note, re.M)
+        parts += [("lesson.md", read("docs/m9/lesson.md"))] * (ROOT / "docs/m9/lesson.md").exists() + ([("research-note.md, Section 9 on", note[late.start():])] if late else [])
+    return parts
+
+
+def afterwards(g, parts):
+    """The numbers that only the logs of after_the_fact.py carry, and whether their paragraph says so."""
+    from pathlib import Path
+
+    def late(p):
+        return p.name.startswith("after_the_fact")
+    keep, kept = Path.rglob, {}
+    for part in ("with", "without"):
+        Path.rglob = (lambda self, pattern: [p for p in keep(self, pattern) if not late(p)]) if part == "without" else keep
+        try:
+            logs, values = milestone_logs("m9", include_record=False)
+            kept[part] = logs, [abs(v) for v in values]                                      # the record's numbers come without their sign
+        finally:
+            Path.rglob = keep
+    bad, count = [], 0
+    for name, text in parts:
+        flat = text.replace("\n", " ")
+        for tok, context in tokens(text):
+            bare = SEPARATOR.sub("", tok)
+            if traced(bare, SEPARATOR.sub("", kept["without"][0]), kept["without"][1]) or not traced(bare, SEPARATOR.sub("", kept["with"][0]), kept["with"][1]):
+                continue
+            at = flat.index(context) + context.index(tok)
+            start = max(text.rfind(x, 0, at) for x in ("\n* ", "\n#", "\n1. ", "\n2. ", "\n3. "))
+            marked, count = "afterwards" in text[max(start, 0):at].lower(), count + 1
+            print(f"A. only in after_the_fact: {tok} in {name}, {'marked' if marked else 'NOT MARKED'}: {context}")
+            bad += [] if marked else [f"{tok} ({name})"]
+    g.line("A numbers looked at after the exit test had been read are marked so", not bad, f"{count} numbers stand only in the logs of after_the_fact.py; without the word: {', '.join(bad) or 'none'}")
 
 
 def sentence(text, at):
@@ -79,10 +116,14 @@ def numbers(g, m, parts):
     print(f"A. logs of docs/{m}/logs: {len(logs):,} characters, {len(values):,} numbers in JSON files")
     count, first, missing, inside = 0, [], [], []                 # first: the numbers that the first rule does not find
     for name, text in parts:
+        heads = {f"{x.group(1)} {x.group(2)}" for x in re.finditer(r"^#+ (\d+\.\d+) (\S+)", text, re.M)}
         for tok, context in tokens(text):
             count += 1
             bare = SEPARATOR.sub("", tok)
             first += [] if traced(tok, logs, values) else [tok]
+            if any(f"# {h}" in context for h in heads if h.startswith(tok + " ")):
+                print(f"   {name[:12]}  {tok:>12s}  number of a heading")
+                continue
             how = traced(bare, plain, values) or elsewhere(bare, text, context)
             if how == "verbatim in a log" and not re.search(rf"(?<![\d.]){re.escape(bare)}(?!\d|\.\d)", plain):
                 decimals = len(bare.split(".")[1]) if "." in bare else 0
@@ -148,6 +189,8 @@ def main(m):
     if not parts:
         print("no Section 3 and no summary yet: the lines on the record fail for want of a record")
     numbers(g, m, parts)
+    if m == "m9":
+        afterwards(g, parts)
     if m == "m8":
         units(g, m, parts, "B")
         extracts(g, m, parts, "C")

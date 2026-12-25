@@ -1,0 +1,16 @@
+part c: 720 runs in 15 conditions
+     3072 s  pore done
+     3550 s  pin done
+     3854 s  ghost done
+     3998 s  pore_fit done
+     4117 s  pin_fit done
+     4397 s  pore_v0.03 done
+     4673 s  pore_v1 done
+     4929 s  pore_straight done
+     5249 s  pore_uniform done
+     5575 s  pore_freeze done
+     5808 s  pore_r3 done
+     6157 s  pore_r10 done
+     6607 s  pore_c3 done
+     6838 s  pore_c5 done
+     6974 s  pore_heatbath done

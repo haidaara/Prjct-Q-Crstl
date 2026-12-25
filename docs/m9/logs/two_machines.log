@@ -1,0 +1,36 @@
+  PASS  1. 855 of 855 files of machine 2 agree with its manifest []
+  PASS     commit 54c29709aaf8d721094233855fa2e01c5ed592cf, tree clean: True
+  PASS  2. 120 of 120 hot starts of part c, made on both machines, are equal byte for byte []
+  PASS  3. 720 runs in 15 conditions, planned 720
+   drawn with 6fdc278d86331a019eceebceb42fa6f64bd789b0db6c9111f95d34c4bde9cb4e
+  PASS  4. m9/c/pore/41: 13 fields, 15268 characters, tilings ee0c0f91a34a and 6fa42c593b18, all equal
+  PASS  4. m9/c/pore/76: 13 fields, 9894 characters, tilings f17f2b7f16f3 and 971b574a4f09, all equal
+  PASS  4. m9/c/pin/39: 13 fields, 17266 characters, tilings 629fd14e4db2 and fcaea7057503, all equal
+  PASS  4. m9/c/pin/57: 13 fields, 15161 characters, tilings 941920864a8e and ad2409986a4b, all equal
+  PASS  4. m9/c/ghost/76: 13 fields, 8800 characters, tilings 8d718b3a99c9 and f5663735e776, all equal
+  PASS  4. m9/c/ghost/19: 13 fields, 4363 characters, tilings f5e07cc43e79 and 8a17c8a74ded, all equal
+  PASS  4. m9/c/pore_fit/1: 13 fields, 5407 characters, tilings fe0bfdd4ba3d and 5c80f75b503f, all equal
+  PASS  4. m9/c/pore_fit/34: 13 fields, 5192 characters, tilings aa23b9f63be1 and 611d9492f589, all equal
+  PASS  4. m9/c/pin_fit/34: 13 fields, 6000 characters, tilings 55bf1f518695 and acce2da27586, all equal
+  PASS  4. m9/c/pin_fit/29: 13 fields, 3794 characters, tilings a5061bd1339d and 8817ed894aa0, all equal
+  PASS  4. m9/c/pore_v0.03/11: 13 fields, 9014 characters, tilings f9770c68ec4c and dc84de61dd1a, all equal
+  PASS  4. m9/c/pore_v0.03/10: 13 fields, 6465 characters, tilings c346627ccf05 and 0243c007f1c9, all equal
+  PASS  4. m9/c/pore_v1/29: 13 fields, 15737 characters, tilings 1a24b6bb796f and d74f92c8ae6e, all equal
+  PASS  4. m9/c/pore_v1/24: 13 fields, 5629 characters, tilings 337f3881741e and 82b24c823483, all equal
+  PASS  4. m9/c/pore_straight/36: 13 fields, 13433 characters, tilings 948fcc75147c and 2f9f27de2998, all equal
+  PASS  4. m9/c/pore_straight/10: 13 fields, 8171 characters, tilings c346627ccf05 and 1234b4d2778f, all equal
+  PASS  4. m9/c/pore_uniform/10: 13 fields, 6706 characters, tilings c346627ccf05 and 044826af2049, all equal
+  PASS  4. m9/c/pore_uniform/35: 13 fields, 10130 characters, tilings 6f751ea0d2c4 and 5672cac47192, all equal
+  PASS  4. m9/c/pore_freeze/30: 13 fields, 10442 characters, tilings 7c51c45668d8 and 5df73c415b13, all equal
+  PASS  4. m9/c/pore_freeze/26: 13 fields, 9464 characters, tilings 6f49f815a3b8 and 86882d4efeff, all equal
+  PASS  4. m9/c/pore_r3/9: 13 fields, 5674 characters, tilings f1db5f157b99 and fcfd9d9f28b1, all equal
+  PASS  4. m9/c/pore_r3/31: 13 fields, 6772 characters, tilings 3c0ad4f56007 and f0282e72eb4a, all equal
+  PASS  4. m9/c/pore_r10/10: 13 fields, 9999 characters, tilings d182a6fb68de and b634b7f475c2, all equal
+  PASS  4. m9/c/pore_r10/15: 13 fields, 13141 characters, tilings 4aec133cc3fb and b90e6dc55b5f, all equal
+  PASS  4. m9/c/pore_c3/36: 13 fields, 11569 characters, tilings 948fcc75147c and be9166cb4552, all equal
+  PASS  4. m9/c/pore_c3/23: 13 fields, 11879 characters, tilings c409762218c7 and b903cbe2f1b9, all equal
+  PASS  4. m9/c/pore_c5/39: 13 fields, 13446 characters, tilings d9b2777e0dcc and f955b5813836, all equal
+  PASS  4. m9/c/pore_c5/28: 13 fields, 11163 characters, tilings 1f378cbf1a20 and bbf6327632d5, all equal
+  PASS  4. m9/c/pore_heatbath/30: 13 fields, 10327 characters, tilings 7c51c45668d8 and 2e956bdf64a1, all equal
+  PASS  4. m9/c/pore_heatbath/26: 13 fields, 9351 characters, tilings 6f49f815a3b8 and 58a012fa7383, all equal
+34 of 34 lines pass

@@ -173,3 +173,157 @@ Most at risk:
 * **6.1** for radius 3: 61% against a limit of 50%, with an expected error of 3%, just enough for three errors.
 * **5.2**: the two steps in cold temperature are factors of 2 to 3 in time.
 * **1.1** has no tolerance: one failure in 1,440 runs fails it.
+
+## 3. Record (25 December 2026)
+
+Log `logs/exit_test.log`, all digits `logs/results.json`. **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too.** One of them, 2.3, passes narrowly (Section 3.3).
+Errors in brackets are one standard error over the hot starts. What was looked at after the exit test had been read is marked *afterwards*; it is in `scripts/m9/after_the_fact.py`, log `logs/after_the_fact.log`, and decides nothing.
+Figures: `figures/`, numbers `logs/figures.log`.
+
+### 3.1 How the runs were made
+
+* 1,440 runs in 27 conditions on commit 54c2970, released by the gates thread (`gates/protocols/m9.md`, 25 December, 19:55 UTC). No pass line, tolerance or analysis changed afterwards.
+* Two machines: parts a, b and d on the first, part c on the second. A manifest of each before and after the runs names commit, empty git status, processor, compiler and the SHA-256 of every file
+  (`logs/manifest-*.json`). Outputs: `logs/production_a_b_d.log`, `logs/production_c.log`.
+* May the two stores be used as one? `scripts/m9/two_machines.py`, log `logs/two_machines.log`: all 855 files of the second machine carry the
+  checksum of its manifest, all 120 hot starts of part c, made on both machines, are equal byte for byte, and 30 runs of part c (two of each condition, drawn by a number computed from the files after they had arrived) were made
+  again on the first machine: every stored field but the seconds, and both stored tilings, are equal. 34 of 34 lines.
+
+**Which runs share their hot starts.** The 40 hot starts of the cell with its strip serve all of part a and b, all of part c with a cut wall, and (0 to 19) part d. The fitting pore and the fitting pin have 40 each of their own.
+Run k takes start k mod 40 and place k. So the 40 hot starts are the independent units; 80 or 160 runs are not 80 or 160 independent samples. For most lines the jackknife pairs what shares a start. Two do not fit exactly: 2.5 pairs the
+fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner took both errors the other way too, with a program of its own (gate G64, `G64_own.log`):
+the pore that fits -1.45, error 0.920 against 0.919 here; the pin that fits -1.80, 0.856 against 0.905; the steps of 4.2 0.136, 0.012 both ways, and 0.165, 0.019 against 0.020. No verdict depends on the choice.
+
+**Limits that hold for every number below.**
+
+* This cell only: 9,349 tiles, 55.2 by 137.5 edge lengths. M8 found 6 to 16% higher densities in a taller cell at the same ratios; so ratios may be carried to other cells, densities not.
+* Longer hot starts (gate G53) do not exclude differences of 20 to 40% in densities at slow speeds. Statements between pore, pin and ghost rest on the same starts and are the safer ones.
+* The arrival table rounds the kink on the meeting line by up to 0.06 edge lengths (gate G62, failed as first written in three lines, class S3). All conditions share the table.
+* The lemma's check on full listings (gate G61) covers walls of one to three tiles; larger walls are covered by the ten checks of the runs themselves.
+* 2.3, 3.1 and 6.1 were set with pilot numbers in view. If they hold, that is no prediction that came true.
+
+### 3.2 The machine (part 1)
+
+Each of the ten checks held in every run it applies to: 1,440 for the recount, 1,280 for the nine that need a run with pieces (1.1). The numbers behind them, summed over the runs: 318,627 mismatches counted afresh and 318,627 kept by the sampler; 21,890 doors
+used, none of them outside the 24,597 that the wall angles allow; 4,963,177 mismatches in and 4,972,986 out through doors, the same by door and by energy; none of 123,668 pieces moved beyond its doors, largest move of a net side 2.
+All ten tile orientations are present in 1,200 of 1,200 layouts (1.2).
+
+So the exact half of the door prediction held without exception: no mismatch ever left alone from a ribbon that misses the pore or ends at a shut wall.
+
+### 3.3 The scar (part 2, prediction P1)
+
+Forced mismatches per edge length of wall, (floor - 4) / perimeter, 40 walls each:
+
+| wall made at beta | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| disc, radius 2 | 0.63(0.06) | 0.30(0.03) | 0.07(0.02) | 0.05(0.02) |
+| disc, 3 | 0.73(0.06) | 0.33(0.04) | 0.14(0.02) | 0.07(0.02) |
+| disc, 6 | 0.74(0.05) | 0.31(0.02) | 0.13(0.02) | 0.08(0.02) |
+| disc, 10 | 0.69(0.04) | 0.30(0.02) | 0.12(0.01) | 0.07(0.01) |
+| disc, 14 | 0.71(0.03) | 0.31(0.02) | 0.11(0.01) | 0.08(0.01) |
+| ellipse 12 by 4, long side along the front | 0.76(0.04) | 0.32(0.02) | 0.15(0.01) | 0.09(0.01) |
+| ellipse, long side across | 0.67(0.04) | 0.29(0.02) | 0.11(0.01) | 0.07(0.01) |
+
+* **2.1, 2.2 pass.** The number follows the length of the wall. The six larger forms lie between 0.93(0.03) and 1.06(0.03) of their mean.
+* **2.3 passes, narrowly.** The mean is 0.715(0.038). It is 0.115 above the 0.60 of the protocol, at a tolerance of 0.12, and three errors are 0.114, at the same tolerance. That is 3.0 errors off the value that had been set after the trial runs. **It holds only in the form set
+  after the pilot:** in the first form, 0.55 +- 0.11, it is 0.165 off, and three errors (0.114) exceed the band, so by the present rule, the one of the committed text, it fails. By the rule of its time, which added three errors to the band, it holds; that is what Section 8 of the log prints.
+  The law (proportional to the wall) is confirmed, the predicted number was about 20% too low. **To be quoted: 0.715(0.038), never 0.6.**
+* **2.4 passes.** A wall from a hot tiling forces 5.7(0.5) times as much as one made at beta 2.
+* **2.5 passes.** A pore whose wall fits the ideal tiling leaves 1.5(0.9) mismatches fewer than no obstacle, a pinned region that fits 1.8(0.9) fewer. With three errors the runs allow -4.2 to +1.3 and -4.5 to +0.9: the fitting obstacle leaves at most one more than none at all.
+* **2.6 passes.** A cut wall also keeps 16.5(1.9) more mismatches on ribbons that do not touch the pore.
+
+### 3.4 The front has no part in it (part 3, P2)
+
+Per cell at the end of the hold (30,000 sweeps at the cold side), settled; the variants stand at the first 40 of the 80 places:
+
+| | all mismatches | unpaired | floor |
+|---|---|---|---|
+| pore, radius 6, v = 0.3 (80 runs) | 55.0(3.9) | 31.5(1.6) | 29.8 |
+| same region pinned | 67.5(4.3) | 36.8(1.5) | 40.8 |
+| no obstacle, same front | 7.3(0.8) | 4.0 | 4.0 |
+| pore that fits | 5.8 | 3.8 | 3.3 |
+| pin that fits | 5.5 | 4.0 | 4.0 |
+
+(The log's table has errors over single runs; those of the first three rows are over the hot starts, `figures.log`.)
+
+* **3.1 passes.** The unpaired mismatches end 5(1) to 6(1)% above the floor at every speed and history.
+* **3.2 passes.** Over the normal case at the same places: 0.998(0.004) at v = 0.03, 1.000(0.004) at v = 1, 1.002(0.004) for a straight front, 0.996(0.003) for uniform cooling. A dependence of more than about 1.5% would have been seen. *Afterwards:* in
+  26 to 28 of the 40 layouts the number is exactly the same, and it differs by at most 3.
+* **3.3 passes.** Long anneals of the same layouts without any front reach the same number: ratio 1.01(0.01).
+* **The floor is not reached, and the "excess" is only an upper limit of what could heal.** No long anneal of the 20 layouts came down to the floor. *Afterwards:* the fewest mismatches found for a layout in any reading of any of its runs are 17.6(2.9) above the floor, and the
+  normal run ends 4.6(1.5) above that fewest. So most of what is left after the hold either cannot go or goes by moves that none of these runs found. The runs cannot tell which. The unpaired part is explained by the wall; the pairs beside it are not explained.
+
+### 3.5 By which door (part 4, P3)
+
+Class F, zero temperature behind the front, both radii together:
+
+| | quench | v = 0.3 | v = 0.03 |
+|---|---|---|---|
+| share of the losses that went alone through a door | 0.036(0.001) | 0.172(0.012) | 0.338(0.016) |
+| limit of 4.1 | 0.10 | 0.25 | 0.50 |
+| walk model at the same loss, minus tiling | +0.009(0.001) | +0.047(0.008) | +0.048(0.014) |
+
+* **4.1, 4.2 pass.** Alone through a door goes a minority, and a larger one the slower the front.
+* **4.3 passes in all nine lines.** The model without a fitted number gives the share to within 0.05. It lies above the tiling every time, as predicted; for radius 6 at v = 0.03 by less than two errors.
+* *Afterwards:* of all mismatches that the cell loses at zero temperature 0.3 to 0.7% go alone through a door after a quench, 1.6 to 2.8% at v = 0.3, 4.5 to 6.8% at v = 0.03.
+
+### 3.6 How fast (part 5, P4)
+
+* **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps. None differs from 1 by three errors. With three errors
+  the runs allow 0.78 to 1.05, 0.78 to 1.16 and 0.70 to 1.19; an effect inside these limits would not have been seen.
+* **5.3 at 3,000 sweeps was announced as an expected failure and passes.** The trial value 2.20(0.20) came from eight runs on four hot starts; its error was far too small. The research note had asked whether open doors slow the repair. Beyond 16% at that time they do not.
+* **5.2 passes.** Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,600 at beta 5. The first step is small, 10^0.13(0.04), and only 3.4 errors away from none.
+
+### 3.7 Where (part 6, P5)
+
+* **6.1 passes.** 64(4), 64(2), 64(2)% of the excess over the ghost lies within 8 edge lengths of the wall for radius 3, 6, 10. Both readings side by side, since the line was changed before production:
+
+| share within 8 of the wall | radius 3 | radius 6 | radius 10 | limit |
+|---|---|---|---|---|
+| of the excess in the whole cell (decides) | 0.64(0.04) | 0.64(0.02) | 0.64(0.02) | above 0.50 with three errors off: holds |
+| the same, less three errors | 0.52 | 0.57 | 0.58 | would not reach 0.60 |
+| of the excess within 45 of the centre (first form) | 0.72(0.04) | 0.71(0.02) | 0.72(0.02) | 0.60 without an error: holds |
+| the same, less three errors | 0.61 | 0.65 | 0.66 | reaches 0.60 as well |
+
+* **6.2 passes.** Where the two arms meet there is no seam: 0.93(0.06) of the mismatches beside it at once and 1.00(0.06) after 1,000 sweeps. With three errors a seam of more than 10% at first, and of more than 17% later, is excluded.
+* **Is there a wake?** *Afterwards.* The plan asks for the wake of a pore against the same front without a pore, same place, same time. In a box as wide as the pore, 8 to 24 edge lengths behind its wall (radius 6, mismatches per run, settled):
+
+| sweeps after the front | pore | no obstacle | difference | three errors |
+|---|---|---|---|---|
+| 0 | 3.17 | 2.71 | +0.46(0.28) | 0.84 |
+| 1,000 | 1.65 | 1.71 | -0.06(0.22) | 0.67 |
+| 3,000 | 1.18 | 0.94 | +0.24(0.16) | 0.48 |
+| 10,000 | 0.84 | 0.40 | +0.44(0.14) | 0.41 |
+| 30,000 | 0.71 | 0.14 | +0.57(0.10) | 0.29 |
+
+  Up to 3,000 sweeps none is found; the smallest that would have been seen is 0.8 to 0.9 mismatches at first, a third of what is there without a pore, and half of it at 3,000. With three errors the runs exclude an addition above 1.3 at first, half of what is there, and above 0.6 after 1,000 sweeps, a third. Late, when the cell without a pore is nearly clean, a small surplus stands out. It is there on the side of the seed too
+  (+0.86(0.19) at the end, 8 to 16 before the wall), so it is the outer part of the scar and not a wake. The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen.
+
+### 3.8 Controls (part 7)
+
+* **7.1 passes.** Mismatches at the end over the normal case: straight front 1.02(0.01), uniform cooling 1.01(0.02), heat bath 1.09(0.02).
+* **Heat bath was announced as an expected failure and passes.** The trial value 1.26(0.06) came from four runs. It does leave more at equal time, 9(2)%.
+* **7.2 passes.** Unpaired: 1.005(0.003).
+
+### 3.9 The predictions
+
+| | |
+|---|---|
+| P1, the scar follows the wall | holds; the number per edge length was predicted 20% too low, from trial numbers |
+| P2, the front has no part in it | holds within 1.5% |
+| P3, doors serve a minority | holds, with a model that has no fitted number |
+| P4, doors neither speed up nor slow down | holds within the limits of Section 3.6 |
+| P5, at the wall and not on the seam | holds; no wake found, limit about a third |
+
+2.3, 3.1 and 6.1 had their limits set with trial numbers in view. P2, P3 (4.2, 4.3), P4 and 6.2 are predictions that could have failed.
+
+### 3.10 Open points
+
+1. The pairs that stay: 18 to 22 above the floor even in the best state found. Is there a sharper bound that counts them, as ribbon by ribbon counting cannot? (Lead: 2.6, the ribbons that miss the pore.)
+2. One cell, one distance from the seed, one wall made at one moment. A pore in a real melt has a wall that forms while the front passes; by the lemma, what it then forces is what the tiling was like at that moment. That was not simulated.
+3. Gates G64 to G67 on this record.
+
+## 4. Amendments after a production result was seen
+
+None. `git diff 54c2970 -- src scripts/m9/common.py scripts/m9/parts.py scripts/m9/production.py scripts/m9/exit_test.py scripts/m9/walk_model.c scripts/m9/walk_model.py` is empty. Added since: `two_machines.py` and `figures.py` (committed before part c was complete), `after_the_fact.py`
+(written afterwards, decides nothing).
