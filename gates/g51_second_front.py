@@ -16,12 +16,14 @@ B. The production condition front v = 0.1, w = 10, cold 6 through M8's own runne
    authors. Production hot starts 0 to 39, seeds gates/m8/G51/gen/<generator>/<k>. kernel_front.c of a copy includes the
    copy's kernel.c. Lines: density near, mid, energy after settling against the production runs: Welch p > 0.001.
 
-Run:  python gates/g51_second_front.py a [WORKERS] | b [WORKERS] | close
+Fine (reported, not judged; m8.md, outcome of A): v = 0.3, the same 40 hot starts, new run seeds gates/m8/G51/<how>/0.3/<k>/<r> for the front, the staircase
+   and a staircase twice as fine (zones of half an edge length, pieces of 1 / (16 v) sweeps). r = 1 to 5 is what the protocol asks for; r = 1 to 20 stands
+   beside it, because five leave three errors near 3% and a run takes seconds (runner's choice, before the runs). Errors from the 40 means per start.
+
+Run:  python gates/g51_second_front.py a [WORKERS] | b [WORKERS] | fine [WORKERS] | close
       (python gates/g51_second_front.py child <generator> <hot folder> <file> WORKERS: inside a copy)
 """
-import ctypes
 import json
-import math
 import subprocess
 import sys
 import time
@@ -86,19 +88,19 @@ def places(s, across):
     return across(s.coord[low[bad]] @ across.along + across.along[d[bad]] / 2)
 
 
-def staircase(s, v, across, read):
-    zones = int(across.height / 2) + 1
-    middle = np.arange(zones) + 0.5
+def staircase(s, v, across, read, step=1.0, pieces=PIECES):
+    zones = int(across.height / 2 / step) + 1
+    middle = (np.arange(zones) + 0.5) * step
     done, first = 0, s.attempts
-    for i in range(round(PIECES * (LAST - START))):
-        zone = np.minimum(np.floor(across(s.coord @ across.along)).astype(np.int32), zones - 1)
-        y_cold = START + (i + 0.5) / PIECES
+    for i in range(round(pieces * (LAST - START))):
+        zone = np.minimum(np.floor(across(s.coord @ across.along) / step).astype(np.int32), zones - 1)
+        y_cold = START + (i + 0.5) / pieces
         betas = COLD * np.clip((y_cold + W - middle) / W, 0.0, 1.0)
-        upto = round((i + 1) / (PIECES * v) * s.n)
+        upto = round((i + 1) / (pieces * v) * s.n)
         s.run_general(upto - done, betas=[float(b) for b in betas], zone=zone)
         done = upto
-        if (i + 1) % PIECES == 0:
-            read(START + (i + 1) // PIECES)
+        if (i + 1) % pieces == 0:
+            read(START + (i + 1) // pieces)
     assert s.attempts - first == done
 
 
@@ -116,7 +118,7 @@ def one_a(job):
     from src.sampler.fast.front import FrontSampler
     t0 = time.time()
     state = long_cell(*H.W55)
-    s = FastSampler(state, 0.0, seed=job["seed"]) if job["how"] == "stair" else FrontSampler(state, 0.0, seed=job["seed"], seed_strip=0.0)
+    s = FastSampler(state, 0.0, seed=job["seed"]) if job["how"] in ("stair", "fine") else FrontSampler(state, 0.0, seed=job["seed"], seed_strip=0.0)
     H.load("g51", job["hot"], s)
     across = Across(s.periods)
     behind = [[] for _ in range(LAST - 4)]                   # M8's list: entry j - 1 at Y = 4 + j
@@ -126,7 +128,10 @@ def one_a(job):
             y = places(s, across)
             d = y_cold - y[y > EDGE]
             behind[int(y_cold) - 5] = np.bincount(np.floor(d[d >= 0]).astype(int), minlength=1).tolist()
-    (staircase if job["how"] == "stair" else front)(s, job["v"], across, read)
+    if job["how"] == "fine":
+        staircase(s, job["v"], across, read, 0.5, 2 * PIECES)
+    else:
+        (staircase if job["how"] == "stair" else front)(s, job["v"], across, read)
     s.verify()
     return {**job, "behind": behind, "energy": s.energy, "sweeps": s.attempts / s.n, "seconds": round(time.time() - t0, 1)}
 
@@ -140,6 +145,31 @@ def part_a(workers):
         for how in ("stair", "front"):
             rows = T.run_all(one_a, jobs_a(how, v), OUT / f"{how}_{v:g}.jsonl", workers, progress=False)
             print(how, v, len(rows), "runs, seconds", round(sum(r["seconds"] for r in rows)), flush=True)
+
+
+def fine(workers, v=0.3, seeds=20):
+    """Ratios with errors from the 40 means per start, for r = 1..5 and r = 1..20, and the profile behind the cold edge bin by bin."""
+    g, out, rows = T.geometry(T.production()), {}, {}
+    for how in ("front", "stair", "fine"):
+        jobs = [{"seed": f"gates/m8/G51/{how}/{v:g}/{k}/{r}", "hot": k, "how": how, "v": v} for r in range(1, seeds + 1) for k in range(T.RUNS)]
+        rows[how] = T.run_all(one_a, jobs, OUT / f"more_{how}_{v:g}.jsonl", workers, progress=False)
+        print(f"{how}: {len(rows[how])} runs, {sum(x['seconds'] for x in rows[how]):.0f} s", flush=True)
+    for many in (5, seeds):
+        for zone, z in (("near", T.NEAR), ("mid", T.MID)):
+            mean = {how: np.array([T.front_zone(x, g, z) for x in rows[how][:many * T.RUNS]]).reshape(many, T.RUNS).mean(axis=0) for how in rows}
+            line = {}
+            for a, b in (("stair", "front"), ("fine", "front"), ("fine", "stair")):
+                ratio, error = T.paired_ratio(mean[a], mean[b])
+                line[f"{a} over {b}"] = (ratio, error)
+            out[f"{many} seeds, {zone}"] = line
+            print(f"  {many} seeds per start, {zone}: front {mean['front'].mean():.3f} per 1,000 tiles; "
+                  + "; ".join(f"{k} {r:.4f}({e:.4f})" for k, (r, e) in line.items()), flush=True)
+            r, e = line["fine over front"]
+            print(f"    fine staircase more than 2% off beyond three errors: {abs(r - 1) - 3 * e > 0.02}; three errors {3 * e:.1%}")
+            nearer = np.abs(mean["stair"].mean() - mean["front"].mean()) - np.abs(mean["fine"].mean() - mean["front"].mean())
+            d = mean["stair"] - mean["fine"]
+            print(f"    nearer to the front than the coarse one by {nearer:.3f}, error of their difference {d.std(ddof=1) / len(d) ** 0.5:.3f}")
+    (OUT / "fine.json").write_text(json.dumps(out, indent=1))
 
 
 # ------------------------------------------------------------------------------------------- B
@@ -264,6 +294,9 @@ def close():
     else:
         gate.unjudged("B other generators", "waits for the store of M8")
     gate.close()
+    if (OUT / "fine.json").exists():
+        path = ROOT / "gates/records/G51.json"
+        path.write_text(json.dumps(json.loads(path.read_text()) | {"finer staircase, reported": json.loads((OUT / "fine.json").read_text())}, indent=1))
 
 
 if __name__ == "__main__":
@@ -273,4 +306,4 @@ if __name__ == "__main__":
     elif part == "close":
         close()
     else:
-        {"a": part_a, "b": part_b}[part](int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+        {"a": part_a, "b": part_b, "fine": fine}[part](int(sys.argv[2]) if len(sys.argv) > 2 else 4)
