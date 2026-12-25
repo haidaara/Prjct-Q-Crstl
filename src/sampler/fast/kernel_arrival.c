@@ -16,6 +16,13 @@
  *   1 uniform  beta = hot + (cold - hot) min(1, time / ramp) everywhere
  *   2 front    cold where A <= Y = start + speed * time, hot from A = Y + ramp on, linear between
  * freeze (kind 2 only): a flip at a place with Y - A >= freeze is refused; infinite = never.
+ *
+ * Doors. A flip changes two edges of one ribbon, the two parallel edges of its hexagon. Its energy
+ * change is odd exactly when one of them is open: then one mismatch has left through the wall, or
+ * come in, alone. Such a flip is booked to the open edge. doors[10 v + d], with v the lower vertex
+ * of the edge and d = 2 family, counts the mismatches that came in there, doors[10 v + d + 1] those
+ * that left. The open edges never move, so their names stay. doors[10 n] counts odd flips that do
+ * not fit this description; it must stay 0.
  */
 #include "kernel_open.c"
 
@@ -95,6 +102,33 @@ void qc9_arrival(int m, const double *fractions, const double *table, int g1, in
     for (int k = 0; k < m; k++) out[k] = arrival_at(&p, fractions[2 * k], fractions[2 * k + 1]);
 }
 
+static inline int is_open(const Tiling *t, int u, int d) {     /* no tile on one side of the edge */
+    const int32_t *row = t->nb + 10 * u;
+    int k = 1;
+    while (k < 10 && row[(d + 10 - k) % 10] < 0) k++;
+    return !((t->sect[u] >> d) & 1) || !((t->sect[u] >> ((d + 10 - k) % 10)) & 1);
+}
+
+/* Books the flip just made at c (h as it was before it), whose energy change is odd. */
+static void book_door(Tiling *t, int c, const Hexagon *h, int delta, long long *doors) {
+    int from[6], dir[6], now[6], hit = -1, hits = 0, m = 0;
+    for (int k = 0; k < 3; k++)                /* outer edges 2k and 2k + 1 are the parallel pair k */
+        for (int j = 0; j < 3; j++)
+            if (j != k) { from[m] = h->a[j]; dir[m] = h->dir[k]; m++; }
+    for (m = 0; m < 6; m++) now[m] = edge_bad(t, from[m], dir[m]);
+    undo_flip(t, c, h);
+    for (m = 0; m < 6; m++)
+        if (edge_bad(t, from[m], dir[m]) != now[m]) { hit = m; hits++; }
+    do_flip(t, c, h->dir, h->a, h->b);
+    if (hits != 1 || delta < -1 || delta > 1 || !is_open(t, from[hit ^ 1], dir[hit])) {
+        doors[10LL * t->n]++;
+        return;
+    }
+    int u = from[hit ^ 1], d = dir[hit];
+    if (d & 1) { u = t->nb[10 * u + d]; d = OPP(d); }
+    doors[10LL * u + d + (delta < 0)]++;
+}
+
 /* One attempt after another: uniform pick of a vertex, Metropolis or heat bath.
  * counts: 0 accepted, 1 thermal refusal, 2 not three edges, 3 index rule, 4 open, 5 pinned,
  *         6..30 accepted by energy change -12..12, 31 stopped behind the front.
@@ -103,7 +137,7 @@ void qc9_arrival(int m, const double *fractions, const double *table, int g1, in
 long long qc9_run(int n, int32_t *nb, int32_t *sect, int32_t *idx, int32_t *coord, const int32_t *frozen,
                   int kind, const double *profile, const double *table, int g1, int g2, int heat_bath,
                   long long before, long long attempts, uint64_t *pick, uint64_t *acc, long long *counts,
-                  long long energy) {
+                  long long *doors, long long energy) {
     Tiling t = {n, nb, sect, idx, coord, frozen};
     const Arrival p = unpack(profile, table, g1, g2);
     const int stops = kind == 2 && p.freeze < HUGE_VAL;
@@ -138,10 +172,63 @@ long long qc9_run(int n, int32_t *nb, int32_t *sect, int32_t *idx, int32_t *coor
             energy += delta;
             counts[0]++;
             counts[6 + DMAX + clamp(delta)]++;
+            if (delta & 1) book_door(&t, c, &h, delta, doors);
         } else {
             undo_flip(&t, c, &h);
             counts[1]++;
         }
     }
     return energy;
+}
+
+/* The rejection-free run of kernel_open.c (qc7_run, see there), which also books the doors: same
+ * streams, same path (tested move for move). */
+int qc9_advance(int n, int32_t *nb, int32_t *sect, int32_t *idx, int32_t *coord, const int32_t *frozen,
+                const int32_t *zone, int zones, const double *table,
+                int32_t *cls, int32_t *pos, int32_t *members, int32_t *count,
+                long long *time, long long t_end, uint64_t *clock, uint64_t *choice,
+                long long *counts, long long *doors, long long *energy, long long target) {
+    Tiling t = {n, nb, sect, idx, coord, frozen};
+    Classes k = {cls, pos, members, count, zone};
+    const int nc = zones * NDELTA;
+    long long now = *time, e = *energy;
+    int result = 0;
+    Hexagon h;
+    for (;;) {
+        if (e <= target) { result = 1; break; }
+        if (now >= t_end) { now = t_end; break; }
+        double w = 0.0;
+        for (int c = 0; c < nc; c++)
+            if (count[c]) w += count[c] * table[c];
+        if (w <= 0.0) { now = t_end; result = 2; break; }
+        double q = w / n;
+        double wait = 1.0;
+        if (q < 1.0) {
+            double u = 1.0 - uniform(clock);
+            wait = 1.0 + floor(log(u) / log1p(-q));
+        }
+        if (wait > (double)(t_end - now)) { now = t_end; break; }
+        now += (long long)wait;
+        double r = uniform(choice) * w;
+        int chosen = -1;
+        for (int c = 0; c < nc; c++) {
+            if (!count[c] || table[c] <= 0.0) continue;
+            chosen = c;
+            double part = count[c] * table[c];
+            if (r < part) break;
+            r -= part;
+        }
+        int v = members[(long long)chosen * n + (long long)below(choice, (uint64_t)count[chosen])];
+        hexagon_at(&t, v, &h);
+        int delta = flip_and_cost(&t, v, &h);
+        e += delta;
+        counts[0]++;
+        counts[6 + DMAX + clamp(delta)]++;
+        if (delta & 1) book_door(&t, v, &h, delta, doors);
+        refresh(&t, &k, v);
+        for (int m = 0; m < 3; m++) { refresh(&t, &k, h.a[m]); refresh(&t, &k, h.b[m]); }
+    }
+    *time = now;
+    *energy = e;
+    return result;
 }

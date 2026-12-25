@@ -20,6 +20,12 @@ The least number of mismatches of the piece is the minimum of |D - exit + entry|
 costs, over the end tiles that fit. ``pieces`` returns it for every piece, ``least`` the sum: no
 sequence of flips can bring the energy below it. It is a lower bound: pieces of different ribbons
 may not be able to reach their least values together.
+
+**Doors.** On a wall end with a single arrow the sign of the end tile is +1 or -1 and nothing else. In
+the law above D is fixed, so ``net`` can only change when ``entry`` or ``exit`` turns over, by one each
+time, and the next change at the same end goes back. A wall end is a turnstile: mismatches pass it
+alone, but with alternating sides, and net never takes more than (number of doors + 1) values. An end
+with a double arrow, or on which only one sign fits, lets nothing through.
 """
 
 from __future__ import annotations
@@ -29,7 +35,7 @@ from collections import Counter, namedtuple
 from ..lattice.state import PeriodReducer
 from .ribbons import _front_is_high, lean, ribbons, sigma
 
-Piece = namedtuple("Piece", "family start end tiles lean_sum entry exit net least ends")
+Piece = namedtuple("Piece", "family start end tiles lean_sum entry exit net least ends free sides")
 Piece.__doc__ = """One free piece of a ribbon.
 
 start, end   "wall", "pin" or "closed" (a ribbon without fixed tiles that closes on itself)
@@ -39,6 +45,10 @@ entry, exit  present arrow signs of its first and last tile on the end rungs
 net          present sum of the sides of its mismatches, end rungs shared with pinned tiles included
 least        the least number of mismatches it can ever have
 ends         its two end rungs (None for a closed ribbon): with ``family`` its name for ever
+free         for each end, True if it is a wall rung on which tiles of both signs fit: a *door*
+sides        the side (+1, -1, 0 for matched) of every single-arrow rung in walking order that lies
+             between two tiles. Rungs with and without a single arrow alternate along a ribbon, so
+             neighbours in this row are two tiles apart. Its sum is ``net``.
 """
 
 
@@ -136,14 +146,18 @@ def pieces(faces, pinned=None, periods=None, index_offset=0):
         s = sigma(a, b, rung_at_base=single_low)
         return (0, s) if _front_is_high(a, b) != single_low else (s, 0)
 
+    def row_of_sides(chain, a):
+        ends = [signs(t, a) for t in chain]
+        return tuple((front - back) // 2 for (_, front), (back, _) in zip(ends, ends[1:]) if front)
+
     out = []
     for r in ribbons(faces, periods, index_offset, reduce=reduce):
         a, chain, m = r.family, list(r.tiles), len(r.tiles)
         ahead = list(r.rungs[1:]) if not r.closed else list(r.rungs)      # front rung of every tile
         back = list(r.rungs[:-1]) if not r.closed else [ahead[-1]] + ahead[:-1]
         if r.closed and not any(pinned[t] for t in chain):
-            out.append(Piece(a, "closed", "closed", tuple(chain), r.lean_sum, 0, 0, r.net,
-                             abs(r.lean_sum) // 2, None))
+            out.append(Piece(a, "closed", "closed", tuple(chain), r.lean_sum, 0, 0, r.net, abs(r.lean_sum) // 2,
+                             None, (False, False), row_of_sides(chain + chain[:1], a)))
             continue
         if r.closed:                                  # begin just behind a pinned tile
             k0 = next(k for k in range(m) if pinned[chain[k]])
@@ -168,11 +182,15 @@ def pieces(faces, pinned=None, periods=None, index_offset=0):
             stops = _options(sectors, crossed, part[-1], a, ahead[k - 1], False, exit_, s_out)
             best = min(abs(d - x + e) // 2 + ce + cx for b1, e, ce in starts for b2, x, cx in stops
                        if b1 is None or b2 is None or b1 != b2 or crossed[b1] > 1)
-            net = (d - exit_ + entry) // 2
-            net += (s_in - entry) // 2 if s_in is not None else 0
-            net += (exit_ - s_out) // 2 if s_out is not None else 0
+            sides = row_of_sides(part, a)
+            if s_in:                                  # an end rung shared with a pinned tile can be mismatched
+                sides = ((s_in - entry) // 2, *sides)
+            if s_out:
+                sides = (*sides, (exit_ - s_out) // 2)
+            free = tuple(sign is None and len({x for _, x, _ in options}) == 2
+                         for sign, options in ((s_in, starts), (s_out, stops)))
             out.append(Piece(a, "wall" if before is None else "pin", "wall" if after is None else "pin",
-                             tuple(part), d, entry, exit_, net, best, (back[first], ahead[k - 1])))
+                             tuple(part), d, entry, exit_, sum(sides), best, (back[first], ahead[k - 1]), free, sides))
     return out
 
 

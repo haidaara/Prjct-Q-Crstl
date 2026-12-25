@@ -308,6 +308,8 @@ def test_pieces_keep_what_flips_cannot_change(kind):
         return fixed, sum(p.least for p in got), sum(abs(p.net) for p in got)
 
     first, bound, _ = reading()
+    inside = s.energy - sum(abs(q) for p in s.pieces() for q in p.sides)      # between two pinned tiles
+    assert inside == 0
     assert {p.start for p in s.pieces()} >= {"pin"} | ({"wall"} if kind == "pore" else set())
     for beta in (0.0, 0.0, 2.0, 5.0):
         s.set_beta(beta)
@@ -315,3 +317,57 @@ def test_pieces_keep_what_flips_cannot_change(kind):
         now, again, unpaired = reading()
         assert now == first and again == bound
         assert unpaired >= bound and s.energy >= unpaired
+        assert all(2 * p.net + p.exit - p.entry == p.lean_sum for p in s.pieces() if p.start == p.end == "wall")
+        # every mismatch that a flip can change stands once in the rows of sides
+        assert sum(abs(q) for p in s.pieces() for q in p.sides) + inside == s.energy
+
+
+# ---------------------------------------------------------------- doors
+def test_doors_book_every_single_passage_and_no_other():
+    """Energy changes only by pairs (even flips) and through doors (odd flips); each booked door is a wall
+    end of a piece, and the net side of a piece moves only by what its own doors let through."""
+    m = A.arrival_map(long_periods((8, 5), (21, 13)), "bent", SHAPE)
+    s = ArrivalSampler(long_layout(SHAPE), 0.0, seed="doors", arrival=m)
+    e0, first = s.energy, {(p.family, p.ends): p for p in s.pieces()}
+    s.run(300)                                          # rejection-free
+    s.begin()
+    s.run_to(60.0, moving_front(3.0, 0.5, 5.0, start=-3.5))      # attempt by attempt
+    moved, doors = s.moves_by_delta, s.doors()
+    came, left = (sum(v[k] for v in doors.values()) for k in (0, 1))
+    assert came == moved.get(1, 0) > 100 and left == moved.get(-1, 0) > 100
+    assert s.energy - e0 == came - left + 2 * (moved.get(2, 0) - moved.get(-2, 0))
+    ends = {}
+    for (family, two), p in first.items():
+        if two is not None:
+            for rung, kind in zip(two, (p.start, p.end)):
+                if kind == "wall":
+                    ends[rung] = (family, two)
+    assert set(doors) <= set(ends)
+    for p in s.pieces():
+        if p.ends is None:
+            continue
+        through = [doors.get(r, (0, 0)) for r, kind in zip(p.ends, (p.start, p.end)) if kind == "wall"]
+        change = p.net - first[p.family, p.ends].net
+        assert (change - sum(a + b for a, b in through)) % 2 == 0
+        assert abs(change) <= sum(1 for a, b in through if (a + b) % 2)
+
+
+def test_a_door_is_a_turnstile():
+    """The sign of an open end rung is +1 or -1: the net side of a piece takes at most one value more than
+    it has doors. ``free`` names the doors: only they are ever used, and at beta = 0 all of them are."""
+    s = ArrivalSampler(long_layout(SHAPE), 0.0, seed="turnstile")
+    nets, signs = {}, {}
+    free = {rung for p in s.pieces() if p.ends for rung, f in zip(p.ends, p.free) if f}
+    for k in range(200):
+        s.run(5)
+        for p in s.pieces():
+            assert p.ends is None or free >= {r for r, f in zip(p.ends, p.free) if f}
+            nets.setdefault((p.family, p.ends), (set(), p))[0].add(p.net)
+            for rung, x in zip(p.ends or (), (p.entry, p.exit)):
+                signs.setdefault(rung, set()).add(x)
+    assert set(s.doors()) == free
+    for values, p in nets.values():
+        assert max(values) - min(values) <= sum(p.free)
+    walls = [r for _, p in nets.values() if p.ends for r, kind in zip(p.ends, (p.start, p.end)) if kind == "wall"]
+    assert len(free) < len(walls)                                   # some ends are frozen
+    assert all(signs[r] == {-1, 1} if r in free else len(signs[r]) == 1 for r in walls)

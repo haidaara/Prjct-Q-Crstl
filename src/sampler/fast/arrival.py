@@ -23,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ...lattice.arguments import whole
 from ...lattice.state import PeriodReducer
 from ...measures.forced import pieces
 from . import MAX_DELTA, build_library
@@ -45,8 +46,12 @@ def library():
         i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
         f64 = np.ctypeslib.ndpointer(np.float64, flags="C_CONTIGUOUS")
         ll, ci, real = ctypes.c_longlong, ctypes.c_int, ctypes.c_double
-        lib.qc9_run.argtypes = [ci, i32, i32, i32, i32, i32, ci, f64, f64, ci, ci, ci, ll, ll, u64, u64, i64, ll]
+        lib.qc9_run.argtypes = [ci, i32, i32, i32, i32, i32, ci, f64, f64, ci, ci, ci, ll, ll, u64, u64, i64, i64, ll]
         lib.qc9_run.restype = ll
+        pll = ctypes.POINTER(ll)
+        lib.qc9_advance.argtypes = [ci, i32, i32, i32, i32, i32, i32, ci, f64, i32, i32, i32, i32,
+                                    pll, ll, u64, u64, i64, i64, pll, ll]
+        lib.qc9_advance.restype = ci
         lib.qc9_beta.argtypes = [ci, i32, i32, i32, i32, i32, ci, ci, f64, f64, ci, ci, real, f64]
         lib.qc9_beta.restype = ci
         lib.qc9_arrival.argtypes = [ci, f64, f64, ci, ci, f64]
@@ -81,6 +86,7 @@ class ArrivalSampler(OpenSampler):
         self._arrival = np.ascontiguousarray(table).ravel()
         self._stopped = 0
         self._begin = 0
+        self._doors = np.zeros(10 * self.n + 1, dtype=np.int64)
         self._reduce = PeriodReducer(*self.periods)
         self._pinned = {self._face_name(state.face(t)) for t in range(len(state.tile_base))
                         if state.tile_present[t] and state.tile_pinned[t]}
@@ -97,6 +103,26 @@ class ArrivalSampler(OpenSampler):
         """The free pieces of all ribbons now (``measures.forced``)."""
         faces = self.faces()
         return pieces(faces, self.pinned_flags(faces), self.periods, self.index_offset)
+
+    def doors(self):
+        """Mismatches that passed the wall alone since the start, for every open edge where one did:
+        {(lower vertex, family): (came in, left)}. The names are those of ``Piece.ends``."""
+        if self._doors[-1]:
+            raise AssertionError(f"{self._doors[-1]} odd flips do not fit the door rule.")
+        table = self._doors[:-1].reshape(self.n, 5, 2)
+        return {(self._reduce(tuple(int(x) for x in self.coord[v])), int(a)):
+                (int(table[v, a, 0]), int(table[v, a, 1])) for v, a in np.argwhere(table.any(axis=2))}
+
+    def _run(self, t_end, target):
+        # the rejection-free run of OpenSampler with the doors booked
+        t, e = ctypes.c_longlong(self.time), ctypes.c_longlong(self.energy)
+        floor = -(1 << 62) if target is None else whole(target, "target", low=None)
+        result = self._moving.qc9_advance(
+            self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, self.zone, self.zones, self._table,
+            self._cls, self._pos, self._members, self._count, ctypes.byref(t), int(t_end), self.streams["clock"],
+            self.streams["choice"], self._counts, self._doors, ctypes.byref(e), floor)
+        self.time, self.energy = int(t.value), int(e.value)
+        return result
 
     def begin(self):
         """Set the clock of the next profile to zero."""
@@ -118,7 +144,8 @@ class ArrivalSampler(OpenSampler):
         self.energy = int(self._moving.qc9_run(
             self.n, self.nb, self.sect, self.idx, self.coord, self.frozen, profile.kind,
             self._vector(profile, freeze), self._arrival, *self._table_shape, int(self.rule == "heat_bath"),
-            self.time - self._begin, attempts, self.streams["pick"], self.streams["accept"], counts, self.energy))
+            self.time - self._begin, attempts, self.streams["pick"], self.streams["accept"], counts, self._doors,
+            self.energy))
         self._stopped += int(counts[-1])
         self._counts[:-1] += counts[:-1]
         self.time += attempts
@@ -153,11 +180,13 @@ class ArrivalSampler(OpenSampler):
         return out
 
     def snapshot(self):
-        return {**super().snapshot(), "begin": self._begin, "stopped": self._stopped}
+        return {**super().snapshot(), "begin": self._begin, "stopped": self._stopped,
+                "doors": self._doors.copy()}
 
     def restore(self, snap):
         super().restore(snap)
         self._begin, self._stopped = int(snap["begin"]), int(snap["stopped"])
+        self._doors[:] = snap["doors"]
 
 
 __all__ = ["ArrivalSampler", "flat", "library", "moving_front", "uniform_ramp"]
