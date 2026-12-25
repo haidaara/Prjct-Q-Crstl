@@ -250,3 +250,14 @@ the six lines of the two pairs concerned by eye).
   fifth). Smallest p of all lines 0.0149 (slope, 199 tiles, beta 0 and 0.25), then 0.0215 and 0.038;
   with 76 lines a smallest p near 1 in 76 is what chance gives. By the rule the record stands as
   incomplete in four lines, not as passed in 79.
+
+### 25 December, 20:32 UTC: a ninth gap, G20P, found by the table of first forms
+
+**G20P. The 44-tile supercell.** The plan of 11 December asks G20 on a 44-tile supercell and
+allows a 22-tile cell only if the listing passes 5 million states, which was not shown; G20 ran on
+22, 22 and 33 tiles after the listing of 44 tiles had passed 2.4 GB without ending. Pass line,
+fixed before any new run: the runner first says whether the listing of the 44-tile supercell is
+within reach of the present lister with a ceiling. If it is: the lines of G20 on that cell, as
+written at 297b252, with line P at beta 0 as first written and at beta 1 beside it. If it is not:
+recorded as "not run: the listing is out of reach", with the number of states where it stopped,
+and the plan's cell is not met. Lowest priority, after M9's gates.
