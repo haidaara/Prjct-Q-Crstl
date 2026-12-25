@@ -15,16 +15,25 @@
           the readings k of the zone; ratio over the 40 runs with its jackknife error; within 3% beyond three errors.
           Reported (C): density against y at readings 5 and 20 and after settling, v = 0.003 and 1, cold side 6.
 
-Run:  python gates/g52_fair_control.py a | b [WORKERS] | close
+  c       (if a line of b fails; m8.md) the controls of p3 (ramps 3 and 30), p4 (other cold sides) and p6 (heat bath) made again in the same way, 16 conditions.
+  again   criteria 2.3, 2.4, 3.1 and 7.1 with the control read at the place of the front, beside the committed form; both from the store. In 4.2 the finished
+          cells are compared whole, front and control over the same vertices, so there is no other place to read: it is unchanged, and said so. A
+          criterion whose verdict changes makes the class S1. 3.1 is given with Pe computed as M8's program does (v w / 14.4 in floating numbers, where 0.1 x 3
+          and 0.03 x 10 differ in the last digit and are ranked) and with equal Pe as ties. Reported beside (gates thread, 16:03 UTC, before this step ran): the
+          far zone, 30 to 55 edge lengths behind the front, every speed, both cold sides, in both forms. Record G52.json, key "criteria with the control at the same place".
+
+Run:  python gates/g52_fair_control.py a | b [WORKERS] | c [WORKERS] | close | again
 """
 import json
 import math
 import sys
+from fractions import Fraction
 
 import numpy as np
+from scipy import stats
 
 import m8_tools as T
-from common import Gate
+from common import ROOT, Gate
 
 OUT = T.STORE / "G52"
 SPEEDS, COLD = (0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0), (6.0, 4.0)
@@ -101,6 +110,13 @@ def conditions():
             for c in COLD for v in SPEEDS}
 
 
+def more_conditions():
+    base = {"cell": "w55", "kind": "uniform", "v": 0.0, "w": 10.0, "cold": 6.0, "rule": "metropolis"}
+    out = {f"uniform_w55_v{v:g}_w{w:g}_c6": ("p3", base | {"v": v, "w": w}) for w in (3.0, 30.0) for v in (0.01, 0.1)}
+    out |= {f"uniform_w55_v{v:g}_w10_c6_hb": ("p6", base | {"v": v, "rule": "heat_bath"}) for v in (0.01, 0.1)}
+    return out | {f"uniform_w55_v{v:g}_w10_c{c:g}": ("p4", base | {"v": v, "cold": c}) for v in (0.1, 0.01) for c in (2.0, 2.5, 3.0, 3.5, 5.0)}
+
+
 def hot_file(name, k):
     found = sorted(T.M8_STORE.rglob(f"{name}-{k}.npz"))
     if len(found) != 1:
@@ -108,11 +124,11 @@ def hot_file(name, k):
     return found[0]
 
 
-def part_b(workers):
+def part_b(workers, wanted=None):
     _control.module = T.production(hot=hot_file)
     out = {}
-    for name, spec in conditions().items():
-        jobs = [{**spec, "hot": k, "seed": f"m8/p2/{name}/{k}"} for k in range(T.RUNS)]
+    for name, (part, spec) in (wanted or {n: ("p2", s) for n, s in conditions().items()}).items():
+        jobs = [{**spec, "hot": k, "seed": f"m8/{part}/{name}/{k}"} for k in range(T.RUNS)]
         mine = T.run_all(_control, jobs, OUT / f"{name}.jsonl", workers, progress=False)
         differ = [(a["seed"], key) for a, b in zip(mine, T.stored(name)) for key in sorted((set(a) | set(b)) - {"seconds", "by_y"})
                   if a.get(key) != b.get(key)]
@@ -163,11 +179,73 @@ def close():
     gate.close()
 
 
+PE = {"Pe in floating numbers": lambda v, w: v * w / (2 * 1.2 * 6.0), "equal Pe as ties": lambda v, w: float(Fraction(str(v)) * Fraction(str(w)))}
+
+
+def again():
+    """The criteria that divide by the control, in both forms."""
+    g = T.geometry(T.production())
+
+    def condition(v, w=10.0, cold=6.0, tail=""):
+        """Near and mid of the 40 pairs: front, whole control, control at the same place."""
+        name = f"w55_v{v:g}_w{w:g}_c{cold:g}{tail}"
+        front, whole = T.stored(f"front_{name}"), T.stored(f"uniform_{name}")
+        mine = sorted((json.loads(x) for x in (OUT / f"uniform_{name}.jsonl").read_text().splitlines()), key=lambda r: r["hot"])
+        if not [r["hot"] for r in front] == [r["hot"] for r in whole] == [r["hot"] for r in mine] == list(range(T.RUNS)):
+            raise AssertionError(f"{name}: the runs do not match")
+        out = {}
+        for zone, z in (("near", T.NEAR), ("mid", T.MID), ("far", T.FAR)):
+            pairs = np.array([same_and_whole(r, g, z) for r in mine])
+            old = np.array([T.control_zone(r, g, z) for r in whole])
+            if np.abs(old - pairs[:, 1]).max() > 1e-9:
+                raise AssertionError(f"{name}: the whole control is not the stored one")
+            out[zone] = {"front": np.array([T.front_zone(r, g, z) for r in front]), "whole": old, "same place": pairs[:, 0]}
+        return out
+
+    speed = {(c, v): condition(v, cold=c) for c in COLD for v in SPEEDS}
+    ramp = {(v, 10.0): speed[(6.0, v)] for v in SPEEDS} | {(v, w): condition(v, w=w) for w in (3.0, 30.0) for v in (0.01, 0.1)}
+    bath = condition(0.01, tail="_hb")
+    result = {}
+    for how in ("whole", "same place"):
+        ratio = lambda d, zone="near": T.paired_ratio(d[zone]["front"], d[zone][how])                 # noqa: E731
+        rows, verdict = {}, {}
+        for i, c in enumerate(COLD):
+            z = {}
+            for v in (0.03, 0.01, 0.003):
+                mean, error = T.mean_error(speed[(c, v)]["near"]["front"] - speed[(c, v)]["near"][how])
+                z[f"{v:g}"] = mean / error
+            rows[f"2.3{'ab'[i]}"], verdict[f"2.3{'ab'[i]}"] = z, min(z.values()) >= 3
+            a, b = speed[(c, 1.0)]["near"], speed[(c, 0.003)]["near"]
+            left = lambda x: x.sum() - x                                                             # noqa: E731
+            parts = left(a["front"]) / left(a[how]) - left(b["front"]) / left(b[how])
+            gap = a["front"].mean() / a[how].mean() - b["front"].mean() / b[how].mean()
+            error = math.sqrt((T.RUNS - 1) / T.RUNS * ((parts - parts.mean()) ** 2).sum())
+            near, mid = ratio(speed[(c, 10.0)]), ratio(speed[(c, 10.0)], "mid")
+            rows[f"2.4{'ab'[i]}"] = {"gap 1 - 0.003": (gap, error), "v 10 near": near, "v 10 mid": mid}
+            verdict[f"2.4{'ab'[i]}"] = bool(gap <= -3 * error and abs(near[0] - 1) <= 0.05 and abs(mid[0] - 1) <= 0.05)
+        rows["3.1"] = {f"v {v:g} w {w:g}": ratio(ramp[(v, w)]) for v, w in ramp}
+        values = [r for r, _ in rows["3.1"].values()]
+        for text, pe in PE.items():
+            rho = float(stats.spearmanr([pe(v, w) for v, w in ramp], values).statistic)
+            rows["3.1"][f"rank correlation, {text}"], verdict[f"3.1, {text}"] = rho, rho <= -0.8
+        rows["far zone, reported"] = {f"c{c:g} v{v:g}": ratio(speed[(c, v)], "far") for c, v in speed}
+        mean, error = T.mean_error(bath["near"]["front"] - bath["near"][how])
+        rows["7.1"], verdict["7.1"] = {"z": mean / error, "ratio": ratio(bath)}, mean >= 3 * error
+        result[how] = {"numbers": rows, "ratios near": {f"c{c:g} v{v:g}": ratio(speed[(c, v)]) for c, v in speed}, "verdicts": {k: bool(x) for k, x in verdict.items()}}
+        print(how, json.dumps(result[how], indent=1), flush=True)
+    changed = [k for k, x in result["whole"]["verdicts"].items() if x != result["same place"]["verdicts"][k]]
+    result["verdicts that change"] = changed
+    result["4.2"] = "whole finished cells on both sides; there is no other place to read; unchanged"
+    print("verdicts that change:", changed or "none", "; 4.2:", result["4.2"])
+    path = ROOT / "gates/records/G52.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"criteria with the control at the same place": result}, indent=1))
+
+
 if __name__ == "__main__":
     part, workers = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4
-    if part == "close":
-        close()
+    if part in ("close", "again"):
+        {"close": close, "again": again}[part]()
     else:
-        result = part_a() if part == "a" else part_b(workers)
+        result = part_a() if part == "a" else part_b(workers, more_conditions() if part == "c" else None)
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"{part}.json").write_text(json.dumps(result, indent=1))

@@ -130,7 +130,7 @@ def close():
     if e is None:
         gate.unjudged("E the exit test run again", "waits for the full store and the final head")
     else:
-        used, last = OUT / "exit_tree", "97526c8"                  # M8's final head: the same files as in the tree of the run?
+        used, last = OUT / "exit_tree", "7f887d7"                  # M8's final head: the same files as in the tree of the run?
         blob = lambda where, at, f: subprocess.run(["git", "rev-parse", f"{at}:{f}"], cwd=where, capture_output=True, text=True, check=True).stdout.strip()   # noqa: E731
         files = ["src", "tests", "docs/m8/logs/exit_test.log", "docs/m8/logs/results.json"] + [f"scripts/m8/{n}.py" for n in ("exit_test", "common", "parts")]
         pairs = {f: (blob(used, "HEAD", f), blob(ROOT, last, f)) for f in files}
