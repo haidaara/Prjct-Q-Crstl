@@ -57,7 +57,8 @@ b. A ribbon is *closed* (possible only on a periodic cell) or *open* (it ends at
 edges). This is de Bruijn's row, Kenyon's chain, the trail of Jeong and Steinhardt.
 
 **Walking direction.** A ribbon of family a is walked in the direction w_a = e_a turned by a
-quarter turn (one fixed sense for all families). A tile (a, b) on it has a *back* rung and a
+quarter turn, in one fixed sense for all families: the sense for which the leans of Lemma 2
+are +1, -1, +1, -1 (a turn by -90 degrees with y upward; the code stores y mirrored). A tile (a, b) on it has a *back* rung and a
 *front* rung; the front rung is the back rung moved by f e_b, where f = f(a, b) = +1 if
 e_b . w_a > 0 and -1 otherwise.
 
@@ -220,13 +221,20 @@ ideal grids with slowly varying phases and without signs; Tang and Jaric's Eq. 3
 averaged form. Theorem 4' should be presented as the exact form of that jag count at the
 level of the tiling, valid in every state, and both must be cited.
 
-**Corollary 4a (all closed ribbons of one family have the same charge; proved).** Closed
-ribbons of one family on a periodic cell do not cross each other, are walked in the same
-sense, and so have the same closing vector: the shortest vector t of L with t_a = 0 and
-t_par . w_a > 0. So D is the same for all of them.
+**Corollary 4a (all closed ribbons of one family have the same charge, and there are
+gcd(u_a, v_a) of them; proved; the proof is the Independent review's, finding F2).** In the
+plane that covers the cell, all rungs of one ribbon of family a have the same n_a at their
+low end, and there is exactly one ribbon for each value k of it, because ribbons of a family
+are crossed in the same sense along e_a. A period t maps ribbon k to ribbon k + t_a. So the
+periods that map a ribbon to itself are L_a = {t in L : t_a = 0}, of rank 1 when the family
+has tiles. Going once round a closed ribbon is the first return to the same rung, so its
+closing vector T is the generator of L_a, T = +-(v_a u - u_a v) / gcd(u_a, v_a), with the sign
+for which T_par . w_a > 0 (every step has a positive part along w_a; in particular T != 0).
+Hence all closed ribbons of the family have the same T and the same D, and their number is
+the number of classes of k modulo u_a Z + v_a Z, which is gcd(u_a, v_a).
 
 **Corollary 4b (the cells of Tang and Jaric; proved).** For u = (P, 0, -P, -Q, Q),
-v = (0, P, Q, -Q, -P) with P, Q coprime, the vectors of L with third component zero are the
+v = (0, P, Q, -Q, -P), first with P, Q coprime, the vectors of L with third component zero are the
 multiples of Q u + P v = (PQ, P^2, 0, -Q^2 - PQ, Q^2 - P^2), so every ribbon of family 2 has
 |D| = 2 |Q^2 + PQ - P^2|; the same value holds for family 4 (shortest vector P u + Q v);
 families 0, 1 and 3 have D = 0 (shortest vectors v, u and u - v). Therefore, with k_2 and k_4 the numbers of ribbons of families 2 and 4 (each at least 1),
@@ -240,13 +248,12 @@ there the energy is even (E has the parity of the sum of the charges). This boun
 tiling), evaluated for a cell; it is not new. What is added is that it holds ribbon by ribbon
 as an equality, net = D / 2, with a sign.
 
-**Corollary 4c (one charged ribbon per family; proved).** A second, independent route to the
-same bound is in the thesis (Chapter 3, Corollary 3.7): add the balance law over all ribbons
-of one family, using only the number of tiles of each shape in the cell, |u_a v_b - u_b v_a|.
-The sum of the lean sums of family 2 is 2 (P^2 - PQ - Q^2), and minus that for family 4, for
-every P >= Q >= 0, coprime or not. Comparing with Corollary 4b, where each ribbon of family 2
-has |D| = 2 |P^2 - PQ - Q^2| and all have the same sign: for coprime P, Q there is exactly one
-ribbon of family 2 and one of family 4, k_2 = k_4 = 1.
+**Corollary 4c (any P and Q; proved).** By Corollary 4a families 2 and 4 have g = gcd(P, Q)
+ribbons each, and each carries |P^2 - PQ - Q^2| / g, so E >= 2 |P^2 - PQ - Q^2| for every
+(P, Q), coprime or not (Independent review, F3; checked there on the supercells of 304, 684
+and 796 tiles). A second, independent route to the same total is in the thesis (Chapter 3):
+add the balance law over all ribbons of one family, using only the numbers of tiles of each
+shape, |u_a v_b - u_b v_a|.
 
 *Checked here; argued by Tang and Jaric in their Appendix for tilings made by projection:*
 the grid tiling reaches the bound. True in the eight cells tried here,
@@ -276,7 +283,7 @@ Consequences, all proved:
   drops, to 0 when both charged ribbons are cut in this way. Odd energies occur.
 * **A single mismatch costs 1 at a wall** (Corollary 2b), against 2 for a pair in the bulk.
 
-**Refinement (proved as a bound; sharpness checked only).** The arrow on an open end rung is
+**Refinement (proved as a bound; not sharp either, see Section 7).** The arrow on an open end rung is
 drawn by the one tile standing on it, and its sigma is the lean of that tile up to the sign
 fixed by front or back. If the wall leaves room for one tile shape only at that rung, the end
 arrow is frozen, and the ribbon needs |D + entry - exit| / 2 mismatches with that frozen
@@ -304,17 +311,21 @@ in 207 of 207 closings with four levels and 108 of 170 nonzero with no index rul
 
 ## 7. What is not proved
 
-1. **Sharpness.** The bound of Theorem 5 is not always reached. It is reached on every pore of
-   one tile, one hexagon or one vertex star of the 29-tile cell (Section 8); it is not on the
-   radius-6 pore of M7 (frozen end arrow), and the Independent review reports a pore on the
-   76-tile cell with lowest energy 2 against a bound of 1 (its findings are still to come).
-   Whether the refined bound is always reached is open.
+1. **The bound of Theorem 5 is not sharp, even where every end arrow is free** (Independent
+   review, F1). Counterexample, listed in full: the 76-tile cell with the pore
+   ("disc", 0, 1/6, 2.7), 29 tiles removed, 316,810 tilings in one flip group; lowest energy 2,
+   bound 1, simple and refined. An open ribbon of family 2 with D = 0 has a frozen exit +1;
+   its entry can be +1 on its own, but every tiling in which that ribbon has net 0 has energy
+   at least 3. Ribbons are coupled through the tiles at their ends, and the bound treats them
+   one by one. In anneals, 27 of 275 pores on 76 tiles stay 1 or 2 above the bound. The 58 of
+   58 small pores of Section 8 are no evidence of sharpness. What decides the true lowest
+   energy of a pore is open.
 2. **Connectivity.** Whether flips join all four-level tilings of a region with a pore. True
    in every listed case (M7).
 3. **Arrows carried by the tiles** (the model of Bodini, Fernique and Regnault). Lemma 1
    fails there, and nothing here is claimed for it.
-4. **The grid tiling reaches the bound of Corollary 4b** on every (P, Q) cell: checked on 54
-   cells, not proved.
+4. **The grid tiling reaches the cell bound** on every cell: checked on 54 Tang-Jaric cells and
+   22 cells of the Independent review, argued by Tang and Jaric in their Appendix, not proved here.
 5. **Growth: closed, not open (corrected 25 December 2026).** An earlier version of this
    item said that Theorem 6 does not force h = 0 when a tiling grows round an obstacle and
    closes behind it. That was wrong. Corollary 6a below shows that no four-level tiling,
@@ -341,10 +352,16 @@ one hexagon keeps the bound 2 because the hexagon chosen is not on a charged rib
 the 58 pores of Part C those that cut one charged ribbon have lowest energy 1 and those that
 cut both have 0.
 
-Limits of these checks. The 29-tile cell is small: a pore there is at most seven tiles. On
-larger pores the simple bound is known not to be sharp (the radius-6 pore of M7, where a
-wall corner freezes an end arrow), so Part C supports the refined bound only for walls that
-leave every end arrow free. Part B samples states; it does not list them.
+Limits of these checks. The 29-tile cell is small: a pore there is at most seven tiles. The
+agreement in Part C says nothing about larger pores: the bound is not sharp in general
+(Section 7, item 1). Part B samples states; it does not list them.
+
+Independent referee check (25 December 2026, `/mnt/project-files/independent-review/ribbon-charge/review.md`,
+own code throughout): Lemmas 1 and 2, Theorems 1, 2 and 4 and Corollaries 2a, 2b hold, on 22
+cells (Tang-Jaric, non-coprime, elongated, five general pairs of periods), 3,000 flipped
+states and 4.4 million ribbons of a pore listing, with no failure. The grid tiling reaches
+the cell bound in all 22 cells (still checked only). Findings F1 to F5 are taken into this
+note.
 
 ## 9. Words used here and in the thesis
 
