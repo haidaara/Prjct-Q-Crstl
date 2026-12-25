@@ -1,0 +1,6 @@
+[pass] I tests/m9 without a compiler: 41 passed, 103 skipped, 4 warnings in 105.27s (0:01:45)
+[pass] I whole suite, Python 3.11: 686 passed, 2 skipped, 4 warnings in 1109.43s (0:18:29)
+[pass] I whole suite, Python 3.12: 686 passed, 2 skipped, 4 warnings in 1074.49s (0:17:54)
+[pass] I whole suite, Python 3.13: 686 passed, 2 skipped, 4 warnings in 915.55s (0:15:15)
+[pass] I Windows workflow on 54c2970: run 51835204549: windows (ziglang) success, windows (gcc) success
+G58 PASSED: 13 of 13 lines, 1 findings, 107.9 s
