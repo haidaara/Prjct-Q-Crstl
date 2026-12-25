@@ -54,7 +54,7 @@ v = 0.03 in part b, 80 for pore, pin and ghost in part c.
 holes first asked that every door is used; in 2 of 8 holes some never are, so the test asks that every used end is a door and that at least 70% of the doors are used, and the note says "necessary, not
 sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
 Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
-planted in their counting had passed all tests before the second was written), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
 
 **Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
 runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.

@@ -186,3 +186,47 @@ def test_every_violation_is_counted():
     s.pieces = lambda: wrong
     got = reader.evidence(s)
     assert got["floor"][0] == 1 and not C.judge(got)["floor"]
+
+
+@needs_compiler
+def test_both_sides_of_every_check_are_read_for_themselves():
+    """No check compares a number with itself (faults v7 and v10 to v15 of the gate runner): each side is
+    changed alone, and the check it belongs to fails. A wrong energy or number of tiles ends the run."""
+    s, shape, names = C.layout(spec(seed="m9/test/run/4"))
+    reader = C.Reader(s, shape, names)
+    C.cool(s, spec())
+    pieces, used, tiles, energy = s.pieces(), s.doors(), s.tiles(), s.energy
+    assert all(C.judge(reader.evidence(s)).values())
+
+    ends = {r: f for p in pieces if p.ends for r, f in zip(p.ends, p.free)}
+    assert reader.doors == {r for r, f in ends.items() if f} and 10 < len(reader.doors) < len(ends) - 10
+    shut = next(r for r, f in ends.items() if not f)
+    some = next(iter(used))
+
+    def failed(name, change):
+        with pytest.MonkeyPatch.context() as patch:
+            change(patch)
+            ok = C.judge(reader.evidence(s))
+        assert not ok.pop(name) and all(ok.values())
+        assert all(C.judge(reader.evidence(s)).values())
+
+    failed("still", lambda patch: patch.setattr(reader, "still", reader.still[:-1]))
+    failed("doors_free", lambda patch: patch.setattr(s, "doors", lambda: {**used, shut: (0, 0)}))
+    came, went = used[some]
+    failed("doors_sum", lambda patch: patch.setattr(s, "doors", lambda: {**used, some: (came + 1, went)}))
+    failed("doors_sum", lambda patch: patch.setattr(s, "doors", lambda: {**used, some: (came, went + 1)}))
+    failed("recount", lambda patch: patch.setattr(s, "verify", lambda: energy + 1))
+    failed("tiles", lambda patch: (patch.setattr(s, "tiles", lambda: tiles[:-1]), patch.setattr(s, "pieces", lambda: pieces)))
+    i = next(i for i, p in enumerate(pieces) if any(p.sides))
+    k = next(k for k, x in enumerate(pieces[i].sides) if x)
+    fewer = pieces[i]._replace(sides=(*pieces[i].sides[:k], 0, *pieces[i].sides[k + 1:]))
+    failed("count", lambda patch: patch.setattr(s, "pieces", lambda: [*pieces[:i], fewer, *pieces[i + 1:]]))
+
+    for name in ("energy", "n_tiles"):
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(s, name, getattr(s, name) + 1)
+            with pytest.raises(AssertionError):
+                reader.evidence(s)
+    clean = reader.evidence(s)
+    for name in ("still", "doors_free", "pieces", "turnstile", "floor"):          # -1: could not be compared
+        assert not C.judge({name: [-1, *clean[name][1:]]})[name]
