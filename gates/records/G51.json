@@ -1,0 +1,39 @@
+{
+ "gate": "G51",
+ "title": "The front built a second way, and other generators",
+ "commit": "fb9bb57f1dfb9b7ad76d77e7d6c5683e0309bf70",
+ "passed": false,
+ "lines_passed": 4,
+ "lines_unjudged": 1,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "A v 0.03 near",
+   "passed": true,
+   "detail": "staircase 15.22, front 15.64 per 1,000 tiles, ratio 0.9737(0.0453)"
+  },
+  {
+   "name": "A v 0.03 mid",
+   "passed": true,
+   "detail": "staircase 9.40, front 9.80 per 1,000 tiles, ratio 0.9600(0.0634)"
+  },
+  {
+   "name": "A v 0.3 near",
+   "passed": true,
+   "detail": "staircase 51.41, front 49.79 per 1,000 tiles, ratio 1.0326(0.0202)"
+  },
+  {
+   "name": "A v 0.3 mid",
+   "passed": true,
+   "detail": "staircase 31.94, front 31.29 per 1,000 tiles, ratio 1.0208(0.0243)"
+  },
+  {
+   "name": "B other generators",
+   "passed": false,
+   "unjudged": "waits for the store of M8",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 1.6
+}
