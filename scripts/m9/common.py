@@ -13,9 +13,12 @@ that is drawn anew for every hot start.
 Histories: "front" (bent round the obstacle, or straight), "uniform" (the whole cell cooled in w / v
 sweeps, then the same time as the front), "none" (straight to the relaxation).
 
-A run is a dict of plain values; finished runs are kept in ``data/m9/runs/<condition>.jsonl``. Seeds:
+A run is a dict of plain values; finished runs are kept in ``data/m9/runs/<condition>.jsonl``. The tiling at the
+start and at the end of each run and the book of its doors are kept in ``data/m9/states`` (``keep_states``), so that
+another program can count everything again. Seeds:
 "m9/<part>/<condition>/<number>", hot starts "m9/hot/...", dry runs carry "pilot/dry".
 """
+import hashlib
 import json
 import math
 import os
@@ -42,7 +45,7 @@ from src.lattice.long_cells import long_cell  # noqa: E402
 from src.sampler.fast.arrival import ArrivalSampler, moving_front, uniform_ramp  # noqa: E402
 
 DATA = ROOT / "data" / "m9"
-RUNS, STARTS = DATA / "runs", DATA / "hot"
+RUNS, STARTS, STATES = DATA / "runs", DATA / "hot", DATA / "states"
 LOGS = ROOT / "docs" / "m9" / "logs"
 STORE_PREFIX = ""
 
@@ -264,6 +267,31 @@ def perp_seen_from(s, centre):
     return s.coord @ PERP + turns @ (np.array(BASE.periods, dtype=float) @ PERP), x
 
 
+# ---- states, for a recount by another program
+def state_of(s):
+    """The tiling as plain arrays, one row per vertex: ``coord`` its five integers; ``edges`` bit d set: an edge leaves in
+    direction d (36 d degrees); ``sect`` bit d set: a tile lies between that edge and the next one counterclockwise, else
+    the angle is open; ``idx`` its index 1 to 4; ``frozen`` 1 if a pinned tile touches it."""
+    return {"coord": s.coord.astype(np.int16), "sect": s.sect.astype(np.int16), "idx": s.idx.astype(np.int8), "frozen": s.frozen.astype(np.int8),
+            "edges": ((s.nb >= 0) << np.arange(10)).sum(axis=1).astype(np.int16)}
+
+
+def keep_states(seed, start, s, doors=()):
+    """Write ``states/<seed>.npz``: the arrays of ``state_of`` as start_... and end_..., ``doors`` (the ends called doors at the
+    start) and ``used`` (rows: end, mismatches that came in, that went out). An end is six numbers: the place of the lower vertex of its open
+    edge (five integers, reduced by the periods as in ``Piece.ends``) and the family of the edge. Returns the name of the file and the SHA-256 of the two states, which go into the run."""
+    end = state_of(s)
+    STATES.mkdir(parents=True, exist_ok=True)
+    path = STATES / f"{seed.replace('/', '_')}.npz"
+    temp = path.with_suffix(f".{os.getpid()}.tmp.npz")
+    used = np.array([(*place, family, *passed) for (place, family), passed in sorted(s.doors().items())], dtype=np.int64).reshape(-1, 8)
+    np.savez_compressed(temp, **{f"start_{k}": v for k, v in start.items()}, **{f"end_{k}": v for k, v in end.items()},
+                        doors=np.array([(*place, family) for place, family in sorted(doors)], dtype=np.int64).reshape(-1, 6), used=used)
+    os.replace(temp, path)
+    return {"file": path.name, **{name: hashlib.sha256(b"".join(v.tobytes() for v in x.values())).hexdigest()
+                                  for name, x in (("start", start), ("end", end))}}
+
+
 # ---- one run
 def layout(spec):
     """(sampler at the hot start with its obstacle, shape, class names from the pore layout or None)."""
@@ -311,6 +339,7 @@ def one_run(spec):
     out = {"seed": spec["seed"], "hot": spec["hot"], "place": spec["place"], "centre": list(shape[1:3]), "hot_energy": s.energy,
            "tiles": s.n_tiles, "doors": len(reader.doors), "position_hot": reader.position(s),
            "orientations": len({(i, j) for _, i, j in s.faces()})}
+    start = state_of(s)
     cool(s, spec)
     if spec["then"] == "cold":
         relax_cold(s, spec, reader, out)
@@ -318,6 +347,7 @@ def one_run(spec):
         hold(s, spec, reader, out)
     out["evidence"] = reader.evidence(s)
     out["checks"] = judge(out["evidence"])
+    out["states"] = keep_states(spec["seed"], start, s, reader.doors)
     out["seconds"] = round(time.time() - t0, 2)
     return out
 
@@ -367,6 +397,7 @@ def wall_scan(spec):
     sweeps. No front and no relaxation: the number is fixed the moment the wall is made."""
     t0 = time.time()
     s = _load(make_hot((spec["hot"], None)), ArrivalSampler(pin_strip(BASE.copy()), 0.0, seed=spec["seed"]))
+    start = state_of(s)
     if spec["wall_beta"]:
         s.run_profile(WALL_TIME * s.n, uniform_ramp(spec["wall_beta"], WALL_TIME / 2))
     base, rng, out = s.to_state(), number(spec["seed"]), []
@@ -379,7 +410,7 @@ def wall_scan(spec):
             got[class_of(p)][1] += (p.start == "wall") + (p.end == "wall")
         out.append({"form": form, "centre": list(shape[1:3]), "classes": got})
     evidence = {"recount": [int(s.verify()), int(s.energy)]}
-    return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out,
+    return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out, "states": keep_states(spec["seed"], start, s),
             "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
 
 
@@ -388,7 +419,7 @@ def anneal(spec):
     """beta from 1 to 5 in ``sweeps``, then settled: the lowest energy known for the layout."""
     t0 = time.time()
     s, shape, names = layout(spec)
-    reader = Reader(s, shape, names)
+    reader, start = Reader(s, shape, names), state_of(s)
     steps = np.linspace(1.0, 5.0, 81)
     for b in steps:
         s.set_beta(float(b))
@@ -396,7 +427,7 @@ def anneal(spec):
     s.set_beta(math.inf)
     s.advance(SETTLE * s.n)
     evidence = reader.evidence(s)
-    return {"seed": spec["seed"], "hot": spec["hot"], "settled": s.energy - reader.frozen_edges,
+    return {"seed": spec["seed"], "hot": spec["hot"], "states": keep_states(spec["seed"], start, s, reader.doors), "settled": s.energy - reader.frozen_edges,
             "classes": reader.classes(s)[0], "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
 
 
