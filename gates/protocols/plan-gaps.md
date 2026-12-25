@@ -150,3 +150,29 @@ Programs on befst5 a6c048d, none has run on its own seeds. Accepted, with three 
   against the engine at every event. Accepted. Condition: at G45's temperature, the number
   of kept flips is printed and is at least 10,000 on each layout, else the run goes on
   until it is.
+
+### 25 December, 15:28 UTC: G37P with the six lines; choices for G26P, G35P, G32P
+
+- G37P: record of 46 lines on befst5 b0f27b6, passes 46 of 46; the six new lines hold
+  the 18 rows I had found (smallest p 0.119). First record kept:
+  `logs/plan/G37P_first.json`, `.log` (40 of 40).
+- G26P, accepted before its run. A: 76 vertices, each lag pooled over the 20 seeds, the
+  table from disjoint pairs of attempts with 7 degrees of freedom; two planted faults of
+  the streams must be refused (a line of power, added by the runner). B: every run from
+  the scripts' own job lists, checked against the stores that still exist (M4 and M5
+  whole; M6 and M7 dry runs only), every place that makes a sampler accounted for; two
+  lines, no seed twice inside a condition, and none across conditions except M5's plain
+  numbers. The runner expects the second to fail (M4's plateau calibration uses seeds 0
+  to 199 for each of 15 series, its timing runs seed 1, M5's error tools the same numbers
+  for both patch fixtures). It runs as written. For each shared seed the record says
+  whether any number of a record combines the two runs as if independent: that decides
+  the class (S1 if an error or a test assumes it, S3 if not).
+- G35P, accepted: G35's rules, 16 chains; the Python sampler two hours a temperature as
+  four chains (the error tool refuses one chain), Metropolis at beta 1 and rejection-free
+  at beta 3, started from equilibrium; 36 pair lines.
+- G32P: the exact number of tilings one level up needs the listing up to energy 6, by
+  the runner's estimate 4e8 states on 521 tiles. Recorded as "not run: the count is out
+  of reach", with the size where the listing stops; the plan's range of cells is not
+  met, and the final report says so. Reported only, not a line: a sample on 521 tiles
+  against the count taken up to energy 4, with the known shortfall of that count on 76
+  and 199 tiles (0.3%) beside it.
