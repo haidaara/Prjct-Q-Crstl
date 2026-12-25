@@ -213,3 +213,20 @@ run, 12 of 14, kept) on befst5 7512bde.
 - Outcome: **fails as written, 15 of 17** (first run 12 of 14); one failed line is the
   planted fault that shows the weakness of my line A, the other the expected sharing of
   seeds. Closed with the three notes; nothing to amend in a record of M4 to M7.
+
+### 25 December, 19:55 UTC: G36P passes 4 of 4; G32P not run, the count is out of reach
+
+Opened on befst5 b53b639: `G36P.json`, `logs/plan/G36P.log`, `G32P.json`.
+- **G36P passes, 4 of 4.** 76 tiles: 126 of 1,000 quenches stuck, none has a way down, no plateau
+  above 2,000,000 states; the search from three other states of each plateau finds the same plateau.
+  199 tiles: 42 of 200 stuck, none has a way down, largest plateau 185,072 states (M6 had left two
+  undecided above 20,000). Reported: on 76 tiles 80 runs on plateaus of 8 states at energy 4 and 44
+  on 32 states at energy 6, as M6's traps, **and 2 runs at energy 12 on a plateau of 2 states, a kind
+  that M6's 48 traps did not contain.** M6's criterion 1.4 (every trap has a way out that climbs by 2
+  at most) was judged on those 48 and is not known for this kind; class S3 until it is: the runner is
+  asked for the depth of the traps at energy 12, and of those above energy 6 on 199 tiles, reported.
+- **G32P: not run, the count is out of reach; 0 of 2, both unjudged, and the plan's range is not met
+  beyond 199 tiles.** 521 tiles: 800 lowest tilings and 706,038 at energy 4 are listed in full; the
+  level above would hold about 290,000,000 states and the listing was stopped at 2,000,001. 1,364
+  tiles: stopped at 200,001 states already at energy 4. A sample against the count up to energy 4 on
+  521 tiles is running, reported only, as accepted at 15:28.
