@@ -1,0 +1,41 @@
+sha256 of the list b5c8f4322af5fb96db56a7ebb04111b8f9e117e866218073e87b0b8b81b16398
+  files that import scripts/m9/common.py at 76d3c58: ['scripts/m9/exit_test.py', 'scripts/m9/production.py', 'tests/m9/test_by_hand.py', 'tests/m9/test_exit.py', 'tests/m9/test_runs.py']
+  x2: 1 failed, 9 passed in 23.92s (24 s)
+  x1: 1 failed, 11 passed in 34.05s (34 s)
+  x3: 1 failed, 10 passed in 30.93s (31 s)
+  x4: 1 failed, 10 passed in 25.82s (26 s)
+  x5: 1 failed, 1 passed in 6.11s (6 s)
+  x6: 1 failed, 13 passed in 42.73s (43 s)
+  x7: 1 failed, 17 passed in 57.30s (58 s)
+  x8: 1 failed, 14 passed in 60.36s (0:01:00) (61 s)
+  x9: 1 failed, 16 passed in 74.57s (0:01:14) (75 s)
+  x10: 1 failed, 14 passed in 62.92s (0:01:02) (63 s)
+  clean: 61 passed, 4 warnings in 252.23s (0:04:12) (253 s)
+  x12: 1 failed, 10 passed in 33.81s (34 s)
+  x11: 1 failed, 17 passed in 80.12s (0:01:20) (80 s)
+  x13: 1 failed, 13 passed in 49.34s (50 s)
+  x14: 1 failed, 13 passed in 41.71s (42 s)
+  x15: 1 failed, 12 passed in 37.91s (38 s)
+  x17: 1 failed, 12 passed in 35.21s (36 s)
+  x16: 1 failed, 12 passed in 53.27s (54 s)
+  x18: 1 failed, 12 passed in 45.91s (46 s)
+[pass] the copy without a fault passes tests/m9/test_runs.py, tests/m9/test_exit.py, tests/m9/test_by_hand.py: 61 passed, 4 warnings in 252.23s (0:04:12)
+[pass] x1 caught: doors_sum: what went out alone is not compared with the doors: 1 failed, 11 passed in 34.05s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves
+[pass] x2 caught: judge: of two pairs of counts only the first is compared: 1 failed, 9 passed in 23.92s; test_runs.py::test_every_check_can_fail
+[pass] x3 caught: floor: pieces between two walls of a pore are left out: 1 failed, 10 passed in 30.93s; test_runs.py::test_every_violation_is_counted
+[pass] x4 caught: pieces, turnstile: a piece that was not there at first is compared with itself: 1 failed, 10 passed in 25.82s; test_runs.py::test_every_violation_is_counted
+[pass] x5 caught: pieces, turnstile, floor: only pieces with a door are tested: 1 failed, 1 passed in 6.11s; test_runs.py::test_a_reading_does_not_touch_the_run
+[pass] x6 caught: still: no vertex counts as lying on the rim of a pore: 1 failed, 13 passed in 42.73s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched
+[pass] x7 caught: walls alone: the energy is compared with itself: 1 failed, 17 passed in 57.30s; test_runs.py::test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict
+[pass] x8 caught: a run: the end is compared with a layout read at the end: 1 failed, 14 passed in 60.36s (0:01:00); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[hold]
+[pass] x9 caught: a long anneal: the end is compared with a layout read at the end: 1 failed, 16 passed in 74.57s (0:01:14); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[anneal]
+[pass] x10 caught: a run: the checks are written as passed whatever the numbers say: 1 failed, 14 passed in 62.92s (0:01:02); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[hold]
+[pass] x11 caught: walls alone: the check is written as passed whatever the numbers say: 1 failed, 17 passed in 80.12s (0:01:20); test_runs.py::test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict
+[pass] x12 caught: doors_free: a passage at an end that is no door is dropped before it is counted: 1 failed, 10 passed in 33.81s; test_runs.py::test_every_violation_is_counted
+[pass] x13 caught: pieces, at the place of v1: a piece whose doors have changed is not counted: 1 failed, 13 passed in 49.34s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched
+[pass] x14 caught: pieces, at the place of v1: a piece with another number of tiles is not counted: 1 failed, 13 passed in 41.71s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched
+[pass] x15 caught: pieces: a piece that is gone is not counted: 1 failed, 12 passed in 37.91s; test_runs.py::test_a_piece_that_is_gone_is_missed
+[pass] x16 caught: closed: how many changed or went is always written as none: 1 failed, 12 passed in 53.27s; test_runs.py::test_a_piece_that_is_gone_is_missed
+[pass] x17 caught: judge: the number of closed ribbons at the end is not compared with that at the start: 1 failed, 12 passed in 35.21s; test_runs.py::test_a_piece_that_is_gone_is_missed
+[pass] x18 caught: closed: a closed ribbon whose net side has changed counts as the same: 1 failed, 12 passed in 45.91s; test_runs.py::test_a_piece_that_is_gone_is_missed
+G59x_76d3c58 PASSED: 19 of 19 lines, 0 findings, 361.9 s

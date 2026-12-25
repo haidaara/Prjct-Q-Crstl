@@ -1,0 +1,108 @@
+{
+ "gate": "G59x_76d3c58",
+ "title": "Planted faults, group x: violations that are no longer counted, tests of the M9 head 76d3c58",
+ "commit": "fc473a3a40c21fc1ef28eb274196104d129e0da8",
+ "passed": true,
+ "lines_passed": 19,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9/test_runs.py, tests/m9/test_exit.py, tests/m9/test_by_hand.py",
+   "passed": true,
+   "detail": "61 passed, 4 warnings in 252.23s (0:04:12)"
+  },
+  {
+   "name": "x1 caught: doors_sum: what went out alone is not compared with the doors",
+   "passed": true,
+   "detail": "1 failed, 11 passed in 34.05s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "x2 caught: judge: of two pairs of counts only the first is compared",
+   "passed": true,
+   "detail": "1 failed, 9 passed in 23.92s; test_runs.py::test_every_check_can_fail"
+  },
+  {
+   "name": "x3 caught: floor: pieces between two walls of a pore are left out",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 30.93s; test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x4 caught: pieces, turnstile: a piece that was not there at first is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 25.82s; test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x5 caught: pieces, turnstile, floor: only pieces with a door are tested",
+   "passed": true,
+   "detail": "1 failed, 1 passed in 6.11s; test_runs.py::test_a_reading_does_not_touch_the_run"
+  },
+  {
+   "name": "x6 caught: still: no vertex counts as lying on the rim of a pore",
+   "passed": true,
+   "detail": "1 failed, 13 passed in 42.73s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched"
+  },
+  {
+   "name": "x7 caught: walls alone: the energy is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 17 passed in 57.30s; test_runs.py::test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict"
+  },
+  {
+   "name": "x8 caught: a run: the end is compared with a layout read at the end",
+   "passed": true,
+   "detail": "1 failed, 14 passed in 60.36s (0:01:00); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[hold]"
+  },
+  {
+   "name": "x9 caught: a long anneal: the end is compared with a layout read at the end",
+   "passed": true,
+   "detail": "1 failed, 16 passed in 74.57s (0:01:14); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[anneal]"
+  },
+  {
+   "name": "x10 caught: a run: the checks are written as passed whatever the numbers say",
+   "passed": true,
+   "detail": "1 failed, 14 passed in 62.92s (0:01:02); test_runs.py::test_harm_done_during_a_run_is_in_its_stored_verdict[hold]"
+  },
+  {
+   "name": "x11 caught: walls alone: the check is written as passed whatever the numbers say",
+   "passed": true,
+   "detail": "1 failed, 17 passed in 80.12s (0:01:20); test_runs.py::test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict"
+  },
+  {
+   "name": "x12 caught: doors_free: a passage at an end that is no door is dropped before it is counted",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 33.81s; test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x13 caught: pieces, at the place of v1: a piece whose doors have changed is not counted",
+   "passed": true,
+   "detail": "1 failed, 13 passed in 49.34s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched"
+  },
+  {
+   "name": "x14 caught: pieces, at the place of v1: a piece with another number of tiles is not counted",
+   "passed": true,
+   "detail": "1 failed, 13 passed in 41.71s; test_runs.py::test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched"
+  },
+  {
+   "name": "x15 caught: pieces: a piece that is gone is not counted",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 37.91s; test_runs.py::test_a_piece_that_is_gone_is_missed"
+  },
+  {
+   "name": "x16 caught: closed: how many changed or went is always written as none",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 53.27s; test_runs.py::test_a_piece_that_is_gone_is_missed"
+  },
+  {
+   "name": "x17 caught: judge: the number of closed ribbons at the end is not compared with that at the start",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 35.21s; test_runs.py::test_a_piece_that_is_gone_is_missed"
+  },
+  {
+   "name": "x18 caught: closed: a closed ribbon whose net side has changed counts as the same",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 45.91s; test_runs.py::test_a_piece_that_is_gone_is_missed"
+  }
+ ],
+ "findings": [],
+ "seconds": 361.9
+}
