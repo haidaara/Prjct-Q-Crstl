@@ -330,7 +330,8 @@ plane. It is Theorem 4' in the note of pull request 21, with its proof checked t
 
 * The slower the front, the fewer mismatches at equal distance behind it. Compared with uniform cooling of the same local history
   it leaves **more** just behind it, 2.15(0.24) times as many at v = 0.003 (cold side 6), 1.39(0.09) at 0.01, 1.15(0.03) at 0.1 and
-  1.02(0.01) at 1. With the control read at the same distance from the seed line (Independent review) the factor at v = 0.003 is 2.55(0.28).
+  1.02(0.01) at 1. The factor at v = 0.003 depends on where and when
+  it is read, about 2.1 to 2.7; the excess and its order with the speed do not.
 * The finished cell of a front is in no comparison better than that of uniform cooling by three standard errors. The runs exclude an advantage
   above 24% (three standard errors; 13% for v = 0.3 and faster), not a smaller one. This is at equal total time; a place behind the front has then been
   cold for about half as long as in the control. With the cold side at beta 4 slow fronts end worse.

@@ -238,6 +238,11 @@ excess is larger:
 | 0.1 | 1.15(0.03) | 1.17(0.04) | 1.15(0.03) | 1.16(0.03) |
 | 1 | 1.02(0.01) | 1.01(0.01) | 1.02(0.01) | 1.01(0.01) |
 
+So the size of the excess at the slowest speed depends on where and when it is read. With the front read from Y = 30 to 68 it is 2.15 against the whole free part and 2.55
+at the same place; early on the way, Y = 30 to 37, it is 2.71 and 2.16 on the same runs, and 2.51 and 2.10 on the new runs of Section 5 (cold side 6,
+`independent-review/followup_check.log`). **To be quoted as a factor of about 2.1 to 2.7 at v = 0.003**, not as one number. That there is an
+excess, and that it falls with the speed, is the same in every reading.
+
 By the plan's own rule the front has an effect of its own only where it differs from the matched cooling. It has one for v up to 0.1 with both cold
 sides and at 0.3 with cold side 6 (z +3.6; with cold side 4 z +2.2), and it is an excess.
 
@@ -302,8 +307,10 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 1. The control is the mean over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. The Independent review has measured what
    that does (Section 3.2): it hides a part of the excess. Gate G52 B measures the same by another hand.
 2. Whether Pe alone fixes the size of the excess, and not only its order (Section 5).
-3. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
-4. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
+3. The gates by another hand (G48 to G57) have their pass lines and verdicts in `gates/protocols/m8.md`, not here. Test suite and G47 on the final
+   version: `tests_final.log` and `g47.log` in `docs/m8/logs`.
+4. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
+5. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
    errors) and fails for v = 0.3 and slower, where the runs keep far more drift. Why is open (research note, Section 5).
 
 ## 4. Amendments and changes since the protocol
@@ -333,7 +340,7 @@ was changed:
 6. *Wording after the References review* (`brain-map/27-m8-record-crosscheck.md` in the project folder; no criterion, no verdict): that single
    mismatches are "the frozen drift and nothing else" was more than the statement and the numbers carry; the drift forces the smaller part of them.
    The share of single mismatches in the excess is given with its paired error in place of "about as large as". Four wordings of sources corrected.
-7. *After the Independent review* (passes; `independent-review/m8/review.md` in the project folder, two of its logs in `docs/m8/logs/independent-review/`; no
+7. *After the Independent review* (passes; `independent-review/m8/review.md` in the project folder, three of its logs in `docs/m8/logs/independent-review/`; no
    criterion, no verdict): the place-matched ratio is reported beside the committed one (Section 3.2). Section 2 calls 4.2 "the direct test of the
    expectation that a slow front suppresses defects". That is wrong and is left there because the protocol is not edited: 4.2 compares two finished
    cells after equal total time; the direct test is 2.3 (Section 3.4). "Fed from the hot side" is now "consistent with".

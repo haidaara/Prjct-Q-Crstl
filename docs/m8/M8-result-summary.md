@@ -31,8 +31,8 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 
 * **A slow front leaves more mismatches just behind it than uniform cooling with the same local history.** The effect goes away with
   speed. It holds for both cold sides and for the heat-bath rule (z +4.7). At v = 0.01 and below there is no steady state on this cell, so
-  the numbers there belong to its height. With the control read at the same place as the front the excess is larger, 2.55(0.28) at v = 0.003
-  (Independent review, record 3.2).
+  the numbers there belong to its height. Its size at v = 0.003 depends on where and when it is read: a factor of about 2.1 to 2.7
+  (record 3.2, with the readings of the Independent review).
 * **Why, as far as the data say:** mismatches move at no cost at every temperature, and the hot side keeps making them. At v = 0.003 half of
   the mismatches behind the front (0.50, against 0.27 after uniform cooling) have no partner on their piece of ribbon behind the
   line. These single mismatches are most of the excess: a part of 0.81(0.13) with cold side 6 and 0.65(0.08) with 4. That is consistent with an excess
@@ -58,7 +58,7 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 * Runs are deterministic from text seeds; the store resumes after a kill (G47 line G).
 * Known weak points: hot starts are shared by all conditions (differences are paired; two different conditions are not
   independent of each other); the control is read over the whole free part and the front at places 20 to 68 edge lengths from the
-  strip for the nearest zone (this hides a part of the excess, record 3.2); wide cells have 20 runs; the cell is too short for the ramp of 30 edge
+  strip for the nearest zone (this changes the size of the excess, not its sign, record 3.2); wide cells have 20 runs; the cell is too short for the ramp of 30 edge
   lengths and for a steady state at v = 0.01 and below.
 
 ## 3. Conclusions drawn from theory
