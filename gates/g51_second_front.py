@@ -20,7 +20,7 @@ Fine (reported, not judged; m8.md, outcome of A): v = 0.3, the same 40 hot start
    and a staircase twice as fine (zones of half an edge length, pieces of 1 / (16 v) sweeps). r = 1 to 5 is what the protocol asks for; r = 1 to 20 stands
    beside it, because five leave three errors near 3% and a run takes seconds (runner's choice, before the runs). Errors from the 40 means per start.
 
-Run:  python gates/g51_second_front.py a [WORKERS] | b [WORKERS] | fine [WORKERS] | close
+Run:  python gates/g51_second_front.py a [WORKERS] | b [WORKERS] | fine [WORKERS [front,stair,fine]] | close
       (python gates/g51_second_front.py child <generator> <hot folder> <file> WORKERS: inside a copy)
 """
 import json
@@ -147,13 +147,15 @@ def part_a(workers):
             print(how, v, len(rows), "runs, seconds", round(sum(r["seconds"] for r in rows)), flush=True)
 
 
-def fine(workers, v=0.3, seeds=20):
+def fine(workers, only=None, v=0.3, seeds=20):
     """Ratios with errors from the 40 means per start, for r = 1..5 and r = 1..20, and the profile behind the cold edge bin by bin."""
     g, out, rows = T.geometry(T.production()), {}, {}
-    for how in ("front", "stair", "fine"):
+    for how in only or ("front", "stair", "fine"):
         jobs = [{"seed": f"gates/m8/G51/{how}/{v:g}/{k}/{r}", "hot": k, "how": how, "v": v} for r in range(1, seeds + 1) for k in range(T.RUNS)]
         rows[how] = T.run_all(one_a, jobs, OUT / f"more_{how}_{v:g}.jsonl", workers, progress=False)
         print(f"{how}: {len(rows[how])} runs, {sum(x['seconds'] for x in rows[how]):.0f} s", flush=True)
+    if only:                                                 # a part made on another machine; it is counted where all three are
+        return
     for many in (5, seeds):
         for zone, z in (("near", T.NEAR), ("mid", T.MID)):
             mean = {how: np.array([T.front_zone(x, g, z) for x in rows[how][:many * T.RUNS]]).reshape(many, T.RUNS).mean(axis=0) for how in rows}
@@ -306,4 +308,4 @@ if __name__ == "__main__":
     elif part == "close":
         close()
     else:
-        {"a": part_a, "b": part_b, "fine": fine}[part](int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+        {"a": part_a, "b": part_b, "fine": fine}[part](int(sys.argv[2]) if len(sys.argv) > 2 else 4, *([sys.argv[3].split(",")] if len(sys.argv) > 3 else []))
