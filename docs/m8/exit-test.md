@@ -316,6 +316,14 @@ At v = 0.01 there is no steady state, as said in Section 1: the density still fa
 the narrowest cell holds more (mid zone 13.15(0.75) at breadth 34 against 7.88(0.47) at 55 and 5.05(0.37) at 145). The numbers at v = 0.01
 therefore belong to this cell, not to an endless front.
 
+*The two lengths that part 6 leaves alone* were changed by gate G56 (another hand; six lines, all pass within 10% beyond three errors; its record is copied to
+`docs/m8/logs/gates/G56.json`), v = 0.1, ramp 10, cold side 6, 40 runs of each kind. Given is the value there over the one of our cell. Pinned strip twice as wide: near
+1.033(0.035), mid 1.052(0.063), front / uniform near 1.018(0.042). Taller cell, 15,127 tiles, height 222.5 in place of 137.5: near 1.063(0.030), mid **1.162(0.061)**, front /
+uniform near 0.998(0.036). The mid line passes only through its three errors. I read the same runs with my own functions (`taller_cell.py`, log `taller_cell.log`): behind the
+front 18.69(0.63) mismatches per 1,000 tiles in the mid zone against 16.09(0.65) (z +2.9), and more at each of four parts of the way (z +1.9 to +2.6); after uniform cooling
+16.79(0.62) against 15.00(0.50) (z +2.2). Front / uniform is the same in both cells, near 1.145(0.026) against 1.148(0.032), mid 1.114(0.031) against 1.073(0.037).
+So at v = 0.1 the densities themselves may depend on the height, by 6 to 16% at about two to three errors. From cell to cell only the ratios carry over, within 11%.
+
 ### 3.7 The other rule, and the slowest front (part 7)
 
 **7.1 passes** (z +4.7): with the heat-bath rule at v = 0.01, 11.77(0.36) just behind the front against 9.19(0.54). The dry run with four runs had not seen it. At v = 0.001 (20
@@ -334,7 +342,8 @@ which 21.2(1.5) are unpaired. The bound leaves room for one more on every piece.
 2. Whether Pe alone fixes the size of the excess, and not only its order (Section 5).
 3. The gates by another hand (G48 to G57) have their pass lines and verdicts in `gates/protocols/m8.md`, not here. Test suite and G47 on the final
    version: `tests_final.log` and `g47.log` in `docs/m8/logs`.
-4. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state.
+4. All numbers at v = 0.01 and below depend on the height of the cell. A taller cell is needed for a front in its steady state. At v = 0.1 the densities may depend
+   on the height too, by 6 to 16% (Section 3.6); the ratios front / uniform do not, within 11%.
 5. A linear wave theory without a fitted number (`wave_theory.py`, log `wave_theory.log`) gives the drift behind fast fronts (v = 1 and more, within 2.0 standard
    errors) and fails for v = 0.3 and slower, where the runs keep far more drift. Why is open (research note, Section 5).
 
@@ -372,6 +381,8 @@ was changed:
 8. *The affected criteria with the control at the same place* (asked for by the gates thread for G52 B): both forms stand in Section 3.2. One verdict differs between them:
    3.1 fails as committed and would pass at the same place. The committed form decides: 3.1 stays failed. The same reading showed that the excess in the far zone,
    which the log prints and no criterion uses, comes from the control's place for v = 0.01 and faster. At v = 0.003 with cold side 4 it is real.
+9. *After gate G56* (passes, 6 of 6): the numbers of the taller cell and the wider strip in Section 3.6, and the limit in Section 3.9, item 4, that at v = 0.1 only ratios
+   carry over from cell to cell. The record had named a dependence on the height for v = 0.01 and below only. No criterion, no verdict.
 
 **Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
 easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are

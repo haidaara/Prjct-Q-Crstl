@@ -1,0 +1,17 @@
+M8: v = 0.1, ramp 10, cold side 6 in the taller cell of gate G56 (scripts/m8/taller_cell.py); 40 runs of each kind. It decides nothing.
+  w55: 9349 tiles, height 137.5; taller: 15127 tiles, height 222.5, same breadth 55.2
+  mismatches per 1,000 tiles; z = difference of the two cells in its standard error
+  near, front, Y = 38 to 68          w55 27.47(0.63)   taller 29.21(0.50)   z +2.2
+  near, uniform cooling              w55 23.93(0.56)   taller 25.50(0.60)   z +1.9
+  near, front / uniform              w55 1.148(0.032)   taller 1.145(0.026)
+  near, front, Y = 38 to 45          w55 27.67(1.09)   taller 29.18(0.69)   z +1.2
+  near, front, Y = 46 to 53          w55 28.23(0.78)   taller 28.88(0.72)   z +0.6
+  near, front, Y = 54 to 60          w55 28.54(0.72)   taller 29.91(0.92)   z +1.2
+  near, front, Y = 61 to 68          w55 25.56(0.88)   taller 28.93(0.73)   z +3.0
+  mid, front, Y = 38 to 68           w55 16.09(0.65)   taller 18.69(0.63)   z +2.9
+  mid, uniform cooling               w55 15.00(0.50)   taller 16.79(0.62)   z +2.2
+  mid, front / uniform               w55 1.073(0.037)   taller 1.114(0.031)
+  mid, front, Y = 38 to 45           w55 17.31(0.73)   taller 20.42(0.93)   z +2.6
+  mid, front, Y = 46 to 53           w55 15.96(0.80)   taller 18.71(0.78)   z +2.5
+  mid, front, Y = 54 to 60           w55 15.75(0.81)   taller 17.70(0.66)   z +1.9
+  mid, front, Y = 61 to 68           w55 15.30(0.71)   taller 17.83(0.71)   z +2.5
