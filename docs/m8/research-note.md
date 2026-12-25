@@ -143,21 +143,20 @@ and the drift they hold are frozen in. The cold temperature then matters as much
 ## 5. What the pilot runs showed
 
 Pilot runs have seeds `m8/pilot/...`; they are not results. Cell of 9,349 tiles, H = 137.5,
-W = 55.2 edge lengths. Densities in this section are mismatches per 1,000 square edge lengths (the exit test counts
-per 1,000 tiles: divide by 1.231, the number of tiles per unit area); errors in
-brackets.
+W = 55.2 edge lengths. Densities are mismatches per 1,000 tiles, errors in brackets (the first version of this
+section counted by area; converted with 1.231 tiles per unit area).
 
 *Instant front (w = 0), no seed, 8 runs per speed.* At equal time since it passed, the density
-is that of the uniform quench at every speed tried (0.003 to 0.1). No suppression.
+agrees with that of the uniform quench within the errors of 8 runs at every speed tried (0.003 to 0.1).
 
 *Ramped fronts against the matched control, no seed, beta_c = 6, 12 runs each.* First column:
 within a quarter of theta behind the cold end.
 
 | theta | front w = 3 | front w = 10 | front w = 30 | uniform |
 |---|---|---|---|---|
-| 30 | 106 | 77 | 74 | 74 |
-| 120 | 74 | 37 | 32 | 30 |
-| 480 | 64 | 22 | 11.5 | 10 |
+| 30 | 86 | 63 | 60 | 60 |
+| 120 | 60 | 30 | 26 | 24 |
+| 480 | 52 | 18 | 9.3 | 8 |
 
 The narrow front leaves more, and the front approaches the control as it widens. The values of
 Pe are, from the top, 0.02, 0.23, 2.1; 0.005, 0.06, 0.5; 0.001, 0.014, 0.13. The order of the excess
@@ -166,7 +165,7 @@ follows Pe.
 *The hot start matters for the control.* These runs began after 1,500 hot sweeps. The References
 thread repeated the table with 20 hot sweeps: the same fronts, but only half the mismatches in
 the uniform control (note 24). The reason is the memory of the ideal tiling. At theta = 120 the control gives
-14.2(0.8), 23.7(1.0), 33.9(0.9), 33.5(1.4) after 20, 200, 2,000 and 20,000 hot sweeps, while the
+11.5(0.6), 19.3(0.8), 27.5(0.7), 27.2(1.1) after 20, 200, 2,000 and 20,000 hot sweeps, while the
 fronts of w = 3 and 10 stay where they are. After 20 sweeps the long waves of the hot tiling have
 not grown yet, so uniform cooling only has to repair short distances; a front that takes 13,000 sweeps to
 cross the cell gives them the time. For the production runs the hot start is five times the
@@ -183,12 +182,12 @@ end, and the mean square drift of a row 40 edge lengths from the seed:
 
 | v | density at 10-20 | at 40-55 | drift, beta_c = 6 | density at 10-20 | at 40-55 | drift, beta_c = 4 |
 |---|---|---|---|---|---|---|
-| 1 | 87 | 52 | 0.83 | 90 | 51 | 0.78 |
-| 0.3 | 42 | 25 | 0.73 | 46 | 26 | 0.72 |
-| 0.1 | 22 | 16 | 0.57 | 22 | 17 | 0.60 |
-| 0.03 | 13.5(1.6) | 13(2) | 0.39 | 12.3(1.0) | 11(1) | 0.21 |
-| 0.01 | 12.1(2.2) | 10.5(1.5) | 0.39 | 10.3(0.5) | 10.5(1.2) | 0.21 |
-| 0.003 | 6.1(0.7) | 9.2(1.7) | 0.16 | 7.7(0.5) | 5.0(0.5) | 0.02 |
+| 1 | 71 | 42 | 0.83 | 73 | 41 | 0.78 |
+| 0.3 | 34 | 20 | 0.73 | 37 | 21 | 0.72 |
+| 0.1 | 18 | 13 | 0.57 | 18 | 14 | 0.60 |
+| 0.03 | 11.0(1.3) | 10.6(1.6) | 0.39 | 10.0(0.8) | 8.9(0.8) | 0.21 |
+| 0.01 | 9.8(1.8) | 8.5(1.2) | 0.39 | 8.4(0.4) | 8.5(1.0) | 0.21 |
+| 0.003 | 5.0(0.6) | 7.5(1.4) | 0.16 | 6.3(0.4) | 4.1(0.4) | 0.02 |
 
 (The left three columns are for beta_c = 6.) The density falls as the front slows. Far behind a slow and very cold front it stops falling:
 what is left does not heal. With the warmer cold side the slowest front follows the seed.
@@ -325,6 +324,5 @@ shapes along a row) holds here too.
 | Achim, Schmiedeberg and Löwen, arXiv:1405.5434 | extract |
 | Gómez-Ruiz and del Campo, arXiv:1805.00525 (quantum chain, front against speed of sound) | extract |
 | Han et al., Nature Communications 12, 5790 (2021) | extract |
-| Zurek and Dorner 2008 | **not read** (page could not be opened) |
 
 Before the paper, the extracts in this table must be read on the page.

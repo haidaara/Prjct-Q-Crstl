@@ -1,0 +1,66 @@
+"""M8: looks taken AFTER the exit test was read, to understand criterion 3.1, which failed. They decide
+nothing and change no verdict (exit test, Section 3.9). Log: docs/m8/logs/after_the_fact.log
+
+1. The ramp of a front of width w reaches the ramp of its mirror image once Y + w > H / 2: from then on there is no
+   fully hot tiling left. For w = 30 that is so from Y = 38.75 on, for w = 10 from 58.75, for w = 3 from 65.75,
+   while all fronts are read from Y = 30 to 68. The ratio front / uniform is read again in windows of Y.
+2. How much of the excess just behind the front is made of mismatches without a partner on their piece of ribbon.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.m8 import common as C  # noqa: E402
+from scripts.m8 import exit_test as X  # noqa: E402
+from scripts.m8 import parts as P  # noqa: E402
+
+WINDOWS = {"as in the test, Y from 30": (30, 69), "hot part still there for every width, Y 30 to 38": (30, 38), "Y 38 to 53": (38, 53), "Y 53 to 68": (53, 69)}
+
+
+def main():
+    lines, out = [], {}
+
+    def say(text=""):
+        print(text, flush=True)
+        lines.append(text)
+    X.load()
+    say(__doc__.split("\n\n")[0])
+    conditions = [(v, 10.0) for v in P.SPEEDS] + [(v, w) for w in (3.0, 30.0) for v in P.RAMP_SPEEDS]
+    say("\n1. front / uniform just behind the front (0 to 10), cold side 6, by window of Y")
+    say("   v       w    Pe      " + "   ".join(WINDOWS))
+    table = {}
+    for v, w in sorted(conditions, key=lambda c: c[0] * c[1]):
+        u = X.zone_values(X.get("uniform", v, w=w), X.NEAR)
+        row = []
+        for window in WINDOWS.values():
+            f = [X.density(r, "w55", X.NEAR, window) for r in X.get("front", v, w=w)]
+            row.append(X.ratio(f, u))
+        table[(v, w)] = row
+        say(f"   {v:<7g} {w:<4g} {v * w / (2 * X.WALK_D * 6):.4f}  " + "   ".join(f"{r:.2f}({e:.2f})" for r, e in row))
+    pe = [v * w for v, w in table]
+    for k, name in enumerate(WINDOWS):
+        rho = stats.spearmanr(pe, [table[c][k][0] for c in table]).statistic
+        narrow = [c for c in table if c[1] != 30]
+        rho_narrow = stats.spearmanr([v * w for v, w in narrow], [table[c][k][0] for c in narrow]).statistic
+        out[name] = {"rho": rho, "rho_without_w30": rho_narrow, "ratios": {f"{v:g}/{w:g}": table[(v, w)][k] for v, w in table}}
+        say(f"   rank correlation with Pe, {name}: {rho:+.2f} over all 12, {rho_narrow:+.2f} without w = 30")
+    say("\n2. between the strip and 36 edge lengths from it when the front has just passed that line: front minus uniform,")
+    say("   all mismatches and those without a partner on their piece of ribbon (paired over hot starts)")
+    for cold in P.COLD:
+        for v in (0.003, 0.01, 0.03, 0.1):
+            f, u = (X.get(kind, v, cold=cold) for kind in ("front", "uniform"))
+            all_, single = (np.array([sum(a["charges"][k]) - sum(b["charges"][k]) for a, b in zip(f, u)], dtype=float) for k in ("count", "unpaired"))
+            share = [np.mean([sum(r["charges"]["unpaired"]) for r in runs]) / np.mean([sum(r["charges"]["count"]) for r in runs]) for runs in (f, u)]
+            out[f"excess/{cold:g}/{v:g}"] = {"all": X.mean_err(all_), "unpaired": X.mean_err(single), "share": share}
+            say(f"   cold {cold:g} v {v:<6g} excess {X.pm(all_, 1)}, of it unpaired {X.pm(single, 1)}; unpaired share of all: front {share[0]:.2f}, uniform {share[1]:.2f}")
+    (C.LOGS / "after_the_fact.log").write_text("\n".join(lines) + "\n")
+    (C.LOGS / "after_the_fact.json").write_text(json.dumps(out, indent=0))
+
+
+if __name__ == "__main__":
+    main()

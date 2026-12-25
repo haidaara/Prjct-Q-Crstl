@@ -190,3 +190,22 @@ A failed criterion is reported as failed, with its explanation in Section 3.
 *Added while production ran, before any of it was analysed (asked for by the gates thread, 25 December,
 12:46 UTC): beside each of the 32 comparisons of 4.2 the log prints the largest advantage of the front that the data do
 not exclude (one-sided 95%). It is a reported number. No criterion changed.*
+
+## 5. Follow-up on criterion 3.1, fixed before its runs
+
+Written 25 December 2026, before the first run of `scripts/m8/followup_pe.py`. Criterion 3.1 failed, and it stays failed: the
+follow-up does not replace it.
+
+*What was seen after the fact* (`scripts/m8/after_the_fact.py`, log `after_the_fact.log`). The two conditions with the wide ramp, w = 30,
+break the order. A ramp of width w reaches its mirror image once Y + w passes half the height of the cell, 68.75. For w = 30 that is at
+Y = 38.75, so most of the readings (Y from 30 to 68) were taken when no hot tiling was left to feed the cold side. That is a mistake in
+the design of this part: the cell is too short for w = 30. Read only from Y = 30 to 37, the same runs give a rank correlation of -0.98
+over all 12 conditions. But this window was chosen after seeing the data, so it proves nothing by itself.
+
+*The test.* The 12 conditions again with 40 new hot starts and new random numbers, read from Y = 30 to 37 only. Lines, limits and runs are
+in the head of the program:
+
+* **F1** the line of 3.1, unchanged: rank correlation of the ratio front / uniform (near) with Pe at most -0.8.
+* **F2** conditions of equal Pe and different width agree within three standard errors (five comparisons).
+
+The program was checked before its runs: four production runs, begun again with it, give the same readings digit for digit.
