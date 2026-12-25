@@ -1,0 +1,48 @@
+  files that import scripts/m9/common.py at a033aec: ['scripts/m9/exit_test.py', 'scripts/m9/production.py', 'tests/m9/test_runs.py']
+  clean: 10 passed in 153.13s (0:02:33) (156 s)
+  v1: 71 passed in 614.28s (0:10:14) (616 s)
+  v2: 71 passed in 532.17s (0:08:52) (534 s)
+  v3: 71 passed in 291.26s (0:04:51) (292 s)
+  v4: 71 passed in 308.73s (0:05:08) (310 s)
+  v5: 71 passed in 306.85s (0:05:06) (308 s)
+  v6: 71 passed in 295.42s (0:04:55) (297 s)
+  v8: 1 failed, 9 passed in 66.39s (0:01:06) (67 s)
+  v7: 71 passed in 581.93s (0:09:41) (590 s)
+  v9: 71 passed in 1057.70s (0:17:37) (1062 s)
+  v10: 71 passed in 739.82s (0:12:19) (742 s)
+  v11: 71 passed in 351.76s (0:05:51) (353 s)
+  v12: 71 passed in 217.35s (0:03:37) (218 s)
+  v13: 71 passed in 226.83s (0:03:46) (228 s)
+  v14: 71 passed in 341.97s (0:05:41) (344 s)
+  v15: 71 passed in 299.36s (0:04:59) (300 s)
+[pass] the copy without a fault passes tests/m9/test_runs.py: 10 passed in 153.13s (0:02:33)
+[FAIL] v1 caught: pieces: a piece whose shape has changed is compared with itself: 71 passed in 614.28s (0:10:14); ; all of tests/m9 was run
+  finding S2: v1 (pieces: a piece whose shape has changed is compared with itself) survives tests/m9 of a033aec
+[FAIL] v2 caught: pieces: a piece that was not there at first is not counted: 71 passed in 532.17s (0:08:52); ; all of tests/m9 was run
+  finding S2: v2 (pieces: a piece that was not there at first is not counted) survives tests/m9 of a033aec
+[FAIL] v3 caught: turnstile: a net number that has moved is not counted: 71 passed in 291.26s (0:04:51); ; all of tests/m9 was run
+  finding S2: v3 (turnstile: a net number that has moved is not counted) survives tests/m9 of a033aec
+[FAIL] v4 caught: turnstile: every piece is given two doors: 71 passed in 308.73s (0:05:08); ; all of tests/m9 was run
+  finding S2: v4 (turnstile: every piece is given two doors) survives tests/m9 of a033aec
+[FAIL] v5 caught: floor: no net number lies below the floor: 71 passed in 306.85s (0:05:06); ; all of tests/m9 was run
+  finding S2: v5 (floor: no net number lies below the floor) survives tests/m9 of a033aec
+[FAIL] v6 caught: still: the vertices of the wall are compared with themselves: 71 passed in 295.42s (0:04:55); ; all of tests/m9 was run
+  finding S2: v6 (still: the vertices of the wall are compared with themselves) survives tests/m9 of a033aec
+[FAIL] v7 caught: still: another number of wall vertices passes: 71 passed in 581.93s (0:09:41); ; all of tests/m9 was run
+  finding S2: v7 (still: another number of wall vertices passes) survives tests/m9 of a033aec
+[pass] v8 caught: still: a vertex must be both on the rim and pinned to be watched: 1 failed, 9 passed in 66.39s (0:01:06); test_runs.py::test_every_check_can_fail
+[FAIL] v9 caught: doors_free: a passage at an end that is no door is not counted: 71 passed in 1057.70s (0:17:37); ; all of tests/m9 was run
+  finding S2: v9 (doors_free: a passage at an end that is no door is not counted) survives tests/m9 of a033aec
+[FAIL] v10 caught: doors_free: every end of a piece counts as a door: 71 passed in 739.82s (0:12:19); ; all of tests/m9 was run
+  finding S2: v10 (doors_free: every end of a piece counts as a door) survives tests/m9 of a033aec
+[FAIL] v11 caught: judge: a negative count passes: 71 passed in 351.76s (0:05:51); ; all of tests/m9 was run
+  finding S2: v11 (judge: a negative count passes) survives tests/m9 of a033aec
+[FAIL] v12 caught: recount: the energy is compared with itself: 71 passed in 217.35s (0:03:37); ; all of tests/m9 was run
+  finding S2: v12 (recount: the energy is compared with itself) survives tests/m9 of a033aec
+[FAIL] v13 caught: tiles: the number is compared with itself: 71 passed in 226.83s (0:03:46); ; all of tests/m9 was run
+  finding S2: v13 (tiles: the number is compared with itself) survives tests/m9 of a033aec
+[FAIL] v14 caught: doors_sum: what came in is not compared with the doors: 71 passed in 341.97s (0:05:41); ; all of tests/m9 was run
+  finding S2: v14 (doors_sum: what came in is not compared with the doors) survives tests/m9 of a033aec
+[FAIL] v15 caught: count: the pieces are not counted: 71 passed in 299.36s (0:04:59); ; all of tests/m9 was run
+  finding S2: v15 (count: the pieces are not counted) survives tests/m9 of a033aec
+G59v_first FAILED: 2 of 16 lines, 14 findings, 3989.3 s
