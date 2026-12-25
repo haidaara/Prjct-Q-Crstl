@@ -194,3 +194,20 @@ revision (G24b, 214 of 214 lines) and recomputed every mean of this record with 
    no plateau and holds 8 of its slow times; its two halves differ by 0.0027, which fits the
    larger error better. Neither error is certified, as Section 4 says of these runs, and no
    line leans on it.
+
+## 7. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by going through the history of `scripts/m4` and `tests/m4`. The first
+form is that of commit deab916, before the first full run. **Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why, and what had been seen |
+|---|---|---|---|---|
+| Part 4: the slowest mode is odd | at beta 2 and 3, mode values matching to 1e-6 | same temperatures, even part below 1e-8 of the norm | no | ccd104c. Section 3 describes the first form as asked at four temperatures; the committed first script asked for oddness at 2 and 3 only |
+| Part 4: even quantities hold none of the mode | at beta 0.5, 1, 2 and 3, to 1e-6 | at beta 2 and 3, to 1e-4 | **yes** | Trial runs at reduced size. False at beta 0.5 on 29 tiles; the mode is good to about 1e-6. The commit message said "thresholds unchanged", corrected in Section 3 |
+| Part 5: blocking finds its plateau | in each of 20 runs | in all but at most 2 of 20, and a miss is printed | **yes, after a failure** | One of 20 had failed. Amendment 1. First form: 90 of 92 lines |
+| Part 5: the two error bars agree | on all 20 runs | on the runs with a plateau | **yes, after a failure** | Same run |
+| Part 5 on other seeds | not there | the present rules on seeds they were not made on | no, added | 48 of 49; the failed line stays failed. The first plateau rule would have passed there (20 of 20) |
+| Part 11 | not there | the law at set attempt numbers | no, added | Plan review |
+| Unit test of the kernel, 11-tile cell | more than 60 degrees of freedom | the same, and chi-square per degree between 0.6 and 1.5 | no, stricter | deab916: small cells are pooled inside each group |
+| Unit test of the kernel, patch of 27 tiles | more than 300 degrees of freedom | more than 150, and chi-square per degree between 0.7 and 1.3 | **yes in the first limit**, stricter in the second | The pooling leaves fewer degrees. Until now only visible in the commit |
+| Error tool under all lines | version of 11 December | revised 22 and 23 December (E1 to E11) | no: its flags became stricter, and no verdict of M4 changed | Gate G24, `gates/protocols/error-tool-revision.md` |

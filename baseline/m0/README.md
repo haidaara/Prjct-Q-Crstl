@@ -219,3 +219,13 @@ hashes with labels (section 5); unseeded verification stream recorded (A9); audi
 committed validator, C10 added; 39 rows, the first version had 37); vertex-based percentage added (section 4);
 Zenodo reading and hash recorded (section 6); rerun trap sharpened (section 6). No project code changed, no
 experiment rerun.
+
+## 10. Every check that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026. **Looser** means that a result could pass now that would have failed before.
+
+| Check | First form | Present form | Looser? | Why |
+| --- | --- | --- | --- | --- |
+| Reference energy (`reference_energy.py`) | energy 705.187278569786 reproduced | the same, and the input file must have the recorded SHA-256 | no, stricter | ChatGPT review of M0 (closure commit) |
+| `run_all.py`, 8 of 8; `check-models.cjs` | as listed in section 5 | the same | no | |
+| Where the checks run | on `main` | on the tag `m0-december-baseline` | no check changed, but none of them guards `main` any more | The February engine was removed from `main` on 25 December (0594098) |

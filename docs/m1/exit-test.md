@@ -113,3 +113,17 @@ The old engine was the referee of two lines above. It was removed from `main`; n
   one with both engines.
 - `scripts/m1/benchmark.py` measures the new core and compares it with the recorded 135.1 ms of the old engine
   (`logs/benchmark.log`), so its ratio is no longer taken on one machine.
+
+## Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by going through the history of `scripts/m1` and `tests/m1`. **Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why |
+| --- | --- | --- | --- | --- |
+| Same flips in the old and the new engine | 3,000 flips, compared after every flip | the 3,000 stand as the result; repeated on 500 flips after the review of M1 and on 250 after the independent review; since 25 December runnable on commit 181eaa0 only | **yes, for the repeats**: the code after the fixes was compared on fewer flips | 250 flips take the old engine 78 s. The move is covered since by the listings of M3 and M4 (every flip of all 20 and 13,888 states) |
+| 1,000 times faster | against the old run with its energy | geometry against geometry (6,500 times) | no, stricter | Review of M1: the first comparison was not like for like |
+| Same line, since 25 December | both sides measured in one script | new core against the recorded 135.1 ms | not in the limit, but the ratio now mixes two machines | Old engine removed |
+| Round trip, exact inverse, invariants, seam | met "in substance", with four gaps in the tests | gaps closed | no, stricter | Review of M1 (table above) |
+| No overlap | angle sum at closed vertices | ten different 36-degree slots, and a plane test for open rims | no, stricter | Independent review F1, F2 |
+| Unit test of a move at a place that is no vertex | `KeyError` | `ValueError` "not a vertex" | no | Same refusal, clearer message |
+| Unit test of the projection | compared with the matrix of the old engine | compared with the closed form, five directions 72 degrees apart | no | Old engine removed; the same matrix is asked for |

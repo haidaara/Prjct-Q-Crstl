@@ -491,3 +491,20 @@ done after a result had been seen:
      sit at the upper end of the range of the two forms given above, next to the published
      fit. At beta 3 no straight line holds even on the three large cells (chi-square 269 on
      1); the value there keeps the error from the difference of the two forms.
+
+## 5. Every line that differs from its first form (25 December 2026)
+
+Asked for by the audit of past checks of 25 December 2026; found by comparing Sections 1 and 2, `scripts/m5` and `tests/m5` with the protocol
+commit a2236e4, and the addendum with 49979ba. **Looser** means that a result could pass now that would have failed before.
+
+| Line | First form | Present form | Looser? | Why |
+|---|---|---|---|---|
+| All 40 lines of the exit test | as committed | the same limits, seeds and run lengths | no | 38 of 40; the two failed lines stay failed |
+| All 16 lines of the addendum | as committed | the same | no | 12 of 16; the four failed lines stay failed |
+| Pilot of the scan (no line) | 4,000 readings | 8,000, read again more closely where the time is short | no | 8c27a9e, committed a minute after the scan was started (Section 4, item 3) |
+| Two points without a plateau | failed | failed, with a second outcome from chains four times longer beside it | no | Section 3.6 |
+| Fig. 22 with the right zero-temperature width | not there | 13 of 13, in `zero_temperature.py` | no, added; it does not replace the failed line | Section 3.8; made after the result, and says so |
+| Windowed time in the error tool | no guard for short runs | an extension of the window that lowers the sum is refused | no line changed | Section 4, item 1: made while the scan ran, before any scan point was analysed |
+| Error tool | version of 11 December | revised 22 and 23 December (E1 to E11) | no: stricter flags, no verdict changed | Section 4, item 8. With scaled errors two failed lines of the addendum would pass; they stay failed |
+
+How large a difference the "equal" lines of the addendum could have seen: `addendum-9349.md`, Section 3.
