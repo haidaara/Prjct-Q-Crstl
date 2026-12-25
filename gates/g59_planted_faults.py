@@ -262,6 +262,8 @@ if __name__ == "__main__":
         # committed before the count (gates/records/logs/m9/G59x_list.sha256), the list itself with the record, so that the author of the tests had not seen it
         head, listed = sys.argv[2], Path(sys.argv[3]).read_text()
         print("sha256 of the list", hashlib.sha256(listed.encode()).hexdigest(), flush=True)
-        group_v(head, "G59x", int(sys.argv[4]) if len(sys.argv) > 4 else 2, {k: tuple(v) for k, v in json.loads(listed).items()}, "x")
+        # on 20214ce: the same 14 and four new ones, x15 to x18, in the lines that this head adds to common.py; written at 17:46 UTC after common.py of 20214ce had
+        # been read and before its tests were; sealed in the same way (G59x_20214ce_list.sha256)
+        group_v(head, "G59x" if head == "e333931" else f"G59x_{head}", int(sys.argv[4]) if len(sys.argv) > 4 else 2, {k: tuple(v) for k, v in json.loads(listed).items()}, "x")
         sys.exit()
     recount() if "recount" in sys.argv else main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "again" in sys.argv)
