@@ -20,9 +20,10 @@ A copy is taken from the commit of the count, not from the HEAD of this tree. Up
 count ran: from fault a5 or a6 on its copies hold the skip marks and one more test, test_every_violation_is_counted; src, scripts and all other tests are
 those of a033aec. ``again-close`` therefore takes a fault as caught only if another test than that one fails, and says so in the record.
 
-Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last [WORKERS]  |  one FAULT COMMIT
+Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last|HEAD [WORKERS]  |  x HEAD LIST.json [WORKERS]  |  one FAULT COMMIT
 """
 import ast
+import hashlib
 import json
 import os
 import re
@@ -208,16 +209,16 @@ def again_close():
     path.write_text(json.dumps(json.loads(path.read_text()) | {"counted by": f"tests of {PRODUCTION}; {ADDED} not counted", "run": run}, indent=1))
 
 
-def group_v(head, gate_id, workers):
-    """Every fault of group v against the tests of one head."""
+def group_v(head, gate_id, workers, group=GROUP_V, letter="v"):
+    """Every fault of group v (or of another list) against the tests of one head."""
     users = [f for f in subprocess.run(["git", "ls-tree", "-r", "--name-only", head, "tests", "scripts/m9", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
              if f.endswith(".py") and re.search(r"scripts\.m9\.common|scripts\.m9 import .*\bcommon\b|scripts/m9/common",
                                                subprocess.run(["git", "show", f"{head}:{f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)]
     first = [f for f in users if f.startswith("tests/m9")]
     print(f"  files that import {C} at {head}: {users}", flush=True)
-    FAULTS.update(GROUP_V)
-    g = Gate(gate_id, f"Planted faults, group v: violations that are no longer counted, tests of the M9 head {head}")
-    base = Path(tempfile.mkdtemp(prefix="g59v_"))
+    FAULTS.update(group)
+    g = Gate(gate_id, f"Planted faults, group {letter}: violations that are no longer counted, tests of the M9 head {head}")
+    base = Path(tempfile.mkdtemp(prefix=f"g59{letter}_"))
 
     def one(name):
         r = with_tests((base, name, head, first))[1]
@@ -226,9 +227,9 @@ def group_v(head, gate_id, workers):
         print(f"  {name}: {r['last']} ({r['seconds']} s)", flush=True)
         return name, r
     with ThreadPool(workers) as pool:
-        results = dict(pool.imap_unordered(one, ("clean", *GROUP_V)))
+        results = dict(pool.imap_unordered(one, ("clean", *group)))
     g.line(f"the copy without a fault passes {', '.join(first)}", results["clean"]["exit"] == 0, results["clean"]["last"])
-    for name, (*_, text) in GROUP_V.items():
+    for name, (*_, text) in group.items():
         r = results[name]
         g.line(f"{name} caught: {text}", r["exit"] not in (0, 5), f"{r['last']}; {', '.join(r['failed'])}" + ("; all of tests/m9 was run" if r.get("all") else ""))
         if r["exit"] in (0, 5):
@@ -253,6 +254,14 @@ if __name__ == "__main__":
         again_close()
         sys.exit()
     if sys.argv[1:2] == ["v"]:
-        group_v(*((PRODUCTION, "G59v_first") if sys.argv[2] == "first" else (LATEST, "G59v")), int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+        head = sys.argv[2]
+        group_v(*{"first": (PRODUCTION, "G59v_first"), "last": (LATEST, "G59v")}.get(head, (head, f"G59v_{head}")), int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+        sys.exit()
+    if sys.argv[1:2] == ["x"]:
+        # group x: written on 25 December, 17:30 UTC, after the evidence and the judge of e333931 had been read and before its tests were; the checksum of the list was
+        # committed before the count (gates/records/logs/m9/G59x_list.sha256), the list itself with the record, so that the author of the tests had not seen it
+        head, listed = sys.argv[2], Path(sys.argv[3]).read_text()
+        print("sha256 of the list", hashlib.sha256(listed.encode()).hexdigest(), flush=True)
+        group_v(head, "G59x", int(sys.argv[4]) if len(sys.argv) > 4 else 2, {k: tuple(v) for k, v in json.loads(listed).items()}, "x")
         sys.exit()
     recount() if "recount" in sys.argv else main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "again" in sys.argv)
