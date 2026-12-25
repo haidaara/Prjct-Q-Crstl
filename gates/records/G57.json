@@ -1,0 +1,56 @@
+{
+ "gate": "G57",
+ "title": "Records and sources of M8",
+ "commit": "68aecffbf3ab35392a85179624c4a70da5b365a8",
+ "passed": false,
+ "lines_passed": 5,
+ "lines_unjudged": 3,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "A every number of the record in a log",
+   "passed": true,
+   "detail": "561 numbers in exit-test.md, Section 3 on, M8-result-summary.md; found by the first rule 556, without thousands separators 561; found in no log: none; beside: only a part of a longer number none"
+  },
+  {
+   "name": "B one unit for the density",
+   "passed": true,
+   "detail": "'per 1,000 tiles' in M8-result-summary.md, exit-test.md, Section 3 on, note, protocol"
+  },
+  {
+   "name": "C no source read in part carries a statement of the record",
+   "passed": true,
+   "detail": "12 rows, names looked for: Achim, Dziarmaga, Han, Hielscher, Kapfer, Krapivsky, Laguna, L\u00f6wen, Martinsons, Ruiz, Schmiedeberg, Their, Volovik, Zurek, del Campo; in the record: none"
+  },
+  {
+   "name": "C Zurek and Dorner 2008 is not cited",
+   "passed": true,
+   "detail": "named in: no file of docs/m8"
+  },
+  {
+   "name": "C the formula of del Campo and Zurek, the relation of Joseph and Elser",
+   "passed": false,
+   "unjudged": "confirmed on the page by the References thread; its note is to be named by the gates thread",
+   "detail": ""
+  },
+  {
+   "name": "D every file named by docs/m8 is in the tree",
+   "passed": true,
+   "detail": "37 names; missing: none"
+  },
+  {
+   "name": "E nothing was weakened",
+   "passed": false,
+   "unjudged": "read by the gates thread from logs/m8/G57_changes.log",
+   "detail": ""
+  },
+  {
+   "name": "F amendments of the protocol",
+   "passed": false,
+   "unjudged": "read by the gates thread from G57_F.md",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 0.6
+}

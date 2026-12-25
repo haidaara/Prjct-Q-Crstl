@@ -10,7 +10,17 @@ tests of the walk model and the run script after it had seen the list, so this c
 The run of the first count was made by the version of this program that counted every failing test (record logs/m9/G59_on_e3f3d49.json); ``recount``
 makes the record of the gate, G59.json, from it: a fault is caught if one of the failing tests it names stands word for word in baf1549.
 
-Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount
+Group v (asked for by the gates thread, 15:40 UTC; the list was committed before the count, without a look at the six faults the M9 thread had made for itself):
+faults in the code behind the nine checks of a run (`Reader`, ``evidence`` and ``judge`` in scripts/m9/common.py) after which a violation is no longer counted. v1 to v11
+sit in the five checks named by the gates thread, v12 to v15 in the four that compare two counts. ``v first`` counts them with the tests of a033aec (record
+G59v_first; survivors expected), ``v`` with those of 804c395 (record G59v; all must be caught). The fault is in one file, which only tests/m9/test_runs.py imports, itself or
+through another script (looked up at the start): those files are run first, and all of tests/m9 if they pass.
+
+A copy is taken from the commit of the count, not from the HEAD of this tree. Up to 15:55 UTC it was HEAD, and the tree went on to 29fd8c4 and 804c395 while the second
+count ran: from fault a5 or a6 on its copies hold the skip marks and one more test, test_every_violation_is_counted; src, scripts and all other tests are
+those of a033aec. ``again-close`` therefore takes a fault as caught only if another test than that one fails, and says so in the record.
+
+Run:  python gates/g59_planted_faults.py [WORKERS] [again]  |  recount  |  again-close  |  v first|last [WORKERS]
 """
 import ast
 import json
@@ -64,6 +74,25 @@ FAULTS = {
 }
 AGAIN = {"e1": (C, "return moves.get(-1, 0) - moves.get(1, 0)", "return moves.get(-1, 0)", "those that came in not taken off"),
          "d5": (M, "bool(sides) and sign is None", "sign is None", "the ends of a neck are doors")}
+SAME, SELF = "(q.lean_sum, q.least, q.free, len(q.tiles)) != (p.lean_sum, p.least, p.free, len(p.tiles))", "(q.lean_sum, q.least, q.free, len(q.tiles)) != (q.lean_sum, q.least, q.free, len(q.tiles))"
+GROUP_V = {
+    "v1": (C, SAME, SELF, "pieces: a piece whose shape has changed is compared with itself"),
+    "v2": (C, "changed += q is None or (q.lean_sum", "changed += q is not None and (q.lean_sum", "pieces: a piece that was not there at first is not counted"),
+    "v3": (C, "beyond += q is None or abs(p.net - q.net) > sum(p.free)", "beyond += q is None", "turnstile: a net number that has moved is not counted"),
+    "v4": (C, "> sum(p.free)", "> 2", "turnstile: every piece is given two doors"),
+    "v5": (C, "abs(p.net) < p.least and", "abs(p.net) < 0 and", "floor: no net number lies below the floor"),
+    "v6": (C, "(here != self.still).any", "(here != here).any", "still: the vertices of the wall are compared with themselves"),
+    "v7": (C, "if here.shape == self.still.shape else -1", "if here.shape == self.still.shape else 0", "still: another number of wall vertices passes"),
+    "v8": (C, "return rim | (s.frozen == 1)", "return rim & (s.frozen == 1)", "still: a vertex must be both on the rim and pinned to be watched"),
+    "v9": (C, "len(set(used) - self.doors)", "len(self.doors - self.doors)", "doors_free: a passage at an end that is no door is not counted"),
+    "v10": (C, "for r, f in zip(p.ends, p.free) if f}", "for r, f in zip(p.ends, p.free)}", "doors_free: every end of a piece counts as a door"),
+    "v11": (C, "else v[0] == 0 for", "else v[0] < 1 for", "judge: a negative count passes"),
+    "v12": (C, "\"recount\": [int(s.verify()), int(s.energy)]", "\"recount\": [int(s.energy), int(s.energy)]", "recount: the energy is compared with itself"),
+    "v13": (C, "[len(s.tiles()), int(s.n_tiles)]", "[int(s.n_tiles), int(s.n_tiles)]", "tiles: the number is compared with itself"),
+    "v14": (C, "int(sum(a for a, _ in used.values())), int(table.get(1, 0)),", "int(table.get(1, 0)), int(table.get(1, 0)),", "doors_sum: what came in is not compared with the doors"),
+    "v15": (C, "[int(sum(sum(map(abs, p.sides)) for p in pieces) + self.frozen_edges), int(s.energy)]", "[int(s.energy), int(s.energy)]", "count: the pieces are not counted"),
+}
+LATEST, ADDED = "804c395", "test_runs.py::test_every_violation_is_counted"
 
 
 def stood_at(commit):
@@ -78,9 +107,9 @@ def stood_at(commit):
     return out
 
 
-def copy(base, name):
+def copy(base, name, commit):
     tree = base / name
-    data = subprocess.run(["git", "archive", "HEAD", "src", "scripts", "tests", "pytest.ini", "requirements.txt"], cwd=ROOT,
+    data = subprocess.run(["git", "archive", commit, "src", "scripts", "tests", "pytest.ini", "requirements.txt"], cwd=ROOT,
                           capture_output=True, check=True).stdout
     with tarfile.open(fileobj=BytesIO(data)) as tar:
         tar.extractall(tree, filter="data")
@@ -95,10 +124,10 @@ def copy(base, name):
 
 
 def with_tests(job):
-    base, name = job
-    tree, t0 = copy(base, name), time.time()
+    base, name, commit, what = job
+    tree, t0 = copy(base, name, commit), time.time()
     try:
-        r = subprocess.run([sys.executable, "-m", "pytest", "tests/m9", "-q", "-p", "no:cacheprovider"], cwd=tree,
+        r = subprocess.run([sys.executable, "-m", "pytest", *what, "-q", "-p", "no:cacheprovider"], cwd=tree,
                            capture_output=True, text=True, timeout=3600)
         out = r.stdout
         last = (out.strip().splitlines() or [f"no output; {r.stderr[-200:]}"])[-1]
@@ -124,7 +153,7 @@ def main(workers, again=False):
     base = Path(tempfile.mkdtemp(prefix="g59_"))
     with ThreadPool(workers) as pool:
         results = {}
-        for name, r in pool.imap_unordered(with_tests, [(base, n) for n in ("clean", *FAULTS)]):
+        for name, r in pool.imap_unordered(with_tests, [(base, n, head, ["tests/m9"]) for n in ("clean", *FAULTS)]):
             results[name] = r
             print(f"  {name}: {r['last']} ({r['seconds']} s)", flush=True)
     clean = results.pop("clean")
@@ -158,5 +187,57 @@ def recount():
     g.close()
 
 
+def again_close():
+    """G59b.json counted by the tests of a033aec: a fault is caught if a test other than the added one fails."""
+    path = ROOT / "gates/records/G59b.json"
+    run = json.loads(path.read_text())
+    if "counted by" in run:
+        raise SystemExit("already closed")
+    g = Gate("G59b", run["title"])
+    for r in run["lines"]:
+        names = re.findall(r"test_\w+\.py::\w+", r["detail"])
+        name = r["name"].split()[0]
+        alone = r["passed"] and name in FAULTS | AGAIN and set(names) == {ADDED}
+        g.line(r["name"], r["passed"] and not alone, r["detail"] + ("; caught only by the test added after a033aec" if alone else ""))
+        if name in FAULTS | AGAIN and (alone or not r["passed"]):
+            g.finding("S2", f"{r['name']}: survives tests/m9 of {PRODUCTION}" + (f"; caught by {ADDED} of {LATEST}" if alone else ""))
+    g.close()
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"counted by": f"tests of {PRODUCTION}; {ADDED} not counted", "run": run}, indent=1))
+
+
+def group_v(head, gate_id, workers):
+    """Every fault of group v against the tests of one head."""
+    users = [f for f in subprocess.run(["git", "ls-tree", "-r", "--name-only", head, "tests", "scripts/m9", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+             if f.endswith(".py") and re.search(r"m9\.common|m9 import .*common|from common import|import common",
+                                               subprocess.run(["git", "show", f"{head}:{f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)]
+    first = [f for f in users if f.startswith("tests/m9")]
+    print(f"  files that import {C} at {head}: {users}", flush=True)
+    FAULTS.update(GROUP_V)
+    g = Gate(gate_id, f"Planted faults, group v: violations that are no longer counted, tests of the M9 head {head}")
+    base = Path(tempfile.mkdtemp(prefix="g59v_"))
+
+    def one(name):
+        r = with_tests((base, name, head, first))[1]
+        if name != "clean" and r["exit"] == 0:                       # not seen by the files that import it: all of tests/m9
+            r = with_tests((base, name, head, ["tests/m9"]))[1] | {"all": True}
+        print(f"  {name}: {r['last']} ({r['seconds']} s)", flush=True)
+        return name, r
+    with ThreadPool(workers) as pool:
+        results = dict(pool.imap_unordered(one, ("clean", *GROUP_V)))
+    g.line(f"the copy without a fault passes {', '.join(first)}", results["clean"]["exit"] == 0, results["clean"]["last"])
+    for name, (*_, text) in GROUP_V.items():
+        r = results[name]
+        g.line(f"{name} caught: {text}", r["exit"] not in (0, 5), f"{r['last']}; {', '.join(r['failed'])}" + ("; all of tests/m9 was run" if r.get("all") else ""))
+        if r["exit"] in (0, 5):
+            g.finding("S2", f"{name} ({text}) survives tests/m9 of {head}")
+    g.close()
+
+
 if __name__ == "__main__":
+    if "again-close" in sys.argv:
+        again_close()
+        sys.exit()
+    if sys.argv[1:2] == ["v"]:
+        group_v(*((PRODUCTION, "G59v_first") if sys.argv[2] == "first" else (LATEST, "G59v")), int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+        sys.exit()
     recount() if "recount" in sys.argv else main(int(sys.argv[1]) if len(sys.argv) > 1 else 4, "again" in sys.argv)
