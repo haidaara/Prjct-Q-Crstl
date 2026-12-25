@@ -1,0 +1,61 @@
+M8: looks taken AFTER the exit test was read, to understand criterion 3.1, which failed. They decide
+nothing and change no verdict (exit test, Section 5). Log: docs/m8/logs/after_the_fact.log
+
+1. front / uniform just behind the front (0 to 10), cold side 6, by window of Y
+   v       w    Pe      as in the test, Y from 30   hot part still there for every width, Y 30 to 38   Y 38 to 53   Y 53 to 68
+   0.003   10   0.0021  2.15(0.24)   2.71(0.28)   2.41(0.25)   1.63(0.22)
+   0.01    3    0.0021  2.59(0.13)   2.85(0.15)   2.65(0.14)   2.41(0.14)
+   0.01    10   0.0069  1.39(0.09)   1.53(0.09)   1.57(0.11)   1.16(0.09)
+   0.03    10   0.0208  1.37(0.06)   1.49(0.09)   1.44(0.07)   1.26(0.07)
+   0.01    30   0.0208  0.83(0.09)   1.33(0.15)   0.92(0.11)   0.49(0.07)
+   0.1     3    0.0208  1.34(0.02)   1.38(0.03)   1.36(0.03)   1.30(0.03)
+   0.1     10   0.0694  1.15(0.03)   1.15(0.05)   1.16(0.04)   1.13(0.03)
+   0.3     10   0.2083  1.06(0.02)   1.08(0.03)   1.08(0.02)   1.04(0.03)
+   0.1     30   0.2083  0.97(0.04)   1.07(0.05)   0.98(0.06)   0.90(0.06)
+   1       10   0.6944  1.02(0.01)   1.04(0.02)   1.01(0.01)   1.01(0.01)
+   3       10   2.0833  1.01(0.01)   1.00(0.01)   1.00(0.01)   1.02(0.01)
+   10      10   6.9444  1.00(0.01)   1.01(0.01)   1.00(0.01)   1.00(0.01)
+   rank correlation with Pe, as in the test, Y from 30: -0.72 over all 12, -1.00 without w = 30
+   rank correlation with Pe, hot part still there for every width, Y 30 to 38: -0.98 over all 12, -0.98 without w = 30
+   rank correlation with Pe, Y 38 to 53: -0.71 over all 12, -0.98 without w = 30
+   rank correlation with Pe, Y 53 to 68: -0.67 over all 12, -0.94 without w = 30
+
+2. between the strip and 36 edge lengths from it when the front has just passed that line: front minus uniform,
+   all mismatches and those without a partner on their piece of ribbon (paired over hot starts)
+   cold 6 v 0.003  excess 17.9(3.5), of it unpaired 14.5(1.8); unpaired part of the excess 0.81(0.13); unpaired share of all: front 0.50, uniform 0.27
+   cold 6 v 0.01   excess 5.1(3.3), of it unpaired 8.0(2.4); unpaired part of the excess 1.58(1.03); unpaired share of all: front 0.45, uniform 0.32
+   cold 6 v 0.03   excess 7.5(3.5), of it unpaired 7.8(2.2); unpaired part of the excess 1.03(0.45); unpaired share of all: front 0.43, uniform 0.34
+   cold 6 v 0.1    excess 19.9(3.0), of it unpaired 10.3(2.2); unpaired part of the excess 0.52(0.12); unpaired share of all: front 0.36, uniform 0.32
+   cold 4 v 0.003  excess 21.1(2.4), of it unpaired 13.8(1.2); unpaired part of the excess 0.65(0.08); unpaired share of all: front 0.43, uniform 0.20
+   cold 4 v 0.01   excess 10.4(3.0), of it unpaired 11.5(1.5); unpaired part of the excess 1.11(0.32); unpaired share of all: front 0.39, uniform 0.21
+   cold 4 v 0.03   excess 13.5(2.8), of it unpaired 12.5(2.0); unpaired part of the excess 0.92(0.20); unpaired share of all: front 0.43, uniform 0.31
+   cold 4 v 0.1    excess 22.9(3.4), of it unpaired 10.9(1.9); unpaired part of the excess 0.47(0.09); unpaired share of all: front 0.34, uniform 0.31
+
+3. the finished cell after settling, mismatches, front against matched uniform cooling (paired over hot starts)
+   v 0.01  cold 2    front 44.8(2.2), uniform 34.4(1.7), ratio 1.30(0.10), z +3.4
+   v 0.01  cold 2.5  front 34.4(2.0), uniform 23.6(1.3), ratio 1.45(0.12), z +4.4
+   v 0.01  cold 3    front 27.4(1.7), uniform 16.1(0.9), ratio 1.70(0.10), z +7.6
+   v 0.01  cold 3.5  front 27.1(3.3), uniform 16.4(1.5), ratio 1.64(0.22), z +3.3
+   v 0.01  cold 4    front 30.8(3.4), uniform 21.1(2.6), ratio 1.46(0.16), z +3.3
+   v 0.01  cold 5    front 55.0(3.6), uniform 43.8(4.4), ratio 1.26(0.12), z +2.5
+   v 0.01  cold 6    front 59.9(4.1), uniform 56.5(4.4), ratio 1.06(0.10), z +0.6
+   v 0.1   cold 2    front 64.5(4.1), uniform 56.0(3.6), ratio 1.15(0.05), z +3.0
+   v 0.1   cold 2.5  front 49.4(3.9), uniform 50.3(3.9), ratio 0.98(0.04), z -0.5
+   v 0.1   cold 3    front 53.0(4.1), uniform 50.9(4.1), ratio 1.04(0.06), z +0.7
+   v 0.1   cold 3.5  front 62.5(5.2), uniform 51.4(4.4), ratio 1.22(0.06), z +3.6
+   v 0.1   cold 4    front 65.8(4.2), uniform 60.6(4.1), ratio 1.08(0.05), z +1.8
+   v 0.1   cold 5    front 74.5(5.3), uniform 74.5(5.7), ratio 1.00(0.06), z +0.0
+   v 0.1   cold 6    front 83.3(5.4), uniform 82.1(5.0), ratio 1.02(0.05), z +0.3
+
+4. follow-up runs (docs/m8/logs/followup_pe.log), conditions of equal Pe: difference of the ratios front / uniform, error
+   paired over the hot starts (jackknife); in brackets the one that line F2 used
+   whole free part: v 0.003 w 10 minus v 0.01 w 3: +0.02(0.21) [0.27], z +0.1
+   whole free part: v 0.03 w 10 minus v 0.01 w 30: -0.09(0.16) [0.17], z -0.6
+   whole free part: v 0.03 w 10 minus v 0.1 w 3: +0.12(0.09) [0.09], z +1.3
+   whole free part: v 0.01 w 30 minus v 0.1 w 3: +0.21(0.14) [0.14], z +1.5
+   whole free part: v 0.3 w 10 minus v 0.1 w 30: -0.01(0.06) [0.06], z -0.1
+   control at the same place: v 0.003 w 10 minus v 0.01 w 3: -0.53(0.20) [0.29], z -2.6
+   control at the same place: v 0.03 w 10 minus v 0.01 w 30: +0.23(0.15) [0.17], z +1.5
+   control at the same place: v 0.03 w 10 minus v 0.1 w 3: +0.21(0.09) [0.10], z +2.3
+   control at the same place: v 0.01 w 30 minus v 0.1 w 3: -0.02(0.14) [0.14], z -0.1
+   control at the same place: v 0.3 w 10 minus v 0.1 w 30: -0.08(0.06) [0.06], z -1.4

@@ -69,8 +69,7 @@ def fig_speed(r):
             if cold == P.COLD[0]:
                 ax.set_title(ZONE_WORD[z])
         row[0].set_ylabel(f"mismatches per 1,000 tiles\ncold side at beta {cold:g}")
-    for ax in axes[1]:
-        ax.set_xlabel("speed of the front (edge lengths per sweep)")
+    axes[1, 1].set_xlabel("speed of the front (edge lengths per sweep)")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.04))
     fig.suptitle("Mismatches behind the front, compared at equal time since the cold arrived", x=0.07, ha="left", color=INK, fontsize=11)
@@ -78,18 +77,24 @@ def fig_speed(r):
 
 
 def fig_ratio(r):
-    """Front over matched uniform cooling."""
-    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.3), sharey=True)
-    for ax, cold in zip(axes, P.COLD):
+    """Front over matched uniform cooling: the control as in the exit test (above) and read at the place of the front (below)."""
+    place = json.loads((LOGS / "same_place.json").read_text())
+    fig, axes = plt.subplots(2, 2, figsize=(8.2, 6.0), sharex=True, sharey=True)
+    for col, cold in enumerate(P.COLD):
         for z, color, marker in (("near", BLUE, "o"), ("mid", ORANGE, "s"), ("far", GREEN, "^")):
-            m, e = np.array([r["speed"][f"{cold:g}/{v:g}"][z]["ratio"] for v in P.SPEEDS]).T
-            ax.errorbar(P.SPEEDS, m, yerr=e, color=color, marker=marker, capsize=2, label=ZONE_WORD[z], markeredgecolor="white", markeredgewidth=0.8)
-        ax.axhline(1.0, color=INK2, linewidth=1, linestyle="--")
-        ax.set_xscale("log")
-        ax.set_title(f"cold side at beta {cold:g}")
-        ax.set_xlabel("speed of the front (edge lengths per sweep)")
-    axes[0].set_ylabel("mismatches: front / uniform cooling")
-    axes[0].legend(frameon=False, fontsize=8)
+            name = lambda v: f"uniform_w55_v{v:g}_w10_c{cold:g}"      # noqa: E731
+            here = {v: place[f"far/{name(v)}"] if z == "far" else place[name(v)][z] for v in P.SPEEDS}
+            for ax, points in ((axes[0, col], {v: r["speed"][f"{cold:g}/{v:g}"][z]["ratio"] for v in P.SPEEDS}), (axes[1, col], {v: q["ratio_place"] for v, q in here.items()})):
+                m, e = np.array(list(points.values())).T
+                ax.errorbar(list(points), m, yerr=e, color=color, marker=marker, capsize=2, label=ZONE_WORD[z], markeredgecolor="white", markeredgewidth=0.8)
+        for ax in axes[:, col]:
+            ax.axhline(1.0, color=INK2, linewidth=1, linestyle="--")
+            ax.set_xscale("log")
+        axes[0, col].set_title(f"cold side at beta {cold:g}")
+        axes[1, col].set_xlabel("speed of the front (edge lengths per sweep)")
+    axes[0, 0].set_ylabel("front / uniform cooling\ncooling read in the whole cell")
+    axes[1, 0].set_ylabel("front / uniform cooling\nboth read at the same place")
+    axes[0, 0].legend(frameon=False, fontsize=8)
     save(fig, "front_over_uniform")
 
 
@@ -100,11 +105,11 @@ def fig_finished(r):
         for kind in ("front", "uniform"):
             line(ax, P.SPEEDS, [r["order"][f"{cold:g}/{v:g}/settled"][kind] for v in P.SPEEDS], kind)
         ax.set_xscale("log")
-        ax.set_ylim(bottom=0)
         ax.set_title(f"cold side at beta {cold:g}")
         ax.set_xlabel("speed of the front (edge lengths per sweep)")
     axes[0].set_ylabel("mismatches per 1,000 tiles\nleft in the finished cell")
     axes[0].legend(frameon=False, fontsize=8)
+    axes[0].set_ylim(bottom=0)
     save(fig, "finished_cell")
 
 
@@ -133,11 +138,11 @@ def fig_cold(r):
     for ax, v in zip(axes, P.COLD_SPEEDS):
         for kind in ("front", "uniform"):
             line(ax, colds, [1000 * np.array(r["cold"][f"{v:g}/{kind}/{c:g}"]["settled"]) / C.cell("w55").n for c in colds], kind)
-        ax.set_ylim(bottom=0)
         ax.set_title(f"speed {v:g} edge lengths per sweep")
         ax.set_xlabel("inverse temperature of the cold side")
     axes[0].set_ylabel("mismatches per 1,000 tiles\nleft in the finished cell")
     axes[1].legend(frameon=False, fontsize=8)
+    axes[0].set_ylim(bottom=0)
     save(fig, "cold_side_temperature")
 
 

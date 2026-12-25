@@ -26,6 +26,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.m8 import common as C  # noqa: E402
 from scripts.m8 import parts as P  # noqa: E402
+from scripts.m8.exit_test import mean_err  # noqa: E402
+
+ROWS = (6, 7, 8)          # 34 to 49 edge lengths from the seed line, as in part 4 of the exit test
 
 
 class Waves:
@@ -105,6 +108,15 @@ def main():
             out[f"{cold:g}/{v:g}"] = d = final_drift(waves, c.height, v, P.RAMP, cold, c.rows)
             lines.append(f"  cold {cold:g} v {v:<6g} " + " ".join(f"{x:.4f}" for x in d))
             print(lines[-1], flush=True)
+    if (C.LOGS / "results.json").exists():
+        runs = json.loads((C.LOGS / "results.json").read_text())["order"]
+        lines.append("rows 34 to 49 edge lengths from the seed line: production runs (mean, one standard error) against the theory")
+        for cold in P.COLD:
+            for v in P.SPEEDS:
+                m, e = mean_err(runs[f"{cold:g}/{v:g}/front"]["drift"])
+                t = float(np.mean([out[f"{cold:g}/{v:g}"][k] for k in ROWS]))
+                lines.append(f"  cold {cold:g} v {v:<6g} runs {m:.3f}({e:.3f})  theory {t:.4f}  z {(m - t) / e:+.1f}")
+                print(lines[-1], flush=True)
     hot = waves.equilibrium(lambda d: 0.0 * d)
     out["hot"] = [waves.drift2(hot, k * C.ROW, (k + 1) * C.ROW) for k in range(c.rows)]
     lines.append("  hot tiling, no front " + " ".join(f"{x:.4f}" for x in out["hot"]))

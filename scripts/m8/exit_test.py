@@ -286,8 +286,9 @@ def part4(L):
                 lowest.append((z, cold, v, when))
                 r, e = ratio(a, b)
                 hidden = max(0.0, 1 - (r - stats.t.ppf(0.95, len(a) - 1) * e))      # one-sided 95%
-                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z, "ratio": [r, e], "not_excluded": hidden}
-                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}, a front better by more than {100 * hidden:.0f}% is excluded")
+                wide = max(0.0, 1 - (r - LIMIT * e))                                # three standard errors
+                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z, "ratio": [r, e], "not_excluded": hidden, "not_excluded_3": wide}
+                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}, ratio {r:.2f}({e:.2f}), front not better by more than {100 * hidden:.0f}% (95%) or {100 * wide:.0f}% (three errors)")
             L(f"    cold {cold:g} v {v:<6g} " + "; ".join(text))
     for i, cold in enumerate(P.COLD):
         z = z_free(out[f"{cold:g}/1/front"]["drift"], out[f"{cold:g}/0.003/front"]["drift"])
@@ -295,6 +296,9 @@ def part4(L):
     low = min(lowest)
     L.criterion("4.2", f"no suppression: in none of {len(lowest)} comparisons does the finished cell of the front hold fewer mismatches than that of its uniform "
                 f"cooling (lowest z {low[0]:+.1f} at cold {low[1]:g}, v = {low[2]:g}, {low[3]})", low[0] > -LIMIT)
+    bounds = [out[f"{c:g}/{v:g}/{w}"]["not_excluded_3"] for _, c, v, w in lowest]
+    fast = [out[f"{c:g}/{v:g}/{w}"]["not_excluded_3"] for _, c, v, w in lowest if v >= 0.3]
+    L(f"  strength of 4.2: at three standard errors the data exclude an advantage of the front above {100 * max(bounds):.0f}% in all comparisons, above {100 * max(fast):.0f}% for v = 0.3 and faster")
     z = z_paired(out["6/0.003/front"]["settled"], out["4/0.003/front"]["settled"])
     L.criterion("4.3", f"at v = 0.003 the cold side at beta 4 leaves fewer mismatches after settling than at beta 6 (z {z:+.1f})", z >= LIMIT)
 
@@ -398,13 +402,53 @@ def part8(L):
                 bool(worst) and max(worst) <= 1 + 1e-9)
 
 
+# ---------------------------------------------------------------- the criteria that were changed before production
+def first_version(L):
+    """The criteria as they stood before the first dry run (docs/m8/logs/exit_test_dry1.log) wherever the
+    protocol changed or dropped one, read on the production runs. They decide nothing; they are here
+    so that a reader can see what the changes of the protocol did."""
+    L("\nFIRST VERSION of the criteria that were changed or dropped after the first dry run, before production (they decide nothing)")
+    out = RESULTS["first_version"] = {}
+
+    def line(number, text, holds):
+        out[number] = bool(holds)
+        L(f"  [first version {number}] {text}: {'holds' if holds else 'does not hold'}")
+    for i, cold in enumerate(P.COLD):
+        z = {(v, zone): z_paired(zone_values(get("front", v, cold=cold), ZONES[zone]), zone_values(get("uniform", v, cold=cold), ZONES[zone]))
+             for v in (0.03, 0.01) for zone in ("near", "mid")}
+        line(f"2.3{'ab'[i]}", f"cold {cold:g}: at v = 0.03 and 0.01 the front leaves more than its matched uniform cooling, near and mid (z near {z[0.03, 'near']:+.1f}, {z[0.01, 'near']:+.1f}; mid {z[0.03, 'mid']:+.1f}, {z[0.01, 'mid']:+.1f})",
+             min(z.values()) >= LIMIT)
+        off = max(abs(ratio(zone_values(get("front", 1, cold=cold), ZONES[zone]), zone_values(get("uniform", 1, cold=cold), ZONES[zone]))[0] - 1) for zone in ZONES)
+        line(f"2.4{'ab'[i]}", f"cold {cold:g}: at v = 1 front and matched uniform cooling differ by at most 10% (largest {100 * off:.1f}%)", off <= 0.10)
+    a, b = ([drift2(r, (6, 9)) for r in get("front", 0.003, cold=cold)] for cold in P.COLD)
+    line("4.2", f"at v = 0.003 the cold side at beta 4 follows the seed better than at beta 6 (z {z_paired(a, b):+.1f})", z_paired(a, b) >= LIMIT)
+    a, b = ([wave(r, "w55", 0) for r in get(kind, 0.1)] for kind in ("uniform", "front"))
+    line("4.3", f"cold 6, v = 0.1: the longest wave along the front line is smaller behind the front than after uniform cooling (z {z_paired(a, b):+.1f})", z_paired(a, b) >= LIMIT)
+    zs, over = [], []
+    for v in P.RAMP_SPEEDS:
+        for zone in ("near", "mid"):
+            for cell in ("w34", "w55", "w89", "w145"):
+                runs = get("front", v, cell=cell)
+                zs.append((z_paired(*([density(r, cell, ZONES[zone], w) for r in runs] for w in ((53, 68), (38, 53)))), v, zone, cell))
+            (b, eb) = mean_err(zone_values(get("front", v), ZONES[zone]))
+            for cell in P.OTHER_CELLS:
+                (a, ea) = mean_err(zone_values(get("front", v, cell=cell), ZONES[zone], cell))
+                over.append(((abs(a - b) - 0.10 * b) / math.hypot(ea, eb), v, zone, cell))
+    top = max(zs, key=lambda x: abs(x[0]))
+    line("6.1", f"the density behind the front is the same in the later and the earlier part of its way, both speeds ({len(zs)} comparisons, largest |z| {abs(top[0]):.1f} at v = {top[1]:g}, {top[2]}, {top[3]}; limit 3.5)", abs(top[0]) <= 3.5)
+    top = max(over)
+    line("6.2", f"breadths 34 to 145 differ from 55 by at most 10% beyond three standard errors, both speeds (largest excess over 10%, in errors: {top[0]:.1f} at v = {top[1]:g}, {top[2]}, {top[3]})", top[0] <= LIMIT)
+    z = {zone: z_paired(zone_values(get("front", 0.01, rule="heat_bath"), ZONES[zone]), zone_values(get("uniform", 0.01, rule="heat_bath"), ZONES[zone])) for zone in ("near", "mid")}
+    line("7.1", f"heat bath, v = 0.01: the front leaves more than its matched uniform cooling, near and mid (z {z['near']:+.1f}, {z['mid']:+.1f})", min(z.values()) >= LIMIT)
+
+
 def main(argv):
     if "--dry" in argv:
         P.DRY = True
         C.STORE_PREFIX = "dry_"
     L = Log()
     load()
-    for part in (part1, part2, part3, part4, part5, part6, part7, part8):
+    for part in (part1, part2, part3, part4, part5, part6, part7, part8, first_version):
         part(L)
     good = sum(p for _, p in L.criteria)
     L(f"\nCRITERIA: {good} of {len(L.criteria)} passed" + ("" if good == len(L.criteria) else "; failed: " + ", ".join(n for n, p in L.criteria if not p)))
