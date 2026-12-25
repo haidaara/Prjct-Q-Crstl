@@ -11,7 +11,9 @@ A. Every start of 1 to 5 sites with 1 to 4 walkers, every setting of the two doo
    (d/dt F = Q F + reward), at time infinity by a linear solve on the states from which something can still leave, and at a time T by
    expm. The model cannot be read at infinity: T is the first of 25, 50, 100, .. at which every expected number is within 1e-5 of
    infinity. walk_model.walk, 100,000 copies, seed gates/m9/G63/a/<case>. One chi-square over all cases from the exact covariance;
-   directions without scatter must agree to 1e-9 beyond the 1e-5; those with less than 5 expected events are left out and counted.
+   directions without scatter must agree to 1e-9 beyond the 1e-5; those with less than 5 expected events stand outside the chi-square
+   and must agree within 30 events (FEW; added 25 December after the first run of the line, which only counted them; the first
+   record is kept as logs/m9/G63_first.log). Every case with its exact and its measured numbers: logs/m9/G63_a.csv.
 B. 20 starts drawn at random (8 to 12 sites, each site empty with probability 1/2, sides and doors at random), times 1, 10, 100, against
    the runner's own simulation in numpy (uniformised: site and direction tried at rate 2 m), 100,000 copies each; chi-square with the
    covariance of the runner's copies.
@@ -33,11 +35,12 @@ from scipy import stats
 from scipy.sparse import bmat, csr_matrix
 from scipy.sparse.linalg import expm_multiply
 
-from common import P_LINE, P_REPEAT, Gate
+from common import P_LINE, P_REPEAT, ROOT, Gate
 
 from scripts.m9 import walk_model as W
 
-COPIES, TIMES = 100_000, (1.0, 10.0, 100.0)
+COPIES, TIMES, FEW = 100_000, (1.0, 10.0, 100.0), 30
+TABLE = ROOT / "gates" / "records" / "logs" / "m9" / "G63_a.csv"
 
 
 def as_piece(sides, doors):
@@ -127,7 +130,7 @@ def one_a(job):
 
 
 def against(mean, expected, cov, copies):
-    """(chi-square, degrees of freedom, directions left out, broken) of one case; cov: covariance of one copy."""
+    """(chi-square, degrees of freedom, directions outside it, broken) of one case; cov: covariance of one copy."""
     values, vectors = np.linalg.eigh(cov)
     off = vectors.T @ (mean - expected)
     chi = dof = out = broken = 0
@@ -136,6 +139,7 @@ def against(mean, expected, cov, copies):
             broken += abs(x) > 1e-9 + 2e-5
         elif v * copies < 5:
             out += 1
+            broken += abs(x) * copies > 2 * FEW                       # an event moves a number by 2 at most (a pair)
         else:
             chi, dof = chi + x * x * copies / v, dof + 1
     return chi, dof, out, broken
@@ -145,16 +149,19 @@ def line_a(g, workers):
     cases, gap = cases_a()
 
     def test(tag, copies):
-        total = np.zeros(4)
+        total, table = np.zeros(4), {}
         with Pool(workers) as pool:
             for k, mean in pool.imap_unordered(one_a, [(k, c, tag, copies) for k, c in enumerate(cases)], chunksize=8):
                 x, y, xx, xy, yy = cases[k][3]
+                table[k] = f"{k},{' '.join(map(str, cases[k][0]))},{cases[k][1][0]} {cases[k][1][1]},{cases[k][2]:g},{x:.7f},{mean[0]:.5f},{y:.7f},{mean[1]:.5f},{xx - x * x:.6g},{yy - y * y:.6g}"
                 total += against(mean, np.array([x, y]), np.array([[xx - x * x, xy - x * y], [xy - x * y, yy - y * y]]), copies)
+        TABLE.with_stem("G63_a" + tag.replace("/", "")).write_text(f"case,sides,doors,T,exact gone,measured gone,exact paired,measured paired,variance gone,variance paired ({copies} copies)\n"
+                                                                  + "\n".join(table[k] for k in sorted(table)) + "\n")
         return stats.chi2.sf(total[0], total[1]), total
 
     p, total = test("", COPIES)
     text = f"{len(cases)} cases (exact numbers at T within {gap:.1g} of infinity), chi-square {total[0]:.0f} on {total[1]:.0f}, p = {p:.3g}; " \
-           f"without scatter and wrong {total[3]:.0f}, left out {total[2]:.0f}"
+           f"fewer than 5 events expected in {total[2]:.0f} directions; wrong in those or without scatter {total[3]:.0f}"
     good = p > P_LINE and total[3] == 0
     if not good and total[3] == 0:
         p, total = test("again/", 4 * COPIES)
@@ -216,7 +223,7 @@ def line_b(g, workers):
         return stats.chi2.sf(total[0], total[1]), total
 
     p, total = test("", COPIES)
-    text = f"20 starts, chi-square {total[0]:.1f} on {total[1]:.0f}, p = {p:.3g}; without scatter and wrong {total[3]:.0f}, left out {total[2]:.0f}"
+    text = f"20 starts, chi-square {total[0]:.1f} on {total[1]:.0f}, p = {p:.3g}; fewer than 5 events expected in {total[2]:.0f} directions; wrong in those or without scatter {total[3]:.0f}"
     good = p > P_LINE and total[3] == 0
     if not good and total[3] == 0:
         p, total = test("again/", 4 * COPIES)
