@@ -11,26 +11,31 @@ Where things are: protocol and record `docs/m8/exit-test.md`; thesis-style note 
 checksums, are in the project folder `m8/store`. To rerun: `python scripts/m8/hot_starts.py` (about an hour on four cores),
 `python scripts/m8/production.py` (3,320 runs, resumable), then `python scripts/m8/exit_test.py` (never while production runs)
 and `python scripts/m8/figures.py`. Side checks: `mismatch_walk.py`, `wave_rates.py`, `wave_theory.py`, `charge_stiffness.py`,
-`after_the_fact.py`, `followup_pe.py`. The dry run takes `--dry`. Needs scipy, matplotlib and a C compiler.
+`after_the_fact.py`, `followup_pe.py`, `same_place.py`. The dry run takes `--dry`. Needs scipy, matplotlib and a C compiler.
 
 ## Main numbers
 
 Cell of 9,349 tiles, ramp 10 edge lengths, 40 runs per condition, one standard error in brackets. Mismatches per 1,000 tiles just
 behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
 
-| v (edge lengths per sweep) | front, cold side 6 | uniform cooling | ratio | ratio, cold side 4 |
-|---|---|---|---|---|
-| 0.003 | 8.93(0.20) | 4.14(0.42) | 2.15(0.24) | 2.22(0.12) |
-| 0.01 | 10.93(0.36) | 7.85(0.46) | 1.39(0.09) | 1.51(0.08) |
-| 0.03 | 15.34(0.57) | 11.17(0.45) | 1.37(0.06) | 1.38(0.06) |
-| 0.1 | 27.47(0.63) | 23.93(0.56) | 1.15(0.03) | 1.15(0.03) |
-| 1 | 98.23(0.94) | 96.41(0.62) | 1.02(0.01) | 1.02(0.01) |
-| 10 | 258.12(1.40) | 257.88(0.82) | 1.00(0.01) | 1.00(0.00) |
+"As committed" has the control read over the whole free part of the cell; "same place" has it read at the distance from the seed line where the front is. The two
+differ because a slowly cooled cell holds more mismatches near the pinned strip. At v = 0.003 also the part of the way that is read matters: **the factor there is about
+2.1 to 2.7, not one number** (record 3.2).
+
+| v (edge lengths per sweep) | front, cold side 6 | uniform cooling | ratio, as committed | ratio, same place | cold side 4, as committed | same place |
+|---|---|---|---|---|---|---|
+| 0.003 | 8.93(0.20) | 4.14(0.42) | 2.15(0.24) | 2.55(0.28) | 2.22(0.12) | 2.55(0.12) |
+| 0.01 | 10.93(0.36) | 7.85(0.46) | 1.39(0.09) | 1.65(0.10) | 1.51(0.08) | 1.68(0.08) |
+| 0.03 | 15.34(0.57) | 11.17(0.45) | 1.37(0.06) | 1.55(0.08) | 1.38(0.06) | 1.52(0.05) |
+| 0.1 | 27.47(0.63) | 23.93(0.56) | 1.15(0.03) | 1.17(0.04) | 1.15(0.03) | 1.16(0.03) |
+| 1 | 98.23(0.94) | 96.41(0.62) | 1.02(0.01) | 1.01(0.01) | 1.02(0.01) | 1.01(0.01) |
+| 10 | 258.12(1.40) | 257.88(0.82) | 1.00(0.01) | 1.00(0.01) | 1.00(0.00) | 1.00(0.00) |
 
 ## 1. Physics
 
 * **A slow front leaves more mismatches just behind it than uniform cooling with the same local history.** The effect goes away with
-  speed. It holds for both cold sides and for the heat-bath rule (z +4.7). At v = 0.01 and below there is no steady state on this cell, so
+  speed. It holds for both cold sides and for the heat-bath rule (z +4.7). It sits close behind the front: from 30 edge lengths on there is none for v = 0.01 and faster, once both are
+  read at the same place (the log's far-zone ratios above 1 come from the control's place). At v = 0.01 and below there is no steady state on this cell, so
   the numbers there belong to its height. Its size at v = 0.003 depends on where and when it is read: a factor of about 2.1 to 2.7
   (record 3.2, with the readings of the Independent review).
 * **Why, as far as the data say:** mismatches move at no cost at every temperature, and the hot side keeps making them. At v = 0.003 half of
@@ -43,7 +48,7 @@ behind the front (0 to 10 edge lengths), at equal time since the cold arrived.
   fronts end worse: 1.26(0.13) against 0.73(0.05) at v = 0.003.
 * **The coldest cold side is not the best.** At v = 0.01 the front leaves 27.4(1.7) mismatches in the cell at beta 3 and 59.9(4.1) at beta 6.
 * **One number orders the excess**, Pe = v w / (2 D beta_c), as long as a hot part is left ahead of the front. The criterion for this, 3.1, failed: the cell was too
-  short for the widest ramp. A follow-up with new hot starts, read only while hot tiling is left and with lines fixed before its runs, passes: rank correlation -0.97 (limit
+  short for the widest ramp. (With the control at the same place the line would pass, -0.91; the committed form decides.) A follow-up with new hot starts, read only while hot tiling is left and with lines fixed before its runs, passes: rank correlation -0.97 (limit
   -0.8), equal Pe gives equal ratios within the errors (largest z 1.5 of five). That Pe alone fixes the size is not shown (record, Section 5).
 * Not confirmed: the pilot's smoother waves along the front line.
 

@@ -225,8 +225,8 @@ All zones and the cold side 4 are in the log; figures `density_against_speed.png
 * **2.4 passes.** The excess goes away with speed: 2.15(0.24) at v = 0.003 against 1.02(0.01) at v = 1; at v = 10 front and control are within
   0.4%. For cold side 4: 2.22(0.12), 1.02(0.01), 0.1%.
 
-**The control at the same place** (Independent review, 480 controls made again digit for digit, log `independent-review/place_compare.log`; no
-criterion rests on it). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
+**The control at the same place** (`scripts/m8/same_place.py`, log `same_place.log`: 880 controls made again, and 560 of them for the far zone, all with the stored counts digit for
+digit; the Independent review had found the same numbers for 480 of them with a program of its own, `independent-review/place_compare.log`). The control is read over the whole free part, the front's near zone lies 20 to 68 edge lengths from the seed line. Next to
 the pinned strip a slowly cooled cell holds up to twice as many mismatches as further out, which raises the control. At the same time and the same place the
 excess is larger:
 
@@ -236,7 +236,27 @@ excess is larger:
 | 0.01 | 1.39(0.09) | 1.65(0.10) | 1.51(0.08) | 1.68(0.08) |
 | 0.03 | 1.37(0.06) | 1.55(0.08) | 1.38(0.06) | 1.52(0.05) |
 | 0.1 | 1.15(0.03) | 1.17(0.04) | 1.15(0.03) | 1.16(0.03) |
+| 0.3 | 1.06(0.02) | 1.06(0.02) | 1.04(0.02) | 1.03(0.02) |
 | 1 | 1.02(0.01) | 1.01(0.01) | 1.02(0.01) | 1.01(0.01) |
+
+The affected criteria in both forms (asked for by gate G52 B; the first form is the committed one and decides):
+
+| | control over the whole free part (committed) | control at the same place |
+|---|---|---|
+| 2.3, cold side 6 and 4: smallest z of the excess (at least 3) | +5.62, +8.39: pass | +8.26, +12.34: pass |
+| 2.4, cold side 6 and 4: z of its fall with speed (at least 3) | +4.79, +10.23: pass | +5.44, +12.72: pass |
+| 3.1: rank correlation with Pe (at most -0.8) | **-0.72: fail** | -0.91: pass |
+| 7.1: heat bath, z of the excess (at least 3) | +4.71: pass | +7.42: pass |
+| 4.2: whole finished cells | pass | the same numbers: place is the same already |
+
+**The excess sits close behind the front.** Further back the same reading takes the apparent excess away:
+
+* *10 to 30 behind:* it is left at v = 0.003 (1.44(0.20) with cold side 6, 1.65(0.12) with 4), is not seen at 0.01 (1.02(0.08), 1.07(0.07)), and is small at 0.1
+  (1.08(0.03) with both, z +2.7 and +3.1).
+* *30 to 55 behind:* the front's bins lie 7 to 38 from the seed line, where a slowly cooled cell holds more. The exit test's log gives front / uniform there as 1.28(0.06) at v = 0.1
+  with cold side 6 (z +4.4) and 1.35(0.06) with 4 (z +6.3). At the same place it is 0.98(0.04) and 1.07(0.05); for v from 0.01 to 10 none of the 14 comparisons
+  differs from 1 by three errors. The ratios of the far zone in `exit_test.log`, and in the upper row of the figure `front_over_uniform.png`, are therefore an effect of the
+  control's place, not of the front. No criterion used them. At v = 0.003 the far zone was not read again.
 
 So the size of the excess at the slowest speed depends on where and when it is read. With the front read from Y = 30 to 68 it is 2.15 against the whole free part and 2.55
 at the same place; early on the way, Y = 30 to 37, it is 2.71 and 2.16 on the same runs, and 2.51 and 2.10 on the new runs of Section 5 (cold side 6,
@@ -250,7 +270,8 @@ sides and at 0.3 with cold side 6 (z +3.6; with cold side 4 z +2.2), and it is a
 
 The rank correlation of front / uniform (near) with Pe is -0.72 over the 12 conditions; the line asks for -0.8 or less. The two conditions with the wide
 ramp break the order: 0.83(0.09) at v = 0.01 and 0.97(0.04) at v = 0.1, while other widths at the same Pe give 1.37(0.06) and 1.34(0.02), and
-1.06(0.02). So Pe alone does not order these runs. A likely reason, seen only afterwards, is that the cell is too short for the wide ramp. New runs with
+1.06(0.02). So Pe alone does not order these runs. (The program computed Pe with rounding errors, which put conditions of equal Pe in an
+accidental order; taken as equal they give -0.75, `same_place.log`. The line fails either way.) A likely reason, seen only afterwards, is that the cell is too short for the wide ramp. New runs with
 lines fixed beforehand agree with it (Section 5).
 
 Reported: at speeds up to 0.1 a third to a half of the mismatches behind the front have no partner on their piece of ribbon behind the line (0.50 at v = 0.003, 0.36 at
@@ -344,6 +365,9 @@ was changed:
    criterion, no verdict): the place-matched ratio is reported beside the committed one (Section 3.2). Section 2 calls 4.2 "the direct test of the
    expectation that a slow front suppresses defects". That is wrong and is left there because the protocol is not edited: 4.2 compares two finished
    cells after equal total time; the direct test is 2.3 (Section 3.4). "Fed from the hot side" is now "consistent with".
+8. *The affected criteria with the control at the same place* (asked for by the gates thread for G52 B): both forms stand in Section 3.2. One verdict differs between them:
+   3.1 fails as committed and would pass at the same place. The committed form decides: 3.1 stays failed. The same reading showed that the excess in the far zone,
+   which the log prints and no criterion uses, comes from the control's place.
 
 **Before the protocol commit, after the first dry run on pilot seeds** the criteria below were changed. Some changes made them
 easier to meet. That is allowed before production and with other seeds, but a reader should see what it did, so the first versions are

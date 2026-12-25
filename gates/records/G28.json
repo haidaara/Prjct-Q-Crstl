@@ -1,7 +1,7 @@
 {
  "gate": "G28",
  "title": "Ledger of constants, step 1: extraction",
- "commit": "b529436c0f9bce9ddc2a483f83f203de0a20e620",
+ "commit": "0a6c800345af43721e2cf60fd11ed75558136426",
  "passed": true,
  "lines_passed": 3,
  "lines_unjudged": 0,
@@ -24,6 +24,5 @@
   }
  ],
  "findings": [],
- "seconds": 0.0,
- "on_the_merged_tree_M": "M: 3 of 3, every text as on T; two line numbers in the ledger moved with src/sampler/fast/__init__.py (41 to 47, 127 to 189). logs/g46/M/G28.log"
+ "seconds": 0.3
 }
