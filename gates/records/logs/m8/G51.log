@@ -1,0 +1,11 @@
+[pass] A v 0.03 near: staircase 15.22, front 15.64 per 1,000 tiles, ratio 0.9737(0.0453); three errors 14%, not excluded by them: a difference of 16%
+[pass] A v 0.03 mid: staircase 9.40, front 9.80 per 1,000 tiles, ratio 0.9600(0.0634); three errors 19%, not excluded by them: a difference of 23%
+[pass] A v 0.3 near: staircase 51.41, front 49.79 per 1,000 tiles, ratio 1.0326(0.0202); three errors 6%, not excluded by them: a difference of 9%
+[pass] A v 0.3 mid: staircase 31.94, front 31.29 per 1,000 tiles, ratio 1.0208(0.0243); three errors 7%, not excluded by them: a difference of 9%
+[pass] B pcgkernel: density near: p 0.7422; 27.17(0.65) against 27.47(0.63) with the shipped generator; three errors 10%, not excluded by them: a difference of 11%
+[pass] B pcgkernel: density mid: p 0.8649; 16.44(0.65) against 16.59(0.64) with the shipped generator; three errors 16%, not excluded by them: a difference of 17%
+[pass] B pcgkernel: energy after settling: p 0.6348; 80.1(4.1) against 83.35(5.4) with the shipped generator; three errors 25%, not excluded by them: a difference of 28%
+[pass] B mt19937: density near: p 0.5030; 26.87(0.63) against 27.47(0.63) with the shipped generator; three errors 10%, not excluded by them: a difference of 12%
+[pass] B mt19937: density mid: p 0.7522; 16.31(0.62) against 16.59(0.64) with the shipped generator; three errors 16%, not excluded by them: a difference of 18%
+[pass] B mt19937: energy after settling: p 0.7535; 81(5.1) against 83.35(5.4) with the shipped generator; three errors 27%, not excluded by them: a difference of 30%
+G51 PASSED: 10 of 10 lines, 0 findings, 12.5 s

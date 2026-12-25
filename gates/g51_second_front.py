@@ -281,7 +281,8 @@ def close():
             x, y = ([T.front_zone(r, g, z) for r in rows] for rows in (a, b))
             ratio, error = T.paired_ratio(x, y)
             gate.line(f"A v {v:g} {zone}", T.within(ratio, error, 0.05),
-                      f"staircase {np.mean(x):.2f}, front {np.mean(y):.2f} per 1,000 tiles, ratio {ratio:.4f}({error:.4f})")
+                      f"staircase {np.mean(x):.2f}, front {np.mean(y):.2f} per 1,000 tiles, ratio {ratio:.4f}({error:.4f}); three errors {3 * error:.0%}, "
+                      f"not excluded by them: a difference of {abs(ratio - 1) + 3 * error:.0%}")
     if (OUT / "b.json").exists():
         theirs = T.stored(CONDITION)
         for name in ("pcgkernel", "mt19937"):
@@ -292,7 +293,8 @@ def close():
                               ("energy after settling", lambda r: r["settled"]["E"])):
                 x, y = [get(r) for r in mine], [get(r) for r in theirs]
                 p, (m, dm), (n, dn) = T.welch(x, y), T.mean_error(x), T.mean_error(y)
-                gate.line(f"B {name}: {what}", p > P_LINE, f"p {p:.4f}; {m:.4g}({dm:.2g}) against {n:.4g}({dn:.2g}) with the shipped generator")
+                gate.line(f"B {name}: {what}", p > P_LINE, f"p {p:.4f}; {m:.4g}({dm:.2g}) against {n:.4g}({dn:.2g}) with the shipped generator; three errors {3 * np.hypot(dm, dn) / n:.0%}, "
+                                                                f"not excluded by them: a difference of {(abs(m - n) + 3 * np.hypot(dm, dn)) / n:.0%}")
     else:
         gate.unjudged("B other generators", "waits for the store of M8")
     gate.close()
