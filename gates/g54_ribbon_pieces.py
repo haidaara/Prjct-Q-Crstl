@@ -310,6 +310,8 @@ def close():
             g.line(f"C {int(name.split('/')[0]):,} tiles, beta {beta:g}: K within {room:.0%} of {ref}", abs(m["K"] - ref) - 3 * m["error"] <= room * ref,
                    f"K = {m['K']:.4f}({m['error']:.4f}), off by {off:.1%}; |r| from 5 to {m['limit']:.1f}; up to half of it {m['K_half'][0]:.4f}({m['K_half'][1]:.4f}); "
                    f"strain taken out {m['K_strain_out'][0]:.4f}({m['K_strain_out'][1]:.4f}); integrated time of the energy {m['tau_int_energy_in_readings']:.2f} readings")
+            print(f"  residuals of net^2 by |r| from 5 on, over their scatter between the chains: "
+                  + " ".join(f"{x:+.4f}/{y:.4f}" for x, y in zip(m["residuals"], m["residual_scatter"])))
     g.close()
 
 

@@ -13,6 +13,7 @@ A line with p < 0.001 is made again once with fresh seeds and 4 times the runs o
 
 Run:  python gates/g53_long_hot.py run [WORKERS] | close
 """
+import json
 import os
 import sys
 
@@ -86,6 +87,7 @@ def close():
 
     mine = np.array([hot_quantities(C, H.path("g53", k)) for k in range(T.RUNS)])
     theirs = np.array([hot_quantities(C, hot_file("w55", k)) for k in range(T.RUNS)])
+    (OUT / "hot_quantities.json").write_text(json.dumps({"order": "energy, drift 34-49, drift 49-64", "long": mine.tolist(), "production": theirs.tolist()}))
     for i, name in enumerate(("energy", "mean square drift, rows 34 to 49", "mean square drift, outermost three rows")):
         line(f"hot starts: {name}", mine[:, i], theirs[:, i])
     rows = {}
