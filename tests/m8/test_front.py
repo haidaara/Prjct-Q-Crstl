@@ -304,3 +304,8 @@ def test_charges_count_every_mismatch_of_the_region_once():
     region = y <= C.STRIP + C.HALFWAY
     assert got["count"] == np.bincount(families[region], minlength=5).tolist()
     assert all(0 <= u <= n and (n - u) % 2 == 0 for u, n in zip(got["unpaired"], got["count"]))
+    # each cut piece: its net side is its drift along its own edges, times -2 / sqrt 5, within 1
+    p = got["pieces"]
+    assert 0.5 < p["worst"] <= 1 + 1e-9
+    assert p["n"] > 50 and p["net2"] > 0 and p["net_x"] < 0
+    assert p["forced"] <= sum(got["unpaired"])

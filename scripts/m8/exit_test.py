@@ -372,13 +372,37 @@ def part7(L):
         L(f"    v {P.SLOWEST:g}, cold {cold:g}: near {pm(row['near'])}, mid {pm(row['mid'])}, far {pm(row['far'])}, drift {pm(row['drift'], 3)}, energy after settling {pm(row['settled'], 1)}")
 
 
+# ---------------------------------------------------------------- part 8
+def part8(L):
+    L("\nPART 8. Mismatches that the frozen drift of the ribbons makes unavoidable (research note, Section 6)")
+    L("  region between the strip and 36 edge lengths from it when the front has just passed that line (controls: at")
+    L("  time 18.5 / v); every ribbon cut where it leaves the region; means per run")
+    out = RESULTS["pieces"] = {}
+    for cold in P.COLD:
+        for v in P.SPEEDS:
+            for kind in ("front", "uniform"):
+                rows = [r["charges"] for r in get(kind, v, cold=cold) if "pieces" in r["charges"]]
+                if len(rows) < 2:
+                    continue
+                row = {"count": [sum(q["count"]) for q in rows], "unpaired": [sum(q["unpaired"]) for q in rows],
+                       "forced": [q["pieces"]["forced"] for q in rows],
+                       "x2": [q["pieces"]["x2"] / q["pieces"]["n"] for q in rows],
+                       "net2": [q["pieces"]["net2"] / q["pieces"]["n"] for q in rows]}
+                out[f"{cold:g}/{v:g}/{kind}"] = row
+                L(f"    cold {cold:g} v {v:<6g} {kind:8s} mismatches {pm(row['count'], 1)}, unpaired {pm(row['unpaired'], 1)}, forced by the drift at least {pm(row['forced'], 1)}; "
+                  f"per piece: drift squared {pm(row['x2'], 3)}, net side squared {pm(row['net2'], 3)}")
+    worst = [r["charges"]["pieces"]["worst"] for runs in RUNS.values() for r in runs if "pieces" in r.get("charges", {})]
+    L.criterion("8.1", f"on every cut piece of every ribbon |net side + 2 x drift / sqrt 5| is at most 1 ({len(worst)} runs, largest {max(worst, default=math.nan):.6f})",
+                bool(worst) and max(worst) <= 1 + 1e-9)
+
+
 def main(argv):
     if "--dry" in argv:
         P.DRY = True
         C.STORE_PREFIX = "dry_"
     L = Log()
     load()
-    for part in (part1, part2, part3, part4, part5, part6, part7):
+    for part in (part1, part2, part3, part4, part5, part6, part7, part8):
         part(L)
     good = sum(p for _, p in L.criteria)
     L(f"\nCRITERIA: {good} of {len(L.criteria)} passed" + ("" if good == len(L.criteria) else "; failed: " + ", ".join(n for n, p in L.criteria if not p)))

@@ -9,7 +9,7 @@ This is an **ordering front**, not growth by attachment. The number of tiles is 
 is no surface at which tiles arrive, and the hot tiling stands in for the liquid. Route 8b
 (attachment) is decided after this milestone.
 
-How each source was read is stated in Section 7. "Extract" means a machine summary of the
+How each source was read is stated in Section 8. "Extract" means a machine summary of the
 page or its abstract, not my own reading of it.
 
 ## 1. What is known about moving cold fronts
@@ -202,7 +202,60 @@ assumes that the cold tiling still flows as in equilibrium. The gap is the memor
 traps hold. It narrows only for the slowest front with the warmer cold side (0.002 against
 0.02).
 
-## 6. What M8 measures because of this
+## 6. An exact statement: which mismatches a front has to leave
+
+A ribbon is a row of tiles that share edges of one direction e_a. M7 gives each mismatch on it a
+side, +1 or -1, and a balance law for the whole ribbon (`docs/m7`; `docs/theory/ribbon-charge.md`,
+Theorems 2 and 4). The proof adds up one tile at a time, so it also holds for any piece of a ribbon.
+
+**Statement.** Cut a ribbon of family a at two rungs. Let net be the sum of the sides of the
+mismatches strictly between them. Let s_in and s_out be the arrow signs that the first and the last
+tile of the piece put on the two cut rungs (0 if the rung carries a double arrow or none). Let d be
+the displacement in the lattice from the first cut rung to the second, with parts d_par in the plane
+of the tiling and d_perp in the conjugate plane. Then, in every state,
+
+    2 net + s_out - s_in = -(2 / sqrt 5) (d_par . e_a - d_perp . e_a^perp).
+
+*Proof.* Every tile (a, b) has exactly one single-arrow rung among its two rungs of family a (Lemma 1
+there). Its signed contribution q depends only on the shape and the handedness g of the tile
+(Lemma 2 there). Adding q along the piece counts every inner single-arrow rung twice when it is
+mismatched, with its side, and zero times when it is matched. Each cut rung is counted once. This is
+the left side. On the right, a tile moves the cut by g e_b. For b - a = 1, 2, 3, 4 the difference
+e_b . e_a - e_b^perp . e_a^perp is +, -, -, + (sqrt 5) / 2, and -(2 / sqrt 5) g times it is q. The sum
+over the tiles is the right side. QED.
+
+**Corollary (drift and mismatches).** Let x = d_par . e_a, the distance by which the ribbon drifts
+along its own edges over the piece. Then
+
+    | net + (2 / sqrt 5) x | <= 1.
+
+*Proof.* d is a sum of steps +-e_b with b different from a. Let m be the sum of its five components.
+Because cos 72 + cos 144 = -1/2, the two projections of a step along e_a add to minus a half of its
+component, so d_perp . e_a^perp = -m / 2 - x. The statement becomes
+net = -(2 / sqrt 5) x - m / (2 sqrt 5) + (s_in - s_out) / 2. The lower index of a rung is 1, 2 or 3,
+and s is not 0 only at 2. Both cut rungs at 2: m = 0 and the last term is at most 1. One of them at
+2: |m| = 1, and at most 1 / (2 sqrt 5) + 1/2 = 0.72. Neither: |m| <= 2, at most 0.45. QED.
+
+What it says for a front:
+
+* A piece of ribbon without mismatches drifts by at most sqrt 5 / 2 = 1.12 edge lengths, however
+  long it is. A piece that drifts by x holds at least (2 / sqrt 5) |x| - 1 mismatches.
+* Behind the front the ribbons are held at the seed. At the front they join the hot tiling, whose
+  ribbons wander. If the ribbon crosses the front line at a distance x from where the seed would have it,
+  the cold piece behind the front holds that charge, within 1, and no flip inside the piece can remove
+  it. It leaves only across the front line. So the mismatches that are single (|net| per piece)
+  are the frozen drift of the ribbons, and nothing else. Pairs (+1 and -1 on the same piece)
+  are the part that annealing at rest can still remove, or that sits in traps.
+* In the finished periodic cell the ribbons close, so the charge of each is fixed by the cell, and
+  the sections cut by the two meeting fronts exchange the rest where they meet.
+
+The statement is checked in `tests/m8/test_ribbon_pieces.py` on random pieces of all ribbons of a
+199-tile cell at three temperatures. It is a corollary of the balance law, not a new law. The step
+that I did not find written in the sources read is the use for pieces and the bound by the drift
+in the plane; the credit list in `docs/theory/ribbon-charge.md` (Tang and Jaric for the pairing of
+shapes along a row) holds here too.
+
+## 7. What M8 measures because of this
 
 1. Mismatch density behind the front at equal distance and at equal time since it passed, for
    speeds from 0.003 to 1, with the matched uniform cooling and the instant quench from the
@@ -215,7 +268,7 @@ traps hold. It narrows only for the slowest front with the warmer cold side (0.0
 6. The heat-bath rule at one speed, to see that the sign of the effect is not a property of
    the Metropolis rule.
 
-## 7. Sources and how they were read
+## 8. Sources and how they were read
 
 | Source | Read |
 |---|---|

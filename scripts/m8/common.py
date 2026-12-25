@@ -41,6 +41,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.lattice.long_cells import long_cell  # noqa: E402
+from src.lattice.state import E_PAR  # noqa: E402
 from src.measures import ribbons as R  # noqa: E402
 from src.sampler.fast.front import FrontSampler, flat, moving_front, uniform_ramp  # noqa: E402
 
@@ -62,6 +63,16 @@ HALFWAY = 36              # edge lengths from the strip at which the charges are
 WAVES = ((1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3), (0, 4))
 
 _BUILT = {}
+
+
+def _steps():
+    """Drift along e_a of a walk that crosses the tile (a, b) from its back rung to its front rung."""
+    e = np.array(E_PAR)
+    ahead = e[:, None, 0] * e[None, :, 1] - e[:, None, 1] * e[None, :, 0] > 0
+    return np.where(ahead, 1.0, -1.0) * (e @ e.T)
+
+
+_STEP = _steps()
 
 
 class Cell:
@@ -205,24 +216,45 @@ def charges(f):
     """Mismatches as charges of their ribbons (M7: side +1 or -1, conserved per ribbon), in the
     region between the strip and HALFWAY edge lengths from it. Every ribbon is cut where it
     leaves the region; a piece with sides that do not cancel has its partners outside. Per
-    family: mismatches in the region, and the sum over pieces of |sum of sides| (unpaired)."""
+    family: mismatches in the region, and the sum over pieces of |sum of sides| (unpaired).
+
+    ``pieces`` compares each cut piece with its drift x along its own edges between the two
+    cut rungs (research note, Section 6): number of pieces, sum of x^2, sum of net^2, sum of
+    net * x, the mismatches that the drift makes unavoidable (the least whole number not below
+    2 |x| / sqrt 5 - 1), and the largest |net + 2 x / sqrt 5|, which cannot pass 1."""
     count, unpaired = [0] * 5, [0] * 5
-    for r in R.ribbons(f.faces(), f.periods, f.index_offset):
-        if not r.mismatches:
-            continue
+    nets, drifts = [], []
+    faces = f.faces()
+    for r in R.ribbons(faces, f.periods, f.index_offset):
         a = r.family
         y = f.across(np.array([low for low, _ in r.rungs], dtype=float) + 0.5 * np.eye(5)[a])
         side = np.zeros(len(y), dtype=int)
         for k, q in r.mismatches:
             side[k] = q
         inside = y <= STRIP + HALFWAY
-        if not inside.all():                      # start the walk where the ribbon is outside
+        step = np.array([_STEP[a][j if i == a else i] for _, i, j in (faces[t] for t in r.tiles)])
+        whole = bool(inside.all())
+        if not whole:                             # start the walk where the ribbon is outside
             turn = -int(np.argmin(inside))
-            inside, side = np.roll(inside, turn), np.roll(side, turn)
-        piece = np.cumsum(~inside)[inside]
+            inside, side, step = np.roll(inside, turn), np.roll(side, turn), np.roll(step, turn)
         count[a] += int(np.abs(side[inside]).sum())
-        unpaired[a] += int(np.abs(np.bincount(piece, weights=side[inside])).sum()) if len(piece) else 0
-    return {"count": count, "unpaired": unpaired}
+        if whole:
+            unpaired[a] += abs(int(side.sum()))
+            continue
+        # rung k stands behind tile k; a piece lies between the outside rungs p and q
+        x = np.concatenate([[0.0], np.cumsum(step[1:]), [step[1:].sum() + step[0]]])
+        charge = np.concatenate([[0], np.cumsum(side[1:]), [side[1:].sum()]])
+        outside = np.append(np.flatnonzero(~inside), len(inside))
+        for p, q in zip(outside[:-1], outside[1:]):
+            if q - p > 1:
+                nets.append(int(charge[q - 1] - charge[p]))
+                drifts.append(float(x[q] - x[p]))
+                unpaired[a] += abs(nets[-1])
+    net, x = np.array(nets), np.array(drifts)
+    forced = np.maximum(0, np.ceil(2 / math.sqrt(5) * np.abs(x) - 1 - 1e-9))
+    return {"count": count, "unpaired": unpaired,
+            "pieces": {"n": len(net), "x2": float(x @ x), "net2": int(net @ net), "net_x": float(net @ x),
+                       "forced": int(forced.sum()), "worst": float(np.abs(net + 2 / math.sqrt(5) * x).max())}}
 
 
 def reading(c, f):

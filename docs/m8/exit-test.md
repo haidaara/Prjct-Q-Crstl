@@ -157,7 +157,21 @@ Cold sides 2, 2.5, 3, 3.5, 5 beside 4 and 6, at v = 0.01 and 0.1, fronts and con
   matched uniform cooling.
 * Reported: heat bath at v = 0.1; a front of v = 0.001 with both cold sides, 20 runs.
 
-### 2.9 Power
+### 2.9 Part 8: mismatches made unavoidable by the frozen drift
+
+Research note, Section 6: on a piece of a ribbon cut at two edges, the net side of the mismatches equals
+-2 / sqrt 5 times the drift of the piece along its own edges, within 1. This is proved; the runs test that
+code and proof speak of the same thing.
+
+* **8.1** The bound holds on every cut piece of every ribbon in every production run, read when the front has
+  passed 36 edge lengths from the strip (controls: at time 18.5 / v).
+* Reported: how many of the mismatches behind the front are unpaired, and how many the drift alone makes
+  unavoidable, front and control, by speed.
+
+This part was added after the dry runs. The reading does not touch the course of a run. Six conditions
+of the dry run were made again with it: 24 runs, every other number the same digit for digit.
+
+### 2.10 Power
 
 From the scatter of the dry run (four runs per condition), with 40 runs and the size of the effects seen
 there, the expected distances from zero in standard errors are: 2.1 at least 9; 2.2 above 30; 2.3 at least 5; 2.4
@@ -168,7 +182,7 @@ so these are rough. The criteria most at risk are:
   v = 0.1. With 40 runs an excess of 15% would be seen. The physical argument (mismatches move freely
   at every temperature, also under heat bath) says it should be there, so the criterion stays.
 * 6.1 and 6.2: a real change of 15% (10%) is allowed for; the errors of the wide cells (20 runs) are about 5%.
-* 1.1 has no tolerance: one failure in 3,320 runs fails it.
+* 1.1 and 8.1 have no tolerance: one failure in 3,320 runs fails it.
 
 Among the 32 comparisons of 4.2 one would fall below -3 by chance in about 7% of all repetitions if front and control were equal.
 A failed criterion is reported as failed, with its explanation in Section 3.
