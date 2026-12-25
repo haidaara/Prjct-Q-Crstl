@@ -27,6 +27,9 @@ F. 10,000 random pairs (vertex with an allowed flip, time) on the cell with a po
    sampler stops the flip exactly when t >= t_0 + w / v (a third of the times are drawn within 1e-3 of the ramp's length from there).
    Printed: how many hexagon centres of allowed flips lie inside the shape, and the deepest, over all slots of the state.
 
+A, B and C are judged twice: as the protocol first had them (every table point; any point of the shadow), and as amended after a trial of this script had
+shown that the first form fails. The first form decides.
+
 Run:  python gates/g62_front_way.py
 """
 import math
@@ -215,8 +218,9 @@ def lines_cd():
             table = arrival_map(C.BASE.periods, "bent", shape_at(form, along)).table
             x, y, s = seen_from(table_points(table), along)
             half = math.pi * form[1] if form[0] == "disc" else ELLIPSES[form].perimeter() / 2
-            more = (table.ravel() - np.minimum(s, HEIGHT - s))[~inside(form, x, y)]
-            c.append((form, along, float(more.min()), float(more.max()), half))
+            every, out = table.ravel() - np.minimum(s, HEIGHT - s), ~inside(form, x, y)
+            more = every[out]
+            c.append((form, along, float(more.min()), float(more.max()), half, float(every.min()), int((every < -1e-9).sum())))
             print("C", c[-1], flush=True)
             if along != PLACES[1]:
                 continue
@@ -292,6 +296,15 @@ def main():
     a, b = line_a(), line_b()
     c, d = lines_cd()
     e, f = lines_ef()
+    # The three lines as first written, before the runner's trial had shown that they cannot hold (protocol, 14:32 UTC): the first form decides.
+    g.line("A as first written, every table point", max(max(r[2], r[4], r[7]) for r in a) <= 0.01,
+           f"largest difference {max(r[7] for r in a):.3f}, deeper than {DEEP} inside the disc, where no way leads and no flip reads")
+    g.line("B as first written, random points of the shadow", max(r[6] for r in b) <= 0.02,
+           f"5,000 points a shape and place, read by bilinear interpolation: largest difference {max(r[6] for r in b):.3f}, beyond 0.02 in up to {100 * max(r[7] for r in b):.2g}%: the kink "
+           "on the axis where the two arms meet is rounded by the table's spacing of 0.25")
+    g.line("C as first written, every table point", all(r[5] >= -1e-9 and r[3] <= r[4] for r in c),
+           f"way minus straight way down to {min(r[5] for r in c):.2f}, all inside the obstacle, where a point takes the value of the nearest outline point")
+    # The amended lines and the three that never changed.
     outside, shade, skin, core = (max(r[k] for r in a) for k in (2, 3, 4, 7))
     g.line("A disc against the closed formula", max(outside, skin) <= 0.01,
            f"radius 3, 6, 10, 14 at 3 places, every table point: largest difference outside the disc {outside:.2g} (in the shadow {shade:.2g}, "
