@@ -130,7 +130,7 @@ stored chains).
 
 ### 25 December, 15:05 UTC: choices for G29P, G30P, G36P, G45P, before their runs
 
-Programs on befst5 a6c048d, none has run on its own seeds. Accepted, with four conditions:
+Programs on befst5 a6c048d, none has run on its own seeds. Accepted, with three conditions:
 - G29P: the twelve inner temperatures 0.25 to 3.5 on 76, 199, 521 tiles, five
   temperatures 0.05 apart at each, 16 new chains each; G29's own stored chains for 521
   tiles at beta 1, 1.5, 2, 2.5, 3. Flagged points unjudged and counted. Accepted.
