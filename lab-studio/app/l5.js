@@ -405,7 +405,7 @@ window.L5 = (() => {
     const area = (lo, hi, col) => { ctx.beginPath(); shown.forEach((r, k) => (k ? ctx.lineTo(q.X(r), q.Y(hi(r))) : ctx.moveTo(q.X(r), q.Y(hi(r))))); for (let k = shown.length - 1; k >= 0; k--) ctx.lineTo(q.X(shown[k]), q.Y(lo(shown[k]))); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
     area(() => 0, (r) => r[4], C.single); area((r) => r[4], (r) => r[2], C.pair);
     ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ink; const yb = q.Y(S.info.bound); ctx.beginPath(); ctx.moveTo(pad.l, yb); ctx.lineTo(g.w - pad.r, yb); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = C.ink; ctx.textAlign = "right"; ctx.fillText(`ribbon bound ${S.info.bound}`, g.w - pad.r - 2, yb - 4); ctx.textAlign = "start";
+    ctx.fillStyle = C.ink; ctx.textAlign = "right"; ctx.fillText(`ribbon bound ${S.info.bound} (a floor; not always reached)`, g.w - pad.r - 2, yb - 4); ctx.textAlign = "start";
     // temperature in its own strip, infinity at the top edge
     const top = bottom + 6, base = g.h - 13, ts = shown.map((r) => (r[1] === null || r[1] === 0 ? Infinity : r[1] === "inf" ? 0 : 1 / r[1])), tm = Math.max(0.5, ...ts.filter((t) => t !== Infinity));
     ctx.strokeStyle = C.muted; ctx.beginPath(); shown.forEach((r, k) => { const y = base - (base - top) * Math.min(1, ts[k] / tm); k ? ctx.lineTo(q.X(r), y) : ctx.moveTo(q.X(r), y); }); ctx.stroke();

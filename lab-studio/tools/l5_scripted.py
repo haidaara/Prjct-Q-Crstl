@@ -43,12 +43,20 @@ def register(spec):
     M7.LAYOUTS["lab"] = (spec["tiles"], spec["patch"], "none", (M7.disc(3.0),))
     lay = M7.layout("lab")
     state, O, R = lay.state, M7.O, M7.R
-    lay.wall_mid = M7.np.concatenate([w["midpoints"] for w in O.walls(state, [t for _, t in obstacles])])
+    walls = O.walls(state, [t for _, t in obstacles])
+    lay.wall_mid = M7.np.concatenate([w["midpoints"] for w in walls])
+    # M7's measure checks the labels of the wall vertices for every kind but "none"
+    lay.kind, lay.wall_vertices = "mixed", sorted({low for w in walls for low, _ in w["edges"]})
+    lay.obstacle_tiles = sum(len(t) for _, t in obstacles)
     for kind, serials in obstacles:
         for t in serials:
             state.remove_tile(t) if kind == "pore" else state.pin(t)
     lay.counts = O.check_layout(state)
-    table = R.ribbons(M7.OpenSampler(state, 0.0, seed="probe").faces(), lay.periods, state.index_offset)
+    probe = M7.OpenSampler(state, 0.0, seed="probe")
+    lay.start_energy = probe.energy
+    table = R.ribbons(probe.faces(), lay.periods, state.index_offset)
+    lay.closed_ribbons = sum(1 for r in table if r.closed)
+    lay.open_ribbons = len(table) - lay.closed_ribbons
     lay.n, lay.invariants, lay.bound, lay.start_net = (state.n_vertices, R.invariants(table), R.lower_bound(table),
                                                        lay.net_by_end(table))
     return "lab"
@@ -76,7 +84,8 @@ def main():
             pieces.append([beta, now])
             sweeps -= now
     lay = M7.layout(name)
-    out = {"n": lay.n, "counts": lay.counts, "bound": lay.bound, "pieces": len(pieces),
+    out = {"n": lay.n, "counts": lay.counts, "bound": lay.bound, "kind": lay.kind,
+           "wall_vertices": len(lay.wall_vertices), "pieces": len(pieces),
            "hot_sweeps": M7.hot_sweeps(lay), "stops": []}
     for stop in spec["stops"]:
         run = {"layout": name, "seed": spec["seed"], "start": spec["start"], "stages": pieces[:stop]}

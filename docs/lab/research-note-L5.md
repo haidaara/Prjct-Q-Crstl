@@ -21,12 +21,16 @@ wall is not enclosed by tiles, so it never moves and its labels never change. He
 1. a wall vertex with n_a ≤ k stays on that side of line (a, k) for ever. If the whole wall lies
    on one side, the line passes beside the pore and stays on that side. If not, the line meets
    the wall, and it does so at the wall edges that join k to k + 1: these are fixed too;
-2. so (family, line) names a ribbon for the whole run, and a line cut by a pore falls into pieces
-   whose ends tell them apart. The page uses this for its names: 2:0a is family 2, line 0,
-   piece a.
+2. a flip re-routes a ribbon only inside the flipped hexagon, between the same two outline edges of
+   it **[M7, Section 2]**. So a piece keeps its pair of end rungs, which the labels alone would not
+   tell when a line meets a wall more than twice, and a ribbon keeps its line. Hence (family, line)
+   names a ribbon for the whole run, and a line cut by a pore falls into pieces whose ends tell
+   them apart. The page uses this for its names: 2:0a is family 2, line 0, piece a.
 
-On a periodic cell k is counted modulo the number of lines of the family, gcd(p₁ₐ, p₂ₐ) for the
-cell's two periods p₁, p₂ (521 tiles: 23 lines in all). Checked: every ribbon of every M7 layout
+On a periodic cell "side" is meant in the plane that covers the cell: a ribbon never passes any copy
+of the pore. There k is counted modulo the number of lines of the family, gcd(p₁ₐ, p₂ₐ) for the
+cell's two periods p₁, p₂ (521 tiles: 23 lines in all). Names need no wall: the Independent review
+followed every ribbon of clean cells sweep by sweep (4,000 sweeps per case) and found no name changed. Checked: every ribbon of every M7 layout
 lies on one line, the names are the same after a run as before (the engine refuses to go on when
 a ribbon is lost or a new one appears, at every reading), and M7's own check that all wall
 labels are in place is read in the acceptance test.

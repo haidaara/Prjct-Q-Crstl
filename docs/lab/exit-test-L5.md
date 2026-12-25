@@ -32,7 +32,7 @@ ribbons with a pair, net sides changed, closed and open ribbons with a net side,
 by family, flips. Per ribbon: family, tiles, open or closed, mismatches of side + and −, net, D. Also
 equal: all 90 energies of the first run's curve and the size of the damage zone (125 vertices). M7
 has no layout with pores and pins together; there the script cuts and pins the listed tiles with M7's
-state functions and measures with M7's `measure`.
+state functions and measures with M7's `measure`, its check of the wall labels included.
 
 ## 2. "Highlight any ribbon and see that it cannot cross a pore" (part 3)
 
@@ -43,14 +43,14 @@ state functions and measures with M7's `measure`.
   the 32 edges of the wall.
 - A tap picks one ribbon of a tile, a second tap the other.
 
-## 3. The other checks (43 of 43 in all)
+## 3. The other checks (44 of 44 in all)
 
 | Part | What | Result |
 |---|---|---|
 | 4 | editor: tile by tile and back, ⇄, slider, Remove; too large, unknown kind and empty obstacles refused with a reason, the layout stays; locked during a run | pass |
 | 5 | a run steered on the way (walls heated, plan replaced) made again by the engine from its file; one changed number is found; the file shown without Python with the same counts; `front` refused | pass |
 | 6 | touch: tap places and highlights, two fingers zoom, one finger drags and places nothing | pass |
-| 7 | paint at 1440x900 and 1366x768: 23 of 23 mismatches red and none of 951 other edges, pore dark, pins hatched, nothing cut off or overlapping | pass |
+| 7 | paint at 1440x900 and 1366x768: 23 of 23 mismatches red and none of the 964 other edges (all 987 edges looked at), pore dark, every pinned tile hatched, nothing cut off or overlapping | pass |
 | – | no page errors | 0 |
 
 ## 4. Unit tests and earlier stages
@@ -79,3 +79,17 @@ both compilers (`.github/workflows/windows.yml`).
 First Windows run (d68f0ef): 528 unit tests passed on both machines, `check-l5` passed with gcc and
 stopped with ziglang. The page was right: that machine finished a plan while the check still meant to
 press "Run to the end", a button that is off by then. The check now allows for it.
+
+## 7. Independent review (25 December 2026): passed, three findings corrected
+
+The reviewer's own energy, ribbon list and wall check, sharing no code with `src/measures/ribbons.py`,
+agreed with the engine at 65 of 65 moments on five layouts. Corrected since:
+
+1. For pores and pins together `l5_scripted.py` had left M7's layout kind at "none", which switches
+   M7's check of the wall labels off. It is on now, and reads false when a wall vertex is moved.
+2. "No other edge is red" looked at two edges of each tile and so missed a third of all edges. It
+   now looks at every edge once.
+3. The dashed line of the curve now says "a floor; not always reached".
+
+The hatching of pinned tiles was accepted at 90 %; all are now required. The research note's label
+argument cites M7's local fact about flips where it needs it.
