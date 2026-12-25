@@ -1,0 +1,5 @@
+more_stair_0.3.jsonl: 800 rows from the other machine, 0 made here before; drawn now: ['gates/m8/G51/stair/0.3/11/5', 'gates/m8/G51/stair/0.3/21/2']
+  2 rows made on both machines, all fields but the seconds; rows counted again: 800; faults: none
+more_fine_0.3.jsonl: 800 rows from the other machine, 0 made here before; drawn now: ['gates/m8/G51/fine/0.3/15/13', 'gates/m8/G51/fine/0.3/12/13']
+  2 rows made on both machines, all fields but the seconds; rows counted again: 800; faults: none
+in the store now

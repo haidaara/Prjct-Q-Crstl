@@ -1,0 +1,32 @@
+{
+ "more_stair_0.3.jsonl": {
+  "rows": 800,
+  "sha256": "a29f0db23e5ed14ad5aae851e40ac54f3cf925eadba1756e294ddd2e4452a9ed",
+  "machine": "M8 thread's",
+  "drawn after arrival": [
+   "gates/m8/G51/stair/0.3/11/5",
+   "gates/m8/G51/stair/0.3/21/2"
+  ],
+  "made on both": [
+   "gates/m8/G51/stair/0.3/11/5",
+   "gates/m8/G51/stair/0.3/21/2"
+  ],
+  "fields compared": 7,
+  "faults": []
+ },
+ "more_fine_0.3.jsonl": {
+  "rows": 800,
+  "sha256": "7561af3a227c5810438e0a51192ac5ac2f619af5803d7789f3cd7806945f6607",
+  "machine": "M8 thread's",
+  "drawn after arrival": [
+   "gates/m8/G51/fine/0.3/15/13",
+   "gates/m8/G51/fine/0.3/12/13"
+  ],
+  "made on both": [
+   "gates/m8/G51/fine/0.3/12/13",
+   "gates/m8/G51/fine/0.3/15/13"
+  ],
+  "fields compared": 7,
+  "faults": []
+ }
+}

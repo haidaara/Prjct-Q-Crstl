@@ -1,23 +1,36 @@
 {
  "gate": "G55",
  "title": "The record counted again, the strength of the negative claim, seeds",
- "commit": "7178f3d46e11cd67469f6b8c09e2c5d7a3ddcc88",
+ "commit": "67575528180a78c4bd7191e130ad1e06b3df30b5",
  "passed": false,
- "lines_passed": 0,
- "lines_unjudged": 4,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
  "status": "FAILED",
  "lines": [
   {
    "name": "A four conditions made again from their seeds",
-   "passed": false,
-   "unjudged": "not run yet",
-   "detail": ""
+   "passed": true,
+   "detail": "160 runs with 40 hot starts of their own, 0 fields differ"
   },
   {
-   "name": "B 2.3, 2.4 and 4.2 recounted",
-   "passed": false,
-   "unjudged": "waits for M8's log and results.json; the runner's verdicts: 2.3a pass, 2.3b pass, 2.4a pass, 2.4b pass, 4.2 pass",
-   "detail": ""
+   "name": "B 2.3 recounted",
+   "passed": true,
+   "detail": "18 means and errors; largest relative difference 3.4e-16 and 4.2e-16; verdicts equal: 2.3a pass, 2.3b pass"
+  },
+  {
+   "name": "B 2.4 recounted",
+   "passed": true,
+   "detail": "18 ratios; largest relative difference 4.4e-16, errors 1.4e-14; verdicts equal: 2.4a pass, gap -1.136(0.236 jackknife, 0.237 by squares); 2.4b pass, gap -1.198(0.116 jackknife, 0.117 by squares)"
+  },
+  {
+   "name": "B 4.2 recounted",
+   "passed": true,
+   "detail": "32 settled means from results.json: largest relative difference 0.0e+00, errors 0.0e+00; the 160 printed numbers (held and settled) equal to their last digit: True; verdict equal (pass)"
+  },
+  {
+   "name": "B 4.2 ratios and limits in the log",
+   "passed": true,
+   "detail": "32 ratios with their errors and 64 limits against the runner's own count: they differ by at most 0.0050 and 0.49 percent points, which is the rounding of the print"
   },
   {
    "name": "C strength of the negative claim",
@@ -26,17 +39,20 @@
   },
   {
    "name": "D seeds",
-   "passed": false,
-   "unjudged": "waits for the full store",
-   "detail": ""
+   "passed": true,
+   "detail": "runs 3320; conditions 88; hot starts 120; pairs 1440; largest gap, attempts 0.0"
+  },
+  {
+   "name": "E the files of the run are those of the final head fa0ac03",
+   "passed": true,
+   "detail": "src 897389ccbf, tests fb67df2b07, docs/m8/logs/exit_test.log 79b8a305b0, docs/m8/logs/results.json 7c9175b9de, scripts/m8/exit_test.py 3ac199c632, scripts/m8/common.py 9048c7920c, scripts/m8/parts.py b742c98b39"
   },
   {
    "name": "E the exit test run again",
-   "passed": false,
-   "unjudged": "waits for the full store and the final head",
-   "detail": ""
+   "passed": true,
+   "detail": "258 lines, log equal: True, results.json equal: True, runs missing in the store: 0"
   }
  ],
  "findings": [],
- "seconds": 0.0
+ "seconds": 1.5
 }

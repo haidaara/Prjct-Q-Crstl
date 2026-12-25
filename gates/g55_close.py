@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import sys
 
+from scipy import stats
+
 import m8_tools as T
 from common import ROOT, Gate
 from g55_record import COLD, OUT, SPEEDS
@@ -78,7 +80,7 @@ def line_b(gate):
     dm, de = compare(mine, theirs)
     gate.line("B 2.4 recounted", dm <= 1e-9 and de <= 0.01 and all(same), f"{len(mine)} ratios; largest relative difference {dm:.1e}, errors {de:.1e}; verdicts {'equal' if all(same) else 'DIFFER'}: " + "; ".join(notes))
     rows = own["4.2"]
-    printed = re.findall(r"cold (\S+) v (\S+)\s+held front (\S+)\((\S+)\) uniform (\S+)\((\S+)\) z (\S+); settled front (\S+)\((\S+)\) uniform (\S+)\((\S+)\) z ([+\-\d.]+)", log)
+    printed = re.findall(r"cold (\S+) v (\S+)\s+held front (\S+)\((\S+)\) uniform (\S+)\((\S+)\) z ([+\-\d.]+)[^;]*; settled front (\S+)\((\S+)\) uniform (\S+)\((\S+)\) z ([+\-\d.]+)", log)
     tiles, off, mine, theirs = 9.349, [], [], []
     for cold, v, *n in printed:
         for when, (f, df, u, du, z) in (("held", n[:5]), ("settled", n[5:])):
@@ -96,6 +98,20 @@ def line_b(gate):
     gate.line("B 4.2 recounted", len(printed) == 16 and dm <= 1e-9 and de <= 0.01 and max(off) <= 0.0051 and equal,
               f"{len(mine)} settled means from results.json: largest relative difference {dm:.1e}, errors {de:.1e}; the {len(off)} printed numbers (held and settled) equal to their last digit: "
               f"{max(off) <= 0.0051}; verdict {'equal' if equal else 'DIFFERS'} ({'pass' if rows['verdict'] else 'fail'})")
+
+    # written on 25 December, 17:46 UTC, after the log had begun to print these (M8's answer to line C): the ratios and what they do not exclude, from the runner's own table
+    own_ratio, worst = json.loads((OUT / "strength.json").read_text()), [0.0, 0.0]
+    limits = re.findall(r"cold (\S+) v (\S+)\s+held .*? ratio (\S+)\((\S+)\), front not better by more than (\d+)% \(95%\) or (\d+)% \(three errors\); "
+                        r"settled .*? ratio (\S+)\((\S+)\), front not better by more than (\d+)% \(95%\) or (\d+)% \(three errors\)", log)
+    for cold, v, *n in limits:
+        for when, (r, e, one, three) in (("held", n[:4]), ("settled", n[4:])):
+            o = own_ratio[f"c{cold} v{v} {when}"]
+            error = o["three errors"] / 3
+            worst[0] = max(worst[0], abs(float(r) - o["ratio"]), abs(float(e) - error))
+            worst[1] = max(worst[1], abs(float(one) - 100 * max(0.0, 1 - o["ratio"] + stats.t.ppf(0.95, T.RUNS - 1) * error)), abs(float(three) - 100 * max(0.0, o["not excluded"])))
+    gate.line("B 4.2 ratios and limits in the log", len(limits) == 16 and worst[0] <= 0.0051 and worst[1] <= 0.51,
+              f"{2 * len(limits)} ratios with their errors and {4 * len(limits)} limits against the runner's own count: they differ by at most {worst[0]:.4f} and {worst[1]:.2f} percent points, "
+              "which is the rounding of the print" + ("" if worst[0] <= 0.0051 and worst[1] <= 0.51 else " AND MORE"))
 
 
 def close():
