@@ -1,0 +1,53 @@
+{
+ "gate": "G47",
+ "title": "The front sampler of M8",
+ "commit": "769cff50a420f183fedbdd5ba44f461d6159abcb",
+ "passed": true,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A core is the gated core",
+   "passed": true,
+   "detail": "42 files in both trees; comments only changed in ['src/__init__.py', 'src/lattice/json_io.py', 'src/lattice/state.py']; code changed in none; new: ['src/lattice/long_cells.py', 'src/sampler/fast/front.py', 'src/sampler/fast/kernel_front.c']"
+  },
+  {
+   "name": "B doors",
+   "passed": true,
+   "detail": "38 bad arguments, accepted: none"
+  },
+  {
+   "name": "C fuzz",
+   "passed": true,
+   "detail": "4664 pieces, 200026702 attempts, nothing broken"
+  },
+  {
+   "name": "D warnings and sanitizers",
+   "passed": true,
+   "detail": "0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.98s']"
+  },
+  {
+   "name": "E six builds",
+   "passed": true,
+   "detail": "24 cases; differing from gcc -O0: none"
+  },
+  {
+   "name": "F cuts and snapshots",
+   "passed": true,
+   "detail": "different from the uncut run: none"
+  },
+  {
+   "name": "G killed store",
+   "passed": true,
+   "detail": "19 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True"
+  },
+  {
+   "name": "H no compiler",
+   "passed": true,
+   "detail": "25 skipped in 0.17s"
+  }
+ ],
+ "findings": [],
+ "seconds": 261.9
+}
