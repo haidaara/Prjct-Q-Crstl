@@ -1,7 +1,7 @@
 {
  "gate": "G64_dry",
  "title": "M9's record counted again: strength, another program, another machine, seeds, checks, first forms",
- "commit": "112680e77939e331e0bfe060549f8639867cbc3e",
+ "commit": "4f832c4c7fd5c3e123e16d05258fd8b7ec3c71ed",
  "passed": false,
  "lines_passed": 12,
  "lines_unjudged": 0,
@@ -75,7 +75,7 @@
   {
    "name": "J the walk model of the runs made again, the runner's own walk from the runner's own pieces",
    "passed": true,
-   "detail": "4 runs; 62 of 94 pieces with a door carry 130 mismatches, 13 to 18 such pieces in a run; 1 doors: 3.1 on 4, p = 0.545; 1 pairs: 3.6 on 3, p = 0.314; 100 doors: 2.5 on 4, p = 0.644; 100 pairs: 2.9 on 4, p = 0.582; 10000 doors: 2.8 on 4, p = 0.594; 10000 pairs: 2.0 on 4, p = 0.737; mean over the runs of M9's number minus own: 1 doors -0.012(0.032), 1 pairs -0.125(0.058), 100 doors +0.060(0.068), 100 pairs -0.159(0.163), 10000 doors +0.172(0.103), 10000 pairs -0.148(0.102); tables of the pieces that differ from M9's: none"
+   "detail": "4 runs; 62 of 94 pieces with a door carry 130 mismatches, 13 to 18 such pieces in a run; 1 doors: 3.1 on 4, p = 0.545; 1 pairs: 3.6 on 3, p = 0.314; 100 doors: 2.5 on 4, p = 0.644; 100 pairs: 2.9 on 4, p = 0.582; 10000 doors: 2.8 on 4, p = 0.594; 10000 pairs: 2.0 on 4, p = 0.737; strength, mean over the runs of M9's number minus own, and the largest common shift not excluded at three errors: 1 doors -0.012(0.032) of 0.327, at most 0.107, 1 pairs -0.125(0.058) of 0.535, at most 0.297, 100 doors +0.060(0.068) of 2.725, at most 0.263, 100 pairs -0.159(0.163) of 10.939, at most 0.647, 10000 doors +0.172(0.103) of 6.173, at most 0.482, 10000 pairs -0.148(0.102) of 20.207, at most 0.455; tables of the pieces that differ from M9's: none"
   },
   {
    "name": "I strip and obstacle of every run from its state file, by geometry",
@@ -129,5 +129,5 @@
   }
  ],
  "findings": [],
- "seconds": 1.8
+ "seconds": 1.3
 }

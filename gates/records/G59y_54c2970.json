@@ -1,0 +1,33 @@
+{
+ "gate": "G59y_54c2970",
+ "title": "Planted faults, group y: violations that are no longer counted, tests of the M9 head 54c2970",
+ "commit": "4f832c4c7fd5c3e123e16d05258fd8b7ec3c71ed",
+ "passed": true,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9/test_runs.py, tests/m9/test_exit.py, tests/m9/test_by_hand.py, tests/m9/test_layouts.py",
+   "passed": true,
+   "detail": "83 passed, 4 warnings in 361.82s (0:06:01)"
+  },
+  {
+   "name": "y1 caught: strip: pinned over half its width only",
+   "passed": true,
+   "detail": "1 failed, 62 passed, 4 warnings in 272.03s (0:04:32); test_layouts.py::test_the_strip"
+  },
+  {
+   "name": "y2 caught: ghost: its cell has no pinned strip",
+   "passed": true,
+   "detail": "1 failed, 63 passed, 4 warnings in 245.70s (0:04:05); test_layouts.py::test_the_obstacle[('disc',"
+  },
+  {
+   "name": "y8 caught: cold: the walk model of a run holds only its last piece",
+   "passed": true,
+   "detail": "1 failed, 49 passed, 4 warnings in 203.25s (0:03:23); test_by_hand.py::test_a_run_at_zero_temperature"
+  }
+ ],
+ "findings": [],
+ "seconds": 1085.4
+}

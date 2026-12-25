@@ -566,6 +566,7 @@ def walked(rows):
         out[turn] = {k: {"chi-square": round(chi, 3), "degrees": dof, "p": float(stats.chi2.sf(chi, dof)) if dof else float(chi == 0), "runs added up": few, "events expected there": round(a, 2),
                          "events there": b, "limit": limit} for k, (chi, dof, few, a, b) in judged.items()}
     out["mean over the runs, M9's minus own"] = J.pulls([(o[1], [r["walk"][k] for k in at]) for o, r in rows])
+    out["own mean over the runs"] = {f"{t:g} {way}": float(np.mean([o[1]["mean"][i][c] for o, _ in rows])) for i, t in enumerate(J.TIMES) for c, way in enumerate(("doors", "pairs"))}
     out["holds"] = {k: out["first"][k]["p"] > 0.001 or out["repeat"][k]["p"] > 0.01 for k in out["first"]}
     out["per run"] = [{"seed": r["seed"], "pieces F": o["pieces F"], "with a mismatch": o["with a mismatch"], "mismatches": o["mismatches"], "own": np.round(o["mean"], 3).tolist(),
                        "own, scatter of one copy": np.round(np.sqrt(o["variance"]), 3).tolist(), "M9's": [r["walk"][k] for k in at]} for (o, _), r in rows]
@@ -640,7 +641,8 @@ def close(folder, prefix=""):
             g.line("J the walk model of the runs made again, the runner's own walk from the runner's own pieces", all(w["holds"].values()) and not w["tables that differ"],
                    f"{w['runs']} runs; {sum(x['with a mismatch'] for x in rows)} of {sum(x['pieces F'] for x in rows)} pieces with a door carry {sum(x['mismatches'] for x in rows)} mismatches, "
                    f"{min(x['with a mismatch'] for x in rows)} to {max(x['with a mismatch'] for x in rows)} such pieces in a run; " + "; ".join(say(k) for k in w["first"])
-                   + "; mean over the runs of M9's number minus own: " + ", ".join(f"{k} {a:+.3f}({b:.3f})" for k, (a, b) in w["mean over the runs, M9's minus own"].items())
+                   + "; strength, mean over the runs of M9's number minus own, and the largest common shift not excluded at three errors: "
+                   + ", ".join(f"{k} {a:+.3f}({b:.3f}) of {w['own mean over the runs'][k]:.3f}, at most {abs(a) + 3 * b:.3f}" for k, (a, b) in w["mean over the runs, M9's minus own"].items())
                    + f"; tables of the pieces that differ from M9's: {w['tables that differ'][:3] or 'none'}")
         else:
             g.unjudged("J the walk model of the runs made again", "not run yet")
