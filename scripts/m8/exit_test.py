@@ -286,8 +286,9 @@ def part4(L):
                 lowest.append((z, cold, v, when))
                 r, e = ratio(a, b)
                 hidden = max(0.0, 1 - (r - stats.t.ppf(0.95, len(a) - 1) * e))      # one-sided 95%
-                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z, "ratio": [r, e], "not_excluded": hidden}
-                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}, a front better by more than {100 * hidden:.0f}% is excluded")
+                wide = max(0.0, 1 - (r - LIMIT * e))                                # three standard errors
+                out[f"{cold:g}/{v:g}/{when}"] = {"front": a, "uniform": b, "z": z, "ratio": [r, e], "not_excluded": hidden, "not_excluded_3": wide}
+                text.append(f"{when} front {pm(a)} uniform {pm(b)} z {z:+.1f}, ratio {r:.2f}({e:.2f}), front not better by more than {100 * hidden:.0f}% (95%) or {100 * wide:.0f}% (three errors)")
             L(f"    cold {cold:g} v {v:<6g} " + "; ".join(text))
     for i, cold in enumerate(P.COLD):
         z = z_free(out[f"{cold:g}/1/front"]["drift"], out[f"{cold:g}/0.003/front"]["drift"])
@@ -295,6 +296,9 @@ def part4(L):
     low = min(lowest)
     L.criterion("4.2", f"no suppression: in none of {len(lowest)} comparisons does the finished cell of the front hold fewer mismatches than that of its uniform "
                 f"cooling (lowest z {low[0]:+.1f} at cold {low[1]:g}, v = {low[2]:g}, {low[3]})", low[0] > -LIMIT)
+    bounds = [out[f"{c:g}/{v:g}/{w}"]["not_excluded_3"] for _, c, v, w in lowest]
+    fast = [out[f"{c:g}/{v:g}/{w}"]["not_excluded_3"] for _, c, v, w in lowest if v >= 0.3]
+    L(f"  strength of 4.2: at three standard errors the data exclude an advantage of the front above {100 * max(bounds):.0f}% in all comparisons, above {100 * max(fast):.0f}% for v = 0.3 and faster")
     z = z_paired(out["6/0.003/front"]["settled"], out["4/0.003/front"]["settled"])
     L.criterion("4.3", f"at v = 0.003 the cold side at beta 4 leaves fewer mismatches after settling than at beta 6 (z {z:+.1f})", z >= LIMIT)
 
