@@ -18,7 +18,7 @@ import sys
 from common import ROOT
 
 CASES = {"m8": {"protocol": "db804d6", "base": "bf44bc8", "lines": ["docs/m8/exit-test.md", "scripts/m8/exit_test.py"]},
-         "m9": {"protocol": "40c802a", "base": "40c802a", "lines": ["docs/m9/exit-test.md", "scripts/m9/exit_test.py"]}}
+         "m9": {"protocol": "40c802a", "base": "bf44bc8", "lines": ["docs/m9/exit-test.md", "scripts/m9/exit_test.py"]}}
 MARKS = re.compile(r"skip|xfail|importorskip", re.I)
 VALUE = re.compile(r"\d+(?:\.\d+)?(?:e-?\d+)?|[<>=!]=|[<>]|\"[^\"]*\"|'[^']*'")
 
