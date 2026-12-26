@@ -367,3 +367,38 @@ The bar of the width is right to a few percent and not too small, on 29 tiles. L
 where the exact value exists; the width on the large cells, on which the stiffness rests, has
 no exact value to be tested against, and its error there rests on this and on the scatter of
 independent chains.
+
+### 26 December, 00:43 UTC: G20P fails as written, 15 of 17; depth of the traps of G36P
+
+Opened on befst5 7d8f30b: `gates/records/G20P.json` (all 17 lines read), the end of
+`gates/records/logs/plan/G36P_depth.log`.
+
+**G20P, the 44-tile supercell s2u2v: fails as written, 15 of 17.** The plan's cell is now met.
+- **C fails, as said before the run** (entry of 25 December, 20:53). Without flips the cell has
+  226,740 tilings, by flips from the ideal one 200,358. The 26,382 others are valid tilings,
+  share no state with the listing and form a flip component of their own; their lowest energy
+  is 16, that of the cell is 8. Class S3, a finding and not a fault of the code: flips do not
+  join all four-level tilings of a supercell, now on a third cell. All tilings of the lowest
+  levels 8 to 14 lie in the component the samplers walk in. It bears on the open question of
+  ergodicity for the cells of the milestones, which stays open and is not answered by this.
+- **P in its first form (beta 0) fails**: the weights without 1/k are not refused, p 0.737.
+  At beta 0 the states with k > 1 are 0.28% of all, so 1,500 samples cannot see the missing
+  weight; the runner wrote that down before the run. The line as first written had no power
+  on this cell and stands as failed. Beside it, at beta 1, the same test refuses the weights
+  without 1/k, p 1.0e-4. Class S3.
+- K passes (k by census equal to k by the core's route, 22 classes of energy and k). B passes
+  (exact balance with x^E/k: 0 violations; without 1/k 7,008 pairs violate it).
+- The twelve lines of S pass, smallest p 0.15 (three samplers, beta 0, 0.5, 1, 2).
+  **Strength, from the record's own numbers:** as a test of the weight 1/k these lines have
+  power only where the wrong weights are refused: at beta 2 for all three samplers (p 1.8e-17,
+  1.5e-20, 8.7e-7) and at beta 1 for `fast` (1.7e-5). At beta 1 `fast_general` gives 0.00102
+  and the Python sampler 0.35; at beta 0 and 0.5 no sampler's data refuse them (0.13 to 0.74).
+  So six of the twelve lines say nothing on 1/k, and the Python sampler's 1/k rests on one
+  line. They still test the weights of the energy levels.
+
+**Depth of the traps found in G36P (reported, no pass line; asked on 25 December).** All 168
+traps have depth exactly 2. The two at energy 12 on 76 tiles leave by 6 flips; the largest,
+energy 14 on 199 tiles with a plateau of 185,072 tilings, leaves by 11 flips after 12.7
+million tilings had been listed. Every way was walked again in Python and its heights counted
+by the core's energy; none disagrees. M6's statement that traps have depth 2 (criterion 1.4)
+holds on these too. It is shown for the 168 traps found, not for all traps.
