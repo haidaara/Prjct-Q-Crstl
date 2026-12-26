@@ -503,3 +503,37 @@ reported"), the last 14 lines of `gates/records/logs/plan/G32P_sample.log`.
 - What this is worth: the low-temperature law of G32 is supported on 521 tiles to 0.7% by a
   sample against a partial count. It is not the gate the plan asked for, and it is recorded
   as support, not as a pass.
+
+### 26 December, 04:41 UTC: G35P passes, 36 of 36; one point of M5's scan lies high (S3, note in M5's record)
+
+Opened on befst5 694c202: `gates/records/G35P.json` (all 36 lines read),
+`gates/records/logs/plan/M5_beside_gates.log` (first 30 lines, lines 75 to 87, the summary).
+
+**G35P passes, 36 of 36.** 1,364 tiles at beta 1 and 3; plain, heat bath, open rejection-free
+and the Python sampler; energy, specific heat, width; every pair.
+- Smallest p 0.14; largest z 1.6, the specific heat at beta 3 of the Python sampler,
+  0.1554 against 0.1535 to 0.1540 of the compiled ones.
+- Trusted chains: at least 14 of 16 compiled and 3 of 4 Python in every line, so the stricter
+  rule (three in four) is met; no repeat was needed.
+- **Strength, from the record:** three errors are 0.09 to 0.16% of the energy at beta 1 and
+  0.6 to 0.7% at beta 3; 0.01 to 0.2% of the width; 1.6 to 2.7% of the specific heat. Seven
+  lines are marked weak (above 2%), all of the specific heat, six of them with Python.
+
+**Beside it, found by the runner and not a line: M5's energy on 1,364 tiles at beta 1.**
+M5's record has 0.159247(47). G35P's four samplers give 0.159078(21), z +3.28; G29's own
+chains 0.159053(37), z +3.23; the width of M5's chains is high by 2.9 errors. At the 41 points
+that M5's scan shares with the gates' chains the sum of z squared of the energy is 35.5 on
+41, and no other point has p below 0.05; the plain sampler with M5's settings and new seeds
+gives the lower value.
+- My judgement: **class S3.** One number of M5's record lies 3.3 of its errors from three
+  independent determinations. One such point among 41 is not rare (about 0.2), and nothing
+  points to a fault of the sampler, which the 36 lines above test on this very cell. It is
+  not S1, because no quoted result moves: the infinite-size value goes from 0.16016(2) to
+  0.16010(2) in the quadratic form (chi-square 1.9 in place of 5.6 on 3), and the quoted
+  0.1601(1), whose error is the spread of the estimators, stands, as do all 11 lines of
+  Section 3.2.
+- Closed by a dated note in `docs/m5/exit-test.md`, Section 3.2, added on this branch with
+  the numbers above and the log named. The table's value is left as it was measured.
+
+**All plan gaps have run.** G41 on haidar's own Windows computer is the only gate left, and it
+waits for haidar's word.
