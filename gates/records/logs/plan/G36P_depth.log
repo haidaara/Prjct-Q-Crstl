@@ -1,0 +1,185 @@
+199/6 31.7
+199/166 264.5
+199/56 173.3
+199/70 49.0
+199/104 160.2
+199/119 204.8
+199/150 162.7
+199/165 145.0
+199/170 86.9
+199/174 100.6
+199/184 129.7
+199/197 236.7
+199/24 13.9
+199/83 13.0
+199/0 18.8
+199/5 25.9
+199/11 26.3
+199/18 15.0
+199/31 16.9
+199/37 11.2
+199/39 22.3
+199/41 17.3
+199/54 21.1
+199/57 28.0
+199/69 31.2
+199/78 33.9
+199/96 23.7
+199/97 17.3
+199/99 30.9
+199/108 23.5
+199/117 32.3
+199/122 20.5
+199/129 20.2
+199/133 24.5
+199/135 24.7
+199/147 20.5
+199/163 19.8
+199/169 33.7
+199/172 27.7
+199/188 19.3
+199/193 18.6
+76/21 0.6
+76/53 0.6
+76/99 0.3
+76/109 0.6
+76/126 0.3
+76/130 0.4
+76/144 0.4
+76/150 0.3
+76/152 0.4
+76/179 1.0
+76/196 0.3
+76/217 0.5
+76/221 0.5
+76/269 0.6
+76/283 0.6
+76/300 0.7
+76/305 0.7
+76/323 0.6
+76/334 0.3
+76/384 0.5
+76/392 0.7
+76/420 0.9
+76/455 0.6
+76/506 0.3
+76/508 0.7
+76/529 0.7
+76/551 0.6
+76/558 0.3
+76/580 0.8
+76/586 0.7
+76/613 1.0
+76/756 0.5
+76/795 0.2
+76/796 0.6
+76/825 0.8
+76/884 0.6
+76/902 0.4
+76/910 0.7
+76/911 0.6
+76/914 0.5
+76/934 0.5
+76/947 0.4
+76/991 0.6
+76/994 0.5
+76/24 0.1
+76/47 0.1
+76/50 0.1
+76/64 0.1
+76/67 0.1
+76/75 0.2
+76/84 0.2
+76/85 0.2
+76/112 0.2
+76/143 0.2
+76/185 0.2
+76/189 0.1
+76/204 0.2
+76/220 0.2
+76/237 0.2
+76/244 0.2
+76/289 0.1
+76/310 0.1
+76/338 0.2
+76/341 0.1
+76/351 0.1
+76/388 0.1
+76/389 0.1
+76/399 0.1
+76/447 0.2
+76/450 0.1
+76/457 0.1
+76/460 0.2
+76/465 0.2
+76/471 0.2
+76/476 0.2
+76/478 0.2
+76/479 0.1
+76/483 0.1
+76/490 0.1
+76/500 0.1
+76/509 0.2
+76/511 0.1
+76/547 0.1
+76/554 0.1
+76/555 0.1
+76/566 0.2
+76/587 0.2
+76/606 0.3
+76/614 0.3
+76/618 0.2
+76/632 0.2
+76/649 0.2
+76/653 0.2
+76/657 0.2
+76/669 0.2
+76/679 0.2
+76/688 0.2
+76/713 0.2
+76/717 0.2
+76/759 0.2
+76/765 0.2
+76/767 0.3
+76/775 0.3
+76/780 0.1
+76/784 0.2
+76/790 0.2
+76/804 0.2
+76/815 0.1
+76/826 0.1
+76/841 0.2
+76/844 0.2
+76/853 0.2
+76/862 0.1
+76/879 0.1
+76/881 0.1
+76/882 0.1
+76/886 0.1
+76/901 0.2
+76/916 0.2
+76/917 0.2
+76/918 0.1
+76/955 0.1
+76/961 0.1
+76/992 0.1
+76/178 0.0
+76/581 0.0
+199/168 5335.7
+  76 tiles, run 178, energy 12, plateau 2: tilings listed within a rise of 0: 2, 2: 425 (stopped); the way has 6 flips, heights by the core's energy [2, 2, 2, 2, 0, -2]
+  76 tiles, run 581, energy 12, plateau 2: tilings listed within a rise of 0: 2, 2: 669 (stopped); the way has 6 flips, heights by the core's energy [2, 2, 2, 2, 0, -2]
+  199 tiles, run 6, energy 10, plateau 6896: tilings listed within a rise of 0: 6896, 2: 88376 (stopped); the way has 7 flips, heights by the core's energy [2, 2, 2, 2, 0, 0, -2]
+  199 tiles, run 24, energy 10, plateau 288: tilings listed within a rise of 0: 288, 2: 34418 (stopped); the way has 6 flips, heights by the core's energy [2, 2, 2, 2, 0, -2]
+  199 tiles, run 83, energy 12, plateau 180: tilings listed within a rise of 0: 180, 2: 44264 (stopped); the way has 7 flips, heights by the core's energy [2, 2, 2, 2, 0, 0, -2]
+  199 tiles, run 166, energy 10, plateau 6896: tilings listed within a rise of 0: 6896, 2: 622468 (stopped); the way has 9 flips, heights by the core's energy [0, 0, 0, 2, 2, 2, 0, 0, -2]
+  199 tiles, run 168, energy 14, plateau 185072: tilings listed within a rise of 0: 185072, 2: 12726246 (stopped); the way has 11 flips, heights by the core's energy [2, 2, 2, 2, 2, 2, 2, 2, 2, 0, -2]
+  76 tiles, energy 12, plateau of 2: 2 traps, depth 2, ways of 6 to 6 flips
+  76 tiles, energy 4, plateau of 8: 80 traps, depth 2, ways of 7 to 7 flips
+  76 tiles, energy 6, plateau of 32: 44 traps, depth 2, ways of 6 to 7 flips
+  199 tiles, energy 10, plateau of 288: 1 traps, depth 2, ways of 6 to 6 flips
+  199 tiles, energy 10, plateau of 6896: 2 traps, depth 2, ways of 7 to 9 flips
+  199 tiles, energy 12, plateau of 180: 1 traps, depth 2, ways of 7 to 7 flips
+  199 tiles, energy 14, plateau of 185072: 1 traps, depth 2, ways of 11 to 11 flips
+  199 tiles, energy 4, plateau of 112: 27 traps, depth 2, ways of 10 to 12 flips
+  199 tiles, energy 6, plateau of 1792: 10 traps, depth 2, ways of 8 to 11 flips
+168 traps; depths {2: 168}; ways whose heights by the core's energy do not fit: none
