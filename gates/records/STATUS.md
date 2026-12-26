@@ -179,8 +179,8 @@ written from the record named, opened by me. No milestone verdict changes.
 What follows for the records:
 - **Stiffness from the modes** (M2, M5, M10): quote it from 1,364 tiles or more, or with the
   limit of G34P.
-- **M5, energy at beta 1 on 1,364 tiles:** 0.15925(5) lies 3.3 errors above the gates' three
-  determinations (0.15907(2)); read as chance; a dated note stands in `docs/m5/exit-test.md`,
+- **M5, energy at beta 1 on 1,364 tiles:** 0.15925(5) lies 3.5 combined errors above the gates' two
+  independent sets of chains (together 0.15907(2)); read as chance; a dated note stands in `docs/m5/exit-test.md`,
   Section 3.2. The quoted 0.1601(1) stands.
 - **Specific heat at beta 3:** the slope lies above the fluctuations on three cells by 6 to
   13%, within errors; give both routes if it is quoted.
