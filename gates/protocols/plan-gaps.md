@@ -428,10 +428,10 @@ Fluctuation against response at the twelve inner temperatures of M5 on 76, 199 a
 - Smallest p of the judged points 0.028 (199 tiles, beta 0.5, z +2.29); the sums of z squared
   have p 0.61, 0.11 and 0.61.
 - **Strength, from the record's numbers:** the error of the slope is under 1% of c at beta 0.5
-  on 521 tiles (0.00038 of 0.0569) and about 2% on 76 tiles; at beta 3 it is 12%, 5% and 3% of
-  c on 76, 199 and 521 tiles, and at beta 3.5 it is 37%, 12% and 7%. So at beta 3.5 three
-  errors are 21% on 521 tiles and more than the whole of c on 76: the lines at the two lowest
-  temperatures pass and can see little.
+  on 521 tiles (0.00038 of 0.0569) and about 2% on 76 tiles; at beta 3 it is 14%, 6% and 3% of
+  c (from the fluctuations) on 76, 199 and 521 tiles, and at beta 3.5 it is 33%, 11% and 7%.
+  So at beta 3.5 three errors are 21% on 521 tiles and the whole of c on 76: the lines at the
+  two lowest temperatures pass and can see little.
 - A remark of the runner, not a line: at beta 3 the slope lies above the fluctuations on all
   three cells, by 13, 10 and 6% (z -0.93, -1.71, -1.89). With twelve temperatures looked at
   that is not rare. If M10 quotes the specific heat at beta 3, both routes should be given.
