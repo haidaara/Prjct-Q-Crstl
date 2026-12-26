@@ -162,11 +162,11 @@ written from the record named, opened by me. No milestone verdict changes.
 
 | gap | what was missing | outcome | record |
 |---|---|---|---|
-| G37P | 304, 684, 796 tiles | passes, 46 of 46 | `G37P.json` |
-| G26P | streams of the samplers | **fails as written, 15 of 17**, class S3; my line A had no power against a shared stream | `G26P.json` |
-| G36P | more quenches | passes, 4 of 4; all 168 traps found have depth 2 | `G36P.json`, `logs/plan/G36P_depth.log` |
+| G37P | M5's headline numbers from halves of its chains and from chains a quarter as long | passes, 46 of 46 | `G37P.json` |
+| G26P | correlation of the two random streams; list of all seeds | **fails as written, 15 of 17**, class S3; my line A had no power against a shared stream | `G26P.json` |
+| G36P | every stuck state tested for a way down | passes, 4 of 4; all 168 traps found have depth 2 | `G36P.json`, `logs/plan/G36P_depth.log` |
 | G32P | 521 and 1,364 tiles | **unjudged, 0 of 2**: the full count is out of reach. A sample on 521 tiles supports the law to 0.7%; that is support, not a pass | `G32P.json` |
-| G45P | | passes, 6 of 6 | `G45P.json` |
+| G45P | 50,000 events, equal event by event | passes, 6 of 6 | `G45P.json` |
 | G30P | every pair of neighbouring temperatures | 75 of 79 pass, 4 unjudged, none fails | `G30P.json` |
 | G24P | error bar of the width | passes, 18 of 18, on 29 tiles | `G24P.json` |
 | G20P | the 44-tile supercell | **fails as written, 15 of 17**, class S3: flips do not join all tilings of the supercell (26,382 of 226,740 unreached, lowest energy 16 against 8); line P at beta 0 has no power there | `G20P.json` |
