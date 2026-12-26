@@ -140,6 +140,10 @@ The audit found what my check had missed; each point below I looked up myself be
    after the record of 20:18:45 (the error comes from the scatter of 16 chains). That was an
    easing after the result, mine. The line is run again with chains of at least 800 of its
    own times (asked of the runner as G35y); until then G35 stands as incomplete in one line.
+   **26 December: G35y passes, 1 of 1** (`G35y.json`; every sampler with at least three in four
+   chains trusted and at least 1,033 of its own times, p 0.061). G35 is complete: 53 lines on
+   23 December, the 54th here. The judgement of 23 December on that line stays recorded as an
+   easing after the result.
 3. My check file said that six rows "say what the row says". For row 53 that was wrong: the
    commit gives the machine's arithmetic as the reason, the row said the revised kernel. I had
    read the commit and not compared the reason. Rows 15, 26, 45, 53, 55 are corrected by the

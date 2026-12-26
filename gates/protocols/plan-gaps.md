@@ -402,3 +402,38 @@ energy 14 on 199 tiles with a plateau of 185,072 tilings, leaves by 11 flips aft
 million tilings had been listed. Every way was walked again in Python and its heights counted
 by the core's energy; none disagrees. M6's statement that traps have depth 2 (criterion 1.4)
 holds on these too. It is shown for the 168 traps found, not for all traps.
+
+### 26 December, 02:20 UTC: G35y passes, so G35 is complete; G29P 38 of 39, one unjudged
+
+Opened on befst5 c79b2d9: `gates/records/G35y.json`, `logs/plan/G35Y.log` (lines 20 to 28,
+one per sampler), `gates/records/G29P.json` (all lines at beta 0.5, 3 and 3.5 and the three
+sums read), `logs/plan/G29P.log` (the unjudged line and the last line).
+
+**G35y passes, 1 of 1.** "A 199 tiles, beta 3.0: s_b", eight samplers, fresh seeds: mean
+-0.0003, chi-square 10.3 on 7, p 0.061 by resampled chains (chi-square law 0.17).
+- The rule of 25 December, 20:39, checked sampler by sampler from the log: trusted chains
+  15, 16, 15, 15, 13 of 16 (12 asked) and 6, 8, 7 of 8 (6 asked); shortest chain in the
+  quantity's own times 2,192, 2,012, 1,864, 1,536, 1,993, 1,523, 1,033, 1,109 (800 asked).
+  Every sampler is in at the first length; no lengthening was needed.
+- Strength: the largest values are the Python rejection-free sampler, +0.0162(0.0101), and
+  the heat bath, +0.0106(0.0057). A difference of a compiled sampler from the others above
+  about 0.03, and of a Python sampler above about 0.05, would have been seen.
+- **G35 is complete with this: 53 lines passed on 23 December, the 54th passes here.** The
+  judgement of 23 December on that line stays recorded as my easing after the result; this
+  record replaces it and does not rest on it.
+
+**G29P: 38 of 39 pass, none fails, 1 unjudged; the gate is INCOMPLETE in that one line.**
+Fluctuation against response at the twelve inner temperatures of M5 on 76, 199 and 521 tiles.
+- The unjudged line is 76 tiles at beta 3 (flag "c short"); its numbers, not judged: z -0.93.
+- Smallest p of the judged points 0.028 (199 tiles, beta 0.5, z +2.29); the sums of z squared
+  have p 0.61, 0.11 and 0.61.
+- **Strength, from the record's numbers:** the error of the slope is under 1% of c at beta 0.5
+  on 521 tiles (0.00038 of 0.0569) and about 2% on 76 tiles; at beta 3 it is 12%, 5% and 3% of
+  c on 76, 199 and 521 tiles, and at beta 3.5 it is 37%, 12% and 7%. So at beta 3.5 three
+  errors are 21% on 521 tiles and more than the whole of c on 76: the lines at the two lowest
+  temperatures pass and can see little.
+- A remark of the runner, not a line: at beta 3 the slope lies above the fluctuations on all
+  three cells, by 13, 10 and 6% (z -0.93, -1.71, -1.89). With twelve temperatures looked at
+  that is not rare. If M10 quotes the specific heat at beta 3, both routes should be given.
+- One unjudged line of 39 does not turn G29 over: G29 itself passed on its five temperatures,
+  and no judged line fails. It is recorded as unjudged and not as passed.
