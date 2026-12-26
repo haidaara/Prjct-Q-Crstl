@@ -1,0 +1,26 @@
+  census in C = census in Python on s2u: 418 states, k {1: 398, 2: 20}
+  census in C = census in Python on suv: 514 states, k {1: 494, 2: 20}
+  census in C = census in Python on su2v: 418 states, k {1: 398, 2: 20}
+  census without flips: 226740 states, k {1: 225430, 2: 1290, 4: 20}, 9947520 finds over all roots, 410 s
+  listing by flips: 200358 states, 2710 s
+  names: 200358, missed 26382, 2841 s
+  component: 26382 states (valid, levels {16: 136, 18: 944, 20: 4380, 22: 8552, 24: 8335, 26: 3102, 28: 750, 30: 150, 32: 31, 34: 2}, 0 shared with the listing)
+[FAIL] C s2u2v: census without flips = flip listing: 226740 census states, 200358 listed, 26382 differ; levels {8: 308, 10: 3800, 12: 19546, 14: 46116, 16: 57320, 18: 41260, 20: 20754, 22: 7876, 24: 2472, 26: 688, 28: 172, 30: 40, 32: 6}; missed states form flip components: 26382 states (valid, levels {16: 136, 18: 944, 20: 4380, 22: 8552, 24: 8335, 26: 3102, 28: 750, 30: 150, 32: 31, 34: 2}, 0 shared with the listing)
+[pass] K s2u2v: k by census = k by core route: (energy, k) counts {(8, 1): 240, (8, 2): 60, (8, 4): 8, (10, 1): 3800, (12, 1): 19178, (12, 2): 368, (14, 1): 46116, (16, 1): 56862, (16, 2): 448, (16, 4): 10, (18, 1): 41260, (20, 1): 20552, (20, 2): 202, (22, 1): 7876, (24, 1): 2434, (24, 2): 36, (24, 4): 2, (26, 1): 688, (28, 1): 168, (28, 2): 4, (30, 1): 40, (32, 1): 6}
+[pass] B s2u2v: exact balance with x**E/k, broken without 1/k: violations with 1/k 0, stationarity defect 0; without 1/k 7008 pairs
+  slowest times in attempts {0.0: 180.3, 0.5: 173.9, 1.0: 294.3, 2.0: 1594.6}, 3078 s
+[pass] S s2u2v fast beta 0.0: p 0.857 (chi2 4.7/9), spacing 902, samples 1500; without 1/k p 0.737
+[pass] S s2u2v fast beta 0.5: p 0.734 (chi2 5.2/8), spacing 870, samples 1500; without 1/k p 0.171
+[pass] S s2u2v fast beta 1.0: p 0.272 (chi2 7.6/6), spacing 1472, samples 1500; without 1/k p 1.68e-05
+[pass] S s2u2v fast beta 2.0: p 0.576 (chi2 2.9/4), spacing 7974, samples 1500; without 1/k p 1.83e-17
+[pass] S s2u2v fast_general beta 0.0: p 0.345 (chi2 10.1/9), spacing 902, samples 1500; without 1/k p 0.468
+[pass] S s2u2v fast_general beta 0.5: p 0.85 (chi2 4.1/8), spacing 870, samples 1500; without 1/k p 0.127
+[pass] S s2u2v fast_general beta 1.0: p 0.263 (chi2 7.7/6), spacing 1472, samples 1500; without 1/k p 0.00102
+[pass] S s2u2v fast_general beta 2.0: p 0.522 (chi2 3.2/4), spacing 7974, samples 1500; without 1/k p 1.49e-20
+[pass] S s2u2v py_metropolis beta 0.0: p 0.587 (chi2 5.6/7), spacing 902, samples 400; without 1/k p 0.48
+[pass] S s2u2v py_metropolis beta 0.5: p 0.387 (chi2 6.3/6), spacing 870, samples 400; without 1/k p 0.189
+[pass] S s2u2v py_metropolis beta 1.0: p 0.15 (chi2 8.1/5), spacing 1472, samples 400; without 1/k p 0.346
+[pass] S s2u2v py_metropolis beta 2.0: p 0.513 (chi2 2.3/3), spacing 7974, samples 400; without 1/k p 8.74e-07
+[FAIL] P power, first form: s2u2v fast beta 0.0 rejects weights without 1/k: p without 1/k 0.737 (chi2 6.0/9); with 1/k 0.857; share of states with k > 1: 0.282% with 1/k, 0.568% without
+[pass] P power, beside it: s2u2v fast beta 1.0 rejects weights without 1/k: p without 1/k 0.000104 (chi2 29.8/7); with 1/k 0.7; share of states with k > 1: 2.777% with 1/k, 5.692% without
+G20P FAILED: 15 of 17 lines, 0 findings, 3131.4 s
