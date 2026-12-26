@@ -1,0 +1,49 @@
+  not judged, rare: 76 tiles, beta 4.0, energy, halves: difference 5.99e-05(6.07e-05), t +0.99, p 0.357
+  not judged, rare, c short: 76 tiles, beta 4.0, specific heat, halves: difference 0.0017(0.00188), t +0.91, p 0.395
+  not judged, rare: 76 tiles, beta 4.0, energy, quarters: difference -5.39e-05(0.000102), t -0.53, p 0.614
+  not judged, rare, c short: 76 tiles, beta 4.0, specific heat, quarters: difference -0.00182(0.00318), t -0.57, p 0.585
+  not judged, c short: 1364 tiles, beta 3.5, specific heat, halves: difference -0.000262(0.00158), t -0.17, p 0.873
+  not judged, c short: 1364 tiles, beta 3.5, specific heat, quarters: difference -0.00103(0.00249), t -0.41, p 0.693
+  not judged, c short: 3571 tiles, beta 3.5, specific heat, halves: difference 0.000736(0.0018), t +0.41, p 0.696
+  not judged, c short: 3571 tiles, beta 3.5, specific heat, quarters: difference 0.000316(0.0019), t +0.17, p 0.872
+[pass] 76 tiles, energy, halves: 13 temperatures; smallest p 0.0051 at beta 2.5 (difference 0.000439(0.000109))
+[pass] 76 tiles, energy, quarters: 13 temperatures; smallest p 0.00451 at beta 0.75 (difference -0.00253(0.000616))
+[pass] 76 tiles, specific heat, halves: 12 temperatures; smallest p 0.0225 at beta 1.0 (difference 0.00331(0.00114))
+[pass] 76 tiles, specific heat, quarters: 12 temperatures; smallest p 0.0209 at beta 0.75 (difference -0.00495(0.00167))
+[pass] 76 tiles, width, halves: 14 temperatures; smallest p 0.0334 at beta 2.5 (difference 0.000356(0.000135))
+[pass] 76 tiles, width, quarters: 14 temperatures; smallest p 0.005 at beta 0.75 (difference -0.00431(0.00107))
+[pass] 199 tiles, energy, halves: 14 temperatures; smallest p 0.146 at beta 1.25 (difference 0.000557(0.000341))
+[pass] 199 tiles, energy, quarters: 14 temperatures; smallest p 0.0949 at beta 1.25 (difference 0.00101(0.000525))
+[pass] 199 tiles, specific heat, halves: 13 temperatures; smallest p 0.0613 at beta 0.75 (difference -0.00373(0.00168))
+[pass] 199 tiles, specific heat, quarters: 13 temperatures; smallest p 0.029 at beta 0.25 (difference 0.000411(0.00015))
+[pass] 199 tiles, width, halves: 14 temperatures; smallest p 0.11 at beta 4.0 (difference 8.28e-05(4.53e-05))
+[pass] 199 tiles, width, quarters: 14 temperatures; smallest p 0.132 at beta 1.25 (difference 0.00228(0.00134))
+[pass] 521 tiles, energy, halves: 14 temperatures; smallest p 0.07 at beta 1.5 (difference -0.000405(0.00019))
+[pass] 521 tiles, energy, quarters: 14 temperatures; smallest p 0.203 at beta 3.5 (difference 5.57e-05(3.96e-05))
+[pass] 521 tiles, specific heat, halves: 13 temperatures; smallest p 0.0819 at beta 1.75 (difference 0.0048(0.00236))
+[pass] 521 tiles, specific heat, quarters: 13 temperatures; smallest p 0.0296 at beta 3.5 (difference 0.00408(0.0015))
+[pass] 521 tiles, width, halves: 14 temperatures; smallest p 0.106 at beta 1.5 (difference -0.000888(0.000478))
+[pass] 521 tiles, width, quarters: 14 temperatures; smallest p 0.242 at beta 1.5 (difference -0.00096(0.000751))
+[pass] 1364 tiles, energy, halves: 14 temperatures; smallest p 0.0481 at beta 1.0 (difference 0.000259(0.000108))
+[pass] 1364 tiles, energy, quarters: 14 temperatures; smallest p 0.0249 at beta 1.0 (difference 0.000293(0.000103))
+[pass] 1364 tiles, specific heat, halves: 12 temperatures; smallest p 0.00716 at beta 1.75 (difference 0.00452(0.00121))
+[pass] 1364 tiles, specific heat, quarters: 12 temperatures; smallest p 0.0892 at beta 1.75 (difference 0.00735(0.00373))
+[pass] 1364 tiles, width, halves: 14 temperatures; smallest p 0.0184 at beta 0.0 (difference -0.00348(0.00114))
+[pass] 1364 tiles, width, quarters: 14 temperatures; smallest p 0.00407 at beta 1.0 (difference 0.00301(0.000717))
+[pass] 3571 tiles, energy, halves: 13 temperatures; smallest p 0.055 at beta 2.5 (difference -7.46e-05(3.24e-05))
+[pass] 3571 tiles, energy, quarters: 13 temperatures; smallest p 0.116 at beta 2.0 (difference 7.22e-05(4.03e-05))
+[pass] 3571 tiles, specific heat, halves: 11 temperatures; smallest p 0.106 at beta 2.5 (difference 0.00352(0.0019))
+[pass] 3571 tiles, specific heat, quarters: 11 temperatures; smallest p 0.00808 at beta 2.5 (difference 0.00907(0.00248))
+[pass] 3571 tiles, width, halves: 13 temperatures; smallest p 0.118 at beta 1.25 (difference 0.000703(0.000395))
+[pass] 3571 tiles, width, quarters: 13 temperatures; smallest p 0.18 at beta 3.0 (difference 0.000127(8.56e-05))
+[pass] 76 tiles, all lines together, halves: sum of squares 61.9 on 39, p 0.0112; by flipping whole seeds 0.0625
+[pass] 76 tiles, all lines together, quarters: sum of squares 52.7 on 39, p 0.0709; by flipping whole seeds 0.0781
+[pass] 199 tiles, all lines together, halves: sum of squares 37.1 on 41, p 0.643; by flipping whole seeds 0.633
+[pass] 199 tiles, all lines together, quarters: sum of squares 32.5 on 41, p 0.824; by flipping whole seeds 0.805
+[pass] 521 tiles, all lines together, halves: sum of squares 32.4 on 41, p 0.83; by flipping whole seeds 0.836
+[pass] 521 tiles, all lines together, quarters: sum of squares 26.3 on 41, p 0.963; by flipping whole seeds 0.906
+[pass] 1364 tiles, all lines together, halves: sum of squares 39.6 on 40, p 0.487; by flipping whole seeds 0.398
+[pass] 1364 tiles, all lines together, quarters: sum of squares 35.8 on 40, p 0.659; by flipping whole seeds 0.43
+[pass] 3571 tiles, all lines together, halves: sum of squares 28.9 on 37, p 0.826; by flipping whole seeds 0.82
+[pass] 3571 tiles, all lines together, quarters: sum of squares 38.3 on 37, p 0.41; by flipping whole seeds 0.414
+G37P PASSED: 40 of 40 lines, 0 findings, 24.8 s

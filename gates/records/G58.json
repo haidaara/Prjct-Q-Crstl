@@ -1,0 +1,155 @@
+{
+ "gate": "G58",
+ "title": "M9's sampler by another hand, M9 head fb09a80; line I on 29fd8c4; line I on 54c2970",
+ "commit": "4c97b9a68c2ff7daabc57660fc651206d864273b",
+ "passed": true,
+ "lines_passed": 13,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A nothing older has changed",
+   "passed": true,
+   "detail": "42 files of main bf44bc8: code changed in none, words only in none; kernel.c, kernel_open.c and both libraries those of c8e80ec: True; kernel_front.c that of 9df7ac1: True; new files ['src/lattice/arrival.py', 'src/lattice/long_cells.py', 'src/measures/forced.py', 'src/sampler/fast/arrival.py', 'src/sampler/fast/front.py', 'src/sampler/fast/kernel_arrival.c', 'src/sampler/fast/kernel_front.c']"
+  },
+  {
+   "name": "B doors",
+   "passed": true,
+   "detail": "68 bad arguments; not refused: none; table in place of a map refused by AttributeError"
+  },
+  {
+   "name": "C fuzz",
+   "passed": true,
+   "detail": "2334 histories, 10507 pieces, 200,300,677 attempts, 178,283,870 rejection-free events, nothing broken: True "
+  },
+  {
+   "name": "H door ledger, second count",
+   "passed": true,
+   "detail": "parity on 12,532 wall ends with 1,588,990 passages and 0 necks; flip by flip 60 histories, 16891 flips, 2150 passages, 201 turns of a neck, ledgers equal: True "
+  },
+  {
+   "name": "D warnings and sanitizers",
+   "passed": true,
+   "detail": "warnings {'kernel_arrival.c gcc': 0, 'kernel_arrival.c clang': 0, 'walk_model.c gcc': 0, 'walk_model.c clang': 0}; {\"histories\": 334, \"pieces\": 1546, \"attempts\": 30188300, \"events\": 28182875, \"wall ends\": 1778, \"passages\": 228679, \"necks\": 0, \"seconds\": 1306}; tests: ['71 passed in 863.25s (0:14:23)']"
+  },
+  {
+   "name": "E six builds",
+   "passed": true,
+   "detail": "64 cases; differing from gcc -O0: none"
+  },
+  {
+   "name": "F cuts and snapshots",
+   "passed": true,
+   "detail": "48 runs; different from the uncut run: none"
+  },
+  {
+   "name": "G rejection-free loop against M7's",
+   "passed": true,
+   "detail": "1,000 cases, 18,250,445 accepted flips, target reached in 177; different: none"
+  },
+  {
+   "name": "I tests/m9 without a compiler",
+   "passed": true,
+   "detail": "41 passed, 103 skipped, 4 warnings in 105.27s (0:01:45)"
+  },
+  {
+   "name": "I whole suite, Python 3.11",
+   "passed": true,
+   "detail": "686 passed, 2 skipped, 4 warnings in 1109.43s (0:18:29)"
+  },
+  {
+   "name": "I whole suite, Python 3.12",
+   "passed": true,
+   "detail": "686 passed, 2 skipped, 4 warnings in 1074.49s (0:17:54)"
+  },
+  {
+   "name": "I whole suite, Python 3.13",
+   "passed": true,
+   "detail": "686 passed, 2 skipped, 4 warnings in 915.55s (0:15:15)"
+  },
+  {
+   "name": "I Windows workflow on 54c2970",
+   "passed": true,
+   "detail": "run 51835204549: windows (ziglang) success, windows (gcc) success"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "without a compiler tests/m9 did not skip (first count: 14 failed, 5 passed, 52 skipped in 13.52s): scripts/m9/walk_model.py calls cc itself and the 14 tests that use it had no skip mark, on fb09a80 as on a033aec; names in logs/m9/G58_without_compiler_a033aec.log. M9 added the marks in 29fd8c4 (14 lines in two test files, nothing taken out)"
+  }
+ ],
+ "seconds": 107.9,
+ "commit of the other lines": "f7efd0b70594def0d558ce69175d5978975e69cf",
+ "first count of line I": [
+  {
+   "name": "I tests/m9 without a compiler",
+   "passed": false,
+   "detail": "14 failed, 5 passed, 52 skipped in 13.52s",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.11",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1375.90s (0:22:55)",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.12",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1310.19s (0:21:50)",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I whole suite, Python 3.13",
+   "passed": false,
+   "detail": "...........................................................",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I Windows workflow on fb09a80",
+   "passed": true,
+   "detail": "run 51795403103: windows (gcc) success, windows (ziglang) success",
+   "commit": "f7efd0b70594def0d558ce69175d5978975e69cf"
+  },
+  {
+   "name": "I tests/m9 without a compiler",
+   "passed": true,
+   "detail": "5 passed, 66 skipped in 2.39s",
+   "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46"
+  },
+  {
+   "name": "I whole suite, Python 3.11",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1375.90s (0:22:55)",
+   "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46"
+  },
+  {
+   "name": "I whole suite, Python 3.12",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1310.19s (0:21:50)",
+   "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46"
+  },
+  {
+   "name": "I whole suite, Python 3.13",
+   "passed": true,
+   "detail": "613 passed, 2 skipped in 1310.52s (0:21:50)",
+   "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46"
+  },
+  {
+   "name": "I Windows workflow on 29fd8c4",
+   "passed": true,
+   "detail": "run 51807093940: windows (ziglang) success, windows (gcc) success",
+   "commit": "3367d2f9d15f3a326b12ec62c563721a1b248d46"
+  }
+ ],
+ "a suite that failed, on 804c395": {
+  "log": "logs/m9/P3.12_804c395.log",
+  "last line": "1 failed, 613 passed, 2 skipped in 3381.36s (0:56:21)",
+  "failed": [
+   "tests/doors/test_kernel_build.py::test_forked_workers_build_at_once[src.sampler.fast.open]"
+  ],
+  "its file alone, one run after another, logs/m9/build10_alone.log": "10 runs passed, 0 failed",
+  "remark": "the test starts processes that build the kernel at the same time and waits 120 s for them; the machine had other programs on every core. The test was not changed"
+ }
+}

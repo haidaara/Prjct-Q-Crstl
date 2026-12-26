@@ -1,0 +1,949 @@
+Every seed of the production scripts of M4 to M7, written by gates/g26p_streams_and_seeds.py. One line per condition: milestone | script | condition |
+generator | number of runs | seeds as Python writes them; a..b stands for every whole number from a to b in the place of the last one. The pilots of
+M6 and M7 (m6/pilot/..., m7/pilot/...) make no result; their dry runs have the names pilot/dry/<condition>/<number>.
+
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell11', 0.5) | Python mt19937 | 1 | 1000
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell11', 0.5) | Python mt19937 | 1 | 1001
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell11', 1.0) | Python mt19937 | 1 | 1002
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell11', 1.0) | Python mt19937 | 1 | 1003
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell11', 2.0) | Python mt19937 | 1 | 1004
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell11', 2.0) | Python mt19937 | 1 | 1005
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell29', 0.5) | Python mt19937 | 1 | 1006
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell29', 0.5) | Python mt19937 | 1 | 1007
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell29', 1.0) | Python mt19937 | 1 | 1008
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell29', 1.0) | Python mt19937 | 1 | 1009
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell29', 2.0) | Python mt19937 | 1 | 1010
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell29', 2.0) | Python mt19937 | 1 | 1011
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'patch36', 0.5) | Python mt19937 | 1 | 1012
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'patch36', 0.5) | Python mt19937 | 1 | 1013
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'patch36', 1.0) | Python mt19937 | 1 | 1014
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'patch36', 1.0) | Python mt19937 | 1 | 1015
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'patch36', 2.0) | Python mt19937 | 1 | 1016
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'patch36', 2.0) | Python mt19937 | 1 | 1017
+M4 | exit_test.py | exit test, task_histogram ('metropolis', 'cell29', 1.0) | Python pcg64 | 1 | 2001
+M4 | exit_test.py | exit test, task_histogram ('rejection_free', 'cell29', 1.0) | Python pcg64 | 1 | 2002
+M4 | exit_test.py | exit test, task_mean_clock ('cell11', 0.5) | Python mt19937 | 1 | 3000
+M4 | exit_test.py | exit test, task_mean_clock ('cell11', 1.0) | Python mt19937 | 1 | 3001
+M4 | exit_test.py | exit test, task_mean_clock ('cell11', 2.0) | Python mt19937 | 1 | 3002
+M4 | exit_test.py | exit test, task_mean_clock ('cell29', 0.5) | Python mt19937 | 1 | 3003
+M4 | exit_test.py | exit test, task_mean_clock ('cell29', 1.0) | Python mt19937 | 1 | 3004
+M4 | exit_test.py | exit test, task_mean_clock ('cell29', 2.0) | Python mt19937 | 1 | 3005
+M4 | exit_test.py | exit test, task_mean_clock ('patch36', 0.5) | Python mt19937 | 1 | 3006
+M4 | exit_test.py | exit test, task_mean_clock ('patch36', 1.0) | Python mt19937 | 1 | 3007
+M4 | exit_test.py | exit test, task_mean_clock ('patch36', 2.0) | Python mt19937 | 1 | 3008
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell11', 0.5) | Python mt19937 | 1 | 4000
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell11', 0.5) | Python mt19937 | 1 | 4001
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell11', 1.0) | Python mt19937 | 1 | 4002
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell11', 1.0) | Python mt19937 | 1 | 4003
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell11', 2.0) | Python mt19937 | 1 | 4004
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell11', 2.0) | Python mt19937 | 1 | 4005
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell29', 0.5) | Python mt19937 | 1 | 4006
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell29', 0.5) | Python mt19937 | 1 | 4007
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell29', 1.0) | Python mt19937 | 1 | 4008
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell29', 1.0) | Python mt19937 | 1 | 4009
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'cell29', 2.0) | Python mt19937 | 1 | 4010
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'cell29', 2.0) | Python mt19937 | 1 | 4011
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'patch36', 0.5) | Python mt19937 | 1 | 4012
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'patch36', 0.5) | Python mt19937 | 1 | 4013
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'patch36', 1.0) | Python mt19937 | 1 | 4014
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'patch36', 1.0) | Python mt19937 | 1 | 4015
+M4 | exit_test.py | exit test, task_kernel ('metropolis', 'patch36', 2.0) | Python mt19937 | 1 | 4016
+M4 | exit_test.py | exit test, task_kernel ('rejection_free', 'patch36', 2.0) | Python mt19937 | 1 | 4017
+M4 | exit_test.py | exit test, task_old_rule ('patch36', 1.0, 'none') | Python mt19937 | 1 | 5000
+M4 | exit_test.py | exit test, task_old_rule ('patch36', 1.0, 'hastings') | Python mt19937 | 1 | 5001
+M4 | exit_test.py | exit test, task_old_rule ('patch36', 1.0, 'weight') | Python mt19937 | 1 | 5002
+M4 | exit_test.py | exit test, task_old_rule ('cell29', 1.0, 'none') | Python mt19937 | 1 | 5003
+M4 | exit_test.py | exit test, task_old_rule ('cell29', 1.0, 'hastings') | Python mt19937 | 1 | 5004
+M4 | exit_test.py | exit test, task_old_rule ('cell29', 1.0, 'weight') | Python mt19937 | 1 | 5005
+M4 | exit_test.py | exit test, task_big ('metropolis', (3, 2), 1.0) | Python mt19937 | 8 | 6000..6007
+M4 | exit_test.py | exit test, task_big ('rejection_free', (3, 2), 1.0) | Python mt19937 | 8 | 6008..6015
+M4 | exit_test.py | exit test, task_big ('metropolis', (5, 3), 1.0) | Python mt19937 | 8 | 6016..6023
+M4 | exit_test.py | exit test, task_big ('rejection_free', (5, 3), 1.0) | Python mt19937 | 8 | 6024..6031
+M4 | exit_test.py | exit test, task_big ('metropolis', (5, 3), 3.0) | Python mt19937 | 4 | 6032..6035
+M4 | exit_test.py | exit test, task_big ('rejection_free', (5, 3), 3.0) | Python mt19937 | 4 | 6036..6039
+M4 | exit_test.py | exit test, task_big ('metropolis', 'reference', 1.0) | Python mt19937 | 4 | 6040..6043
+M4 | exit_test.py | exit test, task_big ('rejection_free', 'reference', 1.0) | Python mt19937 | 4 | 6044..6047
+M4 | exit_test.py | exit test, task_law ('metropolis', 'cell29') | Python mt19937 | 50000 | 8000000000..8000012499, 8001000000..8001012499, 8002000000..8002012499, 8003000000..8003012499
+M4 | exit_test.py | exit test, task_law ('rejection_free', 'cell29') | Python mt19937 | 50000 | 8004000000..8004012499, 8005000000..8005012499, 8006000000..8006012499, 8007000000..8007012499
+M4 | exit_test.py | exit test, task_law ('metropolis', 'patch36') | Python mt19937 | 50000 | 8008000000..8008012499, 8009000000..8009012499, 8010000000..8010012499, 8011000000..8011012499
+M4 | exit_test.py | exit test, task_law ('rejection_free', 'patch36') | Python mt19937 | 50000 | 8012000000..8012012499, 8013000000..8013012499, 8014000000..8014012499, 8015000000..8015012499
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell11', 0.5) | Python mt19937 | 1 | 701000
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell11', 0.5) | Python mt19937 | 1 | 701001
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell11', 1.0) | Python mt19937 | 1 | 701002
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell11', 1.0) | Python mt19937 | 1 | 701003
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell11', 2.0) | Python mt19937 | 1 | 701004
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell11', 2.0) | Python mt19937 | 1 | 701005
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell29', 0.5) | Python mt19937 | 1 | 701006
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell29', 0.5) | Python mt19937 | 1 | 701007
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell29', 1.0) | Python mt19937 | 1 | 701008
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell29', 1.0) | Python mt19937 | 1 | 701009
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell29', 2.0) | Python mt19937 | 1 | 701010
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell29', 2.0) | Python mt19937 | 1 | 701011
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'patch36', 0.5) | Python mt19937 | 1 | 701012
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'patch36', 0.5) | Python mt19937 | 1 | 701013
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'patch36', 1.0) | Python mt19937 | 1 | 701014
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'patch36', 1.0) | Python mt19937 | 1 | 701015
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'patch36', 2.0) | Python mt19937 | 1 | 701016
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'patch36', 2.0) | Python mt19937 | 1 | 701017
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('metropolis', 'cell29', 1.0) | Python pcg64 | 1 | 702001
+M4 | exit_test.py | exit test, part 5 again, task_histogram ('rejection_free', 'cell29', 1.0) | Python pcg64 | 1 | 702002
+M4 | exit_test.py, part_speed | MetropolisSampler make_approximant(5, 3) beta 1.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler make_approximant(5, 3) beta 1.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler make_approximant(5, 3) beta 2.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler make_approximant(5, 3) beta 2.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler make_approximant(5, 3) beta 3.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler make_approximant(5, 3) beta 3.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler make_approximant(5, 3) beta 4.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler make_approximant(5, 3) beta 4.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler reference() beta 2.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler reference() beta 2.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler reference() beta 3.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler reference() beta 3.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler reference() beta 4.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler reference() beta 4.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | MetropolisSampler reference() beta 6.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | exit_test.py, part_speed | RejectionFreeSampler reference() beta 6.0 (time of a sweep) | Python mt19937 | 1 | 1
+M4 | plateau_calibration.py | series of 1024, time 0.5 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 1024, time 2.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 1024, time 8.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 1024, time 30.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 1024, time 200.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 4096, time 0.5 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 4096, time 2.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 4096, time 8.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 4096, time 30.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 4096, time 200.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 16384, time 0.5 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 16384, time 2.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 16384, time 8.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 16384, time 30.0 | random.Random(seed), not hashed | 200 | 0..199
+M4 | plateau_calibration.py | series of 16384, time 200.0 | random.Random(seed), not hashed | 200 | 0..199
+M5 | production.py | 76 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 76 tiles, beta 4.0 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 199 tiles, beta 4.0 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 521 tiles, beta 4.0 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 1364 tiles, beta 4.0 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 3571 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 304 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 684 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 796 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 0.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 0.25 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 0.5 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 0.75 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 1.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 1.25 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 1.5 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 1.75 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 2.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 2.25 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 4.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 5.0 | xoshiro | 8 | 0..7
+M5 | production.py | 29 tiles, beta 6.0 | xoshiro | 8 | 0..7
+M5 | rerun_untrusted.py | 1364 tiles, beta 3.5 | xoshiro | 8 | 8..15
+M5 | rerun_untrusted.py | 3571 tiles, beta 3.5 | xoshiro | 8 | 8..15
+M5 | zero_temperature.py | 76 tiles, beta 60.0 | xoshiro | 4 | 0..3
+M5 | zero_temperature.py | 199 tiles, beta 60.0 | xoshiro | 4 | 0..3
+M5 | zero_temperature.py | 521 tiles, beta 60.0 | xoshiro | 4 | 0..3
+M5 | zero_temperature.py | 1364 tiles, beta 60.0 | xoshiro | 4 | 0..3
+M5 | zero_temperature.py | 3571 tiles, beta 60.0 | xoshiro | 4 | 0..3
+M5 | addendum.py | 9349 tiles, beta 2.5 | xoshiro | 8 | 0..7
+M5 | addendum.py | 9349 tiles, beta 3.0 | xoshiro | 8 | 0..7
+M5 | addendum.py | 9349 tiles, beta 3.5 | xoshiro | 8 | 0..7
+M5 | addendum.py | 9349 tiles, beta 40.0 | xoshiro | 4 | 0..3
+M5 | production.py, pilot | 76 tiles, beta 0.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 0.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 1.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 1.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 1.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 1.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 2.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 2.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 2.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 3.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 3.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 3.5, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 4.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 4.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 76 tiles, beta 4.0, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 0.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 1.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 1.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 1.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 1.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 2.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 2.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 2.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 3.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 3.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 3.5, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 4.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 4.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 199 tiles, beta 4.0, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 304 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 0.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 1.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 2.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.5, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 3.5, round 3 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 4.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 4.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 521 tiles, beta 4.0, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 684 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 684 tiles, beta 1.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 796 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 796 tiles, beta 1.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 0.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 1.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 2.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 3.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 3.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 3.5, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 4.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 4.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 1364 tiles, beta 4.0, round 2 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 0.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.75, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 1.75, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.25, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.25, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 2.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 3.0, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 3.5, round 1 | xoshiro | 1 | 100
+M5 | production.py, pilot | 3571 tiles, beta 3.5, round 2 | xoshiro | 1 | 100
+M5 | addendum.py, pilot | 9349 tiles, beta 2.5, round 0 | xoshiro | 1 | 100
+M5 | addendum.py, pilot | 9349 tiles, beta 2.5, round 1 | xoshiro | 1 | 100
+M5 | addendum.py, pilot | 9349 tiles, beta 3.0, round 0 | xoshiro | 1 | 100
+M5 | addendum.py, pilot | 9349 tiles, beta 3.5, round 0 | xoshiro | 1 | 100
+M5 | exit_test.py, part 1 | 11 tiles, beta 0.5 | xoshiro | 2 | ('m5-exit-1', 11, 0.5, 0..1)
+M5 | exit_test.py, part 1 | 11 tiles, beta 1.0 | xoshiro | 2 | ('m5-exit-1', 11, 1.0, 0..1)
+M5 | exit_test.py, part 1 | 11 tiles, beta 2.0 | xoshiro | 2 | ('m5-exit-1', 11, 2.0, 0..1)
+M5 | exit_test.py, part 1 | 11 tiles, beta 3.0 | xoshiro | 2 | ('m5-exit-1', 11, 3.0, 0..1)
+M5 | exit_test.py, part 1 | 29 tiles, beta 0.5 | xoshiro | 2 | ('m5-exit-1', 29, 0.5, 0..1)
+M5 | exit_test.py, part 1 | 29 tiles, beta 1.0 | xoshiro | 2 | ('m5-exit-1', 29, 1.0, 0..1)
+M5 | exit_test.py, part 1 | 29 tiles, beta 2.0 | xoshiro | 2 | ('m5-exit-1', 29, 2.0, 0..1)
+M5 | exit_test.py, part 1 | 29 tiles, beta 3.0 | xoshiro | 2 | ('m5-exit-1', 29, 3.0, 0..1)
+M5 | exit_test.py, part 2 | moves followed at beta 1.0 | xoshiro | 1 | ('m5-exit-2', 1.0)
+M5 | exit_test.py, part 2 | moves followed at beta 0.0 | xoshiro | 1 | ('m5-exit-2', 0.0)
+M5 | exit_test.py, part 2 | moves followed at beta 3.0 | xoshiro | 1 | ('m5-exit-2', 3.0)
+M5 | exit_test.py, part 2 | quenches of 76 tiles | xoshiro | 20 | ('m5-exit-2-quench', 0..19)
+M5 | ring_profile.py | rings, 4,406 tiles | Python mt19937 | 8 | ('m5-rings', 0..7)
+M5 | error_tools.py | part A, cell11, beta 1.0, E, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell11', 1.0, 'E', 100000, 0..23)
+M5 | error_tools.py | part B, cell11, beta 1.0, E, 202 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell11', 1.0, 'E', 202, 1000..1199)
+M5 | error_tools.py | part B, cell11, beta 1.0, E, 676 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell11', 1.0, 'E', 676, 1000..1199)
+M5 | error_tools.py | part B, cell11, beta 1.0, E, 2029 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell11', 1.0, 'E', 2029, 1000..1199)
+M5 | error_tools.py | part B, cell11, beta 1.0, E, 6763 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell11', 1.0, 'E', 6763, 1000..1199)
+M5 | error_tools.py | part B, cell11, beta 1.0, E, 20290 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell11', 1.0, 'E', 20290, 1000..1199)
+M5 | error_tools.py | part A, cell29, beta 1.0, E, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell29', 1.0, 'E', 100000, 0..23)
+M5 | error_tools.py | part B, cell29, beta 1.0, E, 382 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'E', 382, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, E, 1273 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'E', 1273, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, E, 3820 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'E', 3820, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, E, 12736 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'E', 12736, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, E, 38208 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'E', 38208, 1000..1199)
+M5 | error_tools.py | part A, cell29, beta 2.0, E, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell29', 2.0, 'E', 100000, 0..23)
+M5 | error_tools.py | part B, cell29, beta 2.0, E, 402 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'E', 402, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, E, 1342 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'E', 1342, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, E, 4026 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'E', 4026, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, E, 13421 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'E', 13421, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, E, 40265 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'E', 40265, 1000..1199)
+M5 | error_tools.py | part A, cell29, beta 1.0, W2, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell29', 1.0, 'W2', 100000, 0..23)
+M5 | error_tools.py | part B, cell29, beta 1.0, W2, 482 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'W2', 482, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, W2, 1609 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'W2', 1609, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, W2, 4827 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'W2', 4827, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, W2, 16090 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'W2', 16090, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 1.0, W2, 48271 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 1.0, 'W2', 48271, 1000..1199)
+M5 | error_tools.py | part A, cell29, beta 2.0, index, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell29', 2.0, 'index', 100000, 0..23)
+M5 | error_tools.py | part B, cell29, beta 2.0, index, 749 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'index', 749, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, index, 2497 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'index', 2497, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, index, 7492 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'index', 7492, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, index, 24974 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'index', 24974, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 2.0, index, 74924 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 2.0, 'index', 74924, 1000..1199)
+M5 | error_tools.py | part A, cell29, beta 3.0, index, 100000 sweeps | xoshiro | 24 | ('m5-error-tools', 'cell29', 3.0, 'index', 100000, 0..23)
+M5 | error_tools.py | part B, cell29, beta 3.0, index, 3693 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 3.0, 'index', 3693, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 3.0, index, 12310 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 3.0, 'index', 12310, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 3.0, index, 36930 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 3.0, 'index', 36930, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 3.0, index, 123101 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 3.0, 'index', 123101, 1000..1199)
+M5 | error_tools.py | part B, cell29, beta 3.0, index, 369303 sweeps | xoshiro | 200 | ('m5-error-tools', 'cell29', 3.0, 'index', 369303, 1000..1199)
+M5 | error_tools.py | part A, patch36, beta 1.0, E, 100000 sweeps | Python mt19937 | 24 | ('m5-error-tools', 0..23)
+M5 | error_tools.py | part B, patch36, beta 1.0, E, 622 sweeps | Python mt19937 | 40 | ('m5-error-tools', 1000..1039)
+M5 | error_tools.py | part B, patch36, beta 1.0, E, 2076 sweeps | Python mt19937 | 40 | ('m5-error-tools', 1000..1039)
+M5 | error_tools.py | part B, patch36, beta 1.0, E, 6229 sweeps | Python mt19937 | 40 | ('m5-error-tools', 1000..1039)
+M5 | error_tools.py | part A, patch36, beta 0.5, E, 100000 sweeps | Python mt19937 | 24 | ('m5-error-tools', 0..23)
+M6 | parts.py | p1_quench_29 | xoshiro | 400 | 'm6/p1/p1_quench_29/0..399'
+M6 | parts.py | p1_quench_76 | xoshiro | 400 | 'm6/p1/p1_quench_76/0..399'
+M6 | parts.py | p1_quench_199 | xoshiro | 400 | 'm6/p1/p1_quench_199/0..399'
+M6 | parts.py | p1_quench_521 | xoshiro | 400 | 'm6/p1/p1_quench_521/0..399'
+M6 | parts.py | p1_quench_1364 | xoshiro | 400 | 'm6/p1/p1_quench_1364/0..399'
+M6 | parts.py | p1_quench_3571 | xoshiro | 200 | 'm6/p1/p1_quench_3571/0..199'
+M6 | parts.py | p2_odd_3.0_ideal | xoshiro | 2000 | 'm6/p2/p2_odd_3.0_ideal/0..1999'
+M6 | parts.py | p2_odd_3.0_turned | xoshiro | 2000 | 'm6/p2/p2_odd_3.0_turned/0..1999'
+M6 | parts.py | p2_odd_3.5_ideal | xoshiro | 2000 | 'm6/p2/p2_odd_3.5_ideal/0..1999'
+M6 | parts.py | p2_odd_3.5_turned | xoshiro | 2000 | 'm6/p2/p2_odd_3.5_turned/0..1999'
+M6 | parts.py | p2_odd_4.0_ideal | xoshiro | 2000 | 'm6/p2/p2_odd_4.0_ideal/0..1999'
+M6 | parts.py | p2_odd_4.0_turned | xoshiro | 2000 | 'm6/p2/p2_odd_4.0_turned/0..1999'
+M6 | parts.py | p3_hold_76_2.0 | xoshiro | 200 | 'm6/p3/p3_hold_76_2.0/0..199'
+M6 | parts.py | p3_hold_76_2.5 | xoshiro | 200 | 'm6/p3/p3_hold_76_2.5/0..199'
+M6 | parts.py | p3_hold_76_3.0 | xoshiro | 200 | 'm6/p3/p3_hold_76_3.0/0..199'
+M6 | parts.py | p3_hold_76_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_76_3.5/0..199'
+M6 | parts.py | p3_hold_76_4.0 | xoshiro | 200 | 'm6/p3/p3_hold_76_4.0/0..199'
+M6 | parts.py | p3_hold_76_4.5 | xoshiro | 200 | 'm6/p3/p3_hold_76_4.5/0..199'
+M6 | parts.py | p3_hold_76_5.0 | xoshiro | 200 | 'm6/p3/p3_hold_76_5.0/0..199'
+M6 | parts.py | p3_hold_199_2.0 | xoshiro | 200 | 'm6/p3/p3_hold_199_2.0/0..199'
+M6 | parts.py | p3_hold_199_2.5 | xoshiro | 200 | 'm6/p3/p3_hold_199_2.5/0..199'
+M6 | parts.py | p3_hold_199_3.0 | xoshiro | 200 | 'm6/p3/p3_hold_199_3.0/0..199'
+M6 | parts.py | p3_hold_199_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_199_3.5/0..199'
+M6 | parts.py | p3_hold_199_4.0 | xoshiro | 200 | 'm6/p3/p3_hold_199_4.0/0..199'
+M6 | parts.py | p3_hold_199_4.5 | xoshiro | 200 | 'm6/p3/p3_hold_199_4.5/0..199'
+M6 | parts.py | p3_hold_199_5.0 | xoshiro | 200 | 'm6/p3/p3_hold_199_5.0/0..199'
+M6 | parts.py | p3_hold_521_2.0 | xoshiro | 200 | 'm6/p3/p3_hold_521_2.0/0..199'
+M6 | parts.py | p3_hold_521_2.5 | xoshiro | 200 | 'm6/p3/p3_hold_521_2.5/0..199'
+M6 | parts.py | p3_hold_521_3.0 | xoshiro | 200 | 'm6/p3/p3_hold_521_3.0/0..199'
+M6 | parts.py | p3_hold_521_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_521_3.5/0..199'
+M6 | parts.py | p3_hold_521_4.0 | xoshiro | 200 | 'm6/p3/p3_hold_521_4.0/0..199'
+M6 | parts.py | p3_hold_521_4.5 | xoshiro | 200 | 'm6/p3/p3_hold_521_4.5/0..199'
+M6 | parts.py | p3_hold_521_5.0 | xoshiro | 200 | 'm6/p3/p3_hold_521_5.0/0..199'
+M6 | parts.py | p3_hold_1364_2.0 | xoshiro | 200 | 'm6/p3/p3_hold_1364_2.0/0..199'
+M6 | parts.py | p3_hold_1364_2.5 | xoshiro | 200 | 'm6/p3/p3_hold_1364_2.5/0..199'
+M6 | parts.py | p3_hold_1364_3.0 | xoshiro | 200 | 'm6/p3/p3_hold_1364_3.0/0..199'
+M6 | parts.py | p3_hold_1364_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_1364_3.5/0..199'
+M6 | parts.py | p3_hold_1364_4.0 | xoshiro | 200 | 'm6/p3/p3_hold_1364_4.0/0..199'
+M6 | parts.py | p3_hold_1364_4.5 | xoshiro | 200 | 'm6/p3/p3_hold_1364_4.5/0..199'
+M6 | parts.py | p3_hold_1364_5.0 | xoshiro | 200 | 'm6/p3/p3_hold_1364_5.0/0..199'
+M6 | parts.py | p3_hold_3571_2.0 | xoshiro | 100 | 'm6/p3/p3_hold_3571_2.0/0..99'
+M6 | parts.py | p3_hold_3571_2.5 | xoshiro | 100 | 'm6/p3/p3_hold_3571_2.5/0..99'
+M6 | parts.py | p3_hold_3571_3.0 | xoshiro | 100 | 'm6/p3/p3_hold_3571_3.0/0..99'
+M6 | parts.py | p3_hold_3571_3.5 | xoshiro | 100 | 'm6/p3/p3_hold_3571_3.5/0..99'
+M6 | parts.py | p3_hold_3571_4.0 | xoshiro | 100 | 'm6/p3/p3_hold_3571_4.0/0..99'
+M6 | parts.py | p3_hold_3571_4.5 | xoshiro | 100 | 'm6/p3/p3_hold_3571_4.5/0..99'
+M6 | parts.py | p3_hold_3571_5.0 | xoshiro | 100 | 'm6/p3/p3_hold_3571_5.0/0..99'
+M6 | parts.py | p4_linear_beta_76_0.0625 | xoshiro | 400 | 'm6/p4/p4_linear_beta_76_0.0625/0..399'
+M6 | parts.py | p4_linear_beta_76_0.25 | xoshiro | 400 | 'm6/p4/p4_linear_beta_76_0.25/0..399'
+M6 | parts.py | p4_linear_beta_76_1 | xoshiro | 400 | 'm6/p4/p4_linear_beta_76_1/0..399'
+M6 | parts.py | p4_linear_beta_76_4 | xoshiro | 400 | 'm6/p4/p4_linear_beta_76_4/0..399'
+M6 | parts.py | p4_linear_beta_76_16 | xoshiro | 400 | 'm6/p4/p4_linear_beta_76_16/0..399'
+M6 | parts.py | p4_linear_T_76_0.0625 | xoshiro | 200 | 'm6/p4/p4_linear_T_76_0.0625/0..199'
+M6 | parts.py | p4_linear_T_76_0.25 | xoshiro | 200 | 'm6/p4/p4_linear_T_76_0.25/0..199'
+M6 | parts.py | p4_linear_T_76_1 | xoshiro | 200 | 'm6/p4/p4_linear_T_76_1/0..199'
+M6 | parts.py | p4_linear_T_76_4 | xoshiro | 200 | 'm6/p4/p4_linear_T_76_4/0..199'
+M6 | parts.py | p4_linear_T_76_16 | xoshiro | 200 | 'm6/p4/p4_linear_T_76_16/0..199'
+M6 | parts.py | p4_geometric_T_76_0.0625 | xoshiro | 200 | 'm6/p4/p4_geometric_T_76_0.0625/0..199'
+M6 | parts.py | p4_geometric_T_76_0.25 | xoshiro | 200 | 'm6/p4/p4_geometric_T_76_0.25/0..199'
+M6 | parts.py | p4_geometric_T_76_1 | xoshiro | 200 | 'm6/p4/p4_geometric_T_76_1/0..199'
+M6 | parts.py | p4_geometric_T_76_4 | xoshiro | 200 | 'm6/p4/p4_geometric_T_76_4/0..199'
+M6 | parts.py | p4_geometric_T_76_16 | xoshiro | 200 | 'm6/p4/p4_geometric_T_76_16/0..199'
+M6 | parts.py | p4_linear_beta_521_0.0625 | xoshiro | 400 | 'm6/p4/p4_linear_beta_521_0.0625/0..399'
+M6 | parts.py | p4_linear_beta_521_0.25 | xoshiro | 400 | 'm6/p4/p4_linear_beta_521_0.25/0..399'
+M6 | parts.py | p4_linear_beta_521_1 | xoshiro | 400 | 'm6/p4/p4_linear_beta_521_1/0..399'
+M6 | parts.py | p4_linear_beta_521_4 | xoshiro | 400 | 'm6/p4/p4_linear_beta_521_4/0..399'
+M6 | parts.py | p4_linear_beta_521_16 | xoshiro | 400 | 'm6/p4/p4_linear_beta_521_16/0..399'
+M6 | parts.py | p4_linear_T_521_0.0625 | xoshiro | 200 | 'm6/p4/p4_linear_T_521_0.0625/0..199'
+M6 | parts.py | p4_linear_T_521_0.25 | xoshiro | 200 | 'm6/p4/p4_linear_T_521_0.25/0..199'
+M6 | parts.py | p4_linear_T_521_1 | xoshiro | 200 | 'm6/p4/p4_linear_T_521_1/0..199'
+M6 | parts.py | p4_linear_T_521_4 | xoshiro | 200 | 'm6/p4/p4_linear_T_521_4/0..199'
+M6 | parts.py | p4_linear_T_521_16 | xoshiro | 200 | 'm6/p4/p4_linear_T_521_16/0..199'
+M6 | parts.py | p4_geometric_T_521_0.0625 | xoshiro | 200 | 'm6/p4/p4_geometric_T_521_0.0625/0..199'
+M6 | parts.py | p4_geometric_T_521_0.25 | xoshiro | 200 | 'm6/p4/p4_geometric_T_521_0.25/0..199'
+M6 | parts.py | p4_geometric_T_521_1 | xoshiro | 200 | 'm6/p4/p4_geometric_T_521_1/0..199'
+M6 | parts.py | p4_geometric_T_521_4 | xoshiro | 200 | 'm6/p4/p4_geometric_T_521_4/0..199'
+M6 | parts.py | p4_geometric_T_521_16 | xoshiro | 200 | 'm6/p4/p4_geometric_T_521_16/0..199'
+M6 | parts.py | p4_linear_beta_1364_0.0625 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_0.0625/0..399'
+M6 | parts.py | p4_linear_beta_1364_0.25 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_0.25/0..399'
+M6 | parts.py | p4_linear_beta_1364_1 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_1/0..399'
+M6 | parts.py | p4_linear_beta_1364_4 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_4/0..399'
+M6 | parts.py | p4_linear_beta_1364_16 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_16/0..399'
+M6 | parts.py | p4_linear_T_1364_0.0625 | xoshiro | 200 | 'm6/p4/p4_linear_T_1364_0.0625/0..199'
+M6 | parts.py | p4_linear_T_1364_0.25 | xoshiro | 200 | 'm6/p4/p4_linear_T_1364_0.25/0..199'
+M6 | parts.py | p4_linear_T_1364_1 | xoshiro | 200 | 'm6/p4/p4_linear_T_1364_1/0..199'
+M6 | parts.py | p4_linear_T_1364_4 | xoshiro | 200 | 'm6/p4/p4_linear_T_1364_4/0..199'
+M6 | parts.py | p4_linear_T_1364_16 | xoshiro | 200 | 'm6/p4/p4_linear_T_1364_16/0..199'
+M6 | parts.py | p4_geometric_T_1364_0.0625 | xoshiro | 200 | 'm6/p4/p4_geometric_T_1364_0.0625/0..199'
+M6 | parts.py | p4_geometric_T_1364_0.25 | xoshiro | 200 | 'm6/p4/p4_geometric_T_1364_0.25/0..199'
+M6 | parts.py | p4_geometric_T_1364_1 | xoshiro | 200 | 'm6/p4/p4_geometric_T_1364_1/0..199'
+M6 | parts.py | p4_geometric_T_1364_4 | xoshiro | 200 | 'm6/p4/p4_geometric_T_1364_4/0..199'
+M6 | parts.py | p4_geometric_T_1364_16 | xoshiro | 200 | 'm6/p4/p4_geometric_T_1364_16/0..199'
+M6 | parts.py | p4_linear_beta_3571_0.0625 | xoshiro | 100 | 'm6/p4/p4_linear_beta_3571_0.0625/0..99'
+M6 | parts.py | p4_linear_beta_3571_0.25 | xoshiro | 100 | 'm6/p4/p4_linear_beta_3571_0.25/0..99'
+M6 | parts.py | p4_linear_beta_3571_1 | xoshiro | 100 | 'm6/p4/p4_linear_beta_3571_1/0..99'
+M6 | parts.py | p4_linear_beta_3571_4 | xoshiro | 100 | 'm6/p4/p4_linear_beta_3571_4/0..99'
+M6 | parts.py | p4_linear_beta_3571_16 | xoshiro | 100 | 'm6/p4/p4_linear_beta_3571_16/0..99'
+M6 | parts.py | p4_peak_weighted_521_1 | xoshiro | 400 | 'm6/p4/p4_peak_weighted_521_1/0..399'
+M6 | parts.py | p4_cold_weighted_521_1 | xoshiro | 400 | 'm6/p4/p4_cold_weighted_521_1/0..399'
+M6 | parts.py | p4_peak_weighted_1364_1 | xoshiro | 400 | 'm6/p4/p4_peak_weighted_1364_1/0..399'
+M6 | parts.py | p4_cold_weighted_1364_1 | xoshiro | 400 | 'm6/p4/p4_cold_weighted_1364_1/0..399'
+M6 | parts.py | p5_tj2000_76 | xoshiro | 200 | 'm6/p5/p5_tj2000_76/0..199'
+M6 | parts.py | p5_tj2000_199 | xoshiro | 200 | 'm6/p5/p5_tj2000_199/0..199'
+M6 | parts.py | p5_tj2000_521 | xoshiro | 200 | 'm6/p5/p5_tj2000_521/0..199'
+M6 | parts.py | p5_tj2000_1364 | xoshiro | 200 | 'm6/p5/p5_tj2000_1364/0..199'
+M6 | parts.py | p5_tj2000_3571 | xoshiro | 100 | 'm6/p5/p5_tj2000_3571/0..99'
+M6 | parts.py | p5_tj22000_76 | xoshiro | 100 | 'm6/p5/p5_tj22000_76/0..99'
+M6 | parts.py | p5_tj22000_521 | xoshiro | 100 | 'm6/p5/p5_tj22000_521/0..99'
+M6 | parts.py | p5_tj22000_3571 | xoshiro | 24 | 'm6/p5/p5_tj22000_3571/0..23'
+M6 | parts.py | p6_whole_76_0.0 | xoshiro | 200 | 'm6/p6/p6_whole_76_0.0/0..199'
+M6 | parts.py | p6_whole_76_1.0 | xoshiro | 200 | 'm6/p6/p6_whole_76_1.0/0..199'
+M6 | parts.py | p6_whole_76_2.0 | xoshiro | 200 | 'm6/p6/p6_whole_76_2.0/0..199'
+M6 | parts.py | p6_whole_199_0.0 | xoshiro | 200 | 'm6/p6/p6_whole_199_0.0/0..199'
+M6 | parts.py | p6_whole_521_0.0 | xoshiro | 200 | 'm6/p6/p6_whole_521_0.0/0..199'
+M6 | parts.py | p6_whole_521_1.0 | xoshiro | 200 | 'm6/p6/p6_whole_521_1.0/0..199'
+M6 | parts.py | p6_whole_521_2.0 | xoshiro | 200 | 'm6/p6/p6_whole_521_2.0/0..199'
+M6 | parts.py | p6_whole_1364_0.0 | xoshiro | 200 | 'm6/p6/p6_whole_1364_0.0/0..199'
+M6 | parts.py | p6_whole_1364_1.0 | xoshiro | 200 | 'm6/p6/p6_whole_1364_1.0/0..199'
+M6 | parts.py | p6_whole_1364_2.0 | xoshiro | 200 | 'm6/p6/p6_whole_1364_2.0/0..199'
+M6 | parts.py | p6_whole_3571_0.0 | xoshiro | 100 | 'm6/p6/p6_whole_3571_0.0/0..99'
+M6 | parts.py | p6_disc_521_0.1 | xoshiro | 200 | 'm6/p6/p6_disc_521_0.1/0..199'
+M6 | parts.py | p6_disc_521_0.3 | xoshiro | 200 | 'm6/p6/p6_disc_521_0.3/0..199'
+M6 | parts.py | p6_disc_1364_0.1 | xoshiro | 200 | 'm6/p6/p6_disc_1364_0.1/0..199'
+M6 | parts.py | p6_disc_1364_0.3 | xoshiro | 200 | 'm6/p6/p6_disc_1364_0.3/0..199'
+M6 | parts.py | p7_quench_76 | xoshiro | 400 | 'm6/p7/p7_quench_76/0..399'
+M6 | parts.py | p7_quench_521 | xoshiro | 400 | 'm6/p7/p7_quench_521/0..399'
+M6 | parts.py | p7_linear_beta_521_0.25 | xoshiro | 400 | 'm6/p7/p7_linear_beta_521_0.25/0..399'
+M6 | parts.py | p7_linear_beta_521_1 | xoshiro | 400 | 'm6/p7/p7_linear_beta_521_1/0..399'
+M6 | parts.py | p7_linear_beta_521_4 | xoshiro | 400 | 'm6/p7/p7_linear_beta_521_4/0..399'
+M6 | parts.py | p7_hold_521 | xoshiro | 200 | 'm6/p7/p7_hold_521/0..199'
+M6 | parts.py | p8_quench | xoshiro | 200 | 'm6/p8/p8_quench/0..199'
+M6 | parts.py | p8_hold | xoshiro | 200 | 'm6/p8/p8_hold/0..199'
+M6 | parts.py | p8_cool | xoshiro | 200 | 'm6/p8/p8_cool/0..199'
+M6 | after_the_fact.py | after_endset_521_ideal | xoshiro | 1200 | 'm6/after/after_endset_521_ideal/0..1199'
+M6 | after_the_fact.py | after_endset_521_turned | xoshiro | 1200 | 'm6/after/after_endset_521_turned/0..1199'
+M6 | after_the_fact.py | after_hotmemory_521 | xoshiro | 4000 | 'm6/after/after_hotmemory_521/0..3999'
+M6 | trap_anatomy.py | one hot state, for scale | xoshiro | 1 | 'm6/pilot/anatomy'
+M7 | parts.py | m6_p1_quench_521 | xoshiro | 400 | 'm6/p1/p1_quench_521/0..399'
+M7 | parts.py | m6_p1_quench_1364 | xoshiro | 400 | 'm6/p1/p1_quench_1364/0..399'
+M7 | parts.py | m6_p3_hold_521_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_521_3.5/0..199'
+M7 | parts.py | m6_p3_hold_1364_3.5 | xoshiro | 200 | 'm6/p3/p3_hold_1364_3.5/0..199'
+M7 | parts.py | m6_p4_linear_beta_1364_1 | xoshiro | 400 | 'm6/p4/p4_linear_beta_1364_1/0..399'
+M7 | parts.py | c_quench_clean_521 | xoshiro | 400 | 'm7/p1/c_quench_clean_521/0..399'
+M7 | parts.py | c_hold_clean_521 | xoshiro | 200 | 'm7/p1/c_hold_clean_521/0..199'
+M7 | parts.py | c_quench_clean | xoshiro | 400 | 'm7/p1/c_quench_clean/0..399'
+M7 | parts.py | c_hold_clean | xoshiro | 200 | 'm7/p1/c_hold_clean/0..199'
+M7 | parts.py | c_cool_clean | xoshiro | 400 | 'm7/p1/c_cool_clean/0..399'
+M7 | parts.py | cool_fast_clean | xoshiro | 100 | 'm7/p2/cool_fast_clean/0..99'
+M7 | parts.py | cool_slow_clean | xoshiro | 100 | 'm7/p2/cool_slow_clean/0..99'
+M7 | parts.py | cool_fast_pore_s | xoshiro | 100 | 'm7/p2/cool_fast_pore_s/0..99'
+M7 | parts.py | cool_slow_pore_s | xoshiro | 100 | 'm7/p2/cool_slow_pore_s/0..99'
+M7 | parts.py | cool_fast_pore_m | xoshiro | 100 | 'm7/p2/cool_fast_pore_m/0..99'
+M7 | parts.py | cool_slow_pore_m | xoshiro | 100 | 'm7/p2/cool_slow_pore_m/0..99'
+M7 | parts.py | cool_fast_pore_l | xoshiro | 100 | 'm7/p2/cool_fast_pore_l/0..99'
+M7 | parts.py | cool_slow_pore_l | xoshiro | 100 | 'm7/p2/cool_slow_pore_l/0..99'
+M7 | parts.py | cool_fast_pin_s | xoshiro | 100 | 'm7/p2/cool_fast_pin_s/0..99'
+M7 | parts.py | cool_slow_pin_s | xoshiro | 100 | 'm7/p2/cool_slow_pin_s/0..99'
+M7 | parts.py | cool_fast_pin_m | xoshiro | 100 | 'm7/p2/cool_fast_pin_m/0..99'
+M7 | parts.py | cool_slow_pin_m | xoshiro | 100 | 'm7/p2/cool_slow_pin_m/0..99'
+M7 | parts.py | cool_fast_pin_l | xoshiro | 100 | 'm7/p2/cool_fast_pin_l/0..99'
+M7 | parts.py | cool_slow_pin_l | xoshiro | 100 | 'm7/p2/cool_slow_pin_l/0..99'
+M7 | parts.py | cool_fast_pore_4s | xoshiro | 100 | 'm7/p2/cool_fast_pore_4s/0..99'
+M7 | parts.py | cool_slow_pore_4s | xoshiro | 100 | 'm7/p2/cool_slow_pore_4s/0..99'
+M7 | parts.py | cool_fast_pin_4s | xoshiro | 100 | 'm7/p2/cool_fast_pin_4s/0..99'
+M7 | parts.py | cool_slow_pin_4s | xoshiro | 100 | 'm7/p2/cool_slow_pin_4s/0..99'
+M7 | parts.py | cool_fast_pore_ell | xoshiro | 100 | 'm7/p2/cool_fast_pore_ell/0..99'
+M7 | parts.py | cool_slow_pore_ell | xoshiro | 100 | 'm7/p2/cool_slow_pore_ell/0..99'
+M7 | parts.py | cool_fast_clean_521 | xoshiro | 100 | 'm7/p2/cool_fast_clean_521/0..99'
+M7 | parts.py | cool_slow_clean_521 | xoshiro | 100 | 'm7/p2/cool_slow_clean_521/0..99'
+M7 | parts.py | cool_fast_pore_521 | xoshiro | 100 | 'm7/p2/cool_fast_pore_521/0..99'
+M7 | parts.py | cool_slow_pore_521 | xoshiro | 100 | 'm7/p2/cool_slow_pore_521/0..99'
+M7 | parts.py | cool_fast_pin_521 | xoshiro | 100 | 'm7/p2/cool_fast_pin_521/0..99'
+M7 | parts.py | cool_slow_pin_521 | xoshiro | 100 | 'm7/p2/cool_slow_pin_521/0..99'
+M7 | parts.py | cool_fast_patch | xoshiro | 100 | 'm7/p2/cool_fast_patch/0..99'
+M7 | parts.py | cool_slow_patch | xoshiro | 100 | 'm7/p2/cool_slow_patch/0..99'
+M7 | parts.py | cool_fast_patch_pore | xoshiro | 100 | 'm7/p2/cool_fast_patch_pore/0..99'
+M7 | parts.py | cool_slow_patch_pore | xoshiro | 100 | 'm7/p2/cool_slow_patch_pore/0..99'
+M7 | parts.py | cool_fast_patch_pin | xoshiro | 100 | 'm7/p2/cool_fast_patch_pin/0..99'
+M7 | parts.py | cool_slow_patch_pin | xoshiro | 100 | 'm7/p2/cool_slow_patch_pin/0..99'
+M7 | parts.py | eq_clean_2.0_hot | xoshiro | 16 | 'm7/p3/eq_clean_2.0_hot/0..15'
+M7 | parts.py | eq_clean_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_clean_2.0_ideal/0..15'
+M7 | parts.py | eq_clean_3.0_hot | xoshiro | 16 | 'm7/p3/eq_clean_3.0_hot/0..15'
+M7 | parts.py | eq_clean_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_clean_3.0_ideal/0..15'
+M7 | parts.py | eq_clean_4.0_hot | xoshiro | 16 | 'm7/p3/eq_clean_4.0_hot/0..15'
+M7 | parts.py | eq_clean_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_clean_4.0_ideal/0..15'
+M7 | parts.py | eq_pore_s_2.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_s_2.0_hot/0..15'
+M7 | parts.py | eq_pore_s_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_s_2.0_ideal/0..15'
+M7 | parts.py | eq_pore_s_3.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_s_3.0_hot/0..15'
+M7 | parts.py | eq_pore_s_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_s_3.0_ideal/0..15'
+M7 | parts.py | eq_pore_s_4.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_s_4.0_hot/0..15'
+M7 | parts.py | eq_pore_s_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_s_4.0_ideal/0..15'
+M7 | parts.py | eq_pore_m_2.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_m_2.0_hot/0..15'
+M7 | parts.py | eq_pore_m_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_m_2.0_ideal/0..15'
+M7 | parts.py | eq_pore_m_3.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_m_3.0_hot/0..15'
+M7 | parts.py | eq_pore_m_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_m_3.0_ideal/0..15'
+M7 | parts.py | eq_pore_m_4.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_m_4.0_hot/0..15'
+M7 | parts.py | eq_pore_m_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_m_4.0_ideal/0..15'
+M7 | parts.py | eq_pore_l_2.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_l_2.0_hot/0..15'
+M7 | parts.py | eq_pore_l_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_l_2.0_ideal/0..15'
+M7 | parts.py | eq_pore_l_3.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_l_3.0_hot/0..15'
+M7 | parts.py | eq_pore_l_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_l_3.0_ideal/0..15'
+M7 | parts.py | eq_pore_l_4.0_hot | xoshiro | 16 | 'm7/p3/eq_pore_l_4.0_hot/0..15'
+M7 | parts.py | eq_pore_l_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_pore_l_4.0_ideal/0..15'
+M7 | parts.py | eq_pin_m_2.0_hot | xoshiro | 16 | 'm7/p3/eq_pin_m_2.0_hot/0..15'
+M7 | parts.py | eq_pin_m_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_pin_m_2.0_ideal/0..15'
+M7 | parts.py | eq_pin_m_3.0_hot | xoshiro | 16 | 'm7/p3/eq_pin_m_3.0_hot/0..15'
+M7 | parts.py | eq_pin_m_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_pin_m_3.0_ideal/0..15'
+M7 | parts.py | eq_pin_m_4.0_hot | xoshiro | 16 | 'm7/p3/eq_pin_m_4.0_hot/0..15'
+M7 | parts.py | eq_pin_m_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_pin_m_4.0_ideal/0..15'
+M7 | parts.py | eq_patch_2.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_2.0_hot/0..15'
+M7 | parts.py | eq_patch_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_2.0_ideal/0..15'
+M7 | parts.py | eq_patch_3.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_3.0_hot/0..15'
+M7 | parts.py | eq_patch_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_3.0_ideal/0..15'
+M7 | parts.py | eq_patch_4.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_4.0_hot/0..15'
+M7 | parts.py | eq_patch_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_4.0_ideal/0..15'
+M7 | parts.py | eq_patch_pore_2.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_pore_2.0_hot/0..15'
+M7 | parts.py | eq_patch_pore_2.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_pore_2.0_ideal/0..15'
+M7 | parts.py | eq_patch_pore_3.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_pore_3.0_hot/0..15'
+M7 | parts.py | eq_patch_pore_3.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_pore_3.0_ideal/0..15'
+M7 | parts.py | eq_patch_pore_4.0_hot | xoshiro | 16 | 'm7/p3/eq_patch_pore_4.0_hot/0..15'
+M7 | parts.py | eq_patch_pore_4.0_ideal | xoshiro | 16 | 'm7/p3/eq_patch_pore_4.0_ideal/0..15'
+M7 | parts.py | damage_clean | xoshiro | 100 | 'm7/p4/damage_clean/0..99'
+M7 | parts.py | damage_pore_s | xoshiro | 100 | 'm7/p4/damage_pore_s/0..99'
+M7 | parts.py | damage_pore_m | xoshiro | 100 | 'm7/p4/damage_pore_m/0..99'
+M7 | parts.py | damage_pore_l | xoshiro | 100 | 'm7/p4/damage_pore_l/0..99'
+M7 | parts.py | damage_pin_s | xoshiro | 100 | 'm7/p4/damage_pin_s/0..99'
+M7 | parts.py | damage_pin_m | xoshiro | 100 | 'm7/p4/damage_pin_m/0..99'
+M7 | parts.py | damage_pin_l | xoshiro | 100 | 'm7/p4/damage_pin_l/0..99'
+M7 | parts.py | damage_pore_4s | xoshiro | 100 | 'm7/p4/damage_pore_4s/0..99'
+M7 | parts.py | damage_pin_4s | xoshiro | 100 | 'm7/p4/damage_pin_4s/0..99'
+M7 | parts.py | damage_pore_ell | xoshiro | 100 | 'm7/p4/damage_pore_ell/0..99'
+M7 | parts.py | damage_patch | xoshiro | 100 | 'm7/p4/damage_patch/0..99'
+M7 | parts.py | damage_patch_pore | xoshiro | 100 | 'm7/p4/damage_patch_pore/0..99'
+M7 | parts.py | damage_patch_pin | xoshiro | 100 | 'm7/p4/damage_patch_pin/0..99'
+M7 | parts.py | hold_clean | xoshiro | 100 | 'm7/p5/hold_clean/0..99'
+M7 | parts.py | hold_pore_s | xoshiro | 100 | 'm7/p5/hold_pore_s/0..99'
+M7 | parts.py | hold_pore_m | xoshiro | 100 | 'm7/p5/hold_pore_m/0..99'
+M7 | parts.py | hold_pore_l | xoshiro | 100 | 'm7/p5/hold_pore_l/0..99'
+M7 | parts.py | hold_pin_s | xoshiro | 100 | 'm7/p5/hold_pin_s/0..99'
+M7 | parts.py | hold_pin_m | xoshiro | 100 | 'm7/p5/hold_pin_m/0..99'
+M7 | parts.py | hold_pin_l | xoshiro | 100 | 'm7/p5/hold_pin_l/0..99'
+M7 | after_the_fact.py | after_m6_hold_521 | xoshiro | 1000 | 'm7/after/m6_hold_521/0..999'
+M7 | after_the_fact.py | after_c_hold_clean_521 | xoshiro | 1000 | 'm7/after/c_hold_clean_521/0..999'
+M7 | after_the_fact.py | after_m6_hold_1364 | xoshiro | 1000 | 'm7/after/m6_hold_1364/0..999'
+M7 | after_the_fact.py | after_c_hold_clean | xoshiro | 1000 | 'm7/after/c_hold_clean/0..999'
+M7 | figures.py | picture of patch_pore | xoshiro | 1 | 'm7/picture/patch_pore/0'
+M7 | figures.py | picture of patch_pin | xoshiro | 1 | 'm7/picture/patch_pin/0'
+
+Places in the scripts that make a sampler or a random stream and are not runs of the list:
+scripts/m4/exit_test.py, second_eigenvalue, default_rng, line 129: start vector of an eigenvalue iteration, not a run
+scripts/m4/exit_test.py, second_eigenvalue, normal, line 129: the same start vector
+scripts/m5/exit_test.py, ideal_width, FastSampler, line 306: geometry or energy of a given tiling; the sampler makes no attempt and draws no number
+scripts/m5/exit_test.py, moves_job, FastSampler, line 67: single flips tried one by one from listed states; no attempt, no number drawn
+scripts/m5/low_temperature.py, ideal_powers, FastSampler, line 38: geometry or energy of a given tiling; the sampler makes no attempt and draws no number
+scripts/m5/zero_temperature.py, main, FastSampler, line 62: geometry or energy of a given tiling; the sampler makes no attempt and draws no number
+scripts/m6/common.py, lowest_sets, FastSampler, line 185: breadth-first list of a plateau; no number drawn
+scripts/m6/exit_test.py, median_ci, quantile_time, line 49: resampling of finished runs for an error bar, not a run
+scripts/m6/exit_test.py, part7, default_rng, line 382: resampling of finished runs for an error bar, not a run
+scripts/m7/common.py, Layout, OpenSampler, line 131: seed 'probe': energy and ribbons of the layout; no number drawn
+scripts/m7/exit_test.py, median_text, quantile_time, line 102: resampling of finished runs for an error bar, not a run
+
+Seeds that stand in more than one run: 264
+1: 128 runs: M4 exit_test.py, part_speed (Python mt19937) x 16; M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 zero_temperature.py (xoshiro) x 5; M5 addendum.py (xoshiro) x 4
+0: 112 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 zero_temperature.py (xoshiro) x 5; M5 addendum.py (xoshiro) x 4
+2: 112 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 zero_temperature.py (xoshiro) x 5; M5 addendum.py (xoshiro) x 4
+3: 112 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 zero_temperature.py (xoshiro) x 5; M5 addendum.py (xoshiro) x 4
+4: 106 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 addendum.py (xoshiro) x 3
+5: 106 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 addendum.py (xoshiro) x 3
+6: 106 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 addendum.py (xoshiro) x 3
+7: 106 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py (xoshiro) x 88; M5 addendum.py (xoshiro) x 3
+8: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+9: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+10: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+11: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+12: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+13: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+14: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+15: 17 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 rerun_untrusted.py (xoshiro) x 2
+16: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+17: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+18: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+19: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+20: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+21: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+22: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+23: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+24: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+25: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+26: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+27: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+28: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+29: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+30: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+31: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+32: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+33: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+34: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+35: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+36: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+37: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+38: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+39: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+40: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+41: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+42: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+43: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+44: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+45: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+46: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+47: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+48: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+49: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+50: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+51: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+52: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+53: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+54: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+55: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+56: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+57: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+58: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+59: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+60: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+61: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+62: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+63: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+64: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+65: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+66: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+67: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+68: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+69: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+70: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+71: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+72: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+73: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+74: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+75: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+76: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+77: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+78: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+79: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+80: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+81: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+82: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+83: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+84: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+85: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+86: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+87: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+88: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+89: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+90: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+91: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+92: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+93: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+94: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+95: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+96: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+97: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+98: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+99: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+100: 157 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15; M5 production.py, pilot (xoshiro) x 138; M5 addendum.py, pilot (xoshiro) x 4
+101: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+102: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+103: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+104: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+105: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+106: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+107: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+108: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+109: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+110: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+111: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+112: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+113: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+114: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+115: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+116: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+117: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+118: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+119: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+120: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+121: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+122: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+123: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+124: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+125: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+126: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+127: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+128: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+129: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+130: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+131: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+132: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+133: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+134: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+135: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+136: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+137: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+138: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+139: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+140: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+141: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+142: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+143: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+144: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+145: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+146: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+147: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+148: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+149: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+150: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+151: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+152: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+153: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+154: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+155: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+156: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+157: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+158: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+159: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+160: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+161: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+162: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+163: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+164: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+165: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+166: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+167: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+168: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+169: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+170: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+171: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+172: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+173: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+174: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+175: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+176: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+177: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+178: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+179: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+180: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+181: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+182: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+183: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+184: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+185: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+186: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+187: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+188: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+189: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+190: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+191: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+192: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+193: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+194: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+195: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+196: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+197: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+198: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+199: 15 runs: M4 plateau_calibration.py (random.Random(seed), not hashed) x 15
+('m5-error-tools', 0): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 1): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 2): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 3): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 4): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 5): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 6): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 7): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 8): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 9): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 10): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 11): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 12): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 13): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 14): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 15): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 16): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 17): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 18): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 19): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 20): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 21): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 22): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 23): 2 runs: M5 error_tools.py (Python mt19937) x 2
+('m5-error-tools', 1000): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1001): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1002): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1003): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1004): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1005): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1006): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1007): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1008): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1009): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1010): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1011): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1012): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1013): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1014): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1015): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1016): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1017): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1018): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1019): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1020): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1021): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1022): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1023): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1024): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1025): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1026): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1027): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1028): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1029): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1030): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1031): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1032): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1033): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1034): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1035): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1036): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1037): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1038): 3 runs: M5 error_tools.py (Python mt19937) x 3
+('m5-error-tools', 1039): 3 runs: M5 error_tools.py (Python mt19937) x 3
+
+What the pairs mean for the records:
+M4 exit_test.py, part_speed with M4 exit_test.py, part_speed, seeds 1: 16 timing runs with seed 1, half Metropolis and half rejection-free, four temperatures on two systems; each gives its own time of a sweep and share of moves; no number combines two of them as independent.
+M4 exit_test.py, part_speed with M4 plateau_calibration.py, seeds 1: no number is shared: the seeds reach the generators in different ways
+M4 exit_test.py, part_speed with M5 chains, seeds 1: no number is shared: the seeds reach the generators in different ways
+M4 plateau_calibration.py with M4 plateau_calibration.py, seeds 0..199: the 15 kinds of series are made from the same 200 sets of Gaussian numbers. Every row of docs/m4/logs/plateau_calibration.log is an average over the 200 seeds of one kind; no number of the record combines two rows. The rows are not independent of each other.
+M4 plateau_calibration.py with M5 chains, seeds 0..15, 100: no number is shared: the seeds reach the generators in different ways
+M5 error_tools.py with M5 error_tools.py, seeds ('m5-error-tools', 0..23, 1000..1039): the 36-tile patch at beta 1 and at beta 0.5 (part A) uses seeds 0 to 23 for both, and at beta 1 (part B) seeds 1000 to 1039 for three lengths, so the shorter runs are the beginnings of the longer ones. One pass line of part A pools all fixtures: rms z 1.17 over 192 runs, limit 2. Without the patch at beta 0.5 (rms z 1.54, 24 runs) the numbers of docs/m5/logs/error_tools.log give 1.11 over 168. A mean square stays right when runs are correlated, only its scatter grows; the line holds either way. Part B judges each length alone.

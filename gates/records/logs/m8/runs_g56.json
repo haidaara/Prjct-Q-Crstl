@@ -1,0 +1,32 @@
+{
+ "tall_front.jsonl": {
+  "rows": 40,
+  "sha256": "1dc2f85b1b94ed51443f8afc5675e5737be798a0bae1ff000d6c8e18dc2e659a",
+  "machine": "M8 thread's",
+  "drawn after arrival": [
+   "gates/m8/G56/tall/front/22",
+   "gates/m8/G56/tall/front/39"
+  ],
+  "made on both": [
+   "gates/m8/G56/tall/front/22",
+   "gates/m8/G56/tall/front/39"
+  ],
+  "fields compared": 12,
+  "faults": []
+ },
+ "tall_uniform.jsonl": {
+  "rows": 40,
+  "sha256": "658e5bad723be1d60f26b6b36b5c26bbf38fae4fbe0b9d976d02e8cca54ef347",
+  "machine": "M8 thread's",
+  "drawn after arrival": [
+   "gates/m8/G56/tall/uniform/0",
+   "gates/m8/G56/tall/uniform/26"
+  ],
+  "made on both": [
+   "gates/m8/G56/tall/uniform/0",
+   "gates/m8/G56/tall/uniform/26"
+  ],
+  "fields compared": 12,
+  "faults": []
+ }
+}

@@ -1,0 +1,5 @@
+[pass] 1 no conflict: tree 673893311061eebcecd96c523f6fe2099caee31b; parted at bf44bc8
+[pass] 2 every file is that of one side: 61 files changed by M8, 72 by main, by both: none; of neither side: none; main's changes in src, scripts and tests: scripts/m2/exit_test.py, scripts/theory/ribbon_charge_check.py, scripts/theory/worm_energy.py, scripts/visible_difference.py, src/lab/obstacle_lab.py, tests/lab/test_l5.py, tests/m2/test_exit_lines.py, tests/m6/test_visible_difference.py
+[pass] 3 the same compiled samplers: {'merge': {'kernel_front-a4c4d1c8': 'bc79d77f2bce', 'kernel': '5a5cc38a81c6', 'kernel_open': '85ac0b2d6d8e'}, 'fa0ac03': {'kernel_front-a4c4d1c8': 'bc79d77f2bce', 'kernel': '5a5cc38a81c6', 'kernel_open': '85ac0b2d6d8e'}, '0f4c734': {'kernel': '5a5cc38a81c6', 'kernel_open': '85ac0b2d6d8e'}}
+[pass] 4 the whole suite: Python 3.13.18: 571 passed, 2 skipped in 417.89s (0:06:57); 573 tests collected in 0.81s; 28 test files of both sides, missing in the merge: none
+G48c PASSED: 4 of 4 lines, 0 findings, 453.4 s

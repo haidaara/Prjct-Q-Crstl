@@ -1,0 +1,15 @@
+part a: 160 runs in 4 conditions
+      871 s  walls_b0 done
+     1003 s  walls_b1 done
+     1145 s  walls_b2 done
+     1286 s  walls_b3 done
+part b: 480 runs in 6 conditions
+     1724 s  doors_r6_v0.03 done
+     1813 s  doors_r6_v0.3 done
+     2292 s  doors_r10_v0.03 done
+     2381 s  doors_r10_v0.3 done
+     2468 s  doors_r6_quench done
+     2557 s  doors_r10_quench done
+part d: 80 runs in 2 conditions
+     2610 s  anneal_3000 done
+     3699 s  anneal_30000 done

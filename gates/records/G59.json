@@ -1,0 +1,187 @@
+{
+ "gate": "G59",
+ "title": "Twenty-eight planted faults in M9's code, tests of the M9 head baf1549, run on e3f3d49",
+ "commit": "cf5c238b7a944eb23c37756e85f7b5116a249c53",
+ "passed": false,
+ "lines_passed": 22,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9",
+   "passed": true,
+   "detail": "34 passed in 252.05s (0:04:12)"
+  },
+  {
+   "name": "a1 caught: interpolation weights exchanged",
+   "passed": true,
+   "detail": "3 failed, 31 passed in 250.61s (0:04:10); of these in baf1549: test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities, test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it"
+  },
+  {
+   "name": "a2 caught: place read at the vertex",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 273.50s (0:04:33); of these in baf1549: test_arrival.py::test_a_flip_and_its_reverse_read_the_same_place, test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "a3 caught: no stop behind the front",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 253.46s (0:04:13); of these in baf1549: test_arrival.py::test_flips_stop_behind_the_front_when_asked"
+  },
+  {
+   "name": "a4 caught: arrival length stays 0 without freeze",
+   "passed": true,
+   "detail": "4 failed, 30 passed in 307.77s (0:05:07); of these in baf1549: test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "a5 caught: run_profile books no door",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 313.90s (0:05:13); of these in baf1549: test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a6 caught: in and out exchanged in the ledger",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 267.71s (0:04:27); of these in baf1549: test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a7 caught: edge named by its upper end",
+   "passed": true,
+   "detail": "10 failed, 24 passed in 259.98s (0:04:19); of these in baf1549: test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a8 caught: advance books no door",
+   "passed": true,
+   "detail": "10 failed, 24 passed in 268.40s (0:04:28); of these in baf1549: test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "a9 caught: waiting time one attempt short",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 279.07s (0:04:39); of these in baf1549: test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler"
+  },
+  {
+   "name": "a10 caught: three neighbours not refreshed",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 199.19s (0:03:19); of these in baf1549: test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler"
+  },
+  {
+   "name": "a11 caught: heat bath always accepts at energy change 0",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 219.21s (0:03:39); of these in baf1549: test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "b1 caught: class lists not built again after run_profile",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 220.24s (0:03:40); of these in baf1549: test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler, test_arrival.py::test_flips_stop_behind_the_front_when_asked, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "b2 caught: the two periods exchanged",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 230.16s (0:03:50); of these in baf1549: test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities, test_arrival.py::test_flips_stop_behind_the_front_when_asked, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "b3 caught: clock of the profile not set to zero",
+   "passed": true,
+   "detail": "4 failed, 30 passed in 260.94s (0:04:20); of these in baf1549: test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "b4 caught: door ledger not restored",
+   "passed": false,
+   "detail": "34 passed in 283.74s (0:04:43); of these in baf1549: none"
+  },
+  {
+   "name": "c1 caught: the other front is left out",
+   "passed": true,
+   "detail": "1 failed, 33 passed in 416.63s (0:06:56); of these in baf1549: test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way"
+  },
+  {
+   "name": "c2 caught: the way along the outline is left out",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 429.66s (0:07:09); of these in baf1549: test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it"
+  },
+  {
+   "name": "c3 caught: one front in place of two",
+   "passed": true,
+   "detail": "3 failed, 31 passed in 439.57s (0:07:19); of these in baf1549: test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move"
+  },
+  {
+   "name": "d1 caught: angles of the two tiles exchanged",
+   "passed": true,
+   "detail": "15 failed, 19 passed in 107.11s (0:01:47); of these in baf1549: test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other"
+  },
+  {
+   "name": "d2 caught: signs of entry and exit in the floor",
+   "passed": true,
+   "detail": "5 failed, 29 passed in 410.71s (0:06:50); of these in baf1549: test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell, test_arrival.py::test_forced_mismatches_of_m7, test_arrival.py::test_pieces_keep_what_flips_cannot_change"
+  },
+  {
+   "name": "d3 caught: every wall end is a door",
+   "passed": true,
+   "detail": "9 failed, 25 passed in 429.63s (0:07:09); of these in baf1549: test_arrival.py::test_a_door_is_a_turnstile"
+  },
+  {
+   "name": "d4 caught: a mismatch at a pinned tile costs nothing",
+   "passed": true,
+   "detail": "2 failed, 32 passed in 476.52s (0:07:56); of these in baf1549: test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell, test_arrival.py::test_forced_mismatches_of_m7"
+  },
+  {
+   "name": "w1 caught: a door that does not turn",
+   "passed": false,
+   "detail": "3 failed, 31 passed in 507.97s (0:08:27); of these in baf1549: none; written later: test_walk_model.py::test_what_leaves_and_how"
+  },
+  {
+   "name": "w2 caught: equal sides vanish too",
+   "passed": false,
+   "detail": "1 failed, 33 passed in 519.07s (0:08:39); of these in baf1549: none; written later: test_walk_model.py::test_what_leaves_and_how"
+  },
+  {
+   "name": "w3 caught: sign of the exit door",
+   "passed": false,
+   "detail": "1 failed, 33 passed in 434.78s (0:07:14); of these in baf1549: none; written later: test_walk_model.py::test_signs_of_the_doors_agree_with_the_balance_law"
+  },
+  {
+   "name": "e1 caught: those that came in not taken off",
+   "passed": false,
+   "detail": "34 passed in 438.83s (0:07:18); of these in baf1549: none"
+  },
+  {
+   "name": "e2 caught: the run goes on from the settled copy",
+   "passed": false,
+   "detail": "34 passed in 492.11s (0:08:12); of these in baf1549: none"
+  },
+  {
+   "name": "e3 caught: class F needs two doors",
+   "passed": false,
+   "detail": "34 passed in 370.92s (0:06:10); of these in baf1549: none"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "b4 (door ledger not restored) survives tests/m9 of baf1549 and of e3f3d49"
+  },
+  {
+   "severity": "S2",
+   "text": "w1 (a door that does not turn) survives tests/m9 of baf1549; caught by tests written after it"
+  },
+  {
+   "severity": "S2",
+   "text": "w2 (equal sides vanish too) survives tests/m9 of baf1549; caught by tests written after it"
+  },
+  {
+   "severity": "S2",
+   "text": "w3 (sign of the exit door) survives tests/m9 of baf1549; caught by tests written after it"
+  },
+  {
+   "severity": "S2",
+   "text": "e1 (those that came in not taken off) survives tests/m9 of baf1549 and of e3f3d49"
+  },
+  {
+   "severity": "S2",
+   "text": "e2 (the run goes on from the settled copy) survives tests/m9 of baf1549 and of e3f3d49"
+  },
+  {
+   "severity": "S2",
+   "text": "e3 (class F needs two doors) survives tests/m9 of baf1549 and of e3f3d49"
+  }
+ ],
+ "seconds": 0.8
+}

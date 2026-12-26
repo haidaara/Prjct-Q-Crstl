@@ -1,0 +1,53 @@
+{
+ "gate": "G48",
+ "title": "The tree of the M8 head 769cff5",
+ "commit": "5ada154aa2c7e747bdf2147966c797c30ece4c9f",
+ "passed": true,
+ "lines_passed": 8,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A the builder's gate in a fresh clone",
+   "passed": true,
+   "detail": "8 of 8; lines that differ only in times and in the count of kills: D warnings and sanitizers: 0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.98s'] (record: 0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.53s']); G killed store: 19 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True (record: 40 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True); H no compiler: 25 skipped in 0.17s (record: 25 skipped in 0.13s)"
+  },
+  {
+   "name": "B kernels of M5 to M7 unchanged",
+   "passed": true,
+   "detail": "kernel.c and kernel_open.c equal those of main bf44bc8: True; libraries built from 769cff5 and c8e80ec byte for byte equal: True (kernel 5a5cc38a, kernel_open 85ac0b2d)"
+  },
+  {
+   "name": "C unit tests, Python 3.11",
+   "passed": true,
+   "detail": "539 passed, 2 skipped in 598.56s (0:09:58); reasons of the skipped: compiled samplers only"
+  },
+  {
+   "name": "C unit tests, Python 3.12",
+   "passed": true,
+   "detail": "539 passed, 2 skipped in 643.45s (0:10:43); reasons of the skipped: compiled samplers only"
+  },
+  {
+   "name": "C unit tests, Python 3.13",
+   "passed": true,
+   "detail": "539 passed, 2 skipped in 398.93s (0:06:38); reasons of the skipped: compiled samplers only"
+  },
+  {
+   "name": "C unit tests, no compiler",
+   "passed": true,
+   "detail": "413 passed, 128 skipped in 359.36s (0:05:59); reasons of the skipped: compiled samplers only, needs a C compiler, no C compiler, uses the Linux cc"
+  },
+  {
+   "name": "D the Windows workflow on the head",
+   "passed": true,
+   "detail": "run 51785444216: windows (gcc) success, windows (ziglang) success"
+  },
+  {
+   "name": "E a skip mark on every test of M8 that builds a sampler",
+   "passed": true,
+   "detail": "tests/m8/test_front.py: mark on the whole file True; tests/m8/test_ribbon_pieces.py: mark on the whole file True. Tests of these files that need no compiler are skipped with them"
+  }
+ ],
+ "findings": [],
+ "seconds": 5.2
+}

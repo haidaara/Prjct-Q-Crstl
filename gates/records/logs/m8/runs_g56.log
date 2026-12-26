@@ -1,0 +1,5 @@
+tall_front.jsonl: 40 rows from the other machine, 0 made here before; drawn now: ['gates/m8/G56/tall/front/22', 'gates/m8/G56/tall/front/39']
+  2 rows made on both machines, all fields but the seconds; rows counted again: 40; faults: none
+tall_uniform.jsonl: 40 rows from the other machine, 0 made here before; drawn now: ['gates/m8/G56/tall/uniform/0', 'gates/m8/G56/tall/uniform/26']
+  2 rows made on both machines, all fields but the seconds; rows counted again: 40; faults: none
+in the store now

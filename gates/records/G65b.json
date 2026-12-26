@@ -1,0 +1,23 @@
+{
+ "gate": "G65b",
+ "title": "M9's hot starts with a fitting wall, 40 further ones for the pin",
+ "commit": "c98a40105e632ed3cb7729f150d99d847b7dcdf6",
+ "passed": true,
+ "lines_passed": 2,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "B pin_fit, mismatches after settling at the first reading",
+   "passed": true,
+   "detail": "40 runs from 288,000 sweeps 92.10(4.12), 40 of production 83.40(4.54), Welch p = 0.16"
+  },
+  {
+   "name": "B pin_fit, mismatches after settling at the end of the hold",
+   "passed": true,
+   "detail": "40 runs from 288,000 sweeps 6.10(0.29), 40 of production 5.50(0.27), Welch p = 0.135"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.8
+}

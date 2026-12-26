@@ -1,0 +1,213 @@
+{
+ "gate": "G37P",
+ "title": "M5's numbers from halves and quarters of its chains",
+ "commit": "6a2019135044e0ffc102dd4733bd67f433b80c99",
+ "passed": true,
+ "lines_passed": 40,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "76 tiles, energy, halves",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.0051 at beta 2.5 (difference 0.000439(0.000109))"
+  },
+  {
+   "name": "76 tiles, energy, quarters",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.00451 at beta 0.75 (difference -0.00253(0.000616))"
+  },
+  {
+   "name": "76 tiles, specific heat, halves",
+   "passed": true,
+   "detail": "12 temperatures; smallest p 0.0225 at beta 1.0 (difference 0.00331(0.00114))"
+  },
+  {
+   "name": "76 tiles, specific heat, quarters",
+   "passed": true,
+   "detail": "12 temperatures; smallest p 0.0209 at beta 0.75 (difference -0.00495(0.00167))"
+  },
+  {
+   "name": "76 tiles, width, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.0334 at beta 2.5 (difference 0.000356(0.000135))"
+  },
+  {
+   "name": "76 tiles, width, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.005 at beta 0.75 (difference -0.00431(0.00107))"
+  },
+  {
+   "name": "199 tiles, energy, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.146 at beta 1.25 (difference 0.000557(0.000341))"
+  },
+  {
+   "name": "199 tiles, energy, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.0949 at beta 1.25 (difference 0.00101(0.000525))"
+  },
+  {
+   "name": "199 tiles, specific heat, halves",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.0613 at beta 0.75 (difference -0.00373(0.00168))"
+  },
+  {
+   "name": "199 tiles, specific heat, quarters",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.029 at beta 0.25 (difference 0.000411(0.00015))"
+  },
+  {
+   "name": "199 tiles, width, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.11 at beta 4.0 (difference 8.28e-05(4.53e-05))"
+  },
+  {
+   "name": "199 tiles, width, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.132 at beta 1.25 (difference 0.00228(0.00134))"
+  },
+  {
+   "name": "521 tiles, energy, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.07 at beta 1.5 (difference -0.000405(0.00019))"
+  },
+  {
+   "name": "521 tiles, energy, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.203 at beta 3.5 (difference 5.57e-05(3.96e-05))"
+  },
+  {
+   "name": "521 tiles, specific heat, halves",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.0819 at beta 1.75 (difference 0.0048(0.00236))"
+  },
+  {
+   "name": "521 tiles, specific heat, quarters",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.0296 at beta 3.5 (difference 0.00408(0.0015))"
+  },
+  {
+   "name": "521 tiles, width, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.106 at beta 1.5 (difference -0.000888(0.000478))"
+  },
+  {
+   "name": "521 tiles, width, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.242 at beta 1.5 (difference -0.00096(0.000751))"
+  },
+  {
+   "name": "1364 tiles, energy, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.0481 at beta 1.0 (difference 0.000259(0.000108))"
+  },
+  {
+   "name": "1364 tiles, energy, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.0249 at beta 1.0 (difference 0.000293(0.000103))"
+  },
+  {
+   "name": "1364 tiles, specific heat, halves",
+   "passed": true,
+   "detail": "12 temperatures; smallest p 0.00716 at beta 1.75 (difference 0.00452(0.00121))"
+  },
+  {
+   "name": "1364 tiles, specific heat, quarters",
+   "passed": true,
+   "detail": "12 temperatures; smallest p 0.0892 at beta 1.75 (difference 0.00735(0.00373))"
+  },
+  {
+   "name": "1364 tiles, width, halves",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.0184 at beta 0.0 (difference -0.00348(0.00114))"
+  },
+  {
+   "name": "1364 tiles, width, quarters",
+   "passed": true,
+   "detail": "14 temperatures; smallest p 0.00407 at beta 1.0 (difference 0.00301(0.000717))"
+  },
+  {
+   "name": "3571 tiles, energy, halves",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.055 at beta 2.5 (difference -7.46e-05(3.24e-05))"
+  },
+  {
+   "name": "3571 tiles, energy, quarters",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.116 at beta 2.0 (difference 7.22e-05(4.03e-05))"
+  },
+  {
+   "name": "3571 tiles, specific heat, halves",
+   "passed": true,
+   "detail": "11 temperatures; smallest p 0.106 at beta 2.5 (difference 0.00352(0.0019))"
+  },
+  {
+   "name": "3571 tiles, specific heat, quarters",
+   "passed": true,
+   "detail": "11 temperatures; smallest p 0.00808 at beta 2.5 (difference 0.00907(0.00248))"
+  },
+  {
+   "name": "3571 tiles, width, halves",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.118 at beta 1.25 (difference 0.000703(0.000395))"
+  },
+  {
+   "name": "3571 tiles, width, quarters",
+   "passed": true,
+   "detail": "13 temperatures; smallest p 0.18 at beta 3.0 (difference 0.000127(8.56e-05))"
+  },
+  {
+   "name": "76 tiles, all lines together, halves",
+   "passed": true,
+   "detail": "sum of squares 61.9 on 39, p 0.0112; by flipping whole seeds 0.0625"
+  },
+  {
+   "name": "76 tiles, all lines together, quarters",
+   "passed": true,
+   "detail": "sum of squares 52.7 on 39, p 0.0709; by flipping whole seeds 0.0781"
+  },
+  {
+   "name": "199 tiles, all lines together, halves",
+   "passed": true,
+   "detail": "sum of squares 37.1 on 41, p 0.643; by flipping whole seeds 0.633"
+  },
+  {
+   "name": "199 tiles, all lines together, quarters",
+   "passed": true,
+   "detail": "sum of squares 32.5 on 41, p 0.824; by flipping whole seeds 0.805"
+  },
+  {
+   "name": "521 tiles, all lines together, halves",
+   "passed": true,
+   "detail": "sum of squares 32.4 on 41, p 0.83; by flipping whole seeds 0.836"
+  },
+  {
+   "name": "521 tiles, all lines together, quarters",
+   "passed": true,
+   "detail": "sum of squares 26.3 on 41, p 0.963; by flipping whole seeds 0.906"
+  },
+  {
+   "name": "1364 tiles, all lines together, halves",
+   "passed": true,
+   "detail": "sum of squares 39.6 on 40, p 0.487; by flipping whole seeds 0.398"
+  },
+  {
+   "name": "1364 tiles, all lines together, quarters",
+   "passed": true,
+   "detail": "sum of squares 35.8 on 40, p 0.659; by flipping whole seeds 0.43"
+  },
+  {
+   "name": "3571 tiles, all lines together, halves",
+   "passed": true,
+   "detail": "sum of squares 28.9 on 37, p 0.826; by flipping whole seeds 0.82"
+  },
+  {
+   "name": "3571 tiles, all lines together, quarters",
+   "passed": true,
+   "detail": "sum of squares 38.3 on 37, p 0.41; by flipping whole seeds 0.414"
+  }
+ ],
+ "findings": [],
+ "seconds": 24.8
+}

@@ -1,0 +1,102 @@
+L: Wang_2025_PRL_135_166203.pdf, 7 pages, SHA-256 26276f92e22db8dd2144f98809cda850ed2f067c8bbeb1df845a7ec1bda685bb
+S: Wang_2025_PRL_135_166203_SI.pdf, 12 pages, SHA-256 f154f93d772eaf239bdf8c005f07c1310cc3ef06f2b464b1abceedfc3329c53c
+
+1. RECORD The front of the crystal has a groove behind the pore; it closes and the front becomes convex again, so no grain boundary is left
+   PAPER p. 2: "fully convex as solidification proceeds, without any long-lasting grooves [Fig. 1(b)]"  found there
+   PAPER p. 2: "is a single grain free of internal boundaries"  found there
+   PAPER p. 3: "noting the formation of a deep, V-shaped groove along the coalescence axis and its gradual disappearance over time (Fig. S6"  found there
+   SUPPL p. 8: "Fig. S6 shows the evolution of the solid-liquid interface"  found there
+   NOTE 13: "without any long-lasting grooves"  found
+   NOTE 13: (about 7.5 million steps) and disappears over the next 5 million steps (Fig. S6)  found
+
+2. RECORD The positional order drops on the meeting line and recovers**, in the end to "negligible levels" of disorder, though their last curve still lies a little lower on the meeting line
+   PAPER p. 3: "subsequently relaxing to negligible levels during solidification"  found there
+   PAPER p. 3: "the positional disorder relaxes to negligible levels [Figs. 2(d) and 2(e), black line]"  found there
+   NOTE 13: about 0.088 in the dip against 0.12 away from it at 7.6 million steps  found
+   NOTE 13: no dip left at 20 million steps (about 0.125 to 0.13 everywhere)  found
+   REMARK the words are theirs; their own last curve in Fig. 2(e) still dips at the axis, 7% (values below), which note 13 misreads. On 7d7a73e the record gave the words without the dip; since d57bdb5 it names it
+
+3. RECORD "Logarithmiclike" is their word; that it is incomplete is read off their figure: 0.110 at the end against 0.125 without a pore, 12% lower
+   PAPER p. 5: "exhibit a logarithmiclike recovery along the coalescence axis"  found there
+   PAPER p. 5: "baselines from a pore-free simulation"  found there
+   NOTE 13: goes from 0.087 to 0.110 while the pore-free baseline is 0.125  found
+   NOTE 13: the collision site has not yet reached the baseline in positional order  found
+   NOTE 28: recovery 0.087 to 0.110 against 0.125, "logarithmiclike"  found
+
+4. RECORD Orientational disorder lasts longer than positional disorder
+   PAPER p. 3: "despite the presence of residual orientational disorder [Fig. 2(f), dark blue and black lines]. Meanwhile, the positional disorder relaxes to negligible levels"  found there
+   NOTE 13: while some orientational disorder remains  found
+   REMARK p. 3 with Fig. 2(f) carries it. On 7d7a73e the record named Fig. 4(b), p. 5, too, which shows the reverse: there the orientational order ends 2% below its line without a pore, the positional order of Fig. 4(a) 12% (values below). Taken out in d57bdb5
+
+5. RECORD Little dependence on size, shape and distance of the pore**: correlations below 0.4
+   PAPER p. 5: "reveal weak correlation coefficients (|r| < 0.4; see Table S1"  found there
+   PAPER p. 4: "the minor axis of the pore, its axis ratio Raxis , and the pore-seed distance"  found there
+   SUPPL p. 9: "Figure S7: Correlations of pore parameters with"  found there
+   SUPPL p. 10: "Figure S8: Pearson"  found there
+   SUPPL p. 10: "Table S1: Correlation level"  found there
+   NOTE 13: Pore geometry hardly matters: correlation coefficients between the order measures and the pore or growth parameters are below 0.4 in magnitude (Figs. S7, S8)  found
+   REMARK M9's side of the row: the log has each form within 7% of their mean, from 0.93 to 1.06 (exit_test.log, lines 2.1 and 2.2). On 7d7a73e the record said "of each other", which would be up to 14%; since d57bdb5 "of their mean"
+
+6. RECORD The order rises slowly in the whole sample**, not only at the pore
+   SUPPL p. 11: "the global increase in"  found there
+   SUPPL p. 11: "This gradual, global shift in positional order is likely attributed to the error-and-repair growth mechanism"  found there
+   NOTE 13: No global rise of ||xi||  found
+   REMARK note 13 gives it from the other side: absent in their periodic crystal
+
+7. RECORD Phason strain is raised along the wall of the pore
+   SUPPL p. 4: "this can be accommodated by elevating phason strain along the pore boundary"  found there
+   SUPPL p. 4: "The elevated phasonic strain along the pore boundary can also be seen in the simulations (Figs. 2(a"  found there
+   NOTE 13: "elevating phason strain along the pore boundary"  found
+
+8. RECORD The potential energy on the meeting line sinks below its surroundings, with more long bonds
+   PAPER p. 3: "at later stages, the relative potential energy along the coalescence axis decreases significantly"  found there
+   PAPER p. 4: "indicating a relative increase in the number of longer bonds"  found there
+   NOTE 13: Later the potential energy on the axis falls below that of the surroundings  found
+   NOTE 13: meaning more long bonds, which belong to the nonagon and decagon tiles  found
+
+9. RECORD They vary the pore and look at the groove and at how long the line is where the arms join, not at the speed itself
+   PAPER p. 4: "how growth conditions (namely, the length of the coalescence region and the groove depth)"  found there
+
+10. RECORD theirs is made of frozen particles in a liquid-like order (p. 2)
+   PAPER p. 2: "cylindrical walls of particles frozen in a fluidlike configuration"  found there
+   PAPER p. 2: "Likewise, pores are constructed from frozen particles"  found there
+   SUPPL p. 4: "constructed from particles frozen in a fluid-like configuration"  found there
+   NOTE 13: Walls and pores are made of particles frozen in a liquid-like arrangement  found
+   NOTE 28: pores of frozen liquid-like particles  found
+
+11. RECORD made after their supplement 2.6: ten Bragg peaks
+   SUPPL p. 8: "Bragg peak filtering and positional order parameter"  found there
+   SUPPL p. 8: "around all twenty peaks (ten peak pairs)"  found there
+   PAPER p. 3: "Plots are binned at 4"  found there
+   NOTE 13: ten brightest pairs of diffraction peaks after windowing (Supplement 2.6)  found
+   REMARK ten here means one of each pair, as in src/measures/local_order.py: the same twenty places
+
+WHOLE ROW | **Orientational disorder lasts longer than positional disorder** | p. 3, Fig. 2(f) | **A tile model cannot say.** Every edge lies in one of ten fixed directions, before and after |
+
+WHOLE ROW | **Little dependence on size, shape and distance of the pore**: correlations below 0.4 | p. 5; S, Figs. S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of their mean for six forms (2.2). Loss of order near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a larger pore does leave more, since its wall is longer. The distance from the seed was not varied |
+
+C. review.md of the Independent review (lemma), SHA-256 85d1737c760fa9d927c69ce4e042c7e2b75c72a4e1fd7bf51c1752da30835e4f
+   REVIEW | 29 tiles, ragged | 60 | 20 | 39,172 | 771,750 | 0 |
+   REVIEW | 29 tiles, compact | 30 | 1 | 15,769 | 297,270 | 0 |
+   REVIEW | 76 tiles, large ragged holes (40–55 tiles) | 16 | 7 | 4,049 | 80,094 | 0 |
+   REVIEW | 76 tiles, ragged holes of 28–38 tiles | 6 | 1 | 412,152 (one listing of 353,824: 40,000 checked) | 1,737,240 | 0 |
+   REVIEW | 76 tiles, disc pore of ribbon-charge F1 (29 tiles), all three modes | 1 | 0 | 316,810 (40,000 checked) | none (too many) | 0 |
+   RECORD * *Is it true?* The Independent review took 113 walls round 3 to 55 tiles in cells of 29 and 76 tiles, all but one drawn at random, and listed the tilings round each with a program of its own; for two of the walls it checked 40,000 of the listed tilings, for the others all. It found nothing against the lemma (`independent-review/m9-lemma/review.md` in the project folder). That rules out an exception in what was checked. It cannot rule one out for walls of that size that were not drawn, nor for larger ones; there stand the proof, which the References thread checked step by step (its note 28), and the counts above.
+[pass] C what 3.2 says of the Independent review stands in its report: 113 walls, 112 drawn at random, 2 with 40,000 of the listed tilings checked
+
+Values read off the figures here, from the pictures in the file:
+   Fig. 2(e), Letter p. 3
+      ticks at [941.5, 1115.0, 1288.0, 1461.0, 1634.0] for [0.13, 0.12, 0.11, 0.1, 0.09], largest residue 0.00001
+      ticks at [224.0, 345.0, 466.0, 709.0, 830.0, 952.0] for [-3.0, -2.0, -1.0, 1.0, 2.0, 3.0], largest residue 0.00304
+      7.6 million steps: lowest within 0.25 rad of the axis 0.0880, median beyond 1 rad 0.1189, -26%
+      20 million steps: lowest within 0.25 rad of the axis 0.1205, median beyond 1 rad 0.1295, -7%
+   Fig. 4(a), positional order, Letter p. 5
+      ticks at [67.0, 186.5, 307.5, 427.0, 546.5] for [0.13, 0.12, 0.11, 0.1, 0.09], largest residue 0.00005
+      collision site: first point about 0.0871, last 0.1100; line without a pore 0.1255; last against the line -12%
+   Fig. 4(b), orientational order, Letter p. 5
+      ticks at [91.5, 184.0, 277.0, 370.5, 463.0, 556.0] for [0.54, 0.52, 0.5, 0.48, 0.46, 0.44], largest residue 0.00008
+      collision site: first point about 0.4396, last 0.5145; line without a pore 0.5255; last against the line -2%
+[pass] D every passage stands on the page or in the note named: 11 statements; missing: none
+[pass] D the four values the record gives as read off agree with a second reading to 0.002: dip at 7.6 million steps: record 0.088, here 0.0880; beside it: record 0.12, here 0.1189; end of Fig. 4(a): record 0.11, here 0.1100; without a pore: record 0.125, here 0.1255
+[UNJUDGED] D the record's words say what the passages say: read by the gates thread from this log; rows 2, 4 and 5 have a remark; 
+G67_wang INCOMPLETE: 3 pass, 0 fail, 1 unjudged of 4 lines, 0 findings, 5.4 s

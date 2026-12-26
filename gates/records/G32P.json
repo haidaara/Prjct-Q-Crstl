@@ -1,0 +1,197 @@
+{
+ "gate": "G32P",
+ "title": "The count of the two lowest levels on 521 and 1,364 tiles",
+ "commit": "fc26e1a481aea82e1354b7253b25e105d70295de",
+ "passed": false,
+ "lines_passed": 0,
+ "lines_unjudged": 2,
+ "status": "INCOMPLETE",
+ "lines": [
+  {
+   "name": "521 tiles, beta 5, 5.5 and 6: the measured coefficient against the counted one",
+   "passed": false,
+   "unjudged": "not run: the count is out of reach",
+   "detail": "Omega_0 800, Omega_1 at least 706038 (r 882.5); the listing up to energy 6 would hold about 2.9e+08 states; up to energy 6 it was stopped at 2,000,001 states, {'2': 800, '4': 150186, '6': 1849015}, 136 s"
+  },
+  {
+   "name": "1364 tiles, beta 5, 5.5 and 6: the measured coefficient against the counted one",
+   "passed": false,
+   "unjudged": "not run: the count is out of reach",
+   "detail": "the listing up to energy 4 was stopped at 200,001 states, {'2': 1089, '4': 198912}; up to energy 6 it was stopped at 200,001 states, {'2': 549, '4': 39265, '6': 160187}, 33 s"
+  }
+ ],
+ "findings": [],
+ "seconds": 4432.0,
+ "counts": {
+  "521 up to 6": {
+   "levels": {
+    "2": 800,
+    "4": 150186,
+    "6": 1849015
+   },
+   "from_each_start": [
+    2000001,
+    0
+   ],
+   "complete": false,
+   "stopped_at": 2000001,
+   "seconds": 135.9
+  },
+  "1364 up to 4": {
+   "levels": {
+    "2": 1089,
+    "4": 198912
+   },
+   "from_each_start": [
+    200001,
+    0
+   ],
+   "complete": false,
+   "stopped_at": 200001,
+   "seconds": 58.7
+  },
+  "1364 up to 6": {
+   "levels": {
+    "2": 549,
+    "4": 39265,
+    "6": 160187
+   },
+   "from_each_start": [
+    200001,
+    0
+   ],
+   "complete": false,
+   "stopped_at": 200001,
+   "seconds": 32.7
+  },
+  "521 up to 4": {
+   "levels": {
+    "2": 800,
+    "4": 706038
+   },
+   "from_each_start": [
+    706838,
+    0
+   ],
+   "complete": true,
+   "stopped_at": null,
+   "seconds": 233.6
+  }
+ },
+ "share_of_independent": {
+  "29": 0.7463704077767959,
+  "76": 0.8824953676570705,
+  "199": 0.9375984006997026
+ },
+ "sample, reported": {
+  "rows": [
+   {
+    "tiles": 76,
+    "beta": 5.0,
+    "measured": 123.72971867918785,
+    "error": 5.355362547811951,
+    "trusted": 31,
+    "law": {
+     "count up to 4": 117.06546373052657,
+     "count up to 6": 117.39179007323038
+    }
+   },
+   {
+    "tiles": 76,
+    "beta": 5.5,
+    "measured": 116.581236565731,
+    "error": 0.8447930711575511,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 117.08858485844277,
+     "count up to 6": 117.41504032412304
+    }
+   },
+   {
+    "tiles": 76,
+    "beta": 6.0,
+    "measured": 117.7985329747775,
+    "error": 1.2973489137039886,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 117.09709064605983,
+     "count up to 6": 117.42359361342852
+    }
+   },
+   {
+    "tiles": 199,
+    "beta": 5.0,
+    "measured": 482.26271470415236,
+    "error": 0.9818201763352019,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 482.9192006624836,
+     "count up to 6": 484.47262314015165
+    }
+   },
+   {
+    "tiles": 199,
+    "beta": 5.5,
+    "measured": 484.20808755018265,
+    "error": 1.6157642162047297,
+    "trusted": 30,
+    "law": {
+     "count up to 4": 483.1283057245746,
+     "count up to 6": 484.6830765646289
+    }
+   },
+   {
+    "tiles": 199,
+    "beta": 6.0,
+    "measured": 480.8077649533803,
+    "error": 3.7119455888320636,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 483.20523117796273,
+     "count up to 6": 484.7604980528182
+    }
+   },
+   {
+    "tiles": 521,
+    "beta": 5.0,
+    "measured": 1768.5408162003923,
+    "error": 6.348942930358145,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 1760.6817647826279,
+     "count up to 4, independent excitations": 1765.095
+    }
+   },
+   {
+    "tiles": 521,
+    "beta": 5.5,
+    "measured": 1770.2382734834046,
+    "error": 6.451884875399944,
+    "trusted": 32,
+    "law": {
+     "count up to 4": 1763.471461494475,
+     "count up to 4, independent excitations": 1765.095
+    }
+   },
+   {
+    "tiles": 521,
+    "beta": 6.0,
+    "measured": 1759.867204481622,
+    "error": 11.281774291327123,
+    "trusted": 31,
+    "law": {
+     "count up to 4": 1764.497733561867,
+     "count up to 4, independent excitations": 1765.095
+    }
+   }
+  ],
+  "share of r1^2 / 2": {
+   "76": 0.8824953676570705,
+   "199": 0.9375984006997026
+  },
+  "missed by a count up to energy 4": {
+   "76": 0.0027806743135210255,
+   "199": 0.00320861742966827
+  }
+ }
+}

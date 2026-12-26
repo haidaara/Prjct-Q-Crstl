@@ -1,0 +1,96 @@
+pin 23: energy 3366, 985 s
+pin 21: energy 3326, 986 s
+pin 22: energy 3318, 1005 s
+pin 20: energy 3270, 1014 s
+pin 25: energy 3272, 563 s
+pin 24: energy 3222, 598 s
+pin 26: energy 3372, 589 s
+pin 27: energy 3420, 596 s
+pin 28: energy 3366, 515 s
+pin 29: energy 3278, 511 s
+pin 30: energy 3282, 506 s
+pin 31: energy 3278, 508 s
+pin 32: energy 3254, 387 s
+pin 34: energy 3334, 381 s
+pin 33: energy 3298, 394 s
+pin 35: energy 3336, 392 s
+pin 20: energy None, 0 s
+pin 22: energy None, 0 s
+pin 21: energy None, 0 s
+pin 23: energy None, 0 s
+pin 25: energy None, 0 s
+pin 27: energy None, 0 s
+pin 28: energy None, 0 s
+pin 29: energy None, 0 s
+pin 24: energy None, 0 s
+pin 26: energy None, 0 s
+pin 31: energy None, 0 s
+pin 32: energy None, 0 s
+pin 33: energy None, 0 s
+pin 34: energy None, 0 s
+pin 35: energy None, 0 s
+pin 30: energy None, 0 s
+pin 36: energy 3328, 409 s
+pin 39: energy 3276, 431 s
+pin 37: energy 3438, 441 s
+pin 38: energy 3238, 452 s
+pin 40: energy 3276, 427 s
+pin 41: energy 3332, 449 s
+pin 42: energy 3252, 452 s
+pin 43: energy 3266, 461 s
+pin 44: energy 3350, 447 s
+pin 45: energy 3312, 428 s
+pin 46: energy 3268, 434 s
+pin 47: energy 3206, 437 s
+pin 48: energy 3316, 416 s
+pin 49: energy 3220, 392 s
+pin 50: energy 3340, 414 s
+pin 51: energy 3318, 401 s
+pin 53: energy 3324, 441 s
+pin 52: energy 3304, 462 s
+pin 54: energy 3332, 435 s
+pin 55: energy 3252, 461 s
+pin 56: energy 3238, 430 s
+pin 57: energy 3274, 428 s
+pin 58: energy 3314, 415 s
+pin 59: energy 3234, 410 s
+gates/m9/G65/run/pin/23 12.53
+gates/m9/G65/run/pin/21 13.45
+gates/m9/G65/run/pin/20 14.63
+gates/m9/G65/run/pin/22 17.43
+gates/m9/G65/run/pin/24 11.5
+gates/m9/G65/run/pin/26 12.09
+gates/m9/G65/run/pin/27 13.17
+gates/m9/G65/run/pin/25 18.39
+gates/m9/G65/run/pin/28 15.7
+gates/m9/G65/run/pin/29 13.2
+gates/m9/G65/run/pin/30 15.96
+gates/m9/G65/run/pin/31 16.85
+gates/m9/G65/run/pin/32 12.29
+gates/m9/G65/run/pin/33 16.73
+gates/m9/G65/run/pin/34 13.98
+gates/m9/G65/run/pin/35 16.86
+gates/m9/G65/run/pin/37 13.36
+gates/m9/G65/run/pin/36 20.26
+gates/m9/G65/run/pin/38 17.04
+gates/m9/G65/run/pin/39 17.82
+gates/m9/G65/run/pin/40 13.93
+gates/m9/G65/run/pin/42 14.45
+gates/m9/G65/run/pin/41 20.56
+gates/m9/G65/run/pin/44 15.17
+gates/m9/G65/run/pin/45 15.05
+gates/m9/G65/run/pin/43 24.71
+gates/m9/G65/run/pin/46 19.58
+gates/m9/G65/run/pin/47 17.45
+gates/m9/G65/run/pin/50 13.37
+gates/m9/G65/run/pin/49 17.92
+gates/m9/G65/run/pin/48 19.74
+gates/m9/G65/run/pin/51 20.66
+gates/m9/G65/run/pin/53 16.03
+gates/m9/G65/run/pin/52 18.04
+gates/m9/G65/run/pin/54 19.23
+gates/m9/G65/run/pin/55 18.05
+gates/m9/G65/run/pin/56 15.27
+gates/m9/G65/run/pin/58 12.71
+gates/m9/G65/run/pin/57 18.94
+gates/m9/G65/run/pin/59 14.5

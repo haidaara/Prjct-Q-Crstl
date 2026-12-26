@@ -14,7 +14,9 @@
 #include <string.h>
 #include "../src/sampler/fast/kernel.c"
 
+#ifndef NMAX
 #define NMAX 1024
+#endif
 typedef struct { uint64_t a, b; } Name;
 
 static int walk(int n, const int32_t *nb, const int32_t *idx, const uint16_t *kind, int root, uint16_t *out) {

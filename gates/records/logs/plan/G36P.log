@@ -1,0 +1,22 @@
+  lowest energy by the complete count of G32: {76: 2, 199: 2}; levels 76: {'2': 98, '4': 5738}, 199: {'2': 288, '4': 69588}; docs/m5/exit-test.md: "The lowest energy is 2: the ideal cell, and 20 quenches to z.."
+  100 of 1200 quenches
+  200 of 1200 quenches
+  300 of 1200 quenches
+  400 of 1200 quenches
+  500 of 1200 quenches
+  600 of 1200 quenches
+  700 of 1200 quenches
+  800 of 1200 quenches
+  900 of 1200 quenches
+  1000 of 1200 quenches
+  1100 of 1200 quenches
+  1200 of 1200 quenches
+[pass] 76 tiles, no stuck state has a way down: 126 of 1000 runs stuck (0.126); a way down in 0; plateau above 2,000,000 states in 0
+  76 tiles, energy, size of the plateau: runs  4, 8: 80; 6, 32: 44; 12, 2: 2
+  76 tiles, energies of the stuck runs: {4: 80, 6: 44, 12: 2}
+[pass] 76 tiles, the search finds the same plateau from three other states of it: 126 plateaus; different in runs none
+[pass] 199 tiles, no stuck state has a way down: 42 of 200 runs stuck (0.210); a way down in 0; plateau above 2,000,000 states in 0
+  199 tiles, energy, size of the plateau: runs  4, 112: 27; 6, 1792: 10; 10, 288: 1; 10, 6896: 2; 12, 180: 1; 14, 185072: 1
+  199 tiles, energies of the stuck runs: {4: 27, 6: 10, 10: 3, 12: 1, 14: 1}
+[pass] 199 tiles, the search finds the same plateau from three other states of it: 42 plateaus; different in runs none
+G36P PASSED: 4 of 4 lines, 0 findings, 4066.0 s

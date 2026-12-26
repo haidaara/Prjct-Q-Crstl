@@ -1,0 +1,33 @@
+{
+ "gate": "G65",
+ "title": "M9's hot starts with a fitting wall",
+ "commit": "aa645705f8820845eedfd523fafcc5ce13714b7b",
+ "passed": true,
+ "lines_passed": 4,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "B pore_fit, mismatches after settling at the first reading",
+   "passed": true,
+   "detail": "20 runs from 288,000 sweeps 91.00(7.65), 40 of production 103.03(4.51), Welch p = 0.185"
+  },
+  {
+   "name": "B pore_fit, mismatches after settling at the end of the hold",
+   "passed": true,
+   "detail": "20 runs from 288,000 sweeps 5.75(0.58), 40 of production 5.85(0.43), Welch p = 0.89"
+  },
+  {
+   "name": "B pin_fit, mismatches after settling at the first reading",
+   "passed": true,
+   "detail": "20 runs from 288,000 sweeps 109.50(7.41), 40 of production 83.40(4.54), Welch p = 0.005"
+  },
+  {
+   "name": "B pin_fit, mismatches after settling at the end of the hold",
+   "passed": true,
+   "detail": "20 runs from 288,000 sweeps 5.40(0.39), 40 of production 5.50(0.27), Welch p = 0.832"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0
+}

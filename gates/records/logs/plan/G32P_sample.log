@@ -1,0 +1,11 @@
+521 tiles: Omega_0 800, Omega_1 at least 706038, r1 882.548; share of r1^2 / 2 of the second level: 76: 0.882, 199: 0.938
+  76 tiles, beta 5.0: (<E> - E0) / x = 123.730 +- 5.355, 31/32 chains trusted; law, count up to 4: 117.065, measured / law 1.0569 +- 0.0457; law, count up to 6: 117.392, measured / law 1.0540 +- 0.0456
+  76 tiles, beta 5.5: (<E> - E0) / x = 116.581 +- 0.845, 32/32 chains trusted; law, count up to 4: 117.089, measured / law 0.9957 +- 0.0072; law, count up to 6: 117.415, measured / law 0.9929 +- 0.0072
+  76 tiles, beta 6.0: (<E> - E0) / x = 117.799 +- 1.297, 32/32 chains trusted; law, count up to 4: 117.097, measured / law 1.0060 +- 0.0111; law, count up to 6: 117.424, measured / law 1.0032 +- 0.0110
+  199 tiles, beta 5.0: (<E> - E0) / x = 482.263 +- 0.982, 32/32 chains trusted; law, count up to 4: 482.919, measured / law 0.9986 +- 0.0020; law, count up to 6: 484.473, measured / law 0.9954 +- 0.0020
+  199 tiles, beta 5.5: (<E> - E0) / x = 484.208 +- 1.616, 30/32 chains trusted; law, count up to 4: 483.128, measured / law 1.0022 +- 0.0033; law, count up to 6: 484.683, measured / law 0.9990 +- 0.0033
+  199 tiles, beta 6.0: (<E> - E0) / x = 480.808 +- 3.712, 32/32 chains trusted; law, count up to 4: 483.205, measured / law 0.9950 +- 0.0077; law, count up to 6: 484.760, measured / law 0.9918 +- 0.0077
+  521 tiles, beta 5.0: (<E> - E0) / x = 1768.541 +- 6.349, 32/32 chains trusted; law, count up to 4: 1760.682, measured / law 1.0045 +- 0.0036; law, count up to 4, independent excitations: 1765.095, measured / law 1.0020 +- 0.0036
+  521 tiles, beta 5.5: (<E> - E0) / x = 1770.238 +- 6.452, 32/32 chains trusted; law, count up to 4: 1763.471, measured / law 1.0038 +- 0.0037; law, count up to 4, independent excitations: 1765.095, measured / law 1.0029 +- 0.0037
+  521 tiles, beta 6.0: (<E> - E0) / x = 1759.867 +- 11.282, 31/32 chains trusted; law, count up to 4: 1764.498, measured / law 0.9974 +- 0.0064; law, count up to 4, independent excitations: 1765.095, measured / law 0.9970 +- 0.0064
+  share of the first level that a count up to energy 4 misses: 76 tiles 0.28%, 199 tiles 0.32%

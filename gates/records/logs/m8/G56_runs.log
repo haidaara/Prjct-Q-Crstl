@@ -1,0 +1,4 @@
+strip8 front 40 runs; checks broken in [] ; seconds 842.15
+strip8 uniform 40 runs; checks broken in [] ; seconds 2920.13
+tall front 40 runs; checks broken in [] ; seconds 232.53
+tall uniform 40 runs; checks broken in [] ; seconds 237.82

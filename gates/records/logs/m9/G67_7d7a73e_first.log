@@ -1,0 +1,836 @@
+A. logs of docs/m9/logs: 95,794 characters, 2,373 numbers in JSON files
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md           3.1  number of a heading
+   exit-test.md         1,440  verbatim in a log
+   exit-test.md           256  verbatim in a log
+   exit-test.md           855  verbatim in a log
+   exit-test.md           120  verbatim in a log
+   exit-test.md           160  verbatim in a log
+   exit-test.md           160  verbatim in a log
+   exit-test.md           2.5  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
+   exit-test.md          1.45  verbatim in a log
+   exit-test.md        0.9197  verbatim in a log
+   exit-test.md        0.9191  verbatim in a log
+   exit-test.md          1.80  verbatim in a log
+   exit-test.md        0.8557  verbatim in a log
+   exit-test.md        0.9053  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
+   exit-test.md        0.1359  verbatim in a log
+   exit-test.md        0.0118  verbatim in a log
+   exit-test.md        0.1653  verbatim in a log
+   exit-test.md        0.0188  verbatim in a log
+   exit-test.md        0.0195  verbatim in a log
+   exit-test.md         9,349  verbatim in a log
+   exit-test.md          55.2  verbatim in a log
+   exit-test.md         137.5  verbatim in a log
+   exit-test.md         0.132  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md         9,349  verbatim in a log
+   exit-test.md          55.2  verbatim in a log
+   exit-test.md         137.5  verbatim in a log
+   exit-test.md       288,000  in gates/records/logs/m9/G65.log, named there
+   exit-test.md         109.5  NOT FOUND: G65.log` on the gate runner's branch): the first reading is 109.5(7.4) mismatches from them against 83.4(
+   exit-test.md           7.4  verbatim in a log
+   exit-test.md          83.4  NOT FOUND: he first reading is 109.5(7.4) mismatches from them against 83.4(4.5) here (p = 0.005), the end agrees, 
+   exit-test.md           4.5  verbatim in a log
+   exit-test.md         0.005  verbatim in a log
+   exit-test.md          5.40  in gates/records/logs/m9/G65.log, named there
+   exit-test.md          5.50  JSON number 0.0549610658723349 x100
+   exit-test.md           2.5  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md           3.1  verbatim in a log
+   exit-test.md           6.1  verbatim in a log
+   exit-test.md           3.2  number of a heading
+   exit-test.md         1,440  verbatim in a log
+   exit-test.md         1,280  verbatim in a log
+   exit-test.md           1.1  verbatim in a log
+   exit-test.md       318,627  verbatim in a log
+   exit-test.md       318,627  verbatim in a log
+   exit-test.md        21,890  verbatim in a log
+   exit-test.md        24,597  verbatim in a log
+   exit-test.md     4,963,177  verbatim in a log
+   exit-test.md     4,972,986  verbatim in a log
+   exit-test.md       123,668  verbatim in a log
+   exit-test.md         1,200  verbatim in a log
+   exit-test.md         1,200  verbatim in a log
+   exit-test.md           1.2  verbatim in a log
+   exit-test.md           3.3  number of a heading
+   exit-test.md          0.63  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          0.30  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md          0.07  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.73  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          0.33  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.14  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.07  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.74  rounds from 0.737 in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md          0.31  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.13  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.08  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.69  rounds from 0.688 in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.30  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.12  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.07  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.71  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md          0.31  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.11  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.08  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.76  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.32  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.15  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.09  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.67  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.29  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.11  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.07  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md           2.1  verbatim in a log
+   exit-test.md           2.2  verbatim in a log
+   exit-test.md          0.93  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md          1.06  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md         0.715  verbatim in a log
+   exit-test.md         0.038  verbatim in a log
+   exit-test.md         0.115  rounds from 0.1148 in a log
+   exit-test.md          0.60  verbatim in a log
+   exit-test.md          0.12  verbatim in a log
+   exit-test.md         0.114  verbatim in a log
+   exit-test.md           3.0  verbatim in a log
+   exit-test.md          0.55  verbatim in a log
+   exit-test.md          0.11  verbatim in a log
+   exit-test.md         0.165  verbatim in a log
+   exit-test.md         0.114  verbatim in a log
+   exit-test.md         0.715  verbatim in a log
+   exit-test.md         0.038  verbatim in a log
+   exit-test.md           0.6  verbatim in a log
+   exit-test.md           2.4  verbatim in a log
+   exit-test.md           5.7  verbatim in a log
+   exit-test.md           0.5  verbatim in a log
+   exit-test.md           2.5  verbatim in a log
+   exit-test.md           1.5  verbatim in a log
+   exit-test.md           0.9  verbatim in a log
+   exit-test.md           1.8  verbatim in a log
+   exit-test.md           0.9  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
+   exit-test.md           1.3  verbatim in a log
+   exit-test.md           4.5  verbatim in a log
+   exit-test.md           0.9  verbatim in a log
+   exit-test.md           2.6  verbatim in a log
+   exit-test.md          16.5  verbatim in a log
+   exit-test.md           1.9  verbatim in a log
+   exit-test.md           3.4  number of a heading
+   exit-test.md        30,000  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md          55.0  verbatim in a log
+   exit-test.md           3.9  verbatim in a log
+   exit-test.md          31.5  verbatim in a log
+   exit-test.md           1.6  verbatim in a log
+   exit-test.md          29.8  verbatim in a log
+   exit-test.md          67.5  verbatim in a log
+   exit-test.md           4.3  verbatim in a log
+   exit-test.md          36.8  verbatim in a log
+   exit-test.md           1.5  verbatim in a log
+   exit-test.md          40.8  verbatim in a log
+   exit-test.md           7.3  verbatim in a log
+   exit-test.md           0.8  verbatim in a log
+   exit-test.md           4.0  verbatim in a log
+   exit-test.md           4.0  verbatim in a log
+   exit-test.md           5.8  verbatim in a log
+   exit-test.md           3.8  verbatim in a log
+   exit-test.md           3.3  verbatim in a log
+   exit-test.md           5.5  verbatim in a log
+   exit-test.md           4.0  verbatim in a log
+   exit-test.md           4.0  verbatim in a log
+   exit-test.md           3.1  verbatim in a log
+   exit-test.md           3.2  verbatim in a log
+   exit-test.md         0.998  JSON number 0.997694081475788
+   exit-test.md         0.004  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md         1.000  rounds from 1.0 in a log
+   exit-test.md         0.004  verbatim in a log
+   exit-test.md         1.002  JSON number 1.0015372790161416
+   exit-test.md         0.004  verbatim in a log
+   exit-test.md         0.996  rounds from 0.9962 in a log
+   exit-test.md         0.003  verbatim in a log
+   exit-test.md           1.5  verbatim in a log
+   exit-test.md           3.3  verbatim in a log
+   exit-test.md          1.01  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          17.6  verbatim in a log
+   exit-test.md           2.9  verbatim in a log
+   exit-test.md           4.6  verbatim in a log
+   exit-test.md           1.5  verbatim in a log
+   exit-test.md           3.5  number of a heading
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md         0.036  verbatim in a log
+   exit-test.md         0.001  verbatim in a log
+   exit-test.md         0.172  verbatim in a log
+   exit-test.md         0.012  verbatim in a log
+   exit-test.md         0.338  verbatim in a log
+   exit-test.md         0.016  verbatim in a log
+   exit-test.md           4.1  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.25  verbatim in a log
+   exit-test.md          0.50  verbatim in a log
+   exit-test.md         0.009  verbatim in a log
+   exit-test.md         0.001  verbatim in a log
+   exit-test.md         0.047  verbatim in a log
+   exit-test.md         0.008  verbatim in a log
+   exit-test.md         0.048  verbatim in a log
+   exit-test.md         0.014  verbatim in a log
+   exit-test.md           4.1  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
+   exit-test.md           4.3  verbatim in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md           787  verbatim in a log
+   exit-test.md           560  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md         1,332  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md           4.3  verbatim in a log
+   exit-test.md         0.009  verbatim in a log
+   exit-test.md         0.001  verbatim in a log
+   exit-test.md         0.047  verbatim in a log
+   exit-test.md         0.008  verbatim in a log
+   exit-test.md         0.048  verbatim in a log
+   exit-test.md         0.014  verbatim in a log
+   exit-test.md         0.008  verbatim in a log
+   exit-test.md         0.001  verbatim in a log
+   exit-test.md         0.041  verbatim in a log
+   exit-test.md         0.008  verbatim in a log
+   exit-test.md         0.038  verbatim in a log
+   exit-test.md         0.015  verbatim in a log
+   exit-test.md           0.2  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md          0.47  verbatim in a log
+   exit-test.md          0.38  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md          0.30  verbatim in a log
+   exit-test.md          0.23  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md           0.7  verbatim in a log
+   exit-test.md           1.6  verbatim in a log
+   exit-test.md           2.8  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md           4.5  verbatim in a log
+   exit-test.md           6.8  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md           3.6  number of a heading
+   exit-test.md           5.1  verbatim in a log
+   exit-test.md           5.3  verbatim in a log
+   exit-test.md          0.91  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.97  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          0.94  verbatim in a log
+   exit-test.md          0.08  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md          0.78  verbatim in a log
+   exit-test.md          1.05  verbatim in a log
+   exit-test.md          0.78  verbatim in a log
+   exit-test.md          1.16  verbatim in a log
+   exit-test.md          0.70  verbatim in a log
+   exit-test.md          1.19  verbatim in a log
+   exit-test.md           5.3  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md          2.20  verbatim in a log
+   exit-test.md          0.20  verbatim in a log
+   exit-test.md           5.2  verbatim in a log
+   exit-test.md         2,400  verbatim in a log
+   exit-test.md         3,200  verbatim in a log
+   exit-test.md        12,500  verbatim in a log
+   exit-test.md          0.13  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md           3.4  verbatim in a log
+   exit-test.md           3.7  number of a heading
+   exit-test.md           6.1  verbatim in a log
+   exit-test.md          0.64  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.64  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.64  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.50  verbatim in a log
+   exit-test.md          0.52  verbatim in a log
+   exit-test.md          0.57  verbatim in a log
+   exit-test.md          0.58  verbatim in a log
+   exit-test.md          0.60  verbatim in a log
+   exit-test.md          0.72  verbatim in a log
+   exit-test.md          0.04  verbatim in a log
+   exit-test.md          0.71  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.72  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.60  verbatim in a log
+   exit-test.md          0.61  verbatim in a log
+   exit-test.md          0.65  verbatim in a log
+   exit-test.md          0.66  verbatim in a log
+   exit-test.md          0.60  verbatim in a log
+   exit-test.md           6.2  verbatim in a log
+   exit-test.md          0.93  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          1.00  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md          3.17  verbatim in a log
+   exit-test.md          2.71  verbatim in a log
+   exit-test.md          0.46  verbatim in a log
+   exit-test.md          0.28  verbatim in a log
+   exit-test.md          0.84  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md          1.65  verbatim in a log
+   exit-test.md          1.71  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          0.22  verbatim in a log
+   exit-test.md          0.67  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md          1.18  verbatim in a log
+   exit-test.md          0.94  verbatim in a log
+   exit-test.md          0.24  verbatim in a log
+   exit-test.md          0.16  verbatim in a log
+   exit-test.md          0.48  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md          0.84  verbatim in a log
+   exit-test.md          0.40  verbatim in a log
+   exit-test.md          0.44  verbatim in a log
+   exit-test.md          0.14  verbatim in a log
+   exit-test.md          0.41  verbatim in a log
+   exit-test.md        30,000  verbatim in a log
+   exit-test.md          0.71  verbatim in a log
+   exit-test.md          0.14  verbatim in a log
+   exit-test.md          0.57  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.29  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md           0.8  verbatim in a log
+   exit-test.md           0.9  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md           1.3  verbatim in a log
+   exit-test.md           0.6  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md          0.86  verbatim in a log
+   exit-test.md          0.19  verbatim in a log
+   exit-test.md           100  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.44  verbatim in a log
+   exit-test.md          0.20  verbatim in a log
+   exit-test.md          0.43  verbatim in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md          0.37  verbatim in a log
+   exit-test.md          1.97  verbatim in a log
+   exit-test.md          1.02  verbatim in a log
+   exit-test.md           100  verbatim in a log
+   exit-test.md          0.66  verbatim in a log
+   exit-test.md          0.47  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.42  verbatim in a log
+   exit-test.md          0.35  verbatim in a log
+   exit-test.md          0.45  verbatim in a log
+   exit-test.md          1.85  verbatim in a log
+   exit-test.md          0.78  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md          0.39  verbatim in a log
+   exit-test.md          0.47  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          0.48  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.44  verbatim in a log
+   exit-test.md          0.80  verbatim in a log
+   exit-test.md          1.06  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md          0.09  verbatim in a log
+   exit-test.md          0.53  verbatim in a log
+   exit-test.md          0.20  verbatim in a log
+   exit-test.md          0.53  verbatim in a log
+   exit-test.md          0.00  verbatim in a log
+   exit-test.md          0.46  verbatim in a log
+   exit-test.md          0.77  verbatim in a log
+   exit-test.md          0.93  verbatim in a log
+   exit-test.md        30,000  verbatim in a log
+   exit-test.md          0.81  verbatim in a log
+   exit-test.md          0.54  verbatim in a log
+   exit-test.md          0.42  verbatim in a log
+   exit-test.md          0.51  verbatim in a log
+   exit-test.md          0.65  verbatim in a log
+   exit-test.md          0.44  verbatim in a log
+   exit-test.md          0.67  verbatim in a log
+   exit-test.md          0.96  verbatim in a log
+   exit-test.md           2.4  verbatim in a log
+   exit-test.md           100  verbatim in a log
+   exit-test.md           1.1  verbatim in a log
+   exit-test.md           1.6  verbatim in a log
+   exit-test.md           1.6  verbatim in a log
+   exit-test.md           6.5  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md           3.2  verbatim in a log
+   exit-test.md           3.7  verbatim in a log
+   exit-test.md           7.6  verbatim in a log
+   exit-test.md           100  verbatim in a log
+   exit-test.md           300  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md        30,000  verbatim in a log
+   exit-test.md          1.08  verbatim in a log
+   exit-test.md          0.39  verbatim in a log
+   exit-test.md          1.18  verbatim in a log
+   exit-test.md          0.40  verbatim in a log
+   exit-test.md          1.07  verbatim in a log
+   exit-test.md          0.38  verbatim in a log
+   exit-test.md          1.30  verbatim in a log
+   exit-test.md          0.32  verbatim in a log
+   exit-test.md          0.92  verbatim in a log
+   exit-test.md          0.24  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.16  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.08  verbatim in a log
+   exit-test.md          1.38  verbatim in a log
+   exit-test.md          0.25  verbatim in a log
+   exit-test.md          1.67  verbatim in a log
+   exit-test.md          0.25  verbatim in a log
+   exit-test.md          1.50  verbatim in a log
+   exit-test.md          0.26  verbatim in a log
+   exit-test.md          0.88  verbatim in a log
+   exit-test.md          0.23  verbatim in a log
+   exit-test.md          1.05  verbatim in a log
+   exit-test.md          0.29  verbatim in a log
+   exit-test.md          0.25  verbatim in a log
+   exit-test.md          0.16  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          1.18  verbatim in a log
+   exit-test.md          0.34  verbatim in a log
+   exit-test.md          1.00  verbatim in a log
+   exit-test.md          0.37  verbatim in a log
+   exit-test.md          0.95  verbatim in a log
+   exit-test.md          0.41  verbatim in a log
+   exit-test.md          1.02  verbatim in a log
+   exit-test.md          0.34  verbatim in a log
+   exit-test.md          0.65  verbatim in a log
+   exit-test.md          0.30  verbatim in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md          0.13  verbatim in a log
+   exit-test.md          0.10  verbatim in a log
+   exit-test.md          0.07  verbatim in a log
+   exit-test.md          1.42  verbatim in a log
+   exit-test.md          0.27  verbatim in a log
+   exit-test.md          1.62  verbatim in a log
+   exit-test.md          0.28  verbatim in a log
+   exit-test.md          1.55  verbatim in a log
+   exit-test.md          0.30  verbatim in a log
+   exit-test.md          1.20  verbatim in a log
+   exit-test.md          0.22  verbatim in a log
+   exit-test.md          1.18  verbatim in a log
+   exit-test.md          0.27  verbatim in a log
+   exit-test.md          0.25  verbatim in a log
+   exit-test.md          0.14  verbatim in a log
+   exit-test.md          0.00  verbatim in a log
+   exit-test.md          0.05  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md           3.8  number of a heading
+   exit-test.md           7.1  verbatim in a log
+   exit-test.md          1.02  verbatim in a log
+   exit-test.md          0.01  verbatim in a log
+   exit-test.md          1.01  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          1.09  verbatim in a log
+   exit-test.md          0.02  verbatim in a log
+   exit-test.md          1.26  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md           7.2  verbatim in a log
+   exit-test.md         1.005  JSON number 1.0046118370484243
+   exit-test.md         0.003  verbatim in a log
+   exit-test.md           3.9  number of a heading
+   exit-test.md           1.5  verbatim in a log
+   exit-test.md           2.3  verbatim in a log
+   exit-test.md           3.1  verbatim in a log
+   exit-test.md           6.1  verbatim in a log
+   exit-test.md           4.2  verbatim in a log
+   exit-test.md           4.3  verbatim in a log
+   exit-test.md           6.2  verbatim in a log
+   exit-test.md          3.10  number of a heading
+   exit-test.md          17.6  verbatim in a log
+   exit-test.md           2.9  verbatim in a log
+   exit-test.md           142  verbatim in a log
+   exit-test.md           180  JSON number 1.8 x100
+   exit-test.md          3.11  number of a heading
+   exit-test.md           135  ONLY A PART OF A LONGER NUMBER: plan asks for each finding of Wang et al. (Phys. Rev. Lett. 135, 166203 (2025)) with the number of M9 b
+   exit-test.md        166203  NOT FOUND: asks for each finding of Wang et al. (Phys. Rev. Lett. 135, 166203 (2025)) with the number of M9 beside it
+   exit-test.md           2.6  verbatim in a log
+   exit-test.md         0.613  JSON number 0.6125633770390323
+   exit-test.md         0.064  verbatim in a log
+   exit-test.md           120  verbatim in a log
+   exit-test.md           160  verbatim in a log
+   exit-test.md          0.93  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md          1.00  verbatim in a log
+   exit-test.md          0.06  verbatim in a log
+   exit-test.md         1,000  verbatim in a log
+   exit-test.md           6.2  verbatim in a log
+   exit-test.md         0.088  verbatim in a log
+   exit-test.md          0.12  verbatim in a log
+   exit-test.md        0.0058  verbatim in a log
+   exit-test.md        0.0045  verbatim in a log
+   exit-test.md        0.0012  verbatim in a log
+   exit-test.md        0.0016  verbatim in a log
+   exit-test.md           0.8  verbatim in a log
+   exit-test.md        0.0021  verbatim in a log
+   exit-test.md        0.0005  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md         0.110  verbatim in a log
+   exit-test.md         0.125  verbatim in a log
+   exit-test.md           5.4  verbatim in a log
+   exit-test.md           0.4  verbatim in a log
+   exit-test.md           0.5  verbatim in a log
+   exit-test.md           0.1  verbatim in a log
+   exit-test.md           300  verbatim in a log
+   exit-test.md        10,000  verbatim in a log
+   exit-test.md        0.0014  verbatim in a log
+   exit-test.md        0.0002  verbatim in a log
+   exit-test.md        0.0008  verbatim in a log
+   exit-test.md        0.0002  verbatim in a log
+   exit-test.md        0.0010  verbatim in a log
+   exit-test.md        0.0002  verbatim in a log
+   exit-test.md         3,000  verbatim in a log
+   exit-test.md        0.5849  verbatim in a log
+   exit-test.md        0.0016  verbatim in a log
+   exit-test.md           300  verbatim in a log
+   exit-test.md        0.5791  verbatim in a log
+   exit-test.md        0.0025  verbatim in a log
+   exit-test.md           0.4  verbatim in a log
+   exit-test.md           2.2  verbatim in a log
+   exit-test.md         0.029  verbatim in a log
+   exit-test.md         0.004  verbatim in a log
+   exit-test.md         0.033  verbatim in a log
+   exit-test.md         0.003  verbatim in a log
+   exit-test.md         0.030  rounds from 0.03 in a log
+   exit-test.md         0.002  verbatim in a log
+   exit-test.md        0.6006  verbatim in a log
+   exit-test.md        0.0006  verbatim in a log
+   exit-test.md        0.6095  verbatim in a log
+   exit-test.md        0.0003  verbatim in a log
+   exit-test.md        0.6027  verbatim in a log
+   exit-test.md        0.0006  verbatim in a log
+   exit-test.md        0.6123  verbatim in a log
+   exit-test.md        0.0001  verbatim in a log
+   exit-test.md         0.435  rounds from 0.435 in a log
+   exit-test.md          0.60  verbatim in a log
+   exit-test.md        0.0365  verbatim in a log
+   exit-test.md        0.0023  verbatim in a log
+   exit-test.md        0.0566  verbatim in a log
+   exit-test.md        0.0042  verbatim in a log
+   exit-test.md        0.0026  verbatim in a log
+   exit-test.md        0.0006  verbatim in a log
+   exit-test.md        0.0034  verbatim in a log
+   exit-test.md        0.0005  verbatim in a log
+   exit-test.md        0.0045  verbatim in a log
+   exit-test.md        0.0006  verbatim in a log
+   exit-test.md        0.0338  verbatim in a log
+   exit-test.md        0.0026  verbatim in a log
+   exit-test.md        0.0333  verbatim in a log
+   exit-test.md        0.0025  verbatim in a log
+   exit-test.md        0.0330  verbatim in a log
+   exit-test.md        0.0024  verbatim in a log
+   exit-test.md          0.03  verbatim in a log
+   exit-test.md           0.3  verbatim in a log
+   exit-test.md        0.0335  verbatim in a log
+   exit-test.md        0.0026  verbatim in a log
+   exit-test.md           3.1  verbatim in a log
+   exit-test.md          3.10  JSON number 0.030978014012270072 x100
+   exit-test.md        12,600  NOT FOUND: and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,50
+   exit-test.md        12,500  verbatim in a log
+   exit-test.md        12,481  verbatim in a log
+   exit-test.md           3.7  verbatim in a log
+   exit-test.md          3.10  JSON number 0.030978014012270072 x100
+   exit-test.md          17.6  verbatim in a log
+   exit-test.md           2.9  verbatim in a log
+   exit-test.md           3.4  verbatim in a log
+   M9-result-su         1,440  verbatim in a log
+   M9-result-su           2.3  verbatim in a log
+   M9-result-su         0.715  verbatim in a log
+   M9-result-su         0.038  verbatim in a log
+   M9-result-su          0.60  verbatim in a log
+   M9-result-su          0.12  verbatim in a log
+   M9-result-su          0.55  verbatim in a log
+   M9-result-su          0.11  verbatim in a log
+   M9-result-su         9,349  verbatim in a log
+   M9-result-su         0.715  verbatim in a log
+   M9-result-su         0.038  verbatim in a log
+   M9-result-su           5.7  verbatim in a log
+   M9-result-su           0.5  verbatim in a log
+   M9-result-su           1.5  verbatim in a log
+   M9-result-su           0.9  verbatim in a log
+   M9-result-su           1.3  verbatim in a log
+   M9-result-su         0.996  rounds from 0.9962 in a log
+   M9-result-su         0.003  verbatim in a log
+   M9-result-su         1.002  JSON number 1.0015372790161416
+   M9-result-su         0.004  verbatim in a log
+   M9-result-su          1.01  verbatim in a log
+   M9-result-su          0.01  verbatim in a log
+   M9-result-su           0.3  verbatim in a log
+   M9-result-su          0.03  verbatim in a log
+   M9-result-su         0.036  verbatim in a log
+   M9-result-su         0.001  verbatim in a log
+   M9-result-su         0.172  verbatim in a log
+   M9-result-su         0.012  verbatim in a log
+   M9-result-su         0.338  verbatim in a log
+   M9-result-su         0.016  verbatim in a log
+   M9-result-su         1,000  verbatim in a log
+   M9-result-su         3,000  verbatim in a log
+   M9-result-su        10,000  verbatim in a log
+   M9-result-su          0.91  verbatim in a log
+   M9-result-su          0.04  verbatim in a log
+   M9-result-su          0.97  verbatim in a log
+   M9-result-su          0.06  verbatim in a log
+   M9-result-su          0.94  verbatim in a log
+   M9-result-su          0.08  verbatim in a log
+   M9-result-su          0.64  verbatim in a log
+   M9-result-su          0.04  verbatim in a log
+   M9-result-su          0.64  verbatim in a log
+   M9-result-su          0.02  verbatim in a log
+   M9-result-su          0.64  verbatim in a log
+   M9-result-su          0.02  verbatim in a log
+   M9-result-su          0.93  verbatim in a log
+   M9-result-su          0.06  verbatim in a log
+   M9-result-su          0.78  verbatim in a log
+   M9-result-su          1.05  verbatim in a log
+   M9-result-su         1,000  verbatim in a log
+   M9-result-su         1,000  verbatim in a log
+   M9-result-su         3,000  verbatim in a log
+   M9-result-su        10,000  verbatim in a log
+   M9-result-su           0.8  verbatim in a log
+   M9-result-su          17.6  verbatim in a log
+   M9-result-su           2.9  verbatim in a log
+   M9-result-su           120  verbatim in a log
+   M9-result-su           120  verbatim in a log
+   M9-result-su           5.3  verbatim in a log
+   M9-result-su           7.1  verbatim in a log
+   M9-result-su          0.06  verbatim in a log
+   M9-result-su       123,668  verbatim in a log
+   M9-result-su          0.05  verbatim in a log
+   M9-result-su           2.3  verbatim in a log
+   M9-result-su           3.1  verbatim in a log
+   M9-result-su           6.1  verbatim in a log
+   lesson.md       123,668  verbatim in a log
+   lesson.md          0.72  verbatim in a log
+   lesson.md           100  verbatim in a log
+   lesson.md           100  verbatim in a log
+   lesson.md           2.2  verbatim in a log
+   lesson.md           0.2  verbatim in a log
+   lesson.md          0.97  verbatim in a log
+   lesson.md           0.6  verbatim in a log
+   lesson.md          0.72  verbatim in a log
+   lesson.md          0.12  verbatim in a log
+   lesson.md         0.115  rounds from 0.1148 in a log
+   research-not         1,440  verbatim in a log
+   research-not         1,280  verbatim in a log
+   research-not       123,668  verbatim in a log
+   research-not         0.715  verbatim in a log
+   research-not         0.038  verbatim in a log
+   research-not          0.30  verbatim in a log
+   research-not          0.33  verbatim in a log
+   research-not          0.11  verbatim in a log
+   research-not          0.15  verbatim in a log
+   research-not          0.07  verbatim in a log
+   research-not          0.09  verbatim in a log
+   research-not           1.3  verbatim in a log
+   research-not          0.03  verbatim in a log
+   research-not           0.3  verbatim in a log
+   research-not           1.5  verbatim in a log
+   research-not          1.01  verbatim in a log
+   research-not          0.01  verbatim in a log
+   research-not           3.6  verbatim in a log
+   research-not           0.1  verbatim in a log
+   research-not           0.3  verbatim in a log
+   research-not          0.03  verbatim in a log
+   research-not           4.5  verbatim in a log
+   research-not          21.9  verbatim in a log
+   research-not          38.6  verbatim in a log
+   research-not          0.91  verbatim in a log
+   research-not          0.04  verbatim in a log
+   research-not          0.97  verbatim in a log
+   research-not          0.06  verbatim in a log
+   research-not          0.94  verbatim in a log
+   research-not          0.08  verbatim in a log
+   research-not         1,000  verbatim in a log
+   research-not         3,000  verbatim in a log
+   research-not        10,000  verbatim in a log
+   research-not           2.2  verbatim in a log
+   research-not         1,000  verbatim in a log
+   research-not        30,000  verbatim in a log
+   research-not          16.5  verbatim in a log
+   research-not           1.9  verbatim in a log
+   research-not          17.6  verbatim in a log
+   research-not           2.9  verbatim in a log
+[FAIL] A as first written: every number of the record stands in a log, digit for digit: 695 of 702 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 288,000, 109.5, 83.4, 5.40, 3.11, 166203, 12,600
+[FAIL] A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph: 698 of 702; found in no log: 109.5, 83.4, 166203, 12,600; beside: only a part of a longer number 135
+A. only in after_the_fact, beside_wang, dead_doors: 0.9197 in exit-test.md, Section 3 on, marked: , `after_the_fact.log`, G): the pore that fits -1.45, error 0.9197 against 0.9191 here; the pin that fits 
+A. only in after_the_fact, beside_wang, dead_doors: 0.8557 in exit-test.md, Section 3 on, marked:  error 0.9197 against 0.9191 here; the pin that fits -1.80, 0.8557 against 0.9053; the steps of 4.2 0.1359
+A. only in after_the_fact, beside_wang, dead_doors: 0.0188 in exit-test.md, Section 3 on, marked: 053; the steps of 4.2 0.1359, 0.0118 both ways, and 0.1653, 0.0188 against 0.0195. No verdict depends on t
+A. only in after_the_fact, beside_wang, dead_doors: 5.50 in exit-test.md, Section 3 on, NOT MARKED: st 83.4(4.5) here (p = 0.005), the end agrees, 5.40 against 5.50. Only the end enters   the exit test (2
+A. only in after_the_fact, beside_wang, dead_doors: 0.115 in exit-test.md, Section 3 on, marked: d both rules: *afterwards*, `after_the_fact.log`, D.) It is 0.115 above the 0.60 of the protocol, at a to
+A. only in after_the_fact, beside_wang, dead_doors: 1,332 in exit-test.md, Section 3 on, marked:  560 runs from the same tilings, 2.3%; for radius 10, 33 of 1,332.   With those doors shut the model stil
+A. only in after_the_fact, beside_wang, dead_doors: 1.16 in exit-test.md, Section 3 on, marked: es and errors above)   the runs allow 0.78 to 1.05, 0.78 to 1.16 and 0.70 to 1.19; an effect inside thes
+A. only in after_the_fact, beside_wang, dead_doors: 2,400 in exit-test.md, Section 3 on, marked: `after_the_fact.log`, F.) Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,5
+A. only in after_the_fact, beside_wang, dead_doors: 3,200 in exit-test.md, Section 3 on, marked: ) Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,500 at beta 5. The first 
+A. only in after_the_fact, beside_wang, dead_doors: 12,500 in exit-test.md, Section 3 on, marked: ess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,500 at beta 5. The first step is small, 10^
+A. only in after_the_fact, beside_wang, dead_doors: 3.17 in exit-test.md, Section 3 on, marked: e | difference | three errors | |---|---|---|---|---| | 0 | 3.17 | 2.71 | +0.46(0.28) | 0.84 | | 1,000 |
+A. only in after_the_fact, beside_wang, dead_doors: 2.71 in exit-test.md, Section 3 on, marked: ference | three errors | |---|---|---|---|---| | 0 | 3.17 | 2.71 | +0.46(0.28) | 0.84 | | 1,000 | 1.65 |
+A. only in after_the_fact, beside_wang, dead_doors: 1.65 in exit-test.md, Section 3 on, marked: ---|---| | 0 | 3.17 | 2.71 | +0.46(0.28) | 0.84 | | 1,000 | 1.65 | 1.71 | -0.06(0.22) | 0.67 | | 3,000 |
+A. only in after_the_fact, beside_wang, dead_doors: 0.86 in exit-test.md, Section 3 on, marked: lus stands out. It is there on the side of the seed too   (+0.86(0.19) at the end, 8 to 16 before the wa
+A. only in after_the_fact, beside_wang, dead_doors: 0.43 in exit-test.md, Section 3 on, marked: radius 10 | |---|---|---|---|---| | 0 | +0.01(0.44) | -0.20(0.43) | -0.05(0.37) | +1.97(1.02) | | 100 | 
+A. only in after_the_fact, beside_wang, dead_doors: 1.97 in exit-test.md, Section 3 on, marked: -|---|---| | 0 | +0.01(0.44) | -0.20(0.43) | -0.05(0.37) | +1.97(1.02) | | 100 | +0.66(0.47) | +0.01(0.4
+A. only in after_the_fact, beside_wang, dead_doors: 0.42 in exit-test.md, Section 3 on, marked: ) | -0.05(0.37) | +1.97(1.02) | | 100 | +0.66(0.47) | +0.01(0.42) | +0.35(0.45) | +1.85(0.78) | | 1,000 
+A. only in after_the_fact, beside_wang, dead_doors: 1.85 in exit-test.md, Section 3 on, marked: (1.02) | | 100 | +0.66(0.47) | +0.01(0.42) | +0.35(0.45) | +1.85(0.78) | | 1,000 | +0.39(0.47) | -0.01(0
+A. only in after_the_fact, beside_wang, dead_doors: 0.77 in exit-test.md, Section 3 on, marked: 06) | | 10,000 | +0.09(0.53) | +0.20(0.53) | +0.00(0.46) | +0.77(0.93) | | 30,000 | +0.81(0.54) | +0.42(
+A. only in after_the_fact, beside_wang, dead_doors: 0.54 in exit-test.md, Section 3 on, marked:  +0.20(0.53) | +0.00(0.46) | +0.77(0.93) | | 30,000 | +0.81(0.54) | +0.42(0.51) | +0.65(0.44) | +0.67(0.
+A. only in after_the_fact, beside_wang, dead_doors: 0.42 in exit-test.md, Section 3 on, marked: 53) | +0.00(0.46) | +0.77(0.93) | | 30,000 | +0.81(0.54) | +0.42(0.51) | +0.65(0.44) | +0.67(0.96) |    
+A. only in after_the_fact, beside_wang, dead_doors: 0.96 in exit-test.md, Section 3 on, marked:  | 30,000 | +0.81(0.54) | +0.42(0.51) | +0.65(0.44) | +0.67(0.96) |    The scar is as strong ahead of th
+A. only in after_the_fact, beside_wang, dead_doors: 1.67 in exit-test.md, Section 3 on, marked: .24) | +0.10(0.16) | -0.10(0.08) | | ahead | -1.38(0.25) | -1.67(0.25) | -1.50(0.26) | -0.88(0.23) | -1.
+A. only in after_the_fact, beside_wang, dead_doors: 0.88 in exit-test.md, Section 3 on, marked: .08) | | ahead | -1.38(0.25) | -1.67(0.25) | -1.50(0.26) | -0.88(0.23) | -1.05(0.29) | -0.25(0.16) | +0.
+A. only in after_the_fact, beside_wang, dead_doors: 1.42 in exit-test.md, Section 3 on, marked: .34) | +0.65(0.30) | -0.05(0.13) | -0.10(0.07) | | ahead | -1.42(0.27) | -1.62(0.28) | -1.55(0.30) | -1.
+A. only in after_the_fact, beside_wang, dead_doors: 1.55 in exit-test.md, Section 3 on, marked: .13) | -0.10(0.07) | | ahead | -1.42(0.27) | -1.62(0.28) | -1.55(0.30) | -1.20(0.22) | -1.18(0.27) | -0.
+A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, NOT MARKED: 3), P4 and 6.2 are predictions that could have failed.  ### 3.10 Open points  1. **The pairs that stay.*
+A. only in after_the_fact, beside_wang, dead_doors: 142 in exit-test.md, Section 3 on, NOT MARKED:  not known. In the best of the three anneals of each layout 142 of the 180 pairs, 79%, are on ribbons t
+A. only in after_the_fact, beside_wang, dead_doors: 0.613 in exit-test.md, Section 3 on, marked:  window of 3 edge lengths; the ideal tiling of the cell has 0.613. *Strain* is the mean phason strain in 
+A. only in after_the_fact, beside_wang, dead_doors: 0.088 in exit-test.md, Section 3 on, marked:  in the end to "negligible levels" of disorder. *Read off:* 0.088 against 0.12 beside it, 27% lower | p. 
+A. only in after_the_fact, beside_wang, dead_doors: 0.0058 in exit-test.md, Section 3 on, marked: n.** Right after the front the order on the meeting line is 0.0058 lower than at the sides, but without a 
+A. only in after_the_fact, beside_wang, dead_doors: 0.0012 in exit-test.md, Section 3 on, marked: as well: the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would
+A. only in after_the_fact, beside_wang, dead_doors: 0.0016 in exit-test.md, Section 3 on, marked: : the front gets there last. The pore's own part is -0.0012(0.0016); a drop of more than 0.8% would have b
+A. only in after_the_fact, beside_wang, dead_doors: 0.0021 in exit-test.md, Section 3 on, marked: e been seen (K). Later the pore's part has the other sign, +0.0021(0.0005) after 3,000 sweeps: the sides s
+A. only in after_the_fact, beside_wang, dead_doors: 0.0005 in exit-test.md, Section 3 on, marked: seen (K). Later the pore's part has the other sign, +0.0021(0.0005) after 3,000 sweeps: the sides stay low
+A. only in after_the_fact, beside_wang, dead_doors: 0.110 in exit-test.md, Section 3 on, marked: their word; that it is incomplete is read off their figure: 0.110 at the end against 0.125 without a pore
+A. only in after_the_fact, beside_wang, dead_doors: 0.0014 in exit-test.md, Section 3 on, marked: longer wait from 300 to 10,000 sweeps adds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002)
+A. only in after_the_fact, beside_wang, dead_doors: 0.0002 in exit-test.md, Section 3 on, marked: wait from 300 to 10,000 sweeps adds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002); on th
+A. only in after_the_fact, beside_wang, dead_doors: 0.0002 in exit-test.md, Section 3 on, marked:  10,000 sweeps adds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002); on the meeting line t
+A. only in after_the_fact, beside_wang, dead_doors: 0.0010 in exit-test.md, Section 3 on, marked: weeps adds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002); on the meeting line the gain i
+A. only in after_the_fact, beside_wang, dead_doors: 0.0002 in exit-test.md, Section 3 on, marked: dds roughly as much, 0.0014(0.0002), 0.0008(0.0002), 0.0010(0.0002); on the meeting line the gain is over 
+A. only in after_the_fact, beside_wang, dead_doors: 0.5849 in exit-test.md, Section 3 on, marked: 00. Near the wall the order does not recover: it falls from 0.5849(0.0016) after 300 sweeps to 0.5791(0.00
+A. only in after_the_fact, beside_wang, dead_doors: 0.0016 in exit-test.md, Section 3 on, marked: r the wall the order does not recover: it falls from 0.5849(0.0016) after 300 sweeps to 0.5791(0.0025) at 
+A. only in after_the_fact, beside_wang, dead_doors: 0.5791 in exit-test.md, Section 3 on, marked: t recover: it falls from 0.5849(0.0016) after 300 sweeps to 0.5791(0.0025) at the end | | **Orientational 
+A. only in after_the_fact, beside_wang, dead_doors: 0.0025 in exit-test.md, Section 3 on, marked: er: it falls from 0.5849(0.0016) after 300 sweeps to 0.5791(0.0025) at the end | | **Orientational disorde
+A. only in after_the_fact, beside_wang, dead_doors: 0.030 in exit-test.md, Section 3 on, marked:  order near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a la
+A. only in after_the_fact, beside_wang, dead_doors: 0.002 in exit-test.md, Section 3 on, marked:  near the wall at the end 0.029(0.004), 0.033(0.003), 0.030(0.002) for radius 3, 6, 10. In sum a larger p
+A. only in after_the_fact, beside_wang, dead_doors: 0.6006 in exit-test.md, Section 3 on, marked: ** After the front has passed, the order outside rises from 0.6006(0.0006) to 0.6095(0.0003) with a pore a
+A. only in after_the_fact, beside_wang, dead_doors: 0.0006 in exit-test.md, Section 3 on, marked: r the front has passed, the order outside rises from 0.6006(0.0006) to 0.6095(0.0003) with a pore and from
+A. only in after_the_fact, beside_wang, dead_doors: 0.0003 in exit-test.md, Section 3 on, marked: ssed, the order outside rises from 0.6006(0.0006) to 0.6095(0.0003) with a pore and from 0.6027(0.0006) to
+A. only in after_the_fact, beside_wang, dead_doors: 0.6027 in exit-test.md, Section 3 on, marked:  from 0.6006(0.0006) to 0.6095(0.0003) with a pore and from 0.6027(0.0006) to 0.6123(0.0001) without. It i
+A. only in after_the_fact, beside_wang, dead_doors: 0.0006 in exit-test.md, Section 3 on, marked: .6006(0.0006) to 0.6095(0.0003) with a pore and from 0.6027(0.0006) to 0.6123(0.0001) without. It is small
+A. only in after_the_fact, beside_wang, dead_doors: 0.6123 in exit-test.md, Section 3 on, marked: 6) to 0.6095(0.0003) with a pore and from 0.6027(0.0006) to 0.6123(0.0001) without. It is small beside wha
+A. only in after_the_fact, beside_wang, dead_doors: 0.0001 in exit-test.md, Section 3 on, marked: .6095(0.0003) with a pore and from 0.6027(0.0006) to 0.6123(0.0001) without. It is small beside what the f
+A. only in after_the_fact, beside_wang, dead_doors: 0.435 in exit-test.md, Section 3 on, marked: 01) without. It is small beside what the front itself does, 0.435 to 0.60 | | **Phason strain is raised a
+A. only in after_the_fact, beside_wang, dead_doors: 0.0365 in exit-test.md, Section 3 on, marked: o (d) | **Seen, and it stays.** Near the wall the strain is 0.0365(0.0023) above the ghost right after the
+A. only in after_the_fact, beside_wang, dead_doors: 0.0023 in exit-test.md, Section 3 on, marked:  **Seen, and it stays.** Near the wall the strain is 0.0365(0.0023) above the ghost right after the front 
+A. only in after_the_fact, beside_wang, dead_doors: 0.0042 in exit-test.md, Section 3 on, marked: 65(0.0023) above the ghost right after the front and 0.0566(0.0042) at the end; outside 0.0026(0.0006) and
+A. only in after_the_fact, beside_wang, dead_doors: 0.0026 in exit-test.md, Section 3 on, marked: ight after the front and 0.0566(0.0042) at the end; outside 0.0026(0.0006) and 0.0034(0.0005). A pore that
+A. only in after_the_fact, beside_wang, dead_doors: 0.0006 in exit-test.md, Section 3 on, marked: ter the front and 0.0566(0.0042) at the end; outside 0.0026(0.0006) and 0.0034(0.0005). A pore that fits h
+A. only in after_the_fact, beside_wang, dead_doors: 0.0005 in exit-test.md, Section 3 on, marked: .0566(0.0042) at the end; outside 0.0026(0.0006) and 0.0034(0.0005). A pore that fits has 0.0045(0.0006) n
+A. only in after_the_fact, beside_wang, dead_doors: 0.0006 in exit-test.md, Section 3 on, marked: 026(0.0006) and 0.0034(0.0005). A pore that fits has 0.0045(0.0006) near its wall at the end, so nearly al
+A. only in after_the_fact, beside_wang, dead_doors: 0.0338 in exit-test.md, Section 3 on, marked:  it changes nothing: loss of order near the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024)
+A. only in after_the_fact, beside_wang, dead_doors: 0.0026 in exit-test.md, Section 3 on, marked: nges nothing: loss of order near the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024) at v =
+A. only in after_the_fact, beside_wang, dead_doors: 0.0333 in exit-test.md, Section 3 on, marked: ing: loss of order near the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.
+A. only in after_the_fact, beside_wang, dead_doors: 0.0025 in exit-test.md, Section 3 on, marked: ss of order near the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1
+A. only in after_the_fact, beside_wang, dead_doors: 0.0024 in exit-test.md, Section 3 on, marked:  the wall at the end 0.0338(0.0026), 0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0
+A. only in after_the_fact, beside_wang, dead_doors: 0.0335 in exit-test.md, Section 3 on, marked:  0.0333(0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0026) for uniform cooling.  **What th
+A. only in after_the_fact, beside_wang, dead_doors: 0.0026 in exit-test.md, Section 3 on, marked: (0.0025), 0.0330(0.0024) at v = 0.03, 0.3 and 1, and 0.0335(0.0026) for uniform cooling.  **What this comp
+A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, marked: ide nothing either.  Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on th
+A. only in after_the_fact, beside_wang, dead_doors: 12,500 in exit-test.md, Section 3 on, marked: a 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now
+A. only in after_the_fact, beside_wang, dead_doors: 12,481 in exit-test.md, Section 3 on, marked: printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given w
+A. only in after_the_fact, beside_wang, dead_doors: 3.10 in exit-test.md, Section 3 on, marked: hecks of the lemma. The range "18 to 22 above the floor" in 3.10 gave way to the 17.6(2.9) of 3.4. No ot
+A. only in after_the_fact, beside_wang, dead_doors: 0.115 in lesson.md, marked: e test allowed 0.12 and, as I worked out afterwards, it was 0.115 off: passed, but only just. The law is 
+A. only in after_the_fact, beside_wang, dead_doors: 21.9 in research-note.md, Section 9 on, NOT MARKED: s no fitted number and is read at the same loss, gives 4.5, 21.9 and 38.6%. Why it lies above is open: t
+A. only in after_the_fact, beside_wang, dead_doors: 38.6 in research-note.md, Section 9 on, NOT MARKED: ed number and is read at the same loss, gives 4.5, 21.9 and 38.6%. Why it lies above is open: the traps 
+[FAIL] A numbers looked at after the exit test had been read are marked so: 76 numbers stand only in the logs after_the_fact, beside_wang, dead_doors; without the word: 5.50 (exit-test.md, Section 3 on), 3.10 (exit-test.md, Section 3 on), 142 (exit-test.md, Section 3 on), 21.9 (research-note.md, Section 9 on), 38.6 (research-note.md, Section 9 on)
+[pass] B no compiled file in git: compiled files: none; scripts/m9/_build ignored: True
+C. 'Independent review' in exit-test.md, Section 3 on: * *Is it true?* The Independent review listed every tiling round walls of 3 to 55 tiles in cells of 29 and 76 tiles, with a program of its own, and found nothing against it (`independent-review/m9-lemma/review.md` in the project folder).
+C. 'Independent review' in exit-test.md, Section 3 on: The Independent review names a second one that fits as well: a step through a door that is slower than other steps; in its own copy of the model a door step taken with a probability of about 0.2 to 0.3 removes the gap after all three histories.
+C. 'Independent review' in exit-test.md, Section 3 on: The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen. The Independent review (`independent-review/m9-results/review.md` in the project folder) counted boxes of other widths and lengths from the stored points, about sixteen, and found no wake in them either; its one hint, two errors at the first reading, is gone after 100 sweeps.
+C. 'Independent review' in exit-test.md, Section 3 on: The Independent review annealed four layouts ten times longer, in two ways: two ended where the anneals of part d had ended (31 and 33 mismatches, about 10 above the floor), two came 4 and 8 lower.
+C. 'Independent review' in exit-test.md, Section 3 on: In one exact case, 76 tiles with a pore, the lowest energy is 2 and the bound says 1 (Independent review of the ribbon law).
+C. 'Independent review' in M9-result-summary.md: Branch `claude/project-thread-lzgnc1`, on M8's branch. Written for the reviews (References, Independent review) in the four parts asked for.
+C. 'Independent review' in M9-result-summary.md: It held on all 123,668 pieces. The Independent review listed every tiling round walls of 3 to 55 tiles with its own program and found no exception; larger walls rest on the proof and the counts of the runs.
+C. 'note 25' in exit-test.md, Section 3 on: * *Is it new?* The References thread found no statement of it (its note 25, second addendum): the textbooks describe a surface that takes away any number of mismatches.
+C. 'note 25' in M9-result-summary.md: The References thread checked the proof (its note 28) and knows no earlier statement (its note 25); that covers its own reading notes only, and three likely sources are unread.
+[pass] C the lemma's newness rests on named checks: 'Independent review' 7 times; 'note 25' 2 times; what the sentences say is read by the gates thread
+D. rows of the note marked as read in part:
+     said. Schmiedeberg et al. 2017 and *Physics* 18, 171: extracts by a reader. Frachebourg, Krapivsky and Redner: abstract and first part.
+[pass] D no source read in part carries a statement of the record: 1 rows, names looked for: Frachebourg, Han, Krapivsky, Redner, Schmiedeberg, Zhou; in the record: none
+E. 'per 1,000 square edge lengths': 1 times
+     exit-test.md, Section 3 on: **Unit.** Mismatches are counted per cell of 9,349 tiles, 55.2 by 137.5 edge lengths, unless a box or a length is named: one per cell is 0.132 per 1,000 square edge lengths (`after_the_fact.log`, firs
+[pass] E one unit for the density: 'per 1,000 square edge lengths' in exit-test.md, Section 3 on
+E. 'unpaired' in exit-test.md, Section 3 on: | | all mismatches | unpaired | forced (floor) |
+E. 'unpaired' in exit-test.md, Section 3 on: * **3.1 passes.** The unpaired mismatches end 5(1) to 6(1)% above the floor at every speed and history.
+E. 'unpaired' in exit-test.md, Section 3 on: The unpaired part is explained by the wall; the pairs beside it are not explained.
+E. 'unpaired' in research-note.md, Section 9 on: * **The front has no part in it.** The unpaired mismatches that stay are the same for speeds of 0.03, 0.3 and 1, a bent and a straight front, and uniform cooling, within 1.5%, and the same as after long anneals without a front, 1.01(0.01).
+E. 'forced' in exit-test.md, Section 3 on: *Unpaired* is what is found, and never less than what is forced.
+E. 'forced' in exit-test.md, Section 3 on: The *excess* is all mismatches minus the forced ones.
+E. 'forced' in exit-test.md, Section 3 on: | | all mismatches | unpaired | forced (floor) |
+E. 'forced' in exit-test.md, Section 3 on: S7, S8, Table S1 | **The same for size and shape, per length of wall:** forced mismatches per edge length within 7% of each other for six forms (2.2).
+E. 'forced' in lesson.md: Some of the pairs may be forced after all, by a rule that the simple count does not know; others were just not removed in time.
+[pass] E one word for each class: 'unpaired' 4 times; 'forced' 5 times; what the sentences say is read by the gates thread
+F. '\b2\.3\b' in exit-test.md, Section 3 on: **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too, by the rule of that time, which added three errors to the band.** By the present rule one of the 20, 2.3, fails in its first form (Section 3.3).
+F. '\b2\.3\b' in exit-test.md, Section 3 on: In its present form 2.3 passes narrowly.
+F. '\b2\.3\b' in exit-test.md, Section 3 on: * 2.3, 3.1 and 6.1 were set with pilot numbers in view.
+F. '\b2\.3\b' in exit-test.md, Section 3 on: * **2.3 passes, narrowly.** The mean is 0.715(0.038).
+F. '\b2\.3\b' in exit-test.md, Section 3 on: For radius 6 with 40 layouts, 18 of 787 doors turned in none of the 560 runs from the same tilings, 2.3%; for radius 10, 33 of 1,332.
+F. '\b2\.3\b' in exit-test.md, Section 3 on: With radius 6 and 3 a difference of 1.1 to 1.6 mismatches would have been seen, against a scar of 1.6 to 6.5 on each side; with radius 10 only one of 2.3 to 3.2, against 3.7 to 7.6.
+F. '\b2\.3\b' in exit-test.md, Section 3 on: 2.3, 3.1 and 6.1 had their limits set with trial numbers in view.
+F. '\b2\.3\b' in M9-result-summary.md: One, 2.3, passes narrowly and holds only in the form set after the pilot** (0.715(0.038) against 0.60 +- 0.12; the first form, 0.55 +- 0.11, fails by the present rule).
+F. '\b2\.3\b' in M9-result-summary.md: * Limits of 2.3, 3.1 and 6.1 were set with trial numbers in view: no predictions that came true.
+F. '\b3\.1\b' in exit-test.md, Section 3 on: ### 3.1 How the runs were made
+F. '\b3\.1\b' in exit-test.md, Section 3 on: * 2.3, 3.1 and 6.1 were set with pilot numbers in view.
+F. '\b3\.1\b' in exit-test.md, Section 3 on: * **3.1 passes.** The unpaired mismatches end 5(1) to 6(1)% above the floor at every speed and history.
+F. '\b3\.1\b' in exit-test.md, Section 3 on: Two cautions: these hot starts were made with the obstacle in place, the ghost's were not, and the early readings of the fitting obstacles are not secured (Section 3.1).
+F. '\b3\.1\b' in exit-test.md, Section 3 on: 2.3, 3.1 and 6.1 had their limits set with trial numbers in view.
+F. '\b3\.1\b' in exit-test.md, Section 3 on: Changed in the text of Sections 3.1 to 3.10 after the first record (901c626), on the findings of the gates and the two reviews: the half time at beta 5 was printed as 12,600 sweeps by a wrong rounding and is 12,500 (12,481); the late surplus ahead is now given with the length of its box and its distance from the strip (3.7); added were the equal-distance table, the fitting obstacles, the dead door
+F. '\b3\.1\b' in M9-result-summary.md: * Limits of 2.3, 3.1 and 6.1 were set with trial numbers in view: no predictions that came true.
+F. '\b6\.1\b' in exit-test.md, Section 3 on: * 2.3, 3.1 and 6.1 were set with pilot numbers in view.
+F. '\b6\.1\b' in exit-test.md, Section 3 on: * **6.1 passes.** 64(4), 64(2), 64(2)% of the excess over the ghost lies within 8 edge lengths of the wall for radius 3, 6, 10.
+F. '\b6\.1\b' in exit-test.md, Section 3 on: 2.3, 3.1 and 6.1 had their limits set with trial numbers in view.
+F. '\b6\.1\b' in M9-result-summary.md: * Limits of 2.3, 3.1 and 6.1 were set with trial numbers in view: no predictions that came true.
+F. '\b5\.1\b' in exit-test.md, Section 3 on: * **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps.
+F. '\b7\.1\b' in exit-test.md, Section 3 on: * **7.1 passes.** Mismatches at the end over the normal case: straight front 1.02(0.01), uniform cooling 1.01(0.02), heat bath 1.09(0.02).
+F. '\b7\.1\b' in M9-result-summary.md: * Weak points: 40 independent hot starts; trial errors from four starts were far too small twice (5.3 and 7.1); the arrival table rounds the meeting line by up to 0.06 edge lengths.
+[pass] F bands set with pilot numbers are named: '\b2\.3\b' 9 times; '\b3\.1\b' 7 times; '\b6\.1\b' 4 times; '\b5\.1\b' 1 times; '\b7\.1\b' 2 times; what the sentences say is read by the gates thread
+[UNJUDGED] G nothing was weakened: read by the gates thread from logs/m9/G67_changes.log; 
+[UNJUDGED] H amendments of the protocol: read by the gates thread from G67_H.md; 
+G67 FAILED: 6 pass, 3 fail, 2 unjudged of 11 lines, 0 findings, 1.8 s

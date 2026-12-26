@@ -1,0 +1,797 @@
+Changes of M9 from the protocol commit a033aec (pass lines) and from bf44bc8 (tests) to 901c626
+
+1. PASS LINES
+
+== 804c395 2026-12-25T15:39:27+00:00 M9 tests: every violation behind the nine checks is caused once and counted; test changes since the protocol listed
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index a1d9302..c0f98bf 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -55,2 +55,4 @@ holes first asked that every door is used; in 2 of 8 holes some never are, so th
+ sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
++Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
++planted in their counting had passed all tests before the second was written), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+ 
+@@ -135,2 +137,4 @@ Class F at zero temperature behind the front. Share = lost alone through a door
+ * **7.2** Heat bath leaves as many unpaired mismatches as Metropolis, within 10%.
++* After uniform cooling a place has been cold for longer than a place behind a front when both runs have had the same total time (M8). So 3.2 and 7.1 for uniform cooling compare what is left after a hold of 30,000 sweeps, and
++  are no test of what the front does while it passes.
+ * Reported: flips stopped behind the front; long anneals against the floor and against what the front left.
+
+== e333931 2026-12-25T17:20:01+00:00 M9 tests: both sides of every check are changed alone (gate runner's planted faults, group v)
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index c0f98bf..5c02ec8 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -56,3 +56,3 @@ sufficient". The arrival map round an ellipse first had H/2 as its longest value
+ Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
+-planted in their counting had passed all tests before the second was written), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
++planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+
+== 20214ce 2026-12-25T17:40:57+00:00 M9: a piece that is gone is a failed check, closed ribbons are followed one by one (tenth check); dry runs repeated, unchanged
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index 5c02ec8..f0bbff9 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -26,3 +26,3 @@ Pilot runs have seeds that begin with `m9/pilot/`. What they showed is in the re
+ 5. **Dry run** (`production.py --dry`, `exit_test.py --dry`): the whole chain on four hot starts, 152 runs. Log: `logs/exit_test_dry.log`. All
+-   nine checks held in every run. It changed the lines of the analysis, before any production run: Section 1.1.
++   ten checks held in every run (the tenth, closed ribbons, was added on 25 December after a remark of the gate runner; the runs were repeated). It changed the lines of the analysis, before any production run: Section 1.1.
+ 6. **Run scripts**: `tests/m9/test_runs.py` (a reading leaves the run untouched; losses and doors add up; pore, pin and ghost of one start stand at one
+@@ -46,2 +46,3 @@ failed before. The script prints the first form of each of these lines beside th
+ | 7.1 | straight front, uniform cooling, heat bath | the same | no | **Heat bath is expected to fail**: 1.26(0.06). It accepts moves without cost half the time, so its clock is slower and totals at equal time need not agree. The unpaired number is compared in 7.2. |
++| 1.1 | nine checks | ten: closed ribbons are followed one by one too, and a piece that is gone counts as changed | no, stricter | The gate runner saw by reading that a missing piece was never counted. In all 136 dry runs with pieces their number is that of the start. |
+ | 2.6, 3.3 | not there | added | no | 3.3 asked for by the Independent review, because the floor is not always reached. |
+@@ -55,6 +56,6 @@ holes first asked that every door is used; in 2 of 8 holes some never are, so th
+ sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
+-Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the nine checks; five of six faults
+-planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
++Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the checks; five of six faults
++planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), `test_a_piece_that_is_gone_is_missed`, and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
+ 
+-**Evidence.** Each run stores the numbers behind its nine checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
++**Evidence.** Each run stores the numbers behind its ten checks, not only yes or no; the script judges them again and stops if stored numbers and stored verdict disagree. The output begins with the number of
+ runs and the SHA-256 of every file of the store, and each line prints its value, its error and its limit.
+@@ -90,3 +91,3 @@ All values and errors with all digits, the verdicts and the first forms are in `
+ 
+-* **1.1** Each of the nine checks holds in every run (nine lines, no tolerance). They contain the exact half of the door prediction: a mismatch
++* **1.1** Each of the ten checks holds in every run (ten lines, no tolerance). They contain the exact half of the door prediction: a mismatch
+   of class M or Z never leaves alone.
+diff --git a/scripts/m9/common.py b/scripts/m9/common.py
+index 743b6a9..3691c3e 100644
+--- a/scripts/m9/common.py
++++ b/scripts/m9/common.py
+@@ -23,2 +23,3 @@ import sys
+ import time
++from collections import Counter
+ from multiprocessing import Pool
+@@ -169,2 +170,3 @@ class Reader:
+         self.first = {(p.family, p.ends): p for p in first if p.ends is not None}
++        self.closed = self._closed(first)
+         self.doors = {r for p in first if p.ends for r, f in zip(p.ends, p.free) if f}
+@@ -173,2 +175,7 @@ class Reader:
+ 
++    @staticmethod
++    def _closed(pieces):
++        """The ribbons without an end: what no flip can change of them, and how many are alike."""
++        return Counter((p.family, p.lean_sum, p.net, len(p.tiles)) for p in pieces if p.ends is None)
++
+     @staticmethod
+@@ -220,2 +227,4 @@ class Reader:
+             below += abs(p.net) < p.least and sum(p.free) == 0 and "pin" not in (p.start, p.end)
++        changed += len(set(self.first) - {(p.family, p.ends) for p in tested})          # pieces that are gone
++        closed = self._closed(pieces)
+         return {"recount": [int(s.verify()), int(s.energy)],
+@@ -228,2 +237,3 @@ class Reader:
+                 "pieces": [int(changed), len(tested), len(self.first)],
++                "closed": [sum((self.closed - closed).values()), sum(closed.values()), sum(self.closed.values())],
+                 "turnstile": [int(beyond), len(tested), int(largest)],
+@@ -237,5 +247,6 @@ def judge(evidence):
+     """{check: passed}. Two counts of one thing must agree (recount, tiles, doors_sum, count); of violations
+-    (first number of the others) there must be none."""
+-    pairs = ("recount", "tiles", "doors_sum", "count")
+-    return {k: v[::2] == v[1::2] if k in pairs else v[0] == 0 for k, v in evidence.items()}
++    (first number of the others) there must be none, and pieces and closed ribbons must be as many as at the start."""
++    pairs, lasting = ("recount", "tiles", "doors_sum", "count"), ("pieces", "closed")
++    return {k: v[::2] == v[1::2] if k in pairs else v[0] == 0 and (k not in lasting or v[1] == v[2])
++            for k, v in evidence.items()}
+ 
+diff --git a/scripts/m9/exit_test.py b/scripts/m9/exit_test.py
+index 3c29d95..81255ed 100644
+--- a/scripts/m9/exit_test.py
++++ b/scripts/m9/exit_test.py
+@@ -81,3 +81,4 @@ MEANING = {                                  # sums over all runs of the numbers
+     "count": "ribbon by ribbon {0}, by the sampler {1}",
+-    "pieces": "{0} of {1} pieces changed",
++    "pieces": "{0} pieces changed or gone, {1} at the end, {2} at the start",
++    "closed": "{0} closed ribbons changed or gone, {1} at the end, {2} at the start",
+     "turnstile": "{0} of {1} pieces moved beyond their doors, largest move of a net side {top}",
+
+== 76d3c58 2026-12-25T18:31:22+00:00 M9: every run keeps its tilings and door book; every kind of run rebuilt by hand, the analysis tested against a second table of rules, stored verdicts tested on harmed runs
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index f0bbff9..d020363 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -56,4 +56,13 @@ holes first asked that every door is used; in 2 of 8 holes some never are, so th
+ sufficient". The arrival map round an ellipse first had H/2 as its longest value; the exact longest delay R(pi/2 - 1) is asserted now. In `tests/m8/exact_profile.py` one list is kept in addition, no assertion changed.
+-Changed after the protocol was first committed (40c802a), before any production run, only by addition: `test_every_check_can_fail` and `test_every_violation_is_counted` (the numbers behind the checks; five of six faults
+-planted in their counting had passed all tests before the second was written), `test_both_sides_of_every_check_are_read_for_themselves` (the gate runner's faults of group v: checks that compare a number with itself), `test_a_piece_that_is_gone_is_missed`, and a skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
++Changed after the protocol was first committed (40c802a), before any production run, only by addition (two lists of checks gained the name of the tenth):
++
++* A skip mark on the tests that need a C compiler, for machines without one (gate G58, line I; they failed there). With a compiler none is skipped.
++* The ten checks (`test_runs.py`): every violation is caused once and must be counted, each side of every comparison is changed alone, pieces and closed ribbons are removed, doubled and
++  exchanged, and harm done in the middle of a run must be in its stored verdict. Reason: faults planted there by the gate runner (groups v and x) and by this thread passed all earlier tests.
++* The rest of the run script (`test_by_hand.py`): every kind of run is written out a second time with the numbers of this protocol, and what the script stores must be the same to the last digit. Reason: 18 of 22 faults planted there by this
++  thread had passed all tests.
++* The analysis (`test_exit.py`): errors, shares and half times on cases solved by hand; every verdict against a second table of the rules of Section 2, on 400 sets of values near the limits. Reason: no test had read this script; of 29 planted
++  faults 25 passed the first draft of these tests, none the present ones.
++
++None of these tests found an error in the scripts, and no stored number of the dry runs changed.
+ 
+@@ -62,2 +71,3 @@ runs and the SHA-256 of every file of the store, and each line prints its value,
+ All values and errors with all digits, the verdicts and the first forms are in `logs/results.json` (`results_dry.json`).
++The tiling at the start and at the end of every run and the book of its doors are kept in `data/m9/states`, with their SHA-256 in the run, so that another program can count everything again (gate G64, line H).
+ 
+diff --git a/scripts/m9/common.py b/scripts/m9/common.py
+index 3691c3e..11f8d46 100644
+--- a/scripts/m9/common.py
++++ b/scripts/m9/common.py
+@@ -15,5 +15,8 @@ sweeps, then the same time as the front), "none" (straight to the relaxation).
+ 
+-A run is a dict of plain values; finished runs are kept in ``data/m9/runs/<condition>.jsonl``. Seeds:
++A run is a dict of plain values; finished runs are kept in ``data/m9/runs/<condition>.jsonl``. The tiling at the
++start and at the end of each run and the book of its doors are kept in ``data/m9/states`` (``keep_states``), so that
++another program can count everything again. Seeds:
+ "m9/<part>/<condition>/<number>", hot starts "m9/hot/...", dry runs carry "pilot/dry".
+ """
++import hashlib
+ import json
+@@ -44,3 +47,3 @@ from src.sampler.fast.arrival import ArrivalSampler, moving_front, uniform_ramp
+ DATA = ROOT / "data" / "m9"
+-RUNS, STARTS = DATA / "runs", DATA / "hot"
++RUNS, STARTS, STATES = DATA / "runs", DATA / "hot", DATA / "states"
+ LOGS = ROOT / "docs" / "m9" / "logs"
+@@ -266,2 +269,27 @@ def perp_seen_from(s, centre):
+ 
++# ---- states, for a recount by another program
++def state_of(s):
++    """The tiling as plain arrays, one row per vertex: ``coord`` its five integers; ``edges`` bit d set: an edge leaves in
++    direction d (36 d degrees); ``sect`` bit d set: a tile lies between that edge and the next one counterclockwise, else
++    the angle is open; ``idx`` its index 1 to 4; ``frozen`` 1 if a pinned tile touches it."""
++    return {"coord": s.coord.astype(np.int16), "sect": s.sect.astype(np.int16), "idx": s.idx.astype(np.int8), "frozen": s.frozen.astype(np.int8),
++            "edges": ((s.nb >= 0) << np.arange(10)).sum(axis=1).astype(np.int16)}
++
++
++def keep_states(seed, start, s, doors=()):
++    """Write ``states/<seed>.npz``: the arrays of ``state_of`` as start_... and end_..., ``doors`` (the ends called doors at the
++    start) and ``used`` (rows: end, mismatches that came in, that went out). An end is six numbers: the place of the lower vertex of its open
++    edge (five integers, reduced by the periods as in ``Piece.ends``) and the family of the edge. Returns the name of the file and the SHA-256 of the two states, which go into the run."""
++    end = state_of(s)
++    STATES.mkdir(parents=True, exist_ok=True)
++    path = STATES / f"{seed.replace('/', '_')}.npz"
++    temp = path.with_suffix(f".{os.getpid()}.tmp.npz")
++    used = np.array([(*place, family, *passed) for (place, family), passed in sorted(s.doors().items())], dtype=np.int64).reshape(-1, 8)
++    np.savez_compressed(temp, **{f"start_{k}": v for k, v in start.items()}, **{f"end_{k}": v for k, v in end.items()},
++                        doors=np.array([(*place, family) for place, family in sorted(doors)], dtype=np.int64).reshape(-1, 6), used=used)
++    os.replace(temp, path)
++    return {"file": path.name, **{name: hashlib.sha256(b"".join(v.tobytes() for v in x.values())).hexdigest()
++                                  for name, x in (("start", start), ("end", end))}}
++
++
+ # ---- one run
+@@ -313,2 +341,3 @@ def one_run(spec):
+            "orientations": len({(i, j) for _, i, j in s.faces()})}
++    start = state_of(s)
+     cool(s, spec)
+@@ -320,2 +349,3 @@ def one_run(spec):
+     out["checks"] = judge(out["evidence"])
++    out["states"] = keep_states(spec["seed"], start, s, reader.doors)
+     out["seconds"] = round(time.time() - t0, 2)
+@@ -369,2 +399,3 @@ def wall_scan(spec):
+     s = _load(make_hot((spec["hot"], None)), ArrivalSampler(pin_strip(BASE.copy()), 0.0, seed=spec["seed"]))
++    start = state_of(s)
+     if spec["wall_beta"]:
+@@ -381,3 +412,3 @@ def wall_scan(spec):
+     evidence = {"recount": [int(s.verify()), int(s.energy)]}
+-    return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out,
++    return {"seed": spec["seed"], "hot": spec["hot"], "energy": s.energy, "walls": out, "states": keep_states(spec["seed"], start, s),
+             "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
+@@ -390,3 +421,3 @@ def anneal(spec):
+     s, shape, names = layout(spec)
+-    reader = Reader(s, shape, names)
++    reader, start = Reader(s, shape, names), state_of(s)
+     steps = np.linspace(1.0, 5.0, 81)
+@@ -398,3 +429,3 @@ def anneal(spec):
+     evidence = reader.evidence(s)
+-    return {"seed": spec["seed"], "hot": spec["hot"], "settled": s.energy - reader.frozen_edges,
++    return {"seed": spec["seed"], "hot": spec["hot"], "states": keep_states(spec["seed"], start, s, reader.doors), "settled": s.energy - reader.frozen_edges,
+             "classes": reader.classes(s)[0], "evidence": evidence, "checks": judge(evidence), "seconds": round(time.time() - t0, 2)}
+
+== 54c2970 2026-12-25T19:17:22+00:00 M9: tests of how the layouts are built and of the walk model of a run
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index d020363..ef5ea5a 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -63,2 +63,5 @@ Changed after the protocol was first committed (40c802a), before any production
+   thread had passed all tests.
++* The layouts (`test_layouts.py`): which tiles are pinned, removed or left, the place, the drawing of another place, the hot starts, the store and the production script, worked out from the geometry. Reason: of the 15
++  faults of the gate runner's group y three had passed all tests, two of them here (half of the strip pinned; no strip beside a ghost). The third (the walk model of a run holding only its last piece) is answered in `test_by_hand.py`, where
++  the place, the number of doors, the stored positions and the walk model of a run are now compared too.
+ * The analysis (`test_exit.py`): errors, shares and half times on cases solved by hand; every verdict against a second table of the rules of Section 2, on 400 sets of values near the limits. Reason: no test had read this script; of 29 planted
+@@ -72,2 +75,3 @@ All values and errors with all digits, the verdicts and the first forms are in `
+ The tiling at the start and at the end of every run and the book of its doors are kept in `data/m9/states`, with their SHA-256 in the run, so that another program can count everything again (gate G64, line H).
++The stored `position` (place of the tiling relative to the wall, in the perpendicular plane; no line uses it) has its second component with the opposite sign to `E_PERP` of the core, which is mirrored.
+
+== 7953889 2026-12-25T22:01:14+00:00 M9: record of the exit test, summary, lesson, figures, and what was looked at afterwards
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index ef5ea5a..1338d7f 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -175 +175,154 @@ Most at risk:
+ * **1.1** has no tolerance: one failure in 1,440 runs fails it.
++
++## 3. Record (25 December 2026)
++
++Log `logs/exit_test.log`, all digits `logs/results.json`. **63 of 63 lines pass; all 20 lines whose first form was different hold in that form too.** One of them, 2.3, passes narrowly (Section 3.3).
++Errors in brackets are one standard error over the hot starts. What was looked at after the exit test had been read is marked *afterwards*; it is in `scripts/m9/after_the_fact.py`, log `logs/after_the_fact.log`, and decides nothing.
++Figures: `figures/`, numbers `logs/figures.log`.
++
++### 3.1 How the runs were made
++
++* 1,440 runs in 27 conditions on commit 54c2970, released by the gates thread (`gates/protocols/m9.md`, 25 December, 19:55 UTC). No pass line, tolerance or analysis changed afterwards.
++* Two machines: parts a, b and d on the first, part c on the second. A manifest of each before and after the runs names commit, empty git status, processor, compiler and the SHA-256 of every file
++  (`logs/manifest-*.json`). Outputs: `logs/production_a_b_d.log`, `logs/production_c.log`.
++* May the two stores be used as one? `scripts/m9/two_machines.py`, log `logs/two_machines.log`: all 855 files of the second machine carry the
++  checksum of its manifest, all 120 hot starts of part c, made on both machines, are equal byte for byte, and 30 runs of part c (two of each condition, drawn by a number computed from the files after they had arrived) were made
++  again on the first machine: every stored field but the seconds, and both stored tilings, are equal. 34 of 34 lines.
++
++**Which runs share their hot starts.** The 40 hot starts of the cell with its strip serve all of part a and b, all of part c with a cut wall, and (0 to 19) part d. The fitting pore and the fitting pin have 40 each of their own.
++Run k takes start k mod 40 and place k. So the 40 hot starts are the independent units; 80 or 160 runs are not 80 or 160 independent samples. For most lines the jackknife pairs what shares a start. Two do not fit exactly: 2.5 pairs the
++fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner takes both errors the other way too (gate G64).
++
++**Limits that hold for every number below.**
++
++* This cell only: 9,349 tiles, 55.2 by 137.5 edge lengths. M8 found 6 to 16% higher densities in a taller cell at the same ratios; so ratios may be carried to other cells, densities not.
++* Longer hot starts (gate G53) do not exclude differences of 20 to 40% in densities at slow speeds. Statements between pore, pin and ghost rest on the same starts and are the safer ones.
++* The arrival table rounds the kink on the meeting line by up to 0.06 edge lengths (gate G62, failed as first written in three lines, class S3). All conditions share the table.
++* The lemma's check on full listings (gate G61) covers walls of one to three tiles; larger walls are covered by the ten checks of the runs themselves.
++* 2.3, 3.1 and 6.1 were set with pilot numbers in view. If they hold, that is no prediction that came true.
++
++### 3.2 The machine (part 1)
++
++Each of the ten checks held in every run it applies to: 1,440 for the recount, 1,280 for the nine that need a run with pieces (1.1). The numbers behind them, summed over the runs: 318,627 mismatches counted afresh and 318,627 kept by the sampler; 21,890 doors
++used, none of them outside the 24,597 that the wall angles allow; 4,963,177 mismatches in and 4,972,986 out through doors, the same by door and by energy; none of 123,668 pieces moved beyond its doors, largest move of a net side 2.
++All ten tile orientations are present in 1,200 of 1,200 layouts (1.2).
++
++So the exact half of the door prediction held without exception: no mismatch ever left alone from a ribbon that misses the pore or ends at a shut wall.
++
++### 3.3 The scar (part 2, prediction P1)
++
++Forced mismatches per edge length of wall, (floor - 4) / perimeter, 40 walls each:
++
++| wall made at beta | 0 | 1 | 2 | 3 |
++|---|---|---|---|---|
++| disc, radius 2 | 0.63(0.06) | 0.30(0.03) | 0.07(0.02) | 0.05(0.02) |
++| disc, 3 | 0.73(0.06) | 0.33(0.04) | 0.14(0.02) | 0.07(0.02) |
++| disc, 6 | 0.74(0.05) | 0.31(0.02) | 0.13(0.02) | 0.08(0.02) |
++| disc, 10 | 0.69(0.04) | 0.30(0.02) | 0.12(0.01) | 0.07(0.01) |
++| disc, 14 | 0.71(0.03) | 0.31(0.02) | 0.11(0.01) | 0.08(0.01) |
++| ellipse 12 by 4, long side along the front | 0.76(0.04) | 0.32(0.02) | 0.15(0.01) | 0.09(0.01) |
++| ellipse, long side across | 0.67(0.04) | 0.29(0.02) | 0.11(0.01) | 0.07(0.01) |
++
++* **2.1, 2.2 pass.** The number follows the length of the wall. The six larger forms lie between 0.93(0.03) and 1.06(0.03) of their mean.
++* **2.3 passes, narrowly.** The mean is 0.715(0.038). It is 0.115 above the 0.60 of the protocol, at a tolerance of 0.12, and three errors are 0.114, at the same tolerance. That is 3.0 errors off the value that had been set after the trial runs. **It holds only in the form set
++  after the pilot:** in the first form, 0.55 +- 0.11, it is 0.165 off, and three errors (0.114) exceed the band, so by the present rule, the one of the committed text, it fails. By the rule of its time, which added three errors to the band, it holds; that is what Section 8 of the log prints.
++  The law (proportional to the wall) is confirmed, the predicted number was about 20% too low. **To be quoted: 0.715(0.038), never 0.6.**
++* **2.4 passes.** A wall from a hot tiling forces 5.7(0.5) times as much as one made at beta 2.
++* **2.5 passes.** A pore whose wall fits the ideal tiling leaves 1.5(0.9) mismatches fewer than no obstacle, a pinned region that fits 1.8(0.9) fewer. With three errors the runs allow -4.2 to +1.3 and -4.5 to +0.9: the fitting obstacle leaves at most one more than none at all.
++* **2.6 passes.** A cut wall also keeps 16.5(1.9) more mismatches on ribbons that do not touch the pore.
++
++### 3.4 The front has no part in it (part 3, P2)
++
++Per cell at the end of the hold (30,000 sweeps at the cold side), settled; the variants stand at the first 40 of the 80 places:
++
++| | all mismatches | unpaired | floor |
++|---|---|---|---|
++| pore, radius 6, v = 0.3 (80 runs) | 55.0(3.9) | 31.5(1.6) | 29.8 |
++| same region pinned | 67.5(4.3) | 36.8(1.5) | 40.8 |
++| no obstacle, same front | 7.3(0.8) | 4.0 | 4.0 |
++| pore that fits | 5.8 | 3.8 | 3.3 |
++| pin that fits | 5.5 | 4.0 | 4.0 |
++
++(The log's table has errors over single runs; those of the first three rows are over the hot starts, `figures.log`.)
++
++* **3.1 passes.** The unpaired mismatches end 5(1) to 6(1)% above the floor at every speed and history.
++* **3.2 passes.** Over the normal case at the same places: 0.998(0.004) at v = 0.03, 1.000(0.004) at v = 1, 1.002(0.004) for a straight front, 0.996(0.003) for uniform cooling. A dependence of more than about 1.5% would have been seen. *Afterwards:* in
++  26 to 28 of the 40 layouts the number is exactly the same, and it differs by at most 3.
++* **3.3 passes.** Long anneals of the same layouts without any front reach the same number: ratio 1.01(0.01).
++* **The floor is not reached, and the "excess" is only an upper limit of what could heal.** No long anneal of the 20 layouts came down to the floor. *Afterwards:* the fewest mismatches found for a layout in any reading of any of its runs are 17.6(2.9) above the floor, and the
++  normal run ends 4.6(1.5) above that fewest. So most of what is left after the hold either cannot go or goes by moves that none of these runs found. The runs cannot tell which. The unpaired part is explained by the wall; the pairs beside it are not explained.
++
++### 3.5 By which door (part 4, P3)
++
++Class F, zero temperature behind the front, both radii together:
++
++| | quench | v = 0.3 | v = 0.03 |
++|---|---|---|---|
++| share of the losses that went alone through a door | 0.036(0.001) | 0.172(0.012) | 0.338(0.016) |
++| limit of 4.1 | 0.10 | 0.25 | 0.50 |
++| walk model at the same loss, minus tiling | +0.009(0.001) | +0.047(0.008) | +0.048(0.014) |
++
++* **4.1, 4.2 pass.** Alone through a door goes a minority, and a larger one the slower the front.
++* **4.3 passes in all nine lines.** The model without a fitted number gives the share to within 0.05. It lies above the tiling every time, as predicted; for radius 6 at v = 0.03 by less than two errors.
++* *Afterwards:* of all mismatches that the cell loses at zero temperature 0.3 to 0.7% go alone through a door after a quench, 1.6 to 2.8% at v = 0.3, 4.5 to 6.8% at v = 0.03.
++
++### 3.6 How fast (part 5, P4)
++
++* **5.1 and 5.3 pass.** On the same pieces the fraction of the excess left behind an open door over that behind a shut one is 0.91(0.04), 0.97(0.06), 0.94(0.08) after 1,000, 3,000, 10,000 sweeps. None differs from 1 by three errors. With three errors
++  the runs allow 0.78 to 1.05, 0.78 to 1.16 and 0.70 to 1.19; an effect inside these limits would not have been seen.
++* **5.3 at 3,000 sweeps was announced as an expected failure and passes.** The trial value 2.20(0.20) came from eight runs on four hot starts; its error was far too small. The research note had asked whether open doors slow the repair. Beyond 16% at that time they do not.
++* **5.2 passes.** Half of the excess has gone after 2,400 sweeps at beta 3, 3,200 at beta 4, 12,600 at beta 5. The first step is small, 10^0.13(0.04), and only 3.4 errors away from none.
++
++### 3.7 Where (part 6, P5)
++
++* **6.1 passes.** 64(4), 64(2), 64(2)% of the excess over the ghost lies within 8 edge lengths of the wall for radius 3, 6, 10. Both readings side by side, since the line was changed before production:
++
++| share within 8 of the wall | radius 3 | radius 6 | radius 10 | limit |
++|---|---|---|---|---|
++| of the excess in the whole cell (decides) | 0.64(0.04) | 0.64(0.02) | 0.64(0.02) | above 0.50 with three errors off: holds |
++| the same, less three errors | 0.52 | 0.57 | 0.58 | would not reach 0.60 |
++| of the excess within 45 of the centre (first form) | 0.72(0.04) | 0.71(0.02) | 0.72(0.02) | 0.60 without an error: holds |
++| the same, less three errors | 0.61 | 0.65 | 0.66 | reaches 0.60 as well |
++
++* **6.2 passes.** Where the two arms meet there is no seam: 0.93(0.06) of the mismatches beside it at once and 1.00(0.06) after 1,000 sweeps. With three errors a seam of more than 10% at first, and of more than 17% later, is excluded.
++* **Is there a wake?** *Afterwards.* The plan asks for the wake of a pore against the same front without a pore, same place, same time. In a box as wide as the pore, 8 to 24 edge lengths behind its wall (radius 6, mismatches per run, settled):
++
++| sweeps after the front | pore | no obstacle | difference | three errors |
++|---|---|---|---|---|
++| 0 | 3.17 | 2.71 | +0.46(0.28) | 0.84 |
++| 1,000 | 1.65 | 1.71 | -0.06(0.22) | 0.67 |
++| 3,000 | 1.18 | 0.94 | +0.24(0.16) | 0.48 |
++| 10,000 | 0.84 | 0.40 | +0.44(0.14) | 0.41 |
++| 30,000 | 0.71 | 0.14 | +0.57(0.10) | 0.29 |
++
++  Up to 3,000 sweeps none is found; the smallest that would have been seen is 0.8 to 0.9 mismatches at first, a third of what is there without a pore, and half of it at 3,000. With three errors the runs exclude an addition above 1.3 at first, half of what is there, and above 0.6 after 1,000 sweeps, a third. Late, when the cell without a pore is nearly clean, a small surplus stands out. It is there on the side of the seed too
++  (+0.86(0.19) at the end, 8 to 16 before the wall), so it is the outer part of the scar and not a wake. The same holds for the pinned region and for radius 10; for radius 3 the surplus behind is not seen.
++
++### 3.8 Controls (part 7)
++
++* **7.1 passes.** Mismatches at the end over the normal case: straight front 1.02(0.01), uniform cooling 1.01(0.02), heat bath 1.09(0.02).
++* **Heat bath was announced as an expected failure and passes.** The trial value 1.26(0.06) came from four runs. It does leave more at equal time, 9(2)%.
++* **7.2 passes.** Unpaired: 1.005(0.003).
++
++### 3.9 The predictions
++
++| | |
++|---|---|
++| P1, the scar follows the wall | holds; the number per edge length was predicted 20% too low, from trial numbers |
++| P2, the front has no part in it | holds within 1.5% |
++| P3, doors serve a minority | holds, with a model that has no fitted number |
++| P4, doors neither speed up nor slow down | holds within the limits of Section 3.6 |
++| P5, at the wall and not on the seam | holds; no wake found, limit about a third |
++
++2.3, 3.1 and 6.1 had their limits set with trial numbers in view. P2, P3 (4.2, 4.3), P4 and 6.2 are predictions that could have failed.
++
++### 3.10 Open points
++
++1. The pairs that stay: 18 to 22 above the floor even in the best state found. Is there a sharper bound that counts them, as ribbon by ribbon counting cannot? (Lead: 2.6, the ribbons that miss the pore.)
++2. One cell, one distance from the seed, one wall made at one moment. A pore in a real melt has a wall that forms while the front passes; by the lemma, what it then forces is what the tiling was like at that moment. That was not simulated.
++3. Gates G64 to G67 on this record.
++
++## 4. Amendments after a production result was seen
++
++None. `git diff 54c2970 -- src scripts/m9/common.py scripts/m9/parts.py scripts/m9/production.py scripts/m9/exit_test.py scripts/m9/walk_model.c scripts/m9/walk_model.py` is empty. Added since: `two_machines.py` and `figures.py` (committed before part c was complete), `after_the_fact.py`
++(written afterwards, decides nothing).
+
+== 901c626 2026-12-25T22:03:26+00:00 M9 record: both ways of taking the errors of 2.5 and 4.2, from gate G64
+diff --git a/docs/m9/exit-test.md b/docs/m9/exit-test.md
+index 1338d7f..1006f18 100644
+--- a/docs/m9/exit-test.md
++++ b/docs/m9/exit-test.md
+@@ -193,3 +193,4 @@ Figures: `figures/`, numbers `logs/figures.log`.
+ Run k takes start k mod 40 and place k. So the 40 hot starts are the independent units; 80 or 160 runs are not 80 or 160 independent samples. For most lines the jackknife pairs what shares a start. Two do not fit exactly: 2.5 pairs the
+-fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner takes both errors the other way too (gate G64).
++fitting obstacles with the ghost by number although they have starts of their own, and 4.2 adds the errors of two speeds in squares although both use the same starts. The gate runner took both errors the other way too, with a program of its own (gate G64, `G64_own.log`):
++the pore that fits -1.45, error 0.920 against 0.919 here; the pin that fits -1.80, 0.856 against 0.905; the steps of 4.2 0.136, 0.012 both ways, and 0.165, 0.019 against 0.020. No verdict depends on the choice.
+
+7 commits. Lines changed in all: 3 files changed, 229 insertions(+), 13 deletions(-)
+
+2. TESTS
+
+== 4bca8c0 2026-12-25T10:51:17+00:00 M8: research note on moving cold fronts; sampler with a temperature that depends on place and time, checked against an exact small-cell calculation
+ A tests/m8/exact_profile.py
+  new Listing
+  new beta_formula
+  new (rest of the file)
+  new hexagon_centre
+
+ A tests/m8/test_front.py
+  new listing
+  new test_snapshot_and_restore_go_on_in_the_same_way
+  new test_flat_profile_repeats_run_general_move_for_move
+  new (rest of the file)   (holds: skip)
+  new test_flip_temperature_is_the_formula_at_the_hexagon_centre
+  new test_a_run_cut_in_pieces_is_the_same_run
+  new test_mismatch_places_agree_with_the_energy_of_m3
+  new small
+  new test_long_cells_are_tilings_at_their_ribbon_bound
+  new test_equal_pairs_give_the_cell_of_m1
+  new cell199
+  new test_front_far_away_or_long_past_is_a_flat_temperature
+  new test_runs_have_the_exact_distribution_of_a_small_cell
+  new test_pinned_strip_stays_and_ribbons_keep_their_net_side
+  new test_wrong_calls_are_refused
+  new same_state
+  new test_a_flip_and_its_reverse_read_the_same_temperature
+
+== 16e3e22 2026-12-25T11:42:02+00:00 M8: runs, analysis, figures and exit-test protocol (draft before the second dry run is read)
+ M tests/m8/test_front.py
+  CHANGED (rest of the file)
+    @@ -26 +26,2 @@
+     # ---------------------------------------------------------------- refusals
+    +# ---------------------------------------------------------------- the reading of a run
+  new test_charges_count_every_mismatch_of_the_region_once
+  new test_density_of_the_exit_test_on_made_up_runs
+  new test_an_endlessly_wide_front_is_its_matched_uniform_cooling
+
+== 0d48b04 2026-12-25T11:42:02+00:00 Merge remote-tracking branch 'origin/main' into claude/project-thread-h4vmuz
+ M tests/m1/test_lattice_core.py
+  CHANGED test_projection_conventions   values that differ: 2, 5
+    @@ -6,3 +6,3 @@
+         assert np.allclose(par.T @ par, 2.5 * np.eye(2)) and np.allclose(perp.T @ perp, 2.5 * np.eye(2))
+    -    from src.tilings.penrose_lift import PENROSE_PROJECTION
+    -    assert np.allclose(PENROSE_PROJECTION.T, par)
+    +    angles = 2 * np.pi * np.arange(5) / 5                        # the convention of the stored tilings
+    +    assert np.allclose(par, np.column_stack([np.cos(angles), -np.sin(angles)]))
+
+ M tests/m3/test_matching_energy.py
+  REMOVED test_legacy_energy_through_the_adapter
+    def test_legacy_energy_through_the_adapter(reference):
+        from src.energy.legacy_adapter import LegacyEnergy
+        assert LegacyEnergy().total(reference) == pytest.approx(705.18727857, abs=1e-6)
+  CHANGED (rest of the file)
+    @@ -31,2 +31 @@
+     # ------------------------------------------------------------------ pores
+    -# ------------------------------------------------------------------ the retired energy
+
+== db804d6 2026-12-25T12:06:04+00:00 M8: exit-test protocol fixed before the first production run; exact statement on ribbon pieces with its test; log of the second dry run
+ M tests/m8/test_front.py
+  CHANGED test_charges_count_every_mismatch_of_the_region_once   values that differ: "forced", "n", "net2", "net_x", "pieces", "unpaired", "worst", 0, 0.5, 1, 1e-9, 2, 5, 50, <, <=, >
+    @@ -9 +9,6 @@
+         assert all(0 <= u <= n and (n - u) % 2 == 0 for u, n in zip(got["unpaired"], got["count"]))
+    +    # each cut piece: its net side is its drift along its own edges, times -2 / sqrt 5, within 1
+    +    p = got["pieces"]
+    +    assert 0.5 < p["worst"] <= 1 + 1e-9
+    +    assert p["n"] > 50 and p["net2"] > 0 and p["net_x"] < 0
+    +    assert p["forced"] <= sum(got["unpaired"])
+
+ A tests/m8/test_ribbon_pieces.py
+  new test_net_side_of_every_piece_follows_from_its_ends
+  new (rest of the file)   (holds: skip)
+  new steps_of
+
+== 3e19ad6 2026-12-25T12:13:34+00:00 M8: the front sampler refuses text and booleans given as numbers (found by G47 line B)
+ M tests/m8/test_front.py
+  new test_text_and_booleans_are_not_numbers
+
+== 769cff5 2026-12-25T12:31:10+00:00 M8 note: the ribbon statement in the phason field and its consequence for the stiffness; side check per ribbon family
+ M tests/m8/test_ribbon_pieces.py
+  CHANGED test_net_side_of_every_piece_follows_from_its_ends   values that differ: 1, 1e-9, 2, 5, <=
+    @@ -27,2 +27,3 @@
+                 assert abs(net + 2 / math.sqrt(5) * (d @ STAR) @ STAR[a]) <= 1 + 1e-9
+    +            assert abs(net - 2 / math.sqrt(5) * (d @ CONJUGATE) @ CONJUGATE[a]) <= 1 + 1e-9
+                 checked += 1
+
+== 9df7ac1 2026-12-25T12:59:06+00:00 M8: test of the reading times of fronts and controls (planted fault A1 of G49), note carries its own two lemmas, G47 line G text and code agree
+ M tests/m8/test_front.py
+  new test_a_run_is_read_at_the_right_times
+
+== 7a6f681 2026-12-25T13:08:08+00:00 M9: sampler for a front that meets a pore or a pin, arrival map round an obstacle, mismatches a wall forces; tests
+ M tests/m8/exact_profile.py
+  CHANGED Listing
+    @@ -9,3 +9,3 @@
+             states, self.energies = [start], [energy.total(start)]
+    -        moves = []
+    +        moves, places = [], []
+             k = 0
+    @@ -28,2 +28,3 @@
+                     moves.append((k, names[name], self.energies[names[name]] - self.energies[k], y))
+    +                places.append(centre)
+                 states[k] = None                     # free the memory, the name is enough
+    @@ -33,2 +34,3 @@
+             a = np.array(moves)
+    +        self.centres = np.array(places)
+             self.src, self.dst = a[:, 0].astype(int), a[:, 1].astype(int)
+
+ A tests/m9/test_arrival.py
+  new test_bent_map_of_a_disc_is_the_way_round_it
+  new test_a_flip_and_its_reverse_read_the_same_place
+  new test_forced_mismatches_against_every_state_of_a_small_cell
+  new between_pins
+  new (rest of the file)   (holds: skip)
+  new test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way
+  new test_flips_stop_behind_the_front_when_asked
+  new cut_from_hot
+  new long_layout
+  new test_a_front_past_an_obstacle_follows_the_exact_probabilities   (holds: skip)
+  new test_without_a_pore_it_repeats_the_front_sampler_move_for_move
+  new test_forced_mismatches_of_m7
+  new interpolate
+  new with_strip
+  new test_at_one_temperature_it_repeats_the_open_sampler
+  new place
+  new test_pieces_keep_what_flips_cannot_change
+  new disc_formula
+
+== 44e8617 2026-12-25T13:11:49+00:00 M9: every flip at a wall is booked to its door; doors are turnstiles (tested); row of sides of a ribbon piece
+ M tests/m9/test_arrival.py
+  CHANGED (rest of the file)
+    @@ -33 +33,2 @@
+     # ---------------------------------------------------------------- forced mismatches
+    +# ---------------------------------------------------------------- doors
+  CHANGED test_pieces_keep_what_flips_cannot_change   values that differ: "wall", 0, 2, ==
+    @@ -10,2 +10,4 @@
+         first, bound, _ = reading()
+    +    inside = s.energy - sum(abs(q) for p in s.pieces() for q in p.sides)      # between two pinned tiles
+    +    assert inside == 0
+         assert {p.start for p in s.pieces()} >= {"pin"} | ({"wall"} if kind == "pore" else set())
+    @@ -17 +19,4 @@
+             assert unpaired >= bound and s.energy >= unpaired
+    +        assert all(2 * p.net + p.exit - p.entry == p.lean_sum for p in s.pieces() if p.start == p.end == "wall")
+    +        # every mismatch that a flip can change stands once in the rows of sides
+    +        assert sum(abs(q) for p in s.pieces() for q in p.sides) + inside == s.energy
+  new test_a_door_is_a_turnstile
+  new test_doors_book_every_single_passage_and_no_other
+
+== e3f3d49 2026-12-25T13:29:05+00:00 M9: a free angle is necessary for a door, not sufficient (random ragged walls); tests of the walk model
+ M tests/m9/test_arrival.py
+  new test_doors_on_walls_cut_from_a_hot_tiling
+
+ A tests/m9/test_walk_model.py
+  new test_clock
+  new end_of
+  new test_what_leaves_and_how
+  new exact
+  new (rest of the file)
+  new test_signs_of_the_doors_agree_with_the_balance_law
+
+== fb09a80 2026-12-25T13:53:06+00:00 M9: necks have no doors (Independent review); bad arguments refused (gate runner); tests of the run script, snapshots and walk model; pass lines need strength
+ M tests/m9/test_arrival.py
+  CHANGED (rest of the file)   values that differ: "nan"
+    @@ -34 +34,3 @@
+     # ---------------------------------------------------------------- doors
+    +# ---------------------------------------------------------------- bad arguments
+    +NAN = float("nan")
+  CHANGED test_doors_on_walls_cut_from_a_hot_tiling   values that differ: "ragged/{seed}", 0.0, 300, 40, 41, <
+    @@ -5,17 +5,3 @@
+         The converse is not a law: the wall angle can allow both signs where the rest of the tiling never does."""
+    -    rng = np.random.default_rng(500 + seed)
+    -    hot = OpenSampler(make_approximant(5, 3), 0.0, seed=f"ragged/{seed}")
+    -    hot.run(300)
+    -    while True:
+    -        state = hot.to_state()
+    -        chosen, size = {int(rng.integers(state.n_tiles))}, int(rng.integers(3, 41))
+    -        while len(chosen) < size:
+    -            chosen.add(int(rng.choice(state.neighbours(int(rng.choice(sorted(chosen)))))))
+    -        for t in O.tidy_tiles(state, chosen):
+    -            state.remove_tile(t)
+    -        try:
+    -            O.check_layout(state)
+    -            break
+    -        except ValueError:
+    -            continue
+    +    state = ragged_hole(make_approximant(5, 3), 500 + seed, 3, 40)
+         s = ArrivalSampler(state, 0.0, seed=f"ragged/{seed}")
+  new test_flip_reads_refuses
+  new test_a_bad_obstacle_is_refused
+  new test_a_snapshot_brings_back_the_whole_run
+  new test_a_bad_table_is_refused
+  new test_arrival_of_refuses
+  new test_a_neck_of_two_tiles_has_no_doors
+  new ragged_hole
+
+ A tests/m9/test_runs.py
+  new test_perimeter
+  new spec
+  new test_conditions
+  new test_pore_pin_and_ghost_of_one_start_stand_at_one_place
+  new test_a_reading_does_not_touch_the_run
+  new (rest of the file)
+  new test_classes
+  new test_what_came_in_is_taken_off
+  new test_a_front_goes_on_until_it_has_passed_every_place
+  new short
+  new test_door_count_after_a_hot_history_starts_at_zero
+  new test_losses_are_booked_with_what_came_in_taken_off
+
+== db9bd1a 2026-12-25T14:26:38+00:00 M9: no line of the exit test weaker than its first form (dropped lines decide again, equalities stricter); every run stores the numbers behind its checks; every changed line and test disclosed; both dry-run logs
+ M tests/m9/test_runs.py
+  new test_every_check_can_fail
+
+== 29fd8c4 2026-12-25T15:27:47+00:00 M9 tests: skip marks on the 14 tests that need a C compiler (gate G58); no assertion changed
+ M tests/m9/test_runs.py
+  CHANGED (rest of the file)   NEW SKIP OR XFAIL   values that differ: "needs a C compiler"
+    @@ -8,2 +8,4 @@
+     from scripts.m9 import parts as P
+    +from src.sampler import fast
+    +needs_compiler = pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
+     Ends = namedtuple("Ends", "free start end")
+  CHANGED test_a_front_goes_on_until_it_has_passed_every_place
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_a_front_goes_on_until_it_has_passed_every_place():
+  CHANGED test_a_reading_does_not_touch_the_run
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_a_reading_does_not_touch_the_run():
+  CHANGED test_door_count_after_a_hot_history_starts_at_zero
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_door_count_after_a_hot_history_starts_at_zero():
+  CHANGED test_every_check_can_fail
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_every_check_can_fail():
+  CHANGED test_losses_are_booked_with_what_came_in_taken_off
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_losses_are_booked_with_what_came_in_taken_off():
+  CHANGED test_pore_pin_and_ghost_of_one_start_stand_at_one_place
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_pore_pin_and_ghost_of_one_start_stand_at_one_place():
+
+ M tests/m9/test_walk_model.py
+  CHANGED (rest of the file)   NEW SKIP OR XFAIL   values that differ: "needs a C compiler"
+    @@ -5,2 +5,4 @@
+     from scripts.m9 import walk_model as W
+    +from src.sampler import fast
+    +needs_compiler = pytest.mark.skipif(not fast.available(), reason="needs a C compiler")
+     Piece = namedtuple("Piece", "sides free entry exit")
+  CHANGED test_clock
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     def test_clock():
+  CHANGED test_what_leaves_and_how
+    @@ -1 +1,2 @@
+    +@needs_compiler
+     @pytest.mark.parametrize("sides, free, entry, exit_", [
+
+== 804c395 2026-12-25T15:39:27+00:00 M9 tests: every violation behind the nine checks is caused once and counted; test changes since the protocol listed
+ M tests/m9/test_runs.py
+  new test_every_violation_is_counted
+
+== e333931 2026-12-25T17:20:01+00:00 M9 tests: both sides of every check are changed alone (gate runner's planted faults, group v)
+ M tests/m9/test_runs.py
+  new test_both_sides_of_every_check_are_read_for_themselves
+
+== 20214ce 2026-12-25T17:40:57+00:00 M9: a piece that is gone is a failed check, closed ribbons are followed one by one (tenth check); dry runs repeated, unchanged
+ M tests/m9/test_runs.py
+  CHANGED test_both_sides_of_every_check_are_read_for_themselves   values that differ: "closed"
+    @@ -40,3 +40,3 @@
+         clean = reader.evidence(s)
+    -    for name in ("still", "doors_free", "pieces", "turnstile", "floor"):          # -1: could not be compared
+    +    for name in ("still", "doors_free", "pieces", "closed", "turnstile", "floor"):          # -1: could not be compared
+             assert not C.judge({name: [-1, *clean[name][1:]]})[name]
+  CHANGED test_every_check_can_fail   values that differ: "closed"
+    @@ -6,3 +6,3 @@
+         assert got["checks"] == C.judge(got["evidence"]) and all(got["checks"].values())
+    -    assert set(got["evidence"]) == {"recount", "tiles", "still", "doors_free", "doors_sum", "count", "pieces", "turnstile", "floor"}
+    +    assert set(got["evidence"]) == {"recount", "tiles", "still", "doors_free", "doors_sum", "count", "pieces", "closed", "turnstile", "floor"}
+         assert got["evidence"]["pieces"][1] == got["evidence"]["pieces"][2] > 50 and got["evidence"]["still"][1] > 50
+  new test_a_piece_that_is_gone_is_missed
+
+== 76d3c58 2026-12-25T18:31:22+00:00 M9: every run keeps its tilings and door book; every kind of run rebuilt by hand, the analysis tested against a second table of rules, stored verdicts tested on harmed runs
+ A tests/m9/test_by_hand.py
+  new test_a_run_at_zero_temperature
+  new test_the_place_of_the_tiling_relative_to_the_wall
+  new test_the_times_and_lengths_are_those_of_the_protocol
+  new points
+  new test_the_store
+  new axes
+  new (rest of the file)   (holds: skip)
+  new test_the_states_that_are_kept
+  new neighbours_from
+  new test_the_conditions_are_those_of_the_table
+  new nearest
+  new images
+  new spec
+  new test_a_long_anneal
+  new start
+  new classes
+  new test_a_wall_that_fits
+  new test_a_held_run
+  new short
+  new close
+  new test_a_wall_scan
+
+ A tests/m9/test_exit.py
+  new test_losses
+  new held
+  new (rest of the file)
+  new test_a_stored_verdict_that_its_numbers_do_not_bear_out_stops_the_analysis
+  new test_error_of_a_mean_is_the_textbook_one
+  new test_strips_behind_the_obstacle
+  new test_the_scar_per_length_of_wall
+  new test_every_verdict_follows_the_rule_of_the_protocol
+  new test_one_layout_without_all_ten_orientations_or_one_failed_check_fails_its_line
+  new test_where_counts_the_whole_cell_at_the_same_places
+  new fresh
+  new test_an_equality
+  new cold_run
+  new test_the_whole_analysis_on_a_store_that_is_known
+  new test_unpaired_numbers_are_compared_at_the_same_places
+  new made
+  new test_shares
+  new near
+  new test_runs_of_one_hot_start_are_left_out_together
+  new test_half_time
+  new analysis
+
+ M tests/m9/test_runs.py
+  CHANGED short   values that differ: "states"
+    @@ -3,3 +3,4 @@
+         """Hot starts of 60 sweeps in a folder of their own, short holds."""
+    -    old = C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES
+    +    old, states = (C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES), C.STATES
+    +    C.STATES = tmp_path_factory.mktemp("states")
+         C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = 60, tmp_path_factory.mktemp("hot"), (0, 20, 60), (0, 1, 10, 100)
+    @@ -7 +8,2 @@
+         C.HOT, C.STARTS, C.HOLD, C.COLD_TIMES = old
+    +    C.STATES = states
+  new test_every_property_of_a_piece_and_every_kind_of_vertex_is_watched
+  new test_harm_done_during_a_run_is_in_its_stored_verdict
+  new test_a_wrong_energy_in_a_wall_scan_is_in_its_stored_verdict
+
+== 54c2970 2026-12-25T19:17:22+00:00 M9: tests of how the layouts are built and of the walk model of a run
+ M tests/m9/test_by_hand.py
+  CHANGED (rest of the file)   values that differ: 9
+    @@ -9,2 +9,3 @@
+     from scripts.m9 import parts as P
+    +from scripts.m9 import walk_model
+     from src.lattice import arrival as A
+  CHANGED test_a_held_run   values that differ: "centre", "disc", "doors", "form", "hot", "m9/test/hand", "place", "position", "position_hot", "seed", "test", 1
+    @@ -9,2 +9,7 @@
+         assert got["hot_energy"] == s.energy and got["tiles"] == len(s.tiles()) and got["orientations"] == 10
+    +    assert (got["seed"], got["hot"], got["place"]) == ("m9/test/hand", "test", "test")
+    +    assert np.allclose(np.array(got["centre"]) @ np.array(C.BASE.periods, float) @ C.O._E, centre)
+    +    assert got["doors"] == sum(sum(p.free) for p in s.pieces() if p.ends)
+    +    shape = ("disc", *got["centre"], do["form"][1])
+    +    assert got["position_hot"] == C.Reader(s, shape).position(s)
+         v, cold, last = do["v"], do["cold"], s.arrival.table.max()
+    @@ -21,3 +26,3 @@
+             now, snap = t, s.snapshot()
+    -        assert (h["t"], h["E"]) == (t, s.energy)
+    +        assert (h["t"], h["E"], h["position"]) == (t, s.energy, C.Reader(s, shape).position(s))
+             s.set_beta(math.inf)
+  CHANGED test_a_run_at_zero_temperature   values that differ: "m9/test/hand/walk/{i}", "walk", 0.3, 1, 10, 100, 1000, 10000, 2, 3, 30, 300, 3000, 5, 50, ==, >
+    @@ -8,2 +8,7 @@
+         assert got["cold"][0] == {"t": 0, "classes": classes(s, names), "door": 0}
+    +    model = np.zeros((10, 2))                          # the walk model from the same mismatches, 50 copies of every piece with a door
+    +    for i, p in enumerate(s.pieces()):
+    +        if True in p.free:
+    +            model += walk_model.walk(p, (0.3, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000), f"m9/test/hand/walk/{i}", copies=50)
+    +    assert got["walk"] == np.round(model, 3).tolist() and model[-1].sum() > 5
+         before = dict(s.moves_by_delta)
+
+ A tests/m9/test_layouts.py
+  new test_the_cell
+  new test_the_obstacle
+  new test_another_distance
+  new (rest of the file)   (holds: skip)
+  new centre
+  new test_runs_are_carried_out_once_and_stored
+  new test_the_strip
+  new middle_of
+  new test_nothing_pinned_moves_in_a_run
+  new test_perimeters_and_numbers
+  new test_a_hot_start_leaves_the_strip_alone_and_shakes_the_rest
+  new seen_from
+  new in_strip
+  new test_a_place_that_does_not_do_is_drawn_again
+  new test_which_hot_starts_are_made
+  new test_the_production_script
+  new short
+  new flags
+
+3. COUNT  new 142, removed 1, renamed 0, changed 26, changed values 14, new skip or xfail 2

@@ -1,0 +1,25 @@
+pore: 6,624 tilings, 28 vertices
+pin: 6,624 tilings, 29 vertices
+[pass] A pin, heat_bath, t = 15: chi2 1.4, dof 5, p 0.921; mean energy 3.4745, exact 3.4801
+[pass] A pin, heat_bath, t = 30: chi2 3.6, dof 3, p 0.307; mean energy 2.2347, exact 2.2279
+[pass] A pin, heat_bath, t = 60: chi2 0.9, dof 2, p 0.639; mean energy 2.1593, exact 2.1570
+[pass] A pin, metropolis, t = 15: chi2 5.3, dof 6, p 0.509; mean energy 3.4177, exact 3.4165
+[pass] A pin, metropolis, t = 30: chi2 3.6, dof 2, p 0.165; mean energy 2.2118, exact 2.2134
+[pass] A pin, metropolis, t = 60: chi2 1.8, dof 2, p 0.403; mean energy 2.1684, exact 2.1654
+[pass] A pore, heat_bath, t = 15: chi2 5.4, dof 10, p 0.862; mean energy 3.1346, exact 3.1442
+[pass] A pore, heat_bath, t = 30: chi2 5.7, dof 5, p 0.335; mean energy 2.0947, exact 2.0961
+[pass] A pore, heat_bath, t = 60: chi2 0.1, dof 3, p 0.995; mean energy 2.0638, exact 2.0642
+[pass] A pore, metropolis, t = 15: chi2 16.6, dof 10, p 0.0836; mean energy 3.0661, exact 3.0488
+[pass] A pore, metropolis, t = 30: chi2 1.7, dof 4, p 0.791; mean energy 2.0844, exact 2.0844
+[pass] A pore, metropolis, t = 60: chi2 4.8, dof 3, p 0.19; mean energy 2.0667, exact 2.0646
+[pass] B pin, t = 20: chi2 0.2, dof 2, p 0.893; mean energy 2.3342, exact 2.3327
+[pass] B pin, t = 5: chi2 1.7, dof 2, p 0.427; mean energy 2.3256, exact 2.3192
+[pass] B pin, t = 80: chi2 3.2, dof 3, p 0.367; mean energy 2.3384, exact 2.3395
+[pass] B pore, t = 20: chi2 4.8, dof 5, p 0.444; mean energy 2.3289, exact 2.3320
+[pass] B pore, t = 5: chi2 10.8, dof 5, p 0.0553; mean energy 2.3228, exact 2.3221
+[pass] B pore, t = 80: chi2 4.7, dof 5, p 0.453; mean energy 2.3241, exact 2.3276
+[pass] C pore, came in by 20 sweeps: 0.5231(0.0084), exact 0.5193, z +0.45, p 0.655
+[pass] C pore, came in by 80 sweeps: 5.9371(0.0375), exact 5.9491, z -0.32, p 0.749
+[pass] C pore, left by 20 sweeps: 0.4946(0.0081), exact 0.4916, z +0.37, p 0.711
+[pass] C pore, left by 80 sweeps: 5.8713(0.0373), exact 5.8848, z -0.36, p 0.718
+G60 PASSED: 22 of 22 lines, 0 findings, 522.8 s

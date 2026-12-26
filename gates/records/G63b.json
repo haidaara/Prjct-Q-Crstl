@@ -1,0 +1,28 @@
+{
+ "gate": "G63b",
+ "title": "The walk model against exact chains and another simulation, rare directions judged, fresh seeds",
+ "commit": "cf5c238b7a944eb23c37756e85f7b5116a249c53",
+ "passed": true,
+ "lines_passed": 3,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A exact, every small start",
+   "passed": true,
+   "detail": "2934 cases (exact numbers at T within 8e-06 of infinity), chi-square 888 on 890, p = 0.517; fewer than 5 events expected in 848 directions; wrong in those or without scatter 0"
+  },
+  {
+   "name": "B in time, longer rows",
+   "passed": true,
+   "detail": "20 starts, chi-square 89.0 on 85, p = 0.361; fewer than 5 events expected in 1 directions; wrong in those or without scatter 0"
+  },
+  {
+   "name": "C door_signs against the listings",
+   "passed": true,
+   "detail": "50 states of 10 layouts, 140 door ends of F pieces (69 let out +, 71 let out -), 125 leaving flips read, wrong 0; ends through which nothing ever leaves 15"
+  }
+ ],
+ "findings": [],
+ "seconds": 729.2
+}

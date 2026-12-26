@@ -1,0 +1,121 @@
+{
+ "gate": "G51",
+ "title": "The front built a second way, and other generators",
+ "commit": "67575528180a78c4bd7191e130ad1e06b3df30b5",
+ "passed": true,
+ "lines_passed": 10,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A v 0.03 near",
+   "passed": true,
+   "detail": "staircase 15.22, front 15.64 per 1,000 tiles, ratio 0.9737(0.0453); three errors 14%, not excluded by them: a difference of 16%"
+  },
+  {
+   "name": "A v 0.03 mid",
+   "passed": true,
+   "detail": "staircase 9.40, front 9.80 per 1,000 tiles, ratio 0.9600(0.0634); three errors 19%, not excluded by them: a difference of 23%"
+  },
+  {
+   "name": "A v 0.3 near",
+   "passed": true,
+   "detail": "staircase 51.41, front 49.79 per 1,000 tiles, ratio 1.0326(0.0202); three errors 6%, not excluded by them: a difference of 9%"
+  },
+  {
+   "name": "A v 0.3 mid",
+   "passed": true,
+   "detail": "staircase 31.94, front 31.29 per 1,000 tiles, ratio 1.0208(0.0243); three errors 7%, not excluded by them: a difference of 9%"
+  },
+  {
+   "name": "B pcgkernel: density near",
+   "passed": true,
+   "detail": "p 0.7422; 27.17(0.65) against 27.47(0.63) with the shipped generator; three errors 10%, not excluded by them: a difference of 11%"
+  },
+  {
+   "name": "B pcgkernel: density mid",
+   "passed": true,
+   "detail": "p 0.8649; 16.44(0.65) against 16.59(0.64) with the shipped generator; three errors 16%, not excluded by them: a difference of 17%"
+  },
+  {
+   "name": "B pcgkernel: energy after settling",
+   "passed": true,
+   "detail": "p 0.6348; 80.1(4.1) against 83.35(5.4) with the shipped generator; three errors 25%, not excluded by them: a difference of 28%"
+  },
+  {
+   "name": "B mt19937: density near",
+   "passed": true,
+   "detail": "p 0.5030; 26.87(0.63) against 27.47(0.63) with the shipped generator; three errors 10%, not excluded by them: a difference of 12%"
+  },
+  {
+   "name": "B mt19937: density mid",
+   "passed": true,
+   "detail": "p 0.7522; 16.31(0.62) against 16.59(0.64) with the shipped generator; three errors 16%, not excluded by them: a difference of 18%"
+  },
+  {
+   "name": "B mt19937: energy after settling",
+   "passed": true,
+   "detail": "p 0.7535; 81(5.1) against 83.35(5.4) with the shipped generator; three errors 27%, not excluded by them: a difference of 30%"
+  }
+ ],
+ "findings": [],
+ "seconds": 1.7,
+ "finer staircase, reported": {
+  "5 seeds, near": {
+   "stair over front": [
+    0.993684919587976,
+    0.007113049591223517
+   ],
+   "fine over front": [
+    0.9963138641743149,
+    0.009178984522981786
+   ],
+   "fine over stair": [
+    1.0026456520920424,
+    0.008054111265823812
+   ]
+  },
+  "5 seeds, mid": {
+   "stair over front": [
+    1.0046933349934932,
+    0.010162172181487667
+   ],
+   "fine over front": [
+    1.0001814525952124,
+    0.010134305557926463
+   ],
+   "fine over stair": [
+    0.9955091944565252,
+    0.00992213424738498
+   ]
+  },
+  "20 seeds, near": {
+   "stair over front": [
+    0.9983021999682189,
+    0.00423910130149529
+   ],
+   "fine over front": [
+    0.9974729873077494,
+    0.0035951579284778726
+   ],
+   "fine over stair": [
+    0.999169377107958,
+    0.0038771214224101328
+   ]
+  },
+  "20 seeds, mid": {
+   "stair over front": [
+    1.0054025211626916,
+    0.00573921093232572
+   ],
+   "fine over front": [
+    0.9990672037601315,
+    0.0043687082133679785
+   ],
+   "fine over stair": [
+    0.9936987253669965,
+    0.00448219650939704
+   ]
+  }
+ }
+}

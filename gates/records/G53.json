@@ -1,0 +1,129 @@
+{
+ "gate": "G53",
+ "title": "Hot starts four times as long",
+ "commit": "c645ef831fccafa79f0501c91b00cda022a733dd",
+ "passed": true,
+ "lines_passed": 21,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "hot starts: energy",
+   "passed": true,
+   "detail": "p 0.8791; long starts 3363(9.2), production 3365(7.3), difference -0.15 errors; three errors are 1% of production, not excluded by them: 1%"
+  },
+  {
+   "name": "hot starts: mean square drift, rows 34 to 49",
+   "passed": true,
+   "detail": "p 0.7498; long starts 1.1(0.1), production 1.051(0.11), difference +0.32 errors; three errors are 44% of production, not excluded by them: 49%"
+  },
+  {
+   "name": "hot starts: mean square drift, outermost three rows",
+   "passed": true,
+   "detail": "p 0.2026; long starts 1.474(0.2), production 1.158(0.14), difference +1.29 errors; three errors are 64% of production, not excluded by them: 91%"
+  },
+  {
+   "name": "front v 0.01: density 0 to 10",
+   "passed": true,
+   "detail": "p 0.2091; long starts 11.63(0.42), production 10.93(0.36), difference +1.27 errors; three errors are 15% of production, not excluded by them: 22%"
+  },
+  {
+   "name": "front v 0.01: density 30 to 55",
+   "passed": true,
+   "detail": "p 0.7737; long starts 8.731(0.67), production 8.454(0.69), difference +0.29 errors; three errors are 34% of production, not excluded by them: 37%"
+  },
+  {
+   "name": "front v 0.01: energy after settling",
+   "passed": true,
+   "detail": "p 0.6459; long starts 62.6(4.3), production 59.85(4.1), difference +0.46 errors; three errors are 30% of production, not excluded by them: 34%"
+  },
+  {
+   "name": "front v 0.01: mean square drift 34 to 49, when the fronts meet",
+   "passed": true,
+   "detail": "p 0.6821; long starts 0.3507(0.051), production 0.3227(0.045), difference +0.41 errors; three errors are 63% of production, not excluded by them: 72%"
+  },
+  {
+   "name": "uniform v 0.01: density at readings 0 to 9",
+   "passed": true,
+   "detail": "p 0.6428; long starts 8.172(0.51), production 7.852(0.46), difference +0.47 errors; three errors are 26% of production, not excluded by them: 30%"
+  },
+  {
+   "name": "uniform v 0.01: density at readings 30 to 54",
+   "passed": true,
+   "detail": "p 0.4490; long starts 7.102(0.53), production 6.569(0.46), difference +0.76 errors; three errors are 32% of production, not excluded by them: 40%"
+  },
+  {
+   "name": "uniform v 0.01: energy after settling",
+   "passed": true,
+   "detail": "p 0.4572; long starts 61.4(4.9), production 56.5(4.4), difference +0.75 errors; three errors are 35% of production, not excluded by them: 43%"
+  },
+  {
+   "name": "uniform v 0.01: mean square drift 34 to 49, after settling",
+   "passed": true,
+   "detail": "p 0.6676; long starts 0.494(0.074), production 0.4446(0.088), difference +0.43 errors; three errors are 77% of production, not excluded by them: 89%"
+  },
+  {
+   "name": "front v 1: density 0 to 10",
+   "passed": true,
+   "detail": "p 0.1955; long starts 99.79(0.72), production 98.23(0.94), difference +1.31 errors; three errors are 4% of production, not excluded by them: 5%"
+  },
+  {
+   "name": "front v 1: density 30 to 55",
+   "passed": true,
+   "detail": "p 0.4301; long starts 42.62(1.1), production 43.88(1.2), difference -0.79 errors; three errors are 11% of production, not excluded by them: 14%"
+  },
+  {
+   "name": "front v 1: energy after settling",
+   "passed": true,
+   "detail": "p 0.7838; long starts 90.7(5.8), production 88.55(5.2), difference +0.28 errors; three errors are 26% of production, not excluded by them: 29%"
+  },
+  {
+   "name": "front v 1: mean square drift 34 to 49, when the fronts meet",
+   "passed": true,
+   "detail": "p 0.8148; long starts 1.035(0.11), production 0.9985(0.11), difference +0.24 errors; three errors are 47% of production, not excluded by them: 51%"
+  },
+  {
+   "name": "uniform v 1: density at readings 0 to 9",
+   "passed": true,
+   "detail": "p 0.1578; long starts 95.14(0.65), production 96.41(0.62), difference -1.43 errors; three errors are 3% of production, not excluded by them: 4%"
+  },
+  {
+   "name": "uniform v 1: density at readings 30 to 54",
+   "passed": true,
+   "detail": "p 0.4851; long starts 43.75(0.63), production 43.11(0.66), difference +0.70 errors; three errors are 6% of production, not excluded by them: 8%"
+  },
+  {
+   "name": "uniform v 1: energy after settling",
+   "passed": true,
+   "detail": "p 0.1646; long starts 97.6(6.6), production 86(4.9), difference +1.40 errors; three errors are 29% of production, not excluded by them: 42%"
+  },
+  {
+   "name": "uniform v 1: mean square drift 34 to 49, after settling",
+   "passed": true,
+   "detail": "p 0.6375; long starts 0.6668(0.067), production 0.6144(0.088), difference +0.47 errors; three errors are 54% of production, not excluded by them: 63%"
+  },
+  {
+   "name": "quench v 0.01: density at readings 0 to 9",
+   "passed": true,
+   "detail": "p 0.2105; long starts 16.83(0.66), production 15.79(0.5), difference +1.26 errors; three errors are 16% of production, not excluded by them: 22%"
+  },
+  {
+   "name": "quench v 0.01: energy after settling",
+   "passed": true,
+   "detail": "p 0.1354; long starts 83.85(6.3), production 71.25(5.4), difference +1.51 errors; three errors are 35% of production, not excluded by them: 53%"
+  }
+ ],
+ "findings": [],
+ "seconds": 29.3,
+ "J, reported": {
+  "lines": 21,
+  "positive": 18,
+  "J": 0.5350186771453865,
+  "error": 0.632876878358682,
+  "error from the long set": 0.44204541503129147,
+  "error from production": 0.45291168478064603,
+  "J / error": 0.8453756100758756,
+  "p": 0.4004869582996235,
+  "error with the lines' errors held fixed": 0.6228837704037604
+ }
+}

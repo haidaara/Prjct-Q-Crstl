@@ -1,0 +1,23 @@
+...................s..s................................................. [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 62%]
+........................................................................ [ 73%]
+........................................................................ [ 83%]
+........................................................................ [ 94%]
+........................................                                 [100%]
+=============================== warnings summary ===============================
+tests/m9/test_exit.py::test_the_whole_analysis_on_a_store_that_is_known
+tests/m9/test_exit.py::test_one_layout_without_all_ten_orientations_or_one_failed_check_fails_its_line
+  /tmp/w/m9/head_54c2970/scripts/m9/exit_test.py:265: RuntimeWarning: invalid value encountered in scalar divide
+    w, u = jack(lambda x, g: excess(x, g)[0] / excess(x, g)[2], count(name), count("ghost"))
+
+tests/m9/test_exit.py::test_the_whole_analysis_on_a_store_that_is_known
+tests/m9/test_exit.py::test_one_layout_without_all_ten_orientations_or_one_failed_check_fails_its_line
+  /tmp/w/m9/head_54c2970/scripts/m9/exit_test.py:327: RuntimeWarning: invalid value encountered in divide
+    v, e = jack(lambda x, g: np.divide(*(x.mean(axis=0) - g.mean(axis=0))), x, g)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+686 passed, 2 skipped, 4 warnings in 1109.43s (0:18:29)

@@ -1,0 +1,59 @@
+  g35p: 1 of 104 jobs, 4371 s
+  g35p: 5 of 104 jobs, 6173 s
+  g35p: 16 of 104 jobs, 6234 s
+  g35p: 26 of 104 jobs, 6296 s
+  g35p: 37 of 104 jobs, 6363 s
+  g35p: 52 of 104 jobs, 6425 s
+  g35p: 68 of 104 jobs, 6488 s
+  g35p: 83 of 104 jobs, 6549 s
+  g35p: 89 of 104 jobs, 6679 s
+  g35p: 93 of 104 jobs, 6802 s
+  g35p: 97 of 104 jobs, 6968 s
+  g35p: 101 of 104 jobs, 7144 s
+  g35p: 104 of 104 jobs, 7166 s
+  beta 1.0: each Python chain holds 2090 slow times (Metropolis)
+    E/N: plain 0.159089(0.000037); heat bath 0.159093(0.000037); open rejection-free 0.159058(0.000033); python 0.159064(0.000074)
+    c: plain 0.163581(0.000753); heat bath 0.162956(0.000620); open rejection-free 0.163200(0.000581); python 0.163141(0.001283)
+    W2: plain 1.113559(0.000294); heat bath 1.113922(0.000366); open rejection-free 1.114018(0.000301); python 1.113678(0.000705)
+  beta 3.0: each Python chain holds 6278 slow times (rejection-free)
+    E/N: plain 0.011053(0.000016); heat bath 0.011045(0.000018); open rejection-free 0.011031(0.000014); python 0.011062(0.000018)
+    c: plain 0.153520(0.000786); heat bath 0.153984(0.000740); open rejection-free 0.153684(0.000615); python 0.155446(0.000893)
+    W2: plain 0.843805(0.000028); heat bath 0.843795(0.000032); open rejection-free 0.843780(0.000024); python 0.843804(0.000030)
+[pass] beta 1.0, E/N: plain against heat bath: 0.159089 and 0.159093, z -0.07, p 0.947 on 30; at least 15 of 16 chains trusted; three errors are 0.10% of the value
+[pass] beta 1.0, E/N: plain against open rejection-free: 0.159089 and 0.159058, z +0.62, p 0.537 on 30; at least 16 of 16 chains trusted; three errors are 0.09% of the value
+[pass] beta 1.0, E/N: plain against python: 0.159089 and 0.159064, z +0.30, p 0.778 on 5; at least 3 of 4 chains trusted; three errors are 0.16% of the value
+[pass] beta 1.0, E/N: heat bath against open rejection-free: 0.159093 and 0.159058, z +0.70, p 0.492 on 30; at least 15 of 16 chains trusted; three errors are 0.09% of the value
+[pass] beta 1.0, E/N: heat bath against python: 0.159093 and 0.159064, z +0.34, p 0.747 on 5; at least 3 of 4 chains trusted; three errors are 0.16% of the value
+[pass] beta 1.0, E/N: open rejection-free against python: 0.159058 and 0.159064, z -0.08, p 0.942 on 4; at least 3 of 4 chains trusted; three errors are 0.15% of the value
+[pass] beta 1.0, c: plain against heat bath: 0.163581 and 0.162956, z +0.64, p 0.527 on 29; at least 16 of 16 chains trusted; three errors are 1.79% of the value
+[pass] beta 1.0, c: plain against open rejection-free: 0.163581 and 0.163200, z +0.40, p 0.692 on 28; at least 16 of 16 chains trusted; three errors are 1.74% of the value
+[pass] beta 1.0, c: plain against python: 0.163581 and 0.163141, z +0.30, p 0.779 on 5; at least 4 of 4 chains trusted; three errors are 2.73% of the value (weak)
+[pass] beta 1.0, c: heat bath against open rejection-free: 0.162956 and 0.163200, z -0.29, p 0.776 on 30; at least 16 of 16 chains trusted; three errors are 1.56% of the value
+[pass] beta 1.0, c: heat bath against python: 0.162956 and 0.163141, z -0.13, p 0.903 on 5; at least 4 of 4 chains trusted; three errors are 2.62% of the value (weak)
+[pass] beta 1.0, c: open rejection-free against python: 0.163200 and 0.163141, z +0.04, p 0.969 on 4; at least 4 of 4 chains trusted; three errors are 2.59% of the value (weak)
+[pass] beta 1.0, W2: plain against heat bath: 1.113559 and 1.113922, z -0.77, p 0.445 on 29; at least 15 of 16 chains trusted; three errors are 0.13% of the value
+[pass] beta 1.0, W2: plain against open rejection-free: 1.113559 and 1.114018, z -1.09, p 0.284 on 30; at least 15 of 16 chains trusted; three errors are 0.11% of the value
+[pass] beta 1.0, W2: plain against python: 1.113559 and 1.113678, z -0.16, p 0.883 on 4; at least 3 of 4 chains trusted; three errors are 0.21% of the value
+[pass] beta 1.0, W2: heat bath against open rejection-free: 1.113922 and 1.114018, z -0.20, p 0.841 on 29; at least 15 of 16 chains trusted; three errors are 0.13% of the value
+[pass] beta 1.0, W2: heat bath against python: 1.113922 and 1.113678, z +0.31, p 0.771 on 5; at least 3 of 4 chains trusted; three errors are 0.21% of the value
+[pass] beta 1.0, W2: open rejection-free against python: 1.114018 and 1.113678, z +0.44, p 0.679 on 4; at least 3 of 4 chains trusted; three errors are 0.21% of the value
+[pass] beta 3.0, E/N: plain against heat bath: 0.011053 and 0.011045, z +0.32, p 0.75 on 30; at least 15 of 16 chains trusted; three errors are 0.64% of the value
+[pass] beta 3.0, E/N: plain against open rejection-free: 0.011053 and 0.011031, z +1.05, p 0.303 on 30; at least 15 of 16 chains trusted; three errors are 0.58% of the value
+[pass] beta 3.0, E/N: plain against python: 0.011053 and 0.011062, z -0.36, p 0.728 on 8; at least 15 of 16 chains trusted; three errors are 0.65% of the value
+[pass] beta 3.0, E/N: heat bath against open rejection-free: 0.011045 and 0.011031, z +0.64, p 0.526 on 29; at least 16 of 16 chains trusted; three errors are 0.62% of the value
+[pass] beta 3.0, E/N: heat bath against python: 0.011045 and 0.011062, z -0.64, p 0.538 on 10; at least 4 of 4 chains trusted; three errors are 0.69% of the value
+[pass] beta 3.0, E/N: open rejection-free against python: 0.011031 and 0.011062, z -1.33, p 0.221 on 7; at least 4 of 4 chains trusted; three errors are 0.63% of the value
+[pass] beta 3.0, c: plain against heat bath: 0.153520 and 0.153984, z -0.43, p 0.67 on 30; at least 16 of 16 chains trusted; three errors are 2.11% of the value (weak)
+[pass] beta 3.0, c: plain against open rejection-free: 0.153520 and 0.153684, z -0.16, p 0.871 on 28; at least 16 of 16 chains trusted; three errors are 1.95% of the value
+[pass] beta 3.0, c: plain against python: 0.153520 and 0.155446, z -1.62, p 0.142 on 8; at least 4 of 4 chains trusted; three errors are 2.33% of the value (weak)
+[pass] beta 3.0, c: heat bath against open rejection-free: 0.153984 and 0.153684, z +0.31, p 0.757 on 29; at least 16 of 16 chains trusted; three errors are 1.88% of the value
+[pass] beta 3.0, c: heat bath against python: 0.153984 and 0.155446, z -1.26, p 0.244 on 8; at least 4 of 4 chains trusted; three errors are 2.26% of the value (weak)
+[pass] beta 3.0, c: open rejection-free against python: 0.153684 and 0.155446, z -1.62, p 0.154 on 6; at least 4 of 4 chains trusted; three errors are 2.12% of the value (weak)
+[pass] beta 3.0, W2: plain against heat bath: 0.843805 and 0.843795, z +0.22, p 0.824 on 30; at least 14 of 16 chains trusted; three errors are 0.02% of the value
+[pass] beta 3.0, W2: plain against open rejection-free: 0.843805 and 0.843780, z +0.67, p 0.509 on 29; at least 16 of 16 chains trusted; three errors are 0.01% of the value
+[pass] beta 3.0, W2: plain against python: 0.843805 and 0.843804, z +0.01, p 0.99 on 9; at least 4 of 4 chains trusted; three errors are 0.01% of the value
+[pass] beta 3.0, W2: heat bath against open rejection-free: 0.843795 and 0.843780, z +0.38, p 0.706 on 28; at least 14 of 16 chains trusted; three errors are 0.01% of the value
+[pass] beta 3.0, W2: heat bath against python: 0.843795 and 0.843804, z -0.21, p 0.839 on 11; at least 14 of 16 chains trusted; three errors are 0.02% of the value
+[pass] beta 3.0, W2: open rejection-free against python: 0.843780 and 0.843804, z -0.64, p 0.542 on 8; at least 4 of 4 chains trusted; three errors are 0.01% of the value
+  weak lines: 7 of 36
+G35P PASSED: 36 of 36 lines, 0 findings, 7168.3 s

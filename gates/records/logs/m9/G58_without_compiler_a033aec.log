@@ -1,0 +1,47 @@
+test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-uiaz0_e0.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-er_ht2e9.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-er_ht2e9.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-isnutdl7.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-isnutdl7.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-tocx5weq.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-tocx5weq.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-z57vzfs2.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-z57vzfs2.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-kug1kptd.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-kug1kptd.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-oijf5qno.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-oijf5qno.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+E   subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-rl7n0ibk.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+----------------------------- Captured stderr call -----------------------------
+no compiler in this test
+/usr/local/lib/python3.13/subprocess.py:578: subprocess.CalledProcessError: Command '['cc', '-O2', '-shared', '-fPIC', '-o', '/tmp/TREE/scripts/m9/_build/walk_model-rl7n0ibk.tmp', '/tmp/TREE/scripts/m9/walk_model.c', '-lm']' returned non-zero exit status 127.
+=========================== short test summary info ============================
+FAILED tests/m9/test_runs.py::test_a_reading_does_not_touch_the_run - subproc...
+FAILED tests/m9/test_runs.py::test_losses_are_booked_with_what_came_in_taken_off
+FAILED tests/m9/test_runs.py::test_door_count_after_a_hot_history_starts_at_zero
+FAILED tests/m9/test_runs.py::test_pore_pin_and_ghost_of_one_start_stand_at_one_place
+FAILED tests/m9/test_runs.py::test_a_front_goes_on_until_it_has_passed_every_place
+FAILED tests/m9/test_runs.py::test_every_check_can_fail - subprocess.CalledPr...
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides0-free0-1-0]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides1-free1--1-0]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides2-free2-1-1]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides3-free3-1-1]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides4-free4-1-0]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides5-free5-1-1]
+FAILED tests/m9/test_walk_model.py::test_what_leaves_and_how[sides6-free6-0-1]
+FAILED tests/m9/test_walk_model.py::test_clock - subprocess.CalledProcessErro...
+14 failed, 5 passed, 52 skipped in 9.95s
+

@@ -1,0 +1,43 @@
+[pass] A four conditions made again from their seeds: 160 runs with 40 hot starts of their own, 0 fields differ
+[pass] B 2.3 recounted: 18 means and errors; largest relative difference 3.4e-16 and 4.2e-16; verdicts equal: 2.3a pass, 2.3b pass
+[pass] B 2.4 recounted: 18 ratios; largest relative difference 4.4e-16, errors 1.4e-14; verdicts equal: 2.4a pass, gap -1.136(0.236 jackknife, 0.237 by squares); 2.4b pass, gap -1.198(0.116 jackknife, 0.117 by squares)
+[pass] B 4.2 recounted: 32 settled means from results.json: largest relative difference 0.0e+00, errors 0.0e+00; the 160 printed numbers (held and settled) equal to their last digit: True; verdict equal (pass)
+[pass] B 4.2 ratios and limits in the log: 32 ratios with their errors and 64 limits against the runner's own count: they differ by at most 0.0050 and 0.49 percent points, which is the rounding of the print
+[FAIL] C strength of the negative claim: three errors of front / uniform at most 0.617; largest suppression not excluded 0.243; 22 of 32 above 0.10
+  c6 v0.003 held       front / uniform 1.3758(0.2010), three errors 0.603, not excluded below 0.227
+  c6 v0.003 settled    front / uniform 1.3567(0.1998), three errors 0.599, not excluded below 0.243
+  c6 v0.01 held        front / uniform 1.0605(0.0953), three errors 0.286, not excluded below 0.225
+  c6 v0.01 settled     front / uniform 1.0593(0.0968), three errors 0.290, not excluded below 0.231
+  c6 v0.03 held        front / uniform 1.0661(0.0650), three errors 0.195, not excluded below 0.129
+  c6 v0.03 settled     front / uniform 1.0616(0.0650), three errors 0.195, not excluded below 0.133
+  c6 v0.1 held         front / uniform 1.0240(0.0496), three errors 0.149, not excluded below 0.125
+  c6 v0.1 settled      front / uniform 1.0152(0.0524), three errors 0.157, not excluded below 0.142
+  c6 v0.3 held         front / uniform 1.0089(0.0319), three errors 0.096, not excluded below 0.087
+  c6 v0.3 settled      front / uniform 1.0098(0.0339), three errors 0.102, not excluded below 0.092
+  c6 v1 held           front / uniform 1.0321(0.0371), three errors 0.111, not excluded below 0.079
+  c6 v1 settled        front / uniform 1.0297(0.0388), three errors 0.116, not excluded below 0.087
+  c6 v3 held           front / uniform 0.9713(0.0329), three errors 0.099, not excluded below 0.127
+  c6 v3 settled        front / uniform 0.9773(0.0354), three errors 0.106, not excluded below 0.129
+  c6 v10 held          front / uniform 1.0167(0.0263), three errors 0.079, not excluded below 0.062
+  c6 v10 settled       front / uniform 1.0196(0.0280), three errors 0.084, not excluded below 0.064
+  c4 v0.003 held       front / uniform 1.1560(0.0643), three errors 0.193, not excluded below 0.037
+  c4 v0.003 settled    front / uniform 1.7279(0.2058), three errors 0.617, not excluded below -0.111
+  c4 v0.01 held        front / uniform 1.3246(0.0998), three errors 0.299, not excluded below -0.025
+  c4 v0.01 settled     front / uniform 1.4563(0.1628), three errors 0.488, not excluded below 0.032
+  c4 v0.03 held        front / uniform 1.1580(0.0588), three errors 0.176, not excluded below 0.018
+  c4 v0.03 settled     front / uniform 1.2580(0.0855), three errors 0.256, not excluded below -0.002
+  c4 v0.1 held         front / uniform 1.0487(0.0432), three errors 0.130, not excluded below 0.081
+  c4 v0.1 settled      front / uniform 1.0841(0.0493), three errors 0.148, not excluded below 0.064
+  c4 v0.3 held         front / uniform 1.0445(0.0431), three errors 0.129, not excluded below 0.085
+  c4 v0.3 settled      front / uniform 1.0788(0.0515), three errors 0.155, not excluded below 0.076
+  c4 v1 held           front / uniform 0.9880(0.0278), three errors 0.083, not excluded below 0.095
+  c4 v1 settled        front / uniform 0.9930(0.0300), three errors 0.090, not excluded below 0.097
+  c4 v3 held           front / uniform 0.9867(0.0233), three errors 0.070, not excluded below 0.083
+  c4 v3 settled        front / uniform 1.0144(0.0292), three errors 0.088, not excluded below 0.073
+  c4 v10 held          front / uniform 0.9966(0.0244), three errors 0.073, not excluded below 0.077
+  c4 v10 settled       front / uniform 1.0042(0.0302), three errors 0.091, not excluded below 0.087
+[pass] D seeds: runs 3320; conditions 88; hot starts 120; pairs 1440; largest gap, attempts 0.0
+  git objects of the run and of fa0ac03 {'src': ('897389ccbf', '897389ccbf'), 'tests': ('fb67df2b07', 'fb67df2b07'), 'docs/m8/logs/exit_test.log': ('79b8a305b0', '79b8a305b0'), 'docs/m8/logs/results.json': ('7c9175b9de', '7c9175b9de'), 'scripts/m8/exit_test.py': ('3ac199c632', '3ac199c632'), 'scripts/m8/common.py': ('9048c7920c', '9048c7920c'), 'scripts/m8/parts.py': ('b742c98b39', 'b742c98b39')}
+[pass] E the files of the run are those of the final head fa0ac03: src 897389ccbf, tests fb67df2b07, docs/m8/logs/exit_test.log 79b8a305b0, docs/m8/logs/results.json 7c9175b9de, scripts/m8/exit_test.py 3ac199c632, scripts/m8/common.py 9048c7920c, scripts/m8/parts.py b742c98b39
+[pass] E the exit test run again: 258 lines, log equal: True, results.json equal: True, runs missing in the store: 0
+G55 FAILED: 8 of 9 lines, 0 findings, 1.5 s

@@ -1,0 +1,93 @@
+{
+ "gate": "G59v_20214ce",
+ "title": "Planted faults, group v: violations that are no longer counted, tests of the M9 head 20214ce",
+ "commit": "9bb6046e455d4e06f52ead0e0e498849f5d56b36",
+ "passed": true,
+ "lines_passed": 16,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9/test_runs.py",
+   "passed": true,
+   "detail": "13 passed in 65.61s (0:01:05)"
+  },
+  {
+   "name": "v1 caught: pieces: a piece whose shape has changed is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 64.02s (0:01:04); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v2 caught: pieces: a piece that was not there at first is not counted",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 63.80s (0:01:03); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v3 caught: turnstile: a net number that has moved is not counted",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 62.61s (0:01:02); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v4 caught: turnstile: every piece is given two doors",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 65.54s (0:01:05); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v5 caught: floor: no net number lies below the floor",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 65.31s (0:01:05); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v6 caught: still: the vertices of the wall are compared with themselves",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 47.60s; test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v7 caught: still: another number of wall vertices passes",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 47.66s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v8 caught: still: a vertex must be both on the rim and pinned to be watched",
+   "passed": true,
+   "detail": "3 failed, 10 passed in 43.60s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_check_can_fail, test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v9 caught: doors_free: a passage at an end that is no door is not counted",
+   "passed": true,
+   "detail": "2 failed, 11 passed in 43.28s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v10 caught: doors_free: every end of a piece counts as a door",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 40.81s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v11 caught: judge: a negative count passes",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 40.47s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v12 caught: recount: the energy is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 35.71s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v13 caught: tiles: the number is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 41.53s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v14 caught: doors_sum: what came in is not compared with the doors",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 42.83s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "v15 caught: count: the pieces are not counted",
+   "passed": true,
+   "detail": "1 failed, 12 passed in 42.38s; test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  }
+ ],
+ "findings": [],
+ "seconds": 299.5
+}

@@ -180,6 +180,18 @@ form quadratic in the strain (chi-square 5.7 on 3, p = 0.13); linear in the stra
 0.16010(4). Published: 0.1600. The spread between estimators (0.0001) is larger than the
 statistical error and is the error to quote: **e(beta = 1) = 0.1601(1)**.
 
+*Note added on 26 December 2026 by the acceptance gates (plan gap G35P; class S3, a note and no
+change of a verdict).* The value for 1,364 tiles, 0.15925(5), lies 3.5 combined errors above
+two later and independent sets of chains: 0.159078(21) from G35P (its three compiled samplers) and
+0.159053(37) from the chains of G29, together 0.159072(18). The width of the same chains is
+high by 2.9 errors. At the 41 points that this scan shares with the gates' chains no other
+energy differs with p below 0.05, and one such point among 41 has a chance of about 0.2; the
+plain sampler with this record's settings and new seeds gives the lower value. So it reads
+as chance, not as a fault. With 0.15907 in place of 0.15925 the quadratic form gives
+0.16010(2) (chi-square 1.9 on 3) in place of 0.16016(2), and the line in 1/N stays
+0.16010(4). The quoted **0.1601(1)** and all 11 lines stand. Numbers:
+`gates/records/logs/plan/M5_beside_gates.log`, `gates/records/G35P.json`.
+
 ### 3.3 Part 5: against temperature (4 of 4)
 
 Energy at infinite size against the published fits: largest difference -0.0006 (at beta = 3)

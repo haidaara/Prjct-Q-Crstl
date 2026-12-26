@@ -1,0 +1,23 @@
+{
+ "gate": "G58a",
+ "title": "Doors of M9's sampler, first count, M9 head e3f3d49",
+ "commit": "d700c84ae6989b391e803627991c0fef211977ea",
+ "passed": false,
+ "lines_passed": 0,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "B doors",
+   "passed": false,
+   "detail": "68 bad arguments; not refused: ['table of one point: accepted', 'empty table: accepted', 'slot too large: accepted', 'slot negative: accepted', 'slot text: accepted', 'slot half: accepted', 'time of flip nan: accepted', 'time of flip text: accepted', 'place nan: ends the process (signal 11)', 'radius negative: accepted']; table in place of a map refused by AttributeError"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "M9's sampler takes 10 bad arguments without an exception: table of one point: accepted; empty table: accepted; slot too large: accepted; slot negative: accepted; slot text: accepted; slot half: accepted; time of flip nan: accepted; time of flip text: accepted; place nan: ends the process (signal 11); radius negative: accepted"
+  }
+ ],
+ "seconds": 47.4
+}

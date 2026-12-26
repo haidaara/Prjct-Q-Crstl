@@ -1,0 +1,11 @@
+[pass] B pin_fit, mismatches after settling at the first reading: 40 runs from 288,000 sweeps 92.10(4.12), 40 of production 83.40(4.54), Welch p = 0.16
+    [40, 48, 52, 54, 64, 68, 70, 72, 72, 72, 74, 74, 76, 76, 78, 80, 84, 88, 90, 92, 92, 94, 98, 100, 100, 102, 102, 104, 106, 106, 110, 110, 110, 116, 120, 128, 128, 138, 146, 150] [42, 42, 48, 50, 54, 54, 54, 54, 60, 60, 70, 70, 70, 70, 72, 76, 76, 76, 78, 78, 82, 82, 82, 82, 82, 88, 90, 94, 98, 98, 100, 100, 104, 104, 106, 112, 122, 126, 146, 184]
+[pass] B pin_fit, mismatches after settling at the end of the hold: 40 runs from 288,000 sweeps 6.10(0.29), 40 of production 5.50(0.27), Welch p = 0.135
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 10] [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 8, 8, 12]
+  pin_fit: energy of the hot starts 3300.0 and 3308.2, Welch p = 0.417
+  pin_fit: place of the tiling relative to the wall at the start, mean square 0.0644 and 0.0665
+G65b PASSED: 2 of 2 lines, 0 findings, 0.8 s
+
+real	0m2.005s
+user	0m1.478s
+sys	0m0.060s

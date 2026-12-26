@@ -1,0 +1,5 @@
+front_w55_v0.01_w10_c6 40 runs; checks broken in [] ; seconds 782.95
+uniform_w55_v0.01_w10_c6 40 runs; checks broken in [] ; seconds 718.39
+front_w55_v1_w10_c6 40 runs; checks broken in [] ; seconds 169.57
+uniform_w55_v1_w10_c6 40 runs; checks broken in [] ; seconds 158.94
+quench_w55_v0.01_w10_c6 40 runs; checks broken in [] ; seconds 688.75

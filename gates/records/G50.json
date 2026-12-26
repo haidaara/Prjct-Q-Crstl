@@ -1,0 +1,48 @@
+{
+ "gate": "G50",
+ "title": "The law of the moves under uniform cooling by a second exact route (29 tiles)",
+ "commit": "07abbc186cdbe4675b866a57044254c25511158f",
+ "passed": true,
+ "lines_passed": 7,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "t = 0 (after the hot part), both rules",
+   "passed": true,
+   "detail": "chi2 24.6, dof 18, p 0.136"
+  },
+  {
+   "name": "metropolis, t = 15",
+   "passed": true,
+   "detail": "chi2 5.8, dof 5, p 0.329; mean energy 3.2700, exact 3.2722"
+  },
+  {
+   "name": "metropolis, t = 30",
+   "passed": true,
+   "detail": "chi2 2.7, dof 2, p 0.256; mean energy 2.0801, exact 2.0759"
+  },
+  {
+   "name": "metropolis, t = 60",
+   "passed": true,
+   "detail": "chi2 2.2, dof 2, p 0.326; mean energy 2.0519, exact 2.0548"
+  },
+  {
+   "name": "heat_bath, t = 15",
+   "passed": true,
+   "detail": "chi2 3.6, dof 6, p 0.734; mean energy 3.3866, exact 3.3888"
+  },
+  {
+   "name": "heat_bath, t = 30",
+   "passed": true,
+   "detail": "chi2 3.5, dof 2, p 0.177; mean energy 2.0807, exact 2.0821"
+  },
+  {
+   "name": "heat_bath, t = 60",
+   "passed": true,
+   "detail": "chi2 0.9, dof 2, p 0.653; mean energy 2.0567, exact 2.0548"
+  }
+ ],
+ "findings": [],
+ "seconds": 77.2
+}

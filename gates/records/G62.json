@@ -1,0 +1,58 @@
+{
+ "gate": "G62",
+ "title": "The way of the front round an obstacle",
+ "commit": "f23198aeb378afa285e281a9e26d055e549a3498",
+ "passed": false,
+ "lines_passed": 6,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A as first written, every table point",
+   "passed": false,
+   "detail": "largest difference 0.058, deeper than 1.2 inside the disc, where no way leads and no flip reads"
+  },
+  {
+   "name": "B as first written, random points of the shadow",
+   "passed": false,
+   "detail": "5,000 points a shape and place, read by bilinear interpolation: largest difference 0.119, beyond 0.02 in up to 1%: the kink on the axis where the two arms meet is rounded by the table's spacing of 0.25"
+  },
+  {
+   "name": "C as first written, every table point",
+   "passed": false,
+   "detail": "way minus straight way down to -13.87, all inside the obstacle, where a point takes the value of the nearest outline point"
+  },
+  {
+   "name": "A disc against the closed formula",
+   "passed": true,
+   "detail": "radius 3, 6, 10, 14 at 3 places, every table point: largest difference outside the disc 6.4e-05 (in the shadow 6.4e-05, 102,569 points), up to 1.2 inside 0.0051 (11,742 points); deeper, not judged: 0.058"
+  },
+  {
+   "name": "B ellipse against Dijkstra",
+   "passed": true,
+   "detail": "0 and 90 degrees at 3 places, 5,000 table points of the shadow each: largest difference 5.4e-05, mean 1e-05; 6,049 points up to 1.2 inside: 0.013. Between the table points: largest 0.12, beyond 0.02 in up to 1%"
+  },
+  {
+   "name": "C straight <= way <= straight + half the perimeter",
+   "passed": true,
+   "detail": "7 shapes at 3 places; way minus straight: smallest -4.3e-14, largest over half the perimeter: 0.17, 0.16, 0.17, 0.18, 0.18, 0.32, 0.08"
+  },
+  {
+   "name": "D the front never jumps",
+   "passed": true,
+   "detail": "1e6 pairs for each of 7 shapes, broken [0, 0, 0, 0, 0, 0, 0]; largest excess -0.0051"
+  },
+  {
+   "name": "E the kernel reads the table bilinearly",
+   "passed": true,
+   "detail": "100,000 points, largest difference 9e-13; at whole fractions 1.2e-13"
+  },
+  {
+   "name": "F one history at every place",
+   "passed": true,
+   "detail": "10,000 pairs, 5,372 inside the ramp: beta differs by at most 1e-13, the arrival length by 5.7e-14; stopped 3,141, wrongly stopped or let go: 0. 0 of 2,396 hexagon centres of allowed flips lie inside the shape (deepest -0.26)"
+  }
+ ],
+ "findings": [],
+ "seconds": 179.0
+}

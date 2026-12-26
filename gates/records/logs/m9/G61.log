@@ -1,0 +1,7 @@
+[pass] A pieces are for ever: 300 layouts (145 pores, 155 pins; 466 valid of 466 sets), 2,497,365 states, 2103 pieces; states in which something differs: 0
+[pass] B balance law: broken for 0 pieces; states whose mismatches do not add up to the energy: 0
+[pass] C floor: above the lowest energy in 0 layouts; reached in 298 of 300 (pores 143, pins 155); largest gap 1
+[pass] D door flags: 498 single-arrow wall ends, 497 flagged as doors; 0 necks; ends that turn and are neither: 0; signs that differ from the runner's: 0; flagged doors that never turn: 0
+[pass] E turnstile: pieces with too many values of net: 0; classes M, Z, F: 1600, 81, 422
+[pass] F parity of the flips: 18,074,026 flips, 0 of them turn a neck; broken 0
+G61 PASSED: 6 of 6 lines, 0 findings, 0.0 s

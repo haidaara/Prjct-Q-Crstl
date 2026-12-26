@@ -1,0 +1,121 @@
+{
+ "gate": "G59x",
+ "title": "Planted faults, group x: violations that are no longer counted, tests of the M9 head e333931",
+ "commit": "3741ad90b8b63038f2ee87571b27417da7ae966d",
+ "passed": false,
+ "lines_passed": 7,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9/test_runs.py",
+   "passed": true,
+   "detail": "12 passed in 188.83s (0:03:08)"
+  },
+  {
+   "name": "x1 caught: doors_sum: what went out alone is not compared with the doors",
+   "passed": true,
+   "detail": "1 failed, 11 passed in 182.10s (0:03:02); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves"
+  },
+  {
+   "name": "x2 caught: judge: of two pairs of counts only the first is compared",
+   "passed": true,
+   "detail": "2 failed, 10 passed in 189.97s (0:03:09); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_check_can_fail"
+  },
+  {
+   "name": "x3 caught: floor: pieces between two walls of a pore are left out",
+   "passed": true,
+   "detail": "1 failed, 11 passed in 173.18s (0:02:53); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x4 caught: pieces, turnstile: a piece that was not there at first is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 11 passed in 172.36s (0:02:52); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x5 caught: pieces, turnstile, floor: only pieces with a door are tested",
+   "passed": true,
+   "detail": "2 failed, 10 passed in 168.96s (0:02:48); test_runs.py::test_every_check_can_fail, test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x6 caught: still: no vertex counts as lying on the rim of a pore",
+   "passed": false,
+   "detail": "73 passed in 422.12s (0:07:02); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x7 caught: walls alone: the energy is compared with itself",
+   "passed": false,
+   "detail": "73 passed in 419.30s (0:06:59); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x8 caught: a run: the end is compared with a layout read at the end",
+   "passed": false,
+   "detail": "73 passed in 419.64s (0:06:59); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x9 caught: a long anneal: the end is compared with a layout read at the end",
+   "passed": false,
+   "detail": "73 passed in 448.56s (0:07:28); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x10 caught: a run: the checks are written as passed whatever the numbers say",
+   "passed": false,
+   "detail": "73 passed in 440.04s (0:07:20); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x11 caught: walls alone: the check is written as passed whatever the numbers say",
+   "passed": false,
+   "detail": "73 passed in 432.32s (0:07:12); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x12 caught: doors_free: a passage at an end that is no door is dropped before it is counted",
+   "passed": true,
+   "detail": "2 failed, 10 passed in 121.77s (0:02:01); test_runs.py::test_both_sides_of_every_check_are_read_for_themselves, test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "x13 caught: pieces, at the place of v1: a piece whose doors have changed is not counted",
+   "passed": false,
+   "detail": "73 passed in 319.51s (0:05:19); ; all of tests/m9 was run"
+  },
+  {
+   "name": "x14 caught: pieces, at the place of v1: a piece with another number of tiles is not counted",
+   "passed": false,
+   "detail": "73 passed in 311.93s (0:05:11); ; all of tests/m9 was run"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "x6 (still: no vertex counts as lying on the rim of a pore) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x7 (walls alone: the energy is compared with itself) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x8 (a run: the end is compared with a layout read at the end) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x9 (a long anneal: the end is compared with a layout read at the end) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x10 (a run: the checks are written as passed whatever the numbers say) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x11 (walls alone: the check is written as passed whatever the numbers say) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x13 (pieces, at the place of v1: a piece whose doors have changed is not counted) survives tests/m9 of e333931"
+  },
+  {
+   "severity": "S2",
+   "text": "x14 (pieces, at the place of v1: a piece with another number of tiles is not counted) survives tests/m9 of e333931"
+  }
+ ],
+ "seconds": 1980.4
+}

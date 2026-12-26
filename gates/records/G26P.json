@@ -1,0 +1,486 @@
+{
+ "gate": "G26P",
+ "title": "The two streams of the kernel, and every seed of M4 to M7",
+ "commit": "1d012ed640008c60424e2c6447a83fd388e178f2",
+ "passed": false,
+ "lines_passed": 15,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A pick and acceptance number at lag -2",
+   "passed": true,
+   "detail": "correlation -9.62e-06 on 20 x 10,000,000 pairs, z -0.14, p 0.892; over the seeds sum of squares 20.5 on 20, p 0.429"
+  },
+  {
+   "name": "A pick and acceptance number at lag -1",
+   "passed": true,
+   "detail": "correlation -1.96e-05 on 20 x 10,000,000 pairs, z -0.28, p 0.781; over the seeds sum of squares 12.4 on 20, p 0.901"
+  },
+  {
+   "name": "A pick and acceptance number at lag +0",
+   "passed": true,
+   "detail": "correlation 1.08e-05 on 20 x 10,000,000 pairs, z 0.15, p 0.879; over the seeds sum of squares 19.7 on 20, p 0.477"
+  },
+  {
+   "name": "A pick and acceptance number at lag +1",
+   "passed": true,
+   "detail": "correlation 6.46e-05 on 20 x 10,000,000 pairs, z 0.91, p 0.361; over the seeds sum of squares 36.4 on 20, p 0.014"
+  },
+  {
+   "name": "A pick and acceptance number at lag +2",
+   "passed": true,
+   "detail": "correlation 8.72e-05 on 20 x 10,000,000 pairs, z 1.23, p 0.218; over the seeds sum of squares 23.4 on 20, p 0.27"
+  },
+  {
+   "name": "A table of eight (pick half now, pick half one later, acceptance half)",
+   "passed": true,
+   "detail": "counts [12502243, 12497815, 12497697, 12499634, 12502382, 12501858, 12500834, 12497537], chi-square 2.49 on 7, p 0.928"
+  },
+  {
+   "name": "A planted: one stream used for both jobs, and the same one place on",
+   "passed": false,
+   "detail": "z at the lag where it sits: 1, 1"
+  },
+  {
+   "name": "A planted, a fault that the lags can see: one vertex in a hundred made of the acceptance number, in place and one place on",
+   "passed": true,
+   "detail": "z at the lag where it sits: 31.3, 34.3"
+  },
+  {
+   "name": "A no stretch of numbers shared by the two streams",
+   "passed": true,
+   "detail": "20 seeds, 10,000,000 numbers of each stream: 0 equal values, chance gives 0.22, p 1"
+  },
+  {
+   "name": "A planted: the pick stream itself, moved by 1 and by 5,000,000 places",
+   "passed": true,
+   "detail": "equal values found: 9,999,999, 5,000,000"
+  },
+  {
+   "name": "B no seed twice inside one condition",
+   "passed": true,
+   "detail": "271,305 runs in 654 conditions; twice: 0 []"
+  },
+  {
+   "name": "B no seed in two runs, M5's plain numbers excepted",
+   "passed": false,
+   "detail": "265,875 seeds; M5's chains among themselves (G37 E): 0..15, 100; other pairs that share seeds 6: M4 exit_test.py, part_speed with M4 exit_test.py, part_speed: 1; M4 exit_test.py, part_speed with M4 plateau_calibration.py: 1; M4 exit_test.py, part_speed with M5 chains: 1; M4 plateau_calibration.py with M4 plateau_calibration.py: 0..199; M4 plateau_calibration.py with M5 chains: 0..15, 100; M5 error_tools.py with M5 error_tools.py: ('m5-error-tools', 0..23, 1000..1039)"
+  },
+  {
+   "name": "B every place that makes a sampler or a random stream is accounted for",
+   "passed": true,
+   "detail": "49 places, 55 calls; not accounted for []; named but gone []"
+  },
+  {
+   "name": "B store against list: M4, jobs of the full exit test",
+   "passed": true,
+   "detail": "117 files, 117 in the list, 117 the same names; only stored [], only listed []"
+  },
+  {
+   "name": "B store against list: M5, chains",
+   "passed": true,
+   "detail": "768 files, 768 in the list, 768 the same names; only stored [], only listed []"
+  },
+  {
+   "name": "B store against list: M6, dry runs",
+   "passed": true,
+   "detail": "4,320 runs in 133 conditions, 133 conditions in the list; differ: []"
+  },
+  {
+   "name": "B store against list: M7, dry runs",
+   "passed": true,
+   "detail": "1,008 runs in 104 conditions, 104 conditions in the list; differ: []"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S3",
+   "text": "M4 exit_test.py, part_speed with M4 exit_test.py, part_speed, seeds 1: 16 timing runs with seed 1, half Metropolis and half rejection-free, four temperatures on two systems; each gives its own time of a sweep and share of moves; no number combines two of them as independent."
+  },
+  {
+   "severity": "S3",
+   "text": "M4 plateau_calibration.py with M4 plateau_calibration.py, seeds 0..199: the 15 kinds of series are made from the same 200 sets of Gaussian numbers. Every row of docs/m4/logs/plateau_calibration.log is an average over the 200 seeds of one kind; no number of the record combines two rows. The rows are not independent of each other."
+  },
+  {
+   "severity": "S3",
+   "text": "M5 error_tools.py with M5 error_tools.py, seeds ('m5-error-tools', 0..23, 1000..1039): the 36-tile patch at beta 1 and at beta 0.5 (part A) uses seeds 0 to 23 for both, and at beta 1 (part B) seeds 1000 to 1039 for three lengths, so the shorter runs are the beginnings of the longer ones. One pass line of part A pools all fixtures: rms z 1.17 over 192 runs, limit 2. Without the patch at beta 0.5 (rms z 1.54, 24 runs) the numbers of docs/m5/logs/error_tools.log give 1.11 over 168. A mean square stays right when runs are correlated, only its scatter grows; the line holds either way. Part B judges each length alone."
+  }
+ ],
+ "seconds": 225.6,
+ "streams": {
+  "z": [
+   [
+    -0.9420042202682368,
+    0.5725482599736073,
+    -0.14208592860811997,
+    2.569647380498879,
+    1.3054037973648827
+   ],
+   [
+    0.24094797847799757,
+    -1.2135589833767932,
+    0.09454162035491925,
+    0.7767278151674393,
+    1.031359586798685
+   ],
+   [
+    0.5717769724660346,
+    -0.918188278006645,
+    1.6938904300330315,
+    0.3900439124388137,
+    0.9841808189545083
+   ],
+   [
+    1.294173372145123,
+    1.0824560968461312,
+    -0.5904447906885857,
+    -0.2593229448897237,
+    -0.7638185152333767
+   ],
+   [
+    0.003375932544286642,
+    -0.8646276513845319,
+    -0.5685198374919612,
+    0.6251738537779213,
+    1.4866055867003525
+   ],
+   [
+    -0.4900635060682301,
+    -0.7185459801552067,
+    2.3301228162786334,
+    1.396492996282198,
+    0.12725825289585152
+   ],
+   [
+    -1.2155674632702462,
+    0.439287837239028,
+    -0.10373016662284734,
+    2.186228426970957,
+    0.5854335172142007
+   ],
+   [
+    -1.4513814575541069,
+    0.05748245810160019,
+    -1.0429178301549493,
+    -0.3287841752321055,
+    1.299753646000481
+   ],
+   [
+    2.3149233814013495,
+    0.09761258052783027,
+    -0.9598267294016254,
+    0.1143633087339128,
+    -0.48149630411722993
+   ],
+   [
+    0.32328905739588215,
+    -0.17749266488306834,
+    -0.25635682313543573,
+    -1.1621719518341513,
+    -1.2319385031603671
+   ],
+   [
+    -0.8570354372131332,
+    -0.2908861302534607,
+    -0.9278911020142986,
+    -1.424324402065256,
+    0.7310087023954839
+   ],
+   [
+    0.1244349770871018,
+    -1.7732077644552033,
+    0.07939345654276979,
+    0.5676566843892755,
+    -1.1046222426569698
+   ],
+   [
+    1.4709915367578266,
+    1.654876215355508,
+    1.0203538699201378,
+    0.3532323573255855,
+    -1.356736452139088
+   ],
+   [
+    -0.7356841278832894,
+    0.3710965284085757,
+    0.770377757449113,
+    0.08513117474454214,
+    -1.163189409564132
+   ],
+   [
+    0.2929727620009285,
+    0.50428373621083,
+    0.18111812933636445,
+    -0.11145386888542566,
+    0.888631806528192
+   ],
+   [
+    -1.2022366236647017,
+    0.5587814838516458,
+    -0.681033260912837,
+    -2.149582401224293,
+    0.7163047066343239
+   ],
+   [
+    0.9871126087857041,
+    -0.5316459773503021,
+    -1.7978832154474405,
+    -2.61657518027949,
+    1.5264008964084772
+   ],
+   [
+    -1.3572912899303355,
+    0.10197938614172959,
+    -0.38638393028260726,
+    2.2815521283004467,
+    1.704639540234178
+   ],
+   [
+    -0.4582164029151216,
+    0.1419287855896523,
+    0.6002298899097359,
+    1.0486291477781735,
+    0.4109367225055725
+   ],
+   [
+    0.47704145440622836,
+    -0.33547953919762635,
+    1.368060093923787,
+    -0.25485848453781057,
+    -1.1839831328110133
+   ]
+  ],
+  "lags": [
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ],
+  "tables": [
+   [
+    625164,
+    624568,
+    624884,
+    624209,
+    625761,
+    624557,
+    625719,
+    625138
+   ],
+   [
+    624972,
+    625459,
+    624735,
+    625883,
+    624427,
+    625430,
+    624997,
+    624097
+   ],
+   [
+    624805,
+    623979,
+    624737,
+    624696,
+    623991,
+    626715,
+    626016,
+    625061
+   ],
+   [
+    625708,
+    623898,
+    624373,
+    625205,
+    626282,
+    624561,
+    625048,
+    624925
+   ],
+   [
+    624423,
+    624767,
+    624103,
+    625172,
+    624904,
+    625919,
+    624780,
+    625932
+   ],
+   [
+    624725,
+    625672,
+    624681,
+    624217,
+    625190,
+    625493,
+    624342,
+    625680
+   ],
+   [
+    624581,
+    624320,
+    625438,
+    625291,
+    625863,
+    624871,
+    625950,
+    623686
+   ],
+   [
+    626053,
+    624396,
+    624620,
+    626078,
+    624112,
+    625428,
+    625194,
+    624119
+   ],
+   [
+    625453,
+    623804,
+    624763,
+    625217,
+    625815,
+    625255,
+    624898,
+    624795
+   ],
+   [
+    625222,
+    626331,
+    624626,
+    625972,
+    625312,
+    624127,
+    624247,
+    624163
+   ],
+   [
+    624595,
+    625364,
+    624482,
+    624110,
+    625720,
+    625183,
+    625984,
+    624562
+   ],
+   [
+    624116,
+    624947,
+    626073,
+    624536,
+    625235,
+    625599,
+    625323,
+    624171
+   ],
+   [
+    626422,
+    625141,
+    625424,
+    624710,
+    625729,
+    624701,
+    622957,
+    624916
+   ],
+   [
+    625437,
+    625077,
+    624586,
+    626175,
+    624483,
+    624438,
+    625182,
+    624622
+   ],
+   [
+    625471,
+    626388,
+    624937,
+    623327,
+    625034,
+    624572,
+    624199,
+    626072
+   ],
+   [
+    625785,
+    624309,
+    624483,
+    624609,
+    624319,
+    624919,
+    625503,
+    626073
+   ],
+   [
+    625050,
+    626291,
+    625264,
+    624034,
+    625180,
+    625770,
+    624352,
+    624059
+   ],
+   [
+    624824,
+    624500,
+    624724,
+    624865,
+    625360,
+    625408,
+    625729,
+    624590
+   ],
+   [
+    624439,
+    623849,
+    625992,
+    625383,
+    624866,
+    623977,
+    625028,
+    626466
+   ],
+   [
+    624998,
+    624755,
+    624772,
+    625945,
+    624799,
+    624935,
+    625386,
+    624410
+   ]
+  ],
+  "shared values": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

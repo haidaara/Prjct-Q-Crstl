@@ -1,0 +1,119 @@
+{
+ "gate": "G54",
+ "title": "The ribbon statement of the research note, Section 6, and the stiffness from the charges",
+ "commit": "81ae570bc3f4f6cc80f40b0459b9aa6dca764780",
+ "passed": false,
+ "lines_passed": 6,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A 29 tiles: the statement holds to 1e-9",
+   "passed": true,
+   "detail": "13,888 states, 97,216 ribbons, 6,582,912 pieces; worst defect 2.4e-15"
+  },
+  {
+   "name": "A 29 tiles: the bound holds",
+   "passed": true,
+   "detail": "largest |net + (2 / sqrt 5) x| 1.000000000; lower index 2 at both cut rungs: 1.000000, at one: 0.723607, at none: 0.447214"
+  },
+  {
+   "name": "B w55: the statement holds to 1e-9",
+   "passed": true,
+   "detail": "60 states, 4,740 ribbons, 2,571,827,640 pieces; worst defect 4.3e-13"
+  },
+  {
+   "name": "B w55: the bound holds",
+   "passed": true,
+   "detail": "largest |net + (2 / sqrt 5) x| 1.000000000; lower index 2 at both cut rungs: 1.000000, at one: 0.723607, at none: 0.447214"
+  },
+  {
+   "name": "C 3,571 tiles, beta 0: K within 5% of 0.766",
+   "passed": false,
+   "detail": "K = 0.6753(0.0036), off by 11.8%; |r| from 5 to 13.8; up to half of it 0.5889(0.0018); strain taken out 0.6754(0.0036); integrated time of the energy 0.43 readings"
+  },
+  {
+   "name": "C 3,571 tiles, beta 1: K within 8% of 2.57",
+   "passed": true,
+   "detail": "K = 2.8129(0.0263), off by 9.5%; |r| from 5 to 13.8; up to half of it 37.0414(5.1261); strain taken out 2.8146(0.0264); integrated time of the energy 0.49 readings"
+  },
+  {
+   "name": "C 9,349 tiles, beta 0: K within 5% of 0.766",
+   "passed": false,
+   "detail": "K = 0.6863(0.0062), off by 10.4%; |r| from 5 to 22.3; up to half of it 0.7483(0.0056); strain taken out 0.6863(0.0062); integrated time of the energy 0.50 readings"
+  },
+  {
+   "name": "C 9,349 tiles, beta 1: K within 8% of 2.57",
+   "passed": true,
+   "detail": "K = 2.4145(0.0172), off by 6.1%; |r| from 5 to 22.3; up to half of it 3.4183(0.0220); strain taken out 2.4148(0.0172); integrated time of the energy 0.49 readings"
+  }
+ ],
+ "findings": [],
+ "seconds": 0.0,
+ "part D, reported": {
+  "3571/0": {
+   "M5's K": 0.766,
+   "from (4/5) <w^2>": [
+    0.9521686390232074,
+    0.009767138440104703
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    0.7218982526993237,
+    0.005709605437617306
+   ],
+   "from <net^2>, one constant": [
+    0.6850366899326062,
+    0.005109443018838673
+   ],
+   "largest |b|": 1.0000000000000036
+  },
+  "3571/1": {
+   "M5's K": 2.57,
+   "from (4/5) <w^2>": [
+    -187.64982146061988,
+    130.992274895064
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    3.2683572105628644,
+    0.031009156741295934
+   ],
+   "from <net^2>, one constant": [
+    2.7982204904487697,
+    0.02259266592403492
+   ],
+   "largest |b|": 1.0000000000000029
+  },
+  "9349/0": {
+   "M5's K": 0.766,
+   "from (4/5) <w^2>": [
+    0.813233791534938,
+    0.0032571660149928344
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    0.6943699300476635,
+    0.002382530949967411
+   ],
+   "from <net^2>, one constant": [
+    0.6836325647578362,
+    0.002315971093088168
+   ],
+   "largest |b|": 1.0000000000000053
+  },
+  "9349/1": {
+   "M5's K": 2.57,
+   "from (4/5) <w^2>": [
+    3.951481258066672,
+    0.052246140973315626
+   ],
+   "from <net^2>, one constant per kind of cut rungs": [
+    2.495109934945248,
+    0.01957877432391836
+   ],
+   "from <net^2>, one constant": [
+    2.4177954461455986,
+    0.01840689330836213
+   ],
+   "largest |b|": 1.0000000000000047
+  }
+ }
+}

@@ -1,0 +1,126 @@
+  g30p_pilot: 1 of 224 jobs, 3 s
+  g30p_pilot: 84 of 224 jobs, 63 s
+  g30p_pilot: 182 of 224 jobs, 124 s
+  g30p_pilot: 224 of 224 jobs, 145 s
+  76 tiles, beta (0.0, 0.25): tau_E at most 3.4 sweeps, states every 17; window found in 16 of 16
+  76 tiles, beta (0.25, 0.5): tau_E at most 3.4 sweeps, states every 17; window found in 16 of 16
+  76 tiles, beta (0.5, 0.75): tau_E at most 3.0 sweeps, states every 16; window found in 16 of 16
+  76 tiles, beta (0.75, 1.0): tau_E at most 2.9 sweeps, states every 15; window found in 16 of 16
+  76 tiles, beta (1.0, 1.25): tau_E at most 2.7 sweeps, states every 14; window found in 16 of 16
+  76 tiles, beta (1.25, 1.5): tau_E at most 2.7 sweeps, states every 14; window found in 16 of 16
+  76 tiles, beta (1.5, 1.75): tau_E at most 2.7 sweeps, states every 14; window found in 16 of 16
+  76 tiles, beta (1.75, 2.0): tau_E at most 2.5 sweeps, states every 13; window found in 16 of 16
+  76 tiles, beta (2.0, 2.25): tau_E at most 3.6 sweeps, states every 18; window found in 16 of 16
+  76 tiles, beta (2.25, 2.5): tau_E at most 3.6 sweeps, states every 18; window found in 16 of 16
+  76 tiles, beta (2.5, 3.0): tau_E at most 2.9 sweeps, states every 15; window found in 16 of 16
+  76 tiles, beta (3.0, 3.5): tau_E at most 3.3 sweeps, states every 17; window found in 16 of 16
+  76 tiles, beta (3.5, 4.0): tau_E at most 3.3 sweeps, states every 17; window found in 16 of 16
+  199 tiles, beta (0.0, 0.25): tau_E at most 5.7 sweeps, states every 29; window found in 16 of 16
+  199 tiles, beta (0.25, 0.5): tau_E at most 5.7 sweeps, states every 29; window found in 16 of 16
+  199 tiles, beta (0.5, 0.75): tau_E at most 4.1 sweeps, states every 21; window found in 16 of 16
+  199 tiles, beta (0.75, 1.0): tau_E at most 4.8 sweeps, states every 25; window found in 16 of 16
+  199 tiles, beta (1.0, 1.25): tau_E at most 4.8 sweeps, states every 25; window found in 16 of 16
+  199 tiles, beta (1.25, 1.5): tau_E at most 4.5 sweeps, states every 23; window found in 16 of 16
+  199 tiles, beta (1.5, 1.75): tau_E at most 4.7 sweeps, states every 24; window found in 16 of 16
+  199 tiles, beta (1.75, 2.0): tau_E at most 5.3 sweeps, states every 27; window found in 16 of 16
+  199 tiles, beta (2.0, 2.25): tau_E at most 6.0 sweeps, states every 30; window found in 16 of 16
+  199 tiles, beta (2.25, 2.5): tau_E at most 6.0 sweeps, states every 30; window found in 16 of 16
+  199 tiles, beta (2.5, 3.0): tau_E at most 10.5 sweeps, states every 53; window found in 16 of 16
+  199 tiles, beta (3.0, 3.5): tau_E at most 10.5 sweeps, states every 53; window found in 16 of 16
+  199 tiles, beta (3.5, 4.0): tau_E at most 9.3 sweeps, states every 47; window found in 16 of 16
+  g30p: 1 of 416 jobs, 20 s
+  g30p: 7 of 416 jobs, 85 s
+  g30p: 13 of 416 jobs, 151 s
+  g30p: 19 of 416 jobs, 212 s
+  g30p: 28 of 416 jobs, 277 s
+  g30p: 38 of 416 jobs, 344 s
+  g30p: 54 of 416 jobs, 407 s
+  g30p: 69 of 416 jobs, 467 s
+  g30p: 89 of 416 jobs, 531 s
+  g30p: 108 of 416 jobs, 591 s
+  g30p: 129 of 416 jobs, 654 s
+  g30p: 151 of 416 jobs, 716 s
+  g30p: 178 of 416 jobs, 777 s
+  g30p: 234 of 416 jobs, 837 s
+  g30p: 343 of 416 jobs, 898 s
+  g30p: 416 of 416 jobs, 959 s
+[pass] A slope, 76 tiles, beta 0.0 and 0.25: slope -0.25406 +- 0.00210, z -1.94, p 0.053; 11 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 0.0 and 0.25: chi2 5.5 on 9, p 0.79; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 0.0 and 0.25: chi2 14.5 on 14, p 0.412; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 0.25 and 0.5: slope -0.24914 +- 0.00218, z +0.40, p 0.692; 10 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 0.25 and 0.5: chi2 9.5 on 8, p 0.303; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 0.25 and 0.5: chi2 15.7 on 13, p 0.264; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 0.5 and 0.75: slope -0.25064 +- 0.00224, z -0.29, p 0.775; 10 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 0.5 and 0.75: chi2 7.0 on 8, p 0.541; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 0.5 and 0.75: chi2 10.5 on 12, p 0.569; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 0.75 and 1.0: slope -0.24859 +- 0.00236, z +0.60, p 0.549; 10 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 0.75 and 1.0: chi2 8.9 on 8, p 0.355; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 0.75 and 1.0: chi2 10.6 on 12, p 0.566; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 1.0 and 1.25: slope -0.25358 +- 0.00257, z -1.39, p 0.164; 9 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 1.0 and 1.25: chi2 16.4 on 7, p 0.0215; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 1.0 and 1.25: chi2 19.2 on 10, p 0.0381; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 1.25 and 1.5: slope -0.24971 +- 0.00286, z +0.10, p 0.919; 7 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 1.25 and 1.5: chi2 5.1 on 5, p 0.401; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 1.25 and 1.5: chi2 5.2 on 8, p 0.74; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 1.5 and 1.75: slope -0.25018 +- 0.00323, z -0.06, p 0.955; 6 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 1.5 and 1.75: chi2 1.3 on 4, p 0.865; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 1.5 and 1.75: chi2 3.6 on 7, p 0.821; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 1.75 and 2.0: slope -0.25525 +- 0.00378, z -1.39, p 0.165; 5 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 1.75 and 2.0: chi2 4.0 on 3, p 0.266; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 1.75 and 2.0: chi2 6.7 on 6, p 0.353; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 2.0 and 2.25: slope -0.24767 +- 0.00458, z +0.51, p 0.61; 4 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 2.0 and 2.25: chi2 3.6 on 2, p 0.162; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 2.0 and 2.25: chi2 5.7 on 5, p 0.334; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 2.25 and 2.5: slope -0.24947 +- 0.00550, z +0.10, p 0.924; 4 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 2.25 and 2.5: chi2 1.7 on 2, p 0.418; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 2.25 and 2.5: chi2 3.4 on 4, p 0.489; pilot windows 16 of 16
+[pass] A slope, 76 tiles, beta 2.5 and 3.0: slope -0.49580 +- 0.00823, z +0.51, p 0.61; 3 levels; pilot windows 16 of 16
+[pass] A fit, 76 tiles, beta 2.5 and 3.0: chi2 0.0 on 1, p 0.879; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 2.5 and 3.0: chi2 0.3 on 3, p 0.959; pilot windows 16 of 16
+[UNJUDGED] A slope, 76 tiles, beta 3.0 and 3.5: fewer than three levels above 100 counts; slope -0.49955 +- 0.01361, z +0.03, p 0.974; 2 levels; pilot windows 16 of 16
+[UNJUDGED] A fit, 76 tiles, beta 3.0 and 3.5: fewer than three levels above 100 counts; chi2 0.0 on 0, p nan; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 3.0 and 3.5: chi2 0.1 on 2, p 0.97; pilot windows 16 of 16
+[UNJUDGED] A slope, 76 tiles, beta 3.5 and 4.0: fewer than three levels above 100 counts; slope -0.51132 +- 0.02154, z -0.53, p 0.599; 2 levels; pilot windows 16 of 16
+[UNJUDGED] A fit, 76 tiles, beta 3.5 and 4.0: fewer than three levels above 100 counts; chi2 0.0 on 0, p nan; pilot windows 16 of 16
+[pass] B, 76 tiles, beta 3.5 and 4.0: chi2 1.3 on 2, p 0.522; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 0.0 and 0.25: slope -0.25458 +- 0.00188, z -2.44, p 0.0149; 14 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 0.0 and 0.25: chi2 4.1 on 12, p 0.982; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 0.0 and 0.25: chi2 16.9 on 20, p 0.662; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 0.25 and 0.5: slope -0.25052 +- 0.00189, z -0.27, p 0.785; 13 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 0.25 and 0.5: chi2 6.2 on 11, p 0.863; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 0.25 and 0.5: chi2 10.0 on 20, p 0.969; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 0.5 and 0.75: slope -0.24937 +- 0.00188, z +0.33, p 0.738; 13 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 0.5 and 0.75: chi2 15.3 on 11, p 0.168; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 0.5 and 0.75: chi2 20.5 on 19, p 0.363; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 0.75 and 1.0: slope -0.24994 +- 0.00193, z +0.03, p 0.973; 12 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 0.75 and 1.0: chi2 3.7 on 10, p 0.961; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 0.75 and 1.0: chi2 17.2 on 17, p 0.439; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 1.0 and 1.25: slope -0.25174 +- 0.00196, z -0.89, p 0.374; 12 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 1.0 and 1.25: chi2 4.6 on 10, p 0.918; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 1.0 and 1.25: chi2 16.1 on 16, p 0.444; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 1.25 and 1.5: slope -0.25062 +- 0.00205, z -0.31, p 0.76; 11 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 1.25 and 1.5: chi2 9.4 on 9, p 0.397; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 1.25 and 1.5: chi2 14.4 on 15, p 0.499; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 1.5 and 1.75: slope -0.24968 +- 0.00218, z +0.15, p 0.884; 10 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 1.5 and 1.75: chi2 15.8 on 8, p 0.0454; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 1.5 and 1.75: chi2 20.2 on 13, p 0.0901; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 1.75 and 2.0: slope -0.24880 +- 0.00236, z +0.51, p 0.61; 9 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 1.75 and 2.0: chi2 14.2 on 7, p 0.0479; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 1.75 and 2.0: chi2 16.1 on 11, p 0.137; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 2.0 and 2.25: slope -0.24922 +- 0.00264, z +0.29, p 0.769; 8 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 2.0 and 2.25: chi2 2.4 on 6, p 0.884; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 2.0 and 2.25: chi2 5.0 on 9, p 0.83; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 2.25 and 2.5: slope -0.24548 +- 0.00304, z +1.49, p 0.137; 7 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 2.25 and 2.5: chi2 5.9 on 5, p 0.316; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 2.25 and 2.5: chi2 8.9 on 7, p 0.26; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 2.5 and 3.0: slope -0.50227 +- 0.00479, z -0.47, p 0.636; 4 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 2.5 and 3.0: chi2 0.2 on 2, p 0.907; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 2.5 and 3.0: chi2 1.5 on 5, p 0.914; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 3.0 and 3.5: slope -0.49659 +- 0.00688, z +0.50, p 0.62; 3 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 3.0 and 3.5: chi2 0.0 on 1, p 0.897; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 3.0 and 3.5: chi2 2.7 on 3, p 0.442; pilot windows 16 of 16
+[pass] A slope, 199 tiles, beta 3.5 and 4.0: slope -0.51723 +- 0.01066, z -1.62, p 0.106; 3 levels; pilot windows 16 of 16
+[pass] A fit, 199 tiles, beta 3.5 and 4.0: chi2 0.7 on 1, p 0.39; pilot windows 16 of 16
+[pass] B, 199 tiles, beta 3.5 and 4.0: chi2 3.4 on 2, p 0.187; pilot windows 16 of 16
+[pass] not more than a fifth of the pairs unjudged: 0 of 26
+G30P INCOMPLETE: 75 pass, 0 fail, 4 unjudged of 79 lines, 0 findings, 1104.2 s

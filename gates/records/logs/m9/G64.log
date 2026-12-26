@@ -1,0 +1,108 @@
+  2.1        ('disc', 3.0)                   1.0147 (0.0467)
+  2.1        ('disc', 6.0)                   1.0314 (0.0390)
+  2.1        ('disc', 10.0)                  0.9689 (0.0287)
+  2.1        ('disc', 14.0)                  0.9874 (0.0325)
+  2.2        ('ellipse', 12.0, 4.0, 0.0)     1.0642 (0.0344)
+  2.2        ('ellipse', 12.0, 4.0, 90.0)    0.9334 (0.0292)
+  forms      ('disc', 3.0)                   0.7255 (0.0599)
+  forms      ('disc', 6.0)                   0.7374 (0.0527)
+  forms      ('disc', 10.0)                  0.6927 (0.0401)
+  forms      ('disc', 14.0)                  0.7060 (0.0323)
+  forms      ('ellipse', 12.0, 4.0, 0.0)     0.7609 (0.0408)
+  forms      ('ellipse', 12.0, 4.0, 90.0)    0.6673 (0.0429)
+  2.3        mean                            0.7150 (0.0379)
+  2.4        beta 0 / beta 2                 5.6704 (0.4853)
+  2.5        pore                           -1.4500 (0.9197)
+  2.5        pin                            -1.8000 (0.8557)
+  2.5 M9's recipe pore                           -1.4500 (0.9191)
+  2.5 M9's recipe pin                            -1.8000 (0.9053)
+  2.6        class M, pore - ghost          16.4750 (1.8801)
+  3.1        pore                            0.0566 (0.0047)
+  3.1        pore_v0.03                      0.0553 (0.0060)
+  3.1        pore_v1                         0.0577 (0.0068)
+  3.1        pore_straight                   0.0593 (0.0063)
+  3.1        pore_uniform                    0.0537 (0.0062)
+  3.2        pore_v0.03                      0.9977 (0.0037)
+  3.2        pore_v1                         1.0000 (0.0035)
+  3.2        pore_straight                   1.0015 (0.0038)
+  3.2        pore_uniform                    0.9962 (0.0033)
+  3.3        pore / long anneal              1.0077 (0.0057)
+  4.1        quench                          0.0363 (0.0009)
+  4.1        v0.3                            0.1722 (0.0117)
+  4.1        v0.03                           0.3375 (0.0156)
+  4.2        v0.3 - quench                   0.1359 (0.0118)
+  4.2        v0.03 - v0.3                    0.1653 (0.0188)
+  4.2 M9's recipe v0.3 - quench                   0.1359 (0.0118)
+  4.2 M9's recipe v0.03 - v0.3                    0.1653 (0.0195)
+  4.3        quench, 6                       0.0107 (0.0013)
+  4.3        quench, 10                      0.0080 (0.0013)
+  4.3        quench, both                    0.0090 (0.0008)
+  4.3        v0.3, 6                         0.0422 (0.0134)
+  4.3        v0.3, 10                        0.0493 (0.0115)
+  4.3        v0.3, both                      0.0465 (0.0078)
+  4.3        v0.03, 6                        0.0402 (0.0216)
+  4.3        v0.03, 10                       0.0541 (0.0192)
+  4.3        v0.03, both                     0.0484 (0.0143)
+  5.1        100                             0.9797 (0.0328)
+  5.1        300                             0.9877 (0.0363)
+  5.1        1000                            0.9137 (0.0442)
+  5.1        3000                            0.9708 (0.0629)
+  5.1        10000                           0.9429 (0.0822)
+  5.1        30000                           0.9186 (0.0807)
+  6.1        3                               0.6374 (0.0400)
+  6.1        6                               0.6353 (0.0208)
+  6.1        10                              0.6416 (0.0212)
+  6.1 in 45  3                               0.7183 (0.0343)
+  6.1 in 45  6                               0.7087 (0.0194)
+  6.1 in 45  10                              0.7214 (0.0188)
+  7.1        pore_straight                   1.0184 (0.0150)
+  7.1        pore_uniform                    1.0118 (0.0152)
+  7.1        pore_heatbath                   1.0929 (0.0239)
+  7.2        heat bath                       1.0046 (0.0034)
+[pass] A 2.1: three errors within 0.25: target 1: ('disc', 3.0) 1.015, three errors 0.140; ('disc', 6.0) 1.031, three errors 0.117; ('disc', 10.0) 0.969, three errors 0.086; ('disc', 14.0) 0.987, three errors 0.097; the whole line holds by the runner's program
+[pass] A 2.2: three errors within 0.25: target 1: ('ellipse', 12.0, 4.0, 0.0) 1.064, three errors 0.103; ('ellipse', 12.0, 4.0, 90.0) 0.933, three errors 0.088; the whole line holds by the runner's program
+[pass] A 2.3: three errors within 0.12: target 0.6: mean 0.715, three errors 0.114; the whole line holds by the runner's program
+[pass] A 2.5: three errors within 3: target 0: pore -1.450, three errors 2.759; pin -1.800, three errors 2.567; the whole line holds by the runner's program
+[pass] A 3.2: three errors within 0.1: target 1: pore_v0.03 0.998, three errors 0.011; pore_v1 1.000, three errors 0.010; pore_straight 1.002, three errors 0.011; pore_uniform 0.996, three errors 0.010; the whole line holds by the runner's program
+[pass] A 3.3: three errors within 0.1: target 1: pore / long anneal 1.008, three errors 0.017; the whole line holds by the runner's program
+[pass] A 4.3: three errors within 0.1: target 0.05: quench, 6 0.011, three errors 0.004; quench, 10 0.008, three errors 0.004; quench, both 0.009, three errors 0.002; v0.3, 6 0.042, three errors 0.040; v0.3, 10 0.049, three errors 0.034; v0.3, both 0.047, three errors 0.023; v0.03, 6 0.040, three errors 0.065; v0.03, 10 0.054, three errors 0.057; v0.03, both 0.048, three errors 0.043; the whole line holds by the runner's program
+[pass] A 7.1: three errors within 0.2: target 1: pore_straight 1.018, three errors 0.045; pore_uniform 1.012, three errors 0.045; pore_heatbath 1.093, three errors 0.072; the whole line holds by the runner's program
+[pass] A 7.2: three errors within 0.1: target 1: heat bath 1.005, three errors 0.010; the whole line holds by the runner's program
+[FAIL] B 6.1 above 0.6 with three errors taken off: radius 3: 0.637(0.040), less three errors 0.517; radius 6: 0.635(0.021), less three errors 0.573; radius 10: 0.642(0.021), less three errors 0.578; M9's own form (above 0.5) holds
+[pass] C 3.2, 4.1, 5.1 against M9's numbers: largest relative differences; 3.2: values 0.0e+00, errors 1.2e-16, verdicts pass and pass; 4.1: values 1.6e-16, errors 7.9e-15, verdicts pass and pass; 5.1: values 2.4e-16, errors 3.8e-15, verdicts pass and pass
+  beside 2.1: values 1.1e-08, errors 1.1e-08, verdicts pass and pass    DIFFERENT
+  beside 2.2: values 2.2e-08, errors 1.9e-08, verdicts pass and pass    DIFFERENT
+  beside 2.3: values 1.1e-08, errors 1.0e-08, verdicts pass and pass    DIFFERENT
+  beside 2.4: values 1.5e-10, errors 3.2e-10, verdicts pass and pass 
+  beside 2.5: values 0.0e+00, errors 5.5e-02, verdicts pass and pass    DIFFERENT
+  beside 2.6: values 0.0e+00, errors 1.2e-16, verdicts pass and pass 
+  beside 3.1: values 4.0e-15, errors 4.2e-14, verdicts pass and pass 
+  beside 3.2: values 0.0e+00, errors 1.2e-16, verdicts pass and pass 
+  beside 3.3: values 0.0e+00, errors 3.3e-14, verdicts pass and pass 
+  beside 4.1: values 1.6e-16, errors 7.9e-15, verdicts pass and pass 
+  beside 4.2: values 3.4e-16, errors 3.7e-02, verdicts pass and pass    DIFFERENT
+  beside 4.3: values 5.1e-15, errors 2.0e-14, verdicts pass and pass 
+  beside 5.1: values 2.4e-16, errors 3.8e-15, verdicts pass and pass 
+  beside 6.1: values 0.0e+00, errors 1.7e-16, verdicts pass and pass 
+  beside 7.1: values 0.0e+00, errors 1.5e-16, verdicts pass and pass 
+  beside 7.2: values 0.0e+00, errors 0.0e+00, verdicts pass and pass 
+  beside 2.5 with M9's recipe for the error: values 0.0e+00, errors 1.2e-16, verdicts pass and pass
+  beside 4.2 with M9's recipe for the error: values 3.4e-16, errors 2.3e-15, verdicts pass and pass
+[pass] D three conditions made again: 200 runs, 0 fields differ
+[pass] H the checks of these runs, of two runs on walls alone and of two long anneals by another hand: pore: 80 runs, 800 checks, 0 fail, 2080 numbers, 0 differ from M9's, 7597 pieces, 686331 passages at doors, largest move of net 2; pin: 80 runs, 800 checks, 0 fail, 2080 numbers, 0 differ from M9's, 7597 pieces, 0 passages at doors, largest move of net 0; doors_r6_v0.3: 40 runs, 400 checks, 0 fail, 1040 numbers, 0 differ from M9's, 3796 pieces, 23547 passages at doors, largest move of net 2; walls_b0: 1 runs, 1 checks, 0 fail, 2 numbers, 0 differ from M9's, 7 walls with their least numbers and ends; walls_b3: 1 runs, 1 checks, 0 fail, 2 numbers, 0 differ from M9's, 7 walls with their least numbers and ends; anneal_3000: 1 runs, 10 checks, 0 fail, 26 numbers, 0 differ from M9's, 94 pieces, 3643 passages at doors, largest move of net 1; anneal_30000: 1 runs, 10 checks, 0 fail, 26 numbers, 0 differ from M9's, 95 pieces, 25130 passages at doors, largest move of net 1
+[pass] J the walk model of the runs made again, the runner's own walk from the runner's own pieces: 40 runs; 533 of 741 pieces with a door carry 1136 mismatches, 7 to 20 such pieces in a run; 1 doors: 13.8 on 11, p = 0.242; 1 pairs: 43.2 on 26, p = 0.0183; 100 doors: 34.6 on 40, p = 0.713; 100 pairs: 42.1 on 40, p = 0.379; 10000 doors: 38.1 on 40, p = 0.555; 10000 pairs: 38.3 on 39, p = 0.501; strength, mean over the runs of M9's number minus own, and the largest common shift not excluded at three errors: 1 doors +0.005(0.006) of 0.114, at most 0.023, 1 pairs -0.006(0.020) of 0.580, at most 0.065, 100 doors +0.000(0.022) of 2.198, at most 0.065, 100 pairs -0.001(0.048) of 10.076, at most 0.146, 10000 doors -0.059(0.029) of 5.834, at most 0.145, 10000 pairs +0.052(0.028) of 15.343, at most 0.138; tables of the pieces that differ from M9's: none
+[pass] I strip and obstacle of every run from its state file, by geometry: 1440 runs, 1037577 tiles of strips and obstacles, 125211 tiles of the sampler's own lists in the runs made again; wrong: 0 
+[pass] beside I: the walls of part a cut again out of the stored tilings, their least numbers and wall ends: 1120 walls, 6720 numbers, 0 differ
+[pass] beside H: the ten checks of every run from its state file: 1440 runs, 12960 checks, 0 fail; 33600 numbers, 0 differ from M9's; 1440 files, 0 checksums wrong; 204 runs made again, 2448 arrays, 0 differ
+[pass] E seeds, hot starts, places: 1440 run seeds, all different; wrong: none
+[pass] F the ten checks: 1440 runs, 12960 checks judged from their numbers, every run with exactly the checks of its kind; runs in M9's record: recount 1440, tiles 1280, still 1280, doors_free 1280, doors_sum 1280, count 1280, pieces 1280, closed 1280, turnstile 1280, floor 1280; failures: none
+[FAIL] G 2.3 at 0.55 +- 0.11: mean 0.715(0.038); beside: by the rule of baf1549, which allows a miss of three errors, it holds (0.165 against 0.224); the committed line: miss 0.115, three errors 0.114, against 0.12
+[pass] G 3.1 at 15%: pore 0.057(0.005); pore_v0.03 0.055(0.006); pore_v1 0.058(0.007); pore_straight 0.059(0.006); pore_uniform 0.054(0.006)
+[pass] G 5.1 between 1 / 1.5 and 1.5 at 1,000 and 10,000: 1000 0.914(0.044); 10000 0.943(0.082)
+[pass] G 6.1 at 60%: in its own quantity, the share within 45 of the centre, no error taken off: 3 0.718(0.034); 6 0.709(0.019); 10 0.721(0.019); less three errors 0.615, 0.651, 0.665; beside, the whole cell of the committed text: 3 0.637(0.040); 6 0.635(0.021); 10 0.642(0.021), less three errors 0.517, 0.573, 0.578
+[pass] G 7.1 with heat bath: pore_straight 1.018(0.015); pore_uniform 1.012(0.015); pore_heatbath 1.093(0.024)
+G64 FAILED: 22 of 24 lines, 0 findings, 172.4 s
+
+real	2m53.399s
+user	1m55.328s
+sys	0m58.265s

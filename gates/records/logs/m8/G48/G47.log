@@ -1,0 +1,9 @@
+[pass] A core is the gated core: 42 files in both trees; comments only changed in ['src/__init__.py', 'src/lattice/json_io.py', 'src/lattice/state.py']; code changed in none; new: ['src/lattice/long_cells.py', 'src/sampler/fast/front.py', 'src/sampler/fast/kernel_front.c']
+[pass] B doors: 38 bad arguments, accepted: none
+[pass] C fuzz: 4664 pieces, 200026702 attempts, nothing broken
+[pass] D warnings and sanitizers: 0 warnings; 689 pieces, 30128217 attempts, nothing broken; tests: ['25 passed in 17.98s']
+[pass] E six builds: 24 cases; differing from gcc -O0: none
+[pass] F cuts and snapshots: different from the uncut run: none
+[pass] G killed store: 19 kills, 0 torn lines skipped, 16 seeds, equal to the uninterrupted run: True, each once: True
+[pass] H no compiler: 25 skipped in 0.17s
+G47 PASSED: 8 of 8 lines, 0 findings, 261.9 s

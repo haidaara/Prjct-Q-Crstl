@@ -1,0 +1,61 @@
+  clean: 71 passed in 644.35s (0:10:44) (648 s)
+  a1: 3 failed, 68 passed in 652.99s (0:10:52) (657 s)
+  a2: 5 failed, 66 passed in 736.44s (0:12:16) (741 s)
+  a3: 1 failed, 70 passed in 745.21s (0:12:25) (749 s)
+  a4: 4 failed, 67 passed in 609.45s (0:10:09) (613 s)
+  a5: 2 failed, 69 passed in 611.82s (0:10:11) (615 s)
+  a7: 13 failed, 58 passed in 596.51s (0:09:56) (599 s)
+  a6: 4 failed, 67 passed in 620.96s (0:10:20) (624 s)
+  a8: 13 failed, 59 passed in 299.52s (0:04:59) (301 s)
+  a9: 2 failed, 70 passed in 299.00s (0:04:58) (300 s)
+  a10: 7 failed, 65 passed in 224.16s (0:03:44) (225 s)
+  a11: 1 failed, 71 passed in 240.90s (0:04:00) (242 s)
+  b1: ..FFFF.F................. (205 s)
+  b2: 5 failed, 67 passed in 260.40s (0:04:20) (262 s)
+  b3: 4 failed, 68 passed in 320.45s (0:05:20) (322 s)
+  b4: 2 failed, 70 passed in 308.16s (0:05:08) (309 s)
+  c1: 1 failed, 71 passed in 317.08s (0:05:17) (318 s)
+  c2: 2 failed, 70 passed in 312.17s (0:05:12) (314 s)
+  d1: 21 failed, 51 passed in 125.48s (0:02:05) (127 s)
+  c3: 3 failed, 69 passed in 309.21s (0:05:09) (310 s)
+  d2: 5 failed, 67 passed in 533.17s (0:08:53) (538 s)
+  d3: 10 failed, 62 passed in 940.25s (0:15:40) (944 s)
+  d4: 2 failed, 70 passed in 1003.24s (0:16:43) (1007 s)
+  w1: 3 failed, 69 passed in 641.41s (0:10:41) (645 s)
+  w2: 1 failed, 71 passed in 307.72s (0:05:07) (309 s)
+  w3: 1 failed, 71 passed in 237.22s (0:03:57) (238 s)
+  e1: 1 failed, 71 passed in 218.07s (0:03:38) (219 s)
+  e2: 1 failed, 71 passed in 266.38s (0:04:26) (268 s)
+  e3: 2 failed, 70 passed in 396.06s (0:06:36) (397 s)
+  d5: 1 failed, 71 passed in 345.79s (0:05:45) (347 s)
+[pass] the copy without a fault passes tests/m9: 71 passed in 644.35s (0:10:44)
+[pass] a1 caught: interpolation weights exchanged: 3 failed, 68 passed in 652.99s (0:10:52); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it
+[pass] a2 caught: place read at the vertex: 5 failed, 66 passed in 736.44s (0:12:16); test_arrival.py::test_a_flip_and_its_reverse_read_the_same_place, test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]
+[pass] a3 caught: no stop behind the front: 1 failed, 70 passed in 745.21s (0:12:25); test_arrival.py::test_flips_stop_behind_the_front_when_asked
+[pass] a4 caught: arrival length stays 0 without freeze: 4 failed, 67 passed in 609.45s (0:10:09); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]
+[pass] a5 caught: run_profile books no door: 2 failed, 69 passed in 611.82s (0:10:11); test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_runs.py::test_a_reading_does_not_touch_the_run
+[pass] a6 caught: in and out exchanged in the ledger: 4 failed, 67 passed in 620.96s (0:10:20); test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_runs.py::test_a_reading_does_not_touch_the_run, test_runs.py::test_every_check_can_fail, test_runs.py::test_losses_are_booked_with_what_came_in_taken_off
+[pass] a7 caught: edge named by its upper end: 13 failed, 58 passed in 596.51s (0:09:56); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] and 7 more
+[pass] a8 caught: advance books no door: 13 failed, 59 passed in 299.52s (0:04:59); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3] and 7 more
+[pass] a9 caught: waiting time one attempt short: 2 failed, 70 passed in 299.00s (0:04:58); test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin], test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore]
+[pass] a10 caught: three neighbours not refreshed: 7 failed, 65 passed in 224.16s (0:03:44); test_arrival.py::test_a_snapshot_brings_back_the_whole_run, test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pin], test_arrival.py::test_at_one_temperature_it_repeats_the_open_sampler[pore], test_runs.py::test_a_reading_does_not_touch_the_run, test_runs.py::test_door_count_after_a_hot_history_starts_at_zero, test_runs.py::test_every_check_can_fail and 1 more
+[pass] a11 caught: heat bath always accepts at energy change 0: 1 failed, 71 passed in 240.90s (0:04:00); test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath]
+[pass] b1 caught: class lists not built again after run_profile: ..FFFF.F.................; 
+[pass] b2 caught: the two periods exchanged: 5 failed, 67 passed in 260.40s (0:04:20); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_flips_stop_behind_the_front_when_asked, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]
+[pass] b3 caught: clock of the profile not set to zero: 4 failed, 68 passed in 320.45s (0:05:20); test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pin], test_arrival.py::test_a_front_past_an_obstacle_follows_the_exact_probabilities[pore], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]
+[pass] b4 caught: door ledger not restored: 2 failed, 70 passed in 308.16s (0:05:08); test_arrival.py::test_a_snapshot_brings_back_the_whole_run, test_runs.py::test_a_reading_does_not_touch_the_run
+[pass] c1 caught: the other front is left out: 1 failed, 71 passed in 317.08s (0:05:17); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way
+[pass] c2 caught: the way along the outline is left out: 2 failed, 70 passed in 312.17s (0:05:12); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_bent_map_of_a_disc_is_the_way_round_it
+[pass] c3 caught: one front in place of two: 3 failed, 69 passed in 309.21s (0:05:09); test_arrival.py::test_a_nearly_round_ellipse_gives_the_map_of_the_disc_which_is_nowhere_a_shorter_way, test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[heat_bath], test_arrival.py::test_without_a_pore_it_repeats_the_front_sampler_move_for_move[metropolis]
+[pass] d1 caught: angles of the two tiles exchanged: 21 failed, 51 passed in 125.48s (0:02:05); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_a_neck_of_two_tiles_has_no_doors, test_arrival.py::test_doors_book_every_single_passage_and_no_other, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2] and 15 more
+[pass] d2 caught: signs of entry and exit in the floor: 5 failed, 67 passed in 533.17s (0:08:53); test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pin], test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pore], test_arrival.py::test_forced_mismatches_of_m7, test_arrival.py::test_pieces_keep_what_flips_cannot_change[pin], test_arrival.py::test_pieces_keep_what_flips_cannot_change[pore]
+[pass] d3 caught: every wall end is a door: 10 failed, 62 passed in 940.25s (0:15:40); test_arrival.py::test_a_door_is_a_turnstile, test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[0], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[1], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[2], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[3], test_arrival.py::test_doors_on_walls_cut_from_a_hot_tiling[5] and 4 more
+[pass] d4 caught: a mismatch at a pinned tile costs nothing: 2 failed, 70 passed in 1003.24s (0:16:43); test_arrival.py::test_forced_mismatches_against_every_state_of_a_small_cell[pin], test_arrival.py::test_forced_mismatches_of_m7
+[pass] w1 caught: a door that does not turn: 3 failed, 69 passed in 641.41s (0:10:41); test_walk_model.py::test_what_leaves_and_how[sides4-free4-1-0], test_walk_model.py::test_what_leaves_and_how[sides5-free5-1-1], test_walk_model.py::test_what_leaves_and_how[sides6-free6-0-1]
+[pass] w2 caught: equal sides vanish too: 1 failed, 71 passed in 307.72s (0:05:07); test_walk_model.py::test_what_leaves_and_how[sides6-free6-0-1]
+[pass] w3 caught: sign of the exit door: 1 failed, 71 passed in 237.22s (0:03:57); test_walk_model.py::test_signs_of_the_doors_agree_with_the_balance_law
+[pass] e1 caught: those that came in not taken off: 1 failed, 71 passed in 218.07s (0:03:38); test_runs.py::test_what_came_in_is_taken_off
+[pass] e2 caught: the run goes on from the settled copy: 1 failed, 71 passed in 266.38s (0:04:26); test_runs.py::test_a_reading_does_not_touch_the_run
+[pass] e3 caught: class F needs two doors: 2 failed, 70 passed in 396.06s (0:06:36); test_runs.py::test_classes, test_runs.py::test_losses_are_booked_with_what_came_in_taken_off
+[pass] d5 caught: the ends of a neck are doors: 1 failed, 71 passed in 345.79s (0:05:45); test_arrival.py::test_a_neck_of_two_tiles_has_no_doors
+G59b PASSED: 30 of 30 lines, 0 findings, 6753.8 s

@@ -1,0 +1,70 @@
+{
+ "gate": "G67",
+ "title": "Records and sources of M9, last commit of docs/m9: 901c626",
+ "commit": "ecbebc4e1760582363c17a5f8031e4edf417b704",
+ "passed": false,
+ "lines_passed": 3,
+ "lines_unjudged": 2,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "A as first written: every number of the record stands in a log, digit for digit",
+   "passed": false,
+   "detail": "420 of 444 numbers in exit-test.md, Section 3 on, M9-result-summary.md, lesson.md, research-note.md, Section 9 on; not found: 0.920, 0.856, 9,349, 30,000, 3,000, 10,000, 3,000, 2,400, 3,200, 12,600, 3,000, 10,000, 30,000, 3,000, 3,000, 3.10, 9,349, 3,000, 10,000, 21.9, 38.6, 3,000, 10,000, 30,000"
+  },
+  {
+   "name": "A as amended after a trial on the draft: without thousands separators, or in a committed log named by the paragraph",
+   "passed": false,
+   "detail": "437 of 444; found in no log: 0.920, 0.856, 2,400, 3,200, 12,600, 21.9, 38.6; beside: only a part of a longer number 9,349, 9,349"
+  },
+  {
+   "name": "A numbers looked at after the exit test had been read are marked so",
+   "passed": false,
+   "detail": "7 numbers stand only in the logs of after_the_fact.py; without the word: 0.115 (exit-test.md, Section 3 on), 1.16 (exit-test.md, Section 3 on), 0.115 (lesson.md)"
+  },
+  {
+   "name": "B no compiled file in git",
+   "passed": true,
+   "detail": "compiled files: none; scripts/m9/_build ignored: True"
+  },
+  {
+   "name": "C the lemma's newness rests on named checks",
+   "passed": false,
+   "detail": "'Independent review' 1 times; 'note 25' 0 times; what the sentences say is read by the gates thread"
+  },
+  {
+   "name": "D no source read in part carries a statement of the record",
+   "passed": true,
+   "detail": "1 rows, names looked for: Frachebourg, Han, Krapivsky, Redner, Schmiedeberg, Zhou; in the record: none"
+  },
+  {
+   "name": "E one unit for the density",
+   "passed": false,
+   "detail": "no unit found"
+  },
+  {
+   "name": "E one word for each class",
+   "passed": false,
+   "detail": "'unpaired' 4 times; 'forced' 0 times; what the sentences say is read by the gates thread"
+  },
+  {
+   "name": "F bands set with pilot numbers are named",
+   "passed": true,
+   "detail": "'\\b2\\.3\\b' 6 times; '\\b3\\.1\\b' 5 times; '\\b6\\.1\\b' 4 times; '\\b5\\.1\\b' 1 times; '\\b7\\.1\\b' 2 times; what the sentences say is read by the gates thread"
+  },
+  {
+   "name": "G nothing was weakened",
+   "passed": false,
+   "unjudged": "read by the gates thread from logs/m9/G67_changes.log",
+   "detail": ""
+  },
+  {
+   "name": "H amendments of the protocol",
+   "passed": false,
+   "unjudged": "read by the gates thread from G67_H.md",
+   "detail": ""
+  }
+ ],
+ "findings": [],
+ "seconds": 1.1
+}

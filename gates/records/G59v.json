@@ -1,0 +1,122 @@
+{
+ "gate": "G59v",
+ "title": "Planted faults, group v: violations that are no longer counted, tests of the M9 head 804c395",
+ "commit": "3a55f8f8384c2d6fc875116393d0d62f8b8c345a",
+ "passed": false,
+ "lines_passed": 9,
+ "lines_unjudged": 0,
+ "status": "FAILED",
+ "lines": [
+  {
+   "name": "the copy without a fault passes tests/m9/test_runs.py",
+   "passed": true,
+   "detail": "11 passed in 90.07s (0:01:30)"
+  },
+  {
+   "name": "v1 caught: pieces: a piece whose shape has changed is compared with itself",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 105.30s (0:01:45); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v2 caught: pieces: a piece that was not there at first is not counted",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 92.70s (0:01:32); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v3 caught: turnstile: a net number that has moved is not counted",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 90.77s (0:01:30); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v4 caught: turnstile: every piece is given two doors",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 108.36s (0:01:48); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v5 caught: floor: no net number lies below the floor",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 119.61s (0:01:59); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v6 caught: still: the vertices of the wall are compared with themselves",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 118.77s (0:01:58); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v7 caught: still: another number of wall vertices passes",
+   "passed": false,
+   "detail": "72 passed in 498.75s (0:08:18); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v8 caught: still: a vertex must be both on the rim and pinned to be watched",
+   "passed": true,
+   "detail": "2 failed, 9 passed in 144.55s (0:02:24); test_runs.py::test_every_check_can_fail, test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v9 caught: doors_free: a passage at an end that is no door is not counted",
+   "passed": true,
+   "detail": "1 failed, 10 passed in 102.12s (0:01:42); test_runs.py::test_every_violation_is_counted"
+  },
+  {
+   "name": "v10 caught: doors_free: every end of a piece counts as a door",
+   "passed": false,
+   "detail": "72 passed in 497.96s (0:08:17); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v11 caught: judge: a negative count passes",
+   "passed": false,
+   "detail": "72 passed in 471.96s (0:07:51); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v12 caught: recount: the energy is compared with itself",
+   "passed": false,
+   "detail": "72 passed in 500.35s (0:08:20); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v13 caught: tiles: the number is compared with itself",
+   "passed": false,
+   "detail": "72 passed in 432.66s (0:07:12); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v14 caught: doors_sum: what came in is not compared with the doors",
+   "passed": false,
+   "detail": "72 passed in 465.75s (0:07:45); ; all of tests/m9 was run"
+  },
+  {
+   "name": "v15 caught: count: the pieces are not counted",
+   "passed": false,
+   "detail": "72 passed in 330.15s (0:05:30); ; all of tests/m9 was run"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "S2",
+   "text": "v7 (still: another number of wall vertices passes) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v10 (doors_free: every end of a piece counts as a door) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v11 (judge: a negative count passes) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v12 (recount: the energy is compared with itself) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v13 (tiles: the number is compared with itself) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v14 (doors_sum: what came in is not compared with the doors) survives tests/m9 of 804c395"
+  },
+  {
+   "severity": "S2",
+   "text": "v15 (count: the pieces are not counted) survives tests/m9 of 804c395"
+  }
+ ],
+ "seconds": 2602.1
+}
