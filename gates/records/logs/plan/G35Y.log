@@ -1,0 +1,29 @@
+  g35y: 1 of 104 jobs, 3974 s
+  g35y: 3 of 104 jobs, 5677 s
+  g35y: 4 of 104 jobs, 5815 s
+  g35y: 5 of 104 jobs, 7521 s
+  g35y: 6 of 104 jobs, 7753 s
+  g35y: 7 of 104 jobs, 9358 s
+  g35y: 8 of 104 jobs, 9582 s
+  g35y: 9 of 104 jobs, 9704 s
+  g35y: 11 of 104 jobs, 9851 s
+  g35y: 13 of 104 jobs, 9999 s
+  g35y: 15 of 104 jobs, 10161 s
+  g35y: 19 of 104 jobs, 10260 s
+  g35y: 22 of 104 jobs, 10338 s
+  g35y: 30 of 104 jobs, 10399 s
+  g35y: 42 of 104 jobs, 10461 s
+  g35y: 58 of 104 jobs, 10524 s
+  g35y: 77 of 104 jobs, 10586 s
+  g35y: 95 of 104 jobs, 10647 s
+  g35y: 104 of 104 jobs, 10673 s
+  plain, first length: 41750 readings every 3 sweeps, trusted 15 of 16, own time 48.9 sweeps, chains hold 2192 (shortest), 2559 (mean) own times; s_b +0.00054(0.00556)
+  general, first length: 38584 readings every 3 sweeps, trusted 16 of 16, own time 46.9 sweeps, chains hold 2012 (shortest), 2469 (mean) own times; s_b -0.00622(0.00517)
+  open plain, first length: 41917 readings every 3 sweeps, trusted 15 of 16, own time 48.5 sweeps, chains hold 1864 (shortest), 2592 (mean) own times; s_b +0.00129(0.00558)
+  open rejection-free, first length: 39000 readings every 3 sweeps, trusted 15 of 16, own time 51.1 sweeps, chains hold 1536 (shortest), 2289 (mean) own times; s_b -0.00800(0.00539)
+  heat bath, first length: 64584 readings every 3 sweeps, trusted 13 of 16, own time 80.7 sweeps, chains hold 1993 (shortest), 2401 (mean) own times; s_b +0.01057(0.00566)
+  Python Metropolis, first length: 32200 readings every 3 sweeps, trusted 6 of 8, own time 48.5 sweeps, chains hold 1523 (shortest), 1991 (mean) own times; s_b -0.00181(0.00909)
+  Python rejection-free, first length: 20580 readings every 3 sweeps, trusted 8 of 8, own time 49.0 sweeps, chains hold 1033 (shortest), 1259 (mean) own times; s_b +0.01623(0.01014)
+  Python hastings, first length: 36400 readings every 3 sweeps, trusted 7 of 8, own time 82.1 sweeps, chains hold 1109 (shortest), 1331 (mean) own times; s_b -0.00697(0.00996)
+[pass] A 199 tiles, beta 3.0: s_b: mean -0.00026, chi2 10.3 on 7, p 0.0605 (resampled chains; chi-square law 0.173); per sampler value, trusted chains, shortest chain in own times: plain +0.00054(0.00556) [15/16, 2192], general -0.00622(0.00517) [16/16, 2012], open plain +0.00129(0.00558) [15/16, 1864], open rejection-free -0.00800(0.00539) [15/16, 1536], heat bath +0.01057(0.00566) [13/16, 1993], Python Metropolis -0.00181(0.00909) [6/8, 1523], Python rejection-free +0.01623(0.01014) [8/8, 1033], Python hastings -0.00697(0.00996) [7/8, 1109]
+G35y PASSED: 1 of 1 lines, 0 findings, 11672.5 s

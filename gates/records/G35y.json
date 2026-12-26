@@ -1,0 +1,240 @@
+{
+ "gate": "G35y",
+ "title": "The odd quantity of eight samplers, 199 tiles at beta 3, with chains that are long enough",
+ "commit": "7d8f30bfe9596b2e5dbeb79abb68c7de6235ffbd",
+ "passed": true,
+ "lines_passed": 1,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "A 199 tiles, beta 3.0: s_b",
+   "passed": true,
+   "detail": "mean -0.00026, chi2 10.3 on 7, p 0.0605 (resampled chains; chi-square law 0.173); per sampler value, trusted chains, shortest chain in own times: plain +0.00054(0.00556) [15/16, 2192], general -0.00622(0.00517) [16/16, 2012], open plain +0.00129(0.00558) [15/16, 1864], open rejection-free -0.00800(0.00539) [15/16, 1536], heat bath +0.01057(0.00566) [13/16, 1993], Python Metropolis -0.00181(0.00909) [6/8, 1523], Python rejection-free +0.01623(0.01014) [8/8, 1033], Python hastings -0.00697(0.00996) [7/8, 1109]"
+  }
+ ],
+ "findings": [],
+ "seconds": 11672.5,
+ "history": [
+  {
+   "sampler": "plain",
+   "when": "first length",
+   "readings": 41750,
+   "trusted": 15,
+   "chains": 16,
+   "shortest_in_own_times": 2191.5699958118057,
+   "mean_in_own_times": 2558.845313430312,
+   "own_time_sweeps": 48.94785915452371,
+   "out": ""
+  },
+  {
+   "sampler": "general",
+   "when": "first length",
+   "readings": 38584,
+   "trusted": 16,
+   "chains": 16,
+   "shortest_in_own_times": 2011.6539539346531,
+   "mean_in_own_times": 2469.079347002887,
+   "own_time_sweeps": 46.880631900512455,
+   "out": ""
+  },
+  {
+   "sampler": "open plain",
+   "when": "first length",
+   "readings": 41917,
+   "trusted": 15,
+   "chains": 16,
+   "shortest_in_own_times": 1864.1588122174674,
+   "mean_in_own_times": 2592.2753044824954,
+   "own_time_sweeps": 48.509893907701326,
+   "out": ""
+  },
+  {
+   "sampler": "open rejection-free",
+   "when": "first length",
+   "readings": 39000,
+   "trusted": 15,
+   "chains": 16,
+   "shortest_in_own_times": 1535.7130436459556,
+   "mean_in_own_times": 2289.213828847862,
+   "own_time_sweeps": 51.109249177865095,
+   "out": ""
+  },
+  {
+   "sampler": "heat bath",
+   "when": "first length",
+   "readings": 64584,
+   "trusted": 13,
+   "chains": 16,
+   "shortest_in_own_times": 1992.5840185058444,
+   "mean_in_own_times": 2401.206400910332,
+   "own_time_sweeps": 80.68944007751514,
+   "out": ""
+  },
+  {
+   "sampler": "Python Metropolis",
+   "when": "first length",
+   "readings": 32200,
+   "trusted": 6,
+   "chains": 8,
+   "shortest_in_own_times": 1522.8897834014995,
+   "mean_in_own_times": 1990.7865133521493,
+   "own_time_sweeps": 48.52353547309393,
+   "out": ""
+  },
+  {
+   "sampler": "Python rejection-free",
+   "when": "first length",
+   "readings": 20580,
+   "trusted": 8,
+   "chains": 8,
+   "shortest_in_own_times": 1033.0279032605813,
+   "mean_in_own_times": 1259.2922587044147,
+   "own_time_sweeps": 49.02753874110157,
+   "out": ""
+  },
+  {
+   "sampler": "Python hastings",
+   "when": "first length",
+   "readings": 36400,
+   "trusted": 7,
+   "chains": 8,
+   "shortest_in_own_times": 1108.8588202674478,
+   "mean_in_own_times": 1330.56287088418,
+   "own_time_sweeps": 82.07052999114192,
+   "out": ""
+  }
+ ],
+ "tables": {
+  "plain": [
+   0.0005354407651384401,
+   0.005564176535531789,
+   15,
+   16,
+   [],
+   2191.5699958118057,
+   2558.845313430312,
+   48.94785915452371
+  ],
+  "general": [
+   -0.006220502440329634,
+   0.005169186341765192,
+   16,
+   16,
+   [],
+   2011.6539539346531,
+   2469.079347002887,
+   46.880631900512455
+  ],
+  "open plain": [
+   0.001294100747750071,
+   0.005584718428615237,
+   15,
+   16,
+   [],
+   1864.1588122174674,
+   2592.2753044824954,
+   48.509893907701326
+  ],
+  "open rejection-free": [
+   -0.00800151077019552,
+   0.005393706125714684,
+   15,
+   16,
+   [],
+   1535.7130436459556,
+   2289.213828847862,
+   51.109249177865095
+  ],
+  "heat bath": [
+   0.010571297312729256,
+   0.0056557685578731125,
+   13,
+   16,
+   [],
+   1992.5840185058444,
+   2401.206400910332,
+   80.68944007751514
+  ],
+  "Python Metropolis": [
+   -0.0018050074353719262,
+   0.009090032231994106,
+   6,
+   8,
+   [],
+   1522.8897834014995,
+   1990.7865133521493,
+   48.52353547309393
+  ],
+  "Python rejection-free": [
+   0.01623197238799491,
+   0.010135489402231362,
+   8,
+   8,
+   [],
+   1033.0279032605813,
+   1259.2922587044147,
+   49.02753874110157
+  ],
+  "Python hastings": [
+   -0.006970809944836911,
+   0.009964507977474144,
+   7,
+   8,
+   [],
+   1108.8588202674478,
+   1330.56287088418,
+   82.07052999114192
+  ]
+ },
+ "groups": [
+  {
+   "name": "G35y plain: s_b",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "G35y general: s_b",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "G35y open plain: s_b",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "G35y open rejection-free: s_b",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "G35y heat bath: s_b",
+   "trusted": 13,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "G35y Python Metropolis: s_b",
+   "trusted": 6,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "G35y Python rejection-free: s_b",
+   "trusted": 8,
+   "chains": 8,
+   "flags": []
+  },
+  {
+   "name": "G35y Python hastings: s_b",
+   "trusted": 7,
+   "chains": 8,
+   "flags": []
+  }
+ ]
+}
