@@ -1,0 +1,39 @@
+  g34p: 1 of 64 jobs, 8 s
+  g34p: 13 of 64 jobs, 75 s
+  g34p: 25 of 64 jobs, 142 s
+  g34p: 37 of 64 jobs, 210 s
+  g34p: 49 of 64 jobs, 277 s
+  g34p: 61 of 64 jobs, 345 s
+  g34p: 64 of 64 jobs, 357 s
+76 tiles, 64 chains: one constant 1.35194, K 0.7397, chi2 1848.5 on 5, p 5e-05 (resampled chains; chi-square law 0); left of the spread 3.29%, errors 0.18%
+    q^2 N, value over the constant in percent (error): 51.1: +0.99(0.20), 51.1: +1.16(0.21), 70.6: +6.52(0.20), 133.8: -4.46(0.16), 192.3: -0.43(0.13), 192.3: -0.28(0.13)
+  g34p: 1 of 64 jobs, 12 s
+  g34p: 10 of 64 jobs, 74 s
+  g34p: 19 of 64 jobs, 137 s
+  g34p: 30 of 64 jobs, 201 s
+  g34p: 40 of 64 jobs, 264 s
+  g34p: 49 of 64 jobs, 330 s
+  g34p: 57 of 64 jobs, 390 s
+  g34p: 64 of 64 jobs, 431 s
+199 tiles, 64 chains: one constant 1.35134, K 0.7400, chi2 330.3 on 5, p 5e-05 (resampled chains; chi-square law 3.02e-69); left of the spread 1.20%, errors 0.18%
+    q^2 N, value over the constant in percent (error): 51.1: +0.88(0.23), 51.1: +0.95(0.21), 70.6: -1.63(0.18), 133.8: +1.96(0.15), 192.3: -0.67(0.13), 192.3: -0.45(0.13)
+  g34p: 1 of 64 jobs, 0 s
+  g34p: 64 of 64 jobs, 1 s
+521 tiles, 64 chains: one constant 1.34542, K 0.7433, chi2 41.0 on 5, p 5e-05 (resampled chains; chi-square law 9.2e-08); left of the spread 0.42%, errors 0.20%
+    q^2 N, value over the constant in percent (error): 51.1: -0.49(0.26), 51.1: -0.34(0.24), 70.6: +0.40(0.21), 133.8: -0.79(0.17), 192.3: +0.24(0.13), 192.3: +0.35(0.13)
+  g34p: 1 of 16 jobs, 0 s
+  g34p: 16 of 16 jobs, 0 s
+1364 tiles, 16 chains: one constant 1.33597, K 0.7485, chi2 5.8 on 5, p 0.159 (resampled chains; chi-square law 0.329); left of the spread 0.00%, errors 0.42%
+    q^2 N, value over the constant in percent (error): 51.1: +0.40(0.53), 51.1: -0.38(0.58), 70.6: -0.57(0.43), 133.8: +0.48(0.33), 192.3: -0.24(0.28), 192.3: +0.13(0.29)
+  g34p: 1 of 16 jobs, 0 s
+  g34p: 16 of 16 jobs, 0 s
+3571 tiles, 16 chains: one constant 1.33569, K 0.7487, chi2 9.9 on 5, p 0.0277 (resampled chains; chi-square law 0.0783); left of the spread 0.00%, errors 0.40%
+    q^2 N, value over the constant in percent (error): 51.1: -0.28(0.48), 51.1: +0.11(0.57), 70.6: -0.13(0.40), 133.8: -0.73(0.30), 192.3: +0.41(0.26), 192.3: +0.24(0.25)
+cells (76, 199, 521, 1364, 3571): the waves' q^2 N agree to 0.0%
+    stays: chi2 1952.7 on 20, p 0; pattern on 521 tiles in percent +0.31(0.11), +0.43(0.11), +1.03(0.10), -1.03(0.08), -0.44(0.07)
+    short waves: chi2 1046.1 on 20, p 5.79e-209; pattern on 521 tiles in percent +0.08(0.03), +0.11(0.03), +0.62(0.02), -0.53(0.02), -0.16(0.02)
+    strain: chi2 178.3 on 20, p 2.12e-27; pattern on 521 tiles in percent +0.02(0.03), +0.03(0.03), +0.84(0.02), -0.74(0.02), -0.08(0.02)
+cells (199, 521, 1364, 3571): the waves' q^2 N agree to 0.0%
+    stays: chi2 312.0 on 15, p 1.78e-57; pattern on 521 tiles in percent +0.19(0.14), +0.30(0.13), -0.76(0.11), +0.52(0.10), -0.20(0.08)
+    short waves: chi2 153.4 on 15, p 5.09e-25; pattern on 521 tiles in percent +0.20(0.07), +0.25(0.07), -0.59(0.06), +0.54(0.05), -0.25(0.05)
+    strain: chi2 13.3 on 15, p 0.582; pattern on 521 tiles in percent -0.29(0.07), -0.29(0.07), +0.68(0.06), -0.70(0.05), +0.33(0.05)
