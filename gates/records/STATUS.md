@@ -154,3 +154,37 @@ The audit found what my check had missed; each point below I looked up myself be
    attempts and an extrapolation, not 1e10). Pass lines for G24P and G34P and the sentences
    for G33 and G11 are in `gates/protocols/plan-gaps.md`.
 No verdict of a milestone changes by any of this.
+
+## 26 December 2026, 04:41 UTC: the parts of the plan of 11 December that had run narrower
+
+Pass lines in `gates/protocols/plan-gaps.md`, each fixed before its run; every outcome
+written from the record named, opened by me. No milestone verdict changes.
+
+| gap | what was missing | outcome | record |
+|---|---|---|---|
+| G37P | 304, 684, 796 tiles | passes, 46 of 46 | `G37P.json` |
+| G26P | streams of the samplers | **fails as written, 15 of 17**, class S3; my line A had no power against a shared stream | `G26P.json` |
+| G36P | more quenches | passes, 4 of 4; all 168 traps found have depth 2 | `G36P.json`, `logs/plan/G36P_depth.log` |
+| G32P | 521 and 1,364 tiles | **unjudged, 0 of 2**: the full count is out of reach. A sample on 521 tiles supports the law to 0.7%; that is support, not a pass | `G32P.json` |
+| G45P | | passes, 6 of 6 | `G45P.json` |
+| G30P | every pair of neighbouring temperatures | 75 of 79 pass, 4 unjudged, none fails | `G30P.json` |
+| G24P | error bar of the width | passes, 18 of 18, on 29 tiles | `G24P.json` |
+| G20P | the 44-tile supercell | **fails as written, 15 of 17**, class S3: flips do not join all tilings of the supercell (26,382 of 226,740 unreached, lowest energy 16 against 8); line P at beta 0 has no power there | `G20P.json` |
+| G35y | one line of G35 on chains long enough | passes, 1 of 1; **G35 is complete** | `G35y.json` |
+| G29P | twelve temperatures on three cells | 38 of 39 pass, 1 unjudged (76 tiles, beta 3), none fails; the lines at beta 3 and 3.5 can see little | `G29P.json` |
+| G34P | infinite temperature | **fails as written, 17 of 18**, class S3: on 521 tiles the six shortest waves give stiffnesses that differ by about half a percent (3% on 76, 1% on 199, falling as 1/N). The two routes to the stiffness agree: K 0.7505(0.0019) and 0.7522(0.0028) | `G34P.json`, `logs/plan/G34P_small_cells.log` |
+| G35P | the samplers on 1,364 tiles | passes, 36 of 36; seven lines of the specific heat are weak | `G35P.json` |
+| G33, G11 | control with two zones; 1e10 attempts | not run; said in a sentence each in the protocol | |
+
+What follows for the records:
+- **Stiffness from the modes** (M2, M5, M10): quote it from 1,364 tiles or more, or with the
+  limit of G34P.
+- **M5, energy at beta 1 on 1,364 tiles:** 0.15925(5) lies 3.3 errors above the gates' three
+  determinations (0.15907(2)); read as chance; a dated note stands in `docs/m5/exit-test.md`,
+  Section 3.2. The quoted 0.1601(1) stands.
+- **Specific heat at beta 3:** the slope lies above the fluctuations on three cells by 6 to
+  13%, within errors; give both routes if it is quoted.
+- **Ergodicity:** on supercells flips do not reach every tiling. For the cells of the
+  milestones the question stays open.
+- Still not met from the plan: G32 on 521 and 1,364 tiles; G41 on haidar's own Windows
+  computer (waits for haidar's word).
