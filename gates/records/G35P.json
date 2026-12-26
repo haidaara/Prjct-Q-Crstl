@@ -1,0 +1,534 @@
+{
+ "gate": "G35P",
+ "title": "The samplers on 1,364 tiles at beta 1 and 3",
+ "commit": "4ab8dbff0cee4f2ccd33eacf72fce1ee8607b415",
+ "passed": true,
+ "lines_passed": 36,
+ "lines_unjudged": 0,
+ "status": "PASSED",
+ "lines": [
+  {
+   "name": "beta 1.0, E/N: plain against heat bath",
+   "passed": true,
+   "detail": "0.159089 and 0.159093, z -0.07, p 0.947 on 30; at least 15 of 16 chains trusted; three errors are 0.10% of the value"
+  },
+  {
+   "name": "beta 1.0, E/N: plain against open rejection-free",
+   "passed": true,
+   "detail": "0.159089 and 0.159058, z +0.62, p 0.537 on 30; at least 16 of 16 chains trusted; three errors are 0.09% of the value"
+  },
+  {
+   "name": "beta 1.0, E/N: plain against python",
+   "passed": true,
+   "detail": "0.159089 and 0.159064, z +0.30, p 0.778 on 5; at least 3 of 4 chains trusted; three errors are 0.16% of the value"
+  },
+  {
+   "name": "beta 1.0, E/N: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "0.159093 and 0.159058, z +0.70, p 0.492 on 30; at least 15 of 16 chains trusted; three errors are 0.09% of the value"
+  },
+  {
+   "name": "beta 1.0, E/N: heat bath against python",
+   "passed": true,
+   "detail": "0.159093 and 0.159064, z +0.34, p 0.747 on 5; at least 3 of 4 chains trusted; three errors are 0.16% of the value"
+  },
+  {
+   "name": "beta 1.0, E/N: open rejection-free against python",
+   "passed": true,
+   "detail": "0.159058 and 0.159064, z -0.08, p 0.942 on 4; at least 3 of 4 chains trusted; three errors are 0.15% of the value"
+  },
+  {
+   "name": "beta 1.0, c: plain against heat bath",
+   "passed": true,
+   "detail": "0.163581 and 0.162956, z +0.64, p 0.527 on 29; at least 16 of 16 chains trusted; three errors are 1.79% of the value"
+  },
+  {
+   "name": "beta 1.0, c: plain against open rejection-free",
+   "passed": true,
+   "detail": "0.163581 and 0.163200, z +0.40, p 0.692 on 28; at least 16 of 16 chains trusted; three errors are 1.74% of the value"
+  },
+  {
+   "name": "beta 1.0, c: plain against python",
+   "passed": true,
+   "detail": "0.163581 and 0.163141, z +0.30, p 0.779 on 5; at least 4 of 4 chains trusted; three errors are 2.73% of the value (weak)"
+  },
+  {
+   "name": "beta 1.0, c: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "0.162956 and 0.163200, z -0.29, p 0.776 on 30; at least 16 of 16 chains trusted; three errors are 1.56% of the value"
+  },
+  {
+   "name": "beta 1.0, c: heat bath against python",
+   "passed": true,
+   "detail": "0.162956 and 0.163141, z -0.13, p 0.903 on 5; at least 4 of 4 chains trusted; three errors are 2.62% of the value (weak)"
+  },
+  {
+   "name": "beta 1.0, c: open rejection-free against python",
+   "passed": true,
+   "detail": "0.163200 and 0.163141, z +0.04, p 0.969 on 4; at least 4 of 4 chains trusted; three errors are 2.59% of the value (weak)"
+  },
+  {
+   "name": "beta 1.0, W2: plain against heat bath",
+   "passed": true,
+   "detail": "1.113559 and 1.113922, z -0.77, p 0.445 on 29; at least 15 of 16 chains trusted; three errors are 0.13% of the value"
+  },
+  {
+   "name": "beta 1.0, W2: plain against open rejection-free",
+   "passed": true,
+   "detail": "1.113559 and 1.114018, z -1.09, p 0.284 on 30; at least 15 of 16 chains trusted; three errors are 0.11% of the value"
+  },
+  {
+   "name": "beta 1.0, W2: plain against python",
+   "passed": true,
+   "detail": "1.113559 and 1.113678, z -0.16, p 0.883 on 4; at least 3 of 4 chains trusted; three errors are 0.21% of the value"
+  },
+  {
+   "name": "beta 1.0, W2: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "1.113922 and 1.114018, z -0.20, p 0.841 on 29; at least 15 of 16 chains trusted; three errors are 0.13% of the value"
+  },
+  {
+   "name": "beta 1.0, W2: heat bath against python",
+   "passed": true,
+   "detail": "1.113922 and 1.113678, z +0.31, p 0.771 on 5; at least 3 of 4 chains trusted; three errors are 0.21% of the value"
+  },
+  {
+   "name": "beta 1.0, W2: open rejection-free against python",
+   "passed": true,
+   "detail": "1.114018 and 1.113678, z +0.44, p 0.679 on 4; at least 3 of 4 chains trusted; three errors are 0.21% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: plain against heat bath",
+   "passed": true,
+   "detail": "0.011053 and 0.011045, z +0.32, p 0.75 on 30; at least 15 of 16 chains trusted; three errors are 0.64% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: plain against open rejection-free",
+   "passed": true,
+   "detail": "0.011053 and 0.011031, z +1.05, p 0.303 on 30; at least 15 of 16 chains trusted; three errors are 0.58% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: plain against python",
+   "passed": true,
+   "detail": "0.011053 and 0.011062, z -0.36, p 0.728 on 8; at least 15 of 16 chains trusted; three errors are 0.65% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "0.011045 and 0.011031, z +0.64, p 0.526 on 29; at least 16 of 16 chains trusted; three errors are 0.62% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: heat bath against python",
+   "passed": true,
+   "detail": "0.011045 and 0.011062, z -0.64, p 0.538 on 10; at least 4 of 4 chains trusted; three errors are 0.69% of the value"
+  },
+  {
+   "name": "beta 3.0, E/N: open rejection-free against python",
+   "passed": true,
+   "detail": "0.011031 and 0.011062, z -1.33, p 0.221 on 7; at least 4 of 4 chains trusted; three errors are 0.63% of the value"
+  },
+  {
+   "name": "beta 3.0, c: plain against heat bath",
+   "passed": true,
+   "detail": "0.153520 and 0.153984, z -0.43, p 0.67 on 30; at least 16 of 16 chains trusted; three errors are 2.11% of the value (weak)"
+  },
+  {
+   "name": "beta 3.0, c: plain against open rejection-free",
+   "passed": true,
+   "detail": "0.153520 and 0.153684, z -0.16, p 0.871 on 28; at least 16 of 16 chains trusted; three errors are 1.95% of the value"
+  },
+  {
+   "name": "beta 3.0, c: plain against python",
+   "passed": true,
+   "detail": "0.153520 and 0.155446, z -1.62, p 0.142 on 8; at least 4 of 4 chains trusted; three errors are 2.33% of the value (weak)"
+  },
+  {
+   "name": "beta 3.0, c: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "0.153984 and 0.153684, z +0.31, p 0.757 on 29; at least 16 of 16 chains trusted; three errors are 1.88% of the value"
+  },
+  {
+   "name": "beta 3.0, c: heat bath against python",
+   "passed": true,
+   "detail": "0.153984 and 0.155446, z -1.26, p 0.244 on 8; at least 4 of 4 chains trusted; three errors are 2.26% of the value (weak)"
+  },
+  {
+   "name": "beta 3.0, c: open rejection-free against python",
+   "passed": true,
+   "detail": "0.153684 and 0.155446, z -1.62, p 0.154 on 6; at least 4 of 4 chains trusted; three errors are 2.12% of the value (weak)"
+  },
+  {
+   "name": "beta 3.0, W2: plain against heat bath",
+   "passed": true,
+   "detail": "0.843805 and 0.843795, z +0.22, p 0.824 on 30; at least 14 of 16 chains trusted; three errors are 0.02% of the value"
+  },
+  {
+   "name": "beta 3.0, W2: plain against open rejection-free",
+   "passed": true,
+   "detail": "0.843805 and 0.843780, z +0.67, p 0.509 on 29; at least 16 of 16 chains trusted; three errors are 0.01% of the value"
+  },
+  {
+   "name": "beta 3.0, W2: plain against python",
+   "passed": true,
+   "detail": "0.843805 and 0.843804, z +0.01, p 0.99 on 9; at least 4 of 4 chains trusted; three errors are 0.01% of the value"
+  },
+  {
+   "name": "beta 3.0, W2: heat bath against open rejection-free",
+   "passed": true,
+   "detail": "0.843795 and 0.843780, z +0.38, p 0.706 on 28; at least 14 of 16 chains trusted; three errors are 0.01% of the value"
+  },
+  {
+   "name": "beta 3.0, W2: heat bath against python",
+   "passed": true,
+   "detail": "0.843795 and 0.843804, z -0.21, p 0.839 on 11; at least 14 of 16 chains trusted; three errors are 0.02% of the value"
+  },
+  {
+   "name": "beta 3.0, W2: open rejection-free against python",
+   "passed": true,
+   "detail": "0.843780 and 0.843804, z -0.64, p 0.542 on 8; at least 4 of 4 chains trusted; three errors are 0.01% of the value"
+  }
+ ],
+ "findings": [],
+ "seconds": 7168.3,
+ "weak": 7,
+ "held": {
+  "1.0": 2090.381868703155,
+  "3.0": 6277.657535682363
+ },
+ "tables": {
+  "1.0": {
+   "plain": {
+    "E/N": [
+     0.15908938782991203,
+     3.7384752936408256e-05,
+     16,
+     16,
+     []
+    ],
+    "c": [
+     0.16358055807743416,
+     0.0007527619237261245,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     1.1135587444195947,
+     0.0002936187556142018,
+     16,
+     16,
+     []
+    ]
+   },
+   "heat bath": {
+    "E/N": [
+     0.15909292521994134,
+     3.730079855020132e-05,
+     15,
+     16,
+     []
+    ],
+    "c": [
+     0.16295643326184106,
+     0.000619685462598201,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     1.1139222962579975,
+     0.0003661066960606595,
+     15,
+     16,
+     []
+    ]
+   },
+   "open rejection-free": {
+    "E/N": [
+     0.15905819281524927,
+     3.315628763001609e-05,
+     16,
+     16,
+     []
+    ],
+    "c": [
+     0.16319979626094056,
+     0.0005808359575798606,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     1.1140180545735685,
+     0.00030124411489878,
+     15,
+     16,
+     []
+    ]
+   },
+   "python": {
+    "E/N": [
+     0.1590644431567452,
+     7.444982293897553e-05,
+     3,
+     4,
+     []
+    ],
+    "c": [
+     0.16314090390275515,
+     0.0012832915772766525,
+     4,
+     4,
+     []
+    ],
+    "W2": [
+     1.1136780693691446,
+     0.0007045198382011556,
+     3,
+     4,
+     []
+    ]
+   }
+  },
+  "3.0": {
+   "plain": {
+    "E/N": [
+     0.011052941715542523,
+     1.558178328383291e-05,
+     15,
+     16,
+     []
+    ],
+    "c": [
+     0.15351986501372028,
+     0.0007863704107538216,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     0.8438046073603115,
+     2.8497300068892695e-05,
+     16,
+     16,
+     []
+    ]
+   },
+   "heat bath": {
+    "E/N": [
+     0.011045362903225806,
+     1.7740133332623614e-05,
+     16,
+     16,
+     []
+    ],
+    "c": [
+     0.15398427356098066,
+     0.000740267885327743,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     0.8437949884603786,
+     3.2023928338371116e-05,
+     14,
+     16,
+     []
+    ]
+   },
+   "open rejection-free": {
+    "E/N": [
+     0.011030700146627567,
+     1.442928907060549e-05,
+     16,
+     16,
+     []
+    ],
+    "c": [
+     0.15368369982967267,
+     0.0006154804722934598,
+     16,
+     16,
+     []
+    ],
+    "W2": [
+     0.8437797250641255,
+     2.3945670880829587e-05,
+     16,
+     16,
+     []
+    ]
+   },
+   "python": {
+    "E/N": [
+     0.011061514237202226,
+     1.8019501411697317e-05,
+     4,
+     4,
+     []
+    ],
+    "c": [
+     0.15544550924971356,
+     0.0008933367769838222,
+     4,
+     4,
+     []
+    ],
+    "W2": [
+     0.8438040977571166,
+     2.9679349492057712e-05,
+     4,
+     4,
+     []
+    ]
+   }
+  }
+ },
+ "groups": [
+  {
+   "name": "plain, beta 1.0: E",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "plain, beta 1.0: W2",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "plain, beta 1.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 1.0: E",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 1.0: W2",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 1.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 1.0: E",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 1.0: W2",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 1.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "python, beta 1.0: E",
+   "trusted": 3,
+   "chains": 4,
+   "flags": []
+  },
+  {
+   "name": "python, beta 1.0: W2",
+   "trusted": 3,
+   "chains": 4,
+   "flags": []
+  },
+  {
+   "name": "python, beta 1.0: c",
+   "trusted": 4,
+   "chains": 4,
+   "flags": []
+  },
+  {
+   "name": "plain, beta 3.0: E",
+   "trusted": 15,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "plain, beta 3.0: W2",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "plain, beta 3.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 3.0: E",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 3.0: W2",
+   "trusted": 14,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "heat bath, beta 3.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 3.0: E",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 3.0: W2",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "open rejection-free, beta 3.0: c",
+   "trusted": 16,
+   "chains": 16,
+   "flags": []
+  },
+  {
+   "name": "python, beta 3.0: E",
+   "trusted": 4,
+   "chains": 4,
+   "flags": []
+  },
+  {
+   "name": "python, beta 3.0: W2",
+   "trusted": 4,
+   "chains": 4,
+   "flags": []
+  },
+  {
+   "name": "python, beta 3.0: c",
+   "trusted": 4,
+   "chains": 4,
+   "flags": []
+  }
+ ]
+}
