@@ -1,0 +1,108 @@
+  g34p_pilot: 1 of 24 jobs, 0 s
+  g34p_pilot: 3 of 24 jobs, 2787 s
+  g34p_pilot: 5 of 24 jobs, 3740 s
+  g34p_pilot: 7 of 24 jobs, 4799 s
+  g34p_pilot: 8 of 24 jobs, 4891 s
+  g34p_pilot: 9 of 24 jobs, 5000 s
+  g34p_pilot: 10 of 24 jobs, 5099 s
+  g34p_pilot: 11 of 24 jobs, 5203 s
+  g34p_pilot: 12 of 24 jobs, 5308 s
+  g34p_pilot: 13 of 24 jobs, 5419 s
+  g34p_pilot: 14 of 24 jobs, 5512 s
+  g34p_pilot: 15 of 24 jobs, 5579 s
+  g34p_pilot: 16 of 24 jobs, 5642 s
+  g34p_pilot: 18 of 24 jobs, 5710 s
+  g34p_pilot: 20 of 24 jobs, 5778 s
+  g34p_pilot: 22 of 24 jobs, 5851 s
+  g34p_pilot: 24 of 24 jobs, 5914 s
+  pilot 521 tiles, one reading each 10 sweeps: M5's slowest 3.84 readings; M off 2.94 (8 of 8), M difference 3.02 (8 of 8), W2 2.94 (8 of 8), T off 2.28 (8 of 8), T difference 2.37 (8 of 8), 1/K of T 2.26 (8 of 8), slope 3.01 (8 of 8); readings 10000, start-up 2000 sweeps
+  pilot 1364 tiles, one reading each 23 sweeps: M5's slowest 3.94 readings; M off 3.07 (8 of 8), M difference 3.85 (8 of 8), W2 3.30 (8 of 8), T off 2.43 (8 of 8), T difference 2.57 (8 of 8), 1/K of T 2.53 (8 of 8), slope 3.43 (8 of 8); readings 10000, start-up 2716 sweeps
+  pilot 3571 tiles, one reading each 73 sweeps: M5's slowest 3.97 readings; M off 2.89 (8 of 8), M difference 2.58 (8 of 8), W2 2.76 (8 of 8), T off 2.12 (8 of 8), T difference 1.99 (8 of 8), 1/K of T 2.12 (8 of 8), slope 2.90 (8 of 8); readings 10000, start-up 8700 sweeps
+  g34p: 1 of 96 jobs, 430 s
+  g34p: 3 of 96 jobs, 839 s
+  g34p: 5 of 96 jobs, 1211 s
+  g34p: 7 of 96 jobs, 1603 s
+  g34p: 9 of 96 jobs, 1973 s
+  g34p: 11 of 96 jobs, 2345 s
+  g34p: 13 of 96 jobs, 2715 s
+  g34p: 14 of 96 jobs, 2787 s
+  g34p: 15 of 96 jobs, 3089 s
+  g34p: 16 of 96 jobs, 3184 s
+  g34p: 17 of 96 jobs, 3463 s
+  g34p: 18 of 96 jobs, 3562 s
+  g34p: 19 of 96 jobs, 3835 s
+  g34p: 20 of 96 jobs, 3926 s
+  g34p: 21 of 96 jobs, 4184 s
+  g34p: 22 of 96 jobs, 4292 s
+  g34p: 23 of 96 jobs, 4476 s
+  g34p: 24 of 96 jobs, 4605 s
+  g34p: 25 of 96 jobs, 4835 s
+  g34p: 26 of 96 jobs, 4924 s
+  g34p: 27 of 96 jobs, 5152 s
+  g34p: 28 of 96 jobs, 5236 s
+  g34p: 29 of 96 jobs, 5467 s
+  g34p: 30 of 96 jobs, 5582 s
+  g34p: 31 of 96 jobs, 5797 s
+  g34p: 32 of 96 jobs, 5858 s
+  g34p: 34 of 96 jobs, 5943 s
+  g34p: 36 of 96 jobs, 6005 s
+  g34p: 39 of 96 jobs, 6070 s
+  g34p: 41 of 96 jobs, 6132 s
+  g34p: 44 of 96 jobs, 6225 s
+  g34p: 47 of 96 jobs, 6298 s
+  g34p: 49 of 96 jobs, 6360 s
+  g34p: 51 of 96 jobs, 6422 s
+  g34p: 53 of 96 jobs, 6483 s
+  g34p: 55 of 96 jobs, 6544 s
+  g34p: 57 of 96 jobs, 6606 s
+  g34p: 59 of 96 jobs, 6668 s
+  g34p: 61 of 96 jobs, 6730 s
+  g34p: 63 of 96 jobs, 6792 s
+  g34p: 68 of 96 jobs, 6854 s
+  g34p: 74 of 96 jobs, 6916 s
+  g34p: 80 of 96 jobs, 6978 s
+  g34p: 86 of 96 jobs, 7040 s
+  g34p: 93 of 96 jobs, 7102 s
+  g34p: 96 of 96 jobs, 7122 s
+  g34p: 1 of 128 jobs, 14 s
+  g34p: 9 of 128 jobs, 83 s
+  g34p: 17 of 128 jobs, 146 s
+  g34p: 25 of 128 jobs, 214 s
+  g34p: 31 of 128 jobs, 276 s
+  g34p: 37 of 128 jobs, 337 s
+  g34p: 44 of 128 jobs, 401 s
+  g34p: 52 of 128 jobs, 462 s
+  g34p: 58 of 128 jobs, 524 s
+  g34p: 65 of 128 jobs, 585 s
+  g34p: 72 of 128 jobs, 662 s
+  g34p: 78 of 128 jobs, 724 s
+  g34p: 85 of 128 jobs, 785 s
+  g34p: 91 of 128 jobs, 846 s
+  g34p: 97 of 128 jobs, 907 s
+  g34p: 103 of 128 jobs, 968 s
+  g34p: 109 of 128 jobs, 1030 s
+  g34p: 115 of 128 jobs, 1091 s
+  g34p: 121 of 128 jobs, 1152 s
+  g34p: 128 of 128 jobs, 1215 s
+[pass] A 521 tiles: T_12 of the six shortest waves is zero: +0.000177 +- 0.001060, z +0.17, p 0.87 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3449
+[pass] A 521 tiles: T_11 = T_22 of the six shortest waves: +0.001495 +- 0.002212, z +0.68, p 0.509 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3449
+[pass] A 521 tiles: M_12 of the whole width is zero: -0.001063 +- 0.000517, z -2.06, p 0.0577 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.6421
+[pass] A 521 tiles: M_11 = M_22 of the whole width: -0.002529 +- 0.001312, z -1.93, p 0.0731 on 15; at least 15 of 16 chains trusted; 10000 readings; the trace is 1.6421
+[pass] A 1364 tiles: T_12 of the six shortest waves is zero: +0.000437 +- 0.001245, z +0.35, p 0.731 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3356
+[pass] A 1364 tiles: T_11 = T_22 of the six shortest waves: +0.007505 +- 0.002179, z +3.44, p 0.00362 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3356
+[pass] A 1364 tiles: M_12 of the whole width is zero: -0.000216 +- 0.000542, z -0.40, p 0.696 on 15; at least 15 of 16 chains trusted; 10000 readings; the trace is 1.8444
+[pass] A 1364 tiles: M_11 = M_22 of the whole width: +0.000650 +- 0.001071, z +0.61, p 0.553 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.8444
+[pass] A 3571 tiles: T_12 of the six shortest waves is zero: +0.000439 +- 0.000982, z +0.45, p 0.661 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3348
+[pass] A 3571 tiles: T_11 = T_22 of the six shortest waves: +0.000233 +- 0.001958, z +0.12, p 0.907 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 1.3348
+[pass] A 3571 tiles: M_12 of the whole width is zero: -0.000410 +- 0.000483, z -0.85, p 0.409 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 2.0493
+[pass] A 3571 tiles: M_11 = M_22 of the whole width: -0.000069 +- 0.000968, z -0.07, p 0.944 on 15; at least 16 of 16 chains trusted; 10000 readings; the trace is 2.0493
+[pass] B a(N) = a_inf + A / N describes the cells: chi2 1.8 on 1, p 0.188 (resampled chains; chi-square law 0.175); a(N): 521: -0.00154(0.00080), 1364: +0.00035(0.00048), 3571: -0.00003(0.00036); of T: 521: +0.00111(0.00142), 1364: +0.00562(0.00162), 3571: +0.00017(0.00102)
+[pass] B isotropic in the limit of large cells: a_inf = +0.00040 +- 0.00042, z +0.96, p 0.347 on 26; at least 15 of 16 chains trusted
+[pass] C the stiffness from the slope of the mode power equals that from the growth of the width: 1/K from the modes 1.33250(0.00331), K 0.7505(0.0019), three cells chi2 1.0 on 2, p 0.485 (resampled chains; chi-square law 0.609); from the width 1.32946(0.00499), K 0.7522(0.0028), straight line chi2 0.9 on 1, p 0.348 (resampled chains; chi-square law 0.355); difference +0.00304 +- 0.00599, z +0.51, p 0.614 on 55; at least 15 of 16 chains trusted
+[FAIL] D 521 tiles: q^2 times the power of the six shortest waves is one constant: chi2 24.8 on 5, p 5e-05 (resampled chains; chi-square law 0.000151); one constant 1.34699, K 0.7424; spread 0.83%, of the errors 0.40%, left 0.73%; largest correlation of two waves 0.019; K of each (q^2: K) 0.0981: 0.7553(0.0038), 0.0981: 0.7405(0.0037), 0.1355: 0.7392(0.0035), 0.2568: 0.7479(0.0024), 0.3692: 0.7374(0.0020), 0.3692: 0.7414(0.0020); REPEAT chi2 41.0 on 5, p 5e-05 (resampled chains; chi-square law 9.2e-08); one constant 1.34542, K 0.7433; spread 0.47%, of the errors 0.20%, left 0.42%; largest correlation of two waves 0.016; K of each (q^2: K) 0.0981: 0.7469(0.0019), 0.0981: 0.7458(0.0018), 0.1355: 0.7403(0.0016), 0.2568: 0.7492(0.0013), 0.3692: 0.7415(0.0010), 0.3692: 0.7407(0.0010)
+[pass] D 1364 tiles: q^2 times the power of the six shortest waves is one constant: chi2 5.8 on 5, p 0.162 (resampled chains; chi-square law 0.329); one constant 1.33597, K 0.7485; spread 0.39%, of the errors 0.42%, left 0.00%; largest correlation of two waves 0.015; K of each (q^2: K) 0.0375: 0.7455(0.0040), 0.0375: 0.7514(0.0044), 0.0518: 0.7528(0.0033), 0.0981: 0.7450(0.0025), 0.1410: 0.7504(0.0021), 0.1410: 0.7476(0.0021)
+[pass] D 3571 tiles: q^2 times the power of the six shortest waves is one constant: chi2 9.9 on 5, p 0.0269 (resampled chains; chi-square law 0.0783); one constant 1.33569, K 0.7487; spread 0.38%, of the errors 0.40%, left 0.00%; largest correlation of two waves 0.016; K of each (q^2: K) 0.0143: 0.7508(0.0036), 0.0143: 0.7478(0.0043), 0.0198: 0.7497(0.0030), 0.0375: 0.7542(0.0023), 0.0539: 0.7456(0.0019), 0.0539: 0.7469(0.0019)
+  beside: 521 tiles, W2 1.64208(0.00114), slope of the power 1/K 1.33416(0.00598), straight line in 1/q^2 p 0.000896
+  beside: 1364 tiles, W2 1.84440(0.00115), slope of the power 1/K 1.33536(0.00552), straight line in 1/q^2 p 0.101
+  beside: 3571 tiles, W2 2.04927(0.00102), slope of the power 1/K 1.32791(0.00571), straight line in 1/q^2 p 0.0774
+G34P FAILED: 17 of 18 lines, 0 findings, 14268.9 s
