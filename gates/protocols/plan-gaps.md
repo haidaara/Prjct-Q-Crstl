@@ -437,3 +437,43 @@ Fluctuation against response at the twelve inner temperatures of M5 on 76, 199 a
   that is not rare. If M10 quotes the specific heat at beta 3, both routes should be given.
 - One unjudged line of 39 does not turn G29 over: G29 itself passed on its five temperatures,
   and no judged line fails. It is recorded as unjudged and not as passed.
+
+### 26 December, 03:16 UTC: G34P fails as written, 17 of 18; class S3 by the rule fixed before its run
+
+Opened on befst5 (merged at 090daa1): `gates/records/G34P.json` (all 18 lines read),
+`gates/records/logs/plan/G34P_small_cells.log` (read whole), and the commit of the diagnostic,
+639e68e, 03:02 UTC, whose docstring states its expectation before its run.
+
+**G34P, elasticity at infinite temperature on 521, 1,364 and 3,571 tiles.**
+- A passes, 12 of 12. Smallest p 0.0036: on 1,364 tiles the two diagonal elements of the
+  tensor of the six shortest waves differ by 0.0075(0.0022) of a trace of 1.34, z +3.4. It
+  passes the line and is the weakest pass of the gate.
+- B passes, 2 of 2: a(N) = a_inf + A/N describes the cells (p 0.19), a_inf = +0.0004(0.0004).
+- **C passes: the two routes to the stiffness agree.** 1/K from the modes 1.3325(0.0033),
+  K 0.7505(0.0019); from the growth of the width with ln N 1.3295(0.0050), K 0.7522(0.0028);
+  difference +0.0030(0.0060), p 0.61. Strength: a difference above 1.6% of 1/K would have
+  been seen. I had made no prediction.
+- **D fails on 521 tiles**, first run p 5e-05 and the repeat with 64 chains p 5e-05: q^2 times
+  the power of the six shortest waves is not one constant there. Left of the spread after the
+  errors: 0.73%, in the repeat 0.42%. D passes on 1,364 (p 0.16) and 3,571 tiles (p 0.027),
+  nothing left, with errors of 0.4%. My prediction (holds on 3,571, unsure on 521) was right.
+
+**Class.** The rule of 25 December, 21:06: S3 if the spread falls with the size of the cell,
+S1 if it does not. The runner said rightly that the two passes do not show a fall by
+themselves: with errors of 0.4% they would have refused the pattern of 521 tiles with a chance
+of 0.2 to 0.3 only. So it ran a diagnostic on 76 and 199 tiles, 64 chains each, reported and
+not a line. From its log:
+- left of the spread: 3.29% on 76, 1.20% on 199, 0.42% on 521 tiles; it falls by 2.7 and 2.9
+  from cell to cell, where 1/N gives 2.62;
+- on 199 to 3,571 tiles a pattern that does not fall is refused (chi-square 312 on 15); one
+  that falls as 1/N with a sign that changes from cell to cell fits (13.3 on 15, p 0.58);
+  with 76 tiles included no form fits (178 on 20 at best).
+**The spread falls with the size: class S3.** It is a limit of the continuum law on small
+cells, to be stated wherever a stiffness from the modes is quoted: at infinite temperature the
+six shortest waves of a cell give stiffnesses that differ by 3% on 76 tiles, 1% on 199 and
+about half a percent on 521, and the one constant itself reads low there (K 0.740, 0.740,
+0.743 against 0.7485 and 0.7487 on the two large cells). The quoted value should come from
+1,364 tiles or more, or carry this.
+- Not judged, the runner's reading: the alternating sign is that of the cell's own phason
+  strain (Jeong and Steinhardt 1993, Eq. 6), so the stiffness would feel the strain linearly.
+  A lead for the References thread and M10, not a result of this gate.
