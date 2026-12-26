@@ -477,3 +477,29 @@ about half a percent on 521, and the one constant itself reads low there (K 0.74
 - Not judged, the runner's reading: the alternating sign is that of the cell's own phason
   strain (Jeong and Steinhardt 1993, Eq. 6), so the stiffness would feel the strain linearly.
   A lead for the References thread and M10, not a result of this gate.
+
+### 26 December, 03:50 UTC: G32P stays unjudged; a sample on 521 tiles, reported
+
+Opened on befst5 4ab8dbf: `gates/records/G32P.json` (both lines and the key "sample,
+reported"), the last 14 lines of `gates/records/logs/plan/G32P_sample.log`.
+
+- **The pass line of G32P stays unjudged, 0 of 2,** as recorded on 25 December: the full count
+  of the two lowest levels is out of reach on 521 tiles (the listing up to energy 6 would hold
+  about 2.9e8 states) and on 1,364. The plan's range of cells is not met there. Nothing below
+  changes that.
+- Reported, not a line: on 521 tiles the lowest level has 800 tilings and the next at least
+  706,038, from a count that stops at energy 4. Sampled (<E> - E0) exp(2 beta), 32 chains
+  each, against the law built on that count: quotient 1.0045(0.0036) at beta 5,
+  1.0038(0.0037) at 5.5, 0.9974(0.0064) at 6; the runner's mean 1.0032(0.0024). A count that
+  stops at energy 4 misses 0.28% of the first level on 76 tiles and 0.32% on 199, so about
+  +0.3% was expected. The sample agrees with that and with no shortfall; it does not measure
+  the shortfall. A deviation of 0.7% from the law would have been seen at three errors.
+- One number of the law is not counted for 521 tiles, the share of the second level, taken
+  from 199 tiles (0.938); with independent excitations in its place the quotients are 1.0020,
+  1.0029, 0.9970.
+- Beside it, the stored means of G32 on 76 and 199 tiles against their full counts: six
+  quotients from 0.992 to 1.054; the largest in errors is 199 tiles at beta 5,
+  0.9954(0.0020), z 2.3.
+- What this is worth: the low-temperature law of G32 is supported on 521 tiles to 0.7% by a
+  sample against a partial count. It is not the gate the plan asked for, and it is recorded
+  as support, not as a pass.
